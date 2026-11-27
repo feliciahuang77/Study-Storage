@@ -199,8 +199,7 @@ const CONFIG = {
     subtitle: '🐕',
     username: '',          // 例如 'wacpt4'
     repo: '',              // 例如 'german'
-    exclude: ['index.html', '404.html'],   // 不在列表里显示的文件（根目录）
-    cacheMinutes: 10       // 仓库文件列表的缓存时间，减少 GitHub 接口限流
+    exclude: ['index.html', '404.html']    // 不在列表里显示的文件（根目录）
 };
 
 // 根据关键字给卡片配图标；都不匹配时按文件名固定分配一个
@@ -208,7 +207,7 @@ const ICON_RULES = [
     [/德语|german|deutsch/i, '🇩🇪'], [/英语|english/i, '🇬🇧'], [/法语|french|fran/i, '🇫🇷'],
     [/日语|japan/i, '🇯🇵'], [/韩语|korean/i, '🇰🇷'], [/西班牙|spanish/i, '🇪🇸'],
     [/读音|发音|语音|phon|pronun/i, '🗣️'], [/单词|词汇|vocab|word/i, '📖'],
-    [/语法|grammar/i, '📐'], [/听力|listen/i, '🎧'], [/数学|math/i, '🧮'],
+    [/语法|grammar/i, '📐'], [/听力|听写|listen|dictation/i, '🎧'], [/GRE|IELTS|TOEFL|雅思|托福|synonym/i, '📚'], [/数学|math/i, '🧮'],
     [/练习|测试|quiz|test|exercise/i, '✏️'], [/游戏|game/i, '🎮'], [/笔记|note/i, '📝']
 ];
 const FALLBACK_ICONS = ['📘', '📗', '📙', '📕', '🧩', '🎯', '💡', '🌱', '🔖', '🎨'];
@@ -224,7 +223,10 @@ const store = {
 };
 
 function hash(str) { let h = 0; for (const c of str) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; }
+const LEAD_EMOJI = /^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})(?:\uFE0F|\u200D\p{Extended_Pictographic})*)\s*/u;
 function iconFor(p) {
+    const lead = p.title.match(LEAD_EMOJI);
+    if (lead) return lead[1];
     const text = p.title + ' ' + p.path;
     for (const [re, ic] of ICON_RULES) if (re.test(text)) return ic;
     return FALLBACK_ICONS[hash(p.path) % FALLBACK_ICONS.length];
@@ -252,19 +254,17 @@ function basePath(info) {
 }
 
 // ---------- 读取仓库文件列表 ----------
-async function fetchTree(info) {
-    const cacheKey = `nav_tree_${info.username}_${info.repo}`;
-    const cached = store.get(cacheKey);
-    if (cached && Date.now() - cached.time < CONFIG.cacheMinutes * 60000) return cached.tree;
+// 每次打开都向 GitHub 确认一次最新列表。cache: 'no-cache' 会让浏览器带上 ETag 去问，
+// 文件没变时 GitHub 回 304，不占每小时 60 次的额度。
+function treeKey(info) { return `nav_tree_${info.username}_${info.repo}`; }
 
+async function fetchTree(info) {
     const api = `https://api.github.com/repos/${info.username}/${info.repo}/git/trees/`;
-    let res = await fetch(api + 'HEAD?recursive=1');
-    if (res.status === 404) res = await fetch(api + 'main?recursive=1');
-    if (res.status === 404) res = await fetch(api + 'master?recursive=1');
-    if (res.status === 403 || res.status === 429) {
-        if (cached) return cached.tree;   // 被限流时用旧缓存兜底
-        throw new Error('GitHub 接口访问太频繁（每小时 60 次），请稍后再刷新。');
-    }
+    const get = (ref) => fetch(api + ref + '?recursive=1', { cache: 'no-cache' });
+    let res = await get('HEAD');
+    if (res.status === 404) res = await get('main');
+    if (res.status === 404) res = await get('master');
+    if (res.status === 403 || res.status === 429) throw new Error('GitHub 接口访问太频繁（每小时 60 次），请过一会再刷新。');
     if (!res.ok) throw new Error(`找不到仓库 ${info.username}/${info.repo}（${res.status}），请确认仓库是公开的。`);
     const data = await res.json();
     const tree = data.tree
@@ -272,7 +272,7 @@ async function fetchTree(info) {
         .filter(it => !CONFIG.exclude.includes(it.path.toLowerCase()))
         .filter(it => !it.path.split('/').some(seg => seg.startsWith('.') || seg === 'node_modules'))
         .map(it => ({ path: it.path, sha: it.sha }));
-    store.set(cacheKey, { time: Date.now(), tree });
+    store.set(treeKey(info), { time: Date.now(), tree });
     return tree;
 }
 
@@ -288,7 +288,7 @@ async function fillTitles(base) {
         while (i < todo.length) {
             const p = todo[i++];
             try {
-                const res = await fetch(base + hrefFor(p.path));
+                const res = await fetch(base + hrefFor(p.path), { cache: 'no-cache' });
                 if (res.ok) {
                     const html = await res.text();
                     const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
@@ -321,7 +321,7 @@ function cardHTML(p, kw, base) {
         <a class="card" href="${base}${hrefFor(p.path)}" data-path="${esc(p.path)}" style="--h:${hash(p.path) % 360}">
             <div class="card-icon">${iconFor(p)}</div>
             <div class="card-body">
-                <div class="card-title">${highlight(p.title, kw)}</div>
+                <div class="card-title">${highlight(p.title.replace(LEAD_EMOJI, ''), kw)}</div>
                 <div class="card-file">${highlight(p.name, kw)}</div>
             </div>
             <div class="card-arrow">›</div>
@@ -354,7 +354,7 @@ function renderRecent(base) {
     const recent = store.get('nav_recent', []).map(path => pages.find(p => p.path === path)).filter(Boolean).slice(0, 8);
     $('recent').hidden = !recent.length || !!searchInput.value.trim();
     $('recent-list').innerHTML = recent.map(p =>
-        `<a class="chip" href="${base}${hrefFor(p.path)}" data-path="${esc(p.path)}"><span>${iconFor(p)}</span><span>${esc(p.title)}</span></a>`
+        `<a class="chip" href="${base}${hrefFor(p.path)}" data-path="${esc(p.path)}"><span>${iconFor(p)}</span><span>${esc(p.title.replace(LEAD_EMOJI, ''))}</span></a>`
     ).join('');
 }
 
@@ -365,7 +365,7 @@ function showSkeleton() {
 
 function showError(msg, retry) {
     listEl.innerHTML = `<div class="status"><span class="big">😵</span>${msg}${retry ? '<br><button class="btn" id="retry">重新加载</button>' : ''}</div>`;
-    if (retry) $('retry').onclick = () => { try { localStorage.removeItem(retry); } catch (e) {} init(); };
+    if (retry) $('retry').onclick = () => init();
 }
 
 // ---------- 启动 ----------
@@ -382,33 +382,42 @@ async function init() {
     $('footer').innerHTML = `仓库：<a href="https://github.com/${esc(info.username)}/${esc(info.repo)}" target="_blank" rel="noopener">${esc(info.username)}/${esc(info.repo)}</a>`;
 
     const base = basePath(info);
-    showSkeleton();
-    try {
-        const tree = await fetchTree(info);
-        pages = tree.map(t => {
-            const parts = t.path.split('/');
-            const name = parts.pop();
-            return { ...t, name, folder: parts.join('/'), title: prettyName(name) };
-        }).sort((a, b) => a.path.localeCompare(b.path, 'zh-CN', { numeric: true }));
-    } catch (e) {
-        showError('加载失败：' + esc(e.message), `nav_tree_${info.username}_${info.repo}`);
-        return;
-    }
-
-    if (!pages.length) {
-        listEl.innerHTML = `<div class="status"><span class="big">📂</span>仓库里还没有其他网页。<br>把 .html 文件上传到仓库，刷新就会出现在这里。</div>`;
-        return;
-    }
-
-    render(base); renderRecent(base);
-    await fillTitles(base);
-    pages.sort((a, b) => (a.folder.localeCompare(b.folder, 'zh-CN')) || a.title.localeCompare(b.title, 'zh-CN', { numeric: true }));
-    render(base); renderRecent(base);
-
     searchInput.oninput = () => {
         $('search').classList.toggle('has-value', !!searchInput.value);
         render(base); renderRecent(base);
     };
+
+    // 1) 有上次的列表就先显示，打开不用等
+    const cached = store.get(treeKey(info));
+    let shownSig = '';
+    if (cached && cached.tree) { await showTree(cached.tree, base); shownSig = JSON.stringify(cached.tree); }
+    else showSkeleton();
+
+    // 2) 再向 GitHub 拿最新列表，有变化就更新
+    try {
+        const tree = await fetchTree(info);
+        if (JSON.stringify(tree) !== shownSig) await showTree(tree, base);
+    } catch (e) {
+        if (!shownSig) showError('加载失败：' + esc(e.message), true);
+        else console.warn('刷新文件列表失败，先显示上次的结果：', e.message);
+    }
+}
+
+async function showTree(tree, base) {
+    pages = tree.map(t => {
+        const parts = t.path.split('/');
+        const name = parts.pop();
+        return { ...t, name, folder: parts.join('/'), title: prettyName(name) };
+    });
+    if (!pages.length) {
+        listEl.innerHTML = `<div class="status"><span class="big">📂</span>仓库里还没有其他网页。<br>把 .html 文件上传到仓库，刷新就会出现在这里。</div>`;
+        renderRecent(base);
+        return;
+    }
+    const sortPages = () => pages.sort((a, b) => a.folder.localeCompare(b.folder, 'zh-CN') || a.title.localeCompare(b.title, 'zh-CN', { numeric: true }));
+    sortPages(); render(base); renderRecent(base);
+    await fillTitles(base);
+    sortPages(); render(base); renderRecent(base);
 }
 
 $('search-clear').onclick = () => { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); searchInput.focus(); };
