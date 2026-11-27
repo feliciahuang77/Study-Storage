@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ede7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
+<title>学习网页导航</title>
+<style>
+/* ==========================================
+   ⚙️ 想改标题/副标题，改下面 CONFIG 里的文字即可（在 <script> 里）
+   ========================================== */
+:root {
+    --bg: linear-gradient(160deg, #f6f3ff 0%, #ece5ff 55%, #f3e8ff 100%);
+    --panel: rgba(255, 255, 255, 0.55);
+    --card: rgba(255, 255, 255, 0.72);
+    --card-hover: rgba(255, 255, 255, 0.95);
+    --border: rgba(120, 100, 200, 0.14);
+    --text: #2e2160;
+    --muted: #7a6fa6;
+    --accent: #6d56d6;
+    --accent-soft: rgba(109, 86, 214, 0.1);
+    --shadow: 0 4px 16px rgba(110, 90, 200, 0.10);
+    --shadow-hover: 0 10px 28px rgba(110, 90, 200, 0.20);
+    --input-bg: rgba(255, 255, 255, 0.8);
+    --gutter: 20px;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #2e1065 100%);
+        --panel: rgba(30, 27, 75, 0.35);
+        --card: rgba(255, 255, 255, 0.05);
+        --card-hover: rgba(255, 255, 255, 0.10);
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #f1f0ff;
+        --muted: #a5a0c8;
+        --accent: #a78bfa;
+        --accent-soft: rgba(167, 139, 250, 0.14);
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.4);
+        --input-bg: rgba(0, 0, 0, 0.25);
+    }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Roboto, Arial, sans-serif;
+    background: var(--bg); background-attachment: fixed;
+    color: var(--text); min-height: 100vh; min-height: 100dvh; line-height: 1.5;
+}
+.wrap {
+    max-width: 960px; margin: 0 auto;
+    padding: calc(40px + env(safe-area-inset-top)) var(--gutter) calc(40px + env(safe-area-inset-bottom));
+}
+
+/* 头部 */
+header { margin-bottom: 22px; }
+h1 { margin: 0 0 6px; font-size: 2rem; font-weight: 800; letter-spacing: 0.5px; }
+h1 .grad {
+    background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.stats { display: inline-block; margin-left: 6px; color: var(--accent); font-weight: 600; }
+
+/* 搜索栏（滚动时吸顶） */
+.toolbar {
+    position: sticky; top: 0; z-index: 10;
+    margin: 0 calc(-1 * var(--gutter)) 18px; padding: 10px var(--gutter);
+    padding-top: calc(10px + env(safe-area-inset-top));
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--panel) 80%, transparent);
+    border-bottom: 1px solid transparent; transition: border-color 0.2s;
+}
+.toolbar.stuck { border-bottom-color: var(--border); }
+.search { position: relative; }
+.search input {
+    width: 100%; padding: 13px 44px 13px 44px; font-size: 16px; font-family: inherit;
+    color: var(--text); background: var(--input-bg);
+    border: 1px solid var(--border); border-radius: 14px; outline: none;
+    box-shadow: var(--shadow); transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none; appearance: none;
+}
+.search input::placeholder { color: var(--muted); }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.search input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.search .ico { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); opacity: 0.6; pointer-events: none; }
+.search .clear {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; border: none; border-radius: 50%; cursor: pointer;
+    background: var(--accent-soft); color: var(--muted); font-size: 14px; display: none;
+}
+.search.has-value .clear { display: block; }
+
+/* 最近打开 */
+.recent { margin-bottom: 22px; }
+.recent-list { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; }
+.recent-list::-webkit-scrollbar { display: none; }
+.chip {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; max-width: 220px;
+    padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 14px;
+    color: var(--text); background: var(--card); border: 1px solid var(--border);
+}
+.chip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 分组与卡片 */
+.section-title {
+    display: flex; align-items: center; gap: 8px;
+    margin: 26px 0 12px; font-size: 0.95rem; font-weight: 700; color: var(--muted);
+}
+.section-title:first-child { margin-top: 0; }
+.section-title .count { font-weight: 500; font-size: 0.8rem; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+
+.card {
+    position: relative; display: flex; align-items: center; gap: 14px;
+    padding: 16px; border-radius: 18px; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s, border-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+    .card:hover { transform: translateY(-3px); background: var(--card-hover); box-shadow: var(--shadow-hover); border-color: var(--accent-soft); }
+}
+.card:active { transform: scale(0.98); }
+.card:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-icon {
+    flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+    background: hsl(var(--h) 80% 60% / 0.16);
+}
+.card-body { min-width: 0; flex: 1; }
+.card-title { font-size: 1.05rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.card-file { margin-top: 3px; font-size: 0.8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-arrow { flex-shrink: 0; color: var(--muted); opacity: 0.5; font-size: 1.1rem; }
+mark { background: rgba(250, 204, 21, 0.4); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+/* 骨架屏与状态 */
+.skeleton .card-icon, .skeleton .line { background: var(--accent-soft); animation: pulse 1.2s ease-in-out infinite; }
+.skeleton .line { height: 12px; border-radius: 6px; margin: 6px 0; }
+@keyframes pulse { 50% { opacity: 0.45; } }
+.status { text-align: center; padding: 50px 16px; color: var(--muted); line-height: 1.8; }
+.status .big { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+.btn {
+    margin-top: 14px; padding: 10px 22px; border: none; border-radius: 12px; cursor: pointer;
+    font-size: 15px; font-family: inherit; color: #fff; background: var(--accent);
+}
+footer { margin-top: 36px; text-align: center; font-size: 0.8rem; color: var(--muted); }
+footer a { color: inherit; }
+
+@media (max-width: 600px) {
+    :root { --gutter: 16px; }
+    .wrap { padding-top: calc(28px + env(safe-area-inset-top)); }
+    h1 { font-size: 1.6rem; }
+    .grid { grid-template-columns: 1fr; gap: 10px; }
+    .card { padding: 14px; border-radius: 16px; }
+    .card-icon { width: 44px; height: 44px; font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <h1><span class="grad" id="site-title">学习网页导航</span></h1>
+        <p class="subtitle"><span id="site-subtitle">自动列出仓库里的所有网页</span><span class="stats" id="stats"></span></p>
+    </header>
+
+    <div class="toolbar" id="toolbar">
+        <div class="search" id="search">
+            <span class="ico">🔍</span>
+            <input type="search" id="search-input" placeholder="搜索标题、文件名或文件夹…" autocomplete="off" enterkeyhint="search">
+            <button class="clear" id="search-clear" aria-label="清空搜索">✕</button>
+        </div>
+    </div>
+
+    <section class="recent" id="recent" hidden>
+        <div class="section-title">🕘 最近打开</div>
+        <div class="recent-list" id="recent-list"></div>
+    </section>
+
+    <main id="list"></main>
+
+    <footer id="footer"></footer>
+</div>
+
+<script>
+// ==========================================
+// ⚙️ 配置：一般不用改。放在 GitHub Pages 上时会自动识别用户名和仓库名。
+//    只有在本地预览或用了自定义域名时，才需要手动填 username / repo。
+// ==========================================
+const CONFIG = {
+    title: '学习网页导航',
+    subtitle: '自动列出仓库里的所有网页',
+    username: '',          // 例如 'wacpt4'
+    repo: '',              // 例如 'german'
+    exclude: ['index.html', '404.html'],   // 不在列表里显示的文件（根目录）
+    cacheMinutes: 10       // 仓库文件列表的缓存时间，减少 GitHub 接口限流
+};
+
+// 根据关键字给卡片配图标；都不匹配时按文件名固定分配一个
+const ICON_RULES = [
+    [/德语|german|deutsch/i, '🇩🇪'], [/英语|english/i, '🇬🇧'], [/法语|french|fran/i, '🇫🇷'],
+    [/日语|japan/i, '🇯🇵'], [/韩语|korean/i, '🇰🇷'], [/西班牙|spanish/i, '🇪🇸'],
+    [/读音|发音|语音|phon|pronun/i, '🗣️'], [/单词|词汇|vocab|word/i, '📖'],
+    [/语法|grammar/i, '📐'], [/听力|listen/i, '🎧'], [/数学|math/i, '🧮'],
+    [/练习|测试|quiz|test|exercise/i, '✏️'], [/游戏|game/i, '🎮'], [/笔记|note/i, '📝']
+];
+const FALLBACK_ICONS = ['📘', '📗', '📙', '📕', '🧩', '🎯', '💡', '🌱', '🔖', '🎨'];
+
+const $ = (id) => document.getElementById(id);
+const listEl = $('list');
+const searchInput = $('search-input');
+let pages = [];   // { path, name, folder, title, sha }
+
+const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+function hash(str) { let h = 0; for (const c of str) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; }
+function iconFor(p) {
+    const text = p.title + ' ' + p.path;
+    for (const [re, ic] of ICON_RULES) if (re.test(text)) return ic;
+    return FALLBACK_ICONS[hash(p.path) % FALLBACK_ICONS.length];
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function hrefFor(path) { return path.split('/').map(encodeURIComponent).join('/'); }
+function prettyName(name) { return name.replace(/\.html?$/i, '').replace(/[-_]+/g, ' ').trim() || name; }
+
+// ---------- 识别仓库 ----------
+function detectRepo() {
+    let { username, repo } = CONFIG;
+    const host = location.hostname;
+    if (!username && host.endsWith('.github.io')) username = host.replace('.github.io', '');
+    if (!repo && host.endsWith('.github.io')) {
+        const first = location.pathname.split('/').filter(Boolean)[0];
+        repo = (first && !/\.html?$/i.test(first)) ? first : host;   // 用户主页仓库：username.github.io
+    }
+    return username && repo ? { username, repo } : null;
+}
+function basePath(info) {
+    // 卡片链接用相对路径，算出仓库根目录在当前站点下的位置
+    if (location.hostname.endsWith('.github.io') && info.repo !== location.hostname) return '/' + info.repo + '/';
+    if (location.hostname.endsWith('.github.io')) return '/';
+    return './';
+}
+
+// ---------- 读取仓库文件列表 ----------
+async function fetchTree(info) {
+    const cacheKey = `nav_tree_${info.username}_${info.repo}`;
+    const cached = store.get(cacheKey);
+    if (cached && Date.now() - cached.time < CONFIG.cacheMinutes * 60000) return cached.tree;
+
+    const api = `https://api.github.com/repos/${info.username}/${info.repo}/git/trees/`;
+    let res = await fetch(api + 'HEAD?recursive=1');
+    if (res.status === 404) res = await fetch(api + 'main?recursive=1');
+    if (res.status === 404) res = await fetch(api + 'master?recursive=1');
+    if (res.status === 403 || res.status === 429) {
+        if (cached) return cached.tree;   // 被限流时用旧缓存兜底
+        throw new Error('GitHub 接口访问太频繁（每小时 60 次），请稍后再刷新。');
+    }
+    if (!res.ok) throw new Error(`找不到仓库 ${info.username}/${info.repo}（${res.status}），请确认仓库是公开的。`);
+    const data = await res.json();
+    const tree = data.tree
+        .filter(it => it.type === 'blob' && /\.html?$/i.test(it.path))
+        .filter(it => !CONFIG.exclude.includes(it.path.toLowerCase()))
+        .filter(it => !it.path.split('/').some(seg => seg.startsWith('.') || seg === 'node_modules'))
+        .map(it => ({ path: it.path, sha: it.sha }));
+    store.set(cacheKey, { time: Date.now(), tree });
+    return tree;
+}
+
+// ---------- 读取每个网页的 <title>（按文件 sha 缓存，文件改了才会重新读） ----------
+async function fillTitles(base) {
+    const titleCache = store.get('nav_titles', {});
+    const todo = pages.filter(p => !titleCache[p.sha]);
+    pages.forEach(p => { if (titleCache[p.sha]) p.title = titleCache[p.sha]; });
+    if (!todo.length) return;
+
+    let i = 0;
+    const worker = async () => {
+        while (i < todo.length) {
+            const p = todo[i++];
+            try {
+                const res = await fetch(base + hrefFor(p.path));
+                if (res.ok) {
+                    const html = await res.text();
+                    const m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+                    if (m) {
+                        const t = new DOMParser().parseFromString(m[1], 'text/html').documentElement.textContent.trim();
+                        if (t) { p.title = t; titleCache[p.sha] = t; }
+                    }
+                }
+            } catch (e) { /* 读不到标题就用文件名 */ }
+        }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    // 清理已经不存在的文件的缓存
+    const alive = new Set(pages.map(p => p.sha));
+    Object.keys(titleCache).forEach(k => { if (!alive.has(k)) delete titleCache[k]; });
+    store.set('nav_titles', titleCache);
+}
+
+// ---------- 渲染 ----------
+function highlight(text, kw) {
+    const safe = esc(text);
+    if (!kw) return safe;
+    const idx = text.toLowerCase().indexOf(kw);
+    if (idx < 0) return safe;
+    return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + kw.length)) + '</mark>' + esc(text.slice(idx + kw.length));
+}
+
+function cardHTML(p, kw, base) {
+    return `
+        <a class="card" href="${base}${hrefFor(p.path)}" data-path="${esc(p.path)}" style="--h:${hash(p.path) % 360}">
+            <div class="card-icon">${iconFor(p)}</div>
+            <div class="card-body">
+                <div class="card-title">${highlight(p.title, kw)}</div>
+                <div class="card-file">${highlight(p.name, kw)}</div>
+            </div>
+            <div class="card-arrow">›</div>
+        </a>`;
+}
+
+function render(base) {
+    const kw = searchInput.value.trim().toLowerCase();
+    const shown = pages.filter(p => !kw || (p.title + ' ' + p.path).toLowerCase().includes(kw));
+    $('stats').textContent = pages.length ? `· 共 ${pages.length} 个网页` : '';
+
+    if (!shown.length) {
+        listEl.innerHTML = `<div class="status"><span class="big">🔍</span>没有找到和「${esc(searchInput.value.trim())}」相关的网页</div>`;
+        return;
+    }
+
+    // 按文件夹分组；全部在根目录时不显示分组标题
+    const groups = new Map();
+    shown.forEach(p => { const g = p.folder || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); });
+    const keys = [...groups.keys()].sort((a, b) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b, 'zh-CN')));
+    const showHeaders = keys.length > 1 || keys[0] !== '';
+
+    listEl.innerHTML = keys.map(k => `
+        ${showHeaders ? `<div class="section-title">${k ? '📁 ' + highlight(k, kw) : '📄 根目录'} <span class="count">${groups.get(k).length}</span></div>` : ''}
+        <div class="grid">${groups.get(k).map(p => cardHTML(p, kw, base)).join('')}</div>
+    `).join('');
+}
+
+function renderRecent(base) {
+    const recent = store.get('nav_recent', []).map(path => pages.find(p => p.path === path)).filter(Boolean).slice(0, 8);
+    $('recent').hidden = !recent.length || !!searchInput.value.trim();
+    $('recent-list').innerHTML = recent.map(p =>
+        `<a class="chip" href="${base}${hrefFor(p.path)}" data-path="${esc(p.path)}"><span>${iconFor(p)}</span><span>${esc(p.title)}</span></a>`
+    ).join('');
+}
+
+function showSkeleton() {
+    listEl.innerHTML = `<div class="grid">${Array.from({ length: 6 }, () => `
+        <div class="card skeleton"><div class="card-icon"></div><div class="card-body"><div class="line" style="width:70%"></div><div class="line" style="width:40%"></div></div></div>`).join('')}</div>`;
+}
+
+function showError(msg, retry) {
+    listEl.innerHTML = `<div class="status"><span class="big">😵</span>${msg}${retry ? '<br><button class="btn" id="retry">重新加载</button>' : ''}</div>`;
+    if (retry) $('retry').onclick = () => { try { localStorage.removeItem(retry); } catch (e) {} init(); };
+}
+
+// ---------- 启动 ----------
+async function init() {
+    document.title = CONFIG.title;
+    $('site-title').textContent = CONFIG.title;
+    $('site-subtitle').textContent = CONFIG.subtitle;
+
+    const info = detectRepo();
+    if (!info) {
+        showError('没有识别到 GitHub 仓库。<br>请把这个文件放到 GitHub Pages 上打开，<br>或在文件里的 CONFIG 填写 username 和 repo。');
+        return;
+    }
+    $('footer').innerHTML = `仓库：<a href="https://github.com/${esc(info.username)}/${esc(info.repo)}" target="_blank" rel="noopener">${esc(info.username)}/${esc(info.repo)}</a>`;
+
+    const base = basePath(info);
+    showSkeleton();
+    try {
+        const tree = await fetchTree(info);
+        pages = tree.map(t => {
+            const parts = t.path.split('/');
+            const name = parts.pop();
+            return { ...t, name, folder: parts.join('/'), title: prettyName(name) };
+        }).sort((a, b) => a.path.localeCompare(b.path, 'zh-CN', { numeric: true }));
+    } catch (e) {
+        showError('加载失败：' + esc(e.message), `nav_tree_${info.username}_${info.repo}`);
+        return;
+    }
+
+    if (!pages.length) {
+        listEl.innerHTML = `<div class="status"><span class="big">📂</span>仓库里还没有其他网页。<br>把 .html 文件上传到仓库，刷新就会出现在这里。</div>`;
+        return;
+    }
+
+    render(base); renderRecent(base);
+    await fillTitles(base);
+    pages.sort((a, b) => (a.folder.localeCompare(b.folder, 'zh-CN')) || a.title.localeCompare(b.title, 'zh-CN', { numeric: true }));
+    render(base); renderRecent(base);
+
+    searchInput.oninput = () => {
+        $('search').classList.toggle('has-value', !!searchInput.value);
+        render(base); renderRecent(base);
+    };
+}
+
+$('search-clear').onclick = () => { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); searchInput.focus(); };
+
+// 记录最近打开
+document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-path]');
+    if (!a) return;
+    const path = a.dataset.path;
+    const recent = store.get('nav_recent', []).filter(x => x !== path);
+    recent.unshift(path);
+    store.set('nav_recent', recent.slice(0, 20));
+});
+
+// 搜索栏吸顶时显示分隔线
+new IntersectionObserver(([en]) => $('toolbar').classList.toggle('stuck', en.intersectionRatio < 1), { threshold: [1], rootMargin: '-1px 0px 0px 0px' }).observe($('toolbar'));
+
+// 从网页返回时刷新“最近打开”
+window.addEventListener('pageshow', (e) => { if (e.persisted && pages.length) renderRecent(basePath(detectRepo())); });
+
+init();
+</script>
+</body>
+</html>
