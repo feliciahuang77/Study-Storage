@@ -1,0 +1,1159 @@
+<!DOCTYPE html> 
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🚀 IELTS Vocabulary Master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ==================== 变量定义 & 全局样式 ==================== */
+:root {
+  /* 柔和淡紫色调 Light Purple Theme */
+  --bg-gradient-1: #f3f0ff;
+  --bg-gradient-2: #e8e0ff;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(186, 166, 255, 0.3);
+  --card-shadow: 0 10px 25px -5px rgba(138, 107, 255, 0.12), 0 8px 10px -6px rgba(138, 107, 255, 0.08);
+  
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-light: #f5f3ff;
+  --primary-glow: rgba(139, 92, 246, 0.35);
+  
+  --text-main: #2d264b;
+  --text-muted: #736b8e;
+  
+  --slot-bg: #ede9fe;
+  --slot-border: #c4b5fd;
+  --slot-text: #5b21b6;
+  
+  --correct-bg: #dcfce7;
+  --correct-border: #4ade80;
+  --correct-text: #15803d;
+  
+  --error-bg: #ffe4e6;
+  --error-border: #fb7185;
+  --error-text: #be123c;
+  
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --panel-border: rgba(221, 214, 254, 0.8);
+  --chip-bg: #f5f3ff;
+  --chip-border: #ddd6fe;
+  --chip-text: #4c1d95;
+  --chip-shadow: 0 4px 12px rgba(139, 92, 246, 0.08);
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+[data-theme="dark"] {
+  /* 深色模式 Dark Purple Theme */
+  --bg-gradient-1: #0f0c1b;
+  --bg-gradient-2: #1a152e;
+  --card-bg: rgba(28, 23, 48, 0.82);
+  --card-border: rgba(139, 92, 246, 0.25);
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-light: #2e264f;
+  --primary-glow: rgba(167, 139, 250, 0.4);
+  
+  --text-main: #f1f0f7;
+  --text-muted: #a39bbd;
+  
+  --slot-bg: #292042;
+  --slot-border: #6d28d9;
+  --slot-text: #ddd6fe;
+  
+  --correct-bg: #064e3b;
+  --correct-border: #10b981;
+  --correct-text: #a7f3d0;
+  
+  --error-bg: #4c0519;
+  --error-border: #f43f5e;
+  --error-text: #fecdd3;
+  
+  --panel-bg: rgba(21, 17, 36, 0.92);
+  --panel-border: rgba(139, 92, 246, 0.3);
+  --chip-bg: #271f3f;
+  --chip-border: #4c1d95;
+  --chip-text: #e9d5ff;
+  --chip-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2));
+  background-attachment: fixed;
+  color: var(--text-main);
+  margin: 0;
+  padding: 16px 12px 240px 12px;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ==================== 顶栏 Header ==================== */
+.header {
+  max-width: 680px;
+  margin: 0 auto 16px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.mode-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 30px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-toggle-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.85) rotate(15deg);
+}
+
+/* ==================== 答题卡片 Containers & Cards ==================== */
+#quiz-container {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.question-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  animation: cardEntrance 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question-card:nth-child(1) { animation-delay: 0.05s; }
+.question-card:nth-child(2) { animation-delay: 0.10s; }
+.question-card:nth-child(3) { animation-delay: 0.15s; }
+.question-card:nth-child(4) { animation-delay: 0.20s; }
+.question-card:nth-child(5) { animation-delay: 0.25s; }
+.question-card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes cardEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.question-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sentence {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-main);
+  font-weight: 500;
+  flex: 1;
+}
+
+/* 填空槽 Slot Styling */
+.target-word {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  padding: 3px 10px;
+  margin: 0 4px;
+  border-radius: var(--radius-sm);
+  background: var(--slot-bg);
+  border: 2px dashed var(--slot-border);
+  color: var(--slot-text);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.target-word:active {
+  transform: scale(0.94);
+}
+
+.target-word[data-filled] {
+  background: var(--primary-light);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  box-shadow: 0 4px 12px var(--primary-glow);
+  animation: slotFill 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slotFill {
+  0% { transform: scale(0.85); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* 验证反馈状态 */
+.target-word.correct {
+  background: var(--correct-bg) !important;
+  border-color: var(--correct-border) !important;
+  color: var(--correct-text) !important;
+  animation: correctBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes correctBounce {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.12) translateY(-4px); }
+  70% { transform: scale(0.98); }
+}
+
+.target-word.error {
+  background: var(--error-bg) !important;
+  border-color: var(--error-border) !important;
+  color: var(--error-text) !important;
+  animation: errorShake 0.4s ease-in-out;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* 收藏星号 Star Button */
+.star-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: 20px;
+  opacity: 0.3;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+  padding: 2px;
+}
+
+.star-btn:active {
+  transform: scale(0.7);
+}
+
+.star-btn.active {
+  opacity: 1;
+  transform: scale(1.15) rotate(10deg);
+  filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.5));
+}
+
+/* 答案详情行 Answer Details Row */
+.answer-row {
+  font-size: 13px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--card-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.correct-answer { color: var(--correct-border); font-weight: 700; }
+.user-answer { color: var(--error-border); font-weight: 700; text-decoration: line-through; }
+
+/* ==================== 底部固定控制面板 Bottom Shelf ==================== */
+.bottom-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border-top: 1px solid var(--panel-border);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.15);
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) 14px;
+  z-index: 100;
+  max-width: 680px;
+  margin: 0 auto;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.word-bank-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-height: 105px;
+  overflow-y: auto;
+  padding: 4px;
+  margin-bottom: 8px;
+}
+
+.word {
+  padding: 8px 14px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--chip-text);
+  cursor: pointer;
+  box-shadow: var(--chip-shadow);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.word:active {
+  transform: scale(0.92);
+}
+
+.word.selected {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px var(--primary-glow);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* 控制按钮与跳页 Action Bar */
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--card-border);
+}
+
+.btn-group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+button.btn {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--chip-bg);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid var(--card-border);
+}
+
+button.btn:active {
+  transform: scale(0.92);
+  opacity: 0.9;
+}
+
+button.btn-primary {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 12px var(--primary-glow);
+  flex: 1;
+}
+
+/* ⚡ 跳页专区 Jump Input Group */
+.jump-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jump-input {
+  width: 42px;
+  height: 38px;
+  border: 1px solid var(--card-border);
+  background: var(--chip-bg);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+
+#result-toast {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+  min-height: 18px;
+  margin-bottom: 4px;
+}
+
+/* ==================== 动效 & 粒子 Particles ==================== */
+.confetti-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  animation: popAndFall 0.8s ease-out forwards;
+}
+
+@keyframes popAndFall {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 顶栏与主题切换 -->
+<div class="header">
+  <div class="brand">
+    <h1>🚀 IELTS Master</h1>
+    <div class="mode-badge" id="modeTip">⚔️ 练习模式</div>
+  </div>
+  <button class="theme-toggle-btn" id="themeToggleBtn" title="切换深色/浅色模式">🌙</button>
+</div>
+
+<!-- 答题容器（一页6题） -->
+<div id="quiz-container"></div>
+
+<!-- 📱 底部吸底控制区 -->
+<div class="bottom-panel">
+  <div class="word-bank-header">
+    <span>💡 点击选词填空</span>
+    <span id="pageInfo">Page 1 / 1</span>
+  </div>
+
+  <div class="word-bank" id="wordBank"></div>
+  <div id="result-toast"></div>
+
+  <div class="action-bar">
+    <!-- 上下页 -->
+    <div class="btn-group">
+      <button id="prevBtn" class="btn" title="上一页">◀</button>
+      <button id="nextBtn" class="btn" title="下一页">▶</button>
+    </div>
+
+    <!-- 跳页功能 -->
+    <div class="jump-box">
+      <input id="jumpInput" class="jump-input" type="number" min="1" placeholder="页">
+      <button id="jumpBtn" class="btn" title="跳转">Go</button>
+    </div>
+
+    <!-- 提交主按钮 -->
+    <button id="submitBtn" class="btn btn-primary">🎯Submit</button>
+
+    <!-- 功能切换 -->
+    <div class="btn-group">
+      <button id="favModeBtn" class="btn" title="收藏夹">⭐</button>
+      <button id="allModeBtn" class="btn" title="返回全部">🏠</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==================== 音效引擎 Audio Engine (Web Audio API) ==================== */
+class SoundFx {
+  constructor() {
+    this.ctx = null;
+  }
+  
+  init() {
+    if (!this.ctx) {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+  }
+
+  playCorrect() {
+    this.init();
+    if (!this.ctx) return;
+    
+    // 悦耳的高音双音阶 (C6 -> G6)
+    const now = this.ctx.currentTime;
+    const osc1 = this.ctx.createOscillator();
+    const osc2 = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+
+    osc1.type = 'sine';
+    osc2.type = 'sine';
+
+    osc1.frequency.setValueAtTime(1046.50, now);
+    osc2.frequency.setValueAtTime(1567.98, now + 0.08);
+
+    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+    osc1.connect(gain);
+    osc2.connect(gain);
+    gain.connect(this.ctx.destination);
+
+    osc1.start(now);
+    osc1.stop(now + 0.1);
+    osc2.start(now + 0.08);
+    osc2.stop(now + 0.35);
+  }
+
+  playError() {
+    this.init();
+    if (!this.ctx) return;
+
+    // 低沉错音
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(160, now);
+    osc.frequency.exponentialRampToValueAtTime(90, now + 0.2);
+
+    gain.gain.setValueAtTime(0.2, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.25);
+  }
+}
+
+const sfx = new SoundFx();
+
+/* 🔊 语音朗读 */
+function speak(text){
+  if(!text) return;
+  speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "en-US";
+  utter.rate = 0.95;
+  speechSynthesis.speak(utter);
+}
+
+/* ==================== 粒子烟花特效 Confetti ==================== */
+function triggerConfetti(targetElem) {
+  const rect = targetElem.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  const colors = ['#a78bfa', '#7c3aed', '#34d399', '#f472b6', '#fbbf24'];
+
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-particle';
+    p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    p.style.left = `${centerX}px`;
+    p.style.top = `${centerY}px`;
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 35 + Math.random() * 45;
+    const dx = Math.cos(angle) * speed;
+    const dy = Math.sin(angle) * speed;
+
+    p.style.setProperty('--dx', `${dx}px`);
+    p.style.setProperty('--dy', `${dy}px`);
+
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 800);
+  }
+}
+
+/* ==================== 题库数据 ==================== */
+const ALL_QUESTIONS = [
+{ "sentence": "Scientists continue to **investigate** the phenomenon.", "answer": "explore" },
+{ "sentence": "The experiment seeks to **determine** the main contributing factors.", "answer": "establish" },
+{ "sentence": "The changes may **undermine** stability.", "answer": "diminish" },
+{ "sentence": "The region experienced **cold temperatures**.", "answer": "freezing weather" },
+{ "sentence": "The project **began** in early 2020.", "answer": "got going" },
+{ "sentence": "The researchers **carried out** a series of trials.", "answer": "conducted" },
+{ "sentence": "Waste is often **dumped irresponsibly**.", "answer": "disposed of improperly" },
+{ "sentence": "The data was carefully **analyzed**.", "answer": "evaluated" },
+{ "sentence": "Engineers worked to **devise** an innovative design.", "answer": "come up with" },
+{ "sentence": "Local **inhabitants** were interviewed.", "answer": "residents" },
+{ "sentence": "The building suffered severe **gale damage**.", "answer": "damage caused by strong winds" },
+{ "sentence": "The information is **accessible** to the public.", "answer": "easy to understand" },
+{ "sentence": "The study **draws on** previous research.", "answer": "makes use of" },
+{ "sentence": "Farmers rely heavily on **pesticides**.", "answer": "chemical substances used to kill insects" },
+{ "sentence": "The system **is made up of** several components.", "answer": "consists of" },
+{ "sentence": "The report **misrepresented** the findings.", "answer": "exaggerated" },
+{ "sentence": "The ecosystem is extremely **fragile**.", "answer": "vulnerable" },
+{ "sentence": "The experiment involved several human **subjects**.", "answer": "volunteers" },
+{ "sentence": "The treatment targets common **ailments**.", "answer": "illnesses" },
+{ "sentence": "The data was collected **prior to** the intervention.", "answer": "before" },
+{ "sentence": "One potential **pitfall** is the lack of reliable data.", "answer": "drawback" },
+{ "sentence": "The plan was successfully **carried out**.", "answer": "executed" },
+{ "sentence": "The policy led to an unexpected **outcome**.", "answer": "result" },
+{ "sentence": "The results were found to be **inaccurate**.", "answer": "distorted" },
+{ "sentence": "The firm decided to **employ** new workers.", "answer": "appoint" },
+{ "sentence": "The institution was **established** decades ago.", "answer": "set up" },
+{ "sentence": "Each **spouse** contributed to the household.", "answer": "partner" },
+{ "sentence": "The changes were **drastic**.", "answer": "radical" },
+{ "sentence": "Researchers chosen to **collaborate with** international teams.", "answer": "team up with" },
+{ "sentence": "Without intervention, the conflict may **fester**.", "answer": "worsen over time" },
+{ "sentence": "The class was **divided into** groups.", "answer": "made up of" },
+{ "sentence": "Researchers analyzed **demographic** data.", "answer": "family size statistics" },
+{ "sentence": "The disease has **long-term** effects.", "answer": "chronic" },
+{ "sentence": "Only **fragments** of the fossil remain.", "answer": "incomplete remains" },
+{ "sentence": "The project is funded by **civil** authorities.", "answer": "municipal" },
+{ "sentence": "The experiment failed; **consequently**, the theory was revised.", "answer": "therefore" },
+{ "sentence": "The theory is widely accepted, **whereas** the alternative remains controversial.", "answer": "however" },
+{ "sentence": "Workers reported severe **fatigue**.", "answer": "exhaustion" },
+{ "sentence": "The number of **siblings** affects family size.", "answer": "brothers and sisters" },
+{ "sentence": "The resource is easily **accessible**.", "answer": "available" },
+{ "sentence": "The method is rather **banal**.", "answer": "dull" },
+{ "sentence": "Prices increased **drastically** over a short period.", "answer": "sharply" },
+{ "sentence": "Renewable energy can **replace** fossil fuels.", "answer": "substitute" },
+{ "sentence": "The results remained **consistent**.", "answer": "constant" },
+{ "sentence": "The company was **established** in 1995.", "answer": "founded" },
+{ "sentence": "The results were **analyzed** in detail.", "answer": "assessed" },
+{ "sentence": "The policy was **carried out** across multiple regions.", "answer": "implemented" },
+{ "sentence": "The package was delivered by a **courier**.", "answer": "carrier" },
+{ "sentence": "The main **trap** lies in overgeneralisation.", "answer": "disadvantage" },
+{ "sentence": "The study will **investigate** the effects of pollution on marine life.", "answer": "look into" },
+{ "sentence": "Lack of funding remains a major **handicap**.", "answer": "hindrance" },
+{ "sentence": "The government sought to **increase security**.", "answer": "produce unforgeable banknotes" },
+{ "sentence": "The musical **composition** was performed live.", "answer": "scored work" },
+{ "sentence": "This ability is **innate**.", "answer": "built-in" },
+{ "sentence": "The long hours caused extreme **tiredness**.", "answer": "drowsiness" },
+{ "sentence": "The analysis helps **determine** the nature of the disease.", "answer": "diagnose" },
+{ "sentence": "Experts continue to **argue** about the issue.", "answer": "debate" },
+{ "sentence": "The city invested in modern **infrastructure**.", "answer": "municipal services" },
+{ "sentence": "The fabric has a red **tint**.", "answer": "dye" },
+{ "sentence": "The ground is extremely **wet**.", "answer": "waterlogged" },
+{ "sentence": "The findings are of great **significance**.", "answer": "importance" },
+{ "sentence": "He was **unwilling** to cooperate.", "answer": "drag his feet" },
+{ "sentence": "Poor infrastructure is a significant **obstacle**.", "answer": "stumbling block" },
+{ "sentence": "Researchers were able to **determine** the source of the error.", "answer": "pinpoint" },
+{ "sentence": "The company plans to **engage** more staff.", "answer": "recruit" },
+{ "sentence": "The method **draws on** multiple data sources.", "answer": "is based on" },
+{ "sentence": "The plant is **used as a drink**.", "answer": "produce a beverage" },
+{ "sentence": "This was the **fastest ship** of its time.", "answer": "faster than any other ship" },
+{ "sentence": "The judge was expected to be **impartial**.", "answer": "neutral" },
+{ "sentence": "The table was set with silver **cutlery**.", "answer": "knives and forks" },
+{ "sentence": "The work requires **careful** planning.", "answer": "meticulous" },
+{ "sentence": "The results were **unexpected**.", "answer": "surprising" },
+{ "sentence": "Income is calculated **per head**.", "answer": "per person" },
+{ "sentence": "The team attempted to **devise** a new solution.", "answer": "formulate" },
+{ "sentence": "Researchers aim to **investigate** the underlying causes of climate change.", "answer": "probe" },
+{ "sentence": "The material became **molten**.", "answer": "boiling" },
+{ "sentence": "The system was inefficient; **consequently**, improvements were made.", "answer": "thus" },
+{ "sentence": "Events are presented in **chronological** order.", "answer": "time order" },
+{ "sentence": "The theory aims to **transcend** traditional categories.", "answer": "go beyond" },
+{ "sentence": "The total **cost** of the project was significant.", "answer": "financial outlay" },
+{ "sentence": "The report examined a recent **aviation disaster**.", "answer": "air crash" },
+{ "sentence": "The crops depend on **synthetic fertilizer**.", "answer": "chemical fertilizer" },
+{ "sentence": "She decided to **start doing** research independently.", "answer": "have a go at" },
+{ "sentence": "There is a strong **likelihood** of success.", "answer": "probability" },
+{ "sentence": "The government attempted to **suppress** protests.", "answer": "stifle" },
+{ "sentence": "The research must remain **objective**.", "answer": "unbiased" },
+{ "sentence": "The initial **hypothesis** was merely a guess.", "answer": "speculation" },
+{ "sentence": "Participants were asked to **resist distraction**.", "answer": "ignore distraction" },
+{ "sentence": "The response was given **promptly**.", "answer": "immediately" },
+{ "sentence": "The term has a specific **meaning**.", "answer": "connotation" },
+{ "sentence": "Each **specimen** was carefully examined in the laboratory.", "answer": "individual" },
+{ "sentence": "Scientists continue to discover **new types** of bacteria.", "answer": "new sources" },
+{ "sentence": "The island’s **population** depends on fishing.", "answer": "community" },
+{ "sentence": "Travel **costs** include fares and tolls.", "answer": "charges" },
+{ "sentence": "The project required an **immense** amount of funding.", "answer": "tremendous" },
+{ "sentence": "New laws aim to **restrain** illegal activities.", "answer": "curb" },
+{ "sentence": "The issue remains a **long-term** concern.", "answer": "enduring" },
+{ "sentence": "The text **refers to** ancient traditions.", "answer": "mentions" },
+{ "sentence": "Facial expressions form part of **physiognomy**.", "answer": "gesture" },
+{ "sentence": "The data provides a useful **measure** of performance.", "answer": "indication" },
+{ "sentence": "It suddenly **occurred to** him what had happened.", "answer": "realize" },
+{ "sentence": "The author **refers to** several key theories.", "answer": "alludes to" },
+{ "sentence": "Poor policy decisions can **undermine** trust.", "answer": "weaken" },
+{ "sentence": "Pollution continues to **blight** the region.", "answer": "ruin" },
+{ "sentence": "The fetus develops **before birth**.", "answer": "in the womb" },
+{ "sentence": "The **hypothesis** was later tested.", "answer": "theory" },
+{ "sentence": "The region benefited from the **cinnamon trade**.", "answer": "commodity business" },
+{ "sentence": "The new system replaced its **predecessor**.", "answer": "former holder" },
+{ "sentence": "Valuables were **smuggled** out of the country.", "answer": "hidden" },
+{ "sentence": "The plan was approved at the **metropolitan** level.", "answer": "city-level" },
+{ "sentence": "He began to **realize** the truth.", "answer": "become aware" },
+{ "sentence": "Many elderly people suffer from chronic **ailments**.", "answer": "medical conditions" },
+{ "sentence": "Disease can **plague** entire populations.", "answer": "infect" },
+{ "sentence": "The structure remains **intact**.", "answer": "undamaged" },
+{ "sentence": "The study focuses on **demographic** changes.", "answer": "population trends" },
+{ "sentence": "Farmers rely heavily on **irrigation**.", "answer": "artificial watering" },
+{ "sentence": "The systems are **compatible**.", "answer": "well-matched" },
+{ "sentence": "The policy caused an **imbalance**.", "answer": "disproportion" },
+{ "sentence": "Teachers must **supervise** young children.", "answer": "monitor" },
+{ "sentence": "Researchers attempted to **follow** the animals.", "answer": "track" },
+{ "sentence": "Measures were taken to **allay** public fears.", "answer": "ease" },
+{ "sentence": "These species are **delicate** and easily harmed.", "answer": "at risk" },
+{ "sentence": "Participants were **reluctant** to respond.", "answer": "be loath to" },
+{ "sentence": "Predators often **track** their prey silently.", "answer": "stalk" },
+{ "sentence": "The medicine helps to **lessen** pain.", "answer": "relieve" },
+
+{ "sentence": "The hotel can accommodate various **dietary** requirements.", "answer": "what people can or cannot eat" },
+{ "sentence": "It is advisable to arrange travel **insurance** before your trip.", "answer": "take out cover" },
+{ "sentence": "The price includes light **refreshments**.", "answer": "hospitality, snacks and drinks" },
+{ "sentence": "The scholarship is based on specific **requirements**.", "answer": "conventions, needs, criteria" },
+{ "sentence": "Researchers are measuring the **salinity** of the water.", "answer": "salt levels" },
+{ "sentence": "Please take care of your personal **belongings**.", "answer": "items like a small rucksack or personal property" },
+{ "sentence": "The town has excellent **leisure** facilities.", "answer": "recreation, free time" },
+{ "sentence": "We will visit some local **attractions**.", "answer": "places of interest, tourist spots" },
+{ "sentence": "The room provides free **cosmetics**.", "answer": "shampoo, soap and toiletries" },
+{ "sentence": "The lecture covers the **topography** of the area.", "answer": "topographic, geographical features" },
+{ "sentence": "The marking is located on the **stomach** of the animal.", "answer": "underside" },
+{ "sentence": "This species is the **ancestor** of the modern elephant.", "answer": "descended from" },
+{ "sentence": "The plants died due to a long **drought**.", "answer": "water is short, water scarcity" },
+{ "sentence": "Antarctica is a frozen **continent**.", "answer": "land mass" },
+{ "sentence": "Many birds are affected by **parasites**.", "answer": "mites, be infested with" },
+{ "sentence": "The animal **disappeared** from the wild decades ago.", "answer": "saw its last... years ago" },
+{ "sentence": "There were 50 participants **in total**.", "answer": "altogether, overall" },
+{ "sentence": "You need to **cross the footbridge** to reach the exit.", "answer": "go over the footbridge" },
+{ "sentence": "The team will conduct a detailed **analysis**.", "answer": "examine the contents, evaluate" },
+{ "sentence": "We guarantee complete **confidentiality** for all volunteers.", "answer": "no names would be traceable" },
+{ "sentence": "The media **misrepresented** the actual findings.", "answer": "despite the fact that..., in fact..." },
+{ "sentence": "Participants are free to **stop participating** at any time.", "answer": "pull out" },
+{ "sentence": "The research followed a **rigorous** process.", "answer": "strict, demanding, challenging" },
+{ "sentence": "The tutors were very **supportive** during the project.", "answer": "gave me lots of advice and guidance" },
+{ "sentence": "The results have remained **consistently** high.", "answer": "always" },
+{ "sentence": "The **main purpose** of the study was clear.", "answer": "remit, role, primary goal" },
+{ "sentence": "The project was funded by **financial incentives**.", "answer": "money, grants, subsidies" },
+{ "sentence": "It was difficult to **determine** the exact location.", "answer": "identify, work out, sort out, find" },
+{ "sentence": "The company was accused of **duplicating** the design.", "answer": "copy, reproduction" },
+{ "sentence": "The early models were **inferior to** the current ones.", "answer": "not clever enough, struggle with" },
+{ "sentence": "The disease is **linked to** environmental factors.", "answer": "pinpointed as the cause of, related to" },
+{ "sentence": "They stayed in an **opulent** hotel.", "answer": "expensive, grand, luxury" },
+{ "sentence": "The new car has a **sleek** design.", "answer": "stylish, modern, contemporary" },
+{ "sentence": "The feedback from the manager was **dispiriting**.", "answer": "depressed, discouraging" },
+{ "sentence": "Taking a gap year can be **beneficial** for students.", "answer": "be of value, useful, advantageous" },
+{ "sentence": "The scale of the building was **impressive**.", "answer": "sheer volume, remarkable" },
+{ "sentence": "The roof must be **watertight**.", "answer": "retain water, leak-proof" },
+{ "sentence": "The office uses **recycled** paper.", "answer": "reclaimed, reused" },
+{ "sentence": "Most of the waste comes from **domestic** sources.", "answer": "in the house, household" },
+{ "sentence": "Bacteria can cause food **spoilage**.", "answer": "spoiled, presence of bacteria/mould" },
+{ "sentence": "The company is **consulting** with experts.", "answer": "going to, seeking advice from" },
+{ "sentence": "The government may **impose** new taxes.", "answer": "exert (pressure/influence)" },
+{ "sentence": "We need to **install** a new security system.", "answer": "put in, set up" },
+{ "sentence": "New technology will be **deployed** in the field.", "answer": "be used in, utilize" },
+{ "sentence": "The museum plans to **reconstruct** the ancient city.", "answer": "replica, rebuild" },
+{ "sentence": "The hotel is designed to **cater** for high-end guests.", "answer": "dispense, be pampered and looked after" },
+{ "sentence": "The dates for the conference have been **confirmed**.", "answer": "endorsed" },
+{ "sentence": "This sample is **representative** of the whole group.", "answer": "typical, norm, not the exception" },
+{ "sentence": "The council plans to **improve** the local library.", "answer": "redecorated, refurbish" },
+{ "sentence": "The guide will **explain** the history of the castle.", "answer": "take through" },
+{ "sentence": "Members **be entitled to** a 10% discount.", "answer": "be given, have the right to" },
+{ "sentence": "The climate may **revert to** its previous state.", "answer": "change back to" },
+{ "sentence": "The facility focuses on **water treatment**.", "answer": "recycling, enables seawater to be used" },
+{ "sentence": "The coastline is dotted with ancient **forts**.", "answer": "castles, fortifications" },
+{ "sentence": "The goods were transported via **waterways**.", "answer": "trails, rivers" },
+{ "sentence": "The children were very **energetic** today.", "answer": "with great vigor" },
+{ "sentence": "The speaker used too much **repetition**.", "answer": "kept saying the same thing over and over" },
+{ "sentence": "The students need a **clear guideline**.", "answer": "exactly what to do" },
+{ "sentence": "The survey explored common **social attitudes**.", "answer": "relationships" },
+{ "sentence": "The show was ruined by an **equipment failure**.", "answer": "spotlight stuck, shining on the wrong side" },
+{ "sentence": "Art is a way to **communicate** emotions.", "answer": "convey" },
+{ "sentence": "We need a **definitive** answer by tomorrow.", "answer": "clear" },
+{ "sentence": "Many people chose to **emigrate** during the war.", "answer": "went away" },
+{ "sentence": "The course helps with personal **organisation**.", "answer": "managing your time and prioritising" },
+{ "sentence": "The project **ought to be continued** despite the costs.", "answer": "there's a need to plough ahead with" },
+{ "sentence": "The message was intended for **the masses**.", "answer": "ordinary people, the public" },
+{ "sentence": "The ore has **high concentrations** of gold.", "answer": "rich / high concentrations" },
+{ "sentence": "The region is **badly off** in terms of natural resources.", "answer": "not rich in, poor" },
+{ "sentence": "The High Street will **be closed to traffic**.", "answer": "the banning of cars" },
+{ "sentence": "The gallery will **be expanded** next year.", "answer": "bought some adjoining land, increase spaces" },
+{ "sentence": "The museum is now under **new management**.", "answer": "become the responsibility of a national body" },
+{ "sentence": "You should submit a **draft** of your essay first.", "answer": "plan" },
+{ "sentence": "The researcher had **first-hand** experience of the event.", "answer": "you've probably seen, was recently publicised" },
+{ "sentence": "The event features many famous **performers**.", "answer": "musicians, violinist, cello player, pianist" },
+{ "sentence": "It is hard to find **accommodation** in the city center.", "answer": "anywhere to stay" },
+{ "sentence": "The restaurant was **fully booked** on Friday.", "answer": "don't have any tables free, aren't any places left" },
+{ "sentence": "We need an **immediate** response to the problem.", "answer": "straightaway" },
+{ "sentence": "Working in a warehouse is **physically demanding**.", "answer": "on your feet all day long, lifting and carrying" },
+{ "sentence": "The manager is responsible for the **timetables**.", "answer": "I decide who does what and how long they work" },
+{ "sentence": "The staff are all trained in **first aid**.", "answer": "appropriate treatment" },
+{ "sentence": "The cafe has to pay for any **breakages**.", "answer": "smash a plate or sth." },
+{ "sentence": "The shop sells **perishables**.", "answer": "food (flour, sugar, etc.)" },
+{ "sentence": "Many species will **disappear** if we don't act.", "answer": "no longer contain" },
+{ "sentence": "Most **accidents** happen in the home.", "answer": "get injured" },
+{ "sentence": "The country may **descend into** chaos.", "answer": "experience" },
+{ "sentence": "The company saw a rise in **sales** last month.", "answer": "sth. a certain company launched" },
+{ "sentence": "The marketing campaign was very **memorable**.", "answer": "plenty of consumers remembered the adverts" },
+{ "sentence": "The brand has a high market **dominance**.", "answer": "far higher, the followers achieved less than half that" },
+{ "sentence": "The bank is located **across** the road.", "answer": "opposite" },
+{ "sentence": "The event was attended by local **officials**.", "answer": "mayor and dignitaries" },
+{ "sentence": "The course is designed for **postgraduate** students.", "answer": "master" },
+{ "sentence": "Leaders need to **resolve conflicts** effectively.", "answer": "be able to help (in an argument)" },
+{ "sentence": "Living abroad helps you understand a **different culture**.", "answer": "local people and customs" },
+{ "sentence": "The questionnaire was **anonymous**.", "answer": "whether name can be traceable/linked" },
+{ "sentence": "Scientists are looking for **patterns** in the data.", "answer": "trends or regularities" },
+{ "sentence": "The speaker used many **visuals**.", "answer": "graphs, tables, charts, slides" },
+{ "sentence": "There are some **restrictions** on photography.", "answer": "permission, less" },
+{ "sentence": "The **acquisition** of language starts in infancy.", "answer": "learning" },
+{ "sentence": "Many children **be allergic to** peanuts.", "answer": "can't eat" },
+{ "sentence": "The seminar targets **young professionals**.", "answer": "graduates embarking on careers" },
+{ "sentence": "The museum shows **contemporary** art.", "answer": "part of their everyday life, present day" },
+{ "sentence": "The film was **inspired by** a true story.", "answer": "based on ideas from" },
+{ "sentence": "I was expecting **another kind of film**.", "answer": "a typical action hero movie" },
+{ "sentence": "The festival includes **a variety of art forms**.", "answer": "dance and singing and animation" },
+{ "sentence": "The documentary showed **only parts of** the city.", "answer": "with a few scenes" },
+{ "sentence": "Pollution is a major **issue** today.", "answer": "matter" },
+{ "sentence": "The treatment will help to **strengthen** the heart.", "answer": "build up" },
+{ "sentence": "The rain caused some **inconvenience** to the guests.", "answer": "lack of visibility" },
+{ "sentence": "The students must **obey** the school rules.", "answer": "make sb. follow" },
+{ "sentence": "You will choose your major **later on**.", "answer": "future, third year" },
+{ "sentence": "The student chose a **unique topic**.", "answer": "the only ones doing it, anyone else has chosen this" },
+{ "sentence": "The investigation was very **thorough**.", "answer": "a lot of details" },
+{ "sentence": "Please **summarise** the main points of the text.", "answer": "a single sentence that ties together" },
+{ "sentence": "The manual is full of **technical** terms.", "answer": "specific to the field" },
+{ "sentence": "The new policy produced **fast results**.", "answer": "a big difference in a short space of time" },
+{ "sentence": "The team did not **give up hope**.", "answer": "loss of confidence" },
+{ "sentence": "The outcome was a complete **surprise**.", "answer": "wasn't the case at all, counter-intuitive" },
+{ "sentence": "The bird has a **distinctive** call.", "answer": "be recognized by" },
+{ "sentence": "Mice are often targeted by **predators**.", "answer": "more likely to be caught and killed by" },
+{ "sentence": "Many swan species are **monogamous**.", "answer": "returning to the same partner year after year" },
+{ "sentence": "The boat will **glide** across the lake.", "answer": "go at a slow speed, glide gently" },
+{ "sentence": "The advertisement was somewhat **misleading**.", "answer": "unless you read... really carefully" },
+{ "sentence": "The results of the test were **conclusive**.", "answer": "clear finding" },
+{ "sentence": "The workshop is **voluntary**.", "answer": "I'd have thought it would have been compulsory" },
+{ "sentence": "The study involved 200 **participants**.", "answer": "targeted people" },
+{ "sentence": "The country is **moving towards** democracy.", "answer": "gradually taking over" },
+{ "sentence": "Eating in the library is **against the rules**.", "answer": "a no packed lunch policy" },
+{ "sentence": "You must **take into account** the local climate.", "answer": "allow, find the money, pay for" },
+{ "sentence": "The charity helps people to **escape isolation**.", "answer": "go out to the cinema, see friends" },
+{ "sentence": "He had to **overcome difficulties** with his speech.", "answer": "difficulty walking... doesn't let that stop her" },
+{ "sentence": "The track goes **downhill** for two miles.", "answer": "a 700-metre drop" },
+{ "sentence": "You need to **book in advance** for the tour.", "answer": "no good leaving it until the last minute" },
+{ "sentence": "The drawer contains silver **cutlery**.", "answer": "knives and forks" },
+{ "sentence": "The group was very **co-operative**.", "answer": "easier to get on with" },
+{ "sentence": "The main character is quite **introverted**.", "answer": "shy loner, the world revolves around them" },
+{ "sentence": "The children are becoming more **independent**.", "answer": "do things themselves, not take into consideration" },
+{ "sentence": "The students will **lead a campaign** for better food.", "answer": "organize petition and demonstration" },
+{ "sentence": "The artist tried to **draw attention** to poverty.", "answer": "want to shock people into doing sth" },
+{ "sentence": "He came from a family of great **wealth**.", "answer": "didn't have access to fortune" },
+{ "sentence": "The police will **block off** the road.", "answer": "close, seal off" },
+{ "sentence": "The library is a **quieter** place to study.", "answer": "less noise pollution" },
+{ "sentence": "There were several **outbreaks** of the disease.", "answer": "occurrence" },
+{ "sentence": "The old factory was **removed** last month.", "answer": "there was no longer a..." },
+{ "sentence": "The robot has a **humanoid** appearance.", "answer": "in the shape of a human" },
+{ "sentence": "The company moved to new **premises**.", "answer": "site" },
+{ "sentence": "The tool was **not being intended for** medical use.", "answer": "originally made for another purpose" },
+{ "sentence": "The students completed a **self-assessment**.", "answer": "describe and justify how successful we thought we'd been" },
+{ "sentence": "The drug will **lessen the feeling** of pain.", "answer": "reduce sense" },
+{ "sentence": "She is looking for a **promotion**.", "answer": "career ladder" },
+{ "sentence": "The **subjects** were divided into two groups.", "answer": "people (被试者)" },
+{ "sentence": "The coffee beans are **ground** in the machine.", "answer": "grind, ground up" },
+{ "sentence": "The window was broken **deliberately**.", "answer": "on purpose" },
+{ "sentence": "The **content** of the course was very interesting.", "answer": "what we're going to include" },
+];
+
+const PAGE_SIZE = 6; // 固定一页 6 题
+const FAV_KEY = "IELTS_FAV_001";
+
+let questions = [...ALL_QUESTIONS];
+let currentPage = 0;
+let selectedWord = null;
+
+/* ==================== 深色/浅色模式切换 ==================== */
+const themeBtn = document.getElementById("themeToggleBtn");
+function initTheme() {
+  const savedTheme = localStorage.getItem("IELTS_THEME") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  themeBtn.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+}
+
+themeBtn.onclick = () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("IELTS_THEME", next);
+  themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+};
+
+/* ==================== LocalStorage 交互 ==================== */
+function loadFavs(){ return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); }
+function saveFav(q){
+  const favs = loadFavs();
+  if(!favs.some(f=>f.sentence===q.sentence)){
+    favs.push(q);
+    localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+  }
+}
+function removeFav(q){
+  let favs = loadFavs().filter(f=>f.sentence!==q.sentence);
+  localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+}
+function isFav(q){ return loadFavs().some(f=>f.sentence===q.sentence); }
+
+/* ==================== 主渲染逻辑 ==================== */
+function renderPage() {
+  selectedWord = null;
+  const container = document.getElementById("quiz-container");
+  const bank = document.getElementById("wordBank");
+  container.innerHTML = "";
+  bank.innerHTML = "";
+  document.getElementById("result-toast").textContent = "";
+
+  const totalPages = Math.ceil(questions.length / PAGE_SIZE) || 1;
+  if(currentPage >= totalPages) currentPage = totalPages - 1;
+
+  const pageQs = questions.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE);
+
+  // 1. 渲染卡片 (一页6题)
+  pageQs.forEach((q, idx)=>{
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const favClass = isFav(q) ? "star-btn active" : "star-btn";
+    const html = q.sentence.replace(/\*\*(.+?)\*\*/g,
+      `<span class="target-word" data-answer="${q.answer}" data-orig="$1">$1</span>`);
+
+    card.innerHTML = `
+      <div class="question-row">
+        <div class="sentence">${html}</div>
+        <div class="${favClass}" title="收藏本题">⭐</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  // 2. 渲染词库
+  const currentAnswers = pageQs.map(q => q.answer).sort(() => Math.random() - 0.5);
+  currentAnswers.forEach(ans => createWordElement(ans));
+
+  // 3. 槽位点击逻辑
+  document.querySelectorAll(".target-word").forEach(t => {
+    t.addEventListener("click", () => {
+      // 撤销退回词库
+      if(t.dataset.filled){
+        createWordElement(t.dataset.filled);
+        delete t.dataset.filled;
+        t.textContent = t.dataset.orig;
+        return;
+      }
+      // 填入选中词
+      if(selectedWord){
+        const wordText = selectedWord.textContent;
+        t.dataset.filled = wordText;
+        t.textContent = wordText;
+        speak(wordText);
+        selectedWord.remove();
+        selectedWord = null;
+      } else {
+        speak(t.textContent);
+      }
+    });
+  });
+
+  // 4. 收藏图标逻辑
+  document.querySelectorAll(".star-btn").forEach((star, idx) => {
+    const q = pageQs[idx];
+    star.onclick = () => {
+      if(isFav(q)){
+        removeFav(q);
+        star.classList.remove("active");
+      } else {
+        saveFav(q);
+        star.classList.add("active");
+      }
+    };
+  });
+
+  document.getElementById("pageInfo").textContent = `${currentPage + 1} / ${totalPages} 页`;
+  document.getElementById("jumpInput").value = currentPage + 1;
+}
+
+function createWordElement(text) {
+  const bank = document.getElementById("wordBank");
+  const w = document.createElement("div");
+  w.className = "word";
+  w.textContent = text;
+
+  w.addEventListener("click", () => {
+    speak(text);
+    if(selectedWord === w){
+      w.classList.remove("selected");
+      selectedWord = null;
+    } else {
+      if(selectedWord) selectedWord.classList.remove("selected");
+      w.classList.add("selected");
+      selectedWord = w;
+    }
+  });
+
+  bank.appendChild(w);
+}
+
+/* ==================== 提交验证与反馈 ==================== */
+document.getElementById("submitBtn").onclick = () => {
+  let score = 0;
+  let hasCorrect = false;
+  let hasError = false;
+
+  document.querySelectorAll(".question-card").forEach((card, idx) => {
+    const target = card.querySelector(".target-word");
+    const correct = target.dataset.answer;
+    const user = target.dataset.filled;
+
+    target.classList.remove("correct", "error");
+    card.querySelectorAll(".answer-row").forEach(e => e.remove());
+
+    const row = document.createElement("div");
+    row.className = "answer-row";
+
+    if(user === correct) {
+      target.classList.add("correct");
+      triggerConfetti(target); // 粒子烟花动画
+      score++;
+      hasCorrect = true;
+    } else {
+      target.classList.add("error");
+      hasError = true;
+    }
+
+    row.innerHTML = `<span class="correct-answer">✓ ${correct}</span>` +
+                    (user !== correct && user ? `<span class="user-answer">✕ ${user}</span>` : "");
+    card.appendChild(row);
+  });
+
+  // 音效触发
+  if(hasCorrect && !hasError) {
+    sfx.playCorrect();
+  } else if(hasError) {
+    sfx.playError();
+  } else if(hasCorrect) {
+    sfx.playCorrect();
+  }
+
+  document.getElementById("result-toast").textContent =
+    `🎉 本页得分：${score} / ${document.querySelectorAll(".target-word").length}`;
+};
+
+/* ==================== 翻页与跳页逻辑 ==================== */
+document.getElementById("nextBtn").onclick = () => {
+  const totalPages = Math.ceil(questions.length / PAGE_SIZE);
+  if(currentPage + 1 < totalPages){
+    currentPage++;
+    renderPage();
+  }
+};
+
+document.getElementById("prevBtn").onclick = () => {
+  if(currentPage > 0){
+    currentPage--;
+    renderPage();
+  }
+};
+
+/* ⚡ 跳页按键 */
+document.getElementById("jumpBtn").onclick = handleJump;
+document.getElementById("jumpInput").onkeyup = (e) => {
+  if (e.key === "Enter") handleJump();
+};
+
+function handleJump() {
+  const input = document.getElementById("jumpInput");
+  let targetPage = parseInt(input.value) - 1;
+  const maxPage = Math.ceil(questions.length / PAGE_SIZE) - 1;
+
+  if (isNaN(targetPage) || targetPage < 0 || targetPage > maxPage) {
+    alert(`页码超出范围！请输入 1 到 ${maxPage + 1} 之间的数字。`);
+    return;
+  }
+  currentPage = targetPage;
+  renderPage();
+}
+
+/* ==================== 模式切换 ==================== */
+document.getElementById("favModeBtn").onclick = () => {
+  const favs = loadFavs();
+  if(!favs.length){ alert("⭐ 暂无收藏单词！"); return; }
+  questions = favs;
+  currentPage = 0;
+  document.getElementById("modeTip").textContent = "💎 收藏夹";
+  renderPage();
+};
+
+document.getElementById("allModeBtn").onclick = () => {
+  questions = [...ALL_QUESTIONS];
+  currentPage = 0;
+  document.getElementById("modeTip").textContent = "⚔️ 练习模式";
+  renderPage();
+};
+
+// 初始化
+initTheme();
+renderPage();
+</script>
+</body>
+</html>
