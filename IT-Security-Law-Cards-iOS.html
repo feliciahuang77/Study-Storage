@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>⚖️ IT Security Law 法条卡片</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ==================== 变量定义 & 全局样式 ==================== */
+:root {
+  /* 柔和淡紫色调 Light Purple Theme */
+  --bg-gradient-1: #f3f0ff;
+  --bg-gradient-2: #e8e0ff;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(186, 166, 255, 0.3);
+  --card-shadow: 0 10px 25px -5px rgba(138, 107, 255, 0.12), 0 8px 10px -6px rgba(138, 107, 255, 0.08);
+  
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-light: #f5f3ff;
+  --primary-glow: rgba(139, 92, 246, 0.35);
+  
+  --text-main: #2d264b;
+  --text-muted: #736b8e;
+  
+  --slot-bg: #ede9fe;
+  --slot-border: #c4b5fd;
+  --slot-text: #5b21b6;
+  
+  --correct-bg: #dcfce7;
+  --correct-border: #4ade80;
+  --correct-text: #15803d;
+  
+  --error-bg: #ffe4e6;
+  --error-border: #fb7185;
+  --error-text: #be123c;
+  
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --panel-border: rgba(221, 214, 254, 0.8);
+  --chip-bg: #f5f3ff;
+  --chip-border: #ddd6fe;
+  --chip-text: #4c1d95;
+  --chip-shadow: 0 4px 12px rgba(139, 92, 246, 0.08);
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+[data-theme="dark"] {
+  /* 深色模式 Dark Purple Theme */
+  --bg-gradient-1: #0f0c1b;
+  --bg-gradient-2: #1a152e;
+  --card-bg: rgba(28, 23, 48, 0.82);
+  --card-border: rgba(139, 92, 246, 0.25);
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-light: #2e264f;
+  --primary-glow: rgba(167, 139, 250, 0.4);
+  
+  --text-main: #f1f0f7;
+  --text-muted: #a39bbd;
+  
+  --slot-bg: #292042;
+  --slot-border: #6d28d9;
+  --slot-text: #ddd6fe;
+  
+  --correct-bg: #064e3b;
+  --correct-border: #10b981;
+  --correct-text: #a7f3d0;
+  
+  --error-bg: #4c0519;
+  --error-border: #f43f5e;
+  --error-text: #fecdd3;
+  
+  --panel-bg: rgba(21, 17, 36, 0.92);
+  --panel-border: rgba(139, 92, 246, 0.3);
+  --chip-bg: #271f3f;
+  --chip-border: #4c1d95;
+  --chip-text: #e9d5ff;
+  --chip-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2));
+  background-attachment: fixed;
+  color: var(--text-main);
+  margin: 0;
+  padding: 16px 12px 240px 12px;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ==================== 顶栏 Header ==================== */
+.header {
+  max-width: 680px;
+  margin: 0 auto 16px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.mode-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 30px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-toggle-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.85) rotate(15deg);
+}
+
+/* ==================== 答题卡片 Containers & Cards ==================== */
+#quiz-container {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.question-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  animation: cardEntrance 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question-card:nth-child(1) { animation-delay: 0.05s; }
+.question-card:nth-child(2) { animation-delay: 0.10s; }
+.question-card:nth-child(3) { animation-delay: 0.15s; }
+.question-card:nth-child(4) { animation-delay: 0.20s; }
+.question-card:nth-child(5) { animation-delay: 0.25s; }
+.question-card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes cardEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.question-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sentence {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-main);
+  font-weight: 500;
+  flex: 1;
+}
+
+/* 填空槽 Slot Styling */
+.target-word {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  padding: 3px 10px;
+  margin: 0 4px;
+  border-radius: var(--radius-sm);
+  background: var(--slot-bg);
+  border: 2px dashed var(--slot-border);
+  color: var(--slot-text);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.target-word:active {
+  transform: scale(0.94);
+}
+
+.target-word[data-filled] {
+  background: var(--primary-light);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  box-shadow: 0 4px 12px var(--primary-glow);
+  animation: slotFill 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slotFill {
+  0% { transform: scale(0.85); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* 验证反馈状态 */
+.target-word.correct {
+  background: var(--correct-bg) !important;
+  border-color: var(--correct-border) !important;
+  color: var(--correct-text) !important;
+  animation: correctBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes correctBounce {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.12) translateY(-4px); }
+  70% { transform: scale(0.98); }
+}
+
+.target-word.error {
+  background: var(--error-bg) !important;
+  border-color: var(--error-border) !important;
+  color: var(--error-text) !important;
+  animation: errorShake 0.4s ease-in-out;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* 收藏星号 Star Button */
+.star-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: 20px;
+  opacity: 0.3;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+  padding: 2px;
+}
+
+.star-btn:active {
+  transform: scale(0.7);
+}
+
+.star-btn.active {
+  opacity: 1;
+  transform: scale(1.15) rotate(10deg);
+  filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.5));
+}
+
+/* 答案详情行 Answer Details Row */
+.answer-row {
+  font-size: 13px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--card-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.correct-answer { color: var(--correct-border); font-weight: 700; }
+.user-answer { color: var(--error-border); font-weight: 700; text-decoration: line-through; }
+
+/* ==================== 底部固定控制面板 Bottom Shelf ==================== */
+.bottom-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border-top: 1px solid var(--panel-border);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.15);
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) 14px;
+  z-index: 100;
+  max-width: 680px;
+  margin: 0 auto;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.word-bank-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-height: 105px;
+  overflow-y: auto;
+  padding: 4px;
+  margin-bottom: 8px;
+}
+
+.word {
+  padding: 8px 14px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--chip-text);
+  cursor: pointer;
+  box-shadow: var(--chip-shadow);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.word:active {
+  transform: scale(0.92);
+}
+
+.word.selected {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px var(--primary-glow);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* 控制按钮与跳页 Action Bar */
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--card-border);
+}
+
+.btn-group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+button.btn {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--chip-bg);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid var(--card-border);
+}
+
+button.btn:active {
+  transform: scale(0.92);
+  opacity: 0.9;
+}
+
+button.btn-primary {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 12px var(--primary-glow);
+  flex: 1;
+}
+
+/* ⚡ 跳页专区 Jump Input Group */
+.jump-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jump-input {
+  width: 42px;
+  height: 38px;
+  border: 1px solid var(--card-border);
+  background: var(--chip-bg);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+
+#result-toast {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+  min-height: 18px;
+  margin-bottom: 4px;
+}
+
+/* ==================== 动效 & 粒子 Particles ==================== */
+.confetti-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  animation: popAndFall 0.8s ease-out forwards;
+}
+
+@keyframes popAndFall {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+}
+
+/* ==================== ITL 卡片新增样式 ==================== */
+:root { --gold: #f59e0b; }
+* { user-select: auto; }
+button, .word, .chip, .star-btn, .target-word { user-select: none; }
+body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+
+.header-actions { display: flex; gap: 8px; }
+
+/* 课次筛选与模式切换 */
+.filter-bar {
+  max-width: 680px;
+  margin: 0 auto 14px auto;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 4px 6px;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--chip-text);
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.chip:active { transform: scale(0.92); }
+.chip.active {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+.chip .n { opacity: 0.7; font-weight: 600; margin-left: 3px; }
+
+.mode-switch {
+  max-width: 680px;
+  margin: 0 auto 14px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--chip-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+.mode-switch button {
+  border: none;
+  background: transparent;
+  padding: 9px 0;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.mode-switch button.on {
+  background: var(--card-bg);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* 卡片元信息 */
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.lec-tag {
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--card-border);
+}
+.prio { color: var(--gold); letter-spacing: 1px; }
+.wrong-tag { color: var(--error-border); }
+
+.target-word.blank { color: var(--text-muted); font-weight: 600; }
+.target-word.revealed {
+  background: var(--correct-bg) !important;
+  border: 2px solid var(--correct-border) !important;
+  color: var(--correct-text) !important;
+}
+
+/* 解析 */
+.note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-main);
+  animation: fadeIn 0.3s ease;
+}
+.note b { color: var(--primary); }
+
+/* 翻卡模式 */
+.question-card.flip { cursor: pointer; }
+.flip-hint { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.judge {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.judge button {
+  flex: 1;
+  padding: 9px 0;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--card-border);
+  background: var(--chip-bg);
+  color: var(--text-main);
+}
+.judge .know.on { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+.judge .dunno.on { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+
+.empty {
+  text-align: center;
+  padding: 50px 16px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.empty .big { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+
+/* 底部面板在翻卡模式下隐藏词库 */
+body.mode-flip .word-bank { display: none; }
+body.mode-flip #submitBtn { display: none; }
+#flipAllBtn { display: none; flex: 1; }
+body.mode-flip #flipAllBtn { display: inline-flex; }
+
+/* 轻提示，代替 alert() */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(16px + env(safe-area-inset-top));
+  transform: translateX(-50%) translateY(-120%);
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--card-shadow);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: calc(100vw - 32px);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+button.btn { white-space: nowrap; }
+button.btn-primary { min-width: 64px; }
+body.mode-flip #result-toast { display: none; }
+@media (max-width: 400px) {
+  .action-bar { gap: 4px; }
+  button.btn { padding: 10px 9px; }
+  .jump-input { width: 38px; }
+}
+@media (max-width: 360px) {
+  button.btn { padding: 9px 7px; }
+  .jump-input { width: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .question-card { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 顶栏与主题切换 -->
+<div class="header">
+  <div class="brand">
+    <h1>⚖️ ITL Master</h1>
+    <div class="mode-badge" id="modeTip">⚔️ 练习模式</div>
+  </div>
+  <div class="header-actions">
+    <button class="theme-toggle-btn" id="shuffleBtn" title="打乱顺序 / 恢复课次顺序">🔀</button>
+    <button class="theme-toggle-btn" id="themeToggleBtn" title="切换深色/浅色模式">🌙</button>
+  </div>
+</div>
+
+<!-- 课次筛选 -->
+<div class="filter-bar" id="filterBar"></div>
+
+<!-- 填空 / 翻卡 -->
+<div class="mode-switch">
+  <button id="fillModeBtn" class="on">🎯 选条文填空</button>
+  <button id="flipModeBtn">🃏 翻卡自测</button>
+</div>
+
+<!-- 卡片容器（一页 6 张） -->
+<div id="quiz-container"></div>
+
+<!-- 📱 底部吸底控制区 -->
+<div class="bottom-panel">
+  <div class="word-bank-header">
+    <span id="bankTip">💡 先点条文，再点空格</span>
+    <span id="pageInfo">1 / 1 页</span>
+  </div>
+
+  <div class="word-bank" id="wordBank"></div>
+  <div id="result-toast"></div>
+
+  <div class="action-bar">
+    <div class="btn-group">
+      <button id="prevBtn" class="btn" title="上一页">◀</button>
+      <button id="nextBtn" class="btn" title="下一页">▶</button>
+    </div>
+
+    <div class="jump-box">
+      <input id="jumpInput" class="jump-input" type="number" min="1" placeholder="页">
+      <button id="jumpBtn" class="btn" title="跳转">Go</button>
+    </div>
+
+    <button id="submitBtn" class="btn btn-primary">🎯 提交</button>
+    <button id="flipAllBtn" class="btn btn-primary">👀 全翻</button>
+
+    <div class="btn-group">
+      <button id="wrongModeBtn" class="btn" title="错题本">❌</button>
+      <button id="favModeBtn" class="btn" title="收藏夹">⭐</button>
+      <button id="allModeBtn" class="btn" title="返回全部">🏠</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================== 音效 Audio Engine (Web Audio API) ==================== */
+class SoundFx {
+  constructor() { this.ctx = null; }
+  init() {
+    if (!this.ctx) {
+      try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    }
+  }
+  playCorrect() {
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const osc1 = this.ctx.createOscillator();
+    const osc2 = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc1.type = 'sine'; osc2.type = 'sine';
+    osc1.frequency.setValueAtTime(1046.50, now);
+    osc2.frequency.setValueAtTime(1567.98, now + 0.08);
+    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    osc1.connect(gain); osc2.connect(gain); gain.connect(this.ctx.destination);
+    osc1.start(now); osc1.stop(now + 0.1);
+    osc2.start(now + 0.08); osc2.stop(now + 0.35);
+  }
+  playError() {
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(160, now);
+    osc.frequency.exponentialRampToValueAtTime(90, now + 0.2);
+    gain.gain.setValueAtTime(0.2, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+    osc.connect(gain); gain.connect(this.ctx.destination);
+    osc.start(now); osc.stop(now + 0.25);
+  }
+}
+const sfx = new SoundFx();
+
+/* ==================== 粒子烟花 Confetti ==================== */
+function triggerConfetti(targetElem) {
+  const rect = targetElem.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  const colors = ['#a78bfa', '#7c3aed', '#34d399', '#f472b6', '#fbbf24'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-particle';
+    p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    p.style.left = `${centerX}px`;
+    p.style.top = `${centerY}px`;
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 35 + Math.random() * 45;
+    p.style.setProperty('--dx', `${Math.cos(angle) * speed}px`);
+    p.style.setProperty('--dy', `${Math.sin(angle) * speed}px`);
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 800);
+  }
+}
+
+/* ==================== 题库数据 ====================
+   每张卡片：[课次, 优先级(3=必背 2=重要 1=了解), "题面（**答案** 是要填的条文）", "解析"]
+   想加卡片：照格式往对应课次下面加一行即可。
+   引用规则（老师）：每次都写法律缩写，写到最细，例如 Art. 83 (4) a) GDPR。 */
+const ALL_CARDS = [
+/* ========= V01 课程导论 ========= */
+["V01", 3, "考试引用条文时漏写法律缩写（如只写「Art. 5」），每处扣 **0.25 分**。", "不留 3 cm 页边距扣 1 分。老师的比喻：只说「5 号房间」不够，要说「科特布斯主校区 HS1 楼 5 号房间」。"],
+["V01", 3, "答卷不留 3 cm 页边距，扣 **1 分**。", "另一个常见扣分点：引用不写法律缩写，每处 −0.25。"],
+["V01", 2, "组合引用写作「Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR」，i.c.w. 对应的德语缩写是 **i.V.m.**。", "i.c.w. = in connection with = in Verbindung mit。"],
+["V01", 2, "§ 22 Abs. 2 BDSG 也可以写成 **§ 22 (2) BDSG**。", "三种写法都对：§ 22 Abs. 2 BDSG = § 22 (2) BDSG = § 22 II BDSG。德国法用 §，EU 法用 Art.。"],
+["V01", 1, "德国 IT 安全只有一个监管机构：**BSI**。", "数据保护则有 16 个州 + 1 个联邦监管机构；EU 层面对应 ENISA（网络安全）和 EDPB（数据保护）。"],
+["V01", 1, "在德国，宪法法院是 **BVerfG**。", "BGH = 民刑事最高法院，BVerwG = 行政法院；EU 层面是 EuGH / ECJ。"],
+
+/* ========= V02 数据保护基础 ========= */
+["V02", 3, "规定数据保护基本权利（protection + access + rectification + 独立监管）的是 **Art. 8 Charter**。", "老师当场示范评分：只答「Art. 8 Charter + protection」得 1.5/2 分；满分要写三项权利：① protection ② access ③ rectification。"],
+["V02", 2, "医生、律师泄露客户托付的秘密会受刑罚：**§ 203 StGB**。", "Violation of private secrets。课堂例子：枪伤的银行抢劫犯也要能放心看医生。"],
+["V02", 2, "商业秘密的要件之一是 reasonable secrecy measures：**§ 2 No. 1 b) GeschGehG**。", "没有合理的保密措施（= IT 安全）就不算商业秘密。课堂例子：疫苗研发数据。"],
+["V02", 1, "EDPB（European Data Protection Board）的设立条文是 **Art. 68 GDPR**。", "由 27 国监管机构组成，前身是 Art. 29 Working Party；它的意见不是法律。"],
+["V02", 2, "数据主体因违规遭受 material or non-material damage，可以要求赔偿：**Art. 82 (1) GDPR**。", "三个「攻击方向」之一（数据主体 → 民事法院）。注意 Art. 82 是损害赔偿，不是惩罚性赔偿。"],
+["V02", 1, "数据主体向监管机构投诉（right to lodge a complaint）：**Art. 77 (1) GDPR**。", "三个攻击方向之二：公众 / 媒体 → 监管机构。"],
+["V02", 2, "监管机构的 investigative、corrective、advisory powers 规定在 **Art. 58 GDPR**。", "Chapter VI 老师只讲 Art. 58。(2) f) 可以禁止处理，(2) i) 可以罚款。"],
+["V02", 2, "监管机构可以下令限制甚至禁止处理（ban on processing）：**Art. 58 (2) f) GDPR**。", "corrective powers 的一种。"],
+["V02", 3, "违反 Art. 32 GDPR → 最高 1000 万欧元或全球年营业额 2%：**Art. 83 (4) a) GDPR**。", "(4) a) 覆盖 Art. 8, 11, 25–39, 42, 43 的义务。老师模板：Fine: Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR。"],
+["V02", 3, "违反 Art. 5、6、7、9 GDPR → 最高 2000 万欧元或 4%：**Art. 83 (5) a) GDPR**。", "basic principles for processing, including conditions for consent。"],
+["V02", 2, "罚款必须 effective, proportionate and dissuasive：**Art. 83 (1) GDPR**。", ""],
+["V02", 2, "竞争对手可以用不正当竞争法起诉 GDPR 违规（Lindenapotheke, C-21/23）：**§ 3 UWG**。", "三个攻击方向之三：竞争对手。无视数据保护 = 不正当竞争优势。"],
+["V02", 2, "GDPR 的两个目的（保护自然人 + 个人数据自由流动）：**Art. 1 GDPR**。", "GDPR 只保护 natural person，不保护公司（legal person）。"],
+["V02", 2, "公司的营业额、员工数、注册资本属于 legal person 的数据，**不受 GDPR 保护**。", "老师吐槽：legal person ≠「懂法律的人」，而是 juristische Person。员工、CEO 的名字仍受保护。"],
+["V02", 3, "X 光 / MRI 的 DICOM 服务器公开在网上，核心条文是 **Art. 32 GDPR**。", "= security of processing（缺少 TOM）。后果：Art. 83 (4) a) GDPR。老师原话：不要写 HIPAA（美国法）。"],
+["V02", 2, "GDPR 是 **Regulation**，像本国法一样直接适用于所有成员国。", "Directive 只给方向，要 27 国各自转化 → 27 套法律。"],
+["V02", 2, "NIS2 (EU) 2022/2555 是 **Directive**，德国通过 BSIG 转化。", "GDPR = Regulation（直接适用）；NIS2 = Directive（需要转化）。"],
+
+/* ========= V03 适用范围、定义、原则 ========= */
+["V03", 3, "GDPR 适用于自动化处理，或属于 filing system 的非自动化处理：**Art. 2 (1) GDPR**。", "material scope。案例题第一步就是检查适用范围。"],
+["V03", 3, "纯个人或家庭活动不适用 GDPR（household exemption）：**Art. 2 (2) c) GDPR**。", "课堂例子：Meta AI 眼镜；BGH I ZR 256/25（转发聊天记录给雇主）；I ZR 289/25（偷拍母亲交给警方）。"],
+["V03", 2, "数据保护应当 technologically neutral，纸质文件也可能适用：**Recital 15 GDPR**。", "Recital 不是法律依据，要和 Art. 2 一起引用。"],
+["V03", 2, "门铃名牌通常不适用 GDPR，因为它既不是自动化处理，也不属于 **filing system**。", "Art. 2 (1) + Art. 4 (6) GDPR。课件只给了问题，这是德国监管机构的普遍看法。"],
+["V03", 2, "Amazon 在卢森堡有机构，适用 GDPR：**Art. 3 (1) GDPR**。", "establishment principle，不论处理发生在哪里。"],
+["V03", 2, "Alibaba 从中国向 EU 消费者卖货，适用 GDPR：**Art. 3 (2) a) GDPR**。", "offering of goods or services（market location principle）。"],
+["V03", 2, "Google Analytics 监控 EU 境内用户的行为，适用 GDPR：**Art. 3 (2) b) GDPR**。", "monitoring of their behaviour。"],
+["V03", 3, "personal data = any information relating to an identified or identifiable natural person：**Art. 4 (1) GDPR**。", "课堂例子：办公室温度、车辆识别号 FIN 也可能成为个人数据。"],
+["V03", 3, "processing = collection, recording, storage, use, disclosure, erasure…：**Art. 4 (2) GDPR**。", "老师：processing = life cycle。"],
+["V03", 2, "filing system = any structured set of personal data accessible according to specific criteria：**Art. 4 (6) GDPR**。", "纸质的也可以。"],
+["V03", 2, "controller = determines the purposes and means of the processing：**Art. 4 (7) GDPR**。", "jointly → joint controllers, Art. 26 GDPR。"],
+["V03", 2, "processor = processes personal data on behalf of the controller：**Art. 4 (8) GDPR**。", "→ Art. 28 GDPR。"],
+["V03", 2, "consent = freely given, specific, informed and unambiguous：**Art. 4 (11) GDPR**。", "条件 → Art. 7 GDPR。"],
+["V03", 3, "personal data breach = breach of security leading to destruction, loss, alteration, unauthorised disclosure or access：**Art. 4 (12) GDPR**。", "是 Art. 33 / 34 报告义务的前提。"],
+["V03", 1, "data concerning health 的定义：**Art. 4 (15) GDPR**。", "→ 特殊类别 Art. 9 GDPR。"],
+["V03", 2, "lawfulness, fairness and transparency：**Art. 5 (1) a) GDPR**。", ""],
+["V03", 2, "purpose limitation（specified, explicit and legitimate purposes）：**Art. 5 (1) b) GDPR**。", "旧法 Trennungsgebot（不同目的分开处理）对应这一条。"],
+["V03", 2, "data minimisation（limited to what is necessary）：**Art. 5 (1) c) GDPR**。", ""],
+["V03", 1, "accuracy（accurate and kept up to date）：**Art. 5 (1) d) GDPR**。", ""],
+["V03", 2, "storage limitation（no longer than is necessary）：**Art. 5 (1) e) GDPR**。", ""],
+["V03", 3, "integrity and confidentiality（appropriate security … technical or organisational measures）：**Art. 5 (1) f) GDPR**。", "IT 安全在 GDPR 中的入口，链接到 Art. 32、24、25。违反走 Art. 83 (5) a)。"],
+["V03", 3, "accountability（responsible for, and be able to demonstrate compliance）：**Art. 5 (2) GDPR**。", "课件大写：DOCUMENTATION!"],
+["V03", 2, "两个以上控制者共同决定目的和手段 = joint controllers：**Art. 26 (1) GDPR**。", ""],
+["V03", 2, "直接从数据主体收集数据时必须告知身份、目的、法律依据：**Art. 13 GDPR**。", "课堂例子：视频监控告示牌。「3 pillars」里的「对外告知」。"],
+["V03", 2, "违反 Art. 13 告知义务的罚款档位：**Art. 83 (5) b) GDPR**。", "data subjects' rights pursuant to Articles 12 to 22。"],
+["V03", 2, "Art. 6 GDPR 的基本原则是 prohibition with reservation of permission，德语 **Verbot mit Erlaubnisvorbehalt**。", "处理原则上禁止，除非满足 Art. 6 (1) a)–f) 之一。"],
+
+/* ========= V04 合法性、敏感数据、Cookies ========= */
+["V04", 3, "合法性依据：数据主体同意：**Art. 6 (1) a) GDPR**。", "老师的实务顺序排第 4（最后）：consent 是「romantic idea」，可随时撤回。"],
+["V04", 3, "合法性依据：履行合同或签约前措施所必需：**Art. 6 (1) b) GDPR**。", "实务顺序第 2。"],
+["V04", 3, "合法性依据：履行法定义务（legal obligation）所必需，老师说要最先查：**Art. 6 (1) c) GDPR**。", "实务顺序：c) = 1、b) = 2、f) = 3、a) = 4。"],
+["V04", 1, "合法性依据：保护 vital interests：**Art. 6 (1) d) GDPR**。", ""],
+["V04", 1, "合法性依据：public interest 或 official authority：**Art. 6 (1) e) GDPR**。", ""],
+["V04", 3, "合法性依据：legitimate interests（要做利益权衡，儿童特别保护）：**Art. 6 (1) f) GDPR**。", "实务顺序第 3。标准写法示例：Art. 6 (1) f GDPR = Art. 6 I f GDPR。"],
+["V04", 3, "公司为防御攻击存储日志和 IP 地址是否合法？**Art. 6 (1) f) GDPR i.c.w. Recital 49**。", "Recital 49：network and information security 构成 legitimate interest。Recital 不能单独引用。"],
+["V04", 2, "利益权衡看数据主体能否 reasonably expect 这种处理：**Recital 47 GDPR**。", "课件写：See Recital 49 for IT Security。"],
+["V04", 2, "控制者必须能证明数据主体已同意（举证责任）：**Art. 7 (1) GDPR**。", "这就是同意不可靠的原因之一。"],
+["V04", 2, "同意可以随时撤回，撤回要和给予一样容易：**Art. 7 (3) GDPR**。", ""],
+["V04", 1, "儿童同意的年龄门槛（16 岁）：**Art. 8 (1) GDPR**。", ""],
+["V04", 3, "种族、政治观点、宗教、工会、基因、生物识别、健康、性取向数据原则上禁止处理：**Art. 9 (1) GDPR**。", "每一类都对应纳粹时期的迫害（pptx「From Persecution to Art. 9 GDPR」）。"],
+["V04", 3, "处理特殊类别数据的例外：explicit consent：**Art. 9 (2) a) GDPR**。", "课上还讲了 (2) h)：preventive or occupational medicine。"],
+["V04", 1, "处理特殊类别数据的例外：preventive or occupational medicine：**Art. 9 (2) h) GDPR**。", ""],
+["V04", 1, "禁止因年龄歧视（而 Art. 9 GDPR 没有「年龄」）：**§ 1 AGG**。", "反过来：AGG 没有「政治观点」「健康」。"],
+["V04", 1, "No person shall be favoured or disfavoured because of sex, race, faith, political opinions…：**Art. 3 (3) GG**。", "老师写「Compare with」Art. 9 GDPR。"],
+["V04", 3, "处理健康数据时必须采取哪些保护措施（列出 10 类）？**§ 22 (2) BDSG**。", "和 Art. 32 GDPR 高度重叠，是 IT 人员最应该会的德国条文。"],
+["V04", 2, "措施：事后能查明谁输入、修改、删除了数据（logging）：**§ 22 (2) S. 2 No. 2 BDSG**。", "No. 3 培训、No. 5 访问限制、No. 6 化名、No. 7 加密、No. 9 定期测试。"],
+["V04", 1, "员工数据处理（employment-related purposes）：**§ 26 BDSG**。", "C-34/21 后效力有争议，实务常直接引 Art. 6 (1) b) GDPR。"],
+["V04", 3, "在终端设备上存储或读取信息（Cookies）原则上需要同意：**§ 25 (1) TDDDG**。", "课件标「Rule – norm!」。不只管个人数据，任何信息都算。"],
+["V04", 3, "购物车、语言选择 Cookie 属于 strictly necessary，无需同意：**§ 25 (2) No. 2 TDDDG**。", "课件标「exception」。"],
+["V04", 2, "EuGH **Planet49** 判决（C-673/17）：预先勾选的复选框不是有效同意。", "§ 25 (1) TDDDG。"],
+["V04", 2, "西班牙 **Vueling** 案（3 万欧元）：Cookie Banner 写「continue browsing」不等于同意。", "§ 25 (1) TDDDG = consent for cookies。"],
+
+/* ========= V05 泄露案例、数据主体权利 ========= */
+["V05", 3, "Knuddels.de 明文存储 180 万个密码（2 万欧元），缺的措施是 **Art. 32 (1) a) GDPR**。", "encryption。后果 Art. 83 (4) a) GDPR。德国第一笔 GDPR 罚款。"],
+["V05", 2, "Knuddels 罚款很低，因为公司广泛配合监管机构：**Art. 83 (2) f) GDPR**。", "degree of cooperation。同时主动报告（(2) h)）、迅速改进（(2) c)）。"],
+["V05", 2, "罚款时考虑违规如何被知晓、控制者是否主动报告：**Art. 83 (2) h) GDPR**。", ""],
+["V05", 3, "葡萄牙医院约 1000 个医生账户但只有 296 名医生，缺少权限方案：**Art. 32 (1) b) GDPR**。", "confidentiality / access control（authorisation concept），40 万欧元。"],
+["V05", 3, "西班牙电信把一位客户的账单发给另一位客户，罚款档位是 **Art. 83 (5) a) GDPR**。", "违反 Art. 5 (1) f) GDPR（integrity and confidentiality）。"],
+["V05", 1, "回应数据主体请求的期限：without undue delay，最迟一个月：**Art. 12 (3) GDPR**。", ""],
+["V05", 2, "数据不是从数据主体那里获得时的告知义务：**Art. 14 GDPR**。", "Art. 13 = 直接收集时。"],
+["V05", 2, "数据主体有权确认数据是否被处理并获得副本（copy）：**Art. 15 GDPR**。", "Art. 8 (2) Charter right of access 的具体化。"],
+["V05", 2, "right to erasure（right to be forgotten）：**Art. 17 GDPR**。", "例：被偷拍的母亲要求删除录像；Delivery Hero 不删前客户账户。"],
+["V05", 1, "数据准确性有争议时可以要求 restriction of processing：**Art. 18 GDPR**。", ""],
+["V05", 1, "以 structured, commonly used and machine-readable format 获得数据：**Art. 20 GDPR**。", "data portability。"],
+["V05", 2, "不受仅基于自动化处理（含 profiling）的决定约束：**Art. 22 GDPR**。", "和 AI、信用评分（SCHUFA C-634/21）有关。"],
+["V05", 2, "旧 BDSG 附件的 Zutrittskontrolle 对应英文 **physical access control**。", "进不了大楼 / 机房。三道防线：Zutritt → Zugang → Zugriff。"],
+["V05", 2, "旧 BDSG 附件的 Zugangskontrolle 对应英文 **system access control**。", "进了楼也登录不了电脑。"],
+["V05", 2, "旧 BDSG 附件的 Zugriffskontrolle 对应英文 **data access control**。", "登录后打开具体数据还要权限（need to know）。"],
+["V05", 1, "旧 BDSG 附件的 Eingabekontrolle（谁输入、修改、删除）对应英文 **input control**。", "→ Art. 32 (1) b) integrity；§ 22 (2) Nr. 2 BDSG。"],
+["V05", 1, "旧 BDSG 附件的 Weitergabekontrolle（传输加密）对应英文 **transfer control**。", "→ Art. 32 (1) a) encryption。"],
+
+/* ========= V06 控制者与处理者 ========= */
+["V06", 3, "控制者要实施 TOM，并能证明处理合规（ensure and be able to demonstrate）：**Art. 24 (1) GDPR**。", "IT 安全 4 条法律要求之一；是 Art. 5 (2) accountability 的具体化。"],
+["V06", 3, "data protection by design：**Art. 25 (1) GDPR**。", "在确定处理手段时和处理过程中都要用 TOM（如 pseudonymisation）落实原则。"],
+["V06", 3, "data protection by default（默认只处理必要数据）：**Art. 25 (2) GDPR**。", "4 个维度：amount、extent of processing、period of storage、accessibility。"],
+["V06", 3, "只能使用能提供 sufficient guarantees 的处理者：**Art. 28 (1) GDPR**。", "老师：服务商说「Art. 32？不知道」就该考虑换一家。"],
+["V06", 2, "处理者使用分包商须事先获得控制者的书面授权：**Art. 28 (2) GDPR**。", ""],
+["V06", 3, "受托处理必须有合同（subject-matter、duration、nature、purpose、data types…）：**Art. 28 (3) GDPR**。", "= DPA / AVV。"],
+["V06", 2, "合同条款：处理者只按控制者的 documented instructions 处理：**Art. 28 (3) a) GDPR**。", "指示权。"],
+["V06", 2, "合同条款：处理者采取 Art. 32 要求的全部措施：**Art. 28 (3) c) GDPR**。", "→ Appendix TOM。TOM 附件只写「数据已加密」不够具体。"],
+["V06", 2, "合同条款：服务结束后删除或返还全部个人数据：**Art. 28 (3) g) GDPR**。", ""],
+["V06", 2, "合同条款：控制者的审计和检查权（audits, including inspections）：**Art. 28 (3) h) GDPR**。", ""],
+["V06", 2, "受托处理合同须为书面，电子形式也可以：**Art. 28 (9) GDPR**。", ""],
+["V06", 2, "合同结构：Annex / Addendum 是 Art. 28 GDPR 的 **DPA（AVV）**，由 DPO 负责。", "Main Agreement → Annex = DPA → Appendix = TOM（IT Security Officer 负责）。"],
+["V06", 2, "合同结构：Appendix 是 Art. 32 GDPR 的 **TOM**，由 IT Security Officer 负责。", ""],
+["V06", 2, "处理者及其下属人员只能按控制者指示处理数据：**Art. 29 GDPR**。", "与 Art. 32 (4) 一起：员工签保密声明（DSK Kurzpapier Nr. 19）。"],
+["V06", 2, "控制者必须保存 records of processing activities（RoPA / VVT）：**Art. 30 (1) GDPR**。", "(1) g)：要写 TOM 的概述 → 连接 Art. 32。"],
+["V06", 1, "员工少于 250 人时 RoPA 义务的例外（但很窄）：**Art. 30 (5) GDPR**。", ""],
+["V06", 3, "Art. 32 (2) 的风险之一 destruction / loss 对应 CIA 中的 **availability**。", "Shared Notes：两大风险 = destruction（availability）和 disclosure（confidentiality）。"],
+["V06", 3, "Art. 32 (2) 的风险之一 unauthorised disclosure / access 对应 CIA 中的 **confidentiality**。", ""],
+["V06", 3, "数据泄露后最迟 72 小时内向监管机构报告：**Art. 33 (1) GDPR**。", "72 hours 是最常考的数字；超时要说明理由。"],
+["V06", 2, "处理者发现泄露后要 without undue delay 通知控制者：**Art. 33 (2) GDPR**。", "也是 Art. 28 合同条款。"],
+["V06", 1, "控制者必须记录所有数据泄露：**Art. 33 (5) GDPR**。", ""],
+["V06", 2, "泄露可能导致 high risk 时要通知数据主体：**Art. 34 (1) GDPR**。", "Art. 33 = 向监管机构；Art. 34 = 向数据主体。"],
+["V06", 2, "数据已加密（unintelligible）时无需通知数据主体：**Art. 34 (3) a) GDPR**。", "对比 Knuddels 明文存储。"],
+["V06", 2, "可能产生 high risk（尤其新技术）时要做 DPIA：**Art. 35 (1) GDPR**。", "老师：DPIA 不是「要求 IT 安全」的条文，而是自我检查。"],
+["V06", 2, "DPO 执行任务时不受指示、不能因履职被解雇：**Art. 38 (3) GDPR**。", "独立性。"],
+["V06", 2, "DPO 的任务：inform and advise、monitor compliance：**Art. 39 (1) GDPR**。", ""],
+["V06", 2, "德国：通常至少 20 人经常从事自动化处理时必须任命 DPO：**§ 38 (1) BDSG**。", "比 GDPR Art. 37 的门槛低。"],
+
+/* ========= V07 Art. 32 处理安全 ========= */
+["V07", 3, "要求实施 IT 安全（TOM）的条文只有 4 条：**Art. 5 (1) f), 24, 25, 32 GDPR**。", "老师最爱考！不是 33 / 34 / 35 / 82 / 83（那些是后果或自查）。"],
+["V07", 3, "Art. 32 (1) a)–d) 用「including inter alia as appropriate」引出，所以这四项只是 **举例**，不是穷尽清单。", "不必四个都做，做了四个也不一定够。先风险评估再选 TOM，像裁缝量身定做。"],
+["V07", 3, "旧 TOM 文件常缺、被老师称为「新义务」的定期测试评估（PDCA）：**Art. 32 (1) d) GDPR**。", "a process for regularly testing, assessing and evaluating the effectiveness。"],
+["V07", 2, "物理或技术事故后能及时恢复数据（备份、应急方案）：**Art. 32 (1) c) GDPR**。", "restore the availability and access … in a timely manner。"],
+["V07", 2, "UPS、发电机、两条不同网络线路，保障的是 Art. 32 (1) b) 中的 **availability**。", "勒索软件把数据加密 = 可用性受损。"],
+["V07", 2, "公司说「我们有 ISO 认证」，这只能作为证明合规的一个因素：**Art. 32 (3) GDPR**。", "code of conduct（Art. 40）/ certification（Art. 42）= nice to have，不能代替 TOM 文件。"],
+["V07", 2, "员工只能按控制者指示处理（confidentiality declaration）：**Art. 32 (4) GDPR**。", ""],
+["V07", 3, "风险应基于 objective assessment 判断是 risk 还是 high risk：**Recital 76**。", "引用时和条文一起写：Art. 32 (1) GDPR i.c.w. Recital 76。"],
+["V07", 2, "风险例子：discrimination, identity theft, financial loss, damage to reputation：**Recital 75**。", "解释 Art. 32 中的 rights and freedoms of natural persons。"],
+["V07", 2, "TOM 与 internal policies 要满足 by design / by default：**Recital 78**。", ""],
+["V07", 3, "Art. 32 对应的 Recital：evaluate the risks and implement measures to mitigate them, such as encryption：**Recital 83**。", "德语版 Eindämmung（遏制）。"],
+["V07", 3, "问「去哪里找 state of the art」，答 Art. 32 是错的，老师说你们要记住的是 **BSI IT-Grundschutz**。", "还有 ENISA、CNIL、ISO/IEC 27001、行业标准（医院 B3S 等）。"],
+["V07", 2, "欧盟网络安全机构、出版 Handbook on Security of Personal Data Processing：**ENISA**。", ""],
+["V07", 2, "TOM 落实程度是罚款的量罚因素（不是要求 IT 安全的条文）：**Art. 83 (2) d) GDPR**。", "degree of responsibility … pursuant to Articles 25 and 32。"],
+["V07", 2, "病历、特殊类别数据用碎纸机至少 **P-5** 级（DIN 66399）。", "普通个人数据至少 P-3，工资单 P-4。碎纸机本身就是 TOM（数据销毁）。"],
+["V07", 1, "含个人数据的普通资料，碎纸机至少 **P-3** 级。", ""],
+["V07", 2, "德国旧法的 TOM 条文（附件 8 项控制）：**§ 9 BDSG a.F.**。", "旧法 S. 2：措施的成本要和保护目的成比例。很多 TOM 文件还按旧结构写。"],
+["V07", 3, "Art. 28 控制者–处理者的 EU 标准合同条款是 **2021/915**，TOM 附件是 Annex III。", "别和第三国传输的 SCC 2021/914（Art. 46）混淆。"],
+["V07", 3, "SCC Annex III 要求 TOM 必须 **concretely, not generic** 地描述。", "只写「数据已加密」不够，要写方法、软件和版本。"],
+["V07", 2, "Scoring（信用评分）的新规定，自 2026.11.20 起替代旧 § 31：**§ 37a BDSG**。", "起因 EuGH C-634/21（SCHUFA）：评分可以是 Art. 22 GDPR 的自动化决定。Art. 9 数据不得用于评分。"],
+["V07", 2, "奥地利邮政推算并出售客户的政党倾向，核心条文是 **Art. 9 (1) GDPR**。", "political opinions = special categories。后果 Art. 83 (5) a)。"],
+["V07", 2, "Delivery Hero 不删除前客户账户还发垃圾邮件，核心条文是 **Art. 17 GDPR**。", "right to erasure。后果 Art. 83 (5) b)。"],
+["V07", 2, "群发邮件用 To / CC 而不是 BCC，违反 **Art. 5 (1) f) GDPR**。", "integrity and confidentiality → Art. 83 (5) a)。"],
+["V07", 1, "Art. 32 (1) d) 定期测试评估可以用 **PDCA** 循环来做。", "Plan – Do – Check – Act。"],
+];
+
+const LECTURES = [
+  ["V01", "V01 导论"], ["V02", "V02 基础"], ["V03", "V03 范围·定义"], ["V04", "V04 合法性·Cookie"],
+  ["V05", "V05 案例·权利"], ["V06", "V06 控制者·处理者"], ["V07", "V07 Art. 32"]
+];
+
+const PAGE_SIZE = 6; // 固定一页 6 张
+const KEY = { fav: "ITL_FAV_001", wrong: "ITL_WRONG_001", theme: "ITL_THEME", lec: "ITL_LEC", mode: "ITL_MODE" };
+
+/* ==================== 数据整理 ==================== */
+const CARDS = ALL_CARDS.map(([lec, prio, text, note]) => {
+  const m = text.match(/\*\*(.+?)\*\*/);
+  return { id: text, lec, prio, text, note, answer: m ? m[1] : "" };
+});
+const byId = new Map(CARDS.map(c => [c.id, c]));
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+let lecFilter = store.get(KEY.lec, "ALL");
+let studyMode = store.get(KEY.mode, "fill");   // fill = 选条文填空, flip = 翻卡
+let listMode = "all";                          // all / fav / wrong
+let shuffled = false;
+let cards = [];
+let currentPage = 0;
+let selectedWord = null;
+
+/* ==================== 收藏 & 错题 ==================== */
+const idSet = (k) => new Set(store.get(k, []).filter(id => byId.has(id)));
+function toggleIn(k, id, on) {
+  const s = idSet(k);
+  on ? s.add(id) : s.delete(id);
+  store.set(k, [...s]);
+}
+const isFav = (c) => idSet(KEY.fav).has(c.id);
+const isWrong = (c) => idSet(KEY.wrong).has(c.id);
+
+/* ==================== 轻提示 ==================== */
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* ==================== 深色/浅色模式 ==================== */
+const themeBtn = document.getElementById("themeToggleBtn");
+function initTheme() {
+  let saved = store.get(KEY.theme, null);
+  if (!saved) saved = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  themeBtn.textContent = saved === "dark" ? "☀️" : "🌙";
+}
+themeBtn.onclick = () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  store.set(KEY.theme, next);
+  themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+};
+
+/* ==================== 课次筛选 ==================== */
+function renderFilters() {
+  const count = (lec) => CARDS.filter(c => lec === "ALL" || c.lec === lec).length;
+  const items = [["ALL", "全部"], ...LECTURES];
+  document.getElementById("filterBar").innerHTML = items.map(([k, label]) =>
+    `<button class="chip ${listMode === "all" && lecFilter === k ? "active" : ""}" data-lec="${k}">${esc(label)}<span class="n">${count(k)}</span></button>`
+  ).join("");
+  document.querySelectorAll("#filterBar .chip").forEach(b => {
+    b.onclick = () => {
+      lecFilter = b.dataset.lec;
+      store.set(KEY.lec, lecFilter);
+      setList("all");
+    };
+  });
+}
+
+/* ==================== 组装当前卡组 ==================== */
+function buildCards() {
+  let list;
+  if (listMode === "fav") list = CARDS.filter(isFav);
+  else if (listMode === "wrong") list = CARDS.filter(isWrong);
+  else list = CARDS.filter(c => lecFilter === "ALL" || c.lec === lecFilter);
+  if (shuffled) {
+    list = [...list];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+  }
+  cards = list;
+}
+
+function setList(mode) {
+  listMode = mode;
+  currentPage = 0;
+  const tips = { all: "⚔️ 练习模式", fav: "💎 收藏夹", wrong: "🔥 错题本" };
+  document.getElementById("modeTip").textContent = tips[mode];
+  buildCards();
+  renderFilters();
+  renderPage();
+}
+
+function setStudyMode(mode) {
+  studyMode = mode;
+  store.set(KEY.mode, mode);
+  document.body.classList.toggle("mode-flip", mode === "flip");
+  document.getElementById("fillModeBtn").classList.toggle("on", mode === "fill");
+  document.getElementById("flipModeBtn").classList.toggle("on", mode === "flip");
+  document.getElementById("bankTip").textContent = mode === "fill" ? "💡 先点条文，再点空格" : "💡 点卡片翻面，再标会 / 不会";
+  renderPage();
+}
+
+/* ==================== 主渲染 ==================== */
+function cardText(c) {
+  // 题面里的 **答案** 换成空格
+  return esc(c.text).replace(/\*\*(.+?)\*\*/, `<span class="target-word blank" data-answer="${esc(c.answer)}">？</span>`);
+}
+
+function metaHTML(c) {
+  return `<div class="card-meta">
+      <span class="lec-tag">${c.lec}</span>
+      <span class="prio" title="优先级">${"★".repeat(c.prio)}</span>
+      ${isWrong(c) ? '<span class="wrong-tag">· 错题</span>' : ""}
+    </div>`;
+}
+
+function noteHTML(c) {
+  return `<div class="note">✓ <b>${esc(c.answer)}</b>${c.note ? "<br>" + esc(c.note) : ""}</div>`;
+}
+
+function renderPage() {
+  selectedWord = null;
+  const container = document.getElementById("quiz-container");
+  const bank = document.getElementById("wordBank");
+  container.innerHTML = "";
+  bank.innerHTML = "";
+  document.getElementById("result-toast").textContent = "";
+
+  const totalPages = Math.ceil(cards.length / PAGE_SIZE) || 1;
+  if (currentPage >= totalPages) currentPage = totalPages - 1;
+  document.getElementById("pageInfo").textContent = `${currentPage + 1} / ${totalPages} 页 · ${cards.length} 张`;
+  document.getElementById("jumpInput").value = currentPage + 1;
+
+  if (!cards.length) {
+    const msg = listMode === "fav" ? "还没有收藏，点卡片右上角的 ⭐ 收藏" : listMode === "wrong" ? "🎉 错题本是空的" : "这一课还没有卡片";
+    container.innerHTML = `<div class="empty"><span class="big">${listMode === "wrong" ? "🎉" : "📭"}</span>${msg}</div>`;
+    return;
+  }
+
+  const pageCards = cards.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE);
+
+  pageCards.forEach(c => {
+    const card = document.createElement("div");
+    card.className = "question-card" + (studyMode === "flip" ? " flip" : "");
+    card.innerHTML = `
+      ${metaHTML(c)}
+      <div class="question-row">
+        <div class="sentence">${cardText(c)}</div>
+        <div class="star-btn ${isFav(c) ? "active" : ""}" title="收藏">⭐</div>
+      </div>
+      ${studyMode === "flip" ? '<div class="flip-hint">👆 点卡片看答案</div>' : ""}
+    `;
+    container.appendChild(card);
+
+    const star = card.querySelector(".star-btn");
+    star.onclick = (e) => {
+      e.stopPropagation();
+      const on = !isFav(c);
+      toggleIn(KEY.fav, c.id, on);
+      star.classList.toggle("active", on);
+    };
+
+    if (studyMode === "flip") card.onclick = () => flipCard(card, c);
+  });
+
+  if (studyMode === "fill") {
+    pageCards.map(c => c.answer).sort(() => Math.random() - 0.5).forEach(createWordElement);
+    document.querySelectorAll(".target-word").forEach(bindSlot);
+  }
+}
+
+/* ---------- 填空模式 ---------- */
+function bindSlot(t) {
+  t.addEventListener("click", () => {
+    if (t.classList.contains("correct") || t.classList.contains("error")) return;
+    if (t.dataset.filled) {                 // 再点一次：退回词库
+      createWordElement(t.dataset.filled);
+      delete t.dataset.filled;
+      t.textContent = "？";
+      t.classList.add("blank");
+      return;
+    }
+    if (selectedWord) {
+      t.dataset.filled = selectedWord.textContent;
+      t.textContent = selectedWord.textContent;
+      t.classList.remove("blank");
+      selectedWord.remove();
+      selectedWord = null;
+    } else {
+      toast("先在下面点一个条文");
+    }
+  });
+}
+
+function createWordElement(text) {
+  const bank = document.getElementById("wordBank");
+  const w = document.createElement("div");
+  w.className = "word";
+  w.textContent = text;
+  w.addEventListener("click", () => {
+    if (selectedWord === w) {
+      w.classList.remove("selected");
+      selectedWord = null;
+    } else {
+      if (selectedWord) selectedWord.classList.remove("selected");
+      w.classList.add("selected");
+      selectedWord = w;
+    }
+  });
+  bank.appendChild(w);
+}
+
+document.getElementById("submitBtn").onclick = () => {
+  const pageCards = cards.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE);
+  let score = 0, hasError = false;
+
+  document.querySelectorAll(".question-card").forEach((card, idx) => {
+    const c = pageCards[idx];
+    const target = card.querySelector(".target-word");
+    const user = target.dataset.filled;
+    card.querySelectorAll(".answer-row,.note").forEach(e => e.remove());
+    target.classList.remove("correct", "error", "blank");
+
+    if (user === c.answer) {
+      target.classList.add("correct");
+      triggerConfetti(target);
+      score++;
+      if (listMode === "wrong") toggleIn(KEY.wrong, c.id, false);   // 错题本里答对 → 移出
+    } else {
+      target.classList.add("error");
+      target.textContent = user || "？";
+      hasError = true;
+      toggleIn(KEY.wrong, c.id, true);
+    }
+
+    const row = document.createElement("div");
+    row.className = "answer-row";
+    row.innerHTML = `<span class="correct-answer">✓ ${esc(c.answer)}</span>` +
+                    (user !== c.answer && user ? `<span class="user-answer">✕ ${esc(user)}</span>` : "");
+    card.appendChild(row);
+    if (c.note) card.insertAdjacentHTML("beforeend", `<div class="note">${esc(c.note)}</div>`);
+  });
+
+  hasError ? sfx.playError() : sfx.playCorrect();
+  document.getElementById("result-toast").textContent = `🎉 本页得分：${score} / ${pageCards.length}`;
+};
+
+/* ---------- 翻卡模式 ---------- */
+function flipCard(card, c, forceOpen) {
+  const open = card.classList.contains("open");
+  if (open && !forceOpen) return;
+  card.classList.add("open");
+  const slot = card.querySelector(".target-word");
+  slot.textContent = c.answer;
+  slot.classList.remove("blank");
+  slot.classList.add("revealed");
+  const hint = card.querySelector(".flip-hint");
+  if (hint) hint.remove();
+  if (card.querySelector(".note")) return;
+  card.insertAdjacentHTML("beforeend", (c.note ? `<div class="note">${esc(c.note)}</div>` : "") + `
+    <div class="judge">
+      <button class="know">✓ 会了</button>
+      <button class="dunno ${isWrong(c) ? "on" : ""}">✕ 不会，加入错题</button>
+    </div>`);
+  const know = card.querySelector(".know"), dunno = card.querySelector(".dunno");
+  know.onclick = (e) => {
+    e.stopPropagation();
+    toggleIn(KEY.wrong, c.id, false);
+    know.classList.add("on"); dunno.classList.remove("on");
+    sfx.playCorrect();
+  };
+  dunno.onclick = (e) => {
+    e.stopPropagation();
+    toggleIn(KEY.wrong, c.id, true);
+    dunno.classList.add("on"); know.classList.remove("on");
+  };
+}
+
+document.getElementById("flipAllBtn").onclick = () => {
+  const pageCards = cards.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE);
+  document.querySelectorAll(".question-card").forEach((card, i) => flipCard(card, pageCards[i], true));
+};
+
+/* ==================== 翻页与跳页 ==================== */
+function goPage(p) {
+  currentPage = p;
+  renderPage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("nextBtn").onclick = () => {
+  if (currentPage + 1 < Math.ceil(cards.length / PAGE_SIZE)) goPage(currentPage + 1);
+};
+document.getElementById("prevBtn").onclick = () => {
+  if (currentPage > 0) goPage(currentPage - 1);
+};
+function handleJump() {
+  const target = parseInt(document.getElementById("jumpInput").value) - 1;
+  const maxPage = Math.max(0, Math.ceil(cards.length / PAGE_SIZE) - 1);
+  if (isNaN(target) || target < 0 || target > maxPage) {
+    toast(`请输入 1 到 ${maxPage + 1} 之间的页码`);
+    return;
+  }
+  goPage(target);
+}
+document.getElementById("jumpBtn").onclick = handleJump;
+document.getElementById("jumpInput").onkeyup = (e) => { if (e.key === "Enter") handleJump(); };
+
+/* ==================== 模式切换 ==================== */
+document.getElementById("favModeBtn").onclick = () => {
+  if (!idSet(KEY.fav).size) { toast("⭐ 还没有收藏"); return; }
+  setList("fav");
+};
+document.getElementById("wrongModeBtn").onclick = () => {
+  if (!idSet(KEY.wrong).size) { toast("🎉 当前没有错题"); return; }
+  setList("wrong");
+};
+document.getElementById("allModeBtn").onclick = () => setList("all");
+document.getElementById("fillModeBtn").onclick = () => setStudyMode("fill");
+document.getElementById("flipModeBtn").onclick = () => setStudyMode("flip");
+document.getElementById("shuffleBtn").onclick = () => {
+  shuffled = !shuffled;
+  toast(shuffled ? "🔀 已打乱顺序" : "📚 已恢复课次顺序");
+  currentPage = 0;
+  buildCards();
+  renderPage();
+};
+
+// 初始化
+initTheme();
+if (lecFilter !== "ALL" && !LECTURES.some(([k]) => k === lecFilter)) lecFilter = "ALL";
+document.body.classList.toggle("mode-flip", studyMode === "flip");
+document.getElementById("fillModeBtn").classList.toggle("on", studyMode === "fill");
+document.getElementById("flipModeBtn").classList.toggle("on", studyMode === "flip");
+document.getElementById("bankTip").textContent = studyMode === "fill" ? "💡 先点条文，再点空格" : "💡 点卡片翻面，再标会 / 不会";
+setList("all");
+</script>
+</body>
+</html>
