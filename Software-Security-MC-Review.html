@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ede7ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
+<title>🛡️ Software Security MC 复习</title>
+<style>
+:root {
+  --bg: linear-gradient(160deg, #f6f3ff 0%, #ece5ff 55%, #f3e8ff 100%);
+  --card: rgba(255,255,255,0.78);
+  --border: rgba(120,100,200,0.16);
+  --text: #2e2160;
+  --muted: #7a6fa6;
+  --accent: #6d56d6;
+  --accent-soft: rgba(109,86,214,0.10);
+  --shadow: 0 4px 16px rgba(110,90,200,0.10);
+  --ok-bg: #dcfce7; --ok-bd: #22c55e; --ok-tx: #166534;
+  --no-bg: #ffe4e6; --no-bd: #f43f5e; --no-tx: #9f1239;
+  --zh-bg: rgba(250,204,21,0.12); --zh-bd: #eab308;
+  --kp-bg: rgba(109,86,214,0.07);
+  --gutter: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #2e1065 100%);
+    --card: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.10);
+    --text: #f1f0ff;
+    --muted: #a5a0c8;
+    --accent: #a78bfa;
+    --accent-soft: rgba(167,139,250,0.15);
+    --shadow: 0 4px 16px rgba(0,0,0,0.3);
+    --ok-bg: rgba(34,197,94,0.16); --ok-bd: #4ade80; --ok-tx: #bbf7d0;
+    --no-bg: rgba(244,63,94,0.16); --no-bd: #fb7185; --no-tx: #fecdd3;
+    --zh-bg: rgba(250,204,21,0.08); --zh-bd: #ca8a04;
+    --kp-bg: rgba(167,139,250,0.08);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; line-height: 1.6; color: var(--text);
+  background: var(--bg); background-attachment: fixed;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Roboto, Arial, sans-serif;
+}
+.wrap { max-width: 820px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) var(--gutter) calc(60px + env(safe-area-inset-bottom)); }
+a.back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+h1 { margin: 6px 0 4px; font-size: 1.8rem; font-weight: 800; }
+h1 .grad { background: linear-gradient(90deg,#6366f1,#a855f7,#ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
+
+.bar {
+  position: sticky; top: 0; z-index: 10; margin: 0 calc(-1 * var(--gutter)) 18px;
+  padding: calc(10px + env(safe-area-inset-top)) var(--gutter) 10px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0; padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
+  color: var(--text); background: var(--card); border: 1px solid var(--border);
+}
+.tab.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab small { font-weight: 500; opacity: 0.8; margin-left: 4px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: 14px; }
+.score { font-weight: 700; color: var(--accent); margin-right: auto; }
+.btn {
+  padding: 6px 12px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 13px;
+  color: var(--text); background: var(--card); border: 1px solid var(--border);
+}
+.btn:hover { border-color: var(--accent); }
+label.tg { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--muted); font-size: 13px; }
+
+.sec-title { margin: 26px 0 12px; font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.sec-title .pill { font-size: 0.75rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+.q {
+  background: var(--card); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow);
+  padding: 18px; margin-bottom: 16px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.q-head { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; }
+.q-head .st { margin-left: auto; }
+.q-text { font-size: 1.04rem; font-weight: 600; margin: 0 0 4px; white-space: pre-line; }
+.q-zh { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; cursor: pointer;
+  padding: 11px 13px; border-radius: 12px; font: inherit; font-size: 0.95rem; line-height: 1.45;
+  color: var(--text); background: transparent; border: 1.5px solid var(--border);
+  transition: border-color .15s, background .15s;
+}
+.opt:hover:not([disabled]) { border-color: var(--accent); background: var(--accent-soft); }
+.opt .lb { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: var(--accent-soft); color: var(--accent); }
+.opt[disabled] { cursor: default; }
+.opt.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+.opt.ok .lb { background: var(--ok-bd); color: #fff; }
+.opt.no { background: var(--no-bg); border-color: var(--no-bd); color: var(--no-tx); }
+.opt.no .lb { background: var(--no-bd); color: #fff; }
+
+.fb { margin-top: 14px; display: none; }
+.q.done .fb { display: block; }
+.verdict { font-weight: 800; margin-bottom: 8px; }
+.verdict.ok { color: var(--ok-bd); } .verdict.no { color: var(--no-bd); }
+.box { border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 0.93rem; }
+.box h4 { margin: 0 0 6px; font-size: 0.85rem; letter-spacing: .3px; text-transform: uppercase; color: var(--accent); }
+.box p { margin: 0 0 6px; } .box p:last-child { margin-bottom: 0; }
+.en { background: var(--accent-soft); }
+.zh { background: var(--zh-bg); border-left: 3px solid var(--zh-bd); }
+.kp { background: var(--kp-bg); border: 1px dashed var(--border); }
+.box ul { margin: 0; padding-left: 20px; } .box li { margin: 3px 0; }
+.why-list li b { color: var(--accent); }
+.why-list li.right b { color: var(--ok-bd); }
+.zhc { color: var(--muted); font-size: 0.88rem; }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Study Storage</a>
+  <h1><span class="grad">Software Security</span> MC 复习</h1>
+  <p class="sub">点选答案即时判分，附英文解析 + 中文注释 + 相关知识点。按 MC2 / MC3 / MC5 / MC6 分类。</p>
+
+  <div class="bar">
+    <div class="tabs" id="tabs"></div>
+    <div class="tools">
+      <span class="score" id="score"></span>
+      <label class="tg"><input type="checkbox" id="wrongOnly"> 只看错题</label>
+      <label class="tg"><input type="checkbox" id="shuffle"> 打乱选项</label>
+      <button class="btn" id="revealAll">显示全部答案</button>
+      <button class="btn" id="reset">重做</button>
+    </div>
+  </div>
+
+  <div id="list"></div>
+  <footer>Progress is saved in this browser · 进度保存在本浏览器</footer>
+</div>
+
+<script>
+const DATA = [
+{ id: 'MC2', name: 'MC2 · Basics & Threat Modeling', zh: '基础概念与威胁建模', labels: 'ABCD', qs: [
+  { q: 'What is the key difference between a bug and a vulnerability?',
+    qzh: 'bug（缺陷）和 vulnerability（漏洞）的关键区别是什么？',
+    opts: [
+      'A bug is any fault in the software code, while a vulnerability can be exploited by an attacker to compromise a system.',
+      'Bugs are temporary issues, while vulnerabilities are permanent flaws.',
+      'Bugs are only found in the user interface, while vulnerabilities are in the backend.',
+      'A bug is a minor annoyance, while a vulnerability can lead to system crashes.'],
+    ans: 0,
+    en: 'A bug is any defect that makes software behave differently from what was intended. A vulnerability is a special kind of flaw that an attacker can actually exploit to violate a security property (confidentiality, integrity, availability). Every vulnerability is a flaw, but most bugs are not vulnerabilities.',
+    zh: 'bug 是任何代码缺陷；vulnerability 是"能被攻击者利用、破坏系统安全"的缺陷。关键词是 <b>exploitable（可被利用）</b>。所有漏洞都是缺陷，但不是所有缺陷都是漏洞。',
+    why: [
+      'Correct: the defining feature of a vulnerability is exploitability by an attacker. <span class="zhc">正确：可利用性是漏洞的本质。</span>',
+      'Wrong: neither is defined by duration; both can be fixed with a patch. <span class="zhc">错：与"临时/永久"无关，两者都能修补。</span>',
+      'Wrong: both can exist in any layer (UI, backend, libraries, config). <span class="zhc">错：两者可出现在任何层。</span>',
+      'Wrong: severity is not the criterion; a bug can also crash a system, and a vulnerability may cause data theft without any crash. <span class="zhc">错：区别不在严重程度；漏洞可能悄无声息地泄露数据。</span>'],
+    kp: [
+      'Bug / defect → Vulnerability (exploitable flaw) → Exploit (the code/technique that uses it) → Attack (actual use). <span class="zhc">缺陷 → 漏洞 → 利用代码 → 攻击</span>',
+      'CIA triad: Confidentiality, Integrity, Availability. <span class="zhc">安全三要素：机密性、完整性、可用性</span>',
+      'Public vulnerabilities are tracked as CVE entries and categorized by CWE (weakness types). <span class="zhc">CVE = 具体漏洞编号；CWE = 弱点类型分类</span>'] },
+
+  { q: 'What is the primary goal of compartmentalization in software security?',
+    qzh: '软件安全中"分隔/隔离（compartmentalization）"的主要目标是什么？',
+    opts: [
+      'To increase network speeds by minimizing data packaging.',
+      'To reduce software development time.',
+      'To allow unrestricted data flow across the system.',
+      'To limit the potential damage from a security breach by segmenting the system.'],
+    ans: 3,
+    en: 'Compartmentalization splits a system into isolated parts with minimal privileges and controlled interfaces. If one part is compromised, the attacker is contained there and cannot easily move to the rest of the system: it limits the "blast radius".',
+    zh: '把系统拆成相互隔离的区块（如进程沙箱、容器、网络分段），一块被攻破时，损害被限制在该区块内，攻击者难以横向移动（lateral movement）。',
+    why: [
+      'Wrong: it is a security principle, not a performance optimization. <span class="zhc">错：与网络速度无关。</span>',
+      'Wrong: isolation usually adds design effort, not less. <span class="zhc">错：反而会增加设计工作量。</span>',
+      'Wrong: the opposite; data flow between compartments is restricted and controlled. <span class="zhc">错：恰恰相反，要限制数据流动。</span>',
+      'Correct: segmenting contains the damage of a breach. <span class="zhc">正确：分段隔离以限制损害范围。</span>'],
+    kp: [
+      'Related design principles (Saltzer &amp; Schroeder): least privilege, defense in depth, fail-safe defaults, economy of mechanism, complete mediation. <span class="zhc">最小权限、纵深防御、默认安全、机制简单、完全仲裁</span>',
+      'Examples: browser site isolation / sandboxing, privilege-separated daemons (OpenSSH), containers, VLAN/network segmentation, microservices with separate credentials. <span class="zhc">浏览器沙箱、权限分离、容器、网络分段</span>'] },
+
+  { q: 'Which HTTP method is used to retrieve data from a server?',
+    qzh: '哪种 HTTP 方法用于从服务器获取数据？',
+    opts: ['POST', 'DELETE', 'PUT', 'GET'],
+    ans: 3,
+    en: 'GET requests a representation of a resource and should only retrieve data. It is defined as "safe" (no side effects) and idempotent.',
+    zh: 'GET 用于读取资源，按规范是 <b>safe（无副作用）</b> 且 <b>idempotent（幂等）</b> 的。参数放在 URL 查询串里，所以不要用 GET 传密码等敏感数据（会进日志、浏览器历史）。',
+    why: [
+      'Wrong: POST submits data to be processed (e.g., create a resource, submit a form). <span class="zhc">错：POST 提交数据/创建资源。</span>',
+      'Wrong: DELETE removes a resource. <span class="zhc">错：DELETE 删除资源。</span>',
+      'Wrong: PUT creates or replaces a resource at a given URI. <span class="zhc">错：PUT 整体替换/创建资源。</span>',
+      'Correct: GET retrieves data. <span class="zhc">正确：GET 获取数据。</span>'],
+    kp: [
+      'Safe methods: GET, HEAD, OPTIONS. Idempotent: GET, HEAD, PUT, DELETE (POST is neither). <span class="zhc">安全方法 vs 幂等方法</span>',
+      'Security: a GET with side effects (e.g., /delete?id=5) is an easy CSRF target; sensitive data in URLs leaks via logs and Referer headers. <span class="zhc">带副作用的 GET 易受 CSRF；URL 中的敏感数据会泄露</span>'] },
+
+  { q: 'Which of the following best describes threat modeling?',
+    qzh: '下列哪项最能描述威胁建模（threat modeling）？',
+    opts: [
+      'An approach for documenting software requirements.',
+      'A method of testing software user interfaces.',
+      'An architectural design technique for optimizing software performance.',
+      'A process for identifying potential attackers and how they might compromise a system.'],
+    ans: 3,
+    en: 'Threat modeling is a structured process, ideally done early in design, to identify what you are protecting (assets), who might attack (threat actors), how they could attack (threats/attack paths), and which mitigations are needed.',
+    zh: '威胁建模 = 在设计阶段系统地思考"保护什么、谁会攻击、怎么攻击、怎么防"。核心四问：What are we building? What can go wrong? What are we going to do about it? Did we do a good job?',
+    why: [
+      'Wrong: requirements documentation is a separate activity (though threat modeling may produce security requirements). <span class="zhc">错：不是需求文档编写。</span>',
+      'Wrong: that is UI testing. <span class="zhc">错：那是界面测试。</span>',
+      'Wrong: it is about security, not performance. <span class="zhc">错：与性能优化无关。</span>',
+      'Correct: identify attackers and how they could compromise the system. <span class="zhc">正确：识别攻击者及攻击方式。</span>'],
+    kp: [
+      'STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege. <span class="zhc">伪装、篡改、抵赖、信息泄露、拒绝服务、权限提升</span>',
+      'Tools: data flow diagrams (DFD) with trust boundaries, attack trees, DREAD/CVSS for rating risk. <span class="zhc">数据流图 + 信任边界、攻击树、风险评分</span>'] }
+]},
+
+{ id: 'MC3', name: 'MC3 · OWASP Top 10 Scenarios', zh: 'OWASP 场景题', labels: '1234', qs: [
+  { q: 'A web application checks whether a user is authorized to perform an operation. If the authorization service times out, the application allows the operation to continue so that users can still access the service. Which statement best describes the problem?',
+    qzh: '授权服务超时时，应用仍放行操作。这描述的是什么问题？',
+    opts: [
+      'The application has a logging failure because every timeout must be displayed to the user.',
+      'The application has a cryptographic failure because timeouts are not encrypted.',
+      'The application fails closed: the operation is rejected whenever a check cannot be completed.',
+      'The application fails open: an error in a security-critical check results in access being allowed.'],
+    ans: 3,
+    en: 'When a security check cannot be completed and the system grants access anyway, it "fails open". Secure design requires "fail closed" (fail-safe defaults): if authorization cannot be confirmed, deny the operation.',
+    zh: '<b>Fail open（故障开放）</b>：安全检查出错时默认放行，是漏洞。<b>Fail closed / fail secure（故障关闭）</b>：检查失败时默认拒绝，是正确做法。注意选项 3 描述的是 fail closed，但题目中的应用行为恰恰相反，这是易错陷阱。',
+    why: [
+      'Wrong: logging is not the issue, and timeouts should not be shown to users in detail anyway. <span class="zhc">错：不是日志问题。</span>',
+      'Wrong: nothing here concerns encryption. <span class="zhc">错：与加密无关。</span>',
+      'Wrong (trap): this describes the correct behavior "fail closed", which is the opposite of what the app does. <span class="zhc">陷阱：这是 fail closed 的定义，而应用实际是放行。</span>',
+      'Correct: an error in the check leads to access being allowed. <span class="zhc">正确：检查出错 → 放行 = fail open。</span>'],
+    kp: [
+      'Principle: fail-safe defaults; access decisions should be based on permission, not exclusion (default deny). <span class="zhc">默认拒绝原则</span>',
+      'Related OWASP Top 10: A01 Broken Access Control, A04 Insecure Design; in code, beware of catch blocks that return "true"/allow on exceptions. <span class="zhc">异常处理里默认返回允许是常见错误</span>'] },
+
+  { q: 'A web application records administrative actions in a log. An attacker compromises an administrator account and deletes the logs to hide their activity. Which measure best improves the ability to detect and investigate such incidents?',
+    qzh: '攻击者拿到管理员账号后删除日志掩盖行为。哪项措施最能提升检测和调查能力？',
+    opts: [
+      'Forward security logs to a separately protected logging system with restricted access and monitoring.',
+      'Allow administrators to edit log entries whenever necessary.',
+      'Disable logging for administrative actions to prevent attackers from deleting evidence.',
+      'Store logs only in the application directory to simplify access.'],
+    ans: 0,
+    en: 'Logs must be protected from the very accounts whose actions they record. Shipping them in real time to a separate, access-restricted, monitored system (e.g., a SIEM or append-only/WORM storage) means a compromised admin cannot erase the evidence.',
+    zh: '把日志实时转发到<b>独立且受保护</b>的日志系统（如 SIEM、只追加存储），即使应用管理员被攻破，攻击者也删不掉证据。这对应 OWASP A09 Security Logging and Monitoring Failures。',
+    why: [
+      'Correct: separation + restricted access + monitoring keeps logs tamper-resistant. <span class="zhc">正确：独立存储、限制访问、持续监控。</span>',
+      'Wrong: editable logs destroy integrity and non-repudiation. <span class="zhc">错：可编辑日志失去完整性和不可抵赖性。</span>',
+      'Wrong: no logs means no detection at all. <span class="zhc">错：不记录就无从检测。</span>',
+      'Wrong: logs in the app directory are exactly what the attacker can reach and delete. <span class="zhc">错：放在应用目录里最容易被删。</span>'],
+    kp: [
+      'Log integrity: append-only / WORM storage, hashing or signing log entries, centralized log server. <span class="zhc">日志完整性：只追加、哈希链、集中化</span>',
+      'Separation of duties: those who administer the app should not administer its audit logs. <span class="zhc">职责分离</span>',
+      'Supports non-repudiation (the "R" in STRIDE). <span class="zhc">对应 STRIDE 中的抵赖（Repudiation）</span>'] },
+
+  { q: 'A security team receives an alert for every failed login attempt. During a password-spraying attack, thousands of alerts are generated, making it difficult to identify serious incidents. What is the best improvement?',
+    qzh: '每次登录失败都告警，密码喷洒攻击时产生成千上万条告警，难以发现真正严重的事件。最佳改进是？',
+    opts: [
+      'Send every alert to every employee so that someone notices the attack.',
+      'Correlate events and apply suitable thresholds or aggregation rules to highlight suspicious patterns while retaining useful logs.',
+      'Delete alerts automatically after a few seconds.',
+      'Disable alerts for all authentication-related events.'],
+    ans: 1,
+    en: 'The problem is alert fatigue. The fix is smarter alerting: correlate related events (e.g., many failures from one IP across many accounts), use thresholds and aggregation so one meaningful alert is raised, while keeping the raw logs for investigation.',
+    zh: '问题是<b>告警疲劳（alert fatigue）</b>。应当做事件关联、设置阈值、聚合规则：比如"同一 IP 在 5 分钟内对 100 个账号登录失败"只产生一条高优先级告警，原始日志仍保留以便调查。',
+    why: [
+      'Wrong: spreads the noise further and leaks security info. <span class="zhc">错：只会制造更多噪音。</span>',
+      'Correct: correlation + thresholds turn noise into actionable signals. <span class="zhc">正确：关联与阈值，把噪音变成有效信号。</span>',
+      'Wrong: deleting alerts loses evidence. <span class="zhc">错：删除告警丢失证据。</span>',
+      'Wrong: blinds you to authentication attacks entirely. <span class="zhc">错：完全看不到认证攻击。</span>'],
+    kp: [
+      'Password spraying: trying a few common passwords against many accounts (avoids per-account lockout). Credential stuffing: reusing leaked username/password pairs. Brute force: many passwords against one account. <span class="zhc">密码喷洒 vs 撞库 vs 暴力破解</span>',
+      'SIEM correlation rules, baselining, prioritization by severity. <span class="zhc">SIEM 关联规则、基线、按严重度排序</span>'] },
+
+  { q: 'An application downloads an update and installs it without verifying its digital signature or other trusted integrity information. An attacker who can modify the download could supply a malicious update. Which measure best addresses this problem?',
+    qzh: '应用下载更新后不校验数字签名就安装，攻击者可篡改下载内容植入恶意更新。哪项措施最能解决？',
+    opts: [
+      'Store a second copy of the downloaded update in the same directory.',
+      'Rename the update file after downloading it.',
+      'Compress the update before installing it.',
+      "Verify the update's authenticity and integrity using a trusted signature-verification process before installation."],
+    ans: 3,
+    en: 'A digital signature made with the vendor\'s private key and verified with a trusted public key proves both authenticity (it came from the vendor) and integrity (it was not modified). Installation must be refused if verification fails.',
+    zh: '用厂商私钥签名、客户端用可信公钥验证：既证明<b>来源真实（authenticity）</b>又证明<b>未被篡改（integrity）</b>。对应 OWASP A08 Software and Data Integrity Failures。',
+    why: [
+      'Wrong: a copy of a malicious file is still malicious. <span class="zhc">错：复制一份恶意文件毫无意义。</span>',
+      'Wrong: renaming changes nothing about content. <span class="zhc">错：改名不影响内容。</span>',
+      'Wrong: compression is not a security control. <span class="zhc">错：压缩不是安全措施。</span>',
+      'Correct: trusted signature verification before install. <span class="zhc">正确：安装前用可信签名验证。</span>'],
+    kp: [
+      'Plain hashes downloaded from the same server are weak: an attacker who changes the file can change the hash too. Signatures rely on a key the attacker does not have. <span class="zhc">同源哈希不够，签名依赖攻击者没有的私钥</span>',
+      'Supply-chain security: code signing, TUF, Sigstore, SBOM, pinned dependencies. <span class="zhc">供应链安全</span>'] },
+
+  { q: 'A web application receives serialized objects from clients and deserializes them without checking whether the data is trustworthy. An attacker modifies a serialized object to manipulate application behavior. Which approach best addresses this risk?',
+    qzh: '应用反序列化来自客户端的对象而不检查可信度，攻击者篡改序列化对象操纵程序行为。最佳做法是？',
+    opts: [
+      'Accept serialized objects only if they contain the expected number of fields.',
+      'Avoid deserializing untrusted data where possible; otherwise, use safe formats and strictly validate the permitted types and structure.',
+      'Encode serialized objects using Base64 before deserialization.',
+      'Compress serialized objects before sending them to the server.'],
+    ans: 1,
+    en: 'Insecure deserialization can lead to object injection, logic manipulation, or even remote code execution (via "gadget chains"). The best defense is not to deserialize untrusted native objects; use data-only formats like JSON and validate against a strict allow-list of types and schema (and sign/MAC data if it must round-trip through the client).',
+    zh: '不安全的反序列化可导致对象注入甚至<b>远程代码执行（RCE）</b>。最佳方案：尽量不反序列化不可信数据；必须时用安全格式（如 JSON）+ 类型白名单 + 严格结构校验。',
+    why: [
+      'Wrong: field count says nothing about field contents or types. <span class="zhc">错：字段数量对不上不代表安全。</span>',
+      'Correct: avoid it, or use safe formats with strict type/structure validation. <span class="zhc">正确：避免或严格校验。</span>',
+      'Wrong: Base64 is encoding, not security; anyone can decode/re-encode. <span class="zhc">错：Base64 只是编码，不是加密。</span>',
+      'Wrong: compression offers no protection. <span class="zhc">错：压缩无防护作用。</span>'],
+    kp: [
+      'Dangerous examples: Java ObjectInputStream, Python pickle, PHP unserialize, .NET BinaryFormatter. <span class="zhc">常见危险反序列化函数</span>',
+      'Encoding ≠ encryption ≠ integrity protection. <span class="zhc">编码 ≠ 加密 ≠ 完整性保护</span>',
+      'OWASP A08: Software and Data Integrity Failures. <span class="zhc">OWASP A08</span>'] },
+
+  { q: "An application allows unlimited login attempts. An attacker repeatedly tries common passwords against a user's account. Which measure most directly helps mitigate this attack?",
+    qzh: '应用允许无限次登录尝试，攻击者对某账号反复尝试常见密码。哪项措施最直接？',
+    opts: [
+      "Increase the size of the application's database.",
+      "Encrypt the login page's HTML source code.",
+      'Implement appropriate rate limiting and login-attempt protections, supplemented by monitoring and suitable authentication controls.',
+      'Allow users to log in using a knowledge-based question after several failed attempts.'],
+    ans: 2,
+    en: 'Online password guessing is stopped by limiting how fast and how often attempts can be made: rate limiting, progressive delays, temporary lockouts or CAPTCHA, plus monitoring and stronger authentication (MFA, password policies against common passwords).',
+    zh: '直接对策：<b>限速（rate limiting）</b>、失败次数限制、渐进延迟、临时锁定/CAPTCHA，配合监控和 MFA。对应 OWASP A07 Identification and Authentication Failures。',
+    why: [
+      'Wrong: database size is irrelevant. <span class="zhc">错：与数据库大小无关。</span>',
+      'Wrong: HTML is public and rendered by the browser; "encrypting" it does nothing to stop guessing. <span class="zhc">错：前端代码加密无意义。</span>',
+      'Correct: rate limiting and login-attempt protections directly stop repeated guessing. <span class="zhc">正确：限速与尝试次数保护。</span>',
+      'Wrong: security questions are weak (guessable/researchable) and add another attack path. <span class="zhc">错：安全问题容易被猜到，反而多一个攻击入口。</span>'],
+    kp: [
+      'Beware: hard account lockout can itself enable denial of service against legitimate users. <span class="zhc">硬锁定可能被滥用为 DoS</span>',
+      'NIST SP 800-63B: block common/breached passwords, prefer MFA, discourage knowledge-based authentication. <span class="zhc">NIST 建议：禁用常见密码、MFA、不推荐安全问题</span>'] }
+]},
+
+{ id: 'MC5', name: 'MC5 · SAST, DAST & ASVS', zh: '静态/动态测试与 ASVS', labels: 'ABCD', qs: [
+  { q: 'A static analysis tool reports a potential SQL injection vulnerability in a piece of code. After manual investigation, the developer determines that the input is properly sanitized and that the reported vulnerability cannot actually be exploited.\nHow should this result be classified?',
+    qzh: '静态分析工具报告了 SQL 注入，但人工确认输入已被正确处理、无法利用。应如何分类？',
+    opts: ['True negative', 'False positive', 'True positive', 'False negative'],
+    ans: 1,
+    en: 'The tool raised an alarm ("positive"), but there is no real vulnerability, so the alarm is wrong ("false"). That is a false positive.',
+    zh: '工具报了（positive），但实际没有漏洞（false）→ <b>误报 False positive</b>。记法：第二个词看"工具说了什么"，第一个词看"工具说得对不对"。',
+    why: [
+      'Wrong: true negative = tool reports nothing and there is nothing. <span class="zhc">错：真阴性 = 没报且确实没有。</span>',
+      'Correct: reported, but not real. <span class="zhc">正确：报了但不存在 = 误报。</span>',
+      'Wrong: true positive = reported and real. <span class="zhc">错：真阳性 = 报了且真实存在。</span>',
+      'Wrong: false negative = real vulnerability that the tool missed. <span class="zhc">错：假阴性 = 漏报。</span>'],
+    kp: [
+      '<table style="border-collapse:collapse;font-size:.88rem"><tr><td></td><td style="padding:2px 8px"><b>Vuln exists</b></td><td style="padding:2px 8px"><b>No vuln</b></td></tr><tr><td style="padding:2px 8px"><b>Reported</b></td><td style="padding:2px 8px">TP 真阳性</td><td style="padding:2px 8px">FP 误报</td></tr><tr><td style="padding:2px 8px"><b>Not reported</b></td><td style="padding:2px 8px">FN 漏报</td><td style="padding:2px 8px">TN 真阴性</td></tr></table>',
+      'SAST tends to have more false positives; false negatives are more dangerous because they give false confidence. <span class="zhc">SAST 误报较多；漏报更危险</span>',
+      'Precision = TP/(TP+FP); Recall = TP/(TP+FN). <span class="zhc">精确率与召回率</span>'] },
+
+  { q: 'A company develops a web application that processes highly sensitive financial information. The company wants to apply a particularly rigorous security verification process, including protection against advanced attacks and sophisticated security threats.\nWhich ASVS verification level is most appropriate?',
+    qzh: '处理高度敏感金融信息、需要最严格安全验证的 Web 应用，应选择哪个 ASVS 等级？',
+    opts: [
+      'No ASVS level is appropriate because ASVS only applies to applications that do not process sensitive information.',
+      'Level 3, because it provides the highest level of security verification rigor.',
+      'Level 1, because it provides the most rigorous security verification.',
+      'Level 2, because it is specifically intended for applications processing highly sensitive financial information.'],
+    ans: 1,
+    en: 'OWASP ASVS has three levels of increasing rigor. Level 3 is for the most critical applications (high-value transactions, sensitive medical/financial data, critical infrastructure) that need the deepest verification and defense against advanced attackers.',
+    zh: 'OWASP ASVS 三个等级逐级严格：<b>L1</b> 基础（所有应用最低要求，可黑盒测）；<b>L2</b> 标准（大多数处理敏感数据的应用）；<b>L3</b> 最高（关键系统、高价值交易、高度敏感数据）。',
+    why: [
+      'Wrong: ASVS applies especially to apps with sensitive data. <span class="zhc">错：ASVS 正适用于敏感应用。</span>',
+      'Correct: L3 = highest rigor, for critical, high-assurance apps. <span class="zhc">正确：L3 最严格。</span>',
+      'Wrong: L1 is the lowest/baseline level. <span class="zhc">错：L1 是最低等级。</span>',
+      'Wrong (trap): L2 is the recommended level for most apps, but it is not "specifically" for highly sensitive financial data needing maximum rigor. <span class="zhc">陷阱：L2 适合大多数应用，但最严格的是 L3。</span>'],
+    kp: [
+      'ASVS = Application Security Verification Standard: a checklist of security requirements to design, build and test against. <span class="zhc">应用安全验证标准</span>',
+      'Do not confuse with OWASP Top 10 (an awareness list of risks) or WSTG (testing guide). <span class="zhc">不要与 Top 10、测试指南混淆</span>'] },
+
+  { q: 'Which statement correctly describes the relationship between a fault, an error, and a failure in software systems?',
+    qzh: '哪项正确描述了 fault（故障/缺陷）、error（错误）、failure（失效）之间的关系？',
+    opts: [
+      'A fault is an incorrect internal system state, an error is the external manifestation of that state, and a failure is the original programming mistake.',
+      "A fault is the underlying defect, an error is an incorrect internal state caused by that fault, and a failure occurs when the system's externally observable behavior deviates from its specification.",
+      'A failure is the underlying defect in the source code, while a fault is the externally observable incorrect behavior.',
+      'A fault and an error are synonyms, while a failure describes any unexpected input.'],
+    ans: 1,
+    en: 'The causal chain is fault → error → failure. A fault (defect) in the code, when executed, can produce an error (wrong internal state); if that error propagates to the system boundary, the observable behavior deviates from the specification: a failure.',
+    zh: '因果链：<b>Fault（代码里的缺陷）→ Error（运行时错误的内部状态）→ Failure（外部可观察到的偏离规格的行为）</b>。不是每个 fault 都会触发 error，也不是每个 error 都会变成 failure。',
+    why: [
+      'Wrong: the three definitions are shuffled. <span class="zhc">错：三个定义被打乱了。</span>',
+      'Correct: defect → wrong internal state → externally visible deviation. <span class="zhc">正确：缺陷 → 内部错误状态 → 外部失效。</span>',
+      'Wrong: failure and fault are swapped. <span class="zhc">错：fault 与 failure 颠倒。</span>',
+      'Wrong: they are distinct concepts, and failure is not about input. <span class="zhc">错：两者不同义，failure 与输入无关。</span>'],
+    kp: [
+      'Mistake (human) → Fault → Error → Failure. <span class="zhc">人为失误 → 缺陷 → 错误 → 失效</span>',
+      'Example: an off-by-one in a loop (fault) causes a wrong index value (error) which leads to a crash or wrong output (failure). <span class="zhc">例：循环差一 → 索引错误 → 崩溃/输出错误</span>',
+      'Testing reveals failures; debugging locates faults. <span class="zhc">测试发现失效，调试定位缺陷</span>'] },
+
+  { q: 'A development team wants to identify potentially dangerous uses of SQL query construction in its source code as early as possible, without having to deploy or execute the application.\nWhich testing technique is most appropriate?',
+    qzh: '团队想尽早在源码中找出危险的 SQL 拼接，而无需部署或运行应用。最合适的技术是？',
+    opts: [
+      'Penetration testing against the production application',
+      'Dynamic Application Security Testing (DAST)',
+      'Static Application Security Testing (SAST)',
+      'Fuzz testing against the running application'],
+    ans: 2,
+    en: 'SAST analyzes source code, bytecode or binaries without running them (white-box). It can run in the IDE or CI pipeline from the first commit, making it ideal for early detection of patterns like string-concatenated SQL ("shift left").',
+    zh: '<b>SAST 静态应用安全测试</b>：不运行程序、直接分析源码（白盒），可在 IDE/CI 中最早发现问题（左移 shift-left）。关键词 "without executing" → 选 SAST。',
+    why: [
+      'Wrong: requires a deployed (production!) system and happens late. <span class="zhc">错：需部署且很晚。</span>',
+      'Wrong: DAST tests the running application. <span class="zhc">错：DAST 需运行应用。</span>',
+      'Correct: SAST works on source code without execution. <span class="zhc">正确：SAST 静态分析源码。</span>',
+      'Wrong: fuzzing needs the program running. <span class="zhc">错：模糊测试需运行程序。</span>'],
+    kp: [
+      'SAST = white-box, static, early. DAST = black-box, dynamic, against a running app. IAST = instrumented agent inside a running app. <span class="zhc">SAST / DAST / IAST 对比</span>',
+      'Tools: SAST: SonarQube, Semgrep, CodeQL, SpotBugs. DAST: OWASP ZAP, Burp Suite. <span class="zhc">常见工具</span>'] },
+
+  { q: 'Which statement about the limitations of SAST and DAST is correct?',
+    qzh: '关于 SAST 和 DAST 的局限性，哪项正确？',
+    opts: [
+      'SAST may report vulnerabilities that are not actually exploitable in a particular execution context, while DAST may miss vulnerabilities in code paths that its tests do not reach.',
+      'SAST and DAST always produce identical results because they analyze the same application.',
+      'SAST can always determine whether a vulnerability is exploitable in the deployed application.',
+      'DAST can identify every vulnerability in an application as long as the application is running.'],
+    ans: 0,
+    en: 'SAST lacks runtime context (configuration, framework protections, actual data flow), so it tends to produce false positives. DAST only sees what its requests actually exercise, so unreached code paths lead to false negatives. They are complementary.',
+    zh: 'SAST 缺少运行时上下文 → 容易<b>误报</b>；DAST 只能测到请求覆盖的路径 → 容易<b>漏报</b>。两者互补，应结合使用。看到 "always / every / can always" 这类绝对化选项，通常是错的。',
+    why: [
+      'Correct: SAST → false positives; DAST → misses unreached paths. <span class="zhc">正确：SAST 误报、DAST 覆盖不足。</span>',
+      'Wrong: they use different approaches and find different issues. <span class="zhc">错：方法不同、结果不同。</span>',
+      'Wrong: SAST cannot see deployment context. <span class="zhc">错：SAST 看不到部署环境。</span>',
+      'Wrong: DAST coverage is limited to what it exercises. <span class="zhc">错：DAST 不可能发现所有漏洞。</span>'],
+    kp: [
+      'No tool proves the absence of vulnerabilities (testing shows presence, not absence of bugs — Dijkstra). <span class="zhc">测试只能证明有 bug，不能证明没有</span>',
+      'SAST strengths: full code coverage, early. DAST strengths: real runtime behavior, finds config/deployment issues, language-agnostic. <span class="zhc">各自优势</span>'] }
+]},
+
+{ id: 'MC6', name: 'MC6 · Security Testing & Pentest', zh: '安全测试与渗透测试', labels: 'ABCD', qs: [
+  { q: 'A static analysis tool reports that a user-controlled input is used in an SQL query without sanitization. After examining the code, a developer discovers that the input is actually processed using a safe parameterized query mechanism that the tool did not recognize.\nHow should this finding be classified?',
+    qzh: '静态分析工具报告用户输入未经处理进入 SQL，但实际使用了工具未识别的参数化查询。应如何分类？',
+    opts: [
+      'A true negative, because the application does not contain any SQL queries.',
+      'A false positive, because the tool reported a vulnerability that does not actually exist.',
+      'A true positive, because the tool identified a potentially dangerous input.',
+      'A false negative, because the tool failed to identify an actual vulnerability.'],
+    ans: 1,
+    en: 'The tool reported an issue, but parameterized queries keep data separate from SQL code, so no injection is possible. A report without a real vulnerability is a false positive. It happened because the tool did not model this (custom) safe API.',
+    zh: '工具报了，但参数化查询（prepared statement）让数据与 SQL 代码分离，注入不可能发生 → <b>误报</b>。原因是工具不认识这个安全 API，可通过自定义规则（sanitizer/sink 配置）减少此类误报。',
+    why: [
+      'Wrong: the app does contain SQL queries, and the tool did report something. <span class="zhc">错：应用有 SQL，工具也报了。</span>',
+      'Correct: reported but not real. <span class="zhc">正确：报了但不存在。</span>',
+      'Wrong: "potentially dangerous" input is not a vulnerability if it is handled safely. <span class="zhc">错：输入被安全处理就不是漏洞。</span>',
+      'Wrong: false negative means a missed real vulnerability. <span class="zhc">错：假阴性是漏报。</span>'],
+    kp: [
+      'Parameterized queries / prepared statements are the primary defense against SQL injection (input is bound as data, never parsed as SQL). <span class="zhc">参数化查询是防 SQL 注入的首选</span>',
+      'Taint analysis: source (user input) → sanitizer → sink (SQL execution). Unknown sanitizers cause false positives. <span class="zhc">污点分析：源 → 净化 → 汇</span>'] },
+
+  { q: 'A tester uses ZAP to intercept a request that contains the following parameter:\nrole=user\nThe tester changes it to:\nrole=admin\nand forwards the modified request to the server.\nWhat is the main purpose of this test?',
+    qzh: '测试员用 ZAP 拦截请求，把 role=user 改成 role=admin 再发送。这项测试的主要目的是？',
+    opts: [
+      "To measure the application's response time under load.",
+      'To investigate whether the server trusts client-controlled data and improperly allows users to modify their privileges.',
+      'To verify whether the application compresses HTTP requests.',
+      'To check whether the browser correctly renders the HTML response.'],
+    ans: 1,
+    en: 'Everything sent by the client can be modified by the attacker. This test checks whether the server makes authorization decisions based on a client-supplied value: if it accepts role=admin, it is a privilege escalation / broken access control vulnerability (parameter tampering).',
+    zh: '客户端发来的一切都可被篡改。测试服务器是否<b>信任客户端可控数据</b>来决定权限。若接受 role=admin 就是<b>权限提升</b>（OWASP A01 Broken Access Control，参数篡改）。角色应在服务端根据会话确定。',
+    why: [
+      'Wrong: that would be load/performance testing. <span class="zhc">错：那是负载测试。</span>',
+      'Correct: tests trust in client-controlled data and privilege escalation. <span class="zhc">正确：测试是否信任客户端数据、能否提权。</span>',
+      'Wrong: compression is irrelevant. <span class="zhc">错：与压缩无关。</span>',
+      'Wrong: rendering is a browser concern, and the request is modified, not the response. <span class="zhc">错：与浏览器渲染无关。</span>'],
+    kp: [
+      'Never trust the client: hidden fields, cookies, headers, JS checks can all be altered. <span class="zhc">永远不要信任客户端</span>',
+      'ZAP / Burp act as intercepting proxies (man-in-the-middle between browser and server) for manual testing. <span class="zhc">拦截代理工具</span>',
+      'Vertical escalation (user → admin) vs horizontal (user A → user B\'s data, e.g., IDOR). <span class="zhc">垂直越权 vs 水平越权</span>'] },
+
+  { q: 'What is the primary objective of a penetration test?',
+    qzh: '渗透测试的主要目标是什么？',
+    opts: [
+      'To identify and demonstrate security weaknesses by attempting to exploit them under defined conditions.',
+      'To measure the performance and scalability of an application under heavy load.',
+      'To prove mathematically that a software system contains no vulnerabilities.',
+      'To automatically fix all vulnerabilities discovered during testing.'],
+    ans: 0,
+    en: 'A penetration test is an authorized, simulated attack within an agreed scope and rules of engagement. Its goal is to find weaknesses and demonstrate their real impact by actually exploiting them, then report findings and recommendations.',
+    zh: '渗透测试 = 在<b>授权范围和约定条件下</b>模拟真实攻击，通过实际利用来发现并<b>证明</b>漏洞的影响，最后出报告给修复建议。关键词：exploit、defined conditions（范围/规则）。',
+    why: [
+      'Correct: find and demonstrate weaknesses by exploiting them within scope. <span class="zhc">正确。</span>',
+      'Wrong: that is load/performance testing. <span class="zhc">错：那是性能测试。</span>',
+      'Wrong: that would be formal verification; pentests cannot prove absence of vulnerabilities. <span class="zhc">错：那是形式化验证，渗透测试不能证明无漏洞。</span>',
+      'Wrong: pentesters report; developers fix. <span class="zhc">错：渗透测试只报告，不负责修复。</span>'],
+    kp: [
+      'Phases: planning/scoping → reconnaissance → scanning → exploitation → post-exploitation → reporting. <span class="zhc">流程：规划 → 侦察 → 扫描 → 利用 → 后渗透 → 报告</span>',
+      'Black-box / grey-box / white-box depending on tester knowledge. <span class="zhc">黑盒 / 灰盒 / 白盒</span>',
+      'Vulnerability scan (automated, finds candidates) vs pentest (manual, exploits and proves impact). <span class="zhc">漏洞扫描 vs 渗透测试</span>'] },
+
+  { q: 'Which of the following is the most appropriate set of information to include in a security test case?',
+    qzh: '安全测试用例中最应包含哪组信息？',
+    opts: [
+      'The vulnerability classification, its CVSS score, and the tech stack of the system under test.',
+      'Test objective, preconditions, test steps, expected result, actual result, and test status.',
+      'The name of the tester and the date on which the test was performed.',
+      'The complete source code of the application and all available user accounts.'],
+    ans: 1,
+    en: 'A test case must be reproducible and verifiable: what is being tested (objective), the required starting state (preconditions), how to perform it (steps), what should happen (expected result), what did happen (actual result), and pass/fail (status).',
+    zh: '测试用例要<b>可复现、可判定</b>：测试目标、前置条件、测试步骤、预期结果、实际结果、测试状态（通过/失败）。',
+    why: [
+      'Wrong: these describe a finding/report, not how to run a test. <span class="zhc">错：那是漏洞报告的内容。</span>',
+      'Correct: the standard structure of a test case. <span class="zhc">正确：标准测试用例结构。</span>',
+      'Wrong: useful metadata but not enough to execute or evaluate the test. <span class="zhc">错：只是元数据，不足以执行测试。</span>',
+      'Wrong: excessive and a security risk (credentials in test docs). <span class="zhc">错：信息过多且有泄露风险。</span>'],
+    kp: [
+      'Expected result is defined before execution; comparing expected vs actual gives the verdict. <span class="zhc">预期结果须在执行前定义</span>',
+      'Security test cases are often derived from threat models, misuse/abuse cases and ASVS requirements. <span class="zhc">来源：威胁模型、滥用用例、ASVS</span>'] },
+
+  { q: 'A test case is designed to check whether a regular user can access an administrative page. Which combination of preconditions and expected result is most appropriate?',
+    qzh: '测试普通用户能否访问管理员页面，哪种前置条件与预期结果组合最合适？',
+    opts: [
+      'Preconditions: The user is logged in as an administrator. Expected result: The page is displayed.',
+      'Preconditions: The user has no account. Expected result: The application displays the administrative page.',
+      'Preconditions: The user is authenticated with a regular account. Expected result: Access to the administrative page is denied.',
+      'Preconditions: The user is not authenticated. Expected result: The page is displayed.'],
+    ans: 2,
+    en: 'The precondition must match the scenario being tested (a regular, authenticated user), and the expected result must describe the secure behavior (access denied, e.g., HTTP 403). If the page is shown, the test fails and reveals broken access control.',
+    zh: '前置条件要与场景一致（<b>已登录的普通用户</b>），预期结果写<b>安全的正确行为</b>（拒绝访问，如 403）。若页面被显示，测试失败，说明存在越权漏洞。',
+    why: [
+      'Wrong: tests the admin, not a regular user. <span class="zhc">错：测的是管理员。</span>',
+      'Wrong: wrong precondition, and the expected result describes insecure behavior. <span class="zhc">错：前提不对，预期还是不安全行为。</span>',
+      'Correct: regular user → access denied. <span class="zhc">正确：普通用户 → 拒绝访问。</span>',
+      'Wrong: wrong precondition (unauthenticated), and expecting the page to be shown is insecure. <span class="zhc">错：前提是未登录，预期结果也不安全。</span>'],
+    kp: [
+      'Negative testing: verify the system correctly rejects what must not be allowed. <span class="zhc">负向测试</span>',
+      'Access control must be enforced on the server for every request (complete mediation), not just by hiding links in the UI. <span class="zhc">每个请求都在服务端校验权限，隐藏菜单不等于访问控制</span>'] },
+
+  { q: 'Which of the following vulnerabilities is particularly suitable for detection using static source code analysis?',
+    qzh: '下列哪种漏洞特别适合用静态源码分析发现？',
+    opts: [
+      'An application that responds too slowly when 10,000 users access it simultaneously.',
+      'A web server that is physically disconnected from the network.',
+      "A hardcoded database password in the application's source code.",
+      'A server that is currently unavailable due to a network outage.'],
+    ans: 2,
+    en: 'A hardcoded secret is literally present in the source text, so static analysis (pattern matching, entropy checks, secret scanners) can find it without running anything. The other options are runtime, performance or infrastructure conditions that do not appear in code.',
+    zh: '硬编码密码直接写在源码里，静态分析（模式匹配、熵检测、密钥扫描器如 gitleaks）无需运行即可发现（CWE-798）。其余选项都是运行时/性能/基础设施问题，代码里看不出来。',
+    why: [
+      'Wrong: performance under load needs load testing. <span class="zhc">错：需负载测试。</span>',
+      'Wrong: a physical/network condition, not visible in code. <span class="zhc">错：物理/网络状态，代码中看不到。</span>',
+      'Correct: secrets in source code are a classic SAST finding. <span class="zhc">正确：硬编码密钥是典型 SAST 发现。</span>',
+      'Wrong: an operational outage, detected by monitoring. <span class="zhc">错：运维故障，靠监控发现。</span>'],
+    kp: [
+      'Fix: store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager); rotate any secret ever committed, since git history keeps it. <span class="zhc">用环境变量/密钥管理服务；泄露过的密钥要轮换</span>',
+      'Other good SAST targets: SQL string concatenation, dangerous functions (eval, strcpy), weak crypto APIs, missing input validation. <span class="zhc">其他适合 SAST 的问题</span>'] }
+]}
+];
+
+// ---------- state ----------
+const KEY = 'ss_mc_review_v1';
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
+  set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+};
+let state = Object.assign({ tab: 'ALL', answers: {}, wrongOnly: false, shuffle: false }, store.get());
+const save = () => store.set(state);
+const $ = (id) => document.getElementById(id);
+
+function order(sec, qi, n) {
+  const idx = [...Array(n).keys()];
+  if (!state.shuffle) return idx;
+  let s = 0; for (const c of sec.id + qi) s = (s * 31 + c.charCodeAt(0)) >>> 0;
+  s = (s + (state.seed || 1)) >>> 0;
+  for (let i = n - 1; i > 0; i--) { s = (s * 1103515245 + 12345) >>> 0; const j = s % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+
+function renderTabs() {
+  const tabs = [{ id: 'ALL', name: '全部', n: DATA.reduce((a, s) => a + s.qs.length, 0) }]
+    .concat(DATA.map(s => ({ id: s.id, name: s.id, n: s.qs.length })));
+  $('tabs').innerHTML = tabs.map(t => `<button class="tab ${state.tab === t.id ? 'on' : ''}" data-tab="${t.id}">${t.name}<small>${t.n}</small></button>`).join('');
+}
+
+function renderScore() {
+  const secs = state.tab === 'ALL' ? DATA : DATA.filter(s => s.id === state.tab);
+  let total = 0, done = 0, right = 0;
+  secs.forEach(s => s.qs.forEach((q, i) => {
+    total++; const a = state.answers[s.id + '-' + i];
+    if (a !== undefined && a !== -1) { done++; if (a === q.ans) right++; }
+  }));
+  $('score').textContent = `已答 ${done}/${total} · 正确 ${right}` + (done ? ` (${Math.round(right / done * 100)}%)` : '');
+}
+
+function qHTML(sec, q, qi) {
+  const key = sec.id + '-' + qi;
+  const a = state.answers[key];
+  const done = a !== undefined;
+  const ord = order(sec, qi, q.opts.length);
+  const opts = ord.map((oi, pos) => {
+    let cls = '';
+    if (done) { if (oi === q.ans) cls = 'ok'; else if (oi === a) cls = 'no'; }
+    return `<button class="opt ${cls}" data-key="${key}" data-oi="${oi}" ${done ? 'disabled' : ''}><span class="lb">${sec.labels[pos]}</span><span>${q.opts[oi]}</span></button>`;
+  }).join('');
+  const posOf = (oi) => sec.labels[ord.indexOf(oi)];
+  const whyList = ord.map(oi => `<li class="${oi === q.ans ? 'right' : ''}"><b>${posOf(oi)}.</b> ${q.why[oi]}</li>`).join('');
+  const st = !done ? '' : (a === q.ans ? '✅' : (a === -1 ? '👀' : '❌'));
+  const verdict = !done ? '' : a === q.ans ? '<div class="verdict ok">✅ Correct · 回答正确</div>'
+    : a === -1 ? `<div class="verdict ok">👀 Answer · 答案：${posOf(q.ans)}</div>`
+    : `<div class="verdict no">❌ Incorrect · 正确答案是 ${posOf(q.ans)}</div>`;
+  return `<div class="q ${done ? 'done' : ''}" id="q-${key}">
+    <div class="q-head">${sec.id} · Question ${qi + 1}<span class="st">${st}</span></div>
+    <p class="q-text">${q.q}</p>
+    <p class="q-zh">${q.qzh}</p>
+    <div class="opts">${opts}</div>
+    <div class="fb">
+      ${verdict}
+      <div class="box en"><h4>Explanation</h4><p>${q.en}</p></div>
+      <div class="box zh"><h4>中文注释</h4><p>${q.zh}</p></div>
+      <div class="box en"><h4>Option by option · 逐项分析</h4><ul class="why-list">${whyList}</ul></div>
+      <div class="box kp"><h4>Related knowledge · 相关知识点</h4><ul>${q.kp.map(k => `<li>${k}</li>`).join('')}</ul></div>
+    </div>
+  </div>`;
+}
+
+function render() {
+  renderTabs(); renderScore();
+  $('wrongOnly').checked = state.wrongOnly; $('shuffle').checked = state.shuffle;
+  const secs = state.tab === 'ALL' ? DATA : DATA.filter(s => s.id === state.tab);
+  let html = '';
+  secs.forEach(sec => {
+    const items = sec.qs.map((q, i) => ({ q, i })).filter(({ q, i }) => {
+      if (!state.wrongOnly) return true;
+      const a = state.answers[sec.id + '-' + i];
+      return a !== undefined && a !== -1 && a !== q.ans;
+    });
+    if (!items.length) return;
+    html += `<div class="sec-title">${sec.name}<span class="pill">${sec.zh}</span></div>`;
+    html += items.map(({ q, i }) => qHTML(sec, q, i)).join('');
+  });
+  $('list').innerHTML = html || `<div class="empty">${state.wrongOnly ? '🎉 没有错题' : '没有题目'}</div>`;
+}
+
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.tab');
+  if (tab) { state.tab = tab.dataset.tab; save(); render(); window.scrollTo({ top: 0 }); return; }
+  const opt = e.target.closest('.opt');
+  if (opt && !opt.disabled) {
+    state.answers[opt.dataset.key] = +opt.dataset.oi; save();
+    const key = opt.dataset.key; const [sid, qi] = key.split('-');
+    const sec = DATA.find(s => s.id === sid);
+    const el = $('q-' + key);
+    const tmp = document.createElement('div'); tmp.innerHTML = qHTML(sec, sec.qs[+qi], +qi);
+    el.replaceWith(tmp.firstElementChild); renderScore();
+  }
+});
+$('wrongOnly').onchange = (e) => { state.wrongOnly = e.target.checked; save(); render(); };
+$('shuffle').onchange = (e) => { state.shuffle = e.target.checked; state.seed = (Math.random() * 1e9) >>> 0; save(); render(); };
+$('reset').onclick = () => {
+  const secs = state.tab === 'ALL' ? DATA : DATA.filter(s => s.id === state.tab);
+  secs.forEach(s => s.qs.forEach((_, i) => delete state.answers[s.id + '-' + i]));
+  state.wrongOnly = false; if (state.shuffle) state.seed = (Math.random() * 1e9) >>> 0;
+  save(); render(); window.scrollTo({ top: 0 });
+};
+$('revealAll').onclick = () => {
+  const secs = state.tab === 'ALL' ? DATA : DATA.filter(s => s.id === state.tab);
+  secs.forEach(s => s.qs.forEach((_, i) => { const k = s.id + '-' + i; if (state.answers[k] === undefined) state.answers[k] = -1; }));
+  save(); render();
+};
+render();
+</script>
+</body>
+</html>
