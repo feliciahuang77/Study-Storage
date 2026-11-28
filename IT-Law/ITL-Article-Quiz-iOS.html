@@ -673,6 +673,26 @@ body.mode-flip #result-toast { display: none; }
 [data-theme="dark"] .en mark { background: rgba(250, 204, 21, 0.32); }
 .de { margin-top: 4px; font-size: 12px; color: var(--text-muted); font-style: italic; line-height: 1.6; }
 .brand h1 .emo { -webkit-text-fill-color: initial; background: none; }
+
+/* 搜索框 */
+.search-box { max-width: 680px; margin: 0 auto 12px auto; position: relative; }
+.search-box input {
+  width: 100%; padding: 11px 40px 11px 40px; font-size: 16px; font-family: inherit;
+  color: var(--text-main); background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-md); outline: none; box-shadow: var(--card-shadow);
+  -webkit-appearance: none; appearance: none;
+}
+.search-box input::placeholder { color: var(--text-muted); }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+.search-box .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: 0.6; pointer-events: none; }
+.search-box .clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: none;
+  width: 28px; height: 28px; border: none; border-radius: 50%; cursor: pointer;
+  background: var(--primary-light); color: var(--text-muted); font-size: 13px;
+}
+.search-box.has-value .clear { display: block; }
+body.searching .word-bank, body.searching #submitBtn, body.searching #flipAllBtn { display: none !important; }
 </style>
 </head>
 
@@ -691,6 +711,12 @@ body.mode-flip #result-toast { display: none; }
 </div>
 
 <!-- 课次筛选 -->
+<div class="search-box" id="searchBox">
+  <span class="ico">🔍</span>
+  <input type="search" id="searchInput" placeholder="搜条文号、英文或中文，如 Art. 32、consent、加密" autocomplete="off" enterkeyhint="search">
+  <button class="clear" id="searchClear" aria-label="清空搜索">✕</button>
+</div>
+
 <div class="filter-bar" id="filterBar"></div>
 
 <!-- 填空 / 翻卡 -->
@@ -987,7 +1013,8 @@ function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 
 let lecFilter = store.get(KEY.lec, "ALL");
 let studyMode = store.get(KEY.mode, "fill");   // fill = 选条文填空, flip = 翻卡
-let listMode = "all";                          // all / fav / wrong
+let listMode = "all";
+let query = "";                                // 搜索关键词                          // all / fav / wrong
 let shuffled = false;
 let cards = [];
 let currentPage = 0;
@@ -1033,7 +1060,7 @@ function renderFilters() {
   const count = (lec) => CARDS.filter(c => lec === "ALL" || c.lec === lec).length;
   const items = [["ALL", "全部"], ...LECTURES];
   document.getElementById("filterBar").innerHTML = items.map(([k, label]) =>
-    `<button class="chip ${listMode === "all" && lecFilter === k ? "active" : ""}" data-lec="${k}">${esc(label)}<span class="n">${count(k)}</span></button>`
+    `<button class="chip ${!query && listMode === "all" && lecFilter === k ? "active" : ""}" data-lec="${k}">${esc(label)}<span class="n">${count(k)}</span></button>`
   ).join("");
   document.querySelectorAll("#filterBar .chip").forEach(b => {
     b.onclick = () => {
@@ -1050,6 +1077,7 @@ function buildCards() {
   if (listMode === "fav") list = CARDS.filter(isFav);
   else if (listMode === "wrong") list = CARDS.filter(isWrong);
   else list = CARDS.filter(c => lecFilter === "ALL" || c.lec === lecFilter);
+  if (query) list = CARDS.filter(matches);      // 搜索时在全部卡片里找
   if (shuffled) {
     list = [...list];
     for (let i = list.length - 1; i > 0; i--) {
@@ -1061,6 +1089,10 @@ function buildCards() {
 }
 
 function setList(mode) {
+  if (query) {   // 点课次 / 收藏 / 错题 / 首页时退出搜索
+    query = ""; document.getElementById("searchInput").value = ""; document.getElementById("searchBox").classList.remove("has-value");
+    document.body.classList.remove("searching");
+  }
   listMode = mode;
   currentPage = 0;
   const tips = { all: "⚔️ 练习模式", fav: "💎 收藏夹", wrong: "🔥 错题本" };
@@ -1135,7 +1167,7 @@ function renderPage() {
   document.getElementById("jumpInput").value = currentPage + 1;
 
   if (!cards.length) {
-    const msg = listMode === "fav" ? "还没有收藏，点卡片右上角的 ⭐ 收藏" : listMode === "wrong" ? "🎉 错题本是空的" : "这一课还没有卡片";
+    const msg = query ? `没有找到和「${esc(query)}」相关的卡片` : listMode === "fav" ? "还没有收藏，点卡片右上角的 ⭐ 收藏" : listMode === "wrong" ? "🎉 错题本是空的" : "这一课还没有卡片";
     container.innerHTML = `<div class="empty"><span class="big">${listMode === "wrong" ? "🎉" : "📭"}</span>${msg}</div>`;
     return;
   }
@@ -1166,9 +1198,10 @@ function renderPage() {
     };
 
     if (studyMode === "flip") card.onclick = () => flipCard(card, c);
+    if (query) flipCard(card, c, true);         // 搜索结果直接显示答案
   });
 
-  if (studyMode === "fill") {
+  if (studyMode === "fill" && !query) {
     pageCards.map(c => c.answer).sort(() => Math.random() - 0.5).forEach(createWordElement);
     document.querySelectorAll(".target-word").forEach(bindSlot);
   }
@@ -1332,6 +1365,30 @@ document.getElementById("shuffleBtn").onclick = () => {
 };
 
 // 初始化
+/* ==================== 搜索 ==================== */
+// 忽略大小写、空格和句点：输入「art 32」「Art.32」都能找到「Art. 32 (1) GDPR」
+const norm = (s) => String(s).toLowerCase().replace(/\[\[|\]\]|\*\*/g, "").replace(/[\s.]+/g, "");
+function matches(c) {
+  const q = norm(query);
+  return !q || norm(haystack(c)).includes(q);
+}
+function setQuery(v) {
+  query = v.trim();
+  document.getElementById("searchBox").classList.toggle("has-value", !!v);
+  document.body.classList.toggle("searching", !!query);
+  currentPage = 0;
+  document.getElementById("modeTip").textContent = query ? "🔍 搜索结果" : { all: "⚔️ 练习模式", fav: "💎 收藏夹", wrong: "🔥 错题本" }[listMode];
+  buildCards(); renderFilters(); renderPage();
+}
+document.getElementById("searchInput").addEventListener("input", (e) => setQuery(e.target.value));
+document.getElementById("searchClear").onclick = () => {
+  const i = document.getElementById("searchInput"); i.value = ""; setQuery(""); i.focus();
+};
+function haystack(c) {
+  const h = EN_HINTS[c.answer];
+  return [c.lec, c.text, c.note, h ? h.r.map(r => r.join(" ")).join(" ") : ""].join(" ");
+}
+
 initTheme();
 if (lecFilter !== "ALL" && !LECTURES.some(([k]) => k === lecFilter)) lecFilter = "ALL";
 document.body.classList.toggle("mode-flip", studyMode === "flip");

@@ -730,6 +730,26 @@ body.mode-flip #result-toast { display: none; }
 body.mode-flip .word-bank, body.mode-pick .word-bank { display: none; }
 #result-toast { min-height: 0; }
 .brand h1 .emo { -webkit-text-fill-color: initial; background: none; }
+
+/* 搜索框 */
+.search-box { max-width: 680px; margin: 0 auto 12px auto; position: relative; }
+.search-box input {
+  width: 100%; padding: 11px 40px 11px 40px; font-size: 16px; font-family: inherit;
+  color: var(--text-main); background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-md); outline: none; box-shadow: var(--card-shadow);
+  -webkit-appearance: none; appearance: none;
+}
+.search-box input::placeholder { color: var(--text-muted); }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+.search-box .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: 0.6; pointer-events: none; }
+.search-box .clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: none;
+  width: 28px; height: 28px; border: none; border-radius: 50%; cursor: pointer;
+  background: var(--primary-light); color: var(--text-muted); font-size: 13px;
+}
+.search-box.has-value .clear { display: block; }
+body.searching .word-bank, body.searching #submitBtn, body.searching #flipAllBtn { display: none !important; }
 </style>
 </head>
 
@@ -744,6 +764,12 @@ body.mode-flip .word-bank, body.mode-pick .word-bank { display: none; }
     <button class="theme-toggle-btn" id="shuffleBtn" title="打乱顺序 / 恢复课次顺序">🔀</button>
     <button class="theme-toggle-btn" id="themeToggleBtn" title="切换深色/浅色模式">🌙</button>
   </div>
+</div>
+
+<div class="search-box" id="searchBox">
+  <span class="ico">🔍</span>
+  <input type="search" id="searchInput" placeholder="搜条文号、英文、德语或中文，如 Art. 4、controller、Einwilligung" autocomplete="off" enterkeyhint="search">
+  <button class="clear" id="searchClear" aria-label="清空搜索">✕</button>
 </div>
 
 <div class="filter-bar" id="filterBar"></div>
@@ -1091,6 +1117,7 @@ function enGapped(en) {
 let lecFilter = store.get(KEY.lec, "ALL");
 let studyMode = store.get(KEY.mode, "flip");   // flip = 条文号→英文, pick = 英文→条文号
 let listMode = "all";
+let query = "";                                // 搜索关键词
 let shuffled = false;
 let cards = [];
 let currentPage = 0;
@@ -1126,7 +1153,7 @@ themeBtn.onclick = () => {
 function renderFilters() {
   const count = (lec) => CARDS.filter(c => lec === "ALL" || c.l === lec).length;
   document.getElementById("filterBar").innerHTML = [["ALL", "全部"], ...LECTURES].map(([k, label]) =>
-    `<button class="chip ${listMode === "all" && lecFilter === k ? "active" : ""}" data-lec="${k}">${esc(label)}<span class="n">${count(k)}</span></button>`
+    `<button class="chip ${!query && listMode === "all" && lecFilter === k ? "active" : ""}" data-lec="${k}">${esc(label)}<span class="n">${count(k)}</span></button>`
   ).join("");
   document.querySelectorAll("#filterBar .chip").forEach(b => b.onclick = () => {
     lecFilter = b.dataset.lec; store.set(KEY.lec, lecFilter); setList("all");
@@ -1136,6 +1163,7 @@ function renderFilters() {
 function buildCards() {
   let list = listMode === "fav" ? CARDS.filter(isFav) : listMode === "wrong" ? CARDS.filter(isWrong)
            : CARDS.filter(c => lecFilter === "ALL" || c.l === lecFilter);
+  if (query) list = CARDS.filter(matches);      // 搜索时在全部卡片里找
   if (shuffled) {
     list = [...list];
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
@@ -1144,6 +1172,10 @@ function buildCards() {
 }
 
 function setList(mode) {
+  if (query) {   // 点课次 / 收藏 / 错题 / 首页时退出搜索
+    query = ""; document.getElementById("searchInput").value = ""; document.getElementById("searchBox").classList.remove("has-value");
+    document.body.classList.remove("searching");
+  }
   listMode = mode; currentPage = 0;
   document.getElementById("modeTip").textContent = { all: "⚔️ 练习模式", fav: "💎 收藏夹", wrong: "🔥 错题本" }[mode];
   buildCards(); renderFilters(); renderPage();
@@ -1188,15 +1220,15 @@ function renderPage() {
   document.getElementById("jumpInput").value = currentPage + 1;
 
   if (!cards.length) {
-    const msg = listMode === "fav" ? "还没有收藏，点卡片右上角的 ⭐ 收藏" : listMode === "wrong" ? "错题本是空的" : "这一课还没有卡片";
+    const msg = query ? `没有找到和「${esc(query)}」相关的卡片` : listMode === "fav" ? "还没有收藏，点卡片右上角的 ⭐ 收藏" : listMode === "wrong" ? "错题本是空的" : "这一课还没有卡片";
     container.innerHTML = `<div class="empty"><span class="big">${listMode === "wrong" ? "🎉" : "📭"}</span>${msg}</div>`;
     return;
   }
 
   cards.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE).forEach(c => {
     const card = document.createElement("div");
-    card.className = "question-card" + (studyMode === "flip" ? " flip" : "");
-    if (studyMode === "flip") {
+    card.className = "question-card" + (studyMode === "flip" || query ? " flip" : "");
+    if (studyMode === "flip" || query) {
       card.innerHTML = `
         ${metaHTML(c)}
         <div class="question-row">
@@ -1224,6 +1256,7 @@ function renderPage() {
     const star = card.querySelector(".star-btn");
     star.onclick = (e) => { e.stopPropagation(); const on = !isFav(c); toggleIn(KEY.fav, c.id, on); star.classList.toggle("active", on); };
     container.appendChild(card);
+    if (query) reveal(card, c);                 // 搜索结果直接显示答案
   });
 }
 
@@ -1294,6 +1327,27 @@ document.getElementById("shuffleBtn").onclick = () => {
   shuffled = !shuffled; toast(shuffled ? "🔀 已打乱顺序" : "📚 已恢复课次顺序");
   currentPage = 0; buildCards(); renderPage();
 };
+
+/* ==================== 搜索 ==================== */
+// 忽略大小写、空格和句点：输入「art 32」「Art.32」都能找到「Art. 32 (1) GDPR」
+const norm = (s) => String(s).toLowerCase().replace(/\[\[|\]\]|\*\*/g, "").replace(/[\s.]+/g, "");
+function matches(c) {
+  const q = norm(query);
+  return !q || norm(haystack(c)).includes(q);
+}
+function setQuery(v) {
+  query = v.trim();
+  document.getElementById("searchBox").classList.toggle("has-value", !!v);
+  document.body.classList.toggle("searching", !!query);
+  currentPage = 0;
+  document.getElementById("modeTip").textContent = query ? "🔍 搜索结果" : { all: "⚔️ 练习模式", fav: "💎 收藏夹", wrong: "🔥 错题本" }[listMode];
+  buildCards(); renderFilters(); renderPage();
+}
+document.getElementById("searchInput").addEventListener("input", (e) => setQuery(e.target.value));
+document.getElementById("searchClear").onclick = () => {
+  const i = document.getElementById("searchInput"); i.value = ""; setQuery(""); i.focus();
+};
+function haystack(c) { return [c.l, c.c, c.t, c.tag, c.en, c.de, c.n].join(" "); }
 
 initTheme();
 if (lecFilter !== "ALL" && !LECTURES.some(([k]) => k === lecFilter)) lecFilter = "ALL";
