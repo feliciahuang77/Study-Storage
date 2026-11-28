@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>📖 ITL 定义与关键英文表述</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ==================== 变量定义 & 全局样式 ==================== */
+:root {
+  /* 柔和淡紫色调 Light Purple Theme */
+  --bg-gradient-1: #f3f0ff;
+  --bg-gradient-2: #e8e0ff;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(186, 166, 255, 0.3);
+  --card-shadow: 0 10px 25px -5px rgba(138, 107, 255, 0.12), 0 8px 10px -6px rgba(138, 107, 255, 0.08);
+  
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-light: #f5f3ff;
+  --primary-glow: rgba(139, 92, 246, 0.35);
+  
+  --text-main: #2d264b;
+  --text-muted: #736b8e;
+  
+  --slot-bg: #ede9fe;
+  --slot-border: #c4b5fd;
+  --slot-text: #5b21b6;
+  
+  --correct-bg: #dcfce7;
+  --correct-border: #4ade80;
+  --correct-text: #15803d;
+  
+  --error-bg: #ffe4e6;
+  --error-border: #fb7185;
+  --error-text: #be123c;
+  
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --panel-border: rgba(221, 214, 254, 0.8);
+  --chip-bg: #f5f3ff;
+  --chip-border: #ddd6fe;
+  --chip-text: #4c1d95;
+  --chip-shadow: 0 4px 12px rgba(139, 92, 246, 0.08);
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+[data-theme="dark"] {
+  /* 深色模式 Dark Purple Theme */
+  --bg-gradient-1: #0f0c1b;
+  --bg-gradient-2: #1a152e;
+  --card-bg: rgba(28, 23, 48, 0.82);
+  --card-border: rgba(139, 92, 246, 0.25);
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-light: #2e264f;
+  --primary-glow: rgba(167, 139, 250, 0.4);
+  
+  --text-main: #f1f0f7;
+  --text-muted: #a39bbd;
+  
+  --slot-bg: #292042;
+  --slot-border: #6d28d9;
+  --slot-text: #ddd6fe;
+  
+  --correct-bg: #064e3b;
+  --correct-border: #10b981;
+  --correct-text: #a7f3d0;
+  
+  --error-bg: #4c0519;
+  --error-border: #f43f5e;
+  --error-text: #fecdd3;
+  
+  --panel-bg: rgba(21, 17, 36, 0.92);
+  --panel-border: rgba(139, 92, 246, 0.3);
+  --chip-bg: #271f3f;
+  --chip-border: #4c1d95;
+  --chip-text: #e9d5ff;
+  --chip-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2));
+  background-attachment: fixed;
+  color: var(--text-main);
+  margin: 0;
+  padding: 16px 12px 240px 12px;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ==================== 顶栏 Header ==================== */
+.header {
+  max-width: 680px;
+  margin: 0 auto 16px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.mode-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 30px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-toggle-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.85) rotate(15deg);
+}
+
+/* ==================== 答题卡片 Containers & Cards ==================== */
+#quiz-container {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.question-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  animation: cardEntrance 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question-card:nth-child(1) { animation-delay: 0.05s; }
+.question-card:nth-child(2) { animation-delay: 0.10s; }
+.question-card:nth-child(3) { animation-delay: 0.15s; }
+.question-card:nth-child(4) { animation-delay: 0.20s; }
+.question-card:nth-child(5) { animation-delay: 0.25s; }
+.question-card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes cardEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.question-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sentence {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-main);
+  font-weight: 500;
+  flex: 1;
+}
+
+/* 填空槽 Slot Styling */
+.target-word {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  padding: 3px 10px;
+  margin: 0 4px;
+  border-radius: var(--radius-sm);
+  background: var(--slot-bg);
+  border: 2px dashed var(--slot-border);
+  color: var(--slot-text);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.target-word:active {
+  transform: scale(0.94);
+}
+
+.target-word[data-filled] {
+  background: var(--primary-light);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  box-shadow: 0 4px 12px var(--primary-glow);
+  animation: slotFill 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slotFill {
+  0% { transform: scale(0.85); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* 验证反馈状态 */
+.target-word.correct {
+  background: var(--correct-bg) !important;
+  border-color: var(--correct-border) !important;
+  color: var(--correct-text) !important;
+  animation: correctBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes correctBounce {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.12) translateY(-4px); }
+  70% { transform: scale(0.98); }
+}
+
+.target-word.error {
+  background: var(--error-bg) !important;
+  border-color: var(--error-border) !important;
+  color: var(--error-text) !important;
+  animation: errorShake 0.4s ease-in-out;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* 收藏星号 Star Button */
+.star-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: 20px;
+  opacity: 0.3;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+  padding: 2px;
+}
+
+.star-btn:active {
+  transform: scale(0.7);
+}
+
+.star-btn.active {
+  opacity: 1;
+  transform: scale(1.15) rotate(10deg);
+  filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.5));
+}
+
+/* 答案详情行 Answer Details Row */
+.answer-row {
+  font-size: 13px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--card-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.correct-answer { color: var(--correct-border); font-weight: 700; }
+.user-answer { color: var(--error-border); font-weight: 700; text-decoration: line-through; }
+
+/* ==================== 底部固定控制面板 Bottom Shelf ==================== */
+.bottom-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border-top: 1px solid var(--panel-border);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.15);
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) 14px;
+  z-index: 100;
+  max-width: 680px;
+  margin: 0 auto;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.word-bank-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-height: 105px;
+  overflow-y: auto;
+  padding: 4px;
+  margin-bottom: 8px;
+}
+
+.word {
+  padding: 8px 14px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--chip-text);
+  cursor: pointer;
+  box-shadow: var(--chip-shadow);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.word:active {
+  transform: scale(0.92);
+}
+
+.word.selected {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px var(--primary-glow);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* 控制按钮与跳页 Action Bar */
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--card-border);
+}
+
+.btn-group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+button.btn {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--chip-bg);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid var(--card-border);
+}
+
+button.btn:active {
+  transform: scale(0.92);
+  opacity: 0.9;
+}
+
+button.btn-primary {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 12px var(--primary-glow);
+  flex: 1;
+}
+
+/* ⚡ 跳页专区 Jump Input Group */
+.jump-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jump-input {
+  width: 42px;
+  height: 38px;
+  border: 1px solid var(--card-border);
+  background: var(--chip-bg);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+
+#result-toast {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+  min-height: 18px;
+  margin-bottom: 4px;
+}
+
+/* ==================== 动效 & 粒子 Particles ==================== */
+.confetti-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  animation: popAndFall 0.8s ease-out forwards;
+}
+
+@keyframes popAndFall {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+}
+
+/* ==================== ITL 卡片新增样式 ==================== */
+:root { --gold: #f59e0b; }
+* { user-select: auto; }
+button, .word, .chip, .star-btn, .target-word { user-select: none; }
+body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+
+.header-actions { display: flex; gap: 8px; }
+
+/* 课次筛选与模式切换 */
+.filter-bar {
+  max-width: 680px;
+  margin: 0 auto 14px auto;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 4px 6px;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--chip-text);
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.chip:active { transform: scale(0.92); }
+.chip.active {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+.chip .n { opacity: 0.7; font-weight: 600; margin-left: 3px; }
+
+.mode-switch {
+  max-width: 680px;
+  margin: 0 auto 14px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--chip-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+.mode-switch button {
+  border: none;
+  background: transparent;
+  padding: 9px 0;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.mode-switch button.on {
+  background: var(--card-bg);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* 卡片元信息 */
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.lec-tag {
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--card-border);
+}
+.prio { color: var(--gold); letter-spacing: 1px; }
+.wrong-tag { color: var(--error-border); }
+
+.target-word.blank { color: var(--text-muted); font-weight: 600; }
+.target-word.revealed {
+  background: var(--correct-bg) !important;
+  border: 2px solid var(--correct-border) !important;
+  color: var(--correct-text) !important;
+}
+
+/* 解析 */
+.note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-main);
+  animation: fadeIn 0.3s ease;
+}
+.note b { color: var(--primary); }
+
+/* 翻卡模式 */
+.question-card.flip { cursor: pointer; }
+.flip-hint { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.judge {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.judge button {
+  flex: 1;
+  padding: 9px 0;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--card-border);
+  background: var(--chip-bg);
+  color: var(--text-main);
+}
+.judge .know.on { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+.judge .dunno.on { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+
+.empty {
+  text-align: center;
+  padding: 50px 16px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.empty .big { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+
+/* 底部面板在翻卡模式下隐藏词库 */
+body.mode-flip .word-bank { display: none; }
+body.mode-flip #submitBtn { display: none; }
+#flipAllBtn { display: none; flex: 1; }
+body.mode-flip #flipAllBtn { display: inline-flex; }
+
+/* 轻提示，代替 alert() */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(16px + env(safe-area-inset-top));
+  transform: translateX(-50%) translateY(-120%);
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--card-shadow);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: calc(100vw - 32px);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+button.btn { white-space: nowrap; }
+button.btn-primary { min-width: 64px; }
+body.mode-flip #result-toast { display: none; }
+@media (max-width: 400px) {
+  .action-bar { gap: 4px; }
+  button.btn { padding: 10px 9px; }
+  .jump-input { width: 38px; }
+}
+@media (max-width: 360px) {
+  button.btn { padding: 9px 7px; }
+  .jump-input { width: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .question-card { opacity: 1; transform: none; }
+}
+</style>
+
+<style>
+/* ==================== 定义卡片页专用样式 ==================== */
+.cite {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.2px;
+}
+.cite-title { font-size: 12px; font-weight: 600; color: var(--text-muted); margin: 2px 0 8px; }
+.rule-tag { padding: 1px 7px; border-radius: 20px; font-size: 11px; background: var(--slot-bg); color: var(--slot-text); }
+.en {
+  font-size: 15px;
+  line-height: 1.85;
+  font-weight: 500;
+  color: var(--text-main);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.en mark {
+  background: rgba(250, 204, 21, 0.55);
+  color: inherit;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+[data-theme="dark"] .en mark { background: rgba(250, 204, 21, 0.32); }
+.en .gap {
+  display: inline-block;
+  min-width: 70px;
+  border-bottom: 2px dashed var(--slot-border);
+  color: transparent;
+  line-height: 1.2;
+  margin: 0 2px;
+}
+.de { margin-top: 6px; font-size: 12.5px; color: var(--text-muted); font-style: italic; line-height: 1.6; }
+.task {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.opts button {
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.opts button:active { transform: scale(0.95); }
+.opts button.right { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+.opts button.bad { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+.opts button:disabled { cursor: default; }
+.how {
+  max-width: 680px;
+  margin: 0 auto 12px auto;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  padding: 0 6px;
+}
+body.mode-flip .word-bank, body.mode-pick .word-bank { display: none; }
+#result-toast { min-height: 0; }
+.brand h1 .emo { -webkit-text-fill-color: initial; background: none; }
+</style>
+</head>
+
+<body class="mode-flip">
+
+<div class="header">
+  <div class="brand">
+    <h1><span class="emo">📖</span> ITL 定义</h1>
+    <div class="mode-badge" id="modeTip">⚔️ 练习模式</div>
+  </div>
+  <div class="header-actions">
+    <button class="theme-toggle-btn" id="shuffleBtn" title="打乱顺序 / 恢复课次顺序">🔀</button>
+    <button class="theme-toggle-btn" id="themeToggleBtn" title="切换深色/浅色模式">🌙</button>
+  </div>
+</div>
+
+<div class="filter-bar" id="filterBar"></div>
+
+<div class="mode-switch">
+  <button id="flipModeBtn" class="on">📖 条文号 → 背英文</button>
+  <button id="pickModeBtn">🔎 英文 → 认条文号</button>
+</div>
+
+<div class="how" id="howTip"></div>
+
+<div id="quiz-container"></div>
+
+<div class="bottom-panel">
+  <div class="word-bank-header">
+    <span id="bankTip"></span>
+    <span id="pageInfo">1 / 1 页</span>
+  </div>
+  <div class="word-bank" id="wordBank"></div>
+  <div id="result-toast"></div>
+  <div class="action-bar">
+    <div class="btn-group">
+      <button id="prevBtn" class="btn" title="上一页">◀</button>
+      <button id="nextBtn" class="btn" title="下一页">▶</button>
+    </div>
+    <div class="jump-box">
+      <input id="jumpInput" class="jump-input" type="number" min="1" placeholder="页">
+      <button id="jumpBtn" class="btn" title="跳转">Go</button>
+    </div>
+    <button id="flipAllBtn" class="btn btn-primary">👀 全翻</button>
+    <div class="btn-group">
+      <button id="wrongModeBtn" class="btn" title="错题本">❌</button>
+      <button id="favModeBtn" class="btn" title="收藏夹">⭐</button>
+      <button id="allModeBtn" class="btn" title="返回全部">🏠</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================== 音效 ==================== */
+class SoundFx {
+  constructor() { this.ctx = null; }
+  init() { if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } }
+  tone(type, f1, f2, dur, vol) {
+    this.init(); if (!this.ctx) return;
+    const now = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f1, now); o.frequency.exponentialRampToValueAtTime(f2, now + dur * 0.8);
+    g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now + dur);
+  }
+  playCorrect() { this.tone('sine', 1046.5, 1568, 0.3, 0.15); }
+  playError() { this.tone('triangle', 160, 90, 0.25, 0.2); }
+}
+const sfx = new SoundFx();
+
+function triggerConfetti(el) {
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const colors = ['#a78bfa', '#7c3aed', '#34d399', '#f472b6', '#fbbf24'];
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-particle';
+    p.style.backgroundColor = colors[i % colors.length];
+    p.style.left = cx + 'px'; p.style.top = cy + 'px';
+    const a = Math.random() * Math.PI * 2, s = 35 + Math.random() * 45;
+    p.style.setProperty('--dx', Math.cos(a) * s + 'px');
+    p.style.setProperty('--dy', Math.sin(a) * s + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 800);
+  }
+}
+
+/* ==================== 数据 ====================
+   每张卡片 = 复习资料 PDF 里一条「划线关键词」：
+   l 课次 · s 优先级 · c 条文号 · t 条文标题 · tag Rule/Exception · en 英文原文（[[ ]] = 黄色高亮词）· de 德语原文 · n 备注
+   数据由 ITL复习资料/_source/*.py 自动导出。 */
+const DEFS = [
+{"l": "V02", "s": 2, "c": "§ 203 (1) StGB", "t": "Violation of private secrets", "tag": "", "en": "Whoever [[unlawfully]] [[discloses]] [[another's secret]]", "de": "Wer unbefugt ein fremdes Geheimnis … offenbart", "n": ""},
+{"l": "V02", "s": 2, "c": "§ 203 (1) StGB", "t": "Violation of private secrets", "tag": "", "en": "in particular a secret relating to that person's [[personal sphere of life]] or a [[business or trade secret]]", "de": "namentlich ein zum persönlichen Lebensbereich gehörendes Geheimnis oder ein Betriebs- oder Geschäftsgeheimnis", "n": ""},
+{"l": "V02", "s": 2, "c": "§ 203 (1) StGB", "t": "Violation of private secrets", "tag": "", "en": "which was [[confided to]] or otherwise made known to them in their capacity as [[physician]] … [[lawyer]]", "de": "das ihm als Arzt … Rechtsanwalt … anvertraut worden oder sonst bekanntgeworden ist", "n": ""},
+{"l": "V02", "s": 2, "c": "§ 2 No. 1 a) GeschGehG", "t": "Trade Secrets Act", "tag": "", "en": "[[not … generally known]] … or [[readily accessible]] … and is therefore of [[economic value]]", "de": "weder insgesamt noch … allgemein bekannt oder ohne Weiteres zugänglich ist und daher von wirtschaftlichem Wert ist", "n": ""},
+{"l": "V02", "s": 2, "c": "§ 2 No. 1 b) GeschGehG", "t": "Trade Secrets Act", "tag": "", "en": "which is the subject of [[reasonable secrecy measures]] by its lawful holder", "de": "Gegenstand von den Umständen nach angemessenen Geheimhaltungsmaßnahmen durch ihren rechtmäßigen Inhaber ist", "n": "补充：没有合理的保密措施（即 IT 安全措施）就不算商业秘密，这是它和 IT 安全的连接点"},
+{"l": "V02", "s": 2, "c": "§ 2 No. 1 c) GeschGehG", "t": "Trade Secrets Act", "tag": "", "en": "[[legitimate interest]] in keeping it secret", "de": "berechtigtes Interesse an der Geheimhaltung", "n": ""},
+{"l": "V02", "s": 2, "c": "§ 4 (1) No. 1 GeschGehG", "t": "Trade Secrets Act", "tag": "", "en": "[[unauthorised access to, appropriation or copying]]", "de": "unbefugten Zugang zu, unbefugte Aneignung oder unbefugtes Kopieren", "n": ""},
+{"l": "V02", "s": 1, "c": "Art. 68 (1) GDPR", "t": "European Data Protection Board", "tag": "", "en": "The [[European Data Protection Board]] … is hereby established as a body of the Union and shall have [[legal personality]]", "de": "Europäischer Datenschutzausschuss … mit eigener Rechtspersönlichkeit", "n": ""},
+{"l": "V02", "s": 1, "c": "Art. 37 (1) GDPR", "t": "Designation of the data protection officer", "tag": "", "en": "shall [[designate a data protection officer]]", "de": "benennen … einen Datenschutzbeauftragten", "n": ""},
+{"l": "V02", "s": 1, "c": "Art. 37 (6) GDPR", "t": "Designation of the data protection officer", "tag": "", "en": "may be a [[staff member]] … or fulfil the tasks on the basis of a [[service contract]]", "de": "Beschäftigter … oder … auf der Grundlage eines Dienstleistungsvertrags", "n": "内部或外部 DPO"},
+{"l": "V02", "s": 1, "c": "Art. 97 (1) GDPR", "t": "Commission reports", "tag": "", "en": "the Commission shall submit a [[report on the evaluation and review]] of this Regulation", "de": "Bericht über die Bewertung und Überprüfung", "n": ""},
+{"l": "V02", "s": 3, "c": "Art. 8 (1) Charter", "t": "Protection of personal data", "tag": "", "en": "right to the [[protection of personal data]] concerning him or her", "de": "Recht auf Schutz der sie betreffenden personenbezogenen Daten", "n": ""},
+{"l": "V02", "s": 3, "c": "Art. 8 (2) Charter", "t": "Protection of personal data", "tag": "", "en": "processed [[fairly]] for [[specified purposes]]", "de": "nach Treu und Glauben für festgelegte Zwecke", "n": ""},
+{"l": "V02", "s": 3, "c": "Art. 8 (2) Charter", "t": "Protection of personal data", "tag": "", "en": "on the basis of the [[consent]] … or some other [[legitimate basis laid down by law]]", "de": "mit Einwilligung … oder auf einer sonstigen gesetzlich geregelten legitimen Grundlage", "n": ""},
+{"l": "V02", "s": 3, "c": "Art. 8 (2) Charter", "t": "Protection of personal data", "tag": "", "en": "[[right of access]] to data … and the [[right to have it rectified]]", "de": "Recht, Auskunft … zu erhalten und die Berichtigung … zu erwirken", "n": "这两项 + 保护权 = 三项权利"},
+{"l": "V02", "s": 3, "c": "Art. 8 (3) Charter", "t": "Protection of personal data", "tag": "", "en": "subject to control by an [[independent authority]]", "de": "von einer unabhängigen Stelle überwacht", "n": ""},
+{"l": "V02", "s": 2, "c": "Art. 82 (1) GDPR", "t": "Right to compensation and liability", "tag": "", "en": "Any person who has suffered [[material or non-material damage]]", "de": "materieller oder immaterieller Schaden", "n": ""},
+{"l": "V02", "s": 2, "c": "Art. 82 (1) GDPR", "t": "Right to compensation and liability", "tag": "", "en": "as a result of an [[infringement of this Regulation]]", "de": "wegen eines Verstoßes gegen diese Verordnung", "n": ""},
+{"l": "V02", "s": 2, "c": "Art. 82 (1) GDPR", "t": "Right to compensation and liability", "tag": "", "en": "shall have the [[right to receive compensation]] from the controller or processor", "de": "Anspruch auf Schadenersatz gegen den Verantwortlichen oder gegen den Auftragsverarbeiter", "n": ""},
+{"l": "V02", "s": 1, "c": "Art. 77 (1) GDPR", "t": "Right to lodge a complaint", "tag": "", "en": "[[right to lodge a complaint with a supervisory authority]]", "de": "Recht auf Beschwerde bei einer Aufsichtsbehörde", "n": ""},
+{"l": "V02", "s": 1, "c": "Art. 77 (1) GDPR", "t": "Right to lodge a complaint", "tag": "", "en": "if the data subject considers that the processing … [[infringes this Regulation]]", "de": "gegen diese Verordnung verstößt", "n": ""},
+{"l": "V02", "s": 2, "c": "Art. 58 (1) GDPR", "t": "Powers of the supervisory authority", "tag": "", "en": "[[investigative powers]]", "de": "Untersuchungsbefugnisse", "n": ""},
+{"l": "V02", "s": 2, "c": "Art. 58 (2) GDPR", "t": "Powers of the supervisory authority", "tag": "", "en": "[[corrective powers]]：(a) issue [[warnings]]；(b) issue [[reprimands]]", "de": "Abhilfebefugnisse: Warnung, Verwarnung", "n": ""},
+{"l": "V02", "s": 2, "c": "Art. 58 (2) f) GDPR", "t": "Powers of the supervisory authority", "tag": "", "en": "[[temporary or definitive limitation including a ban on processing]]", "de": "Beschränkung der Verarbeitung, einschließlich eines Verbots", "n": ""},
+{"l": "V02", "s": 2, "c": "Art. 58 (2) i) GDPR", "t": "Powers of the supervisory authority", "tag": "", "en": "[[impose an administrative fine pursuant to Article 83]]", "de": "Geldbuße gemäß Artikel 83 verhängen", "n": ""},
+{"l": "V02", "s": 2, "c": "Art. 58 (3) GDPR", "t": "Powers of the supervisory authority", "tag": "", "en": "[[authorisation and advisory powers]]", "de": "Genehmigungsbefugnisse und beratende Befugnisse", "n": ""},
+{"l": "V02", "s": 3, "c": "Art. 83 (1) GDPR", "t": "General conditions for imposing administrative fines", "tag": "", "en": "[[effective, proportionate and dissuasive]]", "de": "wirksam, verhältnismäßig und abschreckend", "n": ""},
+{"l": "V02", "s": 3, "c": "Art. 83 (4) GDPR", "t": "General conditions for imposing administrative fines", "tag": "", "en": "up to [[10 000 000 EUR]] … up to [[2 %]] of the [[total worldwide annual turnover]] … [[whichever is higher]]", "de": "bis zu 10 000 000 EUR … bis zu 2 % seines gesamten weltweit erzielten Jahresumsatzes … je nachdem, welcher der Beträge höher ist", "n": ""},
+{"l": "V02", "s": 3, "c": "Art. 83 (4) a) GDPR", "t": "General conditions for imposing administrative fines", "tag": "", "en": "the obligations of the controller and the processor pursuant to [[Articles 8, 11, 25 to 39 and 42 and 43]]", "de": "Pflichten der Verantwortlichen und der Auftragsverarbeiter gemäß den Artikeln 8, 11, 25 bis 39, 42 und 43", "n": "违反 Art. 32（安全）落在这里"},
+{"l": "V02", "s": 3, "c": "Art. 83 (5) GDPR", "t": "General conditions for imposing administrative fines", "tag": "", "en": "up to [[20 000 000 EUR]] … up to [[4 %]]", "de": "bis zu 20 000 000 EUR … bis zu 4 %", "n": ""},
+{"l": "V02", "s": 3, "c": "Art. 83 (5) a) GDPR", "t": "General conditions for imposing administrative fines", "tag": "", "en": "the [[basic principles for processing, including conditions for consent, pursuant to Articles 5, 6, 7 and 9]]", "de": "Grundsätze für die Verarbeitung, einschließlich der Bedingungen für die Einwilligung, gemäß den Artikeln 5, 6, 7 und 9", "n": "违反 Art. 5/6/7/9 落在这里"},
+{"l": "V02", "s": 3, "c": "Art. 83 (5) c) GDPR", "t": "General conditions for imposing administrative fines", "tag": "", "en": "[[transfers of personal data to a recipient in a third country]] … pursuant to Articles 44 to 49", "de": "Übermittlung … an einen Empfänger in einem Drittland", "n": ""},
+{"l": "V02", "s": 2, "c": "§ 3 (1) UWG", "t": "Act against Unfair Competition", "tag": "", "en": "[[Unfair commercial practices]] shall be [[illegal]].", "de": "Unlautere geschäftliche Handlungen sind unzulässig.", "n": "补充：实务中常与 § 3a UWG（Breach of law / Rechtsbruch）一起引用"},
+{"l": "V02", "s": 2, "c": "Art. 1 (1) GDPR", "t": "Subject-matter and objectives", "tag": "", "en": "rules relating to the [[protection of natural persons]] with regard to the processing of personal data", "de": "Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten", "n": ""},
+{"l": "V02", "s": 2, "c": "Art. 1 (1) GDPR", "t": "Subject-matter and objectives", "tag": "", "en": "rules relating to the [[free movement of personal data]]", "de": "freien Verkehr solcher Daten", "n": ""},
+{"l": "V02", "s": 2, "c": "Art. 1 (2) GDPR", "t": "Subject-matter and objectives", "tag": "", "en": "protects [[fundamental rights and freedoms of natural persons]]", "de": "Grundrechte und Grundfreiheiten natürlicher Personen", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 2 (1) GDPR", "t": "Material scope", "tag": "", "en": "processing of personal data [[wholly or partly by automated means]]", "de": "ganz oder teilweise automatisierte Verarbeitung", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 2 (1) GDPR", "t": "Material scope", "tag": "", "en": "processing [[other than by automated means]] of personal data which [[form part of a filing system or are intended to form part of a filing system]]", "de": "nichtautomatisierte Verarbeitung personenbezogener Daten, die in einem Dateisystem gespeichert sind oder gespeichert werden sollen", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 2 (2) c) GDPR", "t": "Material scope", "tag": "", "en": "does not apply to … processing … [[by a natural person in the course of a purely personal or household activity]]", "de": "durch natürliche Personen zur Ausübung ausschließlich persönlicher oder familiärer Tätigkeiten", "n": "老师说这个 exemption「其实不算真正的例外」"},
+{"l": "V03", "s": 2, "c": "Recital 15 S. 1", "t": "Technology neutrality", "tag": "", "en": "protection of natural persons should be [[technologically neutral]] and should not depend on the techniques used", "de": "technologieneutral", "n": ""},
+{"l": "V03", "s": 2, "c": "Recital 15 S. 2", "t": "Technology neutrality", "tag": "", "en": "[[automated means]], as well as to [[manual processing]], if the personal data are contained … in a [[filing system]]", "de": "automatisiert … manuell … Dateisystem", "n": ""},
+{"l": "V03", "s": 2, "c": "Recital 15 S. 3", "t": "Technology neutrality", "tag": "", "en": "Files … which are [[not structured according to specific criteria]] should not fall within the scope", "de": "nicht nach bestimmten Kriterien geordnet", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 3 (1) GDPR", "t": "Territorial scope", "tag": "", "en": "in the context of the activities of an [[establishment of a controller or a processor in the Union]], [[regardless of whether the processing takes place in the Union or not]]", "de": "im Rahmen der Tätigkeiten einer Niederlassung … in der Union …, unabhängig davon, ob die Verarbeitung in der Union stattfindet", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 3 (2) GDPR", "t": "Territorial scope", "tag": "", "en": "personal data of [[data subjects who are in the Union]] by a controller or processor [[not established in the Union]]", "de": "von betroffenen Personen, die sich in der Union befinden, durch einen nicht in der Union niedergelassenen Verantwortlichen", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 3 (2) a) GDPR", "t": "Territorial scope", "tag": "", "en": "the [[offering of goods or services]], irrespective of whether a payment … is required", "de": "Waren oder Dienstleistungen anzubieten", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 3 (2) b) GDPR", "t": "Territorial scope", "tag": "", "en": "the [[monitoring of their behaviour]] as far as their behaviour takes place within the Union", "de": "ihr Verhalten zu beobachten", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 4 (1) GDPR", "t": "Definitions", "tag": "", "en": "‘personal data’ means [[any information relating to an identified or identifiable natural person]]", "de": "alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen", "n": "老师：any information due to a living human"},
+{"l": "V03", "s": 3, "c": "Art. 4 (2) GDPR", "t": "Definitions", "tag": "", "en": "‘processing’ means [[any operation or set of operations]] … such as [[collection]], recording, … [[storage]], … [[use]], [[disclosure]] …, [[erasure or destruction]]", "de": "jeden … Vorgang … wie das Erheben, … die Speicherung, … die Verwendung, die Offenlegung …, das Löschen oder die Vernichtung", "n": "老师：processing = life cycle"},
+{"l": "V03", "s": 3, "c": "Art. 4 (6) GDPR", "t": "Definitions", "tag": "", "en": "‘filing system’ means [[any structured set of personal data which are accessible according to specific criteria]]", "de": "jede strukturierte Sammlung personenbezogener Daten, die nach bestimmten Kriterien zugänglich sind", "n": "纸质也可以"},
+{"l": "V03", "s": 3, "c": "Art. 4 (7) GDPR", "t": "Definitions", "tag": "", "en": "‘controller’ … [[alone or jointly with others, determines the purposes and means]] of the processing", "de": "allein oder gemeinsam mit anderen über die Zwecke und Mittel … entscheidet", "n": "joint controllers → Art. 26"},
+{"l": "V03", "s": 3, "c": "Art. 4 (8) GDPR", "t": "Definitions", "tag": "", "en": "‘processor’ … processes personal data [[on behalf of the controller]]", "de": "im Auftrag des Verantwortlichen", "n": "→ Art. 28"},
+{"l": "V03", "s": 3, "c": "Art. 4 (11) GDPR", "t": "Definitions", "tag": "", "en": "‘consent’ … [[freely given, specific, informed and unambiguous]] indication … by a statement or by a [[clear affirmative action]]", "de": "freiwillig für den bestimmten Fall, in informierter Weise und unmissverständlich … eindeutigen bestätigenden Handlung", "n": "→ Art. 7"},
+{"l": "V03", "s": 3, "c": "Art. 4 (12) GDPR", "t": "Definitions", "tag": "", "en": "‘personal data breach’ means a [[breach of security]] leading to the [[accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to]] personal data", "de": "Verletzung der Sicherheit, die … zur Vernichtung, zum Verlust, zur Veränderung, oder zur unbefugten Offenlegung … oder zum unbefugten Zugang … führt", "n": "Shared Notes V3 单独写了这条；是 Art. 33/34 报告义务的前提"},
+{"l": "V03", "s": 3, "c": "Art. 4 (15) GDPR", "t": "Definitions", "tag": "", "en": "‘data concerning health’ … related to the [[physical or mental health]]", "de": "körperliche oder geistige Gesundheit", "n": "→ Art. 9"},
+{"l": "V03", "s": 3, "c": "Art. 5 (1) a) GDPR", "t": "Principles relating to processing", "tag": "", "en": "[[lawfully, fairly and in a transparent manner]] (‘lawfulness, fairness and transparency’)", "de": "rechtmäßig, nach Treu und Glauben und in einer … nachvollziehbaren Weise", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 5 (1) b) GDPR", "t": "Principles relating to processing", "tag": "", "en": "collected for [[specified, explicit and legitimate purposes]] (‘purpose limitation’)", "de": "für festgelegte, eindeutige und legitime Zwecke (Zweckbindung)", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 5 (1) c) GDPR", "t": "Principles relating to processing", "tag": "", "en": "[[adequate, relevant and limited to what is necessary]] (‘data minimisation’)", "de": "dem Zweck angemessen und erheblich sowie auf das … notwendige Maß beschränkt (Datenminimierung)", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 5 (1) d) GDPR", "t": "Principles relating to processing", "tag": "", "en": "[[accurate]] and, where necessary, [[kept up to date]] (‘accuracy’)", "de": "sachlich richtig (Richtigkeit)", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 5 (1) e) GDPR", "t": "Principles relating to processing", "tag": "", "en": "permits identification … for [[no longer than is necessary]] (‘storage limitation’)", "de": "nur so lange …, wie es … erforderlich ist (Speicherbegrenzung)", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 5 (1) f) GDPR", "t": "Principles relating to processing", "tag": "", "en": "ensures [[appropriate security]] … including protection against [[unauthorised or unlawful processing]] and against [[accidental loss, destruction or damage]], using [[appropriate technical or organisational measures]] (‘[[integrity and confidentiality]]’)", "de": "angemessene Sicherheit … geeignete technische und organisatorische Maßnahmen (Integrität und Vertraulichkeit)", "n": "IT 安全条款 → Art. 32"},
+{"l": "V03", "s": 3, "c": "Art. 5 (2) GDPR", "t": "Principles relating to processing", "tag": "", "en": "The controller shall be [[responsible for, and be able to demonstrate compliance]] (‘[[accountability]]’)", "de": "verantwortlich und muss dessen Einhaltung nachweisen können (Rechenschaftspflicht)", "n": "= DOCUMENTATION"},
+{"l": "V03", "s": 3, "c": "Art. 32 (1) GDPR", "t": "Security of processing", "tag": "", "en": "Taking into account the [[state of the art]], the [[costs of implementation]] and the [[nature, scope, context and purposes]] of processing as well as the [[risk of varying likelihood and severity]]", "de": "unter Berücksichtigung des Stands der Technik, der Implementierungskosten und der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung sowie der unterschiedlichen Eintrittswahrscheinlichkeit und Schwere des Risikos", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 32 (1) GDPR", "t": "Security of processing", "tag": "", "en": "[[appropriate technical and organisational measures]] to ensure a [[level of security appropriate to the risk]]", "de": "geeignete technische und organisatorische Maßnahmen …, um ein dem Risiko angemessenes Schutzniveau zu gewährleisten", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 32 (1) a) GDPR", "t": "Security of processing", "tag": "", "en": "the [[pseudonymisation and encryption]] of personal data", "de": "Pseudonymisierung und Verschlüsselung", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 32 (1) b) GDPR", "t": "Security of processing", "tag": "", "en": "ensure the ongoing [[confidentiality, integrity, availability and resilience]]", "de": "Vertraulichkeit, Integrität, Verfügbarkeit und Belastbarkeit", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 32 (1) c) GDPR", "t": "Security of processing", "tag": "", "en": "[[restore the availability and access]] … in a timely manner in the event of a physical or technical incident", "de": "rasch wiederherzustellen", "n": ""},
+{"l": "V03", "s": 3, "c": "Art. 32 (1) d) GDPR", "t": "Security of processing", "tag": "", "en": "a process for [[regularly testing, assessing and evaluating]] the effectiveness", "de": "regelmäßigen Überprüfung, Bewertung und Evaluierung", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 24 (1) GDPR", "t": "Controller & processor obligations", "tag": "", "en": "implement [[appropriate technical and organisational measures]] to ensure and to [[be able to demonstrate]] that processing is performed in accordance with this Regulation", "de": "geeignete technische und organisatorische Maßnahmen …, um sicherzustellen und den Nachweis dafür erbringen zu können", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 25 (1) GDPR", "t": "Controller & processor obligations", "tag": "", "en": "[[data protection by design]]", "de": "Datenschutz durch Technikgestaltung", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 25 (2) GDPR", "t": "Controller & processor obligations", "tag": "", "en": "[[data protection by default]]", "de": "durch datenschutzfreundliche Voreinstellungen", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 26 (1) GDPR", "t": "Controller & processor obligations", "tag": "", "en": "Where two or more controllers [[jointly determine the purposes and means]] … they shall be [[joint controllers]]", "de": "gemeinsam Verantwortliche", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 28 (1) GDPR", "t": "Controller & processor obligations", "tag": "", "en": "only processors providing [[sufficient guarantees]] to implement appropriate technical and organisational measures", "de": "hinreichend Garantien", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 28 (3) GDPR", "t": "Controller & processor obligations", "tag": "", "en": "Processing by a processor shall be [[governed by a contract]]", "de": "auf der Grundlage eines Vertrags", "n": "AVV / DPA = data processing agreement"},
+{"l": "V03", "s": 2, "c": "Art. 13 (1) GDPR", "t": "Information to be provided", "tag": "", "en": "[[at the time when personal data are obtained]]", "de": "zum Zeitpunkt der Erhebung", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 13 (1) a) GDPR", "t": "Information to be provided", "tag": "", "en": "the [[identity and the contact details of the controller]]", "de": "Namen und die Kontaktdaten des Verantwortlichen", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 13 (1) b) GDPR", "t": "Information to be provided", "tag": "", "en": "the [[contact details of the data protection officer]]", "de": "Kontaktdaten des Datenschutzbeauftragten", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 13 (1) c) GDPR", "t": "Information to be provided", "tag": "", "en": "the [[purposes of the processing]] … as well as the [[legal basis]]", "de": "Zwecke … sowie die Rechtsgrundlage", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 13 (1) d) GDPR", "t": "Information to be provided", "tag": "", "en": "where … based on point (f) of Article 6(1), the [[legitimate interests]]", "de": "berechtigten Interessen", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 13 (1) e) f) GDPR", "t": "Information to be provided", "tag": "", "en": "the [[recipients]]；intends to [[transfer personal data to a third country]]", "de": "Empfänger；Drittland", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 13 (2) a) GDPR", "t": "Information to be provided", "tag": "", "en": "the [[period for which the personal data will be stored]]", "de": "Dauer, für die die personenbezogenen Daten gespeichert werden", "n": ""},
+{"l": "V03", "s": 2, "c": "Art. 13 (2) b)–d) GDPR", "t": "Information to be provided", "tag": "", "en": "[[rights]] (access, rectification, erasure …)；[[withdraw consent]]；[[lodge a complaint]]", "de": "Rechte；Widerruf；Beschwerderecht", "n": ""},
+{"l": "V04", "s": 3, "c": "Art. 6 (1) GDPR", "t": "Lawfulness of processing", "tag": "", "en": "Processing shall be lawful [[only if and to the extent that at least one of the following applies]]", "de": "nur rechtmäßig, wenn mindestens eine der nachstehenden Bedingungen erfüllt ist", "n": ""},
+{"l": "V04", "s": 3, "c": "Art. 6 (1) a) GDPR", "t": "Lawfulness of processing", "tag": "", "en": "the data subject has given [[consent]] … for one or more [[specific purposes]]", "de": "Einwilligung … für einen oder mehrere bestimmte Zwecke", "n": "老师实务顺序 4（最后）"},
+{"l": "V04", "s": 3, "c": "Art. 6 (1) b) GDPR", "t": "Lawfulness of processing", "tag": "", "en": "necessary for the [[performance of a contract]] … or … [[prior to entering into a contract]]", "de": "Erfüllung eines Vertrags … vorvertraglicher Maßnahmen", "n": "顺序 2"},
+{"l": "V04", "s": 3, "c": "Art. 6 (1) c) GDPR", "t": "Lawfulness of processing", "tag": "", "en": "necessary for [[compliance with a legal obligation]]", "de": "Erfüllung einer rechtlichen Verpflichtung", "n": "顺序 1（先查）"},
+{"l": "V04", "s": 3, "c": "Art. 6 (1) d) GDPR", "t": "Lawfulness of processing", "tag": "", "en": "to protect the [[vital interests]] of the data subject or of another natural person", "de": "lebenswichtige Interessen", "n": ""},
+{"l": "V04", "s": 3, "c": "Art. 6 (1) e) GDPR", "t": "Lawfulness of processing", "tag": "", "en": "[[task carried out in the public interest]] or in the [[exercise of official authority]]", "de": "Aufgabe … im öffentlichen Interesse … öffentlicher Gewalt", "n": ""},
+{"l": "V04", "s": 3, "c": "Art. 6 (1) f) GDPR", "t": "Lawfulness of processing", "tag": "", "en": "necessary for the purposes of the [[legitimate interests]] pursued by the controller or by a third party, [[except where such interests are overridden]] by the interests or fundamental rights … of the data subject …, in particular where the data subject is a [[child]]", "de": "Wahrung der berechtigten Interessen …, sofern nicht die Interessen oder Grundrechte … der betroffenen Person … überwiegen, insbesondere … Kind", "n": "顺序 3；要做利益权衡"},
+{"l": "V04", "s": 2, "c": "Recital 47 S. 2", "t": "Overriding legitimate interest", "tag": "", "en": "[[relevant and appropriate relationship]] between the data subject and the controller … where the data subject is a [[client or in the service of the controller]]", "de": "maßgebliche und angemessene Beziehung … Kunde … in seinen Diensten", "n": ""},
+{"l": "V04", "s": 2, "c": "Recital 47 S. 3", "t": "Overriding legitimate interest", "tag": "", "en": "need [[careful assessment]] including whether a data subject can [[reasonably expect]] at the time and in the context of the collection", "de": "sorgfältige Abwägung … vernünftigerweise absehen kann", "n": ""},
+{"l": "V04", "s": 3, "c": "Recital 49 S. 1", "t": "Network and information security as overriding legitimate interest", "tag": "", "en": "processing … to the extent [[strictly necessary and proportionate]] for the purposes of ensuring [[network and information security]]", "de": "unbedingt notwendig und verhältnismäßig … Netz- und Informationssicherheit", "n": ""},
+{"l": "V04", "s": 3, "c": "Recital 49 S. 1", "t": "Network and information security as overriding legitimate interest", "tag": "", "en": "resist … accidental events or unlawful or malicious actions that compromise the [[availability, authenticity, integrity and confidentiality]]", "de": "Verfügbarkeit, Authentizität, Vollständigkeit und Vertraulichkeit", "n": ""},
+{"l": "V04", "s": 3, "c": "Recital 49 S. 1", "t": "Network and information security as overriding legitimate interest", "tag": "", "en": "by public authorities, by [[CERTs]], [[CSIRTs]], by providers of electronic communications networks … and by providers of security technologies", "de": "Computer-Notdienste (CERT), CSIRT", "n": ""},
+{"l": "V04", "s": 3, "c": "Recital 49 S. 1", "t": "Network and information security as overriding legitimate interest", "tag": "", "en": "constitutes a [[legitimate interest]] of the data controller concerned", "de": "berechtigtes Interesse", "n": "→ Art. 6 (1) f) GDPR"},
+{"l": "V04", "s": 3, "c": "Recital 49 S. 2", "t": "Network and information security as overriding legitimate interest", "tag": "", "en": "[[preventing unauthorised access]] … [[malicious code distribution]] and stopping [[‘denial of service’ attacks]]", "de": "unbefugten Zugang … Verbreitung von schädlichen Programmcodes … Denial-of-Service-Angriffe", "n": ""},
+{"l": "V04", "s": 2, "c": "Art. 7 (1) GDPR", "t": "Conditions for consent", "tag": "", "en": "the controller shall be [[able to demonstrate]] that the data subject has consented", "de": "nachweisen können", "n": "burden of proof"},
+{"l": "V04", "s": 2, "c": "Art. 7 (2) GDPR", "t": "Conditions for consent", "tag": "", "en": "[[clearly distinguishable]] … in an [[intelligible and easily accessible form, using clear and plain language]]", "de": "in verständlicher und leicht zugänglicher Form in einer klaren und einfachen Sprache", "n": ""},
+{"l": "V04", "s": 2, "c": "Art. 7 (3) GDPR", "t": "Conditions for consent", "tag": "", "en": "the [[right to withdraw his or her consent at any time]]", "de": "das Recht, seine Einwilligung jederzeit zu widerrufen", "n": ""},
+{"l": "V04", "s": 2, "c": "Art. 7 (3) GDPR", "t": "Conditions for consent", "tag": "", "en": "It shall be [[as easy to withdraw as to give consent]]", "de": "so einfach wie die Erteilung", "n": ""},
+{"l": "V04", "s": 2, "c": "Art. 7 (4) GDPR", "t": "Conditions for consent", "tag": "", "en": "whether consent is [[freely given]] … [[conditional on consent]]", "de": "freiwillig … abhängig", "n": ""},
+{"l": "V04", "s": 2, "c": "Art. 8 (1) GDPR", "t": "Conditions for consent", "tag": "", "en": "child … [[at least 16 years old]]", "de": "das 16. Lebensjahr vollendet", "n": "儿童同意（课件提及）"},
+{"l": "V04", "s": 3, "c": "Art. 9 (1) GDPR", "t": "Special categories of personal data", "tag": "", "en": "Processing of personal data revealing [[racial or ethnic origin]], [[political opinions]], [[religious or philosophical beliefs]], or [[trade union membership]]", "de": "rassische und ethnische Herkunft, politische Meinungen, religiöse oder weltanschauliche Überzeugungen oder die Gewerkschaftszugehörigkeit", "n": ""},
+{"l": "V04", "s": 3, "c": "Art. 9 (1) GDPR", "t": "Special categories of personal data", "tag": "", "en": "[[genetic data]], [[biometric data for the purpose of uniquely identifying]] a natural person, [[data concerning health]] or data concerning a natural person's [[sex life or sexual orientation]] [[shall be prohibited]]", "de": "genetische Daten, biometrische Daten zur eindeutigen Identifizierung …, Gesundheitsdaten oder Daten zum Sexualleben oder der sexuellen Orientierung … ist untersagt", "n": ""},
+{"l": "V04", "s": 3, "c": "Art. 9 (2) a) GDPR", "t": "Special categories of personal data", "tag": "", "en": "the data subject has given [[explicit consent]]", "de": "ausdrücklich eingewilligt", "n": ""},
+{"l": "V04", "s": 3, "c": "Art. 9 (2) h) GDPR", "t": "Special categories of personal data", "tag": "", "en": "[[preventive or occupational medicine]] … [[pursuant to contract with a health professional]]", "de": "Gesundheitsvorsorge … Vertrags mit einem Angehörigen eines Gesundheitsberufs", "n": ""},
+{"l": "V04", "s": 1, "c": "Art. 3 (1) GG", "t": "Equality before the law", "tag": "", "en": "[[All persons shall be equal before the law]].", "de": "Alle Menschen sind vor dem Gesetz gleich.", "n": ""},
+{"l": "V04", "s": 1, "c": "Art. 3 (2) GG", "t": "Equality before the law", "tag": "", "en": "[[Men and women shall have equal rights]].", "de": "Männer und Frauen sind gleichberechtigt.", "n": ""},
+{"l": "V04", "s": 1, "c": "Art. 3 (3) GG", "t": "Equality before the law", "tag": "", "en": "No person shall be [[favoured or disfavoured]] because of [[sex, parentage, race, language, homeland and origin, faith or religious or political opinions]]. No person shall be disfavoured because of [[disability]].", "de": "Niemand darf wegen seines Geschlechtes, seiner Abstammung, seiner Rasse, seiner Sprache, seiner Heimat und Herkunft, seines Glaubens, seiner religiösen oder politischen Anschauungen benachteiligt oder bevorzugt werden.", "n": ""},
+{"l": "V04", "s": 1, "c": "§ 1 AGG", "t": "General Act on Equal Treatment", "tag": "", "en": "to [[prevent or to stop discrimination]] on the grounds of [[race or ethnic origin, sex, religion or belief, disability, age or sexual orientation]]", "de": "Benachteiligungen aus Gründen der Rasse oder wegen der ethnischen Herkunft, des Geschlechts, der Religion oder Weltanschauung, einer Behinderung, des Alters oder der sexuellen Identität zu verhindern oder zu beseitigen", "n": "比较：Art. 9 GDPR 没有「年龄」，AGG 没有「政治观点」「健康」"},
+{"l": "V04", "s": 3, "c": "§ 22 (1) BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "[[By derogation from Article 9 (1)]] of Regulation (EU) 2016/679, the processing of special categories of personal data … [[shall be permitted]]", "de": "Abweichend von Artikel 9 Absatz 1 der Verordnung (EU) 2016/679 ist die Verarbeitung besonderer Kategorien … zulässig", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 1 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "[[appropriate and specific measures]] shall be taken to [[safeguard the interests of the data subject]]", "de": "angemessene und spezifische Maßnahmen zur Wahrung der Interessen der betroffenen Person", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "taking into account the [[state of the art]], the [[costs of implementation]] … and the varying [[likelihood and severity of the risks]]", "de": "Stand der Technik, Implementierungskosten … Eintrittswahrscheinlichkeit und Schwere", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 No. 1 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "[[technical and organisational measures]] to ensure that processing is carried out in accordance with Regulation (EU) 2016/679", "de": "technisch organisatorische Maßnahmen", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 No. 2 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "measures to ensure that it is possible to [[subsequently verify and determine whether and by whom personal data have been entered, modified or deleted]]", "de": "nachträglich überprüft und festgestellt werden kann, ob und von wem personenbezogene Daten eingegeben, verändert oder entfernt worden sind", "n": "= logging"},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 No. 3 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "[[raising awareness]] among those involved in processing operations", "de": "Sensibilisierung der an Verarbeitungsvorgängen Beteiligten", "n": "training, workshop"},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 No. 4 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "[[appointment of a data protection officer]]", "de": "Benennung einer oder eines Datenschutzbeauftragten", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 No. 5 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "[[restrictions on access]] to personal data within the controller and by processors", "de": "Beschränkung des Zugangs", "n": "need to know"},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 No. 6 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "the [[pseudonymisation]] of personal data", "de": "Pseudonymisierung", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 No. 7 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "the [[encryption]] of personal data", "de": "Verschlüsselung", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 No. 8 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "ensuring the [[confidentiality, integrity, availability and resilience]] … including the ability to [[rapidly restore availability and access]] in the event of a physical or technical incident", "de": "Vertraulichkeit, Integrität, Verfügbarkeit und Belastbarkeit … rasch wiederherzustellen", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 No. 9 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "a procedure for [[regularly testing, assessing and evaluating the effectiveness]] of technical and organisational measures", "de": "Verfahren zur regelmäßigen Überprüfung, Bewertung und Evaluierung", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 22 (2) S. 2 No. 10 BDSG", "t": "Processing of special categories of personal data", "tag": "", "en": "[[specific rules of procedure]] … in the case of transfer or processing for other purposes", "de": "spezifische Verfahrensregelungen", "n": ""},
+{"l": "V04", "s": 1, "c": "§ 26 (1) BDSG", "t": "Data processing for employment-related purposes", "tag": "", "en": "Personal data of employees may be processed [[for employment-related purposes]] where necessary for [[hiring decisions]] or … for [[carrying out or terminating the employment contract]]", "de": "für Zwecke des Beschäftigungsverhältnisses … Entscheidung über die Begründung … Durchführung oder Beendigung", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 1 TDDDG", "t": "Protection of privacy in terminal equipment", "tag": "", "en": "protection of privacy in connection with [[terminal equipment]] … [[storage of information]] in end-users' terminal equipment and [[access to information already stored]]", "de": "Schutz der Privatsphäre bei Endeinrichtungen … Speicherung von Informationen … Zugriff auf Informationen", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 25 (1) S. 1 TDDDG", "t": "Protection of privacy in terminal equipment", "tag": "Rule", "en": "The [[storage]] of information in the end-user's terminal equipment or [[access]] to information already stored … shall only be allowed where the end-user has [[given consent]], having been provided with [[clear and comprehensive information]]", "de": "Die Speicherung von Informationen in der Endeinrichtung des Endnutzers oder der Zugriff auf Informationen … sind nur zulässig, wenn der Endnutzer auf der Grundlage von klaren und umfassenden Informationen eingewilligt hat", "n": "课件标「Rule – norm!」；write = storage, read = access"},
+{"l": "V04", "s": 3, "c": "§ 25 (1) S. 2 TDDDG", "t": "Protection of privacy in terminal equipment", "tag": "", "en": "The information … and the consent shall be given [[in accordance with Regulation (EU) 2016/679]]", "de": "nach Maßgabe der Verordnung (EU) 2016/679", "n": "告知 → Art. 13 GDPR，同意 → Art. 7 GDPR"},
+{"l": "V04", "s": 3, "c": "§ 25 (2) No. 1 TDDDG", "t": "Protection of privacy in terminal equipment", "tag": "Exception", "en": "[[sole purpose]] … is to carry out the [[transmission of a communication over a public telecommunications network]]", "de": "alleiniger Zweck … Durchführung der Übertragung einer Nachricht über ein öffentliches Telekommunikationsnetz", "n": ""},
+{"l": "V04", "s": 3, "c": "§ 25 (2) No. 2 TDDDG", "t": "Protection of privacy in terminal equipment", "tag": "Exception", "en": "[[strictly necessary]] in order for a digital service provider to provide a digital service [[explicitly requested by the user]]", "de": "unbedingt erforderlich ist, damit der Anbieter eines digitalen Dienstes einen vom Nutzer ausdrücklich gewünschten digitalen Dienst zur Verfügung stellen kann", "n": "老师例子：购物车、语言选择"},
+{"l": "V05", "s": 2, "c": "Art. 83 (2) a) GDPR", "t": "Factors for deciding on a fine", "tag": "", "en": "the [[nature, gravity and duration of the infringement]]", "de": "Art, Schwere und Dauer des Verstoßes", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 83 (2) b) GDPR", "t": "Factors for deciding on a fine", "tag": "", "en": "the [[intentional or negligent character]]", "de": "Vorsätzlichkeit oder Fahrlässigkeit", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 83 (2) c) GDPR", "t": "Factors for deciding on a fine", "tag": "", "en": "any action taken … to [[mitigate the damage]] suffered by data subjects", "de": "Maßnahmen zur Minderung des … Schadens", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 83 (2) d) GDPR", "t": "Factors for deciding on a fine", "tag": "", "en": "degree of responsibility … taking into account [[technical and organisational measures implemented]] … pursuant to Articles 25 and 32", "de": "unter Berücksichtigung der … getroffenen technischen und organisatorischen Maßnahmen", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 83 (2) f) GDPR", "t": "Factors for deciding on a fine", "tag": "", "en": "the [[degree of cooperation with the supervisory authority]]", "de": "Umfang der Zusammenarbeit mit der Aufsichtsbehörde", "n": "Knuddels"},
+{"l": "V05", "s": 2, "c": "Art. 83 (2) h) GDPR", "t": "Factors for deciding on a fine", "tag": "", "en": "the manner in which the infringement [[became known]] … whether … [[the controller … notified]]", "de": "Art und Weise, wie der Verstoß … bekannt wurde … mitgeteilt hat", "n": "主动报告是从轻因素"},
+{"l": "V05", "s": 1, "c": "Art. 12 (1) GDPR", "t": "Transparent information and modalities", "tag": "", "en": "in a [[concise, transparent, intelligible and easily accessible form, using clear and plain language]]", "de": "in präziser, transparenter, verständlicher und leicht zugänglicher Form in einer klaren und einfachen Sprache", "n": ""},
+{"l": "V05", "s": 1, "c": "Art. 12 (3) GDPR", "t": "Transparent information and modalities", "tag": "", "en": "[[without undue delay and in any event within one month]] of receipt of the request", "de": "unverzüglich, in jedem Fall aber innerhalb eines Monats", "n": "回应数据主体请求的期限"},
+{"l": "V05", "s": 2, "c": "Art. 14 GDPR", "t": "Information obligations", "tag": "", "en": "Where personal data [[have not been obtained from the data subject]]", "de": "nicht bei der betroffenen Person erhoben", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 14 (2) f) GDPR", "t": "Information obligations", "tag": "", "en": "from which [[source]] the personal data originate", "de": "aus welcher Quelle", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 14 (3) a) GDPR", "t": "Information obligations", "tag": "", "en": "within a [[reasonable period]] … but [[at the latest within one month]]", "de": "innerhalb einer angemessenen Frist …, längstens jedoch innerhalb eines Monats", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 15 (1) GDPR", "t": "Right of access by the data subject", "tag": "", "en": "the [[right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed]]", "de": "das Recht, … eine Bestätigung darüber zu verlangen, ob … personenbezogene Daten verarbeitet werden", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 15 (1) a)–h) GDPR", "t": "Right of access by the data subject", "tag": "", "en": "[[access to the personal data]] and … the purposes, categories, recipients, storage period …", "de": "Auskunft über diese personenbezogenen Daten", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 15 (3) GDPR", "t": "Right of access by the data subject", "tag": "", "en": "The controller shall provide a [[copy of the personal data]] undergoing processing", "de": "Kopie der personenbezogenen Daten", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 17 (1) GDPR", "t": "Right to erasure (‘right to be forgotten’)", "tag": "", "en": "the [[right to obtain from the controller the erasure of personal data]] … [[without undue delay]]", "de": "das Recht, … zu verlangen, dass … Daten unverzüglich gelöscht werden", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 17 (1) a) GDPR", "t": "Right to erasure (‘right to be forgotten’)", "tag": "", "en": "[[no longer necessary]] in relation to the purposes", "de": "für die Zwecke … nicht mehr notwendig", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 17 (1) b) GDPR", "t": "Right to erasure (‘right to be forgotten’)", "tag": "", "en": "the data subject [[withdraws consent]]", "de": "widerruft … ihre Einwilligung", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 17 (1) d) GDPR", "t": "Right to erasure (‘right to be forgotten’)", "tag": "", "en": "the personal data have been [[unlawfully processed]]", "de": "unrechtmäßig verarbeitet", "n": ""},
+{"l": "V05", "s": 1, "c": "Art. 18 (1) a) GDPR", "t": "Right to restriction of processing", "tag": "", "en": "[[restriction of processing]] … the [[accuracy of the personal data is contested]]", "de": "Einschränkung der Verarbeitung … Richtigkeit … bestritten", "n": ""},
+{"l": "V05", "s": 1, "c": "Art. 20 (1) GDPR", "t": "Right to data portability", "tag": "", "en": "receive the personal data … in a [[structured, commonly used and machine-readable format]]", "de": "in einem strukturierten, gängigen und maschinenlesbaren Format", "n": ""},
+{"l": "V05", "s": 1, "c": "Art. 20 (1) GDPR", "t": "Right to data portability", "tag": "", "en": "[[transmit those data to another controller]]", "de": "diese Daten einem anderen Verantwortlichen … zu übermitteln", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 22 (1) GDPR", "t": "Automated individual decision-making, including profiling", "tag": "", "en": "the [[right not to be subject to a decision based solely on automated processing, including profiling]]", "de": "das Recht, nicht einer ausschließlich auf einer automatisierten Verarbeitung – einschließlich Profiling – beruhenden Entscheidung unterworfen zu werden", "n": ""},
+{"l": "V05", "s": 2, "c": "Art. 22 (1) GDPR", "t": "Automated individual decision-making, including profiling", "tag": "", "en": "which produces [[legal effects]] concerning him or her or [[similarly significantly affects]] him or her", "de": "die ihr gegenüber rechtliche Wirkung entfaltet oder sie in ähnlicher Weise erheblich beeinträchtigt", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 25 (1) GDPR", "t": "Data protection by design and by default", "tag": "", "en": "Taking into account the [[state of the art]], the [[cost of implementation]] and the nature, scope, context and purposes … as well as the [[risks of varying likelihood and severity]]", "de": "unter Berücksichtigung des Stands der Technik, der Implementierungskosten …", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 25 (1) GDPR", "t": "Data protection by design and by default", "tag": "", "en": "[[both at the time of the determination of the means for processing and at the time of the processing itself]]", "de": "sowohl zum Zeitpunkt der Festlegung der Mittel für die Verarbeitung als auch zum Zeitpunkt der eigentlichen Verarbeitung", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 25 (1) GDPR", "t": "Data protection by design and by default", "tag": "", "en": "implement appropriate technical and organisational measures, [[such as pseudonymisation]], which are designed to [[implement data-protection principles, such as data minimisation]]", "de": "wie z. B. Pseudonymisierung …, die dafür ausgelegt sind, die Datenschutzgrundsätze wie etwa Datenminimierung wirksam umzusetzen", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 25 (1) GDPR", "t": "Data protection by design and by default", "tag": "", "en": "to [[integrate the necessary safeguards into the processing]]", "de": "die notwendigen Garantien in die Verarbeitung aufzunehmen", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 25 (2) S. 1 GDPR", "t": "Data protection by design and by default", "tag": "", "en": "[[by default, only personal data which are necessary for each specific purpose]] of the processing are processed", "de": "durch Voreinstellung nur personenbezogene Daten, deren Verarbeitung für den jeweiligen bestimmten Verarbeitungszweck erforderlich ist", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 25 (2) S. 2 GDPR", "t": "Data protection by design and by default", "tag": "", "en": "applies to the [[amount of personal data collected]], the [[extent of their processing]], the [[period of their storage]] and their [[accessibility]]", "de": "Menge der erhobenen personenbezogenen Daten, den Umfang ihrer Verarbeitung, ihre Speicherfrist und ihre Zugänglichkeit", "n": "4 个维度，适合出题"},
+{"l": "V06", "s": 3, "c": "Art. 25 (2) S. 3 GDPR", "t": "Data protection by design and by default", "tag": "", "en": "by default personal data are [[not made accessible without the individual's intervention to an indefinite number of natural persons]]", "de": "nicht ohne Eingreifen der Person einer unbestimmten Zahl von natürlichen Personen zugänglich gemacht werden", "n": "例：社交网络资料默认不公开"},
+{"l": "V06", "s": 2, "c": "Art. 24 (1) GDPR", "t": "Responsibility of the controller", "tag": "", "en": "the controller shall [[implement appropriate technical and organisational measures]] to ensure and to [[be able to demonstrate]] that processing is performed in accordance with this Regulation", "de": "um sicherzustellen und den Nachweis dafür erbringen zu können", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 24 (1) GDPR", "t": "Responsibility of the controller", "tag": "", "en": "Those measures shall be [[reviewed and updated where necessary]]", "de": "Diese Maßnahmen werden erforderlichenfalls überprüft und aktualisiert", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 28 (1) GDPR", "t": "Processor", "tag": "", "en": "use only processors providing [[sufficient guarantees]] to implement appropriate technical and organisational measures", "de": "hinreichend Garantien dafür bieten, dass geeignete technische und organisatorische Maßnahmen …", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 28 (2) GDPR", "t": "Processor", "tag": "", "en": "shall not engage another processor [[without prior specific or general written authorisation]] of the controller", "de": "ohne vorherige gesonderte oder allgemeine schriftliche Genehmigung", "n": "分包商须书面同意"},
+{"l": "V06", "s": 3, "c": "Art. 28 (3) GDPR", "t": "Processor", "tag": "", "en": "[[governed by a contract]] … that sets out the [[subject-matter and duration]] of the processing, the [[nature and purpose]] of the processing, the [[type of personal data and categories of data subjects]] and the [[obligations and rights of the controller]]", "de": "auf der Grundlage eines Vertrags … Gegenstand und Dauer der Verarbeitung, Art und Zweck der Verarbeitung, die Art der personenbezogenen Daten, die Kategorien betroffener Personen und die Pflichten und Rechte des Verantwortlichen", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 28 (3) a) GDPR", "t": "Processor", "tag": "", "en": "processes the personal data [[only on documented instructions]] from the controller", "de": "nur auf dokumentierte Weisung", "n": "指示权"},
+{"l": "V06", "s": 3, "c": "Art. 28 (3) b) GDPR", "t": "Processor", "tag": "", "en": "persons authorised to process … have [[committed themselves to confidentiality]]", "de": "zur Vertraulichkeit verpflichtet", "n": "员工保密"},
+{"l": "V06", "s": 3, "c": "Art. 28 (3) c) GDPR", "t": "Processor", "tag": "", "en": "takes [[all measures required pursuant to Article 32]]", "de": "alle gemäß Artikel 32 erforderlichen Maßnahmen", "n": "→ Appendix TOM"},
+{"l": "V06", "s": 3, "c": "Art. 28 (3) d) GDPR", "t": "Processor", "tag": "", "en": "respects the conditions … for [[engaging another processor]]", "de": "Inanspruchnahme der Dienste eines weiteren Auftragsverarbeiters", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 28 (3) e) f) GDPR", "t": "Processor", "tag": "", "en": "[[assists the controller]] … (rights of data subjects; obligations pursuant to [[Articles 32 to 36]])", "de": "unterstützt den Verantwortlichen", "n": "协助义务，包括报告泄露"},
+{"l": "V06", "s": 3, "c": "Art. 28 (3) g) GDPR", "t": "Processor", "tag": "", "en": "[[deletes or returns all the personal data]] to the controller after the end of the provision of services", "de": "alle personenbezogenen Daten … löscht oder zurückgibt", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 28 (3) h) GDPR", "t": "Processor", "tag": "", "en": "makes available … all information necessary to [[demonstrate compliance]] … and [[allow for and contribute to audits, including inspections]]", "de": "Überprüfungen – einschließlich Inspektionen –", "n": "控制者的检查权"},
+{"l": "V06", "s": 3, "c": "Art. 28 (9) GDPR", "t": "Processor", "tag": "", "en": "The contract … shall be [[in writing, including in electronic form]]", "de": "schriftlich …, was auch in einem elektronischen Format erfolgen kann", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 29 GDPR", "t": "Staff confidentiality", "tag": "", "en": "shall [[not process those data except on instructions from the controller]]", "de": "ausschließlich auf Weisung des Verantwortlichen", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 32 (4) GDPR", "t": "Staff confidentiality", "tag": "", "en": "ensure that any natural person acting under the authority of the controller … who has access to personal data [[does not process them except on instructions]]", "de": "Schritte, um sicherzustellen, dass ihnen unterstellte natürliche Personen … nur auf Anweisung … verarbeiten", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 32 (2) GDPR", "t": "Risks to be assessed", "tag": "", "en": "In assessing the appropriate level of security account shall be taken in particular of the [[risks that are presented by processing]]", "de": "insbesondere die Risiken zu berücksichtigen, die mit der Verarbeitung verbunden sind", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 32 (2) GDPR", "t": "Risks to be assessed", "tag": "", "en": "from [[accidental or unlawful destruction]], loss, alteration, [[unauthorised disclosure]] of, or access to personal data", "de": "Vernichtung, Verlust, Veränderung, unbefugte Offenlegung …", "n": "destruction → availability；disclosure → confidentiality"},
+{"l": "V06", "s": 2, "c": "Art. 30 (1) GDPR", "t": "Records of processing activities", "tag": "", "en": "Each controller … shall [[maintain a record of processing activities]] under its responsibility", "de": "führt ein Verzeichnis aller Verarbeitungstätigkeiten", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 30 (1) b)–d) GDPR", "t": "Records of processing activities", "tag": "", "en": "the [[purposes of the processing]]；[[categories of data subjects and of … personal data]]；[[categories of recipients]]", "de": "Zwecke；Kategorien betroffener Personen und … Daten；Kategorien von Empfängern", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 30 (1) f) GDPR", "t": "Records of processing activities", "tag": "", "en": "the envisaged [[time limits for erasure]]", "de": "vorgesehenen Fristen für die Löschung", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 30 (1) g) GDPR", "t": "Records of processing activities", "tag": "", "en": "a [[general description of the technical and organisational security measures referred to in Article 32(1)]]", "de": "allgemeine Beschreibung der technischen und organisatorischen Maßnahmen gemäß Artikel 32 Absatz 1", "n": "Art. 30 与 Art. 32 的连接点"},
+{"l": "V06", "s": 2, "c": "Art. 30 (5) GDPR", "t": "Records of processing activities", "tag": "", "en": "shall not apply to … [[fewer than 250 persons]] unless … risk … not occasional … or special categories", "de": "weniger als 250 Mitarbeiter", "n": "例外很窄"},
+{"l": "V06", "s": 3, "c": "Art. 33 (1) GDPR", "t": "Notification of a personal data breach to the supervisory authority", "tag": "", "en": "[[without undue delay]] and, where feasible, [[not later than 72 hours after having become aware of it]]", "de": "unverzüglich und möglichst binnen 72 Stunden, nachdem ihm die Verletzung bekannt wurde", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 33 (1) GDPR", "t": "Notification of a personal data breach to the supervisory authority", "tag": "", "en": "[[unless the personal data breach is unlikely to result in a risk]] to the rights and freedoms of natural persons", "de": "es sei denn, dass die Verletzung … voraussichtlich nicht zu einem Risiko … führt", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 33 (1) S. 2 GDPR", "t": "Notification of a personal data breach to the supervisory authority", "tag": "", "en": "Where the notification … is not made within 72 hours, it shall be accompanied by [[reasons for the delay]]", "de": "Begründung für die Verzögerung", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 33 (2) GDPR", "t": "Notification of a personal data breach to the supervisory authority", "tag": "", "en": "The [[processor shall notify the controller]] without undue delay", "de": "Auftragsverarbeiter meldet dem Verantwortlichen", "n": "也是 Art. 28 合同条款"},
+{"l": "V06", "s": 3, "c": "Art. 33 (3) a)–d) GDPR", "t": "Notification of a personal data breach to the supervisory authority", "tag": "", "en": "[[nature of the breach]] … [[contact details of the data protection officer]] … [[likely consequences]] … [[measures taken or proposed]]", "de": "Art der Verletzung … Kontaktdaten … wahrscheinliche Folgen … ergriffene oder vorgeschlagene Maßnahmen", "n": ""},
+{"l": "V06", "s": 3, "c": "Art. 33 (5) GDPR", "t": "Notification of a personal data breach to the supervisory authority", "tag": "", "en": "The controller shall [[document any personal data breaches]]", "de": "dokumentiert Verletzungen", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 34 (1) GDPR", "t": "Communication of a personal data breach to the data subject", "tag": "", "en": "[[likely to result in a high risk]] … communicate the personal data breach to the data subject [[without undue delay]]", "de": "voraussichtlich ein hohes Risiko … unverzüglich", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 34 (3) a) GDPR", "t": "Communication of a personal data breach to the data subject", "tag": "", "en": "not required if … measures … that render the personal data [[unintelligible]] … such as [[encryption]]", "de": "unzugänglich … Verschlüsselung", "n": "加密是例外，可以和 Art. 32 (1) a) 联系；对比 Knuddels 明文存储"},
+{"l": "V06", "s": 2, "c": "Art. 34 (3) c) GDPR", "t": "Communication of a personal data breach to the data subject", "tag": "", "en": "it would involve [[disproportionate effort]] → [[public communication]] instead", "de": "unverhältnismäßiger Aufwand … öffentliche Bekanntmachung", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 35 (1) GDPR", "t": "Data protection impact assessment (DPIA / PIA)", "tag": "", "en": "[[likely to result in a high risk]] … [[carry out an assessment of the impact]] of the envisaged processing operations", "de": "voraussichtlich ein hohes Risiko … Abschätzung der Folgen", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 35 (1) GDPR", "t": "Data protection impact assessment (DPIA / PIA)", "tag": "", "en": "in particular using [[new technologies]]", "de": "insbesondere bei Verwendung neuer Technologien", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 35 (3) a)–c) GDPR", "t": "Data protection impact assessment (DPIA / PIA)", "tag": "", "en": "[[systematic and extensive evaluation]] … [[large scale]] … special categories … [[systematic monitoring of a publicly accessible area on a large scale]]", "de": "systematische und umfassende Bewertung … umfangreiche Verarbeitung … systematische umfangreiche Überwachung öffentlich zugänglicher Bereiche", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 35 (7) d) GDPR", "t": "Data protection impact assessment (DPIA / PIA)", "tag": "", "en": "the [[measures envisaged to address the risks]], including safeguards, security measures", "de": "geplanten Abhilfemaßnahmen", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 37 (1) b) c) GDPR", "t": "Data protection officer", "tag": "", "en": "core activities consist of … [[regular and systematic monitoring of data subjects on a large scale]] … or … [[special categories]] on a large scale", "de": "Kerntätigkeit … umfangreiche regelmäßige und systematische Überwachung … besondere Kategorien", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 38 (3) GDPR", "t": "Data protection officer", "tag": "", "en": "the data protection officer [[does not receive any instructions]] … shall [[not be dismissed or penalised]] … for performing his tasks", "de": "keine Anweisungen … nicht abberufen oder benachteiligt", "n": "独立性"},
+{"l": "V06", "s": 2, "c": "Art. 38 (5) GDPR", "t": "Data protection officer", "tag": "", "en": "bound by [[secrecy or confidentiality]]", "de": "Geheimhaltung oder Vertraulichkeit", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 39 (1) a) GDPR", "t": "Data protection officer", "tag": "", "en": "to [[inform and advise]] the controller … and the employees", "de": "Unterrichtung und Beratung", "n": ""},
+{"l": "V06", "s": 2, "c": "Art. 39 (1) b) GDPR", "t": "Data protection officer", "tag": "", "en": "to [[monitor compliance]] with this Regulation", "de": "Überwachung der Einhaltung", "n": ""},
+{"l": "V06", "s": 2, "c": "§ 38 (1) BDSG", "t": "Data protection officer", "tag": "", "en": "as a rule, [[at least 20 persons]] dedicated to the [[automated processing of personal data]]", "de": "in der Regel mindestens 20 Personen ständig mit der automatisierten Verarbeitung personenbezogener Daten beschäftigen", "n": "补充：德国的任命门槛"},
+{"l": "V07", "s": 3, "c": "Art. 83 (2) d) GDPR", "t": "Administrative fines", "tag": "", "en": "the [[degree of responsibility]] of the controller or processor taking into account [[technical and organisational measures implemented by them pursuant to Articles 25 and 32]]", "de": "Grad der Verantwortung … unter Berücksichtigung der von ihnen gemäß den Artikeln 25 und 32 getroffenen technischen und organisatorischen Maßnahmen", "n": ""},
+{"l": "V07", "s": 3, "c": "Art. 83 (4) GDPR", "t": "Administrative fines", "tag": "", "en": "administrative fines [[up to 10 000 000 EUR]], or … [[up to 2 % of the total worldwide annual turnover]] … whichever is higher", "de": "Geldbußen von bis zu 10 000 000 EUR oder … bis zu 2 % seines gesamten weltweit erzielten Jahresumsatzes", "n": "录音说成「Article 4」，指的是 Art. 83 (4) ⚠ 录音不清"},
+{"l": "V07", "s": 2, "c": "Art. 82 (1) GDPR", "t": "Right to compensation and liability", "tag": "", "en": "Any person who has suffered [[material or non-material damage]] as a result of an [[infringement of this Regulation]] shall have the [[right to receive compensation]] from the controller or processor", "de": "Jede Person, der wegen eines Verstoßes gegen diese Verordnung ein materieller oder immaterieller Schaden entstanden ist, hat Anspruch auf Schadenersatz gegen den Verantwortlichen oder gegen den Auftragsverarbeiter", "n": ""},
+{"l": "V07", "s": 1, "c": "Art. 35 (1) GDPR", "t": "DPIA 算不算 IT 安全条文？", "tag": "", "en": "[[likely to result in a high risk]] … carry out an [[assessment of the impact]] … in particular using [[new technologies]], and taking into account the nature, scope, context and purposes", "de": "voraussichtlich ein hohes Risiko … Abschätzung der Folgen … insbesondere bei Verwendung neuer Technologien", "n": ""},
+{"l": "V07", "s": 3, "c": "Art. 32 (1) GDPR", "t": "Security of processing", "tag": "", "en": "Taking into account the [[state of the art]]", "de": "Unter Berücksichtigung des Stands der Technik", "n": "去哪里找 state of the art → 第五节"},
+{"l": "V07", "s": 3, "c": "Art. 32 (1) GDPR", "t": "Security of processing", "tag": "", "en": "the [[costs of implementation]]", "de": "der Implementierungskosten", "n": "老师：许可费、硬件、人工"},
+{"l": "V07", "s": 3, "c": "Art. 32 (1) GDPR", "t": "Security of processing", "tag": "", "en": "the [[nature, scope, context and purposes of processing]]", "de": "der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung", "n": ""},
+{"l": "V07", "s": 3, "c": "Art. 32 (1) GDPR", "t": "Security of processing", "tag": "", "en": "the [[risk of varying likelihood and severity for the rights and freedoms of natural persons]]", "de": "der unterschiedlichen Eintrittswahrscheinlichkeit und Schwere des Risikos für die Rechte und Freiheiten natürlicher Personen", "n": "例：性取向被公开 → 失去自己决定是否出柜的自由；鞋码则很中性"},
+{"l": "V07", "s": 3, "c": "Art. 32 (1) GDPR", "t": "Security of processing", "tag": "", "en": "the controller [[and the processor]] [[shall implement appropriate technical and organisational measures]]", "de": "treffen der Verantwortliche und der Auftragsverarbeiter geeignete technische und organisatorische Maßnahmen", "n": "处理者也直接负有义务"},
+{"l": "V07", "s": 3, "c": "Art. 32 (1) GDPR", "t": "Security of processing", "tag": "", "en": "to ensure a [[level of security appropriate to the risk]]", "de": "um ein dem Risiko angemessenes Schutzniveau zu gewährleisten", "n": ""},
+{"l": "V07", "s": 3, "c": "Art. 32 (1) GDPR", "t": "Security of processing", "tag": "", "en": "[[including inter alia as appropriate]]", "de": "diese Maßnahmen schließen gegebenenfalls unter anderem Folgendes ein", "n": "只是举例：不必四个都做，做了四个也不一定够"},
+{"l": "V07", "s": 3, "c": "Art. 32 (1) b) GDPR", "t": "Security of processing", "tag": "", "en": "the ability to ensure the [[ongoing confidentiality, integrity, availability and resilience]] of processing systems and services", "de": "die Fähigkeit, die Vertraulichkeit, Integrität, Verfügbarkeit und Belastbarkeit der Systeme und Dienste im Zusammenhang mit der Verarbeitung auf Dauer sicherzustellen", "n": ""},
+{"l": "V07", "s": 3, "c": "Art. 32 (1) c) GDPR", "t": "Security of processing", "tag": "", "en": "the ability to [[restore the availability and access]] to personal data [[in a timely manner]] in the event of a [[physical or technical incident]]", "de": "die Fähigkeit, die Verfügbarkeit der personenbezogenen Daten und den Zugang zu ihnen bei einem physischen oder technischen Zwischenfall rasch wiederherzustellen", "n": ""},
+{"l": "V07", "s": 3, "c": "Art. 32 (1) d) GDPR", "t": "Security of processing", "tag": "", "en": "a [[process for regularly testing, assessing and evaluating the effectiveness]] of technical and organisational measures", "de": "ein Verfahren zur regelmäßigen Überprüfung, Bewertung und Evaluierung der Wirksamkeit der technischen und organisatorischen Maßnahmen", "n": "新义务；PDCA"},
+{"l": "V07", "s": 3, "c": "Art. 32 (2) GDPR", "t": "Risks to be assessed", "tag": "", "en": "account shall be taken in particular of the [[risks that are presented by processing]]", "de": "insbesondere die Risiken zu berücksichtigen, die mit der Verarbeitung verbunden sind", "n": ""},
+{"l": "V07", "s": 3, "c": "Art. 32 (2) GDPR", "t": "Risks to be assessed", "tag": "", "en": "from [[accidental or unlawful destruction, loss, alteration]]", "de": "Vernichtung, Verlust oder Veränderung, ob unbeabsichtigt oder unrechtmäßig", "n": "→ destruction"},
+{"l": "V07", "s": 3, "c": "Art. 32 (2) GDPR", "t": "Risks to be assessed", "tag": "", "en": "[[unauthorised disclosure of, or access to]] personal data transmitted, stored or otherwise processed", "de": "unbefugte Offenlegung von beziehungsweise unbefugten Zugang zu personenbezogenen Daten", "n": "→ disclosure"},
+{"l": "V07", "s": 2, "c": "Art. 32 (3) GDPR", "t": "Codes of conduct and certification", "tag": "", "en": "Adherence to an approved [[code of conduct]] as referred to in Article 40 or an approved [[certification mechanism]] as referred to in Article 42", "de": "Die Einhaltung genehmigter Verhaltensregeln gemäß Artikel 40 oder eines genehmigten Zertifizierungsverfahrens gemäß Artikel 42", "n": ""},
+{"l": "V07", "s": 2, "c": "Art. 32 (3) GDPR", "t": "Codes of conduct and certification", "tag": "", "en": "[[may be used as an element]] by which to demonstrate compliance", "de": "kann als Faktor herangezogen werden, um die Erfüllung … nachzuweisen", "n": "只是一个因素，不是自动合规"},
+{"l": "V07", "s": 2, "c": "Art. 32 (4) GDPR", "t": "Persons acting under authority", "tag": "", "en": "take steps to ensure that any natural person acting under the authority … who has access to personal data [[does not process them except on instructions from the controller]]", "de": "Schritte, um sicherzustellen, dass ihnen unterstellte natürliche Personen, die Zugang zu personenbezogenen Daten haben, diese nur auf Anweisung des Verantwortlichen verarbeiten", "n": ""},
+{"l": "V07", "s": 2, "c": "Art. 32 (4) GDPR", "t": "Persons acting under authority", "tag": "", "en": "[[unless he or she is required to do so by Union or Member State law]]", "de": "es sei denn, sie sind nach dem Recht der Union oder der Mitgliedstaaten zur Verarbeitung verpflichtet", "n": ""},
+{"l": "V07", "s": 2, "c": "Recital 75", "t": "Risks to rights and freedoms", "tag": "", "en": "may result from personal data processing which could lead to [[physical, material or non-material damage]]", "de": "zu einem physischen, materiellen oder immateriellen Schaden führen könnte", "n": ""},
+{"l": "V07", "s": 2, "c": "Recital 75", "t": "Risks to rights and freedoms", "tag": "", "en": "[[discrimination, identity theft or fraud, financial loss, damage to the reputation, loss of confidentiality]] of personal data protected by professional secrecy, [[unauthorised reversal of pseudonymisation]]", "de": "Diskriminierung, Identitätsdiebstahl oder -betrug, finanziellen Verlust, Rufschädigung, Verlust der Vertraulichkeit von dem Berufsgeheimnis unterliegenden Daten, unbefugte Aufhebung der Pseudonymisierung", "n": ""},
+{"l": "V07", "s": 3, "c": "Recital 76", "t": "Objective risk assessment", "tag": "", "en": "likelihood and severity of the risk … determined by reference to the [[nature, scope, context and purposes of the processing]]", "de": "unter Bezugnahme auf die Art, den Umfang, die Umstände und die Zwecke der Verarbeitung", "n": ""},
+{"l": "V07", "s": 3, "c": "Recital 76", "t": "Objective risk assessment", "tag": "", "en": "Risk should be evaluated on the basis of an [[objective assessment]], by which it is established whether data processing operations involve [[a risk or a high risk]]", "de": "Das Risiko sollte anhand einer objektiven Bewertung beurteilt werden, bei der festgestellt wird, ob die Datenverarbeitung ein Risiko oder ein hohes Risiko birgt", "n": "老师读的就是这句：风险评估要客观"},
+{"l": "V07", "s": 2, "c": "Recital 78", "t": "Appropriate TOM, by design and by default", "tag": "", "en": "require that [[appropriate technical and organisational measures]] be taken", "de": "geeignete technische und organisatorische Maßnahmen", "n": ""},
+{"l": "V07", "s": 2, "c": "Recital 78", "t": "Appropriate TOM, by design and by default", "tag": "", "en": "[[internal policies]] … which meet in particular the principles of [[data protection by design and data protection by default]]", "de": "interne Strategien … Datenschutz durch Technik und durch datenschutzfreundliche Voreinstellungen", "n": ""},
+{"l": "V07", "s": 2, "c": "Recital 78", "t": "Appropriate TOM, by design and by default", "tag": "", "en": "inter alia, [[minimising the processing]] of personal data, [[pseudonymising personal data as soon as possible]], [[transparency]] … enabling the controller to [[create and improve security features]]", "de": "Minimierung der Verarbeitung, schnellstmögliche Pseudonymisierung, Transparenz … Sicherheitsfunktionen zu schaffen und zu verbessern", "n": ""},
+{"l": "V07", "s": 3, "c": "Recital 83", "t": "Security of processing", "tag": "", "en": "should [[evaluate the risks inherent in the processing]] and [[implement measures to mitigate those risks, such as encryption]]", "de": "die mit der Verarbeitung verbundenen Risiken ermitteln und Maßnahmen zu ihrer Eindämmung, wie etwa eine Verschlüsselung, treffen", "n": "又一次：先评估、再采取措施"},
+{"l": "V07", "s": 3, "c": "Recital 83", "t": "Security of processing", "tag": "", "en": "taking into account the [[state of the art and the costs of implementation in relation to the risks and the nature of the personal data]]", "de": "unter Berücksichtigung des Stands der Technik und der Implementierungskosten … in Bezug auf die Risiken und die Art der zu schützenden personenbezogenen Daten", "n": ""},
+{"l": "V07", "s": 3, "c": "Recital 83", "t": "Security of processing", "tag": "", "en": "accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to", "de": "Vernichtung, Verlust, Veränderung, unbefugte Offenlegung …", "n": "和 Art. 32 (2) 的措辞相同"},
+{"l": "V07", "s": 2, "c": "§ 9 S. 1 BDSG a.F.", "t": "Technical and organisational measures", "tag": "", "en": "Public and private bodies collecting, processing or using personal data on their own behalf or on behalf of others shall take the [[technical and organizational measures necessary]] to ensure the implementation of the provisions of this Act, in particular the [[requirements set out in the Annex]] to this Act", "de": "Öffentliche und nicht-öffentliche Stellen, die selbst oder im Auftrag personenbezogene Daten erheben, verarbeiten oder nutzen, haben die technischen und organisatorischen Maßnahmen zu treffen, die erforderlich sind, um die Ausführung der Vorschriften dieses Gesetzes, insbesondere die in der Anlage zu diesem Gesetz genannten Anforderungen, zu gewährleisten", "n": ""},
+{"l": "V07", "s": 2, "c": "§ 9 S. 2 BDSG a.F.", "t": "Technical and organisational measures", "tag": "", "en": "Measures shall be required only if the [[effort involved is reasonable in relation to the desired level of protection]]", "de": "Erforderlich sind Maßnahmen nur, wenn ihr Aufwand in einem angemessenen Verhältnis zu dem angestrebten Schutzzweck steht", "n": "旧法的「比例原则」，类似今天的 cost of implementation"},
+{"l": "V07", "s": 3, "c": "SCC 2021/915 Clause 8 (d)", "t": "Technical and organisational measures", "tag": "", "en": "The Parties shall set out in [[Annex III]] the appropriate technical and organisational measures by which the processor is required to assist the controller", "de": "Die Parteien legen in Anhang III die geeigneten technischen und organisatorischen Maßnahmen fest", "n": ""},
+{"l": "V07", "s": 3, "c": "SCC 2021/915 Annex III", "t": "Technical and organisational measures", "tag": "", "en": "The technical and organisational measures need to be described [[concretely and not in a generic manner]]", "de": "konkret und nicht allgemein", "n": "老师强调：只写「数据已加密」不够"},
+{"l": "V07", "s": 3, "c": "SCC 2021/915 Annex III", "t": "Technical and organisational measures", "tag": "", "en": "pseudonymisation and encryption；ongoing confidentiality, integrity, availability and resilience；restore availability；[[regularly testing]]；[[user identification and authorisation]]；protection of data [[during transmission]]；protection of data [[during storage]]；physical security；events logging …", "de": "Pseudonymisierung und Verschlüsselung … Benutzeridentifizierung und -autorisierung … Schutz der Daten während der Übermittlung / Speicherung", "n": "Annex III 的举例清单 = 写 TOM 时的检查表"},
+{"l": "V07", "s": 2, "c": "§ 37a (2) BDSG", "t": "Scoring", "tag": "", "en": "不得用于评分的数据：[[Art. 9 (1) GDPR 特殊类别数据]]、[[姓名]]、[[地址数据]]、[[社交网络数据]]、[[银行账户收支信息]]；不得涉及未成年人", "de": "besondere Kategorien … Name … Anschriftendaten … Daten aus der Nutzung sozialer Netzwerke … Zahlungsein- und -ausgänge auf Bankkonten", "n": "老师举的是 Art. 9 数据（如种族出身）不得用于评分"},
+{"l": "V07", "s": 2, "c": "§ 37a (4)–(5) BDSG", "t": "Scoring", "tag": "", "en": "透明度：用了哪些数据和标准、最重要因素的权重、评分值及接收方；有权提出异议、陈述立场、由自然人重新决定", "de": "Auskunft … Anfechtung … Entscheidung durch eine natürliche Person", "n": ""}
+];
+
+const LECTURES = [
+  ["V02", "V02 基础"], ["V03", "V03 范围·定义"], ["V04", "V04 合法性·Cookie"],
+  ["V05", "V05 案例·权利"], ["V06", "V06 控制者·处理者"], ["V07", "V07 Art. 32"]
+];
+const PAGE_SIZE = 6;
+const KEY = { fav: "ITL_DEF_FAV", wrong: "ITL_DEF_WRONG", theme: "ITL_THEME", lec: "ITL_DEF_LEC", mode: "ITL_DEF_MODE" };
+
+const CARDS = DEFS.map(d => ({ ...d, id: d.c + "|" + d.en }));
+const byId = new Map(CARDS.map(c => [c.id, c]));
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+/* 英文原文：高亮版 / 挖空版 */
+function enMarked(en) {
+  const s = esc(en);
+  return en.includes("[[") ? s.replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>") : `<mark>${s}</mark>`;
+}
+function enGapped(en) {
+  const s = esc(en);
+  const gap = (t) => `<span class="gap" style="min-width:${Math.min(220, 18 + t.length * 6)}px">${t}</span>`;
+  return en.includes("[[") ? s.replace(/\[\[(.+?)\]\]/g, (_, t) => gap(t)) : gap(s);
+}
+
+let lecFilter = store.get(KEY.lec, "ALL");
+let studyMode = store.get(KEY.mode, "flip");   // flip = 条文号→英文, pick = 英文→条文号
+let listMode = "all";
+let shuffled = false;
+let cards = [];
+let currentPage = 0;
+
+const idSet = (k) => new Set(store.get(k, []).filter(id => byId.has(id)));
+function toggleIn(k, id, on) { const s = idSet(k); on ? s.add(id) : s.delete(id); store.set(k, [...s]); }
+const isFav = (c) => idSet(KEY.fav).has(c.id);
+const isWrong = (c) => idSet(KEY.wrong).has(c.id);
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* ==================== 主题 ==================== */
+const themeBtn = document.getElementById("themeToggleBtn");
+function initTheme() {
+  let saved = store.get(KEY.theme, null);
+  if (!saved) saved = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  themeBtn.textContent = saved === "dark" ? "☀️" : "🌙";
+}
+themeBtn.onclick = () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  store.set(KEY.theme, next);
+  themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+};
+
+/* ==================== 筛选、卡组 ==================== */
+function renderFilters() {
+  const count = (lec) => CARDS.filter(c => lec === "ALL" || c.l === lec).length;
+  document.getElementById("filterBar").innerHTML = [["ALL", "全部"], ...LECTURES].map(([k, label]) =>
+    `<button class="chip ${listMode === "all" && lecFilter === k ? "active" : ""}" data-lec="${k}">${esc(label)}<span class="n">${count(k)}</span></button>`
+  ).join("");
+  document.querySelectorAll("#filterBar .chip").forEach(b => b.onclick = () => {
+    lecFilter = b.dataset.lec; store.set(KEY.lec, lecFilter); setList("all");
+  });
+}
+
+function buildCards() {
+  let list = listMode === "fav" ? CARDS.filter(isFav) : listMode === "wrong" ? CARDS.filter(isWrong)
+           : CARDS.filter(c => lecFilter === "ALL" || c.l === lecFilter);
+  if (shuffled) {
+    list = [...list];
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  }
+  cards = list;
+}
+
+function setList(mode) {
+  listMode = mode; currentPage = 0;
+  document.getElementById("modeTip").textContent = { all: "⚔️ 练习模式", fav: "💎 收藏夹", wrong: "🔥 错题本" }[mode];
+  buildCards(); renderFilters(); renderPage();
+}
+
+const HOW = {
+  flip: "看条文号，回想划线的英文原文（空格处），点卡片核对。考场上你要能在法条里找到这句话。",
+  pick: "看高亮的英文原文，选出它在哪一条。考试问「在哪一条规定」时，就要写出这样的条文号（带法律缩写）。"
+};
+function setStudyMode(mode) {
+  studyMode = mode; store.set(KEY.mode, mode);
+  document.body.classList.toggle("mode-flip", mode === "flip");
+  document.body.classList.toggle("mode-pick", mode === "pick");
+  document.getElementById("flipModeBtn").classList.toggle("on", mode === "flip");
+  document.getElementById("pickModeBtn").classList.toggle("on", mode === "pick");
+  document.getElementById("flipAllBtn").style.display = mode === "flip" ? "" : "none";
+  document.getElementById("howTip").textContent = "💡 " + HOW[mode];
+  document.getElementById("bankTip").textContent = mode === "flip" ? "👆 点卡片看答案" : "👆 四选一";
+  renderPage();
+}
+
+/* ==================== 渲染 ==================== */
+function metaHTML(c) {
+  return `<div class="card-meta">
+      <span class="lec-tag">${c.l}</span>
+      <span class="prio">${"★".repeat(c.s)}</span>
+      ${c.tag ? `<span class="rule-tag">${c.tag}</span>` : ""}
+      ${isWrong(c) ? '<span class="wrong-tag">· 错题</span>' : ""}
+    </div>`;
+}
+function extraHTML(c) {
+  return (c.de ? `<div class="de">DE: ${esc(c.de)}</div>` : "") +
+         (c.n ? `<div class="note">→ ${esc(c.n)}</div>` : "");
+}
+
+function renderPage() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  const totalPages = Math.ceil(cards.length / PAGE_SIZE) || 1;
+  if (currentPage >= totalPages) currentPage = totalPages - 1;
+  document.getElementById("pageInfo").textContent = `${currentPage + 1} / ${totalPages} 页 · ${cards.length} 张`;
+  document.getElementById("jumpInput").value = currentPage + 1;
+
+  if (!cards.length) {
+    const msg = listMode === "fav" ? "还没有收藏，点卡片右上角的 ⭐ 收藏" : listMode === "wrong" ? "错题本是空的" : "这一课还没有卡片";
+    container.innerHTML = `<div class="empty"><span class="big">${listMode === "wrong" ? "🎉" : "📭"}</span>${msg}</div>`;
+    return;
+  }
+
+  cards.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE).forEach(c => {
+    const card = document.createElement("div");
+    card.className = "question-card" + (studyMode === "flip" ? " flip" : "");
+    if (studyMode === "flip") {
+      card.innerHTML = `
+        ${metaHTML(c)}
+        <div class="question-row">
+          <div>
+            <div class="cite">${esc(c.c)}</div>
+            <div class="cite-title">${esc(c.t)}</div>
+          </div>
+          <div class="star-btn ${isFav(c) ? "active" : ""}" title="收藏">⭐</div>
+        </div>
+        <div class="task">✍️ 划线的英文关键词是？</div>
+        <div class="en">${enGapped(c.en)}</div>
+        <div class="flip-hint">👆 点卡片看答案</div>`;
+      card.onclick = () => reveal(card, c);
+    } else {
+      card.innerHTML = `
+        ${metaHTML(c)}
+        <div class="question-row">
+          <div class="task">🔎 这句高亮的英文在哪一条？</div>
+          <div class="star-btn ${isFav(c) ? "active" : ""}" title="收藏">⭐</div>
+        </div>
+        <div class="en">${enMarked(c.en)}</div>
+        <div class="opts">${options(c).map(o => `<button data-c="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+      card.querySelectorAll(".opts button").forEach(b => b.onclick = () => pick(card, c, b));
+    }
+    const star = card.querySelector(".star-btn");
+    star.onclick = (e) => { e.stopPropagation(); const on = !isFav(c); toggleIn(KEY.fav, c.id, on); star.classList.toggle("active", on); };
+    container.appendChild(card);
+  });
+}
+
+/* ---------- 条文号 → 英文 ---------- */
+function reveal(card, c) {
+  if (card.classList.contains("open")) return;
+  card.classList.add("open");
+  card.querySelector(".en").innerHTML = enMarked(c.en);
+  card.querySelector(".flip-hint").remove();
+  card.insertAdjacentHTML("beforeend", extraHTML(c) + `
+    <div class="judge">
+      <button class="know">✓ 记住了</button>
+      <button class="dunno ${isWrong(c) ? "on" : ""}">✕ 没记住，加入错题</button>
+    </div>`);
+  const know = card.querySelector(".know"), dunno = card.querySelector(".dunno");
+  know.onclick = (e) => { e.stopPropagation(); toggleIn(KEY.wrong, c.id, false); know.classList.add("on"); dunno.classList.remove("on"); sfx.playCorrect(); };
+  dunno.onclick = (e) => { e.stopPropagation(); toggleIn(KEY.wrong, c.id, true); dunno.classList.add("on"); know.classList.remove("on"); };
+}
+document.getElementById("flipAllBtn").onclick = () => {
+  const pageCards = cards.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE);
+  document.querySelectorAll(".question-card").forEach((card, i) => reveal(card, pageCards[i]));
+};
+
+/* ---------- 英文 → 条文号（四选一） ---------- */
+function articleOf(cite) { const m = cite.match(/^(Art\. \d+|§ \d+\w?|Recital \d+|SCC)/); return m ? m[1] : cite; }
+function options(c) {
+  const all = [...new Set(CARDS.map(x => x.c))].filter(x => x !== c.c);
+  const near = all.filter(x => articleOf(x) === articleOf(c.c));            // 同一条的其他款项，最容易混
+  const sameLec = [...new Set(CARDS.filter(x => x.l === c.l).map(x => x.c))].filter(x => x !== c.c && !near.includes(x));
+  const pickN = (arr, n) => arr.sort(() => Math.random() - 0.5).slice(0, n);
+  let opts = pickN(near, 2);
+  opts = opts.concat(pickN(sameLec, 3 - opts.length));
+  if (opts.length < 3) opts = opts.concat(pickN(all.filter(x => !opts.includes(x)), 3 - opts.length));
+  return [c.c, ...opts].sort(() => Math.random() - 0.5);
+}
+function pick(card, c, btn) {
+  if (card.classList.contains("open")) return;
+  card.classList.add("open");
+  const ok = btn.dataset.c === c.c;
+  card.querySelectorAll(".opts button").forEach(b => {
+    b.disabled = true;
+    if (b.dataset.c === c.c) b.classList.add("right");
+  });
+  if (ok) { triggerConfetti(btn); sfx.playCorrect(); if (listMode === "wrong") toggleIn(KEY.wrong, c.id, false); }
+  else { btn.classList.add("bad"); sfx.playError(); toggleIn(KEY.wrong, c.id, true); }
+  card.insertAdjacentHTML("beforeend", `<div class="note">✓ <b>${esc(c.c)}</b> · ${esc(c.t)}</div>` + extraHTML(c));
+}
+
+/* ==================== 翻页 ==================== */
+function goPage(p) { currentPage = p; renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+document.getElementById("nextBtn").onclick = () => { if (currentPage + 1 < Math.ceil(cards.length / PAGE_SIZE)) goPage(currentPage + 1); };
+document.getElementById("prevBtn").onclick = () => { if (currentPage > 0) goPage(currentPage - 1); };
+function handleJump() {
+  const t = parseInt(document.getElementById("jumpInput").value) - 1;
+  const max = Math.max(0, Math.ceil(cards.length / PAGE_SIZE) - 1);
+  if (isNaN(t) || t < 0 || t > max) { toast(`请输入 1 到 ${max + 1} 之间的页码`); return; }
+  goPage(t);
+}
+document.getElementById("jumpBtn").onclick = handleJump;
+document.getElementById("jumpInput").onkeyup = (e) => { if (e.key === "Enter") handleJump(); };
+
+document.getElementById("favModeBtn").onclick = () => { if (!idSet(KEY.fav).size) { toast("⭐ 还没有收藏"); return; } setList("fav"); };
+document.getElementById("wrongModeBtn").onclick = () => { if (!idSet(KEY.wrong).size) { toast("🎉 当前没有错题"); return; } setList("wrong"); };
+document.getElementById("allModeBtn").onclick = () => setList("all");
+document.getElementById("flipModeBtn").onclick = () => setStudyMode("flip");
+document.getElementById("pickModeBtn").onclick = () => setStudyMode("pick");
+document.getElementById("shuffleBtn").onclick = () => {
+  shuffled = !shuffled; toast(shuffled ? "🔀 已打乱顺序" : "📚 已恢复课次顺序");
+  currentPage = 0; buildCards(); renderPage();
+};
+
+initTheme();
+if (lecFilter !== "ALL" && !LECTURES.some(([k]) => k === lecFilter)) lecFilter = "ALL";
+buildCards(); renderFilters();
+setStudyMode(studyMode === "pick" ? "pick" : "flip");
+document.getElementById("modeTip").textContent = "⚔️ 练习模式";
+</script>
+</body>
+</html>
