@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>🎧 ITL 法条播客</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ==================== 变量定义 & 全局样式 ==================== */
+:root {
+  /* 柔和淡紫色调 Light Purple Theme */
+  --bg-gradient-1: #f3f0ff;
+  --bg-gradient-2: #e8e0ff;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(186, 166, 255, 0.3);
+  --card-shadow: 0 10px 25px -5px rgba(138, 107, 255, 0.12), 0 8px 10px -6px rgba(138, 107, 255, 0.08);
+  
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-light: #f5f3ff;
+  --primary-glow: rgba(139, 92, 246, 0.35);
+  
+  --text-main: #2d264b;
+  --text-muted: #736b8e;
+  
+  --slot-bg: #ede9fe;
+  --slot-border: #c4b5fd;
+  --slot-text: #5b21b6;
+  
+  --correct-bg: #dcfce7;
+  --correct-border: #4ade80;
+  --correct-text: #15803d;
+  
+  --error-bg: #ffe4e6;
+  --error-border: #fb7185;
+  --error-text: #be123c;
+  
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --panel-border: rgba(221, 214, 254, 0.8);
+  --chip-bg: #f5f3ff;
+  --chip-border: #ddd6fe;
+  --chip-text: #4c1d95;
+  --chip-shadow: 0 4px 12px rgba(139, 92, 246, 0.08);
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+[data-theme="dark"] {
+  /* 深色模式 Dark Purple Theme */
+  --bg-gradient-1: #0f0c1b;
+  --bg-gradient-2: #1a152e;
+  --card-bg: rgba(28, 23, 48, 0.82);
+  --card-border: rgba(139, 92, 246, 0.25);
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-light: #2e264f;
+  --primary-glow: rgba(167, 139, 250, 0.4);
+  
+  --text-main: #f1f0f7;
+  --text-muted: #a39bbd;
+  
+  --slot-bg: #292042;
+  --slot-border: #6d28d9;
+  --slot-text: #ddd6fe;
+  
+  --correct-bg: #064e3b;
+  --correct-border: #10b981;
+  --correct-text: #a7f3d0;
+  
+  --error-bg: #4c0519;
+  --error-border: #f43f5e;
+  --error-text: #fecdd3;
+  
+  --panel-bg: rgba(21, 17, 36, 0.92);
+  --panel-border: rgba(139, 92, 246, 0.3);
+  --chip-bg: #271f3f;
+  --chip-border: #4c1d95;
+  --chip-text: #e9d5ff;
+  --chip-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2));
+  background-attachment: fixed;
+  color: var(--text-main);
+  margin: 0;
+  padding: 16px 12px 240px 12px;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ==================== 顶栏 Header ==================== */
+.header {
+  max-width: 680px;
+  margin: 0 auto 16px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.mode-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 30px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-toggle-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.85) rotate(15deg);
+}
+
+/* ==================== 答题卡片 Containers & Cards ==================== */
+#quiz-container {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.question-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  animation: cardEntrance 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question-card:nth-child(1) { animation-delay: 0.05s; }
+.question-card:nth-child(2) { animation-delay: 0.10s; }
+.question-card:nth-child(3) { animation-delay: 0.15s; }
+.question-card:nth-child(4) { animation-delay: 0.20s; }
+.question-card:nth-child(5) { animation-delay: 0.25s; }
+.question-card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes cardEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.question-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sentence {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-main);
+  font-weight: 500;
+  flex: 1;
+}
+
+/* 填空槽 Slot Styling */
+.target-word {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  padding: 3px 10px;
+  margin: 0 4px;
+  border-radius: var(--radius-sm);
+  background: var(--slot-bg);
+  border: 2px dashed var(--slot-border);
+  color: var(--slot-text);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.target-word:active {
+  transform: scale(0.94);
+}
+
+.target-word[data-filled] {
+  background: var(--primary-light);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  box-shadow: 0 4px 12px var(--primary-glow);
+  animation: slotFill 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slotFill {
+  0% { transform: scale(0.85); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* 验证反馈状态 */
+.target-word.correct {
+  background: var(--correct-bg) !important;
+  border-color: var(--correct-border) !important;
+  color: var(--correct-text) !important;
+  animation: correctBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes correctBounce {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.12) translateY(-4px); }
+  70% { transform: scale(0.98); }
+}
+
+.target-word.error {
+  background: var(--error-bg) !important;
+  border-color: var(--error-border) !important;
+  color: var(--error-text) !important;
+  animation: errorShake 0.4s ease-in-out;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* 收藏星号 Star Button */
+.star-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: 20px;
+  opacity: 0.3;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+  padding: 2px;
+}
+
+.star-btn:active {
+  transform: scale(0.7);
+}
+
+.star-btn.active {
+  opacity: 1;
+  transform: scale(1.15) rotate(10deg);
+  filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.5));
+}
+
+/* 答案详情行 Answer Details Row */
+.answer-row {
+  font-size: 13px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--card-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.correct-answer { color: var(--correct-border); font-weight: 700; }
+.user-answer { color: var(--error-border); font-weight: 700; text-decoration: line-through; }
+
+/* ==================== 底部固定控制面板 Bottom Shelf ==================== */
+.bottom-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border-top: 1px solid var(--panel-border);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.15);
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom)) 14px;
+  z-index: 100;
+  max-width: 680px;
+  margin: 0 auto;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.word-bank-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-height: 105px;
+  overflow-y: auto;
+  padding: 4px;
+  margin-bottom: 8px;
+}
+
+.word {
+  padding: 8px 14px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--chip-text);
+  cursor: pointer;
+  box-shadow: var(--chip-shadow);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.word:active {
+  transform: scale(0.92);
+}
+
+.word.selected {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px var(--primary-glow);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* 控制按钮与跳页 Action Bar */
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--card-border);
+}
+
+.btn-group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+button.btn {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--chip-bg);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid var(--card-border);
+}
+
+button.btn:active {
+  transform: scale(0.92);
+  opacity: 0.9;
+}
+
+button.btn-primary {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 12px var(--primary-glow);
+  flex: 1;
+}
+
+/* ⚡ 跳页专区 Jump Input Group */
+.jump-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jump-input {
+  width: 42px;
+  height: 38px;
+  border: 1px solid var(--card-border);
+  background: var(--chip-bg);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+
+#result-toast {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+  min-height: 18px;
+  margin-bottom: 4px;
+}
+
+/* ==================== 动效 & 粒子 Particles ==================== */
+.confetti-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  animation: popAndFall 0.8s ease-out forwards;
+}
+
+@keyframes popAndFall {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+}
+
+/* ==================== ITL 卡片新增样式 ==================== */
+:root { --gold: #f59e0b; }
+* { user-select: auto; }
+button, .word, .chip, .star-btn, .target-word { user-select: none; }
+body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+
+.header-actions { display: flex; gap: 8px; }
+
+/* 课次筛选与模式切换 */
+.filter-bar {
+  max-width: 680px;
+  margin: 0 auto 14px auto;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 4px 6px;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--chip-text);
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.chip:active { transform: scale(0.92); }
+.chip.active {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+.chip .n { opacity: 0.7; font-weight: 600; margin-left: 3px; }
+
+.mode-switch {
+  max-width: 680px;
+  margin: 0 auto 14px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--chip-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+.mode-switch button {
+  border: none;
+  background: transparent;
+  padding: 9px 0;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.mode-switch button.on {
+  background: var(--card-bg);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* 卡片元信息 */
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.lec-tag {
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--card-border);
+}
+.prio { color: var(--gold); letter-spacing: 1px; }
+.wrong-tag { color: var(--error-border); }
+
+.target-word.blank { color: var(--text-muted); font-weight: 600; }
+.target-word.revealed {
+  background: var(--correct-bg) !important;
+  border: 2px solid var(--correct-border) !important;
+  color: var(--correct-text) !important;
+}
+
+/* 解析 */
+.note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-main);
+  animation: fadeIn 0.3s ease;
+}
+.note b { color: var(--primary); }
+
+/* 翻卡模式 */
+.question-card.flip { cursor: pointer; }
+.flip-hint { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.judge {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.judge button {
+  flex: 1;
+  padding: 9px 0;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--card-border);
+  background: var(--chip-bg);
+  color: var(--text-main);
+}
+.judge .know.on { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+.judge .dunno.on { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+
+.empty {
+  text-align: center;
+  padding: 50px 16px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.empty .big { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+
+/* 底部面板在翻卡模式下隐藏词库 */
+body.mode-flip .word-bank { display: none; }
+body.mode-flip #submitBtn { display: none; }
+#flipAllBtn { display: none; flex: 1; }
+body.mode-flip #flipAllBtn { display: inline-flex; }
+
+/* 轻提示，代替 alert() */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(16px + env(safe-area-inset-top));
+  transform: translateX(-50%) translateY(-120%);
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--card-shadow);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: calc(100vw - 32px);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+button.btn { white-space: nowrap; }
+button.btn-primary { min-width: 64px; }
+body.mode-flip #result-toast { display: none; }
+@media (max-width: 400px) {
+  .action-bar { gap: 4px; }
+  button.btn { padding: 10px 9px; }
+  .jump-input { width: 38px; }
+}
+@media (max-width: 360px) {
+  button.btn { padding: 9px 7px; }
+  .jump-input { width: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .question-card { opacity: 1; transform: none; }
+}
+</style>
+
+<style>
+/* ==================== 定义卡片页专用样式 ==================== */
+.cite {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.2px;
+}
+.cite-title { font-size: 12px; font-weight: 600; color: var(--text-muted); margin: 2px 0 8px; }
+.rule-tag { padding: 1px 7px; border-radius: 20px; font-size: 11px; background: var(--slot-bg); color: var(--slot-text); }
+.en {
+  font-size: 15px;
+  line-height: 1.85;
+  font-weight: 500;
+  color: var(--text-main);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.en mark {
+  background: rgba(250, 204, 21, 0.55);
+  color: inherit;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+[data-theme="dark"] .en mark { background: rgba(250, 204, 21, 0.32); }
+.en .gap {
+  display: inline-block;
+  min-width: 70px;
+  border-bottom: 2px dashed var(--slot-border);
+  color: transparent;
+  line-height: 1.2;
+  margin: 0 2px;
+}
+.de { margin-top: 6px; font-size: 12.5px; color: var(--text-muted); font-style: italic; line-height: 1.6; }
+.task {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.opts button {
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.opts button:active { transform: scale(0.95); }
+.opts button.right { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+.opts button.bad { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+.opts button:disabled { cursor: default; }
+.how {
+  max-width: 680px;
+  margin: 0 auto 12px auto;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  padding: 0 6px;
+}
+body.mode-flip .word-bank, body.mode-pick .word-bank { display: none; }
+#result-toast { min-height: 0; }
+.brand h1 .emo { -webkit-text-fill-color: initial; background: none; }
+
+/* 搜索框 */
+.search-box { max-width: 680px; margin: 0 auto 12px auto; position: relative; }
+.search-box input {
+  width: 100%; padding: 11px 40px 11px 40px; font-size: 16px; font-family: inherit;
+  color: var(--text-main); background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-md); outline: none; box-shadow: var(--card-shadow);
+  -webkit-appearance: none; appearance: none;
+}
+.search-box input::placeholder { color: var(--text-muted); }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+.search-box .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: 0.6; pointer-events: none; }
+.search-box .clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: none;
+  width: 28px; height: 28px; border: none; border-radius: 50%; cursor: pointer;
+  background: var(--primary-light); color: var(--text-muted); font-size: 13px;
+}
+.search-box.has-value .clear { display: block; }
+body.searching .word-bank, body.searching #submitBtn, body.searching #flipAllBtn { display: none !important; }
+
+/* 我的备注（可收缩） */
+.question-card { display: flex; flex-direction: column; }
+.mynote { order: 99; margin-top: 10px; }
+.mynote-toggle {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 11px; border-radius: 20px; cursor: pointer;
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  color: var(--text-muted); background: var(--chip-bg); border: 1px solid var(--chip-border);
+}
+.mynote.has .mynote-toggle { color: var(--primary); border-color: var(--primary); }
+.mynote-toggle .arrow { transition: transform 0.2s; }
+.mynote.open .mynote-toggle .arrow { transform: rotate(180deg); }
+.mynote-preview { margin-top: 6px; font-size: 12.5px; color: var(--text-muted); white-space: pre-wrap; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mynote.open .mynote-preview { display: none; }
+.mynote-body { display: none; margin-top: 8px; }
+.mynote.open .mynote-body { display: block; }
+.mynote textarea {
+  width: 100%; min-height: 80px; resize: vertical; padding: 10px 12px;
+  font-family: inherit; font-size: 16px; line-height: 1.6; color: var(--text-main);
+  background: var(--slot-bg); border: 1px solid var(--slot-border); border-radius: var(--radius-sm); outline: none;
+  user-select: text;
+}
+.mynote textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+.mynote-hint { margin-top: 4px; font-size: 11px; color: var(--text-muted); }
+
+/* 核心关键词（点击显示 / 隐藏） */
+.kw-toggle {
+  margin-left: 6px; vertical-align: 2px; padding: 1px 8px; border-radius: 20px; cursor: pointer;
+  font-family: inherit; font-size: 11px; font-weight: 700;
+  color: var(--text-muted); background: var(--chip-bg); border: 1px solid var(--chip-border);
+}
+.question-card.kw-open .kw-toggle { color: var(--primary); border-color: var(--primary); }
+.kw-box { display: none; margin: 2px 0 8px; padding: 7px 10px; border-radius: var(--radius-sm); background: var(--primary-light); border-left: 3px solid var(--primary); }
+.question-card.kw-open .kw-box { display: block; animation: fadeIn 0.25s ease; }
+.kw-en { font-size: 13px; font-weight: 700; color: var(--primary); line-height: 1.5; }
+.kw-zh { font-size: 12.5px; color: var(--text-main); margin-top: 2px; line-height: 1.5; }
+</style>
+
+<style>
+/* ==================== 播客页专用样式 ==================== */
+body { padding-bottom: calc(230px + env(safe-area-inset-bottom)); }
+.now {
+  max-width: 680px; margin: 0 auto 14px auto; padding: 18px 18px 16px;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.now .meta { display: flex; gap: 6px; align-items: center; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+.now .cite { font-size: 22px; }
+.now .cite-title { font-size: 13px; margin-bottom: 10px; }
+.now .kw-en { font-size: 15px; font-weight: 700; color: var(--primary); line-height: 1.5; }
+.now .kw-zh { font-size: 13.5px; color: var(--text-main); margin-top: 4px; line-height: 1.5; }
+.now .hl { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.now .hl span { font-size: 12px; padding: 3px 8px; border-radius: 12px; background: var(--slot-bg); color: var(--slot-text); }
+.speaking { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+.prog { margin-top: 12px; height: 4px; border-radius: 4px; background: var(--chip-bg); overflow: hidden; }
+.prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #a78bfa, #7c3aed); transition: width .3s; }
+.opts {
+  max-width: 680px; margin: 0 auto 14px auto; display: flex; flex-wrap: wrap; gap: 8px;
+}
+.opts label {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 30px;
+  font-size: 13px; font-weight: 700; color: var(--chip-text); background: var(--chip-bg); border: 1px solid var(--chip-border); cursor: pointer;
+}
+.opts input { accent-color: #7c3aed; }
+.opts select { font-family: inherit; font-size: 13px; font-weight: 700; border: none; background: transparent; color: var(--chip-text); }
+.list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
+.item {
+  display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; border-radius: var(--radius-md);
+  background: var(--card-bg); border: 1px solid var(--card-border); cursor: pointer;
+}
+.item .c { font-weight: 800; color: var(--primary); font-size: 14px; flex-shrink: 0; }
+.item .t { font-size: 12.5px; color: var(--text-muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item.on { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-light); }
+.player {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  background: var(--panel-bg); border-top: 1px solid var(--panel-border);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.player .row { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.player .info { max-width: 680px; margin: 0 auto 10px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.pbtn {
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--card-border);
+  background: var(--chip-bg); font-size: 20px; cursor: pointer; color: var(--text-main);
+}
+.pbtn.main { width: 68px; height: 68px; font-size: 28px; border: none; color: #fff; background: linear-gradient(135deg, #a78bfa, #7c3aed); box-shadow: 0 6px 16px var(--primary-glow); }
+.pbtn:active { transform: scale(0.92); }
+.warn { max-width: 680px; margin: 0 auto 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.7; }
+</style>
+
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">
+    <h1><span class="emo">🎧</span> ITL 播客</h1>
+    <div class="mode-badge">🔊 听条文号 + 关键词</div>
+  </div>
+  <div class="header-actions">
+    <button class="theme-toggle-btn" id="shuffleBtn" title="打乱顺序 / 恢复课次顺序">🔀</button>
+    <button class="theme-toggle-btn" id="themeToggleBtn" title="切换深色/浅色模式">🌙</button>
+  </div>
+</div>
+
+<div class="filter-bar" id="filterBar"></div>
+
+<div class="now" id="now"></div>
+
+<div class="opts">
+  <label><input type="checkbox" id="optZh" checked> 读中文理解</label>
+  <label><input type="checkbox" id="optHl"> 读原文高亮句</label>
+  <label>重复 <select id="optRep"><option value="1">1 遍</option><option value="2">2 遍</option><option value="3">3 遍</option></select></label>
+  <label>语速 <select id="optRate"><option value="0.75">0.75×</option><option value="0.9" selected>0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label>
+  <label><input type="checkbox" id="optQuiz"> 🧠 先停顿再揭晓</label>
+</div>
+<div class="warn" id="warn">💡 顺序：条文号 → 条文名称 → 英文关键词 → 中文理解。打开「先停顿再揭晓」后，读完条文号和名称会停几秒，你先在心里说出关键词，再听答案。iPhone 锁屏或切到别的 App 时，浏览器语音会暂停，回来点 ▶ 继续。</div>
+
+<div class="list" id="list"></div>
+
+<div class="player">
+  <div class="info"><span id="posInfo">1 / 1</span><span id="stateInfo">已暂停</span></div>
+  <div class="row">
+    <button class="pbtn" id="prevBtn" title="上一条">⏮</button>
+    <button class="pbtn main" id="playBtn" title="播放 / 暂停">▶</button>
+    <button class="pbtn" id="nextBtn" title="下一条">⏭</button>
+  </div>
+</div>
+
+<script>
+const EPISODES = [{"l":"V02","c":"§ 203 (1) StGB","t":"Violation of private secrets","k":["unlawfully discloses / another's secret / physician / lawyer","医生、律师等擅自泄露受托秘密要受刑罚"],"h":["unlawfully","discloses","another's secret","personal sphere of life","business or trade secret","confided to"]},{"l":"V02","c":"§ 2 No. 1 a) GeschGehG","t":"Trade Secrets Act","k":["not generally known / economic value","不为公众所知、因而有经济价值"],"h":["not … generally known","readily accessible","economic value"]},{"l":"V02","c":"§ 2 No. 1 b) GeschGehG","t":"Trade Secrets Act","k":["reasonable secrecy measures","权利人采取了合理的保密措施"],"h":["reasonable secrecy measures"]},{"l":"V02","c":"§ 2 No. 1 c) GeschGehG","t":"Trade Secrets Act","k":["legitimate interest","对保密有正当利益"],"h":["legitimate interest"]},{"l":"V02","c":"§ 4 (1) No. 1 GeschGehG","t":"Trade Secrets Act","k":["unauthorised access / appropriation / copying","禁止未经许可获取、占有或复制商业秘密"],"h":["unauthorised access to, appropriation or copying"]},{"l":"V02","c":"Art. 68 (1) GDPR","t":"European Data Protection Board","k":["European Data Protection Board / legal personality","设立 EDPB，具有法律人格"],"h":["European Data Protection Board","legal personality"]},{"l":"V02","c":"Art. 37 (1) GDPR","t":"Designation of the data protection officer","k":["designate a data protection officer","特定情况下必须任命 DPO"],"h":["designate a data protection officer"]},{"l":"V02","c":"Art. 37 (6) GDPR","t":"Designation of the data protection officer","k":["staff member / service contract","DPO 可以是内部员工或外部服务商"],"h":["staff member","service contract"]},{"l":"V02","c":"Art. 97 (1) GDPR","t":"Commission reports","k":["report on the evaluation and review","委员会定期提交评估报告"],"h":["report on the evaluation and review"]},{"l":"V02","c":"Art. 8 (1) Charter","t":"Protection of personal data","k":["protection of personal data","人人享有个人数据受保护的权利"],"h":["protection of personal data"]},{"l":"V02","c":"Art. 8 (2) Charter","t":"Protection of personal data","k":["fairly / specified purposes / right of access / rectified","公平、特定目的处理；有查阅权和更正权"],"h":["fairly","specified purposes","consent","legitimate basis laid down by law","right of access","right to have it rectified"]},{"l":"V02","c":"Art. 8 (3) Charter","t":"Protection of personal data","k":["independent authority","由独立机构监督"],"h":["independent authority"]},{"l":"V02","c":"Art. 82 (1) GDPR","t":"Right to compensation and liability","k":["material or non-material damage / compensation","因违规受物质或非物质损害可索赔"],"h":["material or non-material damage","infringement of this Regulation","right to receive compensation"]},{"l":"V02","c":"Art. 77 (1) GDPR","t":"Right to lodge a complaint","k":["lodge a complaint / supervisory authority","可向监管机构投诉"],"h":["right to lodge a complaint with a supervisory authority","infringes this Regulation"]},{"l":"V02","c":"Art. 58 (1) GDPR","t":"Powers of the supervisory authority","k":["investigative powers","监管机构的调查权"],"h":["investigative powers"]},{"l":"V02","c":"Art. 58 (2) GDPR","t":"Powers of the supervisory authority","k":["corrective powers / warnings / reprimands","纠正权：警告、训诫"],"h":["corrective powers","warnings","reprimands"]},{"l":"V02","c":"Art. 58 (2) f) GDPR","t":"Powers of the supervisory authority","k":["limitation / ban on processing","可限制甚至禁止处理"],"h":["temporary or definitive limitation including a ban on processing"]},{"l":"V02","c":"Art. 58 (2) i) GDPR","t":"Powers of the supervisory authority","k":["administrative fine / Article 83","可依 Art. 83 罚款"],"h":["impose an administrative fine pursuant to Article 83"]},{"l":"V02","c":"Art. 58 (3) GDPR","t":"Powers of the supervisory authority","k":["authorisation and advisory powers","许可权和咨询权"],"h":["authorisation and advisory powers"]},{"l":"V02","c":"Art. 83 (1) GDPR","t":"General conditions for imposing administrative fines","k":["effective, proportionate and dissuasive","罚款要有效、合比例、有威慑力"],"h":["effective, proportionate and dissuasive"]},{"l":"V02","c":"Art. 83 (4) GDPR","t":"General conditions for imposing administrative fines","k":["10 000 000 EUR / 2 % / whichever is higher","低档：1000 万欧元或 2% 营业额，取高者"],"h":["10 000 000 EUR","2 %","total worldwide annual turnover","whichever is higher","up to 10 000 000 EUR","up to 2 % of the total worldwide annual turnover"]},{"l":"V02","c":"Art. 83 (4) a) GDPR","t":"General conditions for imposing administrative fines","k":["Articles 8, 11, 25 to 39, 42, 43","违反控制者/处理者义务（含 Art. 32）"],"h":["Articles 8, 11, 25 to 39 and 42 and 43"]},{"l":"V02","c":"Art. 83 (5) GDPR","t":"General conditions for imposing administrative fines","k":["20 000 000 EUR / 4 %","高档：2000 万欧元或 4% 营业额"],"h":["20 000 000 EUR","4 %"]},{"l":"V02","c":"Art. 83 (5) a) GDPR","t":"General conditions for imposing administrative fines","k":["basic principles / consent / Articles 5, 6, 7, 9","违反基本原则和同意条件"],"h":["basic principles for processing, including conditions for consent, pursuant to Articles 5, 6, 7 and 9"]},{"l":"V02","c":"Art. 83 (5) c) GDPR","t":"General conditions for imposing administrative fines","k":["transfers / third country","违规向第三国传输数据"],"h":["transfers of personal data to a recipient in a third country"]},{"l":"V02","c":"§ 3 (1) UWG","t":"Act against Unfair Competition","k":["unfair commercial practices / illegal","不正当商业行为违法"],"h":["Unfair commercial practices","illegal"]},{"l":"V02","c":"Art. 1 (1) GDPR","t":"Subject-matter and objectives","k":["protection of natural persons / free movement","保护自然人 + 数据自由流动"],"h":["protection of natural persons","free movement of personal data"]},{"l":"V02","c":"Art. 1 (2) GDPR","t":"Subject-matter and objectives","k":["fundamental rights and freedoms","保护自然人的基本权利和自由"],"h":["fundamental rights and freedoms of natural persons"]},{"l":"V03","c":"Art. 2 (1) GDPR","t":"Material scope","k":["automated means / filing system","自动化处理或属于文件系统的处理"],"h":["wholly or partly by automated means","other than by automated means","form part of a filing system or are intended to form part of a filing system"]},{"l":"V03","c":"Art. 2 (2) c) GDPR","t":"Material scope","k":["purely personal or household activity","纯个人或家庭活动不适用"],"h":["by a natural person in the course of a purely personal or household activity"]},{"l":"V03","c":"Recital 15 S. 1","t":"Technology neutrality","k":["technologically neutral","保护应技术中立"],"h":["technologically neutral"]},{"l":"V03","c":"Recital 15 S. 2","t":"Technology neutrality","k":["automated / manual / filing system","自动和手工处理（在文件系统内）都适用"],"h":["automated means","manual processing","filing system"]},{"l":"V03","c":"Recital 15 S. 3","t":"Technology neutrality","k":["not structured according to specific criteria","未按标准整理的文件不适用"],"h":["not structured according to specific criteria"]},{"l":"V03","c":"Art. 3 (1) GDPR","t":"Territorial scope","k":["establishment in the Union / regardless of where","在 EU 有机构就适用，不论在哪处理"],"h":["establishment of a controller or a processor in the Union","regardless of whether the processing takes place in the Union or not"]},{"l":"V03","c":"Art. 3 (2) GDPR","t":"Territorial scope","k":["data subjects in the Union / not established","非 EU 机构处理 EU 境内人的数据"],"h":["data subjects who are in the Union","not established in the Union"]},{"l":"V03","c":"Art. 3 (2) a) GDPR","t":"Territorial scope","k":["offering of goods or services","向 EU 境内的人提供商品或服务"],"h":["offering of goods or services"]},{"l":"V03","c":"Art. 3 (2) b) GDPR","t":"Territorial scope","k":["monitoring of their behaviour","监控 EU 境内的人的行为"],"h":["monitoring of their behaviour"]},{"l":"V03","c":"Art. 4 (1) GDPR","t":"Definitions","k":["any information / identified or identifiable natural person","个人数据：与可识别自然人相关的任何信息"],"h":["any information relating to an identified or identifiable natural person"]},{"l":"V03","c":"Art. 4 (2) GDPR","t":"Definitions","k":["any operation / collection / storage / use / erasure","处理：从收集到删除的任何操作"],"h":["any operation or set of operations","collection","storage","use","disclosure","erasure or destruction"]},{"l":"V03","c":"Art. 4 (6) GDPR","t":"Definitions","k":["structured set / specific criteria","文件系统：按特定标准可查的结构化集合"],"h":["any structured set of personal data which are accessible according to specific criteria"]},{"l":"V03","c":"Art. 4 (7) GDPR","t":"Definitions","k":["determines the purposes and means","控制者：决定处理的目的和手段"],"h":["alone or jointly with others, determines the purposes and means"]},{"l":"V03","c":"Art. 4 (8) GDPR","t":"Definitions","k":["on behalf of the controller","处理者：代表控制者处理"],"h":["on behalf of the controller"]},{"l":"V03","c":"Art. 4 (11) GDPR","t":"Definitions","k":["freely given, specific, informed, unambiguous / clear affirmative action","同意：自愿、具体、知情、明确的积极行为"],"h":["freely given, specific, informed and unambiguous","clear affirmative action"]},{"l":"V03","c":"Art. 4 (12) GDPR","t":"Definitions","k":["breach of security / destruction, loss, alteration, disclosure","数据泄露：导致毁损、丢失、篡改、泄露的安全事件"],"h":["breach of security","accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to"]},{"l":"V03","c":"Art. 4 (15) GDPR","t":"Definitions","k":["physical or mental health","健康数据：身体或精神健康相关"],"h":["physical or mental health"]},{"l":"V03","c":"Art. 5 (1) a) GDPR","t":"Principles relating to processing","k":["lawfully, fairly, transparent","合法、公平、透明"],"h":["lawfully, fairly and in a transparent manner"]},{"l":"V03","c":"Art. 5 (1) b) GDPR","t":"Principles relating to processing","k":["specified, explicit and legitimate purposes","目的限制"],"h":["specified, explicit and legitimate purposes"]},{"l":"V03","c":"Art. 5 (1) c) GDPR","t":"Principles relating to processing","k":["limited to what is necessary","数据最小化"],"h":["adequate, relevant and limited to what is necessary"]},{"l":"V03","c":"Art. 5 (1) d) GDPR","t":"Principles relating to processing","k":["accurate / up to date","准确性"],"h":["accurate","kept up to date"]},{"l":"V03","c":"Art. 5 (1) e) GDPR","t":"Principles relating to processing","k":["no longer than is necessary","存储限制"],"h":["no longer than is necessary"]},{"l":"V03","c":"Art. 5 (1) f) GDPR","t":"Principles relating to processing","k":["appropriate security / technical or organisational measures","完整性和保密性（IT 安全原则）"],"h":["appropriate security","unauthorised or unlawful processing","accidental loss, destruction or damage","appropriate technical or organisational measures","integrity and confidentiality"]},{"l":"V03","c":"Art. 5 (2) GDPR","t":"Principles relating to processing","k":["demonstrate compliance / accountability","问责：要能证明合规"],"h":["responsible for, and be able to demonstrate compliance","accountability"]},{"l":"V03","c":"Art. 32 (1) GDPR","t":"Security of processing","k":["state of the art / costs / risk / appropriate TOM","考虑技术水平、成本、风险，采取适当 TOM"],"h":["state of the art","costs of implementation","nature, scope, context and purposes","risk of varying likelihood and severity","appropriate technical and organisational measures","level of security appropriate to the risk"]},{"l":"V03","c":"Art. 32 (1) a) GDPR","t":"Security of processing","k":["pseudonymisation and encryption","化名和加密"],"h":["pseudonymisation and encryption"]},{"l":"V03","c":"Art. 32 (1) b) GDPR","t":"Security of processing","k":["confidentiality, integrity, availability, resilience","保密性、完整性、可用性、韧性"],"h":["confidentiality, integrity, availability and resilience","ongoing confidentiality, integrity, availability and resilience"]},{"l":"V03","c":"Art. 32 (1) c) GDPR","t":"Security of processing","k":["restore availability / timely manner","事故后及时恢复数据"],"h":["restore the availability and access","in a timely manner","physical or technical incident"]},{"l":"V03","c":"Art. 32 (1) d) GDPR","t":"Security of processing","k":["regularly testing, assessing, evaluating","定期测试评估 TOM 有效性"],"h":["regularly testing, assessing and evaluating","process for regularly testing, assessing and evaluating the effectiveness"]},{"l":"V03","c":"Art. 24 (1) GDPR","t":"Controller & processor obligations","k":["appropriate TOM / be able to demonstrate","控制者采取 TOM 并能证明合规"],"h":["appropriate technical and organisational measures","be able to demonstrate","implement appropriate technical and organisational measures","reviewed and updated where necessary"]},{"l":"V03","c":"Art. 25 (1) GDPR","t":"Controller & processor obligations","k":["data protection by design","从设计阶段就考虑数据保护"],"h":["data protection by design","state of the art","cost of implementation","risks of varying likelihood and severity","both at the time of the determination of the means for processing and at the time of the processing itself","such as pseudonymisation"]},{"l":"V03","c":"Art. 25 (2) GDPR","t":"Controller & processor obligations","k":["data protection by default","默认设置就是保护隐私"],"h":["data protection by default"]},{"l":"V03","c":"Art. 26 (1) GDPR","t":"Controller & processor obligations","k":["jointly determine / joint controllers","共同决定目的和手段 = 共同控制者"],"h":["jointly determine the purposes and means","joint controllers"]},{"l":"V03","c":"Art. 28 (1) GDPR","t":"Controller & processor obligations","k":["sufficient guarantees","只能选能提供充分保证的处理者"],"h":["sufficient guarantees"]},{"l":"V03","c":"Art. 28 (3) GDPR","t":"Controller & processor obligations","k":["governed by a contract / subject-matter and duration","受托处理须有合同，写明标的、期限等"],"h":["governed by a contract","subject-matter and duration","nature and purpose","type of personal data and categories of data subjects","obligations and rights of the controller"]},{"l":"V03","c":"Art. 13 (1) GDPR","t":"Information to be provided","k":["at the time when personal data are obtained","收集数据时就要告知"],"h":["at the time when personal data are obtained"]},{"l":"V03","c":"Art. 13 (1) a) GDPR","t":"Information to be provided","k":["identity and contact details of the controller","告知控制者身份和联系方式"],"h":["identity and the contact details of the controller"]},{"l":"V03","c":"Art. 13 (1) b) GDPR","t":"Information to be provided","k":["contact details of the DPO","告知 DPO 联系方式"],"h":["contact details of the data protection officer"]},{"l":"V03","c":"Art. 13 (1) c) GDPR","t":"Information to be provided","k":["purposes / legal basis","告知目的和法律依据"],"h":["purposes of the processing","legal basis"]},{"l":"V03","c":"Art. 13 (1) d) GDPR","t":"Information to be provided","k":["legitimate interests","基于正当利益时要告知是什么利益"],"h":["legitimate interests"]},{"l":"V03","c":"Art. 13 (1) e) f) GDPR","t":"Information to be provided","k":["recipients / third country","告知接收方和第三国传输"],"h":["recipients","transfer personal data to a third country"]},{"l":"V03","c":"Art. 13 (2) a) GDPR","t":"Information to be provided","k":["period of storage","告知存储期限"],"h":["period for which the personal data will be stored"]},{"l":"V03","c":"Art. 13 (2) b)–d) GDPR","t":"Information to be provided","k":["rights / withdraw consent / complaint","告知各项权利、撤回同意、投诉权"],"h":["rights","withdraw consent","lodge a complaint"]},{"l":"V04","c":"Art. 6 (1) GDPR","t":"Lawfulness of processing","k":["lawful only if at least one applies","至少满足一项依据才合法"],"h":["only if and to the extent that at least one of the following applies"]},{"l":"V04","c":"Art. 6 (1) a) GDPR","t":"Lawfulness of processing","k":["consent / specific purposes","同意"],"h":["consent","specific purposes"]},{"l":"V04","c":"Art. 6 (1) b) GDPR","t":"Lawfulness of processing","k":["performance of a contract","履行合同所必需"],"h":["performance of a contract","prior to entering into a contract"]},{"l":"V04","c":"Art. 6 (1) c) GDPR","t":"Lawfulness of processing","k":["legal obligation","履行法定义务所必需"],"h":["compliance with a legal obligation"]},{"l":"V04","c":"Art. 6 (1) d) GDPR","t":"Lawfulness of processing","k":["vital interests","保护重大利益"],"h":["vital interests"]},{"l":"V04","c":"Art. 6 (1) e) GDPR","t":"Lawfulness of processing","k":["public interest / official authority","公共利益或行使公权力"],"h":["task carried out in the public interest","exercise of official authority"]},{"l":"V04","c":"Art. 6 (1) f) GDPR","t":"Lawfulness of processing","k":["legitimate interests / overridden / child","正当利益，需利益权衡"],"h":["legitimate interests","except where such interests are overridden","child"]},{"l":"V04","c":"Recital 47 S. 2","t":"Overriding legitimate interest","k":["relevant and appropriate relationship / client","双方有相关关系（如客户）时可能有正当利益"],"h":["relevant and appropriate relationship","client or in the service of the controller"]},{"l":"V04","c":"Recital 47 S. 3","t":"Overriding legitimate interest","k":["careful assessment / reasonably expect","要看数据主体能否合理预期"],"h":["careful assessment","reasonably expect"]},{"l":"V04","c":"Recital 49 S. 1","t":"Network and information security as overriding legitimate interest","k":["network and information security / legitimate interest","保障网络与信息安全 = 正当利益"],"h":["strictly necessary and proportionate","network and information security","availability, authenticity, integrity and confidentiality","CERTs","CSIRTs","legitimate interest"]},{"l":"V04","c":"Recital 49 S. 2","t":"Network and information security as overriding legitimate interest","k":["unauthorised access / malicious code / denial of service","防止未授权访问、恶意代码、DoS 攻击"],"h":["preventing unauthorised access","malicious code distribution","‘denial of service’ attacks"]},{"l":"V04","c":"Art. 7 (1) GDPR","t":"Conditions for consent","k":["able to demonstrate","控制者要能证明已获同意"],"h":["able to demonstrate"]},{"l":"V04","c":"Art. 7 (2) GDPR","t":"Conditions for consent","k":["clearly distinguishable / clear and plain language","同意请求要清楚区分、语言易懂"],"h":["clearly distinguishable","intelligible and easily accessible form, using clear and plain language"]},{"l":"V04","c":"Art. 7 (3) GDPR","t":"Conditions for consent","k":["withdraw at any time / as easy as to give","可随时撤回，撤回和给予一样容易"],"h":["right to withdraw his or her consent at any time","as easy to withdraw as to give consent"]},{"l":"V04","c":"Art. 7 (4) GDPR","t":"Conditions for consent","k":["freely given / conditional on consent","判断是否自愿：不能捆绑同意"],"h":["freely given","conditional on consent"]},{"l":"V04","c":"Art. 8 (1) GDPR","t":"Conditions for consent","k":["at least 16 years old","儿童同意：至少 16 岁"],"h":["at least 16 years old"]},{"l":"V04","c":"Art. 9 (1) GDPR","t":"Special categories of personal data","k":["special categories / shall be prohibited","特殊类别数据原则上禁止处理"],"h":["racial or ethnic origin","political opinions","religious or philosophical beliefs","trade union membership","genetic data","biometric data for the purpose of uniquely identifying"]},{"l":"V04","c":"Art. 9 (2) a) GDPR","t":"Special categories of personal data","k":["explicit consent","例外：明确同意"],"h":["explicit consent"]},{"l":"V04","c":"Art. 9 (2) h) GDPR","t":"Special categories of personal data","k":["preventive or occupational medicine","例外：预防医学或职业医学"],"h":["preventive or occupational medicine","pursuant to contract with a health professional"]},{"l":"V04","c":"Art. 3 (1) GG","t":"Equality before the law","k":["equal before the law","法律面前人人平等"],"h":["All persons shall be equal before the law"]},{"l":"V04","c":"Art. 3 (2) GG","t":"Equality before the law","k":["men and women / equal rights","男女平等"],"h":["Men and women shall have equal rights"]},{"l":"V04","c":"Art. 3 (3) GG","t":"Equality before the law","k":["favoured or disfavoured / race, faith, political opinions","不得因种族、信仰、政治观点等受歧视"],"h":["favoured or disfavoured","sex, parentage, race, language, homeland and origin, faith or religious or political opinions","disability"]},{"l":"V04","c":"§ 1 AGG","t":"General Act on Equal Treatment","k":["discrimination / race, sex, religion, disability, age, sexual orientation","禁止因种族、性别、宗教、残疾、年龄、性取向歧视"],"h":["prevent or to stop discrimination","race or ethnic origin, sex, religion or belief, disability, age or sexual orientation"]},{"l":"V04","c":"§ 22 (1) BDSG","t":"Processing of special categories of personal data","k":["by derogation from Article 9 (1) / permitted","德国法上处理特殊类别数据的依据"],"h":["By derogation from Article 9 (1)","shall be permitted"]},{"l":"V04","c":"§ 22 (2) S. 1 BDSG","t":"Processing of special categories of personal data","k":["appropriate and specific measures","必须采取适当的具体保护措施"],"h":["appropriate and specific measures","safeguard the interests of the data subject"]},{"l":"V04","c":"§ 22 (2) S. 2 BDSG","t":"Processing of special categories of personal data","k":["state of the art / costs / likelihood and severity","措施要考虑技术水平、成本和风险"],"h":["state of the art","costs of implementation","likelihood and severity of the risks"]},{"l":"V04","c":"§ 22 (2) S. 2 No. 1 BDSG","t":"Processing of special categories of personal data","k":["technical and organisational measures","技术和组织措施"],"h":["technical and organisational measures"]},{"l":"V04","c":"§ 22 (2) S. 2 No. 2 BDSG","t":"Processing of special categories of personal data","k":["verify by whom entered, modified or deleted","日志：能查明谁输入、修改、删除"],"h":["subsequently verify and determine whether and by whom personal data have been entered, modified or deleted"]},{"l":"V04","c":"§ 22 (2) S. 2 No. 3 BDSG","t":"Processing of special categories of personal data","k":["raising awareness","员工培训、提高意识"],"h":["raising awareness"]},{"l":"V04","c":"§ 22 (2) S. 2 No. 4 BDSG","t":"Processing of special categories of personal data","k":["appointment of a DPO","任命 DPO"],"h":["appointment of a data protection officer"]},{"l":"V04","c":"§ 22 (2) S. 2 No. 5 BDSG","t":"Processing of special categories of personal data","k":["restrictions on access","访问限制（need to know）"],"h":["restrictions on access"]},{"l":"V04","c":"§ 22 (2) S. 2 No. 6 BDSG","t":"Processing of special categories of personal data","k":["pseudonymisation","化名"],"h":["pseudonymisation"]},{"l":"V04","c":"§ 22 (2) S. 2 No. 7 BDSG","t":"Processing of special categories of personal data","k":["encryption","加密"],"h":["encryption"]},{"l":"V04","c":"§ 22 (2) S. 2 No. 8 BDSG","t":"Processing of special categories of personal data","k":["CIA + resilience / rapidly restore","保密完整可用韧性 + 快速恢复"],"h":["confidentiality, integrity, availability and resilience","rapidly restore availability and access"]},{"l":"V04","c":"§ 22 (2) S. 2 No. 9 BDSG","t":"Processing of special categories of personal data","k":["regularly testing, assessing, evaluating","定期测试评估措施有效性"],"h":["regularly testing, assessing and evaluating the effectiveness"]},{"l":"V04","c":"§ 22 (2) S. 2 No. 10 BDSG","t":"Processing of special categories of personal data","k":["specific rules of procedure","转移或改变目的时的专门程序规则"],"h":["specific rules of procedure"]},{"l":"V04","c":"§ 26 (1) BDSG","t":"Data processing for employment-related purposes","k":["employment-related purposes / hiring / employment contract","为雇佣目的处理员工数据"],"h":["for employment-related purposes","hiring decisions","carrying out or terminating the employment contract"]},{"l":"V04","c":"§ 1 TDDDG","t":"Protection of privacy in terminal equipment","k":["terminal equipment / storage / access","保护终端设备上的隐私"],"h":["terminal equipment","storage of information","access to information already stored"]},{"l":"V04","c":"§ 25 (1) S. 1 TDDDG","t":"Protection of privacy in terminal equipment","k":["storage / access / consent","存储或读取设备信息，原则上需要用户同意"],"h":["storage","access","given consent","clear and comprehensive information"]},{"l":"V04","c":"§ 25 (1) S. 2 TDDDG","t":"Protection of privacy in terminal equipment","k":["information / consent / in accordance with GDPR","告知和同意要符合 GDPR 的规定"],"h":["in accordance with Regulation (EU) 2016/679"]},{"l":"V04","c":"§ 25 (2) No. 1 TDDDG","t":"Protection of privacy in terminal equipment","k":["sole purpose / transmission of a communication","唯一目的是传输通信"],"h":["sole purpose","transmission of a communication over a public telecommunications network"]},{"l":"V04","c":"§ 25 (2) No. 2 TDDDG","t":"Protection of privacy in terminal equipment","k":["strictly necessary / explicitly requested","为提供用户明确要求的服务而绝对必要"],"h":["strictly necessary","explicitly requested by the user"]},{"l":"V05","c":"Art. 83 (2) a) GDPR","t":"Factors for deciding on a fine","k":["nature, gravity and duration","量罚：违规的性质、严重程度和持续时间"],"h":["nature, gravity and duration of the infringement"]},{"l":"V05","c":"Art. 83 (2) b) GDPR","t":"Factors for deciding on a fine","k":["intentional or negligent","量罚：故意还是过失"],"h":["intentional or negligent character"]},{"l":"V05","c":"Art. 83 (2) c) GDPR","t":"Factors for deciding on a fine","k":["mitigate the damage","量罚：是否采取措施减轻损害"],"h":["mitigate the damage"]},{"l":"V05","c":"Art. 83 (2) d) GDPR","t":"Factors for deciding on a fine","k":["degree of responsibility / TOM","量罚：责任程度，看 TOM 落实情况"],"h":["technical and organisational measures implemented","degree of responsibility","technical and organisational measures implemented by them pursuant to Articles 25 and 32"]},{"l":"V05","c":"Art. 83 (2) f) GDPR","t":"Factors for deciding on a fine","k":["degree of cooperation","量罚：与监管机构的配合程度"],"h":["degree of cooperation with the supervisory authority"]},{"l":"V05","c":"Art. 83 (2) h) GDPR","t":"Factors for deciding on a fine","k":["became known / notified","量罚：违规如何被知晓、是否主动报告"],"h":["became known","the controller … notified"]},{"l":"V05","c":"Art. 12 (1) GDPR","t":"Transparent information and modalities","k":["concise, transparent, intelligible / clear and plain language","信息要简洁、透明、易懂"],"h":["concise, transparent, intelligible and easily accessible form, using clear and plain language"]},{"l":"V05","c":"Art. 12 (3) GDPR","t":"Transparent information and modalities","k":["without undue delay / within one month","一个月内回应数据主体请求"],"h":["without undue delay and in any event within one month"]},{"l":"V05","c":"Art. 14 GDPR","t":"Information obligations","k":["not obtained from the data subject","数据不是从本人收集时的告知义务"],"h":["have not been obtained from the data subject"]},{"l":"V05","c":"Art. 14 (2) f) GDPR","t":"Information obligations","k":["source","告知数据来源"],"h":["source"]},{"l":"V05","c":"Art. 14 (3) a) GDPR","t":"Information obligations","k":["reasonable period / within one month","最迟一个月内告知"],"h":["reasonable period","at the latest within one month"]},{"l":"V05","c":"Art. 15 (1) GDPR","t":"Right of access by the data subject","k":["confirmation as to whether processed","确认数据是否被处理（访问权）"],"h":["right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed"]},{"l":"V05","c":"Art. 15 (1) a)–h) GDPR","t":"Right of access by the data subject","k":["access to the personal data","查阅数据及目的、接收方、期限等"],"h":["access to the personal data"]},{"l":"V05","c":"Art. 15 (3) GDPR","t":"Right of access by the data subject","k":["copy of the personal data","提供数据副本"],"h":["copy of the personal data"]},{"l":"V05","c":"Art. 17 (1) GDPR","t":"Right to erasure (‘right to be forgotten’)","k":["erasure / without undue delay","被遗忘权：要求立即删除"],"h":["right to obtain from the controller the erasure of personal data","without undue delay"]},{"l":"V05","c":"Art. 17 (1) a) GDPR","t":"Right to erasure (‘right to be forgotten’)","k":["no longer necessary","删除理由：不再需要"],"h":["no longer necessary"]},{"l":"V05","c":"Art. 17 (1) b) GDPR","t":"Right to erasure (‘right to be forgotten’)","k":["withdraws consent","删除理由：撤回同意"],"h":["withdraws consent"]},{"l":"V05","c":"Art. 17 (1) d) GDPR","t":"Right to erasure (‘right to be forgotten’)","k":["unlawfully processed","删除理由：非法处理"],"h":["unlawfully processed"]},{"l":"V05","c":"Art. 18 (1) a) GDPR","t":"Right to restriction of processing","k":["restriction / accuracy contested","准确性有争议时限制处理"],"h":["restriction of processing","accuracy of the personal data is contested"]},{"l":"V05","c":"Art. 20 (1) GDPR","t":"Right to data portability","k":["machine-readable format / another controller","数据可携：机器可读格式、转给他人"],"h":["structured, commonly used and machine-readable format","transmit those data to another controller"]},{"l":"V05","c":"Art. 22 (1) GDPR","t":"Automated individual decision-making, including profiling","k":["solely on automated processing / profiling / legal effects","不受仅自动化决定（含画像）的约束"],"h":["right not to be subject to a decision based solely on automated processing, including profiling","legal effects","similarly significantly affects"]},{"l":"V06","c":"Art. 25 (2) S. 1 GDPR","t":"Data protection by design and by default","k":["by default / necessary for each specific purpose","默认只处理特定目的所需的数据"],"h":["by default, only personal data which are necessary for each specific purpose"]},{"l":"V06","c":"Art. 25 (2) S. 2 GDPR","t":"Data protection by design and by default","k":["amount / extent / period / accessibility","默认设置的 4 个维度"],"h":["amount of personal data collected","extent of their processing","period of their storage","accessibility"]},{"l":"V06","c":"Art. 25 (2) S. 3 GDPR","t":"Data protection by design and by default","k":["not accessible to an indefinite number","默认不向不特定多数人公开"],"h":["not made accessible without the individual's intervention to an indefinite number of natural persons"]},{"l":"V06","c":"Art. 28 (2) GDPR","t":"Processor","k":["prior written authorisation","使用分包商须书面授权"],"h":["without prior specific or general written authorisation"]},{"l":"V06","c":"Art. 28 (3) a) GDPR","t":"Processor","k":["documented instructions","只按书面指示处理"],"h":["only on documented instructions"]},{"l":"V06","c":"Art. 28 (3) b) GDPR","t":"Processor","k":["committed to confidentiality","处理人员负有保密义务"],"h":["committed themselves to confidentiality"]},{"l":"V06","c":"Art. 28 (3) c) GDPR","t":"Processor","k":["all measures pursuant to Article 32","采取 Art. 32 要求的全部措施"],"h":["all measures required pursuant to Article 32"]},{"l":"V06","c":"Art. 28 (3) d) GDPR","t":"Processor","k":["engaging another processor","委托分包商的条件"],"h":["engaging another processor"]},{"l":"V06","c":"Art. 28 (3) e) f) GDPR","t":"Processor","k":["assists the controller / Articles 32 to 36","协助控制者（权利请求、报告泄露等）"],"h":["assists the controller","Articles 32 to 36"]},{"l":"V06","c":"Art. 28 (3) g) GDPR","t":"Processor","k":["deletes or returns","服务结束后删除或返还数据"],"h":["deletes or returns all the personal data"]},{"l":"V06","c":"Art. 28 (3) h) GDPR","t":"Processor","k":["audits, including inspections","配合审计和现场检查"],"h":["demonstrate compliance","allow for and contribute to audits, including inspections"]},{"l":"V06","c":"Art. 28 (9) GDPR","t":"Processor","k":["in writing / electronic form","合同须书面（可电子形式）"],"h":["in writing, including in electronic form"]},{"l":"V06","c":"Art. 29 GDPR","t":"Staff confidentiality","k":["only on instructions from the controller","只按控制者指示处理"],"h":["not process those data except on instructions from the controller"]},{"l":"V06","c":"Art. 32 (4) GDPR","t":"Staff confidentiality","k":["not process except on instructions","员工只能按指示处理数据"],"h":["does not process them except on instructions","does not process them except on instructions from the controller","unless he or she is required to do so by Union or Member State law"]},{"l":"V06","c":"Art. 32 (2) GDPR","t":"Risks to be assessed","k":["destruction, loss, alteration / unauthorised disclosure","两大风险：毁损（可用性）和泄露（保密性）"],"h":["risks that are presented by processing","accidental or unlawful destruction","unauthorised disclosure","accidental or unlawful destruction, loss, alteration","unauthorised disclosure of, or access to"]},{"l":"V06","c":"Art. 30 (1) GDPR","t":"Records of processing activities","k":["record of processing activities","控制者要保存处理活动记录"],"h":["maintain a record of processing activities"]},{"l":"V06","c":"Art. 30 (1) b)–d) GDPR","t":"Records of processing activities","k":["purposes / categories / recipients","记录目的、数据和主体类别、接收方"],"h":["purposes of the processing","categories of data subjects and of … personal data","categories of recipients"]},{"l":"V06","c":"Art. 30 (1) f) GDPR","t":"Records of processing activities","k":["time limits for erasure","记录删除期限"],"h":["time limits for erasure"]},{"l":"V06","c":"Art. 30 (1) g) GDPR","t":"Records of processing activities","k":["general description of TOM","记录 TOM 概述（连接 Art. 32）"],"h":["general description of the technical and organisational security measures referred to in Article 32(1)"]},{"l":"V06","c":"Art. 30 (5) GDPR","t":"Records of processing activities","k":["fewer than 250 persons","少于 250 人的例外（范围很窄）"],"h":["fewer than 250 persons"]},{"l":"V06","c":"Art. 33 (1) GDPR","t":"Notification of a personal data breach to the supervisory authority","k":["without undue delay / 72 hours","泄露后 72 小时内报告监管机构"],"h":["without undue delay","not later than 72 hours after having become aware of it","unless the personal data breach is unlikely to result in a risk"]},{"l":"V06","c":"Art. 33 (1) S. 2 GDPR","t":"Notification of a personal data breach to the supervisory authority","k":["reasons for the delay","超过 72 小时要说明理由"],"h":["reasons for the delay"]},{"l":"V06","c":"Art. 33 (2) GDPR","t":"Notification of a personal data breach to the supervisory authority","k":["processor shall notify the controller","处理者要立即通知控制者"],"h":["processor shall notify the controller"]},{"l":"V06","c":"Art. 33 (3) a)–d) GDPR","t":"Notification of a personal data breach to the supervisory authority","k":["nature / DPO contact / consequences / measures","报告内容：性质、联系人、后果、措施"],"h":["nature of the breach","contact details of the data protection officer","likely consequences","measures taken or proposed"]},{"l":"V06","c":"Art. 33 (5) GDPR","t":"Notification of a personal data breach to the supervisory authority","k":["document any breaches","记录所有数据泄露"],"h":["document any personal data breaches"]},{"l":"V06","c":"Art. 34 (1) GDPR","t":"Communication of a personal data breach to the data subject","k":["high risk / without undue delay","高风险时通知数据主体"],"h":["likely to result in a high risk","without undue delay"]},{"l":"V06","c":"Art. 34 (3) a) GDPR","t":"Communication of a personal data breach to the data subject","k":["unintelligible / encryption","已加密则无需通知数据主体"],"h":["unintelligible","encryption"]},{"l":"V06","c":"Art. 34 (3) c) GDPR","t":"Communication of a personal data breach to the data subject","k":["disproportionate effort / public communication","代价过大时改为公开通告"],"h":["disproportionate effort","public communication"]},{"l":"V06","c":"Art. 35 (1) GDPR","t":"Data protection impact assessment (DPIA / PIA)","k":["high risk / assessment of the impact / new technologies","高风险处理前做 DPIA"],"h":["likely to result in a high risk","carry out an assessment of the impact","new technologies","assessment of the impact"]},{"l":"V06","c":"Art. 35 (3) a)–c) GDPR","t":"Data protection impact assessment (DPIA / PIA)","k":["systematic evaluation / large scale / public area monitoring","必须做 DPIA 的三种情形"],"h":["systematic and extensive evaluation","large scale","systematic monitoring of a publicly accessible area on a large scale"]},{"l":"V06","c":"Art. 35 (7) d) GDPR","t":"Data protection impact assessment (DPIA / PIA)","k":["measures envisaged to address the risks","DPIA 要写应对风险的措施"],"h":["measures envisaged to address the risks"]},{"l":"V06","c":"Art. 37 (1) b) c) GDPR","t":"Data protection officer","k":["systematic monitoring on a large scale / special categories","大规模监控或处理特殊数据须任命 DPO"],"h":["regular and systematic monitoring of data subjects on a large scale","special categories"]},{"l":"V06","c":"Art. 38 (3) GDPR","t":"Data protection officer","k":["no instructions / not dismissed or penalised","DPO 独立，不因履职被解雇"],"h":["does not receive any instructions","not be dismissed or penalised"]},{"l":"V06","c":"Art. 38 (5) GDPR","t":"Data protection officer","k":["secrecy or confidentiality","DPO 负有保密义务"],"h":["secrecy or confidentiality"]},{"l":"V06","c":"Art. 39 (1) a) GDPR","t":"Data protection officer","k":["inform and advise","DPO 任务：告知和建议"],"h":["inform and advise"]},{"l":"V06","c":"Art. 39 (1) b) GDPR","t":"Data protection officer","k":["monitor compliance","DPO 任务：监督合规"],"h":["monitor compliance"]},{"l":"V06","c":"§ 38 (1) BDSG","t":"Data protection officer","k":["at least 20 persons / automated processing","德国：20 人以上自动化处理须任命 DPO"],"h":["at least 20 persons","automated processing of personal data"]},{"l":"V07","c":"Art. 32 (3) GDPR","t":"Codes of conduct and certification","k":["code of conduct / certification / an element","认证只是证明合规的一个因素"],"h":["code of conduct","certification mechanism","may be used as an element"]},{"l":"V07","c":"Recital 75","t":"Risks to rights and freedoms","k":["physical, material or non-material damage / discrimination, identity theft","风险：歧视、身份盗用、经济损失等"],"h":["physical, material or non-material damage","discrimination, identity theft or fraud, financial loss, damage to the reputation, loss of confidentiality","unauthorised reversal of pseudonymisation"]},{"l":"V07","c":"Recital 76","t":"Objective risk assessment","k":["objective assessment / risk or high risk","风险要客观评估"],"h":["nature, scope, context and purposes of the processing","objective assessment","a risk or a high risk"]},{"l":"V07","c":"Recital 78","t":"Appropriate TOM, by design and by default","k":["appropriate TOM / by design and by default","TOM 和内部策略要落实设计和默认保护"],"h":["appropriate technical and organisational measures","internal policies","data protection by design and data protection by default","minimising the processing","pseudonymising personal data as soon as possible","transparency"]},{"l":"V07","c":"Recital 83","t":"Security of processing","k":["evaluate the risks / mitigate / encryption","先评估风险，再采取措施（如加密）"],"h":["evaluate the risks inherent in the processing","implement measures to mitigate those risks, such as encryption","state of the art and the costs of implementation in relation to the risks and the nature of the personal data"]},{"l":"V07","c":"§ 9 S. 1 BDSG a.F.","t":"Technical and organisational measures","k":["technical and organizational measures / Annex","旧法：采取附件所列的 TOM"],"h":["technical and organizational measures necessary","requirements set out in the Annex"]},{"l":"V07","c":"§ 9 S. 2 BDSG a.F.","t":"Technical and organisational measures","k":["effort reasonable in relation to protection","旧法：措施成本要和保护目的成比例"],"h":["effort involved is reasonable in relation to the desired level of protection"]},{"l":"V07","c":"SCC 2021/915 Clause 8 (d)","t":"Technical and organisational measures","k":["Annex III / assist the controller","协助控制者所需的 TOM 写在 Annex III"],"h":["Annex III"]},{"l":"V07","c":"SCC 2021/915 Annex III","t":"Technical and organisational measures","k":["concretely, not generic","TOM 要具体描述，不能泛泛而谈"],"h":["concretely and not in a generic manner","regularly testing","user identification and authorisation","during transmission","during storage"]},{"l":"V07","c":"§ 37a (2) BDSG","t":"Scoring","k":["Art. 9 data / name / address / social networks / bank data","评分不得使用的数据"],"h":["Art. 9 (1) GDPR 特殊类别数据","姓名","地址数据","社交网络数据","银行账户收支信息"]},{"l":"V07","c":"§ 37a (4)–(5) BDSG","t":"Scoring","k":["transparency / contest / natural person decides","评分透明度、异议权、人工复核"],"h":[]}];
+const LECTURES = [["V02","V02 基础"],["V03","V03 范围·定义"],["V04","V04 合法性·Cookie"],["V05","V05 案例·权利"],["V06","V06 控制者·处理者"],["V07","V07 Art. 32"]];
+const KEY = { theme: "ITL_THEME", lec: "ITL_POD_LEC", opts: "ITL_POD_OPTS", pos: "ITL_POD_POS" };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const $ = (id) => document.getElementById(id);
+
+/* ---------- 主题 ---------- */
+const themeBtn = $("themeToggleBtn");
+(function initTheme() {
+  let saved = store.get(KEY.theme, null);
+  if (!saved) saved = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  themeBtn.textContent = saved === "dark" ? "☀️" : "🌙";
+})();
+themeBtn.onclick = () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  store.set(KEY.theme, next);
+  themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+};
+
+/* ---------- 条文号 → 英文读法 ---------- */
+const LAW = { GDPR: "G D P R", BDSG: "B D S G", TDDDG: "T D D D G", StGB: "S t G B", UWG: "U W G", GeschGehG: "Gesch Geh G",
+  BSIG: "B S I G", NIS2: "N I S 2", Charter: "of the Charter", "a.F.": "old version", TTDSG: "T T D S G", BGB: "B G B", GG: "G G" };
+function speakCite(c) {
+  let s = c.replace(/i\.c\.w\./g, " in conjunction with ")
+    .replace(/–/g, " to ")
+    .replace(/^Art\.\s*/, "Article ").replace(/\bArt\.\s*/g, "Article ").replace(/\bArts\.\s*/g, "Articles ")
+    .replace(/^§§\s*/, "Sections ").replace(/^§\s*/, "Section ").replace(/§\s*/g, "Section ")
+    .replace(/\((\d+)\)/g, ", paragraph $1,")
+    .replace(/\bS\.\s*(\d+)/g, ", sentence $1,")
+    .replace(/\bNo\.\s*(\d+)/g, ", number $1,")
+    .replace(/(^|[\s,])([a-z])\)/g, "$1, letter $2,");
+  s = s.split(/\s+/).map(w => LAW[w.replace(/,$/, "")] ? LAW[w.replace(/,$/, "")] + (w.endsWith(",") ? "," : "") : w).join(" ");
+  return s.replace(/\s*,\s*(,\s*)+/g, ", ").replace(/\s+,/g, ",").replace(/,\s*$/, "").trim();
+}
+
+/* ---------- 语音 ---------- */
+const synth = window.speechSynthesis;
+let voices = [];
+function loadVoices() { voices = synth ? synth.getVoices() : []; }
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+function pickVoice(lang) {
+  const pref = lang === "zh" ? [/zh[-_]CN/i, /zh/i] : [/en[-_]GB/i, /en[-_]US/i, /^en/i];
+  for (const re of pref) { const v = voices.find(v => re.test(v.lang)); if (v) return v; }
+  return null;
+}
+
+/* ---------- 状态 ---------- */
+const opts = Object.assign({ zh: true, hl: false, rep: 1, rate: 0.9, quiz: false }, store.get(KEY.opts, {}));
+let lecFilter = store.get(KEY.lec, "ALL");
+let shuffled = false;
+let list = [];
+let pos = 0;
+let playing = false;
+let token = 0;   // 每次重新开始播放就 +1，旧的语音回调自动作废
+
+function buildList() {
+  list = EPISODES.filter(e => lecFilter === "ALL" || e.l === lecFilter);
+  if (shuffled) list = list.map(e => [Math.random(), e]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+}
+
+function renderFilters() {
+  const counts = {};
+  EPISODES.forEach(e => counts[e.l] = (counts[e.l] || 0) + 1);
+  const chip = (id, label, n) => `<button class="chip ${lecFilter === id ? "active" : ""}" data-lec="${id}">${label}<span class="n">${n}</span></button>`;
+  $("filterBar").innerHTML = chip("ALL", "全部", EPISODES.length) + LECTURES.map(([id, label]) => counts[id] ? chip(id, label, counts[id]) : "").join("");
+  $("filterBar").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    lecFilter = b.dataset.lec; store.set(KEY.lec, lecFilter);
+    stop(); buildList(); pos = 0; renderAll();
+  });
+}
+
+function renderNow(part) {
+  const e = list[pos];
+  if (!e) { $("now").innerHTML = '<div class="empty">这一课没有条文</div>'; return; }
+  const k = e.k || ["", ""];
+  const hidden = opts.quiz && playing && (part === "cite" || part === "title" || part === "wait");
+  $("now").innerHTML = `
+    <div class="meta"><span class="lec-tag">${e.l}</span><span>第 ${pos + 1} / ${list.length} 条</span></div>
+    <div class="cite ${part === "cite" ? "speaking" : ""}">${esc(e.c)}</div>
+    <div class="cite-title ${part === "title" ? "speaking" : ""}">${esc(e.t)}</div>
+    ${hidden ? '<div class="kw-en">🤔 先想一想关键词…</div>' : `
+      <div class="kw-en ${part === "kw" ? "speaking" : ""}">${esc(k[0] || "（暂无关键词）")}</div>
+      <div class="kw-zh ${part === "zh" ? "speaking" : ""}">${esc(k[1])}</div>
+      ${e.h.length ? `<div class="hl ${part === "hl" ? "speaking" : ""}">${e.h.map(h => `<span>${esc(h)}</span>`).join("")}</div>` : ""}`}
+    <div class="prog"><i style="width:${list.length ? ((pos + 1) / list.length * 100) : 0}%"></i></div>`;
+  $("posInfo").textContent = `${list.length ? pos + 1 : 0} / ${list.length}`;
+}
+
+function renderList() {
+  $("list").innerHTML = list.map((e, i) => `<div class="item ${i === pos ? "on" : ""}" data-i="${i}"><span class="c">${esc(e.c)}</span><span class="t">${esc(e.t)}</span></div>`).join("");
+  $("list").querySelectorAll(".item").forEach(el => el.onclick = () => { pos = +el.dataset.i; store.set(KEY.pos, pos); if (playing) start(); else renderAll(); });
+}
+function markList() {
+  $("list").querySelectorAll(".item").forEach(el => el.classList.toggle("on", +el.dataset.i === pos));
+  const on = $("list").querySelector(".item.on");
+  if (on && playing) on.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function renderAll() { renderFilters(); renderNow(); renderList(); updateBtn(); }
+function updateBtn() {
+  $("playBtn").textContent = playing ? "⏸" : "▶";
+  $("stateInfo").textContent = playing ? "播放中" : "已暂停";
+}
+
+/* ---------- 播放 ---------- */
+function segments(e) {
+  const k = e.k || ["", ""];
+  const seg = [];
+  for (let r = 0; r < opts.rep; r++) {
+    seg.push(["cite", speakCite(e.c), "en"]);
+    seg.push(["title", e.t, "en"]);
+    if (opts.quiz) seg.push(["wait", 3500]);
+    if (k[0]) seg.push(["kw", k[0].replace(/\s*\/\s*/g, ". "), "en"]);
+    if (opts.zh && k[1]) seg.push(["zh", k[1], "zh"]);
+    if (opts.hl && e.h.length) seg.push(["hl", e.h.join(". "), "en"]);
+    seg.push(["gap", 900]);
+  }
+  return seg;
+}
+function say(text, lang, my, done) {
+  const u = new SpeechSynthesisUtterance(text);
+  const v = pickVoice(lang);
+  if (v) u.voice = v;
+  u.lang = v ? v.lang : (lang === "zh" ? "zh-CN" : "en-GB");
+  u.rate = opts.rate;
+  u.onend = () => { if (my === token) done(); };
+  u.onerror = () => { if (my === token) done(); };
+  synth.speak(u);
+}
+function playFrom(segs, i, my) {
+  if (my !== token || !playing) return;
+  if (i >= segs.length) { advance(my); return; }
+  const [part, a, lang] = segs[i];
+  renderNow(part);
+  if (part === "wait" || part === "gap") { setTimeout(() => playFrom(segs, i + 1, my), a); return; }
+  say(a, lang, my, () => playFrom(segs, i + 1, my));
+}
+function advance(my) {
+  if (my !== token) return;
+  if (pos < list.length - 1) { pos++; store.set(KEY.pos, pos); markList(); playFrom(segments(list[pos]), 0, my); }
+  else { playing = false; updateBtn(); renderNow(); toast("✅ 这一组听完了"); }
+}
+function start() {
+  if (!synth) { toast("这个浏览器不支持语音朗读"); return; }
+  token++; synth.cancel();
+  playing = true; updateBtn(); markList();
+  const my = token;
+  setTimeout(() => playFrom(segments(list[pos]), 0, my), 60);
+}
+function stop() { token++; playing = false; if (synth) synth.cancel(); updateBtn(); renderNow(); }
+
+$("playBtn").onclick = () => { if (!list.length) return; playing ? stop() : start(); };
+$("prevBtn").onclick = () => { if (pos > 0) pos--; store.set(KEY.pos, pos); playing ? start() : (renderNow(), markList()); };
+$("nextBtn").onclick = () => { if (pos < list.length - 1) pos++; store.set(KEY.pos, pos); playing ? start() : (renderNow(), markList()); };
+$("shuffleBtn").onclick = () => { shuffled = !shuffled; stop(); buildList(); pos = 0; renderAll(); toast(shuffled ? "🔀 已打乱顺序" : "↩️ 已恢复课次顺序"); };
+
+/* ---------- 选项 ---------- */
+$("optZh").checked = opts.zh; $("optHl").checked = opts.hl; $("optQuiz").checked = opts.quiz;
+$("optRep").value = String(opts.rep); $("optRate").value = String(opts.rate);
+function saveOpts() {
+  opts.zh = $("optZh").checked; opts.hl = $("optHl").checked; opts.quiz = $("optQuiz").checked;
+  opts.rep = +$("optRep").value; opts.rate = +$("optRate").value;
+  store.set(KEY.opts, opts);
+  if (playing) start(); else renderNow();
+}
+["optZh", "optHl", "optQuiz", "optRep", "optRate"].forEach(id => $(id).onchange = saveOpts);
+
+/* ---------- 轻提示 ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+buildList();
+pos = Math.min(store.get(KEY.pos, 0), Math.max(0, list.length - 1));
+if (!synth) $("warn").textContent = "⚠️ 这个浏览器不支持语音朗读，请用 Safari 或 Chrome 打开。";
+renderAll();
+</script>
+<div class="toast" id="toast"></div>
+</body>
+</html>
