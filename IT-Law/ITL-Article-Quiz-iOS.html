@@ -693,6 +693,32 @@ body.mode-flip #result-toast { display: none; }
 }
 .search-box.has-value .clear { display: block; }
 body.searching .word-bank, body.searching #submitBtn, body.searching #flipAllBtn { display: none !important; }
+
+/* 我的备注（可收缩） */
+.question-card { display: flex; flex-direction: column; }
+.mynote { order: 99; margin-top: 10px; }
+.mynote-toggle {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 11px; border-radius: 20px; cursor: pointer;
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  color: var(--text-muted); background: var(--chip-bg); border: 1px solid var(--chip-border);
+}
+.mynote.has .mynote-toggle { color: var(--primary); border-color: var(--primary); }
+.mynote-toggle .arrow { transition: transform 0.2s; }
+.mynote.open .mynote-toggle .arrow { transform: rotate(180deg); }
+.mynote-preview { margin-top: 6px; font-size: 12.5px; color: var(--text-muted); white-space: pre-wrap; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mynote.open .mynote-preview { display: none; }
+.mynote-body { display: none; margin-top: 8px; }
+.mynote.open .mynote-body { display: block; }
+.mynote textarea {
+  width: 100%; min-height: 80px; resize: vertical; padding: 10px 12px;
+  font-family: inherit; font-size: 16px; line-height: 1.6; color: var(--text-main);
+  background: var(--slot-bg); border: 1px solid var(--slot-border); border-radius: var(--radius-sm); outline: none;
+  user-select: text;
+}
+.mynote textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+.mynote-hint { margin-top: 4px; font-size: 11px; color: var(--text-muted); }
 </style>
 </head>
 
@@ -1187,6 +1213,7 @@ function renderPage() {
       ${clueHTML(c)}
       ${studyMode === "flip" ? '<div class="flip-hint">👆 点卡片看答案</div>' : ""}
     `;
+    card.appendChild(noteBlock(c));
     container.appendChild(card);
 
     const star = card.querySelector(".star-btn");
@@ -1365,6 +1392,42 @@ document.getElementById("shuffleBtn").onclick = () => {
 };
 
 // 初始化
+const PAGE_TAG = "quiz|";
+/* ==================== 我的备注 ====================
+   存在本机浏览器（localStorage），两个 IT-Law 页面共用一份；换设备 / 换浏览器不会同步。 */
+const NOTE_KEY = "ITL_MY_NOTES", NOTE_OPEN_KEY = "ITL_MY_NOTES_OPEN";
+const myNotes = store.get(NOTE_KEY, {});
+const notesOpen = new Set(store.get(NOTE_OPEN_KEY, []));
+function noteBlock(c) {
+  const id = PAGE_TAG + c.id, text = myNotes[id] || "";
+  const box = document.createElement("div");
+  box.className = "mynote" + (text ? " has" : "") + (notesOpen.has(id) ? " open" : "");
+  box.innerHTML = `
+    <button class="mynote-toggle" type="button">📝 <span class="lbl">${text ? "我的备注" : "添加备注"}</span> <span class="arrow">▾</span></button>
+    <div class="mynote-preview">${esc(text)}</div>
+    <div class="mynote-body">
+      <textarea placeholder="写下你的理解、记忆口诀、易错点…">${esc(text)}</textarea>
+      <div class="mynote-hint">自动保存在这台设备的浏览器里</div>
+    </div>`;
+  box.addEventListener("click", (e) => e.stopPropagation());   // 不触发翻卡
+  const ta = box.querySelector("textarea");
+  box.querySelector(".mynote-toggle").onclick = () => {
+    const open = box.classList.toggle("open");
+    open ? notesOpen.add(id) : notesOpen.delete(id);
+    store.set(NOTE_OPEN_KEY, [...notesOpen]);
+    if (open) ta.focus();
+  };
+  ta.addEventListener("input", () => {
+    const v = ta.value;
+    if (v.trim()) myNotes[id] = v; else delete myNotes[id];
+    store.set(NOTE_KEY, myNotes);
+    box.classList.toggle("has", !!v.trim());
+    box.querySelector(".lbl").textContent = v.trim() ? "我的备注" : "添加备注";
+    box.querySelector(".mynote-preview").textContent = v;
+  });
+  return box;
+}
+
 /* ==================== 搜索 ==================== */
 // 忽略大小写、空格和句点：输入「art 32」「Art.32」都能找到「Art. 32 (1) GDPR」
 const norm = (s) => String(s).toLowerCase().replace(/\[\[|\]\]|\*\*/g, "").replace(/[\s.]+/g, "");
@@ -1386,7 +1449,7 @@ document.getElementById("searchClear").onclick = () => {
 };
 function haystack(c) {
   const h = EN_HINTS[c.answer];
-  return [c.lec, c.text, c.note, h ? h.r.map(r => r.join(" ")).join(" ") : ""].join(" ");
+  return [c.lec, c.text, c.note, h ? h.r.map(r => r.join(" ")).join(" ") : "", myNotes[PAGE_TAG + c.id] || ""].join(" ");
 }
 
 initTheme();
