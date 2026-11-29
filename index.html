@@ -202,6 +202,21 @@ const CONFIG = {
     exclude: ['index.html', '404.html']    // 不在列表里显示的文件（根目录）
 };
 
+// 分类：按文件路径匹配，从上往下第一个匹配的分类生效；都不匹配的归到「其他」。
+// 新网页想进某一类，在对应的 match 里加关键字，或者放进对应文件夹（例如 Algebra/、IT-Law/）。
+const CATEGORIES = [
+    { name: '🗣️ 语言 Language', match: /german|deutsch|english|ielts|toefl|(^|[\/\-_ ])gre([\-_ .]|$)|synonym|dictation|phonic|vocab|德语|英语|雅思/i },
+    { name: '🧮 数学 Math',      match: /^algebra\/|algebra|math|数学|代数/i },
+    { name: '⚖️ 法律 Law',       match: /^it-law\/|law|legal|法律/i },
+    { name: '🔐 ICS',            match: /(^|[\/\-_ ])ics([\-_ .]|$)|security|secur|arp|mitm|安全/i },
+];
+const OTHER_CATEGORY = '📄 其他';
+function categoryOf(path) {
+    const c = CATEGORIES.find(c => c.match.test(path));
+    return c ? c.name : OTHER_CATEGORY;
+}
+const categoryRank = (name) => { const i = CATEGORIES.findIndex(c => c.name === name); return i < 0 ? CATEGORIES.length : i; };
+
 // 根据关键字给卡片配图标；都不匹配时按文件名固定分配一个
 const ICON_RULES = [
     [/德语|german|deutsch/i, '🇩🇪'], [/英语|english/i, '🇬🇧'], [/法语|french|fran/i, '🇫🇷'],
@@ -330,7 +345,7 @@ function cardHTML(p, kw, base) {
 
 function render(base) {
     const kw = searchInput.value.trim().toLowerCase();
-    const shown = pages.filter(p => !kw || (p.title + ' ' + p.path).toLowerCase().includes(kw));
+    const shown = pages.filter(p => !kw || (p.title + ' ' + p.path + ' ' + p.category).toLowerCase().includes(kw));
     $('stats').textContent = pages.length ? `· 共 ${pages.length} 个网页` : '';
 
     if (!shown.length) {
@@ -338,14 +353,13 @@ function render(base) {
         return;
     }
 
-    // 按文件夹分组；全部在根目录时不显示分组标题
+    // 按分类分组（语言 / 数学 / 法律 / ICS / 其他）
     const groups = new Map();
-    shown.forEach(p => { const g = p.folder || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); });
-    const keys = [...groups.keys()].sort((a, b) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b, 'zh-CN')));
-    const showHeaders = keys.length > 1 || keys[0] !== '';
+    shown.forEach(p => { const g = p.category; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); });
+    const keys = [...groups.keys()].sort((a, b) => categoryRank(a) - categoryRank(b));
 
     listEl.innerHTML = keys.map(k => `
-        ${showHeaders ? `<div class="section-title">${k ? '📁 ' + highlight(k, kw) : '📄 根目录'} <span class="count">${groups.get(k).length}</span></div>` : ''}
+        <div class="section-title">${highlight(k, kw)} <span class="count">${groups.get(k).length}</span></div>
         <div class="grid">${groups.get(k).map(p => cardHTML(p, kw, base)).join('')}</div>
     `).join('');
 }
@@ -407,14 +421,15 @@ async function showTree(tree, base) {
     pages = tree.map(t => {
         const parts = t.path.split('/');
         const name = parts.pop();
-        return { ...t, name, folder: parts.join('/'), title: prettyName(name) };
+        return { ...t, name, folder: parts.join('/'), category: categoryOf(t.path), title: prettyName(name) };
     });
     if (!pages.length) {
         listEl.innerHTML = `<div class="status"><span class="big">📂</span>仓库里还没有其他网页。<br>把 .html 文件上传到仓库，刷新就会出现在这里。</div>`;
         renderRecent(base);
         return;
     }
-    const sortPages = () => pages.sort((a, b) => a.folder.localeCompare(b.folder, 'zh-CN') || a.title.localeCompare(b.title, 'zh-CN', { numeric: true }));
+    const isIndex = (p) => /(^|\/)index\.html?$/i.test(p.path) ? 0 : 1;   // 文件夹的目录页排在最前
+    const sortPages = () => pages.sort((a, b) => categoryRank(a.category) - categoryRank(b.category) || a.folder.localeCompare(b.folder, 'zh-CN') || isIndex(a) - isIndex(b) || a.title.localeCompare(b.title, 'zh-CN', { numeric: true }));
     sortPages(); render(base); renderRecent(base);
     await fillTitles(base);
     sortPages(); render(base); renderRecent(base);
