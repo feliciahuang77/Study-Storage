@@ -937,28 +937,43 @@ function speakCite(c) {
   return s.replace(/\s*,\s*(,\s*)+/g, ", ").replace(/\s+,/g, ",").replace(/,\s*$/, "").trim();
 }
 
-const LAW_ZH = { GDPR: "GDPR", BDSG: "德国联邦数据保护法", TDDDG: "电信数字服务数据保护法", StGB: "德国刑法典", UWG: "反不正当竞争法",
-  GeschGehG: "商业秘密保护法", Charter: "欧盟基本权利宪章", GG: "德国基本法", AGG: "一般平等待遇法" };
-function speakCiteZh(c) {
-  if (/^SCC/.test(c)) return "标准合同条款 2021 915 " + c.replace(/^SCC 2021\/915\s*/, "").replace("Clause", "第").replace(/(\d+) \((\w)\)/, "$1 条 $2 项").replace("Annex III", "附件三");
-  let m = c.match(/^Recital (\d+)(?: S\. (\d+))?/);
-  if (m) return "GDPR 序言第 " + m[1] + " 条" + (m[2] ? " 第 " + m[2] + " 句" : "");
+/* ---------- 条文号拆成结构：法律缩写（英文声音）+ 条款项（中文声音） ---------- */
+const LAW_EN = { GDPR: "G D P R", BDSG: "B D S G", TDDDG: "T D D D G", StGB: "S t G B", UWG: "U W G",
+  GeschGehG: "Gesch Geh G", Charter: "E U Charter", GG: "Grundgesetz", AGG: "A G G" };
+function parseCite(c) {
+  // → { law, old, kind, art, para, paraTo, sent, no, letter, letterTo, recital }
+  const p = { law: "", old: false, kind: "art" };
+  let m;
+  if (/^SCC/.test(c)) { p.kind = "scc"; p.law = "SCC"; m = c.match(/Clause (\d+) \((\w)\)/); if (m) { p.art = m[1]; p.letter = m[2]; } if (/Annex III/.test(c)) p.annex = "三"; return p; }
+  if ((m = c.match(/^Recital (\d+)(?: S\. (\d+))?/))) { p.kind = "recital"; p.law = "GDPR"; p.art = m[1]; p.sent = m[2]; return p; }
   const t = c.split(/\s+/);
-  let law = t[t.length - 1], old = false;
-  if (law === "a.F.") { old = true; t.pop(); law = t[t.length - 1]; }
-  t.pop();
-  let rest = t.join(" ").replace(/^(Art\.|§)\s*/, "");
-  let out = (LAW_ZH[law] || law) + (old ? "（旧版）" : "") + " ";
-  rest = rest.replace(/^(\d+\w?)/, "第 $1 条")
-    .replace(/\((\d+)\)–\((\d+)\)/g, "第 $1 至 $2 款")
-    .replace(/\((\d+)\)/g, "第 $1 款")
-    .replace(/S\.\s*(\d+)/g, "第 $1 句")
-    .replace(/No\.\s*(\d+)\s*([a-z])\)/g, "第 $1 项 $2 目")
-    .replace(/No\.\s*(\d+)/g, "第 $1 项")
-    .replace(/([a-z])\)–([a-z])\)/g, "$1 到 $2 项")
-    .replace(/(^|\s)([a-z])\)/g, "$1$2 项")
-    .replace(/i\.c\.w\.\s*Recital\s*(\d+)/, "结合序言第 $1 条");
-  return (out + rest).replace(/\s+/g, " ").trim();
+  if (t[t.length - 1] === "a.F.") { p.old = true; t.pop(); }
+  p.law = t.pop();
+  let rest = t.join(" ");
+  if ((m = rest.match(/i\.c\.w\.\s*Recital\s*(\d+)/))) { p.recital = m[1]; rest = rest.replace(m[0], ""); }
+  if ((m = rest.match(/^(?:Art\.|§)\s*(\d+\w?)/))) p.art = m[1];
+  if ((m = rest.match(/\((\d+)\)–\((\d+)\)/))) { p.para = m[1]; p.paraTo = m[2]; }
+  else if ((m = rest.match(/\((\d+)\)/))) p.para = m[1];
+  if ((m = rest.match(/S\.\s*(\d+)/))) p.sent = m[1];
+  if ((m = rest.match(/No\.\s*(\d+)/))) p.no = m[1];
+  if ((m = rest.match(/([a-z])\)–([a-z])\)/))) { p.letter = m[1]; p.letterTo = m[2]; }
+  else if ((m = rest.match(/(?:^|\s)([a-z])\)/))) p.letter = m[1];
+  return p;
+}
+function citeParts(c) {
+  // 返回 [[文字, 语言], ...]：法律缩写用英文声音读，条款项用中文、连在一起读
+  const p = parseCite(c);
+  if (p.kind === "scc") return [["S C C, 2021 915", "en"], [p.annex ? "附件三" : `第${p.art}条${p.letter}项`, "zh"]];
+  if (p.kind === "recital") return [["G D P R", "en"], [`序言第${p.art}条` + (p.sent ? `，第${p.sent}句` : ""), "zh"]];
+  let n = `第${p.art}条`;
+  if (p.para) n += p.paraTo ? `第${p.para}至${p.paraTo}款` : `第${p.para}款`;
+  if (p.sent) n += `第${p.sent}句`;
+  if (p.no) n += `第${p.no}项`;
+  if (p.letter) n += p.letterTo ? `${p.letter}到${p.letterTo}${p.no ? "目" : "项"}` : `${p.letter}${p.no ? "目" : "项"}`;
+  if (p.recital) n += `，结合序言第${p.recital}条`;
+  const parts = [[LAW_EN[p.law] || p.law, "en"]];
+  parts.push([(p.old ? "旧版，" : "") + n, "zh"]);
+  return parts;
 }
 
 /* ---------- 语音 ---------- */
@@ -1037,7 +1052,7 @@ function segments(e) {
   const seg = [];
   const L = opts.lang, zh = L !== "en", en = L !== "zh";
   for (let r = 0; r < opts.rep; r++) {
-    if (zh) seg.push(["cite", speakCiteZh(e.c), "zh"]);
+    if (zh) citeParts(e.c).forEach(([t, lg]) => seg.push(["cite", t, lg]));
     if (en) seg.push(["cite", speakCite(e.c), "en"]);
     if (zh && e.tz) seg.push(["title", e.tz, "zh"]);
     if (en) seg.push(["title", e.t, "en"]);
