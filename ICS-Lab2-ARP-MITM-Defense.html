@@ -85,13 +85,13 @@ td.k{color:var(--warn);white-space:nowrap;font-family:"SF Mono",Consolas,Menlo,m
 <details open>
   <summary><span class="q">Q2.</span> Does the forwarding happen automatically? Why? <span style="color:var(--warn)">(their favourite)</span></summary>
   <div class="inner">
-    <div class="key"><strong>Be crisp:</strong> ARP poisoning ≠ forwarding. Poisoning only <em>redirects</em> frames to me. Relaying them on to the real recipient is a <em>separate</em> step, and whether it is automatic depends on <strong>IP forwarding</strong>.</div>
+    <div class="key"><strong>Be crisp:</strong> ARP poisoning ≠ IP forwarding. Poisoning only <em>redirects</em> frames to me. Relaying them on to the real recipient is a <em>separate</em> step, and whether it happens depends on <strong>IP forwarding</strong>.</div>
     <ul>
-      <li>If <code>/proc/sys/net/ipv4/ip_forward = 1</code>: the kernel acts as a <strong>router</strong> and relays automatically — it reads the real destination IP, looks it up, uses the real MAC from my static cache, decrements TTL, updates the checksum, and sends.</li>
-      <li>If it is <code>0</code>: the host <strong>drops</strong> packets not addressed to its own IP, so I'd have to forward manually (a forwarder that re-injects each frame with <code>raw_packet</code>).</li>
+      <li>If <code>/proc/sys/net/ipv4/ip_forward = 1</code>: the kernel <em>can</em> forward automatically — provided routing and firewall rules allow it — reading the real destination IP, using the real MAC from my static cache, decrementing TTL and updating the checksum.</li>
+      <li>If it is <code>0</code>: the kernel does not do normal IP forwarding; a separate forwarding mechanism would be needed.</li>
     </ul>
-    <p><strong>On my instance <code>ip_forward</code> was 1</strong>, so forwarding was automatic — I confirmed it in <code>tcpdump -e</code>: my MAC relaying Alice→Bob frames on to Bob's real MAC. (The lab's generic prep note assumes the <code>ip_forward=0</code> case, where you'd arrange it yourself; I state what I actually observed.)</p>
-    <p class="zh">中文:关键一句——投毒 ≠ 转发;投毒只「改道」到我,转发是另一步,是否自动取决于 ip_forward。本实例为 1,内核当路由器自动转发(读真实目的 IP、用静态缓存的真 MAC、减 TTL、更新校验和);若为 0 则主机丢弃、需手动转发。我这台是自动的,并在 tcpdump 里看到「我→Bob 真 MAC」证实。</p>
+    <p><strong>On my instance <code>ip_forward</code> was 1</strong>, and I observed the forwarded frames in <code>tcpdump -e</code> (my MAC relaying Alice→Bob on to Bob's real MAC). <strong>Note:</strong> <code>ip_forward=1</code> on its own doesn't prove forwarding succeeded — the captured frames are the real evidence. (The lab's generic prep note describes the <code>ip_forward=0</code> case where you arrange it yourself.)</p>
+    <p class="zh">中文:关键一句——ARP 投毒 ≠ IP 转发;投毒只「改道」到我,转发是另一步。<code>ip_forward=1</code> 时内核「可以」自动转发(还需路由/防火墙允许),读真实目的 IP、用静态缓存真 MAC、减 TTL、更新校验和;为 0 则不做正常转发。本实例为 1,并在 tcpdump 看到实际转发帧。注意:<code>ip_forward=1</code> 本身不能证明转发成功,抓到的转发帧才是直接证据。</p>
   </div>
 </details>
 
@@ -114,8 +114,9 @@ td.k{color:var(--warn);white-space:nowrap;font-family:"SF Mono",Consolas,Menlo,m
 <details>
   <summary><span class="q">Q4.</span> Why is ARP vulnerable?</summary>
   <div class="inner">
-    <p>ARP is <strong>stateless and unauthenticated</strong>. A host caches any IP→MAC it's told and cannot verify the sender — it accepts unsolicited replies, and most stacks also update from the <em>sender fields</em> of a request. There is no signature, no challenge, nothing proving who sent the mapping.</p>
-    <p class="zh">中文:ARP 无状态、无认证,照单全收、无法核实来源;没问就来的 reply、甚至 request 的 sender 字段都会被用来更新缓存——没有签名、没有质询,无法证明是谁发的。</p>
+    <p>ARP has <strong>no authentication</strong>. Nothing verifies that an ARP message really comes from the device that owns the claimed IP — no signature, no challenge. So a host may accept a forged reply and overwrite its cache with a wrong IP→MAC mapping, letting an attacker impersonate another device on the LAN.</p>
+    <p><em>Caveat:</em> some systems also update the cache from the <em>sender fields</em> of a request, but that depends on the OS and configuration — don't claim every system accepts them unconditionally.</p>
+    <p class="zh">中文:ARP 没有身份认证,无法验证一条「IP→MAC」是否真来自拥有该 IP 的设备(无签名、无质询);主机可能接受伪造 reply、覆盖缓存,从而被冒充。补充:部分系统也会用 request 的 sender 字段更新缓存,但取决于 OS 与配置,别说「所有系统都无条件接受」。</p>
   </div>
 </details>
 
@@ -133,10 +134,15 @@ td.k{color:var(--warn);white-space:nowrap;font-family:"SF Mono",Consolas,Menlo,m
 </details>
 
 <details>
-  <summary><span class="q">Q6.</span> Conceptual: authenticity &amp; MITM (hijacking Diffie–Hellman).</summary>
+  <summary><span class="q">Q6.</span> Authenticity &amp; MITM — how can an attacker hijack Diffie–Hellman? <span style="color:var(--warn)">(most worth understanding)</span></summary>
   <div class="inner">
-    <p>MITM breaks confidentiality/integrity whenever endpoints don't <strong>authenticate</strong> each other. Plain Diffie–Hellman agrees a key but proves nothing about <em>who</em> with — a man in the middle runs a separate DH with each side and relays, decrypting/re-encrypting. The fix is authenticity: bind the exchange to an identity with signatures/certificates (PKI), pre-shared or known host keys — authenticated DH, as in TLS/SSH. Same idea one layer down: ARP has no authenticity, so the switch must enforce bindings (DAI) or secrecy must come from an authenticated layer above.</p>
-    <p class="zh">中文:端点不互认时 MITM 可行。裸 DH 只协商密钥、不证身份,中间人与双方各做一次 DH、握两把密钥、透明转译。解法=认证(签名/证书/预共享/主机密钥),如 TLS、SSH。ARP 同理无认证,靠交换机绑定或上层加密兜底。</p>
+    <p><strong>1 · The problem with plain DH.</strong> Diffie–Hellman lets two parties agree a shared key, but it does <em>not</em> authenticate identities — Alice and Bob agree a key but can't be sure who they agreed it with.</p>
+    <p><strong>2 · How the MITM works.</strong> Mallory sits between them and runs <em>two</em> separate DH exchanges: one with Alice (key K₁), one with Bob (key K₂). She decrypts with one key and re-encrypts with the other, relaying in between — so she reads everything while both think they talk directly.</p>
+    <p><strong>3 · Why DH allows it.</strong> Plain DH stops <em>passive</em> eavesdropping (a listener can't compute the key) but not an <em>active</em> attacker who replaces the exchanged public values. Encryption alone ≠ authentication.</p>
+    <p><strong>4 · The fix.</strong> Authentication that binds the key to an identity: digital signatures + certificates (PKI), pre-shared keys, or trusted host keys — authenticated key exchange, as in TLS (certificates) and SSH (host keys).</p>
+    <p><strong>5 · Link to this lab.</strong> Same root cause one layer down: ARP doesn't authenticate the sender of an IP→MAC mapping, so Mallory impersonates a host at the link layer; in DH she impersonates a party during key exchange. Different layer, same missing authenticity.</p>
+    <div class="key"><strong>20-second answer:</strong> "Plain Diffie–Hellman establishes a shared key but doesn't authenticate the other party. A man in the middle can set up two separate keys, one with Alice and one with Bob, and relay messages between them. To prevent it we need authenticated key exchange — e.g. digital signatures and certificates in TLS."</div>
+    <p class="zh">中文:①裸 DH 只协商密钥、不证身份;②中间人与双方各做一次 DH、握 K₁/K₂、解密再加密转发;③DH 只防被动窃听,不防主动替换公开参数——加密 ≠ 认证;④解法=带认证的密钥交换(签名/证书 PKI、预共享、主机密钥),如 TLS/SSH;⑤与本实验同源:ARP 不认证 IP→MAC 的发送者,DH 不认证对方身份,只是层不同。</p>
   </div>
 </details>
 
@@ -158,9 +164,21 @@ td.k{color:var(--warn);white-space:nowrap;font-family:"SF Mono",Consolas,Menlo,m
 </details>
 <details>
   <summary><span class="q">Q10.</span> How do you avoid Alice and Bob noticing?</summary>
-  <div class="inner"><p>Keep forwarding so their connection never drops; keep the poison loop running so the mapping doesn't lapse (which would cause retransmits); and on exit, delete my static entries and let their caches heal from normal ARP. The secret is read passively in transit — I don't modify it.</p>
-  <p class="zh">中文:持续转发让连线不断;持续投毒别让映射失效(否则重传可疑);退出时删静态项、让缓存自愈。秘密是过路时被动读取,不改动。</p></div>
+  <div class="inner"><p>Keep the connection working while traffic passes through me: forward everything so nothing drops, keep the poison loop running so the mapping doesn't lapse (a lapse causes retransmits), and clean up the static entries on exit. The secret is read passively in transit — I don't modify it.</p>
+  <p><em>Caveat:</em> this doesn't guarantee they won't notice. Monitoring tools can still flag unusual ARP — an unsolicited reply, the same IP suddenly at a different MAC, a cache that keeps changing, or odd traffic patterns.</p>
+  <p class="zh">中文:让流量过我时连线不断——持续转发、持续投毒(失效会重传)、退出清理;秘密过路时被动读取、不改动。补充:这不能保证不被发现,监控工具仍可能察觉异常 ARP(无端的 reply、同一 IP 突然换 MAC、缓存频繁变化、异常流量)。</p></div>
 </details>
+
+<h3>6 core concepts to remember</h3>
+<table>
+  <tr><th>Concept</th><th>One-liner</th></tr>
+  <tr><td class="k">ARP poisoning</td><td>Changes the IP→MAC mapping. 改变 IP↔MAC 映射</td></tr>
+  <tr><td class="k">IP forwarding</td><td>Relays packets to their destination. 把包转发到目的地</td></tr>
+  <tr><td class="k">ARP vulnerability</td><td>ARP has no built-in authentication. ARP 无身份认证</td></tr>
+  <tr><td class="k">Switched LAN</td><td>Unicast frames go to the destination port only. 单播帧只发往目标端口</td></tr>
+  <tr><td class="k">Diffie–Hellman</td><td>Agrees a key, but plain DH doesn't authenticate identities. 协商密钥但不认证身份</td></tr>
+  <tr><td class="k">MITM defense</td><td>Authentication prevents impersonation. 认证防冒充</td></tr>
+</table>
 
 <!-- ============ 2 FOUNDATIONS ============ -->
 <h2 id="basics">2 · Foundations (ARP / Ethernet / IP / Socket / Kernel)</h2>
