@@ -1050,7 +1050,8 @@ const store = {
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 let lecFilter = store.get(KEY.lec, "ALL");
-let studyMode = store.get(KEY.mode, "fill");   // fill = 选条文填空, flip = 翻卡
+let studyMode = "fill";   // 每次打开都从默认模式开始（不再记住上次的模式）
+   // fill = 选条文填空, flip = 翻卡
 let listMode = "all";
 let query = "";                                // 搜索关键词                          // all / fav / wrong
 let shuffled = false;

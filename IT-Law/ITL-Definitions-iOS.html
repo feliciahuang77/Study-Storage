@@ -1153,7 +1153,8 @@ function enGapped(en) {
 }
 
 let lecFilter = store.get(KEY.lec, "ALL");
-let studyMode = store.get(KEY.mode, "flip");   // flip = 条文号→英文, pick = 英文→条文号
+let studyMode = "flip";   // 每次打开都从「条文号 → 背英文」开始，条文号一直可见（不再记住上次的模式）
+   // flip = 条文号→英文, pick = 英文→条文号
 let listMode = "all";
 let query = "";                                // 搜索关键词
 let shuffled = false;
