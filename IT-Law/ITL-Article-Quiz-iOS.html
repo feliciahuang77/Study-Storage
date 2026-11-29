@@ -719,6 +719,18 @@ body.searching .word-bank, body.searching #submitBtn, body.searching #flipAllBtn
 }
 .mynote textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
 .mynote-hint { margin-top: 4px; font-size: 11px; color: var(--text-muted); }
+
+/* 核心关键词（点击显示 / 隐藏） */
+.kw-toggle {
+  margin-left: 6px; vertical-align: 2px; padding: 1px 8px; border-radius: 20px; cursor: pointer;
+  font-family: inherit; font-size: 11px; font-weight: 700;
+  color: var(--text-muted); background: var(--chip-bg); border: 1px solid var(--chip-border);
+}
+.question-card.kw-open .kw-toggle { color: var(--primary); border-color: var(--primary); }
+.kw-box { display: none; margin: 2px 0 8px; padding: 7px 10px; border-radius: var(--radius-sm); background: var(--primary-light); border-left: 3px solid var(--primary); }
+.question-card.kw-open .kw-box { display: block; animation: fadeIn 0.25s ease; }
+.kw-en { font-size: 13px; font-weight: 700; color: var(--primary); line-height: 1.5; }
+.kw-zh { font-size: 12.5px; color: var(--text-main); margin-top: 2px; line-height: 1.5; }
 </style>
 </head>
 
@@ -1163,8 +1175,8 @@ function enMarked(en) {
 }
 function taskHTML(c) {
   return ART_RE.test(c.answer)
-    ? '<div class="task">🎯 考：条文号（写到款项字母 + 法律缩写）</div>'
-    : '<div class="task">🎯 考：关键概念 / 数字</div>';
+    ? `<div class="task">🎯 考：条文号（写到款项字母 + 法律缩写）${kwBtnHTML(c)}</div>`
+    : `<div class="task">🎯 考：关键概念 / 数字${kwBtnHTML(c)}</div>`;
 }
 function clueHTML(c) {
   const h = EN_HINTS[c.answer];
@@ -1206,6 +1218,7 @@ function renderPage() {
     card.innerHTML = `
       ${metaHTML(c)}
       ${taskHTML(c)}
+      ${kwBoxHTML(c)}
       <div class="question-row">
         <div class="sentence">${cardText(c)}</div>
         <div class="star-btn ${isFav(c) ? "active" : ""}" title="收藏">⭐</div>
@@ -1286,6 +1299,7 @@ document.getElementById("submitBtn").onclick = () => {
     card.querySelectorAll(".answer-row,.note").forEach(e => e.remove());
     target.classList.remove("correct", "error", "blank");
 
+    card.classList.add("kw-open");
     if (user === c.answer) {
       target.classList.add("correct");
       triggerConfetti(target);
@@ -1315,7 +1329,7 @@ document.getElementById("submitBtn").onclick = () => {
 function flipCard(card, c, forceOpen) {
   const open = card.classList.contains("open");
   if (open && !forceOpen) return;
-  card.classList.add("open");
+  card.classList.add("open", "kw-open");
   const slot = card.querySelector(".target-word");
   slot.textContent = c.answer;
   slot.classList.remove("blank");
@@ -1393,6 +1407,343 @@ document.getElementById("shuffleBtn").onclick = () => {
 
 // 初始化
 const PAGE_TAG = "quiz|";
+// 没有对应条文号的题目（概念、数字、案例名）单独写关键词，按答案查
+const QUIZ_KW = {
+"0.25 分": [
+"cite with law abbreviation",
+"每次引用都要写法律缩写，漏写每处 −0.25"
+],
+"1 分": [
+"3 cm margin",
+"答卷留 3 cm 页边距，否则 −1"
+],
+"i.V.m.": [
+"i.c.w. = in connection with",
+"组合引用：Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR"
+],
+"BSI": [
+"Federal Office for Information Security",
+"德国 IT 安全的唯一监管机构"
+],
+"BVerfG": [
+"Federal Constitutional Court",
+"德国宪法法院（BGH 民刑事，BVerwG 行政）"
+],
+"不受 GDPR 保护": [
+"natural persons only (Art. 1 GDPR)",
+"GDPR 只保护自然人，不保护公司数据"
+],
+"Regulation": [
+"directly applicable",
+"条例：直接适用于所有成员国"
+],
+"Directive": [
+"needs transposition",
+"指令：需要成员国转化（NIS2 → BSIG）"
+],
+"Recital 15": [
+"technologically neutral / filing system",
+"技术中立：手工处理在文件系统内也适用"
+],
+"filing system": [
+"Art. 2 (1) / Art. 4 (6) GDPR",
+"既非自动化、也不属于文件系统 → 不适用 GDPR"
+],
+"Art. 83 (5) b) GDPR": [
+"data subjects' rights / Articles 12 to 22",
+"违反数据主体权利（含 Art. 13 告知）走高档罚款"
+],
+"Verbot mit Erlaubnisvorbehalt": [
+"prohibition with reservation of permission",
+"处理原则上禁止，满足 Art. 6 依据才合法"
+],
+"Recital 47": [
+"reasonably expect / careful assessment",
+"利益权衡：数据主体能否合理预期"
+],
+"Planet49": [
+"pre-ticked box ≠ consent (C-673/17)",
+"预先勾选不是有效同意（§ 25 (1) TDDDG）"
+],
+"Vueling": [
+"continue browsing ≠ consent",
+"继续浏览不等于同意 Cookie"
+],
+"physical access control": [
+"Zutrittskontrolle",
+"门禁：进不了楼和机房"
+],
+"system access control": [
+"Zugangskontrolle",
+"登录控制：进了楼也登录不了系统"
+],
+"data access control": [
+"Zugriffskontrolle / need to know",
+"权限控制：只能访问需要的数据"
+],
+"input control": [
+"Eingabekontrolle / logging",
+"输入控制：记录谁输入、修改、删除"
+],
+"transfer control": [
+"Weitergabekontrolle / encryption",
+"传输控制：传输加密"
+],
+"DPA（AVV）": [
+"Annex = Art. 28 GDPR processor terms",
+"合同附件：受托处理条款，DPO 负责"
+],
+"TOM": [
+"Appendix = Art. 32 GDPR measures",
+"合同附录：技术和组织措施，IT 安全官负责"
+],
+"availability": [
+"destruction / loss → availability",
+"毁损、丢失、停电断网 → 可用性"
+],
+"confidentiality": [
+"unauthorised disclosure / access → confidentiality",
+"未授权泄露或访问 → 保密性"
+],
+"Art. 5 (1) f), 24, 25, 32 GDPR": [
+"implement appropriate TOM",
+"只有这 4 条要求 IT 安全；33/34/35/82/83 是后果"
+],
+"举例": [
+"including inter alia as appropriate",
+"a)–d) 只是举例，不是穷尽清单"
+],
+"BSI IT-Grundschutz": [
+"state of the art is outside the law",
+"去 BSI、ENISA、CNIL、ISO 27001 找技术水平"
+],
+"ENISA": [
+"EU Agency for Cybersecurity",
+"欧盟网络安全机构，BSI 的欧盟对应"
+],
+"P-5": [
+"DIN 66399 / health data",
+"病历等特殊数据：碎纸机至少 P-5"
+],
+"P-3": [
+"DIN 66399 / personal data",
+"普通个人数据：碎纸机至少 P-3"
+],
+"§ 9 BDSG a.F.": [
+"TOM / Annex / 8 controls",
+"旧法 TOM 条文，附件 8 项控制"
+],
+"2021/915": [
+"SCC controller–processor / Art. 28 (7)",
+"Art. 28 标准合同条款（≠ 第三国 2021/914）"
+],
+"concretely, not generic": [
+"SCC Annex III",
+"TOM 要写具体方法、软件和版本"
+],
+"PDCA": [
+"Plan – Do – Check – Act",
+"用 PDCA 循环做定期测试评估"
+]
+};
+const KW_CITE = (c) => QUIZ_KW[c.answer] ? "quiz:" + c.answer : KEYWORDS[c.answer] ? c.answer : (EN_HINTS[c.answer] ? EN_HINTS[c.answer].r[0][0] : "");
+/* ==================== 核心关键词 ====================
+   条文号 → [英文核心关键词, 中文理解]。默认隐藏，点卡片上的「🔑 关键词」显示 / 隐藏；答完、翻开或搜索时自动显示。 */
+const KEYWORDS = {"§ 203 (1) StGB":["unlawfully discloses / another's secret / physician / lawyer","医生、律师等擅自泄露受托秘密要受刑罚"],
+"§ 2 No. 1 a) GeschGehG":["not generally known / economic value","不为公众所知、因而有经济价值"],
+"§ 2 No. 1 b) GeschGehG":["reasonable secrecy measures","权利人采取了合理的保密措施"],
+"§ 2 No. 1 c) GeschGehG":["legitimate interest","对保密有正当利益"],
+"§ 4 (1) No. 1 GeschGehG":["unauthorised access / appropriation / copying","禁止未经许可获取、占有或复制商业秘密"],
+"Art. 68 (1) GDPR":["European Data Protection Board / legal personality","设立 EDPB，具有法律人格"],
+"Art. 37 (1) GDPR":["designate a data protection officer","特定情况下必须任命 DPO"],
+"Art. 37 (6) GDPR":["staff member / service contract","DPO 可以是内部员工或外部服务商"],
+"Art. 97 (1) GDPR":["report on the evaluation and review","委员会定期提交评估报告"],
+"Art. 8 (1) Charter":["protection of personal data","人人享有个人数据受保护的权利"],
+"Art. 8 (2) Charter":["fairly / specified purposes / right of access / rectified","公平、特定目的处理；有查阅权和更正权"],
+"Art. 8 (3) Charter":["independent authority","由独立机构监督"],
+"Art. 82 (1) GDPR":["material or non-material damage / compensation","因违规受物质或非物质损害可索赔"],
+"Art. 77 (1) GDPR":["lodge a complaint / supervisory authority","可向监管机构投诉"],
+"Art. 58 (1) GDPR":["investigative powers","监管机构的调查权"],
+"Art. 58 (2) GDPR":["corrective powers / warnings / reprimands","纠正权：警告、训诫"],
+"Art. 58 (2) f) GDPR":["limitation / ban on processing","可限制甚至禁止处理"],
+"Art. 58 (2) i) GDPR":["administrative fine / Article 83","可依 Art. 83 罚款"],
+"Art. 58 (3) GDPR":["authorisation and advisory powers","许可权和咨询权"],
+"Art. 83 (1) GDPR":["effective, proportionate and dissuasive","罚款要有效、合比例、有威慑力"],
+"Art. 83 (4) GDPR":["10 000 000 EUR / 2 % / whichever is higher","低档：1000 万欧元或 2% 营业额，取高者"],
+"Art. 83 (4) a) GDPR":["Articles 8, 11, 25 to 39, 42, 43","违反控制者/处理者义务（含 Art. 32）"],
+"Art. 83 (5) GDPR":["20 000 000 EUR / 4 %","高档：2000 万欧元或 4% 营业额"],
+"Art. 83 (5) a) GDPR":["basic principles / consent / Articles 5, 6, 7, 9","违反基本原则和同意条件"],
+"Art. 83 (5) c) GDPR":["transfers / third country","违规向第三国传输数据"],
+"§ 3 (1) UWG":["unfair commercial practices / illegal","不正当商业行为违法"],
+"Art. 1 (1) GDPR":["protection of natural persons / free movement","保护自然人 + 数据自由流动"],
+"Art. 1 (2) GDPR":["fundamental rights and freedoms","保护自然人的基本权利和自由"],
+"Art. 2 (1) GDPR":["automated means / filing system","自动化处理或属于文件系统的处理"],
+"Art. 2 (2) c) GDPR":["purely personal or household activity","纯个人或家庭活动不适用"],
+"Recital 15 S. 1":["technologically neutral","保护应技术中立"],
+"Recital 15 S. 2":["automated / manual / filing system","自动和手工处理（在文件系统内）都适用"],
+"Recital 15 S. 3":["not structured according to specific criteria","未按标准整理的文件不适用"],
+"Art. 3 (1) GDPR":["establishment in the Union / regardless of where","在 EU 有机构就适用，不论在哪处理"],
+"Art. 3 (2) GDPR":["data subjects in the Union / not established","非 EU 机构处理 EU 境内人的数据"],
+"Art. 3 (2) a) GDPR":["offering of goods or services","向 EU 境内的人提供商品或服务"],
+"Art. 3 (2) b) GDPR":["monitoring of their behaviour","监控 EU 境内的人的行为"],
+"Art. 4 (1) GDPR":["any information / identified or identifiable natural person","个人数据：与可识别自然人相关的任何信息"],
+"Art. 4 (2) GDPR":["any operation / collection / storage / use / erasure","处理：从收集到删除的任何操作"],
+"Art. 4 (6) GDPR":["structured set / specific criteria","文件系统：按特定标准可查的结构化集合"],
+"Art. 4 (7) GDPR":["determines the purposes and means","控制者：决定处理的目的和手段"],
+"Art. 4 (8) GDPR":["on behalf of the controller","处理者：代表控制者处理"],
+"Art. 4 (11) GDPR":["freely given, specific, informed, unambiguous / clear affirmative action","同意：自愿、具体、知情、明确的积极行为"],
+"Art. 4 (12) GDPR":["breach of security / destruction, loss, alteration, disclosure","数据泄露：导致毁损、丢失、篡改、泄露的安全事件"],
+"Art. 4 (15) GDPR":["physical or mental health","健康数据：身体或精神健康相关"],
+"Art. 5 (1) a) GDPR":["lawfully, fairly, transparent","合法、公平、透明"],
+"Art. 5 (1) b) GDPR":["specified, explicit and legitimate purposes","目的限制"],
+"Art. 5 (1) c) GDPR":["limited to what is necessary","数据最小化"],
+"Art. 5 (1) d) GDPR":["accurate / up to date","准确性"],
+"Art. 5 (1) e) GDPR":["no longer than is necessary","存储限制"],
+"Art. 5 (1) f) GDPR":["appropriate security / technical or organisational measures","完整性和保密性（IT 安全原则）"],
+"Art. 5 (2) GDPR":["demonstrate compliance / accountability","问责：要能证明合规"],
+"Art. 32 (1) GDPR":["state of the art / costs / risk / appropriate TOM","考虑技术水平、成本、风险，采取适当 TOM"],
+"Art. 32 (1) a) GDPR":["pseudonymisation and encryption","化名和加密"],
+"Art. 32 (1) b) GDPR":["confidentiality, integrity, availability, resilience","保密性、完整性、可用性、韧性"],
+"Art. 32 (1) c) GDPR":["restore availability / timely manner","事故后及时恢复数据"],
+"Art. 32 (1) d) GDPR":["regularly testing, assessing, evaluating","定期测试评估 TOM 有效性"],
+"Art. 24 (1) GDPR":["appropriate TOM / be able to demonstrate","控制者采取 TOM 并能证明合规"],
+"Art. 25 (1) GDPR":["data protection by design","从设计阶段就考虑数据保护"],
+"Art. 25 (2) GDPR":["data protection by default","默认设置就是保护隐私"],
+"Art. 26 (1) GDPR":["jointly determine / joint controllers","共同决定目的和手段 = 共同控制者"],
+"Art. 28 (1) GDPR":["sufficient guarantees","只能选能提供充分保证的处理者"],
+"Art. 28 (3) GDPR":["governed by a contract / subject-matter and duration","受托处理须有合同，写明标的、期限等"],
+"Art. 13 (1) GDPR":["at the time when personal data are obtained","收集数据时就要告知"],
+"Art. 13 (1) a) GDPR":["identity and contact details of the controller","告知控制者身份和联系方式"],
+"Art. 13 (1) b) GDPR":["contact details of the DPO","告知 DPO 联系方式"],
+"Art. 13 (1) c) GDPR":["purposes / legal basis","告知目的和法律依据"],
+"Art. 13 (1) d) GDPR":["legitimate interests","基于正当利益时要告知是什么利益"],
+"Art. 13 (1) e) f) GDPR":["recipients / third country","告知接收方和第三国传输"],
+"Art. 13 (2) a) GDPR":["period of storage","告知存储期限"],
+"Art. 13 (2) b)–d) GDPR":["rights / withdraw consent / complaint","告知各项权利、撤回同意、投诉权"],
+"Art. 6 (1) GDPR":["lawful only if at least one applies","至少满足一项依据才合法"],
+"Art. 6 (1) a) GDPR":["consent / specific purposes","同意"],
+"Art. 6 (1) b) GDPR":["performance of a contract","履行合同所必需"],
+"Art. 6 (1) c) GDPR":["legal obligation","履行法定义务所必需"],
+"Art. 6 (1) d) GDPR":["vital interests","保护重大利益"],
+"Art. 6 (1) e) GDPR":["public interest / official authority","公共利益或行使公权力"],
+"Art. 6 (1) f) GDPR":["legitimate interests / overridden / child","正当利益，需利益权衡"],
+"Recital 47 S. 2":["relevant and appropriate relationship / client","双方有相关关系（如客户）时可能有正当利益"],
+"Recital 47 S. 3":["careful assessment / reasonably expect","要看数据主体能否合理预期"],
+"Recital 49 S. 1":["network and information security / legitimate interest","保障网络与信息安全 = 正当利益"],
+"Recital 49 S. 2":["unauthorised access / malicious code / denial of service","防止未授权访问、恶意代码、DoS 攻击"],
+"Art. 7 (1) GDPR":["able to demonstrate","控制者要能证明已获同意"],
+"Art. 7 (2) GDPR":["clearly distinguishable / clear and plain language","同意请求要清楚区分、语言易懂"],
+"Art. 7 (3) GDPR":["withdraw at any time / as easy as to give","可随时撤回，撤回和给予一样容易"],
+"Art. 7 (4) GDPR":["freely given / conditional on consent","判断是否自愿：不能捆绑同意"],
+"Art. 8 (1) GDPR":["at least 16 years old","儿童同意：至少 16 岁"],
+"Art. 9 (1) GDPR":["special categories / shall be prohibited","特殊类别数据原则上禁止处理"],
+"Art. 9 (2) a) GDPR":["explicit consent","例外：明确同意"],
+"Art. 9 (2) h) GDPR":["preventive or occupational medicine","例外：预防医学或职业医学"],
+"Art. 3 (1) GG":["equal before the law","法律面前人人平等"],
+"Art. 3 (2) GG":["men and women / equal rights","男女平等"],
+"Art. 3 (3) GG":["favoured or disfavoured / race, faith, political opinions","不得因种族、信仰、政治观点等受歧视"],
+"§ 1 AGG":["discrimination / race, sex, religion, disability, age, sexual orientation","禁止因种族、性别、宗教、残疾、年龄、性取向歧视"],
+"§ 22 (1) BDSG":["by derogation from Article 9 (1) / permitted","德国法上处理特殊类别数据的依据"],
+"§ 22 (2) S. 1 BDSG":["appropriate and specific measures","必须采取适当的具体保护措施"],
+"§ 22 (2) S. 2 BDSG":["state of the art / costs / likelihood and severity","措施要考虑技术水平、成本和风险"],
+"§ 22 (2) S. 2 No. 1 BDSG":["technical and organisational measures","技术和组织措施"],
+"§ 22 (2) S. 2 No. 2 BDSG":["verify by whom entered, modified or deleted","日志：能查明谁输入、修改、删除"],
+"§ 22 (2) S. 2 No. 3 BDSG":["raising awareness","员工培训、提高意识"],
+"§ 22 (2) S. 2 No. 4 BDSG":["appointment of a DPO","任命 DPO"],
+"§ 22 (2) S. 2 No. 5 BDSG":["restrictions on access","访问限制（need to know）"],
+"§ 22 (2) S. 2 No. 6 BDSG":["pseudonymisation","化名"],
+"§ 22 (2) S. 2 No. 7 BDSG":["encryption","加密"],
+"§ 22 (2) S. 2 No. 8 BDSG":["CIA + resilience / rapidly restore","保密完整可用韧性 + 快速恢复"],
+"§ 22 (2) S. 2 No. 9 BDSG":["regularly testing, assessing, evaluating","定期测试评估措施有效性"],
+"§ 22 (2) S. 2 No. 10 BDSG":["specific rules of procedure","转移或改变目的时的专门程序规则"],
+"§ 26 (1) BDSG":["employment-related purposes / hiring / employment contract","为雇佣目的处理员工数据"],
+"§ 1 TDDDG":["terminal equipment / storage / access","保护终端设备上的隐私"],
+"§ 25 (1) S. 1 TDDDG":["storage / access / consent","存储或读取设备信息，原则上需要用户同意"],
+"§ 25 (1) S. 2 TDDDG":["information / consent / in accordance with GDPR","告知和同意要符合 GDPR 的规定"],
+"§ 25 (2) No. 1 TDDDG":["sole purpose / transmission of a communication","唯一目的是传输通信"],
+"§ 25 (2) No. 2 TDDDG":["strictly necessary / explicitly requested","为提供用户明确要求的服务而绝对必要"],
+"Art. 83 (2) a) GDPR":["nature, gravity and duration","量罚：违规的性质、严重程度和持续时间"],
+"Art. 83 (2) b) GDPR":["intentional or negligent","量罚：故意还是过失"],
+"Art. 83 (2) c) GDPR":["mitigate the damage","量罚：是否采取措施减轻损害"],
+"Art. 83 (2) d) GDPR":["degree of responsibility / TOM","量罚：责任程度，看 TOM 落实情况"],
+"Art. 83 (2) f) GDPR":["degree of cooperation","量罚：与监管机构的配合程度"],
+"Art. 83 (2) h) GDPR":["became known / notified","量罚：违规如何被知晓、是否主动报告"],
+"Art. 12 (1) GDPR":["concise, transparent, intelligible / clear and plain language","信息要简洁、透明、易懂"],
+"Art. 12 (3) GDPR":["without undue delay / within one month","一个月内回应数据主体请求"],
+"Art. 14 GDPR":["not obtained from the data subject","数据不是从本人收集时的告知义务"],
+"Art. 14 (2) f) GDPR":["source","告知数据来源"],
+"Art. 14 (3) a) GDPR":["reasonable period / within one month","最迟一个月内告知"],
+"Art. 15 (1) GDPR":["confirmation as to whether processed","确认数据是否被处理（访问权）"],
+"Art. 15 (1) a)–h) GDPR":["access to the personal data","查阅数据及目的、接收方、期限等"],
+"Art. 15 (3) GDPR":["copy of the personal data","提供数据副本"],
+"Art. 17 (1) GDPR":["erasure / without undue delay","被遗忘权：要求立即删除"],
+"Art. 17 (1) a) GDPR":["no longer necessary","删除理由：不再需要"],
+"Art. 17 (1) b) GDPR":["withdraws consent","删除理由：撤回同意"],
+"Art. 17 (1) d) GDPR":["unlawfully processed","删除理由：非法处理"],
+"Art. 18 (1) a) GDPR":["restriction / accuracy contested","准确性有争议时限制处理"],
+"Art. 20 (1) GDPR":["machine-readable format / another controller","数据可携：机器可读格式、转给他人"],
+"Art. 22 (1) GDPR":["solely on automated processing / profiling / legal effects","不受仅自动化决定（含画像）的约束"],
+"Art. 25 (2) S. 1 GDPR":["by default / necessary for each specific purpose","默认只处理特定目的所需的数据"],
+"Art. 25 (2) S. 2 GDPR":["amount / extent / period / accessibility","默认设置的 4 个维度"],
+"Art. 25 (2) S. 3 GDPR":["not accessible to an indefinite number","默认不向不特定多数人公开"],
+"Art. 28 (2) GDPR":["prior written authorisation","使用分包商须书面授权"],
+"Art. 28 (3) a) GDPR":["documented instructions","只按书面指示处理"],
+"Art. 28 (3) b) GDPR":["committed to confidentiality","处理人员负有保密义务"],
+"Art. 28 (3) c) GDPR":["all measures pursuant to Article 32","采取 Art. 32 要求的全部措施"],
+"Art. 28 (3) d) GDPR":["engaging another processor","委托分包商的条件"],
+"Art. 28 (3) e) f) GDPR":["assists the controller / Articles 32 to 36","协助控制者（权利请求、报告泄露等）"],
+"Art. 28 (3) g) GDPR":["deletes or returns","服务结束后删除或返还数据"],
+"Art. 28 (3) h) GDPR":["audits, including inspections","配合审计和现场检查"],
+"Art. 28 (9) GDPR":["in writing / electronic form","合同须书面（可电子形式）"],
+"Art. 29 GDPR":["only on instructions from the controller","只按控制者指示处理"],
+"Art. 32 (4) GDPR":["not process except on instructions","员工只能按指示处理数据"],
+"Art. 32 (2) GDPR":["destruction, loss, alteration / unauthorised disclosure","两大风险：毁损（可用性）和泄露（保密性）"],
+"Art. 30 (1) GDPR":["record of processing activities","控制者要保存处理活动记录"],
+"Art. 30 (1) b)–d) GDPR":["purposes / categories / recipients","记录目的、数据和主体类别、接收方"],
+"Art. 30 (1) f) GDPR":["time limits for erasure","记录删除期限"],
+"Art. 30 (1) g) GDPR":["general description of TOM","记录 TOM 概述（连接 Art. 32）"],
+"Art. 30 (5) GDPR":["fewer than 250 persons","少于 250 人的例外（范围很窄）"],
+"Art. 33 (1) GDPR":["without undue delay / 72 hours","泄露后 72 小时内报告监管机构"],
+"Art. 33 (1) S. 2 GDPR":["reasons for the delay","超过 72 小时要说明理由"],
+"Art. 33 (2) GDPR":["processor shall notify the controller","处理者要立即通知控制者"],
+"Art. 33 (3) a)–d) GDPR":["nature / DPO contact / consequences / measures","报告内容：性质、联系人、后果、措施"],
+"Art. 33 (5) GDPR":["document any breaches","记录所有数据泄露"],
+"Art. 34 (1) GDPR":["high risk / without undue delay","高风险时通知数据主体"],
+"Art. 34 (3) a) GDPR":["unintelligible / encryption","已加密则无需通知数据主体"],
+"Art. 34 (3) c) GDPR":["disproportionate effort / public communication","代价过大时改为公开通告"],
+"Art. 35 (1) GDPR":["high risk / assessment of the impact / new technologies","高风险处理前做 DPIA"],
+"Art. 35 (3) a)–c) GDPR":["systematic evaluation / large scale / public area monitoring","必须做 DPIA 的三种情形"],
+"Art. 35 (7) d) GDPR":["measures envisaged to address the risks","DPIA 要写应对风险的措施"],
+"Art. 37 (1) b) c) GDPR":["systematic monitoring on a large scale / special categories","大规模监控或处理特殊数据须任命 DPO"],
+"Art. 38 (3) GDPR":["no instructions / not dismissed or penalised","DPO 独立，不因履职被解雇"],
+"Art. 38 (5) GDPR":["secrecy or confidentiality","DPO 负有保密义务"],
+"Art. 39 (1) a) GDPR":["inform and advise","DPO 任务：告知和建议"],
+"Art. 39 (1) b) GDPR":["monitor compliance","DPO 任务：监督合规"],
+"§ 38 (1) BDSG":["at least 20 persons / automated processing","德国：20 人以上自动化处理须任命 DPO"],
+"Art. 32 (3) GDPR":["code of conduct / certification / an element","认证只是证明合规的一个因素"],
+"Recital 75":["physical, material or non-material damage / discrimination, identity theft","风险：歧视、身份盗用、经济损失等"],
+"Recital 76":["objective assessment / risk or high risk","风险要客观评估"],
+"Recital 78":["appropriate TOM / by design and by default","TOM 和内部策略要落实设计和默认保护"],
+"Recital 83":["evaluate the risks / mitigate / encryption","先评估风险，再采取措施（如加密）"],
+"§ 9 S. 1 BDSG a.F.":["technical and organizational measures / Annex","旧法：采取附件所列的 TOM"],
+"§ 9 S. 2 BDSG a.F.":["effort reasonable in relation to protection","旧法：措施成本要和保护目的成比例"],
+"SCC 2021/915 Clause 8 (d)":["Annex III / assist the controller","协助控制者所需的 TOM 写在 Annex III"],
+"SCC 2021/915 Annex III":["concretely, not generic","TOM 要具体描述，不能泛泛而谈"],
+"§ 37a (2) BDSG":["Art. 9 data / name / address / social networks / bank data","评分不得使用的数据"],
+"§ 37a (4)–(5) BDSG":["transparency / contest / natural person decides","评分透明度、异议权、人工复核"]};
+function kwOf(c) { const k = KW_CITE(c); return k.startsWith("quiz:") ? QUIZ_KW[k.slice(5)] : (KEYWORDS[k] || null); }
+function kwBtnHTML(c) { return kwOf(c) ? '<button class="kw-toggle" type="button">🔑 关键词</button>' : ""; }
+function kwBoxHTML(c) {
+  const k = kwOf(c);
+  return k ? `<div class="kw-box"><div class="kw-en">${esc(k[0])}</div><div class="kw-zh">${esc(k[1])}</div></div>` : "";
+}
+document.getElementById("quiz-container").addEventListener("click", (e) => {
+  const b = e.target.closest(".kw-toggle");
+  if (!b) return;
+  e.stopPropagation();                       // 不触发翻卡
+  b.closest(".question-card").classList.toggle("kw-open");
+}, true);
+
 /* ==================== 我的备注 ====================
    存在本机浏览器（localStorage），两个 IT-Law 页面共用一份；换设备 / 换浏览器不会同步。 */
 const NOTE_KEY = "ITL_MY_NOTES", NOTE_OPEN_KEY = "ITL_MY_NOTES_OPEN";
@@ -1449,7 +1800,7 @@ document.getElementById("searchClear").onclick = () => {
 };
 function haystack(c) {
   const h = EN_HINTS[c.answer];
-  return [c.lec, c.text, c.note, h ? h.r.map(r => r.join(" ")).join(" ") : "", myNotes[PAGE_TAG + c.id] || ""].join(" ");
+  return [c.lec, c.text, c.note, h ? h.r.map(r => r.join(" ")).join(" ") : "", myNotes[PAGE_TAG + c.id] || "", (kwOf(c) || []).join(" ")].join(" ");
 }
 
 initTheme();
