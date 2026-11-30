@@ -195,3 +195,4 @@ a.ref:hover{text-decoration:underline}
 .layer .lh{font:700 13.5px Inter,"Noto Sans SC",sans-serif; color:var(--accent)}
 .layer .flow{margin:6px 0 2px}
 .layers .arr{text-align:center; color:var(--muted); font:600 13px Inter,"Noto Sans SC",sans-serif; margin:4px 0}
+.src{display:inline-block; font:600 11.5px Inter,"Noto Sans SC",sans-serif; color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
