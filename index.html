@@ -205,7 +205,7 @@ const CONFIG = {
 // 分类：按文件路径匹配，从上往下第一个匹配的分类生效；都不匹配的归到「其他」。
 // 新网页想进某一类，在对应的 match 里加关键字，或者放进对应文件夹（例如 Algebra/、IT-Law/）。
 const CATEGORIES = [
-    { name: '🗣️ 语言 Language', match: /german|deutsch|english|ielts|toefl|(^|[\/\-_ ])gre([\-_ .]|$)|synonym|dictation|phonic|vocab|德语|英语|雅思/i },
+    { name: '🗣️ 语言 Language', match: /^eap\/|german|deutsch|english|ielts|toefl|(^|[\/\-_ ])gre([\-_ .]|$)|synonym|dictation|phonic|vocab|德语|英语|雅思/i },
     { name: '🧮 数学 Math',      match: /^algebra\/|algebra|math|数学|代数/i },
     { name: '⚖️ 法律 Law',       match: /^it-law\/|law|legal|法律/i },
     { name: '🔐 ICS',            match: /(^|[\/\-_ ])ics([\-_ .]|$)|security|secur|arp|mitm|安全/i },
