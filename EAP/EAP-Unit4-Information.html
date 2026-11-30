@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>EAP C1 Unit 4 Information · 答案与中文解析</title>
+<style>
+:root{--bg:#f6f3ff;--panel:#fff;--text:#2d264b;--muted:#736b8e;--accent:#6d56d6;--accent-soft:#ede9fe;
+--border:#e4dcff;--th:#f3efff;--model-bg:#f5f3ff;--model-bd:#8b5cf6;--tip-bg:#ecfdf3;--tip-bd:#22c55e;
+--you-bg:#fffbea;--you-bd:#eab308;--warn-bg:#fff4e6;--warn-bd:#f97316;--code:#f1edff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c1b;--panel:#1a152e;--text:#ece9ff;--muted:#a59fc8;
+--accent:#a78bfa;--accent-soft:#2a2150;--border:#2f2754;--th:#231c40;--model-bg:#211a3d;--model-bd:#a78bfa;--tip-bg:#10261b;
+--tip-bd:#22c55e;--you-bg:#2a2410;--you-bd:#eab308;--warn-bg:#2b1a0c;--warn-bd:#fb923c;--code:#2a2150}}
+:root[data-theme="dark"]{--bg:#0f0c1b;--panel:#1a152e;--text:#ece9ff;--muted:#a59fc8;--accent:#a78bfa;--accent-soft:#2a2150;
+--border:#2f2754;--th:#231c40;--model-bg:#211a3d;--model-bd:#a78bfa;--tip-bg:#10261b;--tip-bd:#22c55e;--you-bg:#2a2410;
+--you-bd:#eab308;--warn-bg:#2b1a0c;--warn-bd:#fb923c;--code:#2a2150}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",Roboto,Arial,sans-serif}
+header.top{background:linear-gradient(120deg,#6366f1,#8b5cf6 55%,#c084fc);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 16px 26px}
+header.top .in{max-width:900px;margin:0 auto}header.top h1{margin:0 0 4px;font-size:1.7rem;line-height:1.25}
+header.top p{margin:0;opacity:.9;font-size:.95rem}header.top a{color:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.bar a,.bar button{font:inherit;font-size:.85rem;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+border-radius:999px;padding:5px 12px;text-decoration:none;cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:16px 16px 60px}
+nav.toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:6px 14px;margin:8px 0 20px}
+nav.toc summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--accent)}
+nav.toc ul{margin:4px 0 10px;padding-left:18px}nav.toc li{margin:2px 0}nav.toc a{color:var(--text);text-decoration:none}
+nav.toc li.h1>a{font-weight:700}nav.toc a:hover{color:var(--accent)}
+section.mod{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:4px 18px 14px;margin:0 0 22px;overflow:hidden}
+h1.mod{margin:14px 0 8px;font-size:1.45rem;color:var(--accent);border-bottom:2px solid var(--accent-soft);padding-bottom:6px}
+h2{font-size:1.2rem;margin:26px 0 8px;padding:6px 12px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px}
+h3{font-size:1.04rem;margin:20px 0 6px}h4{margin:14px 0 4px}
+hr{border:none;border-top:1px dashed var(--border);margin:22px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:420px}
+th,td{border:1px solid var(--border);padding:6px 9px;vertical-align:top;text-align:left}th{background:var(--th)}
+blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--model-bd);background:var(--model-bg);border-radius:8px}
+blockquote.you{border:2px dashed var(--you-bd);background:var(--you-bg)}
+blockquote.warn,p.warn{border-left:4px solid var(--warn-bd);background:var(--warn-bg)}
+p.tip,ul.tip{background:var(--tip-bg);border-left:4px solid var(--tip-bd);padding:8px 12px;border-radius:8px}
+p.warn{padding:8px 12px;border-radius:8px}
+blockquote p{margin:6px 0}code{background:var(--code);padding:1px 5px;border-radius:4px}
+a{color:var(--accent)}.foot{color:var(--muted);font-size:.85rem;text-align:center;margin-top:30px}
+.totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;
+border:none;background:var(--accent);color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+@media (max-width:600px){header.top h1{font-size:1.35rem}section.mod{padding:2px 12px 10px}h2{font-size:1.08rem}}
+@media print{.bar,.totop,nav.toc{display:none}body{background:#fff}section.mod{border:none;padding:0}
+header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2,blockquote,p.tip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<h1>📘 EAP C1 Unit 4 Information</h1>
+<p>Comparing, contrasting, and evaluating · 4A–4E 题目 + 答案 + 中文解析</p>
+<div class="bar"><a href="../index.html">🏠 Study Storage</a><a href="EAP-Unit3-Creativity.html">Unit 3</a><a href="EAP-Unit5-Citation.html">Unit 5</a><button id="theme" type="button">🌓 深色/浅色</button></div>
+</div></header>
+<main>
+<nav class="toc"><details open><summary>📑 目录 Contents</summary><ul><li class="h1"><a href="#unit-4-information-discussion">Unit 4 Information · Discussion</a><ul></ul></li><li class="h1"><a href="#4a-reading-textbooks-1">4A Reading · Textbooks (1)</a><ul><li><a href="#task-1-critical-thinking-evaluating-objectivity-in">Task 1 Critical thinking: evaluating objectivity in texts</a></li><li><a href="#task-2-engaging-with-a-text">Task 2 Engaging with a text</a></li><li><a href="#task-3-identifying-main-points-in-a-text-for-a-sum">Task 3 Identifying main points in a text for a summary</a></li><li><a href="#task-4-summarizing-a-text">Task 4 Summarizing a text</a></li><li><a href="#task-5-identifying-cohesive-words-to-confirm-theme">Task 5 Identifying cohesive words to confirm themes</a></li><li><a href="#task-6-extracting-and-noting-down-key-information-">Task 6 Extracting and noting down key information in texts</a></li><li><a href="#task-7-comparing-and-evaluating-information-in-two">Task 7 Comparing and evaluating information in two texts</a></li><li><a href="#task-8-independent-research-comparing-sources">Task 8 Independent research: comparing sources</a></li></ul></li><li class="h1"><a href="#4b-writing-comparison-essays">4B Writing · Comparison essays</a><ul><li><a href="#task-1-analysing-an-essay-question">Task 1 Analysing an essay question</a></li><li><a href="#task-2-writing-a-basic-essay-plan">Task 2 Writing a basic essay plan</a></li><li><a href="#task-3-researching-selecting-relevant-material-in-">Task 3 Researching: selecting relevant material in a source text</a></li><li><a href="#task-4-comparing-and-evaluating-ideas">Task 4 Comparing and evaluating ideas</a></li><li><a href="#task-5-comparing-specific-points-across-multiple-t">Task 5 Comparing specific points across multiple texts</a></li><li><a href="#task-6-focusing-back-on-the-essay-question">Task 6 Focusing back on the essay question</a></li><li><a href="#task-7-structuring-an-essay">Task 7 Structuring an essay</a></li><li><a href="#task-8-planning-and-writing-a-comparison-essay-1-0">Task 8 Planning and writing a comparison essay (1,000 words)</a></li><li><a href="#task-9-critical-thinking-peer-review-and-feedback">Task 9 Critical thinking: peer review and feedback</a></li></ul></li><li class="h1"><a href="#4c-listening-poster-presentations">4C Listening · Poster presentations</a><ul><li><a href="#task-1-identifying-and-explaining-key-components-i">Task 1 Identifying and explaining key components in a poster</a></li><li><a href="#task-2-comparing-a-poster-and-a-poster-presentatio">Task 2 Comparing a poster and a poster presentation</a></li><li><a href="#task-3-listening-to-a-question-and-answer-stage">Task 3 Listening to a question and answer stage</a></li><li><a href="#task-4-critical-thinking-evaluating-a-poster-prese">Task 4 Critical thinking: evaluating a poster presentation</a></li></ul></li><li class="h1"><a href="#4d-speaking-presentations-2-poster-presentations">4D Speaking · Presentations (2): poster presentations</a><ul><li><a href="#task-1-critical-thinking-assessing-a-topic">Task 1 Critical thinking: assessing a topic</a></li><li><a href="#task-2-planning-and-researching-a-poster-presentat">Task 2 Planning and researching a poster presentation</a></li><li><a href="#task-3-viewing-posters-and-preparing-critical-ques">Task 3 Viewing posters and preparing critical questions</a></li><li><a href="#task-4-giving-a-poster-presentation">Task 4 Giving a poster presentation</a></li><li><a href="#task-5-evaluating-a-poster-presentation-event">Task 5 Evaluating a poster presentation event</a></li></ul></li><li class="h1"><a href="#4e-vocabulary-variety">4E Vocabulary · Variety</a><ul><li><a href="#task-1-understanding-how-synonyms-alter-meaning">Task 1 Understanding how synonyms alter meaning</a></li><li><a href="#task-2-using-antonyms-to-avoid-negatives">Task 2 Using antonyms to avoid negatives</a></li></ul></li></ul></details></nav>
+<p class="tip">💡 图例：<b>紫色框</b> = 范文/参考答案；<b>黄色虚线框 🟨</b> = 需要换成你自己的内容；<b>绿色</b> = 中文解析与技巧；<b>橙色 ⚠️</b> = 依赖音频/视频或书中未附页面，属于推测，请上课核对。</p>
+<section class="mod"><h1 id="unit-4-information-discussion" class="mod">Unit 4 Information · Discussion</h1>
+<blockquote class="">
+<p><strong>Academic focus:</strong> comparing, contrasting, and evaluating 比较、对比与评价</p>
+</blockquote>
+<h3 id="1-explain-concepts-related-to-information-with-exa">1 Explain concepts related to information (with examples)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Explanation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>information technology</td>
+<td>the use of computers and electronic devices to process and store information</td>
+<td>databases, cloud storage</td>
+</tr>
+<tr>
+<td>managing information</td>
+<td>organizing, storing and updating information so it can be found again</td>
+<td>a reference manager like Zotero</td>
+</tr>
+<tr>
+<td>searching for information</td>
+<td>finding information using search engines, databases, catalogues</td>
+<td>Google Scholar, library portal</td>
+</tr>
+<tr>
+<td>information systems</td>
+<td>organized systems (people + software) that collect and distribute information</td>
+<td>a university's student record system</td>
+</tr>
+<tr>
+<td>presenting information</td>
+<td>showing information clearly to an audience</td>
+<td>charts, posters, slides</td>
+</tr>
+<tr>
+<td>information services</td>
+<td>organizations or departments that provide information</td>
+<td>the library, a helpdesk</td>
+</tr>
+<tr>
+<td>dealing with information overload</td>
+<td>coping with too much information to process</td>
+<td>filtering emails, skim-reading</td>
+</tr>
+<tr>
+<td>information transfer</td>
+<td>moving information from one person/place/system to another</td>
+<td>knowledge transfer from universities to industry</td>
+</tr>
+<tr>
+<td>processing information</td>
+<td>understanding and using information you receive</td>
+<td>taking notes in a lecture</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-further-words-misinformation-false-or-inaccurate">2 Further words: <em>misinformation</em> (false or inaccurate information 错误信息), <em>bioinformatics</em> (using computers to analyse biological data, e.g. DNA 生物信息学), <em>disinformation</em> (deliberately false information 虚假信息), <em>information literacy</em> (the ability to find and evaluate information 信息素养), <em>data privacy</em>.</h3>
+<h3 id="3-4-discussion-questions">3–4 Discussion questions</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> 例：<em>I organize my course information in folders on my laptop and use a calendar app for deadlines. I learn new information best by making mind maps. To find information in a complex world, I start with reliable databases rather than general search engines.</em>
+<em>In 🟨 [economics], the most important information is statistical data, such as GDP and employment figures, because arguments must be supported by evidence.</em></p>
+</blockquote>
+<hr />
+</section><section class="mod"><h1 id="4a-reading-textbooks-1" class="mod">4A Reading · Textbooks (1)</h1>
+<h2 id="task-1-critical-thinking-evaluating-objectivity-in">Task 1 Critical thinking: evaluating objectivity in texts</h2>
+<h3 id="1-1-1-2-objectivity-or-subjectivity">1.1–1.2 Objectivity or subjectivity?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>More <strong>objective</strong> 客观</th>
+<th>More <strong>subjective</strong> 主观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fact, investigation, news story, observation, proof, reporting</td>
+<td>critique, guesswork, interpretation, opinion, prediction, speculation, viewpoint</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 有些词两边都可以，讨论时要解释：<em>news story</em> 本应客观，但选题和措辞带主观；<em>observation</em> 实验观察是客观的，但艺术家的“观察”是主观诠释；<em>prediction</em> 若基于数据模型则相对客观。</p>
+<h3 id="1-3-how-can-these-be-both-subjective-and-objective">1.3 How can these be both subjective and objective?</h3>
+<ul>
+<li><strong>Newspaper article / editorial:</strong> a news article reports facts (objective), but an editorial gives the newspaper's opinion (subjective).</li>
+<li><strong>Discussion section of a research article:</strong> it is based on the results (objective), but the writer interprets them and suggests explanations (subjective).</li>
+<li><strong>A university prospectus:</strong> it contains factual information on courses and fees (objective), but it is a marketing document that presents the university positively (subjective).</li>
+<li><strong>A university textbook on media studies:</strong> it presents established theories and data (objective), but the author selects which theories and examples to include and may evaluate them (subjective).</li>
+</ul>
+<hr />
+<h2 id="task-2-engaging-with-a-text">Task 2 Engaging with a text</h2>
+<h3 id="2-1-key-characteristics-of-a-journalist-and-a-defi">2.1 Key characteristics of a journalist and a definition</h3>
+<p>Characteristics: gathers information / investigates; checks facts with reliable sources; writes clearly and quickly to deadlines; reports news to the public; is (ideally) objective and accurate; interviews people.</p>
+<blockquote class="">
+<p>🟣 <strong>Definition:</strong> A journalist is a person who collects, checks and reports information about current events for the public, through newspapers, broadcasting or online media, aiming to present it accurately and clearly.</p>
+</blockquote>
+<h3 id="2-2-rate-the-statements-1-strongly-disagree-4-stro">2.2 Rate the statements (1 = strongly disagree, 4 = strongly agree)</h3>
+<p>🟨 <strong>[PERSONALISE]</strong> 你的观点。参考：1 → 3, 2 → 4, 3 → 2–3。</p>
+<h3 id="2-3-read-the-first-section-of-text-1-proof">2.3 Read the first section of Text 1, <em>Proof</em></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Likely audience</td>
+<td><strong>b students of journalism</strong></td>
+<td>出处是教材 <em>Writing and Reporting the News</em>，用 <em>any reporter</em> 指导性口吻，读者是学新闻的学生。</td>
+</tr>
+<tr>
+<td>2 Main point of the section</td>
+<td><strong>b</strong> Newspaper reporters must check their facts with two reliable sources.</td>
+<td>a 只是第 1 段的引子；c 是例子（Woodward &amp; Bernstein）。Task 4.1 的学生总结也印证了这一点。</td>
+</tr>
+<tr>
+<td>3 Para 3: what may happen if reporters do not check facts?</td>
+<td><strong>c</strong> Other people may be seriously affected.</td>
+<td>原文："<em>Much more than the reporter's credibility rests on the confirmation of such a 'fact'.</em>" 即受影响的不只是记者的信誉，还有被指控者的名誉。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-4-the-authors-stance-on-statements-1-3">2.4 The authors' stance on statements 1–3</h3>
+<ol>
+<li><em>The language of journalism is the language of facts.</em> → <strong>Strongly agree.</strong> Para 10: "<em>the language of journalism – the language of facts</em>".</li>
+<li><em>Objectivity requires facts to be checked against two or more sources.</em> → <strong>Agree.</strong> Two reliable sources is "<em>a minimum standard</em>" (para 3), and documents are even better.</li>
+<li><em>Reporters are expected to interpret the news.</em> → <strong>Agree that this is happening, but with caution.</strong> Reporters "<em>increasingly are asked to interpret the news</em>" (para 4), but "<em>there are dangers</em>": interpretation must be based on <strong>more facts</strong>, not guesswork (paras 5–9).</li>
+</ol>
+<hr />
+<h2 id="task-3-identifying-main-points-in-a-text-for-a-sum">Task 3 Identifying main points in a text for a summary</h2>
+<h3 id="3-1-main-point-of-each-paragraph-of-text-1">3.1 Main point of each paragraph of Text 1</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Para</th>
+<th>Main point (one sentence, own words)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Reporters need to corroborate and attribute facts in order to protect people's reputations. <em>(example from book)</em></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Accusations against people must be proven, not just accurately recorded.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Following Woodward and Bernstein, any charge should be confirmed by at least two reliable sources, or by documents, because more than the reporter's credibility is at risk.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Readers increasingly want explanations, so reporters are now asked to interpret the news.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Interpretation is risky because it can lead to guesswork and subjectivity, as different reports of Reagan's visit show.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Contradictory reports of the same speech show that such interpretations are not based on facts.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reporters often use interpretation as an excuse for unsupported speculation, which does not help readers.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The solution is to include more facts, which anchor a story in reality.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Interpreting the news should mean making the extra effort to find more facts, not fewer.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Reporters should translate complex ideas into the language of facts.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Useful vocabulary 词汇记录：</strong> <em>corroboration</em> 佐证, <em>attribution</em> 注明出处, <em>at stake</em> 处于危险中, <em>ready-to-fling mud</em> 现成的“抹黑材料”, <em>take a stab at</em> 试着猜, <em>anchor</em> 使稳固, <em>unfounded</em> 无根据的, <em>nuance</em> 细微差别。</p>
+<h3 id="3-2-combine-points-for-a-summary-of-the-whole-text">3.2 Combine points for a summary of the whole text</h3>
+<ul>
+<li><strong>Proof (paras 1–3):</strong> facts about people must be verified by at least two reliable sources or documents.</li>
+<li><strong>Interpretation (paras 4–7):</strong> reporters are increasingly asked to interpret, but this often becomes subjective speculation.</li>
+<li><strong>Solution (paras 8–10):</strong> interpretation should be based on more facts; journalism is the language of facts.</li>
+</ul>
+<hr />
+<h2 id="task-4-summarizing-a-text">Task 4 Summarizing a text</h2>
+<h3 id="4-1-match-parts-1-4-of-the-student-summary-with-a-">4.1 Match parts 1–4 of the student summary with a–d</h3>
+<p>[1 <em>The section on 'proof'</em>] [2 <em>(Lanson and Stephens, 2008, p.192–3)</em>] [3 <em>states that</em>] [4 <em>newspaper reporters must check their facts with two reliable sources before printing a story.</em>]</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>c</strong> the introduction to the summary</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>b</strong> a reference to the source text</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>d</strong> the reporting verb structure</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>a</strong> the main point of the source text</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-2-write-a-50-word-summary-of-interpretation">4.2 Write a 50-word summary of <em>Interpretation</em></h3>
+<blockquote class="">
+<p>🟣 <strong>Model (≈55 words):</strong> The section on 'interpretation' (Lanson &amp; Stephens, 2008) argues that, although reporters are increasingly expected to explain the news, interpretation can easily turn into subjective speculation, as contradictory reports of the same event demonstrate. The authors maintain that the solution is to support any analysis with additional facts rather than guesswork.</p>
+</blockquote>
+<p class="tip">💡 必须包含 4.1 的四个部分：引入语 + 出处 + 转述动词 + 主要观点；不要写 Reagan 之类的具体例子；同义替换：<em>interpret → explain</em>, <em>guesswork → speculation</em>, <em>more facts → additional facts</em>。</p>
+<h3 id="academic-language-cohesion-1-词汇衔接">Academic language: Cohesion (1) 词汇衔接</h3>
+<ul>
+<li><strong>Repetition of key terms:</strong> <em>report – reporter; news – newspaper – newsmakers; journalism</em></li>
+<li><strong>Synonyms / related words:</strong> <em>proof – corroboration – double-checked – proven – confirmed – confirmation</em></li>
+</ul>
+<hr />
+<h2 id="task-5-identifying-cohesive-words-to-confirm-theme">Task 5 Identifying cohesive words to confirm themes</h2>
+<h3 id="5-1-which-word-has-a-slightly-different-meaning">5.1 Which word has a slightly different meaning?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Odd one out</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 attribute, confirm, corroborate, double-check</td>
+<td><strong>attribute</strong></td>
+<td>其余三个都是“核实、证实”；<em>attribute</em> 是“注明出处/归于某人”。</td>
+</tr>
+<tr>
+<td>2 better, credible, reliable, trustworthy</td>
+<td><strong>better</strong></td>
+<td>其余三个都是“可信的”；<em>better</em> 只是一般比较级。</td>
+</tr>
+<tr>
+<td>3 information, interview, records, sources</td>
+<td><strong>interview</strong></td>
+<td>其余三个是信息本身或信息来源（名词“东西”）；<em>interview</em> 是获取信息的“活动”。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-2-rank-from-most-objective-to-most-subjective">5.2 Rank from most objective to most subjective</h3>
+<ol>
+<li><strong>documented → attributed → unsupported → unfounded</strong></li>
+<li><strong>reality → interpretation → speculation → guesswork</strong></li>
+<li><strong>transcribe → report → interpret → comment</strong></li>
+</ol>
+<p class="tip">💡 <em>transcribe</em>（逐字记录）完全客观；<em>comment</em>（发表评论）最主观。<em>unfounded</em>（毫无根据）比 <em>unsupported</em>（缺乏支持）更负面、更主观。</p>
+<h3 id="5-3-two-categories">5.3 Two categories</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>1 Words related to facts</th>
+<th>2 Activities around facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>facts, information, sources, records, confirmation</td>
+<td>report, corroboration, attribution, double-checked, transcribed, investigation, interview, attributed</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 <em>confirmation</em> 也可归入第 2 类（确认这一行为）。分类讨论时说明理由即可。</p>
+<h3 id="5-4-what-function-do-carefully-properly-proven-con">5.4 What function do <em>carefully, properly, proven, confirmed, reliable</em> have?</h3>
+<p>They <strong>emphasize accuracy and verification</strong>: they describe <em>how</em> facts should be handled and show the authors' stance that careful checking is essential. More examples: <em>corroboration, double-checked, trustworthy, documented, attributed, credible, observable (reality)</em>; and negative contrasts such as <em>unsupported, unfounded, guesswork</em>.</p>
+<hr />
+<h2 id="task-6-extracting-and-noting-down-key-information-">Task 6 Extracting and noting down key information in texts</h2>
+<h3 id="6-1-6-2-6-5-complete-the-table">6.1 / 6.2 / 6.5 Complete the table</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Text 1 <em>Proof / Interpretation</em></th>
+<th>Text 2 <em>The infotainment monster …</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Date of publication</td>
+<td>2008</td>
+<td>2011</td>
+</tr>
+<tr>
+<td>2 Place of publication</td>
+<td>USA: New York (Oxford University Press)</td>
+<td>Australia: Melbourne (Oxford University Press)</td>
+</tr>
+<tr>
+<td>3 Genre</td>
+<td>textbook, professional handbook</td>
+<td>textbook</td>
+</tr>
+<tr>
+<td>4 Audience</td>
+<td>journalism students / trainee reporters</td>
+<td>university students of media and journalism</td>
+</tr>
+<tr>
+<td>5 Purpose</td>
+<td>to present an argument</td>
+<td>to inform / discuss different views on infotainment (present a debate)</td>
+</tr>
+<tr>
+<td>6 Main topic &amp; themes</td>
+<td>reporting, journalism, establishing facts</td>
+<td>infotainment vs traditional news; audiences; reliability of news media</td>
+</tr>
+<tr>
+<td>7 Main point</td>
+<td>Reporting must be based on verified facts; interpretation should mean finding more facts, not speculating.</td>
+<td>Infotainment now attracts large audiences and some argue it informs better than traditional news, but audiences still expect reliable news, and critics say infotainment damages journalism.</td>
+</tr>
+<tr>
+<td>8 Authors' stance</td>
+<td>strongly in favour of fact-based reporting; critical of speculative interpretation</td>
+<td>fairly balanced; presents positive views (Stockwell) and critical views (Bernstein, Rapping), with slight concern for traditional news values</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 Text 1 的出处在 PDF 页面上被裁掉了，但 Task 4.1 和 4B Text 2 给出了：Lanson, J. &amp; Stephens, M. (2008). <em>Writing and Reporting the News</em> (3rd ed.). New York: Oxford University Press.</p>
+<h3 id="6-3-6-4-main-topic-and-two-aspects-of-media-highli">6.3–6.4 Main topic and two aspects of 'Media' (highlighted words)</h3>
+<ul>
+<li><strong>a) Yellow:</strong> <em>infotainment, entertaining, lifestyle shows, reality television, talk shows, amateur footage, tabloid current affairs, YouTube, Facebook, tabloid entertainment style of journalism, celebrity stories</em> → <strong>entertainment-based / new media (infotainment)</strong> 娱乐化、新媒体</li>
+<li><strong>b) Green:</strong> <em>traditional news outlets, news and current affairs programs, journalists, mainstream news coverage, traditional formats (television and radio), news bulletins, news media</em> → <strong>traditional news media / journalism</strong> 传统新闻媒体</li>
+</ul>
+<p><strong>Main topic:</strong> the competition between infotainment and traditional news as sources of information for the public. 娱乐资讯与传统新闻之争。</p>
+<h3 id="6-6-summary-of-text-2-about-60-words">6.6 Summary of Text 2 (about 60 words)</h3>
+<blockquote class="">
+<p>🟣 <strong>Model (≈60 words):</strong> Bainbridge, Goc, and Tynan (2011) discuss the growing role of infotainment as a source of news. They report that some academics, notably Stockwell, consider it more engaging and even more informative than traditional journalism, and that audiences are increasingly turning to it. However, the authors note that the public still expects reliable news, and critics argue that infotainment distorts journalism.</p>
+</blockquote>
+<hr />
+<h2 id="task-7-comparing-and-evaluating-information-in-two">Task 7 Comparing and evaluating information in two texts</h2>
+<h3 id="7-1-similarities-and-differences">7.1 Similarities and differences</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Similarities</th>
+<th>Differences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Content</strong></td>
+<td>Both are about how news is reported and how reliable it is; both value reliable, trustworthy information.</td>
+<td>Text 1 focuses on <strong>how reporters should establish facts</strong>; Text 2 focuses on <strong>audiences moving to infotainment</strong>. Text 1 rejects interpretation without facts; Text 2 reports views that infotainment gives a "deeper reading" of experience.</td>
+</tr>
+<tr>
+<td><strong>Commonalities</strong></td>
+<td>Both mention <strong>Watergate / Carl Bernstein</strong> (Woodward &amp; Bernstein in Text 1; Bernstein quoted in Text 2); both mention <strong>newspapers and television</strong>.</td>
+<td>Text 1 uses US examples (<em>Washington Post</em>, <em>New York Times</em>, Reagan); Text 2 uses Australian examples (Queensland floods, Stockwell) and new media (YouTube, Facebook).</td>
+</tr>
+<tr>
+<td><strong>Stance</strong></td>
+<td>Both show concern for factual, reliable journalism.</td>
+<td>Text 1 is <strong>prescriptive and strongly argued</strong> (<em>should, must</em>); Text 2 is <strong>more balanced</strong>, presenting several viewpoints.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="7-2-evaluate-with-checklist-f">7.2 Evaluate with Checklist F</h3>
+<ol>
+<li><strong>Context &amp; currency:</strong> Text 1 (2008, USA), Text 2 (2011, Australia); both are somewhat dated, especially regarding social media.</li>
+<li><strong>Examples:</strong> Text 1: US newspapers and political events from the 1970s–80s; Text 2: Australian TV and natural disasters (2004, 2010–11), more recent and more varied media.</li>
+<li><strong>Interest / relevance:</strong> Text 1 is very useful for practical reporting principles; Text 2 is more relevant to today's media landscape.</li>
+<li><strong>Clarity:</strong> Text 1 is very clear, with one argument; Text 2 is clear but relies heavily on one source (Stockwell, 2004).</li>
+<li><strong>Difficulty:</strong> Text 1 uses some idioms (<em>ready-to-fling mud, take a stab at</em>) and US cultural references; Text 2 has academic vocabulary (<em>epistemological, acuity</em>).</li>
+<li><strong>Application:</strong> Text 1's principles apply generally to all journalism; Text 2 is more specific to Australia, though the trend is global.</li>
+</ol>
+<hr />
+<h2 id="task-8-independent-research-comparing-sources">Task 8 Independent research: comparing sources</h2>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> 找 4 篇以上本专业文献（教材 + 期刊论文），看 References：通常<strong>期刊论文</strong>引用的多是其他期刊论文和书，很少引用媒体；<strong>教材</strong>更可能引用新闻报道、报告和网站。把你发现的差别记下来，课上汇报。</p>
+</blockquote>
+<hr />
+</section><section class="mod"><h1 id="4b-writing-comparison-essays" class="mod">4B Writing · Comparison essays</h1>
+<h2 id="task-1-analysing-an-essay-question">Task 1 Analysing an essay question</h2>
+<p><strong>Title:</strong> <em>Compare and contrast the presentation of information in two different types of media today, focusing on how effectively the information is communicated.</em></p>
+<h3 id="1-1-match-each-part-with-its-description">1.1 Match each part with its description</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part of the question</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Compare and contrast</em></td>
+<td><strong>instruction</strong> 指令词</td>
+</tr>
+<tr>
+<td><em>the presentation of information in two different types of media today</em></td>
+<td><strong>main topic</strong> 主题</td>
+</tr>
+<tr>
+<td><em>focusing on how effectively the information is communicated</em></td>
+<td><strong>limitation</strong> 限定范围</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-2-add-two-or-more-points-for-each-part">1.2 Add two or more points for each part</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Media types to compare</td>
+<td>radio &amp; television; newspapers &amp; news websites; television &amp; YouTube; Twitter &amp; online newspapers</td>
+</tr>
+<tr>
+<td>Main topic: how is information presented?</td>
+<td>radio &amp; TV: information chosen by the broadcaster; news websites: text + video + links, updated constantly; social media: short posts, user-generated, chosen by algorithms</td>
+</tr>
+<tr>
+<td>Limitation: how effectively is it communicated?</td>
+<td>radio &amp; TV: audiences don't have control over the information; websites: users choose what to read, can share and comment; social media: fast and wide reach but reliability is low</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-3-select-the-most-relevant-notes">1.3 Select the most relevant notes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Note</th>
+<th>Relevant?</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historical overview of changing media</td>
+<td>⚠️ Limited</td>
+<td>题目问 <em>today</em>，历史只能作简短背景。</td>
+</tr>
+<tr>
+<td>Global emergence of individuals contributing to media (blogs)</td>
+<td>✅ Yes</td>
+<td>与信息如何呈现、谁在呈现有关。</td>
+</tr>
+<tr>
+<td>Definition of 'effective communication'</td>
+<td>✅ Yes</td>
+<td>题目的限定焦点，必须界定。</td>
+</tr>
+<tr>
+<td>Analysis of how information is presented</td>
+<td>✅ Yes</td>
+<td>这就是主题本身。</td>
+</tr>
+<tr>
+<td>Selection of media: TV and individually-accessible media</td>
+<td>✅ Yes</td>
+<td>题目要求选两种媒体。</td>
+</tr>
+<tr>
+<td>Speculation on future of media</td>
+<td>❌ No</td>
+<td>题目问 <em>today</em>。</td>
+</tr>
+<tr>
+<td>Major types of information presented</td>
+<td>✅ Yes (briefly)</td>
+<td>有助于限定比较范围。</td>
+</tr>
+<tr>
+<td>Survey of media ownership</td>
+<td>❌ No</td>
+<td>与“传播效果”关系不大。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-4-different-interpretations-of-effective-communi">1.4 Different interpretations of 'effective communication'</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>Explanation / example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>currency</strong> 时效性</td>
+<td>how up-to-date the information is; TV/radio news is constantly updated, newspapers are out of date when you read them</td>
+</tr>
+<tr>
+<td><strong>reach</strong> 覆盖面</td>
+<td>how many people the information reaches; radio reaches remote areas in developing countries</td>
+</tr>
+<tr>
+<td><strong>global / local</strong></td>
+<td>whether the medium serves a worldwide or a local audience; social media is global, local radio serves a community</td>
+</tr>
+<tr>
+<td><strong>reliability</strong> 可靠性</td>
+<td>how accurate and trustworthy the information is; professional news is fact-checked, social media posts are often not</td>
+</tr>
+<tr>
+<td><strong>accessibility</strong> 可及性</td>
+<td>how easy it is to get and understand the information; free websites vs paywalls; needs internet access</td>
+</tr>
+<tr>
+<td><strong>audience interaction</strong> 互动</td>
+<td>whether the audience can respond; social media allows comments and sharing, traditional TV is one-way</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="task-2-writing-a-basic-essay-plan">Task 2 Writing a basic essay plan</h2>
+<h3 id="2-1-model-plan">2.1 Model plan</h3>
+<blockquote class="">
+<p>🟣 <strong>Model plan (Television vs social media; themes: reliability and audience interaction)</strong></p>
+<p><strong>Introduction:</strong> media landscape today; define effective communication (reliable + interactive); thesis.
+<strong>Para 1 – Reliability:</strong> TV news is edited and fact-checked by professionals (e.g. BBC); social media allows anyone to post, so misinformation spreads quickly. Evaluation: TV more reliable, but not free from bias.
+<strong>Para 2 – Audience interaction:</strong> TV is one-way; social media allows comments, sharing, live updates (e.g. Twitter during disasters). Evaluation: social media more engaging and immediate.
+<strong>Conclusion:</strong> each medium communicates effectively in a different way; TV for trust, social media for interaction; the most effective approach combines them (e.g. TV channels using social media).</p>
+</blockquote>
+<p class="tip">💡 一段一个主题 (one topic per paragraph)，每段 = topic sentence + 例子 + 评价。</p>
+<h3 id="2-2-2-3-compare-with-checklist-g-and-redraft">2.2–2.3 Compare with Checklist G and redraft</h3>
+<p class="tip">💡 用 Checklist G 自查：段落顺序是否有逻辑？每段是否有清晰的主题句？内容是否都切题？删掉与 <em>effectiveness</em> 无关的内容（例如媒体所有权）。</p>
+<hr />
+<h2 id="task-3-researching-selecting-relevant-material-in-">Task 3 Researching: selecting relevant material in a source text</h2>
+<h3 id="3-1-notes-on-text-1-youtube-and-facebook">3.1 Notes on Text 1 (<em>YouTube and Facebook</em>)</h3>
+<ul>
+<li><strong>Date and place of publication:</strong> 2011, Melbourne (Oxford University Press); Bainbridge, Goc &amp; Tynan, <em>Media and Journalism</em> (2nd ed.), pp.45–46.</li>
+<li><strong>Context and relevance to the essay:</strong> a media textbook; relevant because it compares the impact of the internet on traditional media (newspapers, TV) and new media (YouTube, Facebook), so it is useful for an essay comparing TV and online media.</li>
+<li><strong>Main point(s):</strong> The internet has changed how we access news; newspaper circulation has fallen, and YouTube and Facebook are now affecting TV viewing. They shift power from producers to users ("user-led future of communications", Bruns).</li>
+</ul>
+<h3 id="3-2-relevant-information-to-cite">3.2 Relevant information to cite</h3>
+<ol>
+<li>Newspaper circulation decline + YouTube/Facebook's impact on TV viewing → para comparing TV and online media (evidence of audience shift).</li>
+<li>Sorensen (2007): millions choose to watch "dubious quality amateur videos" → para on <strong>reliability</strong> (online content quality is low).</li>
+<li>Bruns: "user-led future of communications" / shift in power between producers and users → para on <strong>audience interaction</strong>.</li>
+</ol>
+<h3 id="3-3-three-sentences-with-different-citation-types">3.3 Three sentences with different citation types</h3>
+<blockquote class="">
+<p>🟣 1 (paraphrase, author focus): <strong>Bainbridge, Goc, and Tynan (2011, p.45) report that</strong> the internet has had a dramatic impact on traditional news media, leading to a fall in newspaper sales.</p>
+<p>🟣 2 (quotation, content focus): <strong>It has been argued that</strong> millions of people every day "choose to watch dubious quality amateur videos" instead of television (Sorensen, 2007, as cited in Bainbridge, Goc, &amp; Tynan, 2011).</p>
+<p>🟣 3 (summary): <strong>The impact of</strong> social media <strong>on</strong> television <strong>suggests</strong> a shift in power from producers to users (Bainbridge, Goc, &amp; Tynan, 2011).</p>
+</blockquote>
+<p class="tip">💡 注意 Sorensen 和 Bruns 是二手引用，要写 <em>as cited in</em>（见 5B Task 6）。</p>
+<hr />
+<h2 id="task-4-comparing-and-evaluating-ideas">Task 4 Comparing and evaluating ideas</h2>
+<h3 id="academic-language-comparing-and-evaluating-比较与评价">Academic language: Comparing and evaluating 比较与评价</h3>
+<p>句 1 → 句 2 只换了几个词（<em>most dramatic → most obvious; significant impact → limited impact; recent phenomenon → peripheral influence</em>），评价就完全反过来了。评价强度：<strong>strong</strong> (<em>fails to capture</em>) → <strong>neutral, evidence-based</strong> (<em>it is evident from the ratings</em>) → <strong>tentative</strong> (<em>suggests that … partial and therefore misleading</em>)。</p>
+<h3 id="4-1-compare-media-using-comparative-and-evaluative">4.1 Compare media using comparative and evaluative language</h3>
+<blockquote class="">
+<p>🟣 <strong>Model sentences:</strong>
+- <em>News websites are <strong>far more up-to-date than</strong> printed newspapers, which are <strong>inevitably</strong> out of date by the time they are read.</em>
+- <em>Television <strong>remains considerably more popular than</strong> radio among older audiences, but it is <strong>not as flexible</strong>.</em>
+- <em>Twitter spreads information <strong>much faster than</strong> any traditional medium; however, it is <strong>clearly less reliable</strong>, as posts are rarely checked.</em>
+- <em>YouTube <strong>not only</strong> entertains <strong>but also</strong> informs, although the quality of its content varies <strong>enormously</strong>.</em></p>
+</blockquote>
+<h3 id="4-2-critically-evaluate-text-1-p-062">4.2 Critically evaluate Text 1 (p.062)</h3>
+<ol>
+<li><strong>How effective is the argument?</strong> Fairly effective as a short overview: it is clear and logical, but it is descriptive rather than analytical.</li>
+<li><strong>How convincing is the citation?</strong> Only moderately: it relies on one secondary source (Sorensen, 2007), and Bruns is cited through Sorensen (second-hand).</li>
+<li><strong>How broad is the range of sources?</strong> Narrow: two sources, both from 2007, one of them a journalist rather than an academic.</li>
+<li><strong>Is the cited material explained and evaluated?</strong> Not really; the quotations are reported but not evaluated (e.g. what is "dubious quality"?).</li>
+<li><strong>Missing points:</strong> newspapers' online content is expanding; TV channels also publish on YouTube; no data on actual viewing figures; no mention of reliability problems with user-generated content.</li>
+</ol>
+<h3 id="4-3-evaluate-the-citations-from-task-3-3">4.3 Evaluate the citations from Task 3.3</h3>
+<blockquote class="">
+<p>🟣 <em>Bainbridge, Goc, and Tynan (2011) report that newspaper sales have fallen because of the internet, <strong>but they fail to mention that</strong> these newspapers' online readership is growing.</em></p>
+<p>🟣 <em>Sorensen's (2007) claim that people choose "dubious quality amateur videos" over TV <strong>may be somewhat overstated</strong>, as much YouTube content is now produced professionally.</em></p>
+</blockquote>
+<hr />
+<h2 id="task-5-comparing-specific-points-across-multiple-t">Task 5 Comparing specific points across multiple texts</h2>
+<h3 id="5-1-main-point-of-text-2-facts-lanson-stephens-200">5.1 Main point of Text 2 (<em>Facts</em>, Lanson &amp; Stephens, 2008)</h3>
+<blockquote class="">
+<p>🟣 Reporters should base news on solid facts rather than speculation or opinion, especially now that blogs and talk TV make discussion of the news louder but not clearer.</p>
+</blockquote>
+<h3 id="5-2-complete-the-table">5.2 Complete the table</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Text 1 <em>YouTube and Facebook</em></th>
+<th>Text 2 <em>Facts</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Date</td>
+<td>2011</td>
+<td>2008</td>
+</tr>
+<tr>
+<td>2 Place</td>
+<td>Melbourne, Australia</td>
+<td>New York, USA</td>
+</tr>
+<tr>
+<td>3 Genre</td>
+<td>textbook</td>
+<td>textbook / professional handbook</td>
+</tr>
+<tr>
+<td>4 Audience</td>
+<td>students of media and journalism</td>
+<td>journalism students / trainee reporters</td>
+</tr>
+<tr>
+<td>5 Purpose</td>
+<td>to inform / describe changes in media</td>
+<td>to present an argument / give advice</td>
+</tr>
+<tr>
+<td>6 Main topic &amp; themes</td>
+<td>impact of the internet and social media on traditional media; power shift to users</td>
+<td>the importance of facts in news reporting</td>
+</tr>
+<tr>
+<td>7 Main point</td>
+<td>YouTube and Facebook are now affecting TV, as newspapers were affected before; users have more power.</td>
+<td>Reporters must rely on facts, not opinion or speculation.</td>
+</tr>
+<tr>
+<td>8 Specific media mentioned</td>
+<td>newspapers, television, YouTube, Facebook, Wikipedia, personal computers</td>
+<td>blogs, all-talk TV, (news reporting in general)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-3-evaluative-language-and-stance">5.3 Evaluative language and stance</h3>
+<ul>
+<li><strong>Text 1:</strong> <em>significant impact, most dramatic impact, dubious quality, fundamental shift, user-led future</em> → describes new media as powerful and transformative, but quotes the criticism that their content is of "dubious quality". Stance: mainly neutral/descriptive, reporting others' views.</li>
+<li><strong>Text 2:</strong> <em>should be suspicious, uncomfortable with predictions, evasions and distortions, solid fact, louder (but not that much clearer), facts do matter</em> → strongly negative about blogs and talk TV; strongly positive about traditional fact-based reporting.</li>
+</ul>
+<h3 id="5-4-compare-and-evaluate-the-main-points">5.4 Compare and evaluate the main points</h3>
+<blockquote class="">
+<p>🟣 Both texts recognize that new forms of media (blogs, YouTube, Facebook) have changed how people get news. However, Text 1 describes this change neutrally and even suggests it gives users more power, whereas Text 2 sees it as a threat to clear, fact-based reporting. Text 2's argument is strongly expressed but offers no evidence; Text 1 cites sources but does not evaluate them. Together they suggest a useful essay theme: new media may be more <strong>interactive</strong> but less <strong>reliable</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="task-6-focusing-back-on-the-essay-question">Task 6 Focusing back on the essay question</h2>
+<h3 id="6-1-which-statements-do-you-agree-with">6.1 Which statements do you agree with?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Agree?</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Select exactly two media types</td>
+<td>✅</td>
+<td>题目明确写 <em>two different types of media</em>。</td>
+</tr>
+<tr>
+<td>2 Limit the scope to one part of the world</td>
+<td>⚖️ Possible</td>
+<td>题目没有要求，但这样做能让文章更聚焦，可以接受。</td>
+</tr>
+<tr>
+<td>3 Offer support from a range of sources</td>
+<td>✅</td>
+<td>学术论文必须引用多种来源作支撑。</td>
+</tr>
+<tr>
+<td>4 Your 'voice' should emerge through evaluation</td>
+<td>✅</td>
+<td><em>focusing on how effectively</em> 要求评价，你的观点通过评价体现。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="task-7-structuring-an-essay">Task 7 Structuring an essay</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Evaluation</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong> (describe media 1, media 2, theme 1, theme 2, then compare)</td>
+<td><strong>at the end</strong></td>
+<td>mixed / descriptive (both media-driven and theme-driven, then compares)</td>
+</tr>
+<tr>
+<td><strong>2</strong> (paras 1–2: two media in context of theme 1; paras 3–4: theme 2)</td>
+<td><strong>integrated throughout</strong></td>
+<td><strong>theme-driven</strong></td>
+</tr>
+<tr>
+<td><strong>3</strong> (paras 1–2: two themes in media type 1; paras 3–4: media type 2)</td>
+<td><strong>integrated throughout</strong></td>
+<td><strong>media types-driven</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Most effective: Structure 2.</strong> It compares the two media directly within each theme, so comparison and evaluation happen in every paragraph, which matches <em>compare and contrast … how effectively</em>. Structure 1 is too descriptive and leaves comparison until late; Structure 3 tends to separate the two media, so the comparison is less direct.</p>
+<p class="tip">💡 <em>point-by-point</em>（按主题逐点比较，Structure 2）通常优于 <em>block</em>（按对象分块，Structure 3）。</p>
+<hr />
+<h2 id="task-8-planning-and-writing-a-comparison-essay-1-0">Task 8 Planning and writing a comparison essay (1,000 words)</h2>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> 这是一篇完整的作业，需要你自己写。下面给一个可直接套用的提纲 + 开头段范例。</p>
+</blockquote>
+<p><strong>Plan (Structure 2):</strong> TV vs social media · Themes: <strong>reliability</strong>, <strong>audience interaction</strong></p>
+<blockquote class="">
+<p>🟣 <strong>Model introduction:</strong> In recent years, the way people receive information has changed dramatically, as the internet and social media have begun to challenge traditional broadcasters (Bainbridge, Goc, &amp; Tynan, 2011). Effective communication can be judged in many ways, but two of the most important are the reliability of the information and the extent to which audiences can engage with it. This essay compares television and social media in terms of these two themes. It argues that while television remains the more reliable medium, social media communicates information more interactively, and that the most effective communication today increasingly combines the two.</p>
+<p>🟨 <strong>Topic sentence frames:</strong>
+- Para 1: <em>In terms of reliability, television news is generally considered more trustworthy than social media, since …</em> 🟨 [evidence + citation] 🟨 [evaluation]
+- Para 2: <em>However, social media may be more reliable than is often assumed when …</em> 🟨 [example]
+- Para 3: <em>When it comes to audience interaction, social media clearly outperforms television …</em>
+- Para 4: <em>Nevertheless, television has begun to respond by …</em> 🟨 [example: hashtags, live comments]
+- Conclusion: summarize, evaluate, <em>It remains to be seen whether …</em></p>
+</blockquote>
+<h2 id="task-9-critical-thinking-peer-review-and-feedback">Task 9 Critical thinking: peer review and feedback</h2>
+<p class="tip">💡 交换文章后先找出：对方选的两种媒体、主题、立场；然后用 Checklist H 评价。反馈句型：<em>Your thesis is very clear, but the second paragraph could include more evidence. / I wasn't sure what your stance was on …</em></p>
+</section><section class="mod"><h1 id="4c-listening-poster-presentations" class="mod">4C Listening · Poster presentations</h1>
+<blockquote class="warn">
+<p class="warn">⚠️ Tasks 2–3 需要课堂视频 (Extracts 1–4) 和 p.228 transcript，本 PDF 没有。标了 <strong>⚠️ 推测</strong> 的是根据海报内容推出的参考答案。</p>
+</blockquote>
+<p><strong>Poster:</strong> <em>Transferring Knowledge in Higher Education: From the UK to the World?</em> (Carolina Burquart &amp; Ben Foster)</p>
+<h2 id="task-1-identifying-and-explaining-key-components-i">Task 1 Identifying and explaining key components in a poster</h2>
+<h3 id="1-1-match-poster-sections-1-5-with-items-a-e">1.1 Match poster sections 1–5 with items a–e</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Item</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 What is knowledge transfer?</td>
+<td><strong>b</strong> definition and explanation of key terms</td>
+<td>定义 knowledge transfer，并联系 information transfer &amp; technology transfer。</td>
+</tr>
+<tr>
+<td>2 A knowledge transfer strategy</td>
+<td><strong>c</strong> an illustration of a process</td>
+<td>循环图：funds → investment in research → high-tech companies → competitiveness → economic growth。</td>
+</tr>
+<tr>
+<td>3 Publishing research: open access</td>
+<td><strong>d</strong> citations and references speculating on the future of publishing</td>
+<td>引用 MRC 和 Universities UK 关于开放获取、同行评审、抄袭的观点。</td>
+</tr>
+<tr>
+<td>4 Key issues and challenges</td>
+<td><strong>a</strong> problems associated with the main topic</td>
+<td>成本、经济政治环境、全球竞争。</td>
+</tr>
+<tr>
+<td>5 Analysis and evaluation</td>
+<td><strong>e</strong> citations and references relating to business and universities</td>
+<td>引用科学与创新投资框架和 Ternouth et al. (2010)，谈大学研究与企业创新。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-2-1-3-explain-your-sections-model-for-section-2">1.2–1.3 Explain your sections (model for Section 2)</h3>
+<blockquote class="">
+<p>🟣 <em>Our section shows the knowledge transfer strategy as a cycle. It starts at the top: if more funds are available, there can be direct investment in educational research. Universities then use that research to develop high-tech companies, which increases economic competitiveness. This leads to economic growth, which in turn makes more funds available, so the cycle continues.</em></p>
+</blockquote>
+<p class="tip">💡 解释图表用 <strong>spatial + sequence language</strong>：<em>It starts at the top … then … which leads to … in turn …</em></p>
+<hr />
+<h2 id="task-2-comparing-a-poster-and-a-poster-presentatio">Task 2 Comparing a poster and a poster presentation</h2>
+<h3 id="2-1-2-2-extract-1-what-extra-information-is-includ">2.1–2.2 Extract 1: what extra information is included?</h3>
+<p class="warn">⚠️ 推测：a presentation usually adds <strong>examples</strong> (e.g. a specific UK university spin-off company), <strong>explanation of the diagram step by step</strong>, <strong>background to why the topic was chosen</strong>, and <strong>the presenters' own evaluation</strong> that does not fit on the poster.</p>
+<h3 id="2-3-evaluative-language-used-by-the-presenters">2.3 Evaluative language used by the presenters</h3>
+<p class="warn">⚠️ 需对照 transcript 4.2。常见例子：<em>crucially, the key point here is, a major challenge, this is particularly important, significantly, the main problem is</em>。</p>
+<hr />
+<h2 id="task-3-listening-to-a-question-and-answer-stage">Task 3 Listening to a question and answer stage</h2>
+<h3 id="3-1-meaning-of-the-two-quotations-in-section-5">3.1 Meaning of the two quotations in Section 5</h3>
+<ol>
+<li><strong>Science and Innovation Investment Framework (2004):</strong> Innovation is essential for Britain's future wealth, so Britain must invest more in research and turn that knowledge into innovation in business and public services. 英国必须加大对知识基础的投资，并把知识更有效地转化为商业和公共服务创新。</li>
+<li><strong>Ternouth et al. (2010):</strong> University research adds value by supporting companies' innovation and contributes to the economy, <strong>but</strong> if it becomes too close to the market it could replace (crowd out) companies' own innovation and reduce its value. 大学研究能支持企业创新，但离市场太近反而会“挤出”企业自身的创新。</li>
+</ol>
+<p class="tip">💡 第二条引文是 <strong>平衡的观点</strong>（优点 + <em>But there are dangers</em>），第一条是 <strong>支持</strong> 的观点。</p>
+<h3 id="3-2-extract-3-audience-questions-and-answers">3.2 Extract 3: audience questions and answers</h3>
+<p class="warn">⚠️ 需看视频。可以预测的问题：<em>Who pays for knowledge transfer? How can smaller universities compete globally? Doesn't open access reduce publishers' income?</em></p>
+<h3 id="3-3-how-do-you-see-the-future-of-knowledge-transfe">3.3 'How do you see the future of knowledge transfer and, in particular, publishing in, say, five years?'</h3>
+<blockquote class="">
+<p>🟣 <strong>Possible answer:</strong> I think open access is likely to become the standard model, especially for publicly funded research, so more research findings will be freely available worldwide. However, the challenge will be maintaining quality, so peer review will probably remain essential. We may also see more use of digital tools, such as anti-plagiarism software and online data sharing.</p>
+</blockquote>
+<h3 id="3-4-extract-4-presenter-s-answer">3.4 Extract 4: presenter's answer</h3>
+<p class="warn">⚠️ 推测（需看视频）：the presenter probably predicts <strong>growth of open access publishing</strong> and wider, faster dissemination of research, while stressing that <strong>peer review / quality control</strong> and <strong>plagiarism</strong> remain challenges (both mentioned in Section 3 of the poster).</p>
+<h2 id="task-4-critical-thinking-evaluating-a-poster-prese">Task 4 Critical thinking: evaluating a poster presentation</h2>
+<p class="tip">💡 Checklist I 在 p.211（本 PDF 未附）。可从以下方面评价：结构是否清晰、视觉是否有信息量、引用是否最新、讲解是否超出海报文字、回答问题是否准确。</p>
+<blockquote class="">
+<p>🟣 <strong>Example critical points:</strong>
+- <em>The poster would benefit from more recent citations; the framework quoted dates from 2004.</em>
+- <em>The diagram in Section 2 is clear, but the presentation would benefit from a concrete example of a university spin-off company.</em>
+- <em>The title asks "From the UK to the world?", but the poster says little about countries outside the UK.</em></p>
+</blockquote>
+<hr />
+</section><section class="mod"><h1 id="4d-speaking-presentations-2-poster-presentations" class="mod">4D Speaking · Presentations (2): poster presentations</h1>
+<h2 id="task-1-critical-thinking-assessing-a-topic">Task 1 Critical thinking: assessing a topic</h2>
+<h3 id="1-1-how-could-you-present-three-topics-on-a-poster">1.1 How could you present three topics on a poster?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>How to present it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a description of a process</td>
+<td><strong>flow chart</strong> with arrows and short labels; presenter adds detail orally</td>
+</tr>
+<tr>
+<td>a plan for a redesigned city square</td>
+<td><strong>before/after images</strong> or an annotated map/plan</td>
+</tr>
+<tr>
+<td>a sequence of exercise routines</td>
+<td><strong>numbered photos or drawings</strong> of each position</td>
+</tr>
+<tr>
+<td>a debate for and against a motion</td>
+<td><strong>two columns</strong> (for / against) with key arguments and citations</td>
+</tr>
+<tr>
+<td>a chemical experiment</td>
+<td><strong>diagram of the apparatus</strong>, method as steps, results as a graph</td>
+</tr>
+<tr>
+<td>a case study</td>
+<td>timeline + key data in a table + photo of the context</td>
+</tr>
+<tr>
+<td>a textile design / a prototype engine</td>
+<td>large <strong>photos or the physical object</strong> itself; labelled diagram</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-2-which-topics-are-more-difficult">1.2 Which topics are more difficult?</h3>
+<blockquote class="">
+<p>🟣 <em>A detailed analysis of works of literature would be difficult because it involves a lot of text and close reading; you could summarize the key themes under headings with short quotations. <strong>An argument for a specific approach</strong> is also harder to show visually, since an argument develops step by step; a diagram of claims and evidence might help.</em></p>
+</blockquote>
+<hr />
+<h2 id="task-2-planning-and-researching-a-poster-presentat">Task 2 Planning and researching a poster presentation</h2>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Model plan for topic "managing information" (students):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Topic &amp; aspects</td>
+<td><em>Managing information as a student</em>: (1) information overload, (2) note-taking tools, (3) reference management software, (4) cloud storage &amp; backup, (5) evaluation of sources</td>
+</tr>
+<tr>
+<td>2 Research</td>
+<td>3 sources, e.g. a study on information overload, a library guide to reference managers, a report on students' digital habits. 记录完整参考文献。</td>
+</tr>
+<tr>
+<td>3 Material</td>
+<td>Title + main message: <em>"Organize to learn: managing information in the digital age"</em>; 5 sections; one relevant chart (e.g. % of students using reference software).</td>
+</tr>
+<tr>
+<td>4 Making the poster</td>
+<td>design in PowerPoint/Word, cut text to key points, show to someone outside the group, check citations.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Spoken presentation (2.2):</strong> decide who presents which section; prioritize <em>must-say</em> points (main message, key data) vs optional details; prepare answers to likely questions (<em>Why these tools? Is your data recent?</em>).</p>
+</blockquote>
+<h3 id="academic-language-asking-questions-about-a-poster">Academic language: Asking questions about a poster</h3>
+<ul>
+<li><strong>Spatial expressions:</strong> <em>In the top right-hand corner …, the section at the bottom, the central column, in section 3</em></li>
+<li><strong>Critical questions:</strong> <em>… seems to assume that …, but what about …? / I'm not quite sure why you bring in … – why is this relevant? / The citation in section 3 is not very current – hasn't the field moved on since then?</em></li>
+</ul>
+<h2 id="task-3-viewing-posters-and-preparing-critical-ques">Task 3 Viewing posters and preparing critical questions</h2>
+<blockquote class="">
+<p>🟣 <strong>Three example questions (about the 4C poster):</strong>
+1. <em>In the top left-hand section you define knowledge transfer, but could you explain how it differs from technology transfer?</em>
+2. <em>The diagram in section 2 seems to assume that investment in research always leads to economic growth – what about research that has no commercial application?</em>
+3. <em>The quotation in section 5 is from 2004 – hasn't government policy on innovation changed since then?</em></p>
+</blockquote>
+<h2 id="task-4-giving-a-poster-presentation">Task 4 Giving a poster presentation</h2>
+<p class="tip">💡 回答问题时可用：<em>That's a good question. / As we show in section 2, … / I'm afraid we didn't look at that specifically, but …</em></p>
+<h2 id="task-5-evaluating-a-poster-presentation-event">Task 5 Evaluating a poster presentation event</h2>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Example feedback:</strong>
+- <em>What worked well:</em> We divided the research fairly and our flow chart was clear.
+- <em>Less well:</em> We ran out of time, so the last section was rushed; one citation was not referenced properly.
+- <em>Critical point for another group:</em> Their visuals were attractive but mostly decorative; a graph of real data would make the message stronger.</p>
+</blockquote>
+<hr />
+</section><section class="mod"><h1 id="4e-vocabulary-variety" class="mod">4E Vocabulary · Variety</h1>
+<h2 id="task-1-understanding-how-synonyms-alter-meaning">Task 1 Understanding how synonyms alter meaning</h2>
+<h3 id="1-1-which-synonyms-can-be-used">1.1 Which synonyms can be used?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>Possible</th>
+<th>Best</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 …than they are to ___ <strong>media</strong> such as television</td>
+<td>traditional ✅ conventional ✅ mainstream ✅</td>
+<td><strong>mainstream / traditional</strong></td>
+<td><em>mainstream media</em> 是固定搭配（主流媒体）；<em>traditional media</em> 强调与新媒体相对的“旧”。</td>
+</tr>
+<tr>
+<td>2 …alternatives to ___ <strong>medicine</strong>, such as herbal remedies</td>
+<td>conventional ✅ mainstream ✅ ~~traditional~~</td>
+<td><strong>conventional</strong></td>
+<td><em>traditional medicine</em> 常指草药等传统医学（如中医），恰好与句意相反；<em>conventional medicine</em> = 现代主流西医，反义词就是 <em>alternative</em>。</td>
+</tr>
+<tr>
+<td>3 In the ___ <strong>practice</strong> of arranged marriages</td>
+<td>traditional ✅</td>
+<td><strong>traditional</strong></td>
+<td>强调这是历史悠久的习俗；<em>conventional / mainstream</em> 都不合适。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-2-how-do-these-near-synonyms-differ">1.2 How do these near-synonyms differ?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Similar</th>
+<th>Differences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a</strong> range, choice, diversity</td>
+<td>variety of things</td>
+<td><em>range</em>: a set of different things of the same type (<em>a wide range of courses</em>); <em>choice</em>: the options available to choose from (<em>a choice of</em>); <em>diversity</em>: emphasis on how different the things are, often about people/cultures (uncountable, positive).</td>
+</tr>
+<tr>
+<td><strong>b</strong> disclose, uncover, leak</td>
+<td>making secret information known</td>
+<td><em>disclose</em>: formal, officially reveal (<em>disclose information</em>); <em>uncover</em>: discover something hidden, e.g. by investigation (<em>journalists uncovered fraud</em>); <em>leak</em>: give secret information to the media, usually unofficially/without permission.</td>
+</tr>
+<tr>
+<td><strong>c</strong> analyst, critic, commentator</td>
+<td>people who give opinions/interpretations</td>
+<td><em>analyst</em>: expert who examines data or situations, e.g. financial/political analyst; <em>critic</em>: judges quality (film critic) or opposes something (<em>critics of the policy</em>); <em>commentator</em>: discusses events in the media, e.g. sports/political commentator.</td>
+</tr>
+<tr>
+<td><strong>d</strong> information, data, statistics</td>
+<td>facts</td>
+<td><em>information</em>: general, uncountable; <em>data</em>: raw facts/numbers collected for analysis (treated as plural or uncountable); <em>statistics</em>: numerical data that have been collected and analysed.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-3-one-sentence-with-each-word-model-set-b">1.3 One sentence with each word (model, set b)</h3>
+<blockquote class="">
+<p>🟣 <em>The company was forced to <strong>disclose</strong> its financial losses to shareholders.</em>
+🟣 <em>An investigation by two journalists <strong>uncovered</strong> evidence of corruption.</em>
+🟣 <em>Details of the report were <strong>leaked</strong> to the press before its official publication.</em></p>
+</blockquote>
+<hr />
+<h2 id="task-2-using-antonyms-to-avoid-negatives">Task 2 Using antonyms to avoid negatives</h2>
+<h3 id="2-1-2-2-antonyms-and-rewritten-sentences">2.1–2.2 Antonyms and rewritten sentences</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Original</th>
+<th>Antonym</th>
+<th>Rewritten sentence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>not at all <strong>precise</strong></td>
+<td>imprecise / vague / inaccurate</td>
+<td><em>Much of the so-called evidence put forward in the news media is highly <strong>imprecise</strong>.</em></td>
+</tr>
+<tr>
+<td>2</td>
+<td>not the <strong>diverse</strong> range</td>
+<td>limited / narrow</td>
+<td><em>In the past, there was only a <strong>limited / narrow</strong> range of news media compared with today.</em></td>
+</tr>
+<tr>
+<td>3</td>
+<td>fears that are not <strong>rational</strong></td>
+<td>irrational</td>
+<td><em>Media scare stories play on people's <strong>irrational</strong> fears.</em></td>
+</tr>
+<tr>
+<td>4</td>
+<td>do not have an <strong>innovative</strong> approach</td>
+<td>conservative / traditional / outdated</td>
+<td><em>News organizations with a <strong>conservative / outdated</strong> approach to new technologies will <strong>fail / disappear</strong>.</em></td>
+</tr>
+<tr>
+<td>5</td>
+<td>not <strong>relaxed</strong> and not <strong>eager</strong></td>
+<td>tense / uneasy; reluctant</td>
+<td><em>In the interview, he was clearly <strong>tense</strong> and <strong>reluctant</strong> to answer many of the questions.</em></td>
+</tr>
+<tr>
+<td>6</td>
+<td>condemn as not <strong>reliable</strong></td>
+<td>unreliable</td>
+<td><em>Many academics are wary of crowd-sourced information, which they condemn as <strong>unreliable</strong>.</em></td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 句 4 有两个否定（<em>do not have … will not survive</em>），两处都可以换：<em>will not survive → will fail / will die out</em>。用反义词比 <em>not</em> 更简洁、更学术。</p></section>
+<p class="foot">EAP C1 · Oxford EAP coursebook practice notes</p>
+</main>
+<button class="totop" type="button" aria-label="Back to top" onclick="scrollTo({top:0})">↑</button>
+<script>
+(function(){var r=document.documentElement,k='eap-theme';try{var s=localStorage.getItem(k);if(s)r.setAttribute('data-theme',s);}catch(e){}
+document.getElementById('theme').onclick=function(){var d=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+var n=d==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem(k,n);}catch(e){}};})();
+</script>
+</body>
+</html>
