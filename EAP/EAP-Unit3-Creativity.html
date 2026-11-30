@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>EAP C1 Unit 3 Creativity · 答案与中文解析</title>
+<style>
+:root{--bg:#f6f3ff;--panel:#fff;--text:#2d264b;--muted:#736b8e;--accent:#6d56d6;--accent-soft:#ede9fe;
+--border:#e4dcff;--th:#f3efff;--model-bg:#f5f3ff;--model-bd:#8b5cf6;--tip-bg:#ecfdf3;--tip-bd:#22c55e;
+--you-bg:#fffbea;--you-bd:#eab308;--warn-bg:#fff4e6;--warn-bd:#f97316;--code:#f1edff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c1b;--panel:#1a152e;--text:#ece9ff;--muted:#a59fc8;
+--accent:#a78bfa;--accent-soft:#2a2150;--border:#2f2754;--th:#231c40;--model-bg:#211a3d;--model-bd:#a78bfa;--tip-bg:#10261b;
+--tip-bd:#22c55e;--you-bg:#2a2410;--you-bd:#eab308;--warn-bg:#2b1a0c;--warn-bd:#fb923c;--code:#2a2150}}
+:root[data-theme="dark"]{--bg:#0f0c1b;--panel:#1a152e;--text:#ece9ff;--muted:#a59fc8;--accent:#a78bfa;--accent-soft:#2a2150;
+--border:#2f2754;--th:#231c40;--model-bg:#211a3d;--model-bd:#a78bfa;--tip-bg:#10261b;--tip-bd:#22c55e;--you-bg:#2a2410;
+--you-bd:#eab308;--warn-bg:#2b1a0c;--warn-bd:#fb923c;--code:#2a2150}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",Roboto,Arial,sans-serif}
+header.top{background:linear-gradient(120deg,#6366f1,#8b5cf6 55%,#c084fc);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 16px 26px}
+header.top .in{max-width:900px;margin:0 auto}header.top h1{margin:0 0 4px;font-size:1.7rem;line-height:1.25}
+header.top p{margin:0;opacity:.9;font-size:.95rem}header.top a{color:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.bar a,.bar button{font:inherit;font-size:.85rem;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+border-radius:999px;padding:5px 12px;text-decoration:none;cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:16px 16px 60px}
+nav.toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:6px 14px;margin:8px 0 20px}
+nav.toc summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--accent)}
+nav.toc ul{margin:4px 0 10px;padding-left:18px}nav.toc li{margin:2px 0}nav.toc a{color:var(--text);text-decoration:none}
+nav.toc li.h1>a{font-weight:700}nav.toc a:hover{color:var(--accent)}
+section.mod{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:4px 18px 14px;margin:0 0 22px;overflow:hidden}
+h1.mod{margin:14px 0 8px;font-size:1.45rem;color:var(--accent);border-bottom:2px solid var(--accent-soft);padding-bottom:6px}
+h2{font-size:1.2rem;margin:26px 0 8px;padding:6px 12px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px}
+h3{font-size:1.04rem;margin:20px 0 6px}h4{margin:14px 0 4px}
+hr{border:none;border-top:1px dashed var(--border);margin:22px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:420px}
+th,td{border:1px solid var(--border);padding:6px 9px;vertical-align:top;text-align:left}th{background:var(--th)}
+blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--model-bd);background:var(--model-bg);border-radius:8px}
+blockquote.you{border:2px dashed var(--you-bd);background:var(--you-bg)}
+blockquote.warn,p.warn{border-left:4px solid var(--warn-bd);background:var(--warn-bg)}
+p.tip,ul.tip{background:var(--tip-bg);border-left:4px solid var(--tip-bd);padding:8px 12px;border-radius:8px}
+p.warn{padding:8px 12px;border-radius:8px}
+blockquote p{margin:6px 0}code{background:var(--code);padding:1px 5px;border-radius:4px}
+a{color:var(--accent)}.foot{color:var(--muted);font-size:.85rem;text-align:center;margin-top:30px}
+.totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;
+border:none;background:var(--accent);color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+@media (max-width:600px){header.top h1{font-size:1.35rem}section.mod{padding:2px 12px 10px}h2{font-size:1.08rem}}
+@media print{.bar,.totop,nav.toc{display:none}body{background:#fff}section.mod{border:none;padding:0}
+header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2,blockquote,p.tip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<h1>📘 EAP C1 Unit 3 Creativity</h1>
+<p>Summarizing texts · 3A–3E 题目 + 答案 + 中文解析</p>
+<div class="bar"><a href="../index.html">🏠 Study Storage</a><button id="theme" type="button">🌓 深色/浅色</button></div>
+</div></header>
+<main>
+<nav class="toc"><details open><summary>📑 目录 Contents</summary><ul><li class="h1"><a href="#3a-reading-journal-articles-1">3A Reading · Journal articles (1)</a><ul><li><a href="#task-1-understanding-academic-journal-articles">Task 1 Understanding academic journal articles</a></li><li><a href="#task-2-navigating-journal-articles">Task 2 Navigating journal articles</a></li><li><a href="#task-3-identifying-general-features-of-abstracts">Task 3 Identifying general features of abstracts</a></li><li><a href="#task-4-describing-aims">Task 4 Describing aims</a></li><li><a href="#task-5-identifying-the-features-and-structure-of-a">Task 5 Identifying the features and structure of abstracts</a></li><li><a href="#task-6-using-abstracts-for-writing-and-research">Task 6 Using abstracts for writing and research</a></li><li><a href="#task-7-independent-research-exploring-journal-abst">Task 7 Independent research: exploring journal abstracts</a></li></ul></li><li class="h1"><a href="#3b-writing-essay-conclusions">3B Writing · Essay conclusions</a><ul><li><a href="#task-1-identifying-features-of-a-conclusion">Task 1 Identifying features of a conclusion</a></li><li><a href="#task-2-using-minimizing-language">Task 2 Using minimizing language</a></li><li><a href="#task-3-ensuring-coherence-throughout-an-essay">Task 3 Ensuring coherence throughout an essay</a></li><li><a href="#task-4-understanding-coherence-and-cohesion">Task 4 Understanding coherence and cohesion</a></li><li><a href="#task-5-writing-a-coherent-conclusion">Task 5 Writing a coherent conclusion</a></li><li><a href="#task-6-critical-thinking-evaluating-a-conclusion">Task 6 Critical thinking: evaluating a conclusion</a></li></ul></li><li class="h1"><a href="#3c-listening-lectures-3">3C Listening · Lectures (3)</a><ul><li><a href="#task-1-preparing-for-a-lecture">Task 1 Preparing for a lecture</a></li><li><a href="#task-2-establishing-key-themes-in-an-introduction">Task 2 Establishing key themes in an introduction</a></li><li><a href="#task-3-inferring-the-meaning-of-unknown-vocabulary">Task 3 Inferring the meaning of unknown vocabulary</a></li><li><a href="#task-4-note-taking-2-using-different-techniques">Task 4 Note-taking (2): using different techniques</a></li><li><a href="#task-5-critical-thinking-developing-your-stance">Task 5 Critical thinking: developing your stance</a></li></ul></li><li class="h1"><a href="#3d-speaking-seminars-2">3D Speaking · Seminars (2)</a><ul><li><a href="#task-1-reading-in-preparation-for-a-seminar-discus">Task 1 Reading in preparation for a seminar discussion</a></li><li><a href="#task-2-summarizing-ideas-from-written-sources">Task 2 Summarizing ideas from written sources</a></li><li><a href="#task-3-participating-in-a-seminar-discussion">Task 3 Participating in a seminar discussion</a></li><li><a href="#task-4-critical-thinking-evaluating-performance">Task 4 Critical thinking: evaluating performance</a></li></ul></li><li class="h1"><a href="#3e-vocabulary-identifying-senses">3E Vocabulary · Identifying senses</a><ul><li><a href="#task-1-identifying-general-and-specialized-senses">Task 1 Identifying general and specialized senses</a></li><li><a href="#task-2-understanding-grammatical-differences-in-us">Task 2 Understanding grammatical differences in usage</a></li></ul></li></ul></details></nav>
+<p class="tip">💡 图例：<b>紫色框</b> = 范文/参考答案；<b>黄色虚线框 🟨</b> = 需要换成你自己的内容；<b>绿色</b> = 中文解析与技巧；<b>橙色 ⚠️</b> = 依赖音频/视频或书中未附页面，属于推测，请上课核对。</p>
+<section class="mod"><h1 id="3a-reading-journal-articles-1" class="mod">3A Reading · Journal articles (1)</h1>
+<blockquote class="">
+<p><strong>本模块要点：</strong> 认识期刊论文 (journal article) 的结构，学会用摘要 (abstract) 快速判断一篇文章值不值得读。
+🟨 <strong>[PERSONALISE]</strong> = 需要换成你自己的专业/经历；🟣 引用块 = 范文；💡 = 中文解析与技巧。</p>
+</blockquote>
+<h2 id="task-1-understanding-academic-journal-articles">Task 1 Understanding academic journal articles</h2>
+<h3 id="1-1-what-is-your-experience-of-journal-articles">1.1 What is your experience of journal articles?</h3>
+<ol>
+<li>Have you read journal articles in your subject area (in English / your own language)?</li>
+<li>If so, did you search for the articles yourself, or were they suggested to you (by a tutor, on a reading list)?</li>
+<li>Did you read the journal online or in print in a library?</li>
+</ol>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Model answer:</strong> Yes, I've read a few journal articles in 🟨 <em>[my subject]</em>, mostly in Chinese during my undergraduate studies and a couple in English. Most of them were on my tutor's reading list, but for my final-year project I also searched for articles myself using CNKI and Google Scholar. I always read them online as PDFs; I've hardly ever used printed journals in the library.</p>
+</blockquote>
+<p class="tip">💡 这是个人经历题，没有标准答案。口语里可用 <em>mostly / a couple of / hardly ever</em> 这类词把经历说得更具体。</p>
+<h3 id="1-2-how-far-do-you-agree-with-statements-a-j-artic">1.2 How far do you agree with statements a–j? Articles in academic journals …</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Statement</th>
+<th>Suggested answer</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>are about more specific areas than textbooks</td>
+<td>✅ Agree</td>
+<td>论文聚焦一个很窄的研究问题；教材覆盖整个领域。</td>
+</tr>
+<tr>
+<td>b</td>
+<td>are more formal in style than other academic genres</td>
+<td>⚖️ Partly</td>
+<td>一般很正式，但不一定比教材或学位论文更正式；不同学科差别大。</td>
+</tr>
+<tr>
+<td>c</td>
+<td>report on primary research</td>
+<td>⚖️ Usually</td>
+<td>多数是一手研究 (primary)；但也有综述 (review article) 和讨论型文章。</td>
+</tr>
+<tr>
+<td>d</td>
+<td>are peer-reviewed</td>
+<td>✅ Agree</td>
+<td>正规学术期刊都经过同行评审，这是它可信的主要原因。</td>
+</tr>
+<tr>
+<td>e</td>
+<td>can be written by one person or a team</td>
+<td>✅ Agree</td>
+<td>例：Text 1 只有一位作者，Text 2 有三位。</td>
+</tr>
+<tr>
+<td>f</td>
+<td>are often more up-to-date than books</td>
+<td>✅ Agree</td>
+<td>出版周期短，书往往要好几年。</td>
+</tr>
+<tr>
+<td>g</td>
+<td>are available online</td>
+<td>✅ Mostly</td>
+<td>绝大多数有电子版，但很多需要通过图书馆订阅才能看全文。</td>
+</tr>
+<tr>
+<td>h</td>
+<td>are between 4,000 and 7,000 words</td>
+<td>❌ Not always</td>
+<td>长度随学科和期刊而变，短讯可能 2,000 词，人文类可能 10,000 词以上。</td>
+</tr>
+<tr>
+<td>i</td>
+<td>start with an abstract</td>
+<td>✅ Usually</td>
+<td>几乎所有论文都有摘要，部分人文期刊例外。</td>
+</tr>
+<tr>
+<td>j</td>
+<td>follow a fixed format</td>
+<td>⚖️ Partly</td>
+<td>实证类常用 IMRaD (Introduction–Method–Results–Discussion)，但并非所有学科都固定。</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 题目问的是 <em>how far do you agree</em>，所以答案可以是 <em>partly / usually</em>。讨论时多用 <strong>hedging</strong>：<em>This is generally true, but … / It depends on the discipline.</em></p>
+<hr />
+<h2 id="task-2-navigating-journal-articles">Task 2 Navigating journal articles</h2>
+<h3 id="2-1-which-section-s-of-each-article-would-you-look">2.1 Which section(s) of each article would you look in for a–i?</h3>
+<p>Article 1 <em>Making humour work</em> · Article 2 <em>The territorial dynamics of innovation in China and India</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Information</th>
+<th>Article 1</th>
+<th>Article 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>a summary of the contents</td>
+<td>1 Abstract</td>
+<td>1 Abstract</td>
+</tr>
+<tr>
+<td>b</td>
+<td>a thesis statement / statement of aims</td>
+<td>2 Introduction (also 1)</td>
+<td>2 Introduction (also 1)</td>
+</tr>
+<tr>
+<td>c</td>
+<td>background information on the topic</td>
+<td>2 Introduction, 3 Humour and workplace relationships</td>
+<td>2 Introduction, 3 Geographies of innovation in China and India</td>
+</tr>
+<tr>
+<td>d</td>
+<td>a literature review</td>
+<td>3 Humour and workplace relationships, 4 Humour and creativity</td>
+<td>2 Introduction / 3 Geographies of innovation</td>
+</tr>
+<tr>
+<td>e</td>
+<td>a description of the research</td>
+<td>5 Database and methodology</td>
+<td>4 Model and data</td>
+</tr>
+<tr>
+<td>f</td>
+<td>details of the results</td>
+<td>5 Database and methodology (analysis) / 6 Conclusion</td>
+<td>5 Results of the empirical analysis</td>
+</tr>
+<tr>
+<td>g</td>
+<td>a discussion of the results</td>
+<td>6 Conclusion</td>
+<td>5 Results … / 6 Conclusion</td>
+</tr>
+<tr>
+<td>h</td>
+<td>the wider implications</td>
+<td>6 Conclusion</td>
+<td>6 Conclusion: the territorial innovation processes of India and China</td>
+</tr>
+<tr>
+<td>i</td>
+<td>full details of references</td>
+<td>9 References</td>
+<td>11 References</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 Article 1 没有单独的 Results 部分，所以研究结果很可能放在 <em>Database and methodology</em> 与 <em>Conclusion</em> 里。这类“从标题推测内容”的题允许合理推测，讨论时说 <em>probably / I'd expect …</em> 即可。⚠️ 部分为推测：没有看到原文全文。</p>
+<h3 id="2-2-which-section-s-would-you-read-if-you-wanted-t">2.2 Which section(s) would you read if you wanted to …</h3>
+<ol>
+<li><strong>decide quickly whether the article is relevant</strong> → the <strong>Abstract</strong> (and perhaps the Conclusion). 摘要是“筛选工具”。</li>
+<li><strong>find out what the research discovered</strong> → <strong>Results</strong> (Article 2 section 5) and the <strong>Conclusion</strong>; the Abstract gives a short version.</li>
+<li><strong>use the article as a starting point to learn more</strong> → the <strong>References</strong> list, and the <strong>literature review</strong> in the Introduction / background sections. 顺着参考文献“滚雪球”找更多资料。</li>
+</ol>
+<h3 id="2-3-match-extracts-a-d-with-article-sections">2.3 Match extracts A–D with article sections</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Extract</th>
+<th>Section</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A "The authors would like to thank … for their excellent research assistance …"</td>
+<td><strong>Acknowledgements</strong> 致谢</td>
+<td>感谢个人（助手、编辑、匿名审稿人）。</td>
+</tr>
+<tr>
+<td>B "For India data are available for 18 States and 3 Union Territories …"</td>
+<td><strong>Footnotes</strong> 脚注</td>
+<td>对正文中数据的补充说明。</td>
+</tr>
+<tr>
+<td>C "Table A1 Definitions of variables for China"</td>
+<td><strong>Appendix</strong> 附录</td>
+<td>表格编号 A1 = Appendix 1。</td>
+</tr>
+<tr>
+<td>D "Financial support by ESPON … European Research Council … Leverhulme Trust … is gratefully acknowledged."</td>
+<td><strong>Funding</strong> 资助</td>
+<td>列的是资助机构和项目编号。</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 A 与 D 都有“感谢”，区别是：<strong>Acknowledgements 谢人，Funding 谢钱（机构/基金）</strong>。</p>
+<hr />
+<h2 id="task-3-identifying-general-features-of-abstracts">Task 3 Identifying general features of abstracts</h2>
+<h3 id="3-1-make-notes-on-the-two-abstracts">3.1 Make notes on the two abstracts</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Text 1</th>
+<th>Text 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Journal</td>
+<td><em>Applied Linguistics</em> 28 (4), 2007</td>
+<td><em>Journal of Economic Geography</em> 12 (5), 2012</td>
+</tr>
+<tr>
+<td>Discipline</td>
+<td>Applied linguistics / sociolinguistics (workplace communication)</td>
+<td>Economic geography / regional economics</td>
+</tr>
+<tr>
+<td>Authorship</td>
+<td>Single author (Holmes)</td>
+<td>Team of three (Crescenzi, Rodríguez-Pose &amp; Storper)</td>
+</tr>
+<tr>
+<td>Estimated length</td>
+<td>about 160–170 words</td>
+<td>about 130–140 words</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 估算字数的方法：数一行大约多少词（约 15–16 词），乘以行数（Text 1 约 11 行，Text 2 约 9 行）。答案在这个范围内都算对。</p>
+<h3 id="3-2-write-a-short-definition-of-an-abstract">3.2 Write a short definition of an abstract</h3>
+<blockquote class="">
+<p>🟣 <strong>Model answer:</strong> An abstract is a short summary (usually 150–250 words) placed at the start of a journal article. It outlines the background, aims, method, main findings and implications of the research. Researchers use it to decide quickly whether an article is relevant to their own research question, so they can choose which articles are worth reading in full.</p>
+</blockquote>
+<p class="tip">💡 定义的结构：<strong>what it is</strong>（是什么）+ <strong>what it contains</strong>（包含什么）+ <strong>how you can use it</strong>（怎么用）。题目要求两部分都写。</p>
+<hr />
+<h2 id="task-4-describing-aims">Task 4 Describing aims</h2>
+<h3 id="academic-language-describing-and-summarizing-aims-">Academic language: Describing and summarizing aims 描述研究目的</h3>
+<ul>
+<li>直接提作者：<em>In this paper, I explore … / We focus on …</em></li>
+<li>以文本/研究为主语（非人称）：<em>This paper analyses … / The aim of this essay is to … / The findings indicate … / It is suggested that …</em></li>
+<li>常用动词：address, analyse, argue, consider, describe, discuss, examine, explore, focus on, investigate, look at, report, show, study</li>
+</ul>
+<h3 id="4-1-which-style-is-used-in-each-text">4.1 Which style is used in each text?</h3>
+<ul>
+<li><strong>Text 1</strong> → <strong>b</strong> reference to the text: "<em>this paper analyses …</em>", "<em>The analysis provides evidence …</em>", "<em>The analysis suggests …</em>". (One "<em>our data set</em>" appears, but the main style is impersonal.)</li>
+<li><strong>Text 2</strong> → <strong>both</strong>: <strong>b</strong> "<em>This article analyses the geography of innovation …</em>" and then <strong>a</strong> "<em>we show that …</em>".</li>
+</ul>
+<p class="tip">💡 Text 2 是团队作者，用 <em>we</em> 很自然；理科与经济学论文常见 <em>we</em>，人文社科更常用 <em>this paper</em>。</p>
+<h3 id="4-2-complete-the-statements-of-aims-using-six-diff">4.2 Complete the statements of aims using six different constructions</h3>
+<ol>
+<li><strong>This paper examines</strong> the role of universities in industrial innovation systems.</li>
+<li><strong>In this article, we investigate</strong> possible spillover effects of the UK minimum wage.</li>
+<li><strong>The aim of this paper is to discuss</strong> the findings of a case study of a European health promotion project.</li>
+<li><strong>We (will) study</strong> how internal and external factors affect biological systems.</li>
+<li>This article is not intended to be an exhaustive review; <strong>instead, we focus on</strong> some new developments and techniques.</li>
+<li><strong>It is suggested that</strong> the decision-making processes change across the lifespan.</li>
+</ol>
+<p class="tip">💡 要求 <strong>six different constructions</strong>，所以每句换一种结构：<em>This paper + verb / In this article, we … / The aim … is to … / we focus on / It is suggested that …</em>。第 5 句前半是 “本文不是全面综述”，后面要用对比转折 <em>instead / rather</em>。第 6 句后接 <em>that</em>-从句，只有 <em>suggest</em> 能直接接，所以用非人称的 <em>It is suggested that</em>（或 <em>We suggest that</em>）。</p>
+<hr />
+<blockquote class="">
+<p>📎 Tasks 5–6 below are the same answers as the earlier homework file <em>3A-Tasks-5-6-answers</em>.</p>
+</blockquote>
+<h2 id="task-5-identifying-the-features-and-structure-of-a">Task 5 Identifying the features and structure of abstracts</h2>
+<h3 id="5-1-find-phrases-sentences-that-refer-to-each-feat">5.1 Find phrases / sentences that refer to each feature</h3>
+<h4 id="text-1-holmes-humour-at-work">Text 1 (Holmes: humour at work)</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Phrase / sentence from the abstract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Background to the topic</strong> 背景</td>
+<td>"There is a long research tradition associating humour with creativity, although relatively little research which focuses on the use of humour among professionals in particular workplaces."</td>
+</tr>
+<tr>
+<td><strong>Aims of the text</strong> 研究目的</td>
+<td>"Addressing this gap, this paper analyses … in order to examine claims about the beneficial effects of workplace humour, including claims that humour is associated with creativity at work."</td>
+</tr>
+<tr>
+<td><strong>Research and methodology</strong> 研究方法</td>
+<td>"…analyses ordinary everyday workplace interaction in a range of New Zealand white collar organizations…" (also "our data set")</td>
+</tr>
+<tr>
+<td><strong>Findings / results</strong> 研究结果</td>
+<td>"The analysis provides evidence that humour not only contributes to the construction of effective workplace relationships (the creative use of relational humour), but may also stimulate intellectual activity … (the use of humour to foster workplace creativity). The analysis suggests that the first category is pervasive … whilst humour associated with workplace creativity is less frequent and tends to characterize some communities of practice more than others."</td>
+</tr>
+<tr>
+<td><strong>Implications and conclusions</strong> 结论与启示</td>
+<td>"Interestingly, the effective use of workplace humour to generate new ideas and stimulate intellectual progress is strongly associated with what has been labelled 'transformational' leadership."</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 Notes:
+- The background sentence also shows the <strong>research gap</strong> ("although relatively little research…"). "Addressing this gap" links the gap directly to the aim. This "gap → aim" move is very common in abstracts. 先指出研究空白，再说明本文要填补它。
+- Aim and method are in <strong>the same sentence</strong>: the method is the verb phrase "analyses ordinary everyday workplace interaction", and the aim is the purpose clause "in order to examine claims…".</p>
+<h4 id="text-2-crescenzi-et-al-innovation-in-china-and-ind">Text 2 (Crescenzi et al.: innovation in China and India)</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Phrase / sentence from the abstract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Background to the topic</strong></td>
+<td>No separate background sentence. The abstract goes straight to the aim. (The title and the words "increasingly strong polarization" hint at the context, but there is no "previous research says…" sentence.) 本摘要没有单独的背景句，开门见山直接讲目的。</td>
+</tr>
+<tr>
+<td><strong>Aims of the text</strong></td>
+<td>"This article analyses the geography of innovation in China and India."</td>
+</tr>
+<tr>
+<td><strong>Research and methodology</strong></td>
+<td>"Using a tailor-made panel database for regions in these two countries…"</td>
+</tr>
+<tr>
+<td><strong>Findings / results</strong></td>
+<td>"…we show that both countries exhibit increasingly strong polarization of innovative capacity in a limited number of urban areas. But the factors behind this polarization … are quite different. In China, the concentration of innovation is fundamentally driven by agglomeration forces, linked to population, industrial specialization and infrastructure endowment. Innovative areas in China, rather than generate knowledge spillovers, seem to produce strong backwash effects. In India, by contrast, innovation is much more dependent on a combination of good local socioeconomic structures and investment in science and technology."</td>
+</tr>
+<tr>
+<td><strong>Implications and conclusions</strong></td>
+<td>Not stated as a separate sentence. The closing sentence, "Indian innovation hubs also generate positive knowledge spillovers to other regions," works as the conclusion of the contrast: India's pattern benefits surrounding regions, China's does not. Policy implications are <strong>implied</strong>, not spelled out. 启示是隐含的，需要读者自己推断。</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 Notes:
+- "<em>panel database</em>" = data on the same units (here, regions) collected over several years. 面板数据。
+- "<em>rather than</em> … <em>seem to</em>" and "<em>by contrast</em>" are the signposts that organise the findings as a <strong>comparison</strong> China vs. India. 注意这些对比的信号词。</p>
+<hr />
+<h3 id="5-2-how-are-the-two-abstracts-similar-and-how-do-t">5.2 How are the two abstracts similar, and how do they differ?</h3>
+<p><em>(Not set as homework; this is a pair-work task, but here are the answers.)</em></p>
+<p><strong>Similarities 相同点</strong>
+- Both are one paragraph of similar length (about 150 to 170 words) and report empirical research.
+- Both follow the core order <strong>aim → method → findings</strong>, and the findings are the longest part.
+- Both state the aim impersonally with the same verb: "this paper analyses" / "This article analyses".
+- Both organise the findings around two contrasting categories (relational vs. creative humour; China vs. India).</p>
+<p><strong>Differences 不同点</strong>
+- <strong>Background:</strong> Text 1 opens with background and a research gap; Text 2 starts directly with the aim.
+- <strong>Implications:</strong> explicit in Text 1 ("Interestingly… transformational leadership"); only implied in Text 2.
+- <strong>Writer reference:</strong> Text 1 (single author) uses "this paper / the analysis"; Text 2 (a team) also uses "we show".
+- <strong>Method:</strong> Text 1 is qualitative (real workplace conversations); Text 2 is quantitative (a panel database). 定性 vs 定量
+- <strong>Hedging:</strong> Text 1 is more cautious ("may also, suggests, tends to"); Text 2 is more assertive ("we show, fundamentally driven").</p>
+<p><strong>Model answer:</strong> Both abstracts follow the same basic structure: they state the aim, briefly describe the method, and then spend most of the space on the findings. They also both use an impersonal structure, "this paper / article analyses", to introduce the aim. However, Text 1 is more complete, because it starts with background and a research gap and ends with a clear implication about leadership. Text 2 is more direct: it begins with the aim and doesn't include background or explicit implications. Another difference is the type of research. Text 1 is qualitative, while Text 2 is quantitative. Text 1 also uses more hedging language, such as "may" and "tends to".</p>
+<hr />
+<h3 id="5-3-which-article-would-you-find-most-interesting-">5.3 Which article would you find most interesting to read? (model answer)</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> Choose the article that fits <strong>your</strong> subject and swap in your own reasons. Two versions are below; pick one and adapt it.</p>
+</blockquote>
+<p><strong>Version A, for Text 1</strong></p>
+<blockquote class="you">
+<p>I'd find the article about humour at work more interesting to read. 🟨 <em>[I'm studying business management / linguistics / psychology]</em>, and I'm interested in how everyday communication affects the way teams perform. What I find most interesting is the claim that humour can actually stimulate new ideas, not just make people get along better. I'd also like to know why this kind of humour is linked to "transformational" leadership, because that could be useful 🟨 <em>[if I become a manager / for my essay on leadership]</em>. One limitation is that the data come only from New Zealand white-collar organizations, so I'd want to check whether the findings apply in other cultures, 🟨 <em>[for example, in Chinese workplaces]</em>.</p>
+</blockquote>
+<p><strong>Version B, for Text 2</strong></p>
+<blockquote class="you">
+<p>I think I'd find the article about China and India more interesting. 🟨 <em>[I'm studying economics / urban planning / international business]</em>, and I'd like to understand why two large emerging economies have such different patterns of innovation. It's surprising that innovation in China seems to create "backwash effects", drawing resources away from surrounding regions, while in India innovation hubs spread benefits to other regions. As 🟨 <em>[someone from China]</em>, I'd be interested to see which provinces the authors identify as innovation centres and whether the findings are still true today, since the article was published in 2012.</p>
+</blockquote>
+<p class="tip">💡 Useful language for giving reasons 表达理由的常用句型:
+- <em>What I find most interesting is …</em>
+- <em>I'd like to understand / find out why …</em>
+- <em>It's surprising that …, whereas …</em>
+- <em>This could be relevant to my essay on …</em>
+- <em>One limitation / question I'd have is …</em></p>
+<hr />
+<h2 id="task-6-using-abstracts-for-writing-and-research">Task 6 Using abstracts for writing and research</h2>
+<h3 id="6-1-prioritize-the-articles-for-essay-topics-a-d">6.1 Prioritize the articles for essay topics a–d</h3>
+<p>Key: ✓✓ high priority (directly relevant) · ✓ medium (useful background) · ? low but worth noting · ✗ ignore</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Essay topic</th>
+<th>Article 1 (Humour)</th>
+<th>Article 2 (China &amp; India)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a</strong> Factors affecting innovation and creativity in business</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><strong>b</strong> Innovation, development, and economic policy</td>
+<td>✗</td>
+<td>✓✓</td>
+</tr>
+<tr>
+<td><strong>c</strong> Encouraging innovation in the workplace</td>
+<td>✓✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td><strong>d</strong> The role of humour in building effective teams</td>
+<td>✓✓</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reasons 理由:</strong>
+- <strong>a</strong> Both articles discuss <em>factors</em> behind creativity/innovation, but neither is exactly about "business". Article 1 looks at <strong>one</strong> factor (humour, leadership) inside organizations, so it is useful but narrow. Article 2 looks at factors at the <strong>regional/national</strong> level (agglomeration, infrastructure, S&amp;T investment), not inside companies. Both are useful background (✓). You could argue ✓✓ for Article 2 if your essay focuses on the business environment. 两篇都相关但都不完全对题，所以给“中等”。
+- <strong>b</strong> Article 2 is directly about innovation and regional economic development. The contrast between China and India has clear policy relevance (e.g., investment in science and technology), so ✓✓. Article 1 has nothing on economics or policy, so ✗.
+- <strong>c</strong> Article 1 directly examines how humour can "foster workplace creativity" and links it to leadership style, which is exactly how innovation can be <em>encouraged</em> at work, so ✓✓. Article 2 is about regions, not workplaces, so ✗. (A "?" is acceptable if you think it is loosely connected.)
+- <strong>d</strong> Article 1 says humour "contributes to the construction of effective workplace relationships" and mentions "communities of practice" (= teams/groups), so ✓✓. Article 2 is irrelevant, so ✗.</p>
+<hr />
+<h3 id="6-2-choose-an-essay-topic-and-decide-how-to-use-th">6.2 Choose an essay topic and decide how to use the article (model answer)</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> You may choose a different topic. Version A is written out in full; a shorter Version B for Article 2 follows.</p>
+</blockquote>
+<p><strong>Version A. Topic c, "Encouraging innovation in the workplace" → Article 1 (Holmes, 2007)</strong></p>
+<p><strong>Which sections would I focus on, and why?</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Section</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>1. Abstract</strong></td>
+<td>Already read. It confirms the article is relevant and gives the main findings.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>2. Introduction</strong></td>
+<td>Gives the aims, the research gap and the scope of the study, so I can check exactly what the article covers.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>4. Humour and creativity</strong></td>
+<td>The most relevant section for my topic: it explains how humour can stimulate new ideas at work. This is where I'd take most of my notes and possible quotations.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>6. Conclusion</strong></td>
+<td>Summarizes the findings and the link with transformational leadership, which gives me a practical point: leaders can encourage innovation through humour.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>5. Database and methodology</strong> (read quickly)</td>
+<td>To judge how reliable and general the findings are (only New Zealand white-collar workplaces), so I can evaluate the source critically in my essay.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>3. Humour and workplace relationships</strong> (skim)</td>
+<td>Background: good relationships may be a precondition for creativity, but it is less central to my topic.</td>
+</tr>
+</tbody>
+</table></div>
+<p>I would <strong>skip</strong> Acknowledgements and Footnotes unless I need a specific detail.</p>
+<p><strong>How could I use the article to find other sources?</strong>
+- <strong>References list (section 9):</strong> follow up earlier studies on humour and creativity and on transformational leadership that Holmes cites. 顺着参考文献往回找（"backward" search）。
+- <strong>"Cited by" in Google Scholar:</strong> find <em>newer</em> articles that cite Holmes (2007), since the article is now quite old. 查看谁引用了这篇文章，找更新的研究（"forward" search）。
+- <strong>Key terms as search words:</strong> e.g. <em>workplace humour, relational humour, communities of practice, transformational leadership, workplace creativity</em>.
+- <strong>The author:</strong> search for other work by Janet Holmes or the same research project on workplace language.
+- <strong>The journal:</strong> browse other issues of <em>Applied Linguistics</em> for related articles.</p>
+<p><strong>Version B (short). Topic b, "Innovation, development, and economic policy" → Article 2</strong>
+Focus on <strong>2. Introduction</strong> (aims and context), <strong>3. Geographies of innovation in China and India</strong> (literature and background), <strong>5. Results</strong> (the evidence) and especially <strong>6. Conclusion</strong> (where any policy discussion will be). Skim <strong>4. Model and data</strong> to understand the method, and use the <strong>Appendix</strong> (variable definitions) only if I need data details. Find more sources through the <strong>References</strong>, the <strong>Funding</strong> section (the ESPON and LSE-SERC projects may have published related reports) and "Cited by" searches.</p>
+<hr />
+<h3 id="6-3-which-techniques-are-most-useful-for-keeping-t">6.3 Which techniques are most useful for keeping track of journal references? (model answer)</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> Say which method <strong>you</strong> actually use or plan to use. Your ranking can differ; what matters is the reasons.</p>
+</blockquote>
+<p><strong>My ranking (most → least useful): 6 &gt; 2 &gt; 4 &gt; 5 &gt; 3 &gt; 1</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6 Reference management software (e.g. Mendeley, Zotero, EndNote)</strong></td>
+<td><strong>Most useful.</strong> It saves all the details automatically, keeps PDFs and notes in one place, and inserts citations and the reference list into your essay in the correct style (APA, Harvard). This saves a lot of time and prevents mistakes. The only drawback is that it takes a little time to learn.</td>
+</tr>
+<tr>
+<td><strong>2 Write down all the reference details in a notebook</strong></td>
+<td><strong>Useful and reliable.</strong> You have everything you need for the reference list (author, year, title, journal, volume, issue, pages, DOI). But it is slow, and handwriting can contain copying errors.</td>
+</tr>
+<tr>
+<td><strong>4 Cut and paste reference details into a document</strong></td>
+<td><strong>Quick and accurate</strong>, because you copy the details exactly. It works well if you keep one organized file, but it can become messy with many sources.</td>
+</tr>
+<tr>
+<td><strong>5 Cut and paste the link</strong></td>
+<td><strong>Helpful as an extra</strong>, but not enough on its own: links can break or require a university login. It is better to save the <strong>DOI</strong>, which is permanent. 链接可能失效，DOI 更可靠。</td>
+</tr>
+<tr>
+<td><strong>3 Print out a hard copy</strong></td>
+<td>Good for <strong>reading and annotating</strong>, but it is not a way of <em>tracking</em> references. Prints get lost, and printing many articles is expensive.</td>
+</tr>
+<tr>
+<td><strong>1 Write down only the author and title</strong></td>
+<td><strong>Least useful.</strong> You would have to search again later for the year, journal, volume and pages before you could write the reference list. 信息不完整，最后还得重新查。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Model answer (spoken, for group discussion):</strong></p>
+<blockquote class="you">
+<p>I think using reference management software like Mendeley is the most useful technique, because it stores all the details automatically and can create the reference list for you in the right style, which saves a lot of time at the end. If you don't use software, I'd recommend writing down <strong>all</strong> the reference details, not just the author and title, because otherwise you have to find the article again later. Personally, 🟨 <em>[I usually copy and paste the details into a Word document, but I'm planning to try Zotero this term]</em>. I don't think printing articles is really a way of keeping track of references, although it's useful for making notes on the text.</p>
+</blockquote>
+<p class="tip">💡 Useful language for evaluating options 评价选项的常用表达:
+- <em>The main advantage / drawback of … is that …</em>
+- <em>… is useful as an extra, but not enough on its own.</em>
+- <em>I'd recommend … rather than …, because …</em>
+- <em>Personally, I tend to …</em></p>
+<hr />
+<h2 id="task-7-independent-research-exploring-journal-abst">Task 7 Independent research: exploring journal abstracts</h2>
+<h3 id="7-1-search-for-articles-on-a-key-phrase-and-note-d">7.1 Search for articles on a key phrase and note down features of the abstracts</h3>
+<p>Search a key phrase on Google Scholar or your library portal and note: (1) length, (2) research or discussion article, (3) which Task 2 features it includes, (4) language used for aims.</p>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Example record（示例记录表，换成你自己搜到的文章）</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Abstract 1</th>
+<th>Abstract 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key phrase</td>
+<td>🟨 <em>[e.g. marketing innovation]</em></td>
+<td></td>
+</tr>
+<tr>
+<td>Length</td>
+<td>~200 words</td>
+<td></td>
+</tr>
+<tr>
+<td>Research / discussion?</td>
+<td>research article (survey of 300 firms)</td>
+<td></td>
+</tr>
+<tr>
+<td>Features included</td>
+<td>background, aim, method, results, implications</td>
+<td></td>
+</tr>
+<tr>
+<td>Aims language</td>
+<td><em>This study investigates … We find that …</em></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<p class="tip">💡 <strong>research article</strong> 报告作者自己做的研究（有 method、data、results）；<strong>discussion article</strong> 讨论理论或观点，没有自己的数据。</p>
+<h3 id="7-2-what-patterns-do-you-notice-in-abstracts-in-yo">7.2 What patterns do you notice in abstracts in your subject area?</h3>
+<blockquote class="">
+<p>🟣 <strong>Model answer:</strong> Most abstracts I found were 150–250 words long and followed the same order: background, aim, method, results and implications. Research articles usually used <em>we</em> and past-tense verbs for the findings (<em>we found</em>), while discussion articles preferred <em>this paper argues</em>. A few journals used structured abstracts with headings such as <em>Purpose</em>, <em>Design</em> and <em>Findings</em>.</p>
+</blockquote>
+<h3 id="7-3-keep-a-record-of-keywords">7.3 Keep a record of keywords</h3>
+<p class="tip">💡 记下每篇摘要下面的 <em>Keywords</em>，出现多次的词就是这个领域的核心检索词，可以用 AND / OR 组合来缩小或扩大搜索。</p>
+<h3 id="7-4-note-down-three-important-journals-in-your-sub">7.4 Note down three important journals in your subject area</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> 例：经济学可写 <em>American Economic Review</em>, <em>Journal of Economic Geography</em>, <em>Research Policy</em>；语言学可写 <em>Applied Linguistics</em>, <em>TESOL Quarterly</em>, <em>Journal of Pragmatics</em>。</p>
+</blockquote>
+</section><section class="mod"><h1 id="3b-writing-essay-conclusions" class="mod">3B Writing · Essay conclusions</h1>
+<blockquote class="you">
+<p>📎 Same answers as the earlier homework file <em>3B-Tasks-1-6-answers</em>. 🟨 <strong>[PERSONALISE]</strong> = 换成你自己的内容。</p>
+</blockquote>
+<h2 id="task-1-identifying-features-of-a-conclusion">Task 1 Identifying features of a conclusion</h2>
+<h3 id="1-1-summarize-the-writer-s-stance-in-one-sentence">1.1 Summarize the writer's stance in one sentence</h3>
+<blockquote class="">
+<p><strong>Model answer</strong>
+The writer believes that there is clear evidence of a link between dyslexia and creativity, but that the reasons for this link are still uncertain and need further research.</p>
+<p class="tip">💡 The stance is <strong>positive but cautious</strong>: sentence 1 says the link "seems clear", sentence 2 says the <em>cause</em> is "less conclusive". 作者立场：相关性比较明确，但原因还不确定。Notice how "What is less conclusive is…" moves from what we know to what we don't know.</p>
+</blockquote>
+<h3 id="1-2-tick-the-features-a-g-that-apply-to-sentences-">1.2 Tick the features a–g that apply to sentences 1–4</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: center;">S1</th>
+<th style="text-align: center;">S2</th>
+<th style="text-align: center;">S3</th>
+<th style="text-align: center;">S4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a</strong> recap the topic / thesis statement 重述主题/论点</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><strong>b</strong> summarize main points of the essay 总结要点</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><strong>c</strong> refer to findings of research 提及研究结果</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><strong>d</strong> acknowledge limitations of the essay 承认局限</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><strong>e</strong> identify areas for further research 未来研究方向</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td><strong>f</strong> comment on the implications / application 意义/应用</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td><strong>g</strong> offer predictions for future developments 预测</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Evidence 依据:</strong>
+- <strong>S1</strong> answers the essay question directly ("individuals with dyslexia are more likely than average to exhibit creative talents"), so it recaps the thesis (a). It summarizes the first main point (b) and refers to "the studies examined here" and examples of "successful innovators" (c).
+- <strong>S2</strong> summarizes the second main point, the two possible explanations (visualizing the world differently vs. compensating for deficits), and comments on how strong the evidence is: "less conclusive" (b, c).
+- <strong>S3</strong> "More research is needed…" = further research (e); "this essay has not considered whether similar tendencies exist in individuals with other learning disabilities" = limitation (d).
+- <strong>S4</strong> "could clearly be applied to improving education for this group of students" = practical application (f).
+- <strong>g</strong> is not used: the writer does not predict the future. 本结论没有对未来做预测。</p>
+<blockquote class="">
+<p class="tip">💡 A typical order for a conclusion is: <strong>thesis → summary of main points → limitations / further research → implications or predictions</strong>. 结论的常见顺序：论点 → 要点总结 → 局限/未来研究 → 意义/预测。This order moves from the essay itself to the wider world.</p>
+</blockquote>
+<hr />
+<h2 id="task-2-using-minimizing-language">Task 2 Using minimizing language</h2>
+<h3 id="academic-language-hedging-1-模糊限制语">Academic language: Hedging (1) 模糊限制语</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Examples</th>
+<th>Chinese</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modal verbs</strong></td>
+<td>may, might, could, would, can</td>
+<td>情态动词</td>
+</tr>
+<tr>
+<td><strong>Tentative verbs</strong></td>
+<td>seem, appear, suggest, indicate, tend to, remain to be seen</td>
+<td>试探性动词</td>
+</tr>
+<tr>
+<td><strong>Adverbs</strong></td>
+<td>potentially, possibly, probably, arguably, largely, generally, relatively</td>
+<td>副词</td>
+</tr>
+<tr>
+<td><strong>Other useful forms</strong> (extra)</td>
+<td><em>is likely to</em>, <em>there is evidence that</em>, <em>some / many</em> (instead of <em>all</em>), <em>contribute to</em> (instead of <em>cause</em>)</td>
+<td>其他形式</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-1-examples-of-minimizing-language-in-the-abstrac">2.1 Examples of minimizing language in the abstracts on page 042</h3>
+<p><strong>Text 1 (Holmes, 2007: humour at work)</strong>
+- "<em>relatively</em> little research"
+- "The analysis <em>provides evidence</em> that…" (rather than "proves")
+- "but <em>may</em> also stimulate intellectual activity"
+- "The analysis <em>suggests</em> that…"
+- "<em>tends to</em> characterize <em>some</em> communities of practice more than others"
+- "<em>claims</em> about the beneficial effects" / "what <em>has been labelled</em> 'transformational' leadership" (the writer does not present these as her own facts)</p>
+<p><strong>Text 2 (Crescenzi et al., 2012: innovation in China and India)</strong>
+- "Innovative areas in China … <em>seem to</em> produce strong backwash effects"
+- Otherwise Text 2 uses very little hedging: "<em>we show</em>", "<em>fundamentally</em> driven", "<em>much more</em> dependent" are confident, strong claims.</p>
+<blockquote class="">
+<p class="tip">💡 Text 1 (qualitative research, conversations) hedges much more than Text 2 (quantitative data). Writers often hedge more when their data are harder to measure. 定性研究的作者通常更谨慎，用更多模糊语。</p>
+</blockquote>
+<h3 id="2-2-remove-the-minimizing-language-from-three-sent">2.2 Remove the minimizing language from three sentences</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Original (hedged)</th>
+<th>Without hedging</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"…humour … <em>may also</em> stimulate intellectual activity…" (Text 1)</td>
+<td>"…humour … <strong>also stimulates</strong> intellectual activity…"</td>
+</tr>
+<tr>
+<td>"Innovative areas in China … <em>seem to</em> produce strong backwash effects." (Text 2)</td>
+<td>"Innovative areas in China … <strong>produce</strong> strong backwash effects."</td>
+</tr>
+<tr>
+<td>"<em>It seems clear from</em> the studies examined here that…" (Academic Language box)</td>
+<td>"<strong>The studies prove</strong> that…"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What difference does this change make?</strong> 有什么区别？
+The claims become <strong>absolute facts</strong> instead of careful interpretations. The writer sounds more certain than the evidence allows, so the text sounds less objective and less academic.</p>
+<p><strong>What criticism could be levelled at the writers?</strong> 读者会怎样批评作者？
+- <strong>Overgeneralizing / overclaiming:</strong> Holmes only studied white-collar workplaces in New Zealand, so she cannot say humour <em>always</em> stimulates creativity everywhere. 以偏概全
+- <strong>Claims not supported by the evidence:</strong> a correlation in a database does not prove a cause.
+- <strong>Ignoring exceptions:</strong> one counter-example would be enough to show that the claim is wrong.
+- The writer could seem <strong>biased or arrogant</strong>, which damages their credibility. 显得武断，降低可信度</p>
+<h3 id="2-3-edit-the-sentences-to-add-a-variety-of-minimiz">2.3 Edit the sentences to add a variety of minimizing language</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Edited sentence (hedging in <strong>bold</strong>)</th>
+<th>Device</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e.g.</td>
+<td>The storage of health information online <strong>may have potentially</strong> significant implications in terms of security and privacy.</td>
+<td>modal + adverb</td>
+</tr>
+<tr>
+<td>1</td>
+<td>The application of stricter visa controls <strong>is likely to</strong> have knock-on effects in both the business and education sectors.</td>
+<td><em>be likely to</em></td>
+</tr>
+<tr>
+<td>2</td>
+<td>With general acceptance that recorded cases <strong>may be</strong> only the 'tip of the iceberg', more thorough risk assessment <strong>would appear to be</strong> needed.</td>
+<td>modal + tentative verb</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The recent research on dyslexic students <strong>suggests</strong> that they <strong>may be</strong> more creative than the rest of the population.</td>
+<td>tentative verb + modal</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Less developed countries <strong>tend to</strong> place the blame for their slow growth rates <strong>largely</strong> on outside factors such as colonial legacies and free trade.</td>
+<td>tentative verb + adverb</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Children from wealthier, well-connected backgrounds <strong>appear to be generally</strong> at an advantage in the careers market.</td>
+<td>tentative verb + adverb</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Economic, social, and technological developments <strong>seem to have contributed to</strong> greater inequalities between different income groups in the world.</td>
+<td>tentative verb + weaker verb</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Other possible versions 其他写法:</strong>
+- 1: …<em>could potentially</em> have knock-on effects…
+- 3: …shows that they <em>tend to be</em> more creative…
+- 4: <em>Many</em> less developed countries place the blame… <em>Some</em> less developed countries <em>arguably</em> place…
+- 5: Children from wealthier… <em>are often</em> at an advantage…
+- 6: …<em>may have resulted in</em> greater inequalities…</p>
+<blockquote class="">
+<p class="tip">💡 <strong>Don't over-hedge!</strong> 不要过度使用模糊语。"<em>It could possibly perhaps be suggested that…</em>" sounds weak and unclear. One or two hedges per claim is enough.</p>
+<p>In sentence 6, changing <strong>resulted in → contributed to</strong> is a smart hedge: it says the developments are <em>one</em> cause, not <em>the only</em> cause. 把"导致"改成"促成"，弱化因果关系。</p>
+<p>In sentence 3, the original "shows that they <strong>are</strong> more creative than the rest of the population" is an overgeneralization: no study can test "the rest of the population".</p>
+</blockquote>
+<hr />
+<h2 id="task-3-ensuring-coherence-throughout-an-essay">Task 3 Ensuring coherence throughout an essay</h2>
+<h3 id="3-1-meaning-of-the-terms-in-the-introduction">3.1 Meaning of the terms in the Introduction</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Chinese</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>traditional manufacturing</strong></td>
+<td>making physical goods in factories (e.g. steel, cars, textiles); the old basis of developed economies</td>
+<td>传统制造业</td>
+</tr>
+<tr>
+<td><strong>the knowledge economy</strong></td>
+<td>an economy where growth depends mainly on ideas, information, expertise and technology rather than on physical production (e.g. software, research, design, finance)</td>
+<td>知识经济</td>
+</tr>
+<tr>
+<td><strong>emerging economies</strong></td>
+<td>countries that are moving from "developing" towards "developed" status, with fast growth and industrialization, e.g. China, India, Brazil (the BRIC nations)</td>
+<td>新兴经济体</td>
+</tr>
+<tr>
+<td><strong>falling / lagging behind</strong></td>
+<td>failing to keep up with others, becoming less successful in comparison. <em>Falling behind</em> stresses the process of losing a lead; <em>lagging behind</em> stresses being slower / behind.</td>
+<td>落后</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-2-which-conclusion-a-or-b-best-fits-the-essay-ou">3.2 Which conclusion, A or B, best fits the essay outline?</h3>
+<p><strong>Answer: Conclusion B.</strong> 结论 B 更符合。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Does the conclusion…</th>
+<th>Conclusion A</th>
+<th>Conclusion B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>match the thesis</strong> given in the introduction?</td>
+<td>✗ It talks about creativity in corporations in general. It doesn't mention education, emerging economies, or why the West is lagging behind.</td>
+<td>✓ It discusses education and innovation in emerging economies and asks how the West will react.</td>
+</tr>
+<tr>
+<td><strong>summarize the main points</strong> in the body paragraphs?</td>
+<td>✗ Neither main point (education; workplace innovation in emerging economies) is summarized. It adds a <strong>new example</strong> (Apple), which should not appear in a conclusion.</td>
+<td>✓ "changing ideas about education, especially in East Asia" = Paragraph 1; "new business organizations … encouraging innovation in the workplace" = Paragraph 2.</td>
+</tr>
+<tr>
+<td>express a <strong>consistent stance</strong>?</td>
+<td>✗ The introduction says the US is <em>falling behind</em>, but A uses a US company (Apple) as a model of success. It ends with a slogan, "knowledge is power", instead of an academic point.</td>
+<td>✓ The stance stays the same: emerging economies are rising and the traditional economies of the West are falling behind.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="">
+<p class="tip">💡 Other problems with Conclusion A 结论 A 的其他问题:
+- No reference to research and no hedging: "The knowledge economy <strong>is here to stay</strong>" is a very strong claim.
+- "cannot be <strong>under</strong>estimated" is a common mistake. The writer means "cannot be <strong>over</strong>estimated" (= is extremely important). 常见错误：表示"非常重要"应该用 <em>cannot be overestimated</em>。
+- Ending with a quotation or cliché ("knowledge is power") is a weak way to finish an academic essay. 不要用名言/俗语结尾。</p>
+</blockquote>
+<h3 id="3-3-which-features-of-a-conclusion-a-g-does-conclu">3.3 Which features of a conclusion (a–g) does Conclusion B include?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: center;">In B?</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a</strong> recap topic / thesis</td>
+<td style="text-align: center;">✓</td>
+<td>"As we have seen, many of the emerging economies of the BRIC nations have moved on … to generating their own new ideas and innovations."</td>
+</tr>
+<tr>
+<td><strong>b</strong> summarize main points</td>
+<td style="text-align: center;">✓</td>
+<td>"these shifts are due largely to changing ideas about education, especially in East Asia, and new business organizations which have … improved upon best practices in terms of encouraging innovation in the workplace."</td>
+</tr>
+<tr>
+<td><strong>c</strong> refer to findings of research</td>
+<td style="text-align: center;">✓</td>
+<td>"We are now seeing a significantly increased knowledge flow within emerging nations … (Brahmbhatt &amp; Hu, 2010)."</td>
+</tr>
+<tr>
+<td><strong>d</strong> acknowledge limitations</td>
+<td style="text-align: center;">✗</td>
+<td>Not included.</td>
+</tr>
+<tr>
+<td><strong>e</strong> further research</td>
+<td style="text-align: center;">✗</td>
+<td>Not stated directly (the final sentence leaves an open question, but does not call for research).</td>
+</tr>
+<tr>
+<td><strong>f</strong> implications</td>
+<td style="text-align: center;">(✓)</td>
+<td>Implied: the changes have consequences for Western economies, which will need to "react".</td>
+</tr>
+<tr>
+<td><strong>g</strong> predictions for the future</td>
+<td style="text-align: center;">✓</td>
+<td>"It remains to be seen how the traditional economies of the West will react to these changes." An open look at the future rather than a firm prediction.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-4-minimizing-language-in-conclusion-b-and-its-ef">3.4 Minimizing language in Conclusion B and its effect</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"<em>many of</em> the emerging economies" (not <em>all</em>)</td>
+<td>quantifier</td>
+</tr>
+<tr>
+<td>"<em>It seems that</em> these shifts…"</td>
+<td>tentative verb</td>
+</tr>
+<tr>
+<td>"due <em>largely</em> to…" (not <em>only</em> to)</td>
+<td>adverb</td>
+</tr>
+<tr>
+<td>"<em>especially</em> in East Asia" (limits the claim to one region)</td>
+<td>limiting the scope</td>
+</tr>
+<tr>
+<td>"<em>It remains to be seen</em> how…"</td>
+<td>tentative phrase</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Effect 作用:</strong> The hedging makes the writer's claims <strong>cautious and objective</strong>. It shows that the writer knows the evidence is not complete (e.g. there may be other causes besides education and business organization) and that the future is uncertain. This makes the conclusion <strong>harder to criticize</strong> and more academic in tone. It also contrasts with Conclusion A, which states opinions as facts.</p>
+<blockquote class="">
+<p class="tip">💡 Not everything in B is hedged: "ideas … which <strong>completely</strong> bypass more traditional knowledge bases" is a strong claim. In your own writing, a word like <em>largely</em> could replace <em>completely</em>. 注意 B 里也有说得太绝对的地方。</p>
+</blockquote>
+<hr />
+<h2 id="task-4-understanding-coherence-and-cohesion">Task 4 Understanding coherence and cohesion</h2>
+<h3 id="4-1-place-coherence-and-cohesion-on-the-line">4.1 Place coherence and cohesion on the line</h3>
+<p><code>ideas ─────────────── meaning ─────────────── language
+        └── COHERENCE ──┘        └── COHESION ──┘</code></p>
+<ul>
+<li><strong>Coherence</strong> 连贯 (ideas ↔ meaning): the <strong>ideas</strong> are logically connected and make sense together. The introduction, thesis, main points and conclusion all follow from each other (as in Task 3).</li>
+<li><strong>Cohesion</strong> 衔接 (meaning ↔ language): the <strong>language</strong> connects the sentences: repeated key words, synonyms, pronouns and reference words (<em>this, these shifts</em>), and linking words (<em>however, therefore, as we have seen</em>).</li>
+</ul>
+<blockquote class="">
+<p class="tip">💡 A text can be cohesive but not coherent: it may have lots of linking words but illogical ideas. Conclusion A is quite fluent, but it doesn't fit the essay, so it is <strong>not coherent</strong>. 有衔接不一定连贯。</p>
+</blockquote>
+<h3 id="4-2-repeated-words-and-synonyms-in-conclusion-b">4.2 Repeated words and synonyms in Conclusion B</h3>
+<p><strong>Where the terms appear in the Introduction:</strong>
+- <em>knowledge economy</em>: "the so-called 'knowledge economy'", "based more on ideas and information"
+- <em>emerging economies</em>: "the emerging economies of countries like China and India"
+- <em>education</em>: "education, innovation, and ICT"; "encouraged both in education and in the workplace"
+- <em>innovation</em>: "innovation and creativity", "leaders in the field of innovation", "the global, innovation-based economy"</p>
+<p><strong>How Conclusion B links back to them:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Introduction term</th>
+<th>Repetition in B</th>
+<th>Synonym / related word in B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>knowledge economy</strong></td>
+<td>"knowledge flow", "traditional knowledge bases"</td>
+<td>"ideas and information" (also in the intro), "new ideas"</td>
+</tr>
+<tr>
+<td><strong>emerging economies</strong></td>
+<td>"the emerging economies of the BRIC nations"</td>
+<td>"emerging nations"; contrast: "traditional economies of the West", "Western businesses", "the United States"</td>
+</tr>
+<tr>
+<td><strong>education</strong></td>
+<td>"changing ideas about education, especially in East Asia"</td>
+<td>(none)</td>
+</tr>
+<tr>
+<td><strong>innovation</strong></td>
+<td>"innovations", "encouraging innovation in the workplace"</td>
+<td>"generating their own new ideas", "best practices"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Other cohesive devices in B 其他衔接手段:</strong>
+- "<strong>As we have seen</strong>": signals the summary and links back to the body.
+- "<strong>these shifts</strong>", "<strong>these changes</strong>": reference words that summarize the ideas in the sentences before. 用指代词概括前文内容。
+- "traditional … <strong>in the West</strong>" picks up "traditional leaders in the field of innovation" and "<strong>Western</strong> countries" from the introduction and thesis.</p>
+<blockquote class="">
+<p class="tip">💡 Using <strong>synonyms</strong> (<em>emerging economies → emerging nations</em>) avoids boring repetition, while <strong>repeating key terms</strong> (<em>innovation, education</em>) keeps the reader focused on the thesis. Good writers mix both. 关键词适当重复 + 同义替换。</p>
+</blockquote>
+<hr />
+<h2 id="task-5-writing-a-coherent-conclusion">Task 5 Writing a coherent conclusion</h2>
+<h3 id="5-1-group-discussion-preparing-to-write">5.1 Group discussion: preparing to write</h3>
+<p><strong>Creative vs. critical thinking skills</strong> 创造性思维 vs 批判性思维</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Creative thinking 创造性思维</th>
+<th>Critical thinking 批判性思维</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What it is</strong></td>
+<td>producing new, original ideas and solutions</td>
+<td>analysing and evaluating ideas and information</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td>brainstorming, imagining alternatives, "thinking outside the box", combining ideas in new ways</td>
+<td>asking questions, challenging assumptions, identifying bias, checking how reliable a source is</td>
+</tr>
+<tr>
+<td><strong>Direction</strong></td>
+<td>divergent: many possible answers 发散</td>
+<td>convergent: judging which answer is best 聚合</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Vocabulary 词汇:</strong>
+- <strong>the 'empty vessels' view of education</strong>: the idea that students' minds are empty containers that teachers fill with facts 把学生视为"空容器"的灌输式教育观
+- <strong>memorization</strong> = learning by heart 死记硬背
+- <strong>readily available</strong> = easy to find or get 随手可得
+- <strong>reproduced in exams</strong> = written out again from memory 在考试中复述
+- <strong>channel (v.)</strong> = direct energy or skills towards a purpose 引导、运用
+- <strong>novel (adj.)</strong> = new and original 新颖的
+- <strong>socially valued</strong> = considered useful or important by society 社会认可的
+- <strong>thinking outside the box</strong> = thinking in an original, unconventional way 跳出思维定式</p>
+<p><strong>Aims stated in the Introduction 引言中的写作目的:</strong>
+1. to <strong>examine what we mean by</strong> creative and critical thinking skills;
+2. to focus on <strong>two implications</strong> of this shift in education:
+   - (a) how it might affect <strong>the nature of classroom activities</strong>, and
+   - (b) <strong>the relationship between teachers and students</strong>.</p>
+<p><strong>Points you might expect in the body paragraphs:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Paragraph</th>
+<th>Possible points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Definitions</strong></td>
+<td>creative thinking = generating novel ideas; critical thinking = analysing and evaluating information; why both matter in an internet age; the move away from memorization</td>
+</tr>
+<tr>
+<td><strong>2. Classroom activities</strong></td>
+<td>open-ended questions instead of right/wrong answers; debates and discussions; evaluating websites for bias and reliability; problem-solving and project-based tasks; "thinking outside the box" activities; possibly changes to exams and assessment</td>
+</tr>
+<tr>
+<td><strong>3. Teacher–student relationship</strong></td>
+<td>teacher as a <em>facilitator</em> or guide, not the only source of knowledge; more dialogue and student participation; students learning to challenge teachers and texts politely; possible difficulties in cultures with a strong tradition of respect for authority</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="">
+<p class="tip">💡 The writer's name is actually <strong>Paulo Freire</strong> (the book spells it "Friere"). In your own reference list, use <em>Freire, P. (1970). Pedagogy of the oppressed.</em> 原书拼写有误，正确是 Freire。</p>
+</blockquote>
+<h3 id="5-2-write-a-conclusion-100-150-words">5.2 Write a conclusion (100–150 words)</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> This task asks for <strong>your own</strong> writing. Read the model, then write your version using the frame below. Don't hand in the model word for word. 请用自己的话写，不要直接抄范文。</p>
+<p><strong>Model answer</strong> (150 words)
+In conclusion, in an age when information of all kinds is readily available online, education can no longer be limited to the memorization of facts. As we have seen, creative and critical thinking skills enable students not only to evaluate the information they encounter, but also to use it to produce "novel, socially valued products" (Mumford et al., 1988). This shift appears to have two main implications. First, classroom activities are likely to focus more on asking questions, challenging assumptions and assessing the reliability of sources. Second, the traditional "empty vessels" model may give way to a relationship based on dialogue, in which students feel confident enough to challenge teachers and texts. However, this essay has not considered how such skills could be assessed in exam-based systems, which remains an area for further research. It seems likely that teachers will increasingly act as facilitators rather than as sources of facts.</p>
+</blockquote>
+<p><strong>How the model is built 范文结构分析:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>Function</th>
+<th>Feature (Task 1.2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"In conclusion, in an age when information…"</td>
+<td>recaps the thesis</td>
+<td>a</td>
+</tr>
+<tr>
+<td>"As we have seen, creative and critical thinking skills…"</td>
+<td>summarizes Paragraph 1 + refers to research</td>
+<td>b, c</td>
+</tr>
+<tr>
+<td>"This shift appears to have two main implications. First… Second…"</td>
+<td>summarizes Paragraphs 2 and 3</td>
+<td>b</td>
+</tr>
+<tr>
+<td>"However, this essay has not considered…"</td>
+<td>limitation + further research</td>
+<td>d, e</td>
+</tr>
+<tr>
+<td>"It seems likely that teachers will…"</td>
+<td>prediction for the future</td>
+<td>g</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Frame for your own conclusion 写作框架:</strong></p>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> Fill the gaps with your own ideas.
+- <em>In conclusion, this essay has examined …</em> 🟨 <em>[restate the thesis in new words]</em>
+- <em>As we have seen, …</em> 🟨 <em>[summarize what creative and critical thinking skills are, and refer to a source]</em>
+- <em>This shift appears to / is likely to …</em> 🟨 <em>[implication 1: classroom activities]</em>
+- <em>In addition, … may …</em> 🟨 <em>[implication 2: teacher–student relationship]</em>
+- <em>However, this essay has not considered …</em> 🟨 <em>[a limitation, e.g. assessment, teacher training, cultural differences, or your own country's education system]</em>
+- <em>It remains to be seen whether / It seems likely that …</em> 🟨 <em>[a prediction or a wider implication]</em></p>
+<p class="tip">💡 Checklist before you hand it in 交作业前检查:
+- <strong>No new ideas or examples</strong> in a conclusion. 结论里不要加入新论点或新例子。
+- Don't copy sentences from the introduction: <strong>paraphrase</strong> them, but keep the key words (<em>creative and critical thinking skills, classroom activities, relationship between teachers and students</em>) for cohesion.
+- Use <strong>2 or 3 hedges</strong>, especially for implications and predictions.
+- Count your words: 100–150.</p>
+</blockquote>
+<hr />
+<h2 id="task-6-critical-thinking-evaluating-a-conclusion">Task 6 Critical thinking: evaluating a conclusion</h2>
+<h3 id="6-1-evaluate-the-conclusion-using-checklist-e">6.1 Evaluate the conclusion using Checklist E</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> Use this table on <strong>your own</strong> conclusion from 5.2. Below, the model answer is evaluated as an example.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Checklist E</th>
+<th style="text-align: center;">Model</th>
+<th>Evidence / comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong> Does it match the thesis statement and the points in the main body?</td>
+<td style="text-align: center;">✓</td>
+<td>Mentions both aims: what the skills are, and the two implications (classroom activities; teacher–student relationship).</td>
+</tr>
+<tr>
+<td><strong>2</strong> Does it summarize the main points logically?</td>
+<td style="text-align: center;">✓</td>
+<td>Same order as the body: definitions → classroom → relationship; signposted with <em>First… Second…</em></td>
+</tr>
+<tr>
+<td><strong>3</strong> Does it refer back to findings of research?</td>
+<td style="text-align: center;">✓</td>
+<td>Mumford et al. (1988). Could also mention Freire (1970) for the "empty vessels" idea.</td>
+</tr>
+<tr>
+<td><strong>4</strong> Is the focus / stance consistent throughout?</td>
+<td style="text-align: center;">✓</td>
+<td>Consistently argues that education is moving away from memorization towards thinking skills.</td>
+</tr>
+<tr>
+<td><strong>5</strong> Does it state any limitations?</td>
+<td style="text-align: center;">✓</td>
+<td>Assessment in exam-based systems not considered.</td>
+</tr>
+<tr>
+<td><strong>6</strong> Does it comment on implications, or offer predictions?</td>
+<td style="text-align: center;">✓</td>
+<td>Prediction: teachers as facilitators.</td>
+</tr>
+<tr>
+<td><strong>7</strong> Is there appropriate use of minimizing language?</td>
+<td style="text-align: center;">✓</td>
+<td><em>appears to, are likely to, may give way to, could be assessed, It seems likely that</em> (5 hedges; not overdone).</td>
+</tr>
+<tr>
+<td><strong>8</strong> Is the writing cohesive, using repeated words or synonyms from the Introduction?</td>
+<td style="text-align: center;">✓</td>
+<td>Repeats <em>readily available, memorization of facts, creative and critical thinking skills, empty vessels</em>; synonyms: <em>shift / trend</em>, <em>sources of facts / traditional sources of authority</em>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Possible weaknesses of the model 范文可改进之处:</strong> The first sentence is quite close to the wording of the introduction ("readily available online", "memorization of facts"), so it could be paraphrased more. The limitation could be more specific.</p>
+<h3 id="6-2-read-other-students-conclusions-and-give-feedb">6.2 Read other students' conclusions and give feedback</h3>
+<p>This is a group task, so prepare some language to use in class. 小组讨论用语。</p>
+<p><strong>Explaining your approach 解释你的写法:</strong>
+- <em>I decided to start with … because …</em>
+- <em>I included a limitation about … because I felt the essay didn't cover …</em>
+- <em>I chose to end with a prediction rather than a recommendation because …</em></p>
+<p><strong>Giving critical feedback 给出建设性反馈:</strong>
+- <em>I like the way you … It makes the conclusion …</em>
+- <em>Your summary of … is very clear, but I'm not sure it matches Paragraph 3.</em>
+- <em>Have you thought about adding a reference to …?</em>
+- <em>This sentence sounds quite certain. Maybe you could hedge it with "may" or "is likely to".</em>
+- <em>I think this example is new information. Does it belong in the body instead?</em></p>
+<p><strong>Responding to feedback 回应反馈:</strong>
+- <em>That's a good point. I hadn't thought of that.</em>
+- <em>I see what you mean, but I wanted to …</em></p>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> After the discussion, write one or two sentences about what you would change in your conclusion, e.g. <em>"My partner pointed out that I hadn't mentioned any limitations, so I added a sentence about …"</em></p>
+<p class="tip">💡 Common differences you'll notice between students' conclusions 常见差异:
+- some end with a <strong>prediction</strong>, others with a <strong>recommendation</strong> or a <strong>call for research</strong>, and all can be fine if they fit the thesis;
+- some include a <strong>limitation</strong>, some don't;
+- some <strong>repeat</strong> the introduction too closely, instead of paraphrasing.</p>
+</blockquote>
+</section><section class="mod"><h1 id="3c-listening-lectures-3" class="mod">3C Listening · Lectures (3)</h1>
+<blockquote class="warn">
+<p class="warn">⚠️ <strong>注意：</strong> 3C 的题大多依赖课堂视频 (Extracts 1–3) 和书后 transcript (p.227)，这份 PDF 里没有。下面凡是标了 <strong>⚠️ 推测</strong> 的答案，是根据讲座主题和常识推出来的，请上课听完后核对。</p>
+</blockquote>
+<h2 id="task-1-preparing-for-a-lecture">Task 1 Preparing for a lecture</h2>
+<h3 id="1-1-lecture-faster-higher-stronger-hero-materials-">1.1 Lecture: <em>Faster, Higher, Stronger: Hero Materials in Sport</em> by Jennifer Tilley (Biomaterials DPhil student, University of Oxford)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is the speaker's subject area?</td>
+<td><strong>Materials science</strong>, specifically <strong>biomaterials</strong> (materials used in or with the human body).</td>
+</tr>
+<tr>
+<td>What application will she talk about?</td>
+<td>The use of new / high-tech <strong>materials in sport</strong> (equipment, clothing, prosthetics).</td>
+</tr>
+<tr>
+<td>Do you recognize the quotation in the title?</td>
+<td>Yes: "<em>Citius, Altius, Fortius</em>" (<em>Faster, Higher, Stronger</em>) is the <strong>Olympic motto</strong>.</td>
+</tr>
+<tr>
+<td>What ideas might the lecture cover?</td>
+<td>how materials improve performance (e.g. running shoes, swimsuits, carbon-fibre bikes, prosthetic blades); world records; whether technology makes sport unfair.</td>
+</tr>
+<tr>
+<td>What do you already know?</td>
+<td>🟨 <em>[e.g. the 2008 Beijing Olympics swimsuits; carbon-fibre running blades used by Paralympic athletes]</em></td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 Lecture title 里的 <em>hero materials</em> 指“明星材料”，即让成绩飞跃的那些新材料。</p>
+<h3 id="1-2-how-might-these-words-relate-to-the-lecture-ad">1.2 How might these words relate to the lecture? Add three more words.</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Possible link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>composition 成分</td>
+<td>what a material is made of (e.g. carbon, polymers)</td>
+</tr>
+<tr>
+<td>controversial 有争议的</td>
+<td>high-tech equipment may give an unfair advantage</td>
+</tr>
+<tr>
+<td>fibre 纤维</td>
+<td>carbon fibre in bikes, rackets, prosthetic legs</td>
+</tr>
+<tr>
+<td>Paralympics 残奥会</td>
+<td>prosthetic running blades</td>
+</tr>
+<tr>
+<td>properties 性能</td>
+<td>strength, stiffness, weight, elasticity of a material</td>
+</tr>
+<tr>
+<td>(world) record</td>
+<td>new materials help athletes break records</td>
+</tr>
+<tr>
+<td>strength 强度</td>
+<td>how much force a material can take</td>
+</tr>
+<tr>
+<td>structure 结构</td>
+<td>the internal arrangement of atoms / fibres that gives the properties</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three more words:</strong> <em>lightweight, flexibility / elasticity, polymer, drag, prosthesis, technology doping</em>.</p>
+<hr />
+<h2 id="task-2-establishing-key-themes-in-an-introduction">Task 2 Establishing key themes in an introduction</h2>
+<h3 id="2-1-watch-extract-1-and-note-key-words">2.1 Watch Extract 1 and note key words</h3>
+<p class="warn">⚠️ 推测（需听视频核对）：</p>
+<ul>
+<li><strong>People and disciplines involved in materials science:</strong> physicists, chemists, biochemists, engineers, (bio)medical scientists; biomaterials, biomechanical engineering.</li>
+<li><strong>Words related to materials:</strong> structure, atomic structure, properties, ceramics, metals, polymers, nano-particles, nano-wires, massive structures (e.g. bridges).</li>
+</ul>
+<h3 id="2-2-which-words-from-task-1-2-have-not-been-mentio">2.2 Which words from Task 1.2 have not been mentioned yet?</h3>
+<p class="warn">⚠️ 推测：in the introduction the speaker probably talks about <em>structure, properties, composition</em>; the sport-specific words (<em>Paralympics, world record, controversial</em>) are likely to come later in the lecture.</p>
+<h3 id="2-3-complete-the-definition">2.3 Complete the definition</h3>
+<blockquote class="">
+<p>🟣 <strong>Materials science is an interdisciplinary subject that is concerned with</strong> the relationship between the structure of materials (from the atomic level up to large structures) and their properties, and with how materials can be designed and processed for particular applications.</p>
+</blockquote>
+<p class="tip">💡 材料科学的核心公式：<strong>structure → properties → applications / performance</strong>（结构决定性能，性能决定用途）。</p>
+<h3 id="2-4-extract-2-three-reasons-for-improved-sporting-">2.4 Extract 2: three reasons for improved sporting performance over the past century</h3>
+<p class="warn">⚠️ 推测（常见讲法，需听视频核对）：</p>
+<ol>
+<li><strong>Better training and coaching</strong> (more scientific, professional training methods)</li>
+<li><strong>Better nutrition / health and medical support</strong> for athletes</li>
+<li><strong>Better technology and materials</strong> in equipment and clothing (the focus of the lecture)</li>
+</ol>
+<h3 id="2-5-which-reason-is-the-most-significant">2.5 Which reason is the most significant?</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Model answer:</strong> I think improvements in technology are probably the most significant, at least in sports like swimming and cycling, because a new material can lead to a sudden jump in performance, whereas training and nutrition improve gradually. On the other hand, in running, better training is likely to matter more.</p>
+</blockquote>
+<hr />
+<h2 id="task-3-inferring-the-meaning-of-unknown-vocabulary">Task 3 Inferring the meaning of unknown vocabulary</h2>
+<h3 id="3-1-match-examples-a-e-with-techniques-1-5">3.1 Match examples a–e with techniques 1–5</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Technique</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a "tiny, tiny little particles, <strong>nano-particles</strong>, of gold"</td>
+<td><strong>3 synonyms</strong></td>
+<td>用 <em>tiny little particles</em> 换个说法解释 <em>nano-particles</em>。</td>
+</tr>
+<tr>
+<td>b "<strong>biomaterials</strong>"</td>
+<td><strong>1 parts of the word</strong></td>
+<td><em>bio-</em>（生命/生物）+ <em>materials</em>，看词根就能猜。</td>
+</tr>
+<tr>
+<td>c "<strong>ceramic</strong> … the plates that you use every day"</td>
+<td><strong>5 examples</strong></td>
+<td>用日常例子（盘子）说明陶瓷。</td>
+</tr>
+<tr>
+<td>d "<strong>Elasticity</strong> is the ability of a material to deform linearly … and then return to its original shape …"</td>
+<td><strong>4 definitions</strong></td>
+<td><em>X is …</em> 标准定义句型。</td>
+</tr>
+<tr>
+<td>e Physical demonstration (photo)</td>
+<td><strong>2 visual cues</strong></td>
+<td>用动作或实物演示。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-2-discuss-the-meaning-of-terms-1-6">3.2 Discuss the meaning of terms 1–6</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 massive structure</td>
+<td>a very large construction, e.g. a bridge or building 大型结构</td>
+<td>example / context</td>
+</tr>
+<tr>
+<td>2 biochemist</td>
+<td>a scientist who studies the chemistry of living things 生物化学家</td>
+<td>parts of the word: <em>bio + chem + -ist</em></td>
+</tr>
+<tr>
+<td>3 atomic structure</td>
+<td>the arrangement of atoms inside a material 原子结构</td>
+<td>parts of the word / context</td>
+</tr>
+<tr>
+<td>4 nano-wires</td>
+<td>extremely thin wires, a few billionths of a metre wide 纳米线</td>
+<td>prefix <em>nano-</em> = extremely small</td>
+</tr>
+<tr>
+<td>5 double amputee</td>
+<td>a person who has lost both legs (or arms) 双腿/双臂截肢者</td>
+<td><em>double</em> + <em>amputate</em> (cut off a limb)</td>
+</tr>
+<tr>
+<td>6 biomechanical engineering</td>
+<td>applying mechanics and engineering to the human body, e.g. prosthetic limbs 生物力学工程</td>
+<td>parts of the word: <em>bio + mechanical</em></td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 带前缀的词（<em>bio-, nano-</em>）通常最容易猜；<em>double amputee</em> 这种需要背景知识的最难。</p>
+<hr />
+<h2 id="task-4-note-taking-2-using-different-techniques">Task 4 Note-taking (2): using different techniques</h2>
+<h3 id="4-2-extract-3-polyurethane-swimsuits">4.2 Extract 3 (polyurethane swimsuits)</h3>
+<p class="warn">⚠️ 以下根据公开史实整理，具体措辞需对照视频：</p>
+<p><strong>1 What are the properties of polyurethane swimsuits?</strong>
+- <strong>water-repellent / low friction</strong>: the smooth surface reduces drag 减少阻力
+- <strong>traps air → buoyancy</strong>: the swimmer floats higher in the water 增加浮力
+- <strong>compresses the body</strong> into a streamlined shape 压缩身体，更流线型
+- result: swimmers go faster and use less energy</p>
+<p><strong>2 Why was their use controversial?</strong>
+- around 2008–2009 a huge number of <strong>world records</strong> were broken (over 100) in a very short time
+- critics called it "<strong>technological doping</strong>": the suit, not the athlete, was improving performance 被称为“科技兴奋剂”
+- the suits were expensive, so not all athletes / countries had equal access → <strong>unfair</strong>
+- governing body (FINA) <strong>banned</strong> full-body polyurethane suits from <strong>2010</strong></p>
+<h3 id="4-3-compare-notes">4.3 Compare notes</h3>
+<p class="tip">💡 Student A/B/C 的笔记在 p.219，本 PDF 没有附。一般来说：<strong>linear notes / bullet points</strong> 适合按顺序的论述；<strong>mind map</strong> 适合展示概念之间的联系；<strong>table</strong> 适合对比（如 properties vs controversy）。这段内容是“性能 + 争议”，用 <strong>表格或两栏笔记</strong> 最清楚。</p>
+<h3 id="4-4-write-a-description-model">4.4 Write a description (model)</h3>
+<blockquote class="">
+<p>🟣 <strong>Model answer:</strong> Polyurethane swimsuits were introduced in competitive swimming in 2008. The material repels water and traps air, which makes swimmers more buoyant, while the tight suit compresses the body into a streamlined shape. As a result, drag is reduced and swimmers can move faster with less effort. However, the suits were highly controversial: over 100 world records were broken within about two years, and critics argued that this was "technological doping" which gave an unfair advantage to athletes who could afford the suits. Consequently, the governing body banned them from 2010.</p>
+</blockquote>
+<hr />
+<h2 id="task-5-critical-thinking-developing-your-stance">Task 5 Critical thinking: developing your stance</h2>
+<h3 id="5-1-discussion-questions">5.1 Discussion questions</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Model ideas:</strong>
+1. <strong>Fair?</strong> It is fair only if all athletes have equal access to the technology; otherwise sport becomes a competition between engineers and budgets rather than athletes.
+2. <strong>Respond to a point from the lecture:</strong> The lecturer pointed out that polyurethane suits led to a wave of world records. One implication is that records from 2008–2009 are hard to compare with earlier or later ones, which damages the credibility of the sport.
+3. <strong>Other controversial materials:</strong> carbon-fibre prosthetic blades (e.g. debate over whether they give an advantage to Paralympic sprinters racing in the Olympics); "super shoes" with carbon plates in marathon running; aluminium vs wooden baseball bats.</p>
+</blockquote>
+<h3 id="5-2-research-innovation-application-implications">5.2 Research / innovation → application → implications</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> 例（换成你自己的学科）：<em>CRISPR gene editing</em> (research) → editing human embryos (application) → ethical concerns about "designer babies" (implications)；<em>facial recognition</em> → used by police → privacy and bias concerns。</p>
+</blockquote>
+<hr />
+</section><section class="mod"><h1 id="3d-speaking-seminars-2" class="mod">3D Speaking · Seminars (2)</h1>
+<h2 id="task-1-reading-in-preparation-for-a-seminar-discus">Task 1 Reading in preparation for a seminar discussion</h2>
+<h3 id="1-1-do-you-think-all-drugs-should-be-banned-in-spo">1.1 Do you think all drugs should be banned in sport?</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Example stance:</strong> I believe performance-enhancing drugs should remain banned in elite sport, mainly because they put athletes' health at risk and give an unfair advantage.</p>
+</blockquote>
+<h3 id="1-2-does-the-writer-cooper-believe-that-all-drugs-">1.2 Does the writer (Cooper) believe that all drugs should be banned in sport?</h3>
+<p><strong>No, not entirely.</strong> Cooper questions the traditional reasons for banning drugs. He argues that (1) the <strong>health argument</strong> is weak because elite sport itself is harmful (e.g. American football, injuries in UK football), and (2) the <strong>fairness argument</strong> "does not really stand up to close scrutiny" because sport is already unfair (e.g. "technological doping", richer countries can afford better equipment). The title "<em>Why wage a war on drugs in sport?</em>" also suggests he is sceptical of a total ban.</p>
+<p class="tip">💡 判断作者立场看 <strong>标题 + 评价性语言</strong>：<em>does not really stand up to close scrutiny, emotionally attractive as it is, is clearly a debatable argument</em>。他没有明说“应该解禁”，而是挑战禁药理由，所以答 <em>No / He questions it</em> 最准确。</p>
+<h3 id="1-3-make-notes-on-text-1">1.3 Make notes on Text 1</h3>
+<p><strong>Textual information</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main arguments</td>
+<td>Houlihan's 3 traditional arguments: doping (1) harms athletes, (2) is unfair to competitors, (3) undermines sport in society. Cooper compares them with arguments against recreational drugs. He then challenges (1) and (2).</td>
+</tr>
+<tr>
+<td>Background / evidence</td>
+<td>US: average career of American football player &lt; 4 years; ~5 deaths per year (1997–2007); UK footballers 1,000× higher injury risk than construction/mining; House of Commons report 2007: steroid deaths nowhere near contact sport deaths; GB cycling won 7 of 10 golds in Beijing 2008 with superior legal equipment.</td>
+</tr>
+<tr>
+<td>Different stances</td>
+<td><strong>Houlihan</strong>: summary of reasons for ban. <strong>Waddington &amp; Smith</strong>: elite sport is harmful. <strong>Critics</strong>: "technological doping". <strong>Cooper</strong>: the health and fairness arguments are weak.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Personalized information</strong> 🟨 <em>[your questions, reactions and useful language]</em>, e.g.:
+- Question: Does Cooper deal with the third argument (harm to society)? 这段节选里他没有讨论第三点。
+- Reaction: The comparison between injuries and drug deaths is interesting, but injuries are an accepted part of sport, whereas drugs are a choice.
+- Useful language: <em>There are clear parallels in …</em>, <em>does not stand up to close scrutiny</em>, <em>level the playing field</em>, <em>the edge</em>.</p>
+<h3 id="1-4-1-5-compare-with-the-example-notes-on-p-216-an">1.4–1.5 Compare with the example notes on p.216 and develop your own annotation style</h3>
+<p class="tip">💡 p.216 的示例不在本 PDF 中。建议：<strong>下划线 = 主要论点；圈出 = 数据/例子；页边写 S/E/Q = Stance / Evidence / Question</strong>。</p>
+<h3 id="academic-language-referring-to-sources-in-a-discus">Academic language: Referring to sources in a discussion 讨论中引用来源</h3>
+<p><em>Cooper argues that … / According to Jones, … / He goes on to say that … / Overall, I think what Perez is saying is … / Perez seems to be arguing for …</em></p>
+<hr />
+<h2 id="task-2-summarizing-ideas-from-written-sources">Task 2 Summarizing ideas from written sources</h2>
+<h3 id="2-1-spoken-summaries-model">2.1 Spoken summaries (model)</h3>
+<blockquote class="">
+<p>🟣 <strong>Student A (traditional arguments against drugs in sport):</strong> According to Cooper, Houlihan identified three main reasons that have traditionally been used to ban drugs in sport: first, doping damages athletes' health; secondly, it is unfair to other competitors; and thirdly, it harms the image of sport in society. Cooper points out that these are very similar to the arguments used against recreational drugs.</p>
+<p>🟣 <strong>Student B (the argument that doping harms athletes):</strong> Cooper questions the idea that drugs should be banned because they harm athletes. He argues that elite sport itself is harmful to health, so if harm were the only reason, we would logically have to ban elite sport as well. He suggests that contact sports cause far more deaths and injuries than steroids do.</p>
+<p>🟣 <strong>Student C (the argument that doping is unfair):</strong> The writer accepts that fairness is a powerful argument, but he claims that it doesn't really stand up to close scrutiny, because sport is already unfair in many ways. He explains that athletes from rich countries have access to better, legal technology, which critics call "technological doping", so drugs are not the only thing that creates an uneven playing field.</p>
+</blockquote>
+<p class="tip">💡 按 guidelines：不讲具体例子和数据（<em>A summary doesn't usually include specific examples</em>），用 reporting verbs 标明来源（<em>According to Cooper, he argues, the writer claims</em>）。</p>
+<h3 id="2-2-2-3-observer-feedback-and-discussion">2.2–2.3 Observer feedback and discussion</h3>
+<blockquote class="">
+<p>🟣 <strong>Model discussion points:</strong>
+- Using the <strong>author's name</strong> (<em>Cooper argues …</em>) is best when you want to show whose opinion it is, especially when several people are cited (Houlihan, Waddington &amp; Smith).
+- Using <strong>"the text"</strong> (<em>According to the text …</em>) is fine when everyone has read the same text, but it is less precise because it does not separate Cooper's view from the sources he cites.</p>
+</blockquote>
+<hr />
+<h2 id="task-3-participating-in-a-seminar-discussion">Task 3 Participating in a seminar discussion</h2>
+<h3 id="3-1-should-all-drugs-in-sport-be-banned">3.1 'Should all drugs in sport be banned?'</h3>
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Useful seminar moves 讨论用句：</strong>
+- <em>Cooper makes an interesting point when he says that elite sport itself isn't healthy. However, I'm not sure that justifies allowing drugs, because …</em>
+- <em>I'd like to build on what [name] said about fairness …</em>
+- <em>If we accept Cooper's argument about "technological doping", then shouldn't we also regulate equipment more strictly?</em>
+- <em>One question the text doesn't answer is how a sport would control drug use if it were legal.</em></p>
+</blockquote>
+<p><strong>Arguments for a total ban:</strong> health risks (especially for young athletes); pressure on clean athletes to dope; sport as a role model.
+<strong>Arguments against / for allowing some drugs:</strong> sport is already unequal; testing is expensive and imperfect; medically supervised use might be safer than secret use.</p>
+<h2 id="task-4-critical-thinking-evaluating-performance">Task 4 Critical thinking: evaluating performance</h2>
+<p class="tip">💡 4.1–4.3 是反思题，回答自己的感受即可。例：<em>Making a table of the arguments helped me most, because I could refer to the text quickly. Explaining the ideas in my own words helped me understand Cooper's argument about fairness. My stance hasn't changed completely, but I now think the fairness argument is weaker than I thought.</em></p>
+<hr />
+</section><section class="mod"><h1 id="3e-vocabulary-identifying-senses" class="mod">3E Vocabulary · Identifying senses</h1>
+<blockquote class="">
+<p><strong>要点：</strong> 很多常用词在专业领域有更窄的“专业义项” (specialized sense)，而且词性/可数性也可能变化。</p>
+</blockquote>
+<h2 id="task-1-identifying-general-and-specialized-senses">Task 1 Identifying general and specialized senses</h2>
+<h3 id="1-1-general-meanings-with-examples">1.1 General meanings with examples</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>General meaning 一般义</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>concentration</td>
+<td>the ability to focus your attention 专注</td>
+<td><em>The exam requires a lot of concentration.</em></td>
+</tr>
+<tr>
+<td>corridor</td>
+<td>a narrow passage between rooms 走廊</td>
+<td><em>Students wait in the corridor before class.</em></td>
+</tr>
+<tr>
+<td>corruption</td>
+<td>dishonest or illegal behaviour by people in power 腐败</td>
+<td><em>The minister resigned after accusations of corruption.</em></td>
+</tr>
+<tr>
+<td>majority</td>
+<td>the larger number or part of a group 大多数</td>
+<td><em>The majority of students passed.</em></td>
+</tr>
+<tr>
+<td>metre</td>
+<td>a unit of length (100 cm) 米</td>
+<td><em>The room is five metres long.</em></td>
+</tr>
+<tr>
+<td>stress</td>
+<td>mental pressure or worry 压力</td>
+<td><em>Many students suffer from stress before exams.</em></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-2-match-sentences-1-6-with-disciplines">1.2 Match sentences 1–6 with disciplines</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>Discipline</th>
+<th>Specialized sense 专业义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 …from birth to the age of <strong>majority</strong></td>
+<td><strong>Law</strong></td>
+<td>the age at which a person legally becomes an adult (usually 18) 法定成年年龄</td>
+</tr>
+<tr>
+<td>2 …confined to the river <strong>corridor</strong></td>
+<td><strong>Ecology</strong></td>
+<td>a narrow strip of habitat that connects areas, e.g. along a river 生态廊道</td>
+</tr>
+<tr>
+<td>3 …protecting data from accidental <strong>corruption</strong></td>
+<td><strong>Computer Science</strong></td>
+<td>errors that damage data so it cannot be read correctly 数据损坏</td>
+</tr>
+<tr>
+<td>4 …not altering a poem's <strong>metre</strong></td>
+<td><strong>Literature</strong></td>
+<td>the rhythm pattern of stressed and unstressed syllables in poetry 格律、韵律</td>
+</tr>
+<tr>
+<td>5 …liable to crack under high tensile <strong>stress</strong></td>
+<td><strong>Engineering</strong></td>
+<td>force acting on a material per unit area 应力</td>
+</tr>
+<tr>
+<td>6 …high <strong>concentrations</strong> of organic and inorganic salts</td>
+<td><strong>Chemistry</strong></td>
+<td>the amount of a substance in a liquid or mixture 浓度</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-3-speculate-on-the-specialized-meanings">1.3 Speculate on the specialized meanings</h3>
+<blockquote class="">
+<p>🟣 <strong>Model:</strong> If <em>corruption</em> generally means making something bad or dishonest, then in Computer Science I guess it refers to data that has been damaged so it no longer works properly. If <em>stress</em> means pressure on a person, then in Engineering it probably means physical pressure or force on a material.</p>
+</blockquote>
+<p class="tip">💡 句型 <em>If X generally means …, then in [discipline] I guess it refers to …</em>：从一般义推专业义。</p>
+<hr />
+<h2 id="task-2-understanding-grammatical-differences-in-us">Task 2 Understanding grammatical differences in usage</h2>
+<h3 id="2-1-concentration-general-vs-specialized-sense">2.1 Concentration: general vs specialized sense</h3>
+<ul>
+<li>General sense (ability to focus) → <strong>uncountable</strong> only: <em>a great deal of concentration</em>.</li>
+<li>Specialized sense (amount of a substance) → <strong>countable and uncountable</strong>, so it can be <strong>plural</strong>: <em>glucose concentrations in the blood</em>.</li>
+</ul>
+<p class="tip">💡 专业义往往“可数化”：可以说 <em>high concentrations</em>，但不能说 <em>*many concentrations</em> 来表示“专注”。</p>
+<h3 id="2-2-2-3-meaning-and-grammatical-difference-of-each">2.2–2.3 Meaning and grammatical difference of each pair</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>a</th>
+<th>b</th>
+<th>Grammatical difference 语法区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 generation</td>
+<td>the process of producing (electricity) 发电、产生</td>
+<td>people born around the same time 一代人</td>
+<td>a = <strong>uncountable</strong> noun; b = <strong>countable</strong> noun (<em>three generations</em>)</td>
+</tr>
+<tr>
+<td>2 exhibit(s)</td>
+<td>an object displayed in a museum 展品</td>
+<td>to show (a trend/feature) 表现出</td>
+<td>a = <strong>countable noun</strong>; b = <strong>verb</strong></td>
+</tr>
+<tr>
+<td>3 behaviour(s)</td>
+<td>the way people act in general 行为</td>
+<td>specific actions that can be observed/measured 具体行为</td>
+<td>a = <strong>uncountable</strong>; b = <strong>countable / plural</strong> (psychology usage)</td>
+</tr>
+<tr>
+<td>4 practice(s)</td>
+<td>real action as opposed to theory 实践中</td>
+<td>a usual way of doing something 做法、惯例</td>
+<td>a = <strong>uncountable</strong> (<em>in practice</em>); b = <strong>countable / plural</strong></td>
+</tr>
+<tr>
+<td>5 construct</td>
+<td>an idea or concept created by people 概念建构</td>
+<td>to build 建造</td>
+<td>a = <strong>noun</strong> (stress on the first syllable: <strong>CON</strong>struct); b = <strong>verb</strong> (con<strong>STRUCT</strong>)</td>
+</tr>
+<tr>
+<td>6 means / mean</td>
+<td>a method or way 手段、方式</td>
+<td>the average 平均数</td>
+<td>a = noun <em>means</em> (same form in singular and plural: <em>a means</em>); b = <strong>countable noun</strong> <em>mean</em> (<em>the arithmetic mean</em>)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 记忆技巧：看前面有没有冠词或复数形式。<em>a means</em>（单数也带 s）、<em>the mean</em>（平均数）、<em>mean</em>（动词：意思是）是三个不同的用法。</p></section>
+<p class="foot">EAP C1 · Oxford EAP coursebook practice notes</p>
+</main>
+<button class="totop" type="button" aria-label="Back to top" onclick="scrollTo({top:0})">↑</button>
+<script>
+(function(){var r=document.documentElement,k='eap-theme';try{var s=localStorage.getItem(k);if(s)r.setAttribute('data-theme',s);}catch(e){}
+document.getElementById('theme').onclick=function(){var d=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+var n=d==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem(k,n);}catch(e){}};})();
+</script>
+</body>
+</html>
