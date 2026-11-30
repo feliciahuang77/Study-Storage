@@ -7,13 +7,13 @@
 <style>
 :root{--bg:#f6f3ff;--panel:#fff;--text:#2d264b;--muted:#736b8e;--accent:#6d56d6;--accent-soft:#ede9fe;
 --border:#e4dcff;--th:#f3efff;--model-bg:#f5f3ff;--model-bd:#8b5cf6;--tip-bg:#ecfdf3;--tip-bd:#22c55e;
---you-bg:#fffbea;--you-bd:#eab308;--warn-bg:#fff4e6;--warn-bd:#f97316;--code:#f1edff}
+--you-bg:#fffbea;--zh-bg:#eef6ff;--zh-bd:#3b82f6;--you-bd:#eab308;--warn-bg:#fff4e6;--warn-bd:#f97316;--code:#f1edff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c1b;--panel:#1a152e;--text:#ece9ff;--muted:#a59fc8;
 --accent:#a78bfa;--accent-soft:#2a2150;--border:#2f2754;--th:#231c40;--model-bg:#211a3d;--model-bd:#a78bfa;--tip-bg:#10261b;
---tip-bd:#22c55e;--you-bg:#2a2410;--you-bd:#eab308;--warn-bg:#2b1a0c;--warn-bd:#fb923c;--code:#2a2150}}
+--tip-bd:#22c55e;--you-bg:#2a2410;--you-bd:#eab308;--zh-bg:#0f1d33;--zh-bd:#60a5fa;--warn-bg:#2b1a0c;--warn-bd:#fb923c;--code:#2a2150}}
 :root[data-theme="dark"]{--bg:#0f0c1b;--panel:#1a152e;--text:#ece9ff;--muted:#a59fc8;--accent:#a78bfa;--accent-soft:#2a2150;
 --border:#2f2754;--th:#231c40;--model-bg:#211a3d;--model-bd:#a78bfa;--tip-bg:#10261b;--tip-bd:#22c55e;--you-bg:#2a2410;
---you-bd:#eab308;--warn-bg:#2b1a0c;--warn-bd:#fb923c;--code:#2a2150}
+--you-bd:#eab308;--zh-bg:#0f1d33;--zh-bd:#60a5fa;--warn-bg:#2b1a0c;--warn-bd:#fb923c;--code:#2a2150}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",Roboto,Arial,sans-serif}
@@ -37,6 +37,7 @@ hr{border:none;border-top:1px dashed var(--border);margin:22px 0}
 table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:420px}
 th,td{border:1px solid var(--border);padding:6px 9px;vertical-align:top;text-align:left}th{background:var(--th)}
 blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--model-bd);background:var(--model-bg);border-radius:8px}
+blockquote.zh{border-left:4px solid var(--zh-bd);background:var(--zh-bg)}
 blockquote.you{border:2px dashed var(--you-bd);background:var(--you-bg)}
 blockquote.warn,p.warn{border-left:4px solid var(--warn-bd);background:var(--warn-bg)}
 p.tip,ul.tip{background:var(--tip-bg);border-left:4px solid var(--tip-bd);padding:8px 12px;border-radius:8px}
@@ -59,7 +60,7 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </div></header>
 <main>
 <nav class="toc"><details open><summary>📑 目录 Contents</summary><ul><li class="h1"><a href="#5a-reading-journal-articles-2">5A Reading · Journal articles (2)</a><ul><li><a href="#task-1-critical-thinking-analysing-and-evaluating-">Task 1 Critical thinking: analysing and evaluating a definition</a></li><li><a href="#task-2-identifying-arguments-from-sources">Task 2 Identifying arguments from sources</a></li><li><a href="#academic-language-citations-3-quotation-paraphrase">Academic language: Citations (3) Quotation, paraphrase, and summary 直接引用、转述与概括</a></li><li><a href="#task-3-recognizing-different-types-of-citation">Task 3 Recognizing different types of citation</a></li><li><a href="#task-4-differentiating-between-cited-material-and-">Task 4 Differentiating between cited material and comment</a></li><li><a href="#task-5-identifying-supporting-evidence-from-source">Task 5 Identifying supporting evidence from sources</a></li><li><a href="#academic-language-citations-4-focus-on-author-or-c">Academic language: Citations (4) Focus on author or content</a></li><li><a href="#task-6-understanding-focus-in-citations">Task 6 Understanding focus in citations</a></li><li><a href="#task-7-independent-research-citation-in-your-disci">Task 7 Independent research: citation in your discipline</a></li></ul></li><li class="h1"><a href="#5b-writing-citation">5B Writing · Citation</a><ul><li><a href="#task-1-critical-thinking-why-do-we-reference-sourc">Task 1 Critical thinking: why do we reference sources?</a></li><li><a href="#task-2-attributing-citations">Task 2 Attributing citations</a></li><li><a href="#task-3-avoiding-plagiarism">Task 3 Avoiding plagiarism</a></li><li><a href="#academic-language-citations-5-introducing-citation">Academic language: Citations (5) Introducing citations 引入引用</a></li><li><a href="#task-4-varying-reporting-structures">Task 4 Varying reporting structures</a></li><li><a href="#task-5-citing-accurately-from-sources">Task 5 Citing accurately from sources</a></li><li><a href="#task-6-citing-from-secondary-sources">Task 6 Citing from secondary sources</a></li><li><a href="#task-7-identifying-recording-and-using-references-">Task 7 Identifying, recording, and using references in writing</a></li></ul></li></ul></details></nav>
-<p class="tip">💡 图例：<b>紫色框</b> = 范文/参考答案；<b>黄色虚线框 🟨</b> = 需要换成你自己的内容；<b>绿色</b> = 中文解析与技巧；<b>橙色 ⚠️</b> = 依赖音频/视频或书中未附页面，属于推测，请上课核对。</p>
+<p class="tip">💡 图例：<b>蓝色框 🀄</b> = 中文题意与解题思路；<b>紫色框</b> = 范文/参考答案；<b>黄色虚线框 🟨</b> = 需要换成你自己的内容；<b>绿色</b> = 中文解析与技巧；<b>橙色 ⚠️</b> = 依赖音频/视频或书中未附页面，属于推测，请上课核对。</p>
 <section class="mod"><h1 id="5a-reading-journal-articles-2" class="mod">5A Reading · Journal articles (2)</h1>
 <blockquote class="">
 <p><strong>要点：</strong> 文献综述 (literature review) 中的引用：辨认论点与证据、引用类型（quotation / paraphrase / summary）、引用焦点（author-content / content-author）。
@@ -68,11 +69,17 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 <h2 id="task-1-critical-thinking-analysing-and-evaluating-">Task 1 Critical thinking: analysing and evaluating a definition</h2>
 <p><strong>Definition:</strong> <em>people in poverty</em> = people with a household income below 60 per cent of the national median income.</p>
 <h3 id="1-1-unknown-words">1.1 Unknown words</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>读 people in poverty 的定义，查清生词。</p>
+</blockquote>
 <ul>
 <li><strong>household income</strong> 家庭收入：the total income of all the people living in one home</li>
 <li><strong>median</strong> 中位数：the middle value when all incomes are listed from lowest to highest (not the same as the <em>mean</em>/average)</li>
 </ul>
 <h3 id="1-2-would-a-person-in-this-category-in-the-uk-be-s">1.2 Would a person in this category in the UK be seen as poor from these perspectives?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>讨论在英国属于这一类的人，从四种不同视角看在多大程度上会被视为“穷人”。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -99,12 +106,17 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </tr>
 </tbody>
 </table></div>
+<p class="tip">💡 <strong>中文解析：</strong> 这道题想让你意识到“贫困”是<strong>相对的</strong>：同一个收入水平，在英国中产眼里是穷，在邻居眼里取决于社区，在东欧国家的人看来可能并不穷，在发展中国家的人看来甚至算富裕。这就引出 Text 1 讨论的核心问题：欧盟应该用各国自己的相对标准，还是统一的标准？</p>
 <p class="tip">💡 关键概念：<strong>relative poverty 相对贫困</strong>（与本国一般生活水平比较）vs <strong>absolute poverty 绝对贫困</strong>（缺乏基本生存条件，如世界银行的每天收入标准）。</p>
 <h3 id="1-3-do-you-agree-with-the-definition">1.3 Do you agree with the definition?</h3>
-<blockquote class="you">
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>你同意这个贫困定义吗？说明理由。</p>
 <p>🟨 <strong>[PERSONALISE] Model:</strong> I partly agree. It is useful because it reflects whether people can take part in normal life in their own society. However, it measures <strong>inequality</strong> rather than real hardship: if everyone's income fell, the number of "poor" people might stay the same. It also ignores wealth, housing costs and access to services.</p>
 </blockquote>
 <h3 id="1-4-problems-in-defining-poverty-across">1.4 Problems in defining poverty across …</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>分析在一个国家、一个更大区域（如欧盟）和国际范围内定义贫困分别会遇到什么问题。</p>
+</blockquote>
 <ul>
 <li><strong>an individual country:</strong> regional differences in living costs (e.g. London vs rural areas); different household sizes; income does not show savings or debts.</li>
 <li><strong>a wider region (EU):</strong> huge gaps in living standards between member states, so a national 60% line means very different things; should there be one EU-wide line?</li>
@@ -113,6 +125,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 <hr />
 <h2 id="task-2-identifying-arguments-from-sources">Task 2 Identifying arguments from sources</h2>
 <h3 id="2-1-notes-on-text-1-source-information">2.1 Notes on Text 1 (source information)</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>根据文末出处信息，为 Text 1（论文《扩大后的欧盟贫困指标比较》引言节选）记录体裁、读者、目的、出版时间。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -140,12 +155,19 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </tbody>
 </table></div>
 <h3 id="2-2-discuss">2.2 Discuss</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>两人一组读 Text 1，讨论：如何理解欧盟范围的“贫困风险”指标？这一指标存在哪些问题？文中哪些观点与 Task 1 的讨论重合？</p>
+</blockquote>
 <ul>
 <li><strong>EU-wide 'at risk of poverty' (ARP) indicator:</strong> people whose disposable income (adjusted for household size and composition) is below <strong>60% of the national median</strong>. It is <strong>relative</strong> and <strong>national</strong>: each country has its own line.</li>
 <li><strong>Issues raised:</strong> (1) after EU enlargement the gap between rich and poor member states widened, so national measures make comparison between old and new member states difficult (Guio); (2) governments treat it as a measure of <strong>income inequality</strong>, not poverty itself (Förster); (3) the purely national frame of reference is limited, so an EU-wide measure may be needed (Fahey etc.); (4) low income alone does not identify people who actually experience <strong>deprivation</strong> (Nolan &amp; Whelan).</li>
 <li><strong>Overlap with Task 1:</strong> the relative vs absolute debate; different perspectives across countries (Task 1.2); problems of a wider region like the EU (Task 1.4).</li>
 </ul>
 <h3 id="2-3-match-sources-with-statements">2.3 Match sources with statements</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>再读 Text 1，把各个来源与对应的观点配对。</p>
+<p><strong>思路：</strong>在原文中找每个作者名，看紧跟其后的转述动词和内容（<em>Guio observes … / Förster notes … / Fahey argues …</em>）。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -182,6 +204,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </table></div>
 <p class="tip">💡 最后一条在正文里没有直接写作者名，是通过 <strong>脚注 1</strong> 引出的："<em>For a recent review of this evidence, see Nolan and Whelan (2007).</em>"</p>
 <h3 id="2-4-which-sources-would-you-read-to-find-out-more-">2.4 Which sources would you read to find out more about …</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>想进一步了解以下三方面内容，你会去读文中引用的哪些来源？说明理由。</p>
+</blockquote>
 <ul>
 <li><strong>the background to current definitions and indicators:</strong> <strong>Townsend (1979)</strong> (the conceptual foundation) and <strong>European Commission (2004)</strong> (the official justification).</li>
 <li><strong>possible alternative measures across the EU:</strong> <strong>Fahey (2007)</strong>, <strong>Brandolini (2007)</strong>, <strong>Kangas &amp; Ritakallio (2007)</strong> (EU-wide measures); also <strong>Nolan &amp; Whelan (2007)</strong> (deprivation-based measures).</li>
@@ -217,6 +242,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </table></div>
 <h2 id="task-3-recognizing-different-types-of-citation">Task 3 Recognizing different types of citation</h2>
 <h3 id="3-1-3-2-citations-in-text-1-and-why-the-writers-ch">3.1–3.2 Citations in Text 1 and why the writers chose each type</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>找出 Text 1 中的所有引用，判断各属于 a–f 哪一类（短引用、长引用、转述、概括、脚注、多个来源支持同一观点），并说明作者为什么这样选择。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -264,6 +292,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </tbody>
 </table></div>
 <h3 id="3-3-identify-the-types-of-citation-a-e">3.3 Identify the types of citation a–e</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>判断 a–e 五个引用例子分别属于哪种引用类型。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -302,6 +333,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </table></div>
 <p class="warn">⚠️ 3.3 a 选 paraphrase 或 summary 都说得通（看原文是一句还是整篇），课上以老师答案为准。</p>
 <h3 id="3-4-conventions-for-each-type">3.4 Conventions for each type</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>两人一组，记下每种引用类型的格式规范，如标点、缩写、文内引注的位置。</p>
+</blockquote>
 <ul>
 <li><strong>Short quotation:</strong> inside single quotation marks '…'; page number often given; can be part of the writer's sentence.</li>
 <li><strong>Long quotation:</strong> indented as a separate block, <strong>no</strong> quotation marks, reference at the end; introduced with a colon (<em>in the following terms:</em>).</li>
@@ -315,7 +349,8 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 <hr />
 <h2 id="task-4-differentiating-between-cited-material-and-">Task 4 Differentiating between cited material and comment</h2>
 <h3 id="4-1-identify-the-parts">4.1 Identify the parts</h3>
-<blockquote class="">
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>作者呈现引用的方式能体现其对来源的立场。在例句中找出：来自来源的内容、文内引注、体现作者评价或立场的语言。</p>
 <p>The current set of common EU-indicators of poverty <strong>relies heavily</strong> on such measures. The emphasis on <strong>a purely relative</strong> perspective <strong>has been justified</strong> by the European Commission in the following terms: <em>An absolute notion is considered less relevant …</em> (European Commission, 2004).</p>
 </blockquote>
 <ul>
@@ -324,10 +359,16 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 <li><strong>c Evaluative language / stance:</strong> <em>relies heavily</em>, <em>a purely relative perspective</em>, <em>has been justified</em> → the writers suggest the EU depends too much on one type of measure, and that the Commission is <strong>defending</strong> a position that can be questioned. (The next paragraph begins with <em>However</em>, confirming their critical stance.)</li>
 </ul>
 <h3 id="4-2-the-alternative-version">4.2 The alternative version</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>比较改写版与原文：改写版有没有评价性语言？有没有表达作者立场？</p>
+</blockquote>
 <p><em>The current set … <strong>is based on</strong> such measures. The reasons for this relative perspective <strong>are explained</strong> by the European Commission as follows: …</em></p>
 <p>→ <strong>No evaluative language; no stance.</strong> <em>is based on</em> and <em>explained</em> are neutral, while the original <em>relies heavily</em>, <em>purely</em> and <em>justified</em> signal doubt or criticism.</p>
 <p class="tip">💡 <em>justify</em> 暗示“为某个有争议的做法辩护”，<em>explain</em> 只是“解释”。选什么转述动词就表明了作者的立场。</p>
 <h3 id="4-3-which-citations-in-task-3-3-include-evaluative">4.3 Which citations in Task 3.3 include evaluative comment?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>回看 Task 3.3 的 a–e：哪些引用带有作者的评价？找出评价性语言，并说明作者对所引观点的立场。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -367,6 +408,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 <hr />
 <h2 id="task-5-identifying-supporting-evidence-from-source">Task 5 Identifying supporting evidence from sources</h2>
 <h3 id="5-1-which-points-are-mentioned-in-text-2">5.1 Which points are mentioned in Text 2?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>Text 2 是一篇关于人一生就业模式的论文引言。读后勾出文中提到的观点。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -419,6 +463,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </tbody>
 </table></div>
 <h3 id="5-2-what-evidence-citations-supports-each-point">5.2 What evidence (citations) supports each point?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>对 Text 2 中提到的每个观点，找出作者提供了什么引用证据（如有）。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -454,6 +501,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </tbody>
 </table></div>
 <h3 id="5-3-why-do-some-points-have-no-citation">5.3 Why do some points have no citation?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>为什么有些观点没有引用支持？选出最佳答案。</p>
+</blockquote>
 <p>✅ <strong>Common knowledge does not need a citation.</strong> The growth of women's employment and labour-saving devices are widely known general trends in advanced economies.</p>
 <p class="tip">💡 常识（广为人知、无争议的事实）不用引用；具体数据、他人观点、有争议的说法必须引用。</p>
 <hr />
@@ -464,6 +514,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </ul>
 <h2 id="task-6-understanding-focus-in-citations">Task 6 Understanding focus in citations</h2>
 <h3 id="6-1-which-statements-describe-text-1-and-text-2">6.1 Which statements describe Text 1 and Text 2?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>判断四个描述分别更符合 Text 1 还是 Text 2。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -490,7 +543,11 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </tr>
 </tbody>
 </table></div>
+<p class="tip">💡 <strong>中文解析：</strong> Text 1（贫困指标）是一篇<strong>观点综述</strong>：列出不同学者的观点和批评，所以作者名很重要，多用 <em>Guio observes / Fahey argues</em>。Text 2（就业模式）是<strong>背景概述</strong>：讲 1970 年代以来的社会趋势，引用只是为这些事实提供证据，所以把引注放在句末括号里。</p>
 <h3 id="6-2-compare-the-use-of-citations">6.2 Compare the use of citations</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>两人一组，从引用的数量/密度、类型（直接引用、转述、概括）和焦点（作者在前、内容在前）三方面比较两篇文本的引用方式。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -526,6 +583,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </section><section class="mod"><h1 id="5b-writing-citation" class="mod">5B Writing · Citation</h1>
 <h2 id="task-1-critical-thinking-why-do-we-reference-sourc">Task 1 Critical thinking: why do we reference sources?</h2>
 <h3 id="1-1-discuss-comments-1-9">1.1 Discuss comments 1–9</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>小组讨论关于“为什么要在学术写作中引用文献”的九种说法，每种对你来说是否成立，以及是否普遍合理。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -583,8 +643,15 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </tbody>
 </table></div>
 <h3 id="1-2-which-version-1-3-is-clearest-and-most-persuas">1.2 Which version (1–3) is clearest and most persuasive?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>看一篇生物学学生论文引言的三个版本，哪个最清楚、最有说服力？为什么？</p>
+</blockquote>
 <p><strong>Extract 2</strong> is the clearest and most persuasive. It paraphrases the source in the student's own words, gives in-text references (<em>Schultheiss &amp; Cheng, 2013</em>; <em>ibid.</em>), and adds the student's own explanation and reasoning (<em>thus allowing the animal to return …</em>, <em>and so clearly demands a different search strategy</em>). Extract 1 has <strong>no reference at all</strong>, and Extract 3 relies too much on the original wording, so the student's own voice is weak.</p>
+<p class="tip">💡 <strong>中文解析：</strong> 版本 1 没有任何引注，内容和措辞几乎都来自原文，属于抄袭。版本 3 虽然注明了出处，但大段照搬原句，只是在前面加了 <em>They explain that</em>，学生自己的声音很弱。版本 2 用自己的话转述，有引注，还加了自己的推理（<em>thus allowing … / and so clearly demands …</em>），所以最清楚、最有说服力。</p>
 <h3 id="1-3-citation-types-in-extracts-1-3">1.3 Citation types in extracts 1–3</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>判断 1–3 三段摘录使用了哪种引用：直接引用、转述还是概括？是作者在前还是内容在前？</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -614,6 +681,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 <hr />
 <h2 id="task-2-attributing-citations">Task 2 Attributing citations</h2>
 <h3 id="2-1-2-3-how-far-is-each-situation-plagiarism-check">2.1–2.3 How far is each situation plagiarism? (checked against Text 1, <em>Cheating</em>)</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>小组讨论 a–d 四种情况在多大程度上构成抄袭 (plagiarism)；然后读 Text 1 核对答案，并具体说明在什么情况下算或不算抄袭。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -647,6 +717,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </table></div>
 <p class="tip">💡 核心原则（Text 1）：作业必须是 <strong>your own ideas and your own words</strong>；不是你的，就必须注明出处。</p>
 <h3 id="2-4-discussion">2.4 Discussion</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>讨论学生抄袭的可能原因、故意抄袭与无意抄袭的区别、老师怎样发现抄袭，以及可能的处罚。</p>
+</blockquote>
 <ul>
 <li><strong>Reasons for plagiarism:</strong> time pressure, lack of confidence in English, not understanding referencing rules, different academic cultures, easy cut-and-paste.</li>
 <li><strong>Intentional vs accidental:</strong> intentional = deliberately copying / buying essays; accidental = poor note-taking (forgetting which words were copied), weak paraphrasing, missing references. Both may be penalized.</li>
@@ -656,6 +729,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 <hr />
 <h2 id="task-3-avoiding-plagiarism">Task 3 Avoiding plagiarism</h2>
 <h3 id="3-1-compare-extracts-1-3-task-1-2-with-the-origina">3.1 Compare extracts 1–3 (Task 1.2) with the original source (Text 2)</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>两人一组，把 Task 1 中的摘录 1–3 与原文 Text 2 对比：有没有不注明出处、直接照搬原文的短语或句子？</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -679,6 +755,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </tbody>
 </table></div>
 <h3 id="3-2-evaluate-the-extracts-with-the-criteria">3.2 Evaluate the extracts with the criteria</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>用三条标准评价这三段摘录：观点是否注明出处？直接引用格式是否正确？非引用部分是否做了恰当的转述？</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -720,6 +799,10 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </ul>
 <h2 id="task-4-varying-reporting-structures">Task 4 Varying reporting structures</h2>
 <h3 id="4-1-choose-the-best-verb-to-use-with-the-noun">4.1 Choose the best verb to use with the noun</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>为每句选出与粗体名词最搭配的动词。</p>
+<p><strong>思路：</strong>这是动词与名词的固定搭配题，要整体记忆：propose a model, place emphasis on, develop a theory, make observations, provide an explanation, give a description, offer a definition, present an argument。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -772,6 +855,9 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </tbody>
 </table></div>
 <h3 id="4-2-match-the-beginnings-and-endings-meaning-langu">4.2 Match the beginnings and endings (meaning + language pattern)</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>根据意思和语言结构，把句子开头与结尾配对。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -817,7 +903,8 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 <hr />
 <h2 id="task-5-citing-accurately-from-sources">Task 5 Citing accurately from sources</h2>
 <h3 id="5-1-write-a-sentence-with-a-citation-from-texts-3-">5.1 Write a sentence with a citation from Texts 3–5</h3>
-<blockquote class="">
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>两人一组，按指南为 Texts 3–5 各写一个包含引用的句子。</p>
 <p>🟣 <strong>Text 3 (example from the book):</strong> <em>Thorup et al. (2010) explain that, whilst small enough tags have now been developed to track the movements of small migratory birds, satellite technology is not yet accurate enough to establish a global tracking system.</em></p>
 <p>🟣 <strong>Text 4 (ants, paraphrase, author focus):</strong> <em>Schultheiss and Cheng (2013) found that desert ants quickly learnt the location of a renewable food source and, when it was removed, searched for it systematically in loops centred on its previous position. Interestingly, they also observed that the type of food affected the ants' search behaviour, which suggests that foraging strategies may be more flexible than previously assumed.</em></p>
 <p>🟣 <strong>Text 5 (honey bees, content focus):</strong> <em>Honey bees maintain a constant hive temperature through several mechanisms, including heat-shielding, in which young worker bees position themselves on the hot inner walls of the hive to protect the developing brood (Starks et al., 2005).</em></p>
@@ -828,16 +915,25 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 - 最后加一句 <em>which suggests …</em> 就是 guidelines 第 6 条要求的 <strong>评价/解读</strong>。
 - 三位及以上作者用 <em>et al.</em>。</p>
 <h3 id="5-2-peer-evaluation">5.2 Peer evaluation</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>与另一组交换句子，按指南评价并给出反馈。</p>
+</blockquote>
 <p class="tip">💡 用 guidelines 1–8 检查对方的句子：是否用了自己的话？引用类型和焦点是否合适？转述动词是否准确？是否有评价？in-text reference 格式是否正确？</p>
 <hr />
 <h2 id="task-6-citing-from-secondary-sources">Task 6 Citing from secondary sources</h2>
 <h3 id="6-1-explain-the-concepts-text-6">6.1 Explain the concepts (Text 6)</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>读 Text 6（学生指南），解释一手来源、二手来源和曲解三个概念。</p>
+</blockquote>
 <ul>
 <li><strong>primary source</strong> 一手来源：the original work in which ideas or research findings were first published (e.g. the original research article).</li>
 <li><strong>secondary source</strong> 二手来源：a work that reports or discusses other people's research (e.g. a textbook citing a study).</li>
 <li><strong>misrepresentation</strong> 曲解：presenting someone's ideas or findings inaccurately; e.g. a textbook author misunderstands the original study, and if you cite it as if you read the original, the error appears to be yours.</li>
 </ul>
 <h3 id="6-2-complete-the-in-text-references">6.2 Complete the in-text references</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>为 1–3 三个二手引用补全文内引注。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -868,6 +964,10 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 <hr />
 <h2 id="task-7-identifying-recording-and-using-references-">Task 7 Identifying, recording, and using references in writing</h2>
 <h3 id="7-1-add-the-missing-stages">7.1 Add the missing stages</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>把四个缺失的步骤填进“查找、记录和使用文献”的流程表。</p>
+<p><strong>思路：</strong>按做研究的自然顺序想：先确定关键词 → 搜索 → 筛选 → 精读 → 记录出处 → 做笔记 → 选引用 → 加文内引注 → 核对引用 → 核对参考文献列表。</p>
+</blockquote>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -919,7 +1019,8 @@ h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
 </tbody>
 </table></div>
 <h3 id="7-2-discussion">7.2 Discussion</h3>
-<blockquote class="you">
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>小组讨论：哪些步骤总是必需的，哪些因人或因任务而异？哪些你已经在做，哪些是新的？在查找、记录和使用文献的过程中可能遇到什么问题？如何解决？</p>
 <p>🟨 <strong>[PERSONALISE] Model ideas:</strong>
 - <strong>Always essential:</strong> recording full reference details (5), in-text references (8), checking citations (9) and the reference list (10), because mistakes here can lead to plagiarism.
 - <strong>Varies by person / task:</strong> how you search (2) and how much detail you read (4) depend on the topic and deadline; some people take notes by hand, others use software.
