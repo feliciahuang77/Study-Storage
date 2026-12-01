@@ -470,4 +470,87 @@ For this, one uses so-called **one-way functions**. The idea is: **with some add
 
 [Editor's note: this additional knowledge is usually called a **trapdoor**, and such functions are called trapdoor one-way functions.]
 
+[Gap in the recording here.]
+
+### Example: multiplication vs. factorization
+
+… what you would practically do. Why is one direction easier? Because you can generate **big numbers and simply multiply them**. This operation is easy.
+
+However, if you release the product, then, according to the statement I am communicating to you, **there is no efficient mathematical algorithm that finds the factors of a big number**. That is why one direction is easy and the other is difficult. If you have the two original numbers, you just multiply them, that's it. In simple words, and I am being a bit careless when I say this, the product is going to be your public [key]. Somebody who does not know your factors will have a hard time finding them, because they more or less have to do a **brute force** and try out all possible numbers.
+
+Of course I am talking about **huge numbers**, not the small examples we did our calculations on. In practice you use huge numbers, and you also start with **prime numbers** for this multiplication.
+
+### In-class Q&A: Why start with prime numbers?
+
+> **Lecturer:** Why does it make sense to start with prime numbers? What would that protect against, especially given the factorization challenge I just mentioned?
+>
+> **Student:** So that the GCD is 1?
+>
+> **Lecturer:** Yes, but that is not the main thing. Think of the analogy of making it difficult. Say I don't use prime numbers, just any number. What kind of problem could I have?
+>
+> **Student:** For a prime number there is only one way to get the product: only those two numbers, only that prime can be a factor.
+>
+> **Lecturer:** Exactly. If I take an arbitrary number, I have to solve this problem myself first: I need to know whether there are other factors that are maybe easy to compute. Maybe it is divisible by 3, or by 5, which is easy to check, but I would have to check very many numbers. If I have a big prime number, there is nothing to find except the one divisor. And it also means that whoever tries to solve the problem will have a hard time, because they do not know which prime I used, and they have to try out a lot of different numbers. That is a very rough idea of why it makes sense.
+
+### Hard problems behind the methods
+
+The first encryption method we look at is based on this **difficulty of factorization**: given a huge number, there is no efficient way to compute its factors. For the creator of the keys, it is a piece of cake: you select two numbers yourself and multiply them. The forward operation is straightforward for you; the backward operation, going from the product to the factors, is not.
+
+Methods such as the **Diffie–Hellman key exchange** (which, although it is used to agree on a symmetric key, is itself an asymmetric method) are based on another problem, the **discrete logarithm problem**. We will talk about it later.
+
+Overview of what we will look at:
+
+| Method | What it is | Underlying hard problem |
+|---|---|---|
+| **RSA** | Asymmetric encryption | Factorization |
+| **Diffie–Hellman** | Not an encryption method itself, but an asymmetric method for **agreeing on a symmetric key** | Discrete logarithm |
+| **ElGamal** | Asymmetric encryption that makes use of the idea of Diffie–Hellman | Discrete logarithm |
+| **Elliptic curves (ECC)** | Asymmetric methods on elliptic curves | Discrete logarithm, defined in a different way |
+
+### In-class Q&A: Why elliptic curves?
+
+> **Lecturer:** By the way, does anybody know why we use elliptic curves in cryptography? What was the main reason to have methods based on elliptic curves?
+>
+> **Student:** Compared to something like RSA, we can use smaller numbers, so it is easier to compute.
+>
+> **Lecturer:** Right, indeed. The main advantage of elliptic curve cryptography is that the **calculation is more efficient** than, for instance, standard RSA. It is not as efficient as symmetric encryption, but way better than RSA or Diffie–Hellman. That was the driving force behind **ECC (elliptic curve cryptography)**. We will discuss the exact gain of ECC compared to RSA later, when we discuss elliptic curves.
+>
+> **Student:** ECC is also much younger.
+>
+> **Lecturer:** Yes, it is younger. First we had RSA, and much later we got elliptic curves.
+
+---
+
+## 10. RSA
+
+### History
+
+But first, RSA. It is amazing how old this method is: it was proposed in **1977 at MIT** in the US, and for a long period of time it was **patented**. It is the **first public-key cryptosystem** that was proposed. The idea goes back to **Diffie and Hellman**, but they did not work it out completely as an encryption method.
+
+**RSA** is the abbreviation of the inventors' names: **Rivest, Shamir and Adleman**.
+
+The first picture [on the slide] was taken at the time they proposed it; the other one is much later, and nowadays they are even older.
+
+### Facts about RSA
+
+- RSA is an **asymmetric encryption and decryption scheme**.
+- It works with **different key lengths**. Nowadays we should use **at least 2048 bits**.
+
+> **Lecturer:** Compared to symmetric encryption, what comes to mind directly when you hear this?
+>
+> **Student:** The size is several times larger.
+>
+> **Lecturer:** Right, the **key is much longer**. For symmetric encryption we said that something over 100 bits is fine; here it is secure only starting from roughly 2000 bits. And if the key is much longer, what does that imply?
+>
+> **Student:** You pay for it with computation.
+>
+> **Lecturer:** Yes, you calculate with much bigger numbers. That is the problem: the **calculations are less efficient**. As we will see, elliptic curves allow **smaller key sizes for similar security**.
+
+[Editor's note: the student said roughly "4 to 5 times" larger. 2048 bits vs. 128 bits is in fact a factor of 16.]
+
+- RSA allows a **variable block size**, but the block must be **smaller than or equal to the key size**.
+- The **cipher blocks are always as long as the key**.
+- As I already told you, we rarely use asymmetric encryption for a longer time. We just use it to **get a symmetric key**, and then do everything else symmetrically.
+
 [Transcript continues; to be added.]
+
