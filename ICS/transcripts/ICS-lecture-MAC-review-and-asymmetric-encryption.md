@@ -251,6 +251,79 @@ Opening the brackets:
 
 φ(n) = pq − 1 − q + 1 − p + 1 = pq − p − q + 1 = **(p − 1)(q − 1)**
 
-[The recording stops in the middle of this calculation ("pq minus p plus q plus …"). The last step is completed here from the math.]
+If you multiply out (p − 1)(q − 1), this is exactly what you get. So we have shown that the formula holds. That was the proof.
+
+[The fragments overlap here slightly: one ends at "pq minus p plus q plus …", the next starts at "… presented as (p − 1)(q − 1)".]
+
+**Summary of the proof.**
+
+1. We started with the definition: n is the product of two primes p and q, and we wanted to show φ(n) = (p − 1)(q − 1).
+2. We considered all numbers we work with modulo n: the positive integers 1 to n − 1, i.e. 1 to pq − 1.
+3. We looked at the integers that are not relatively prime to n: the multiples of p (p, 2p, 3p, …, (q − 1)p) and the multiples of q (q, 2q, …, (p − 1)q).
+4. We counted them: the first set has q − 1 elements (index 1, 2, …, q − 1), the second p − 1. So (q − 1) + (p − 1) integers are not relatively prime to n.
+5. φ(n) counts the integers that are relatively prime to n. If we take all elements and subtract those that are not relatively prime, the ones that remain are exactly those that are relatively prime. This calculation gives (p − 1)(q − 1), which proves the equation.
+
+> **Lecturer:** Any questions? … All right.
+
+So this was **Euler's phi function** (also called **Euler's totient function**) for the product of two primes. And once again, for a prime number it is simply the number of integers smaller than that prime, because none of them divides the prime.
+
+---
+
+## 7. The Euclidean algorithm
+
+Next, we started looking at the **Euclidean algorithm**, so let's get back to it.
+
+The Euclidean algorithm computes the **GCD (greatest common divisor)** of two integers. If we find that the GCD is 1, then according to the theorem we learned, a **multiplicative inverse exists**, and we can then compute it with the **extended Euclidean algorithm**.
+
+### Idea: repeated reduction
+
+We take two integers as input and **reduce the bigger one by the smaller one**, and repeat.
+
+**Example: gcd(595, 408)** [different from the example on the blackboard last time]
+
+| Step | Reduction | Quotient | Remainder |
+|---|---|---|---|
+| 1 | 595 = 1 · 408 + 187 | 1 | 187 |
+| 2 | 408 = 2 · 187 + 34 | 2 | 34 |
+| 3 | 187 = 5 · 34 + 17 | 5 | 17 |
+| 4 | 34 = 2 · 17 + 0 | 2 | 0 |
+
+So **gcd(595, 408) = 17**.
+
+> **Lecturer:** So does a multiplicative inverse exist here? Yes or no?
+>
+> **Students:** Yes? … No?
+>
+> **Lecturer:** No, of course not. It would only exist if the outcome were 1.
+
+### Why does it work?
+
+Why does this algorithm give us the GCD? The reduction we perform is equivalent to **modular reduction**, and modular reduction is nothing else than subtracting the smaller number several times from the bigger number.
+
+So the question is: is **gcd(k, n)** the same as **gcd(k − n, n)**? That is the idea of the reduction. To show it, we show that every common divisor of k and n is also a common divisor of k − n and n, and vice versa.
+
+**Direction 1: if d divides k and n, then d divides k − n and n.**
+If d is a common divisor of k and n, then each of them is some coefficient times d:
+
+- k = j · d
+- n = l · d
+
+We do not know the values of j and l, but we can subtract the second equation from the first:
+
+k − n = j·d − l·d = (j − l) · d
+
+So the reduced value k − n is still d multiplied by some number, i.e. d divides k − n.
+
+**Direction 2: if d divides n and k − n, then d divides k and n.**
+In the same way, write:
+
+- n = y · d
+- k − n = x · d
+
+Adding the two equations: on the left, n + (k − n) = k; on the right, y·d + x·d = (x + y) · d. So d divides k.
+
+Therefore k, n and k − n, n have exactly the same common divisors, and in particular **gcd(k, n) = gcd(k − n, n)**. Repeating the reduction never changes the GCD, which is why the algorithm works.
+
+[Editor's note: the lecturer closed by restating direction 1; the second calculation actually proves direction 2, as written above.]
 
 [Transcript continues; to be added.]
