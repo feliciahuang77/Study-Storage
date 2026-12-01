@@ -1,8 +1,21 @@
-# ICS Lecture Transcript: MAC Review, Replay Attacks, Start of Asymmetric Encryption
+# ICS Lecture Transcript: MAC Review, Asymmetric Encryption Basics and RSA
 
 *Cleaned-up transcript of the lecture recording (Introduction to Cyber Security, Prof. Panchenko). Obvious speech-recognition errors are corrected, filler is removed, and the text is split by topic. Wording follows the lecturer as closely as possible. Editor's notes are in [square brackets].*
 
-*Status: in progress. The asymmetric-encryption part will be extended as more of the recording comes in.*
+*Status: complete for this lecture. A few short gaps in the recording are marked in the text.*
+
+**Contents**
+
+1. Recap: Why naive MAC constructions are not enough
+2. HMAC
+3. CBC-MAC / CMAC
+4. Replay attacks
+5. Asymmetric encryption (start)
+6. Modular arithmetic
+7. The Euclidean algorithm
+8. The extended Euclidean algorithm
+9. One-way functions
+10. RSA
 
 ---
 
@@ -552,5 +565,88 @@ The first picture [on the slide] was taken at the time they proposed it; the oth
 - The **cipher blocks are always as long as the key**.
 - As I already told you, we rarely use asymmetric encryption for a longer time. We just use it to **get a symmetric key**, and then do everything else symmetrically.
 
-[Transcript continues; to be added.]
+[Gap in the recording; the start of the next fragment is unclear ("… become. So put guarantee perfect quality …").]
+
+### What RSA can be used for
+
+- [Encryption, as above, mainly to exchange a symmetric key.]
+- **Encrypting authentication challenges.** We will see some examples of that later.
+- **Constructing digital signatures.** For digital signatures we already have the idea: we compute the **hash value** and then **encrypt the hash value with the private key**.
+
+### RSA key generation
+
+Let's start looking at RSA. It goes as follows.
+
+1. **Select two prime numbers p and q.** In reality these are huge primes.
+2. **Compute n = p · q.** This is straightforward.
+3. **Compute φ(n) = (p − 1)(q − 1).** Also straightforward.
+4. **Pick a candidate e** and run the **Euclidean algorithm**: is it invertible, i.e. gcd(e, φ(n)) = 1? Surprise, surprise, this is what we just learned. If it is not invertible, we forget it and take another candidate until we succeed. If yes, we are happy and **release n and e**: **(e, n) is the public key**.
+5. **Compute the private key d**: run the **extended Euclidean algorithm** to find d, the **inverse of e modulo φ(n)**. You can also compute it before releasing the public key; it does not matter. **d is the private key.**
+
+[The recording jumps from step 1 straight to checking invertibility; steps 2–3 are filled in from the lecturer's recap a moment later.]
+
+### In-class Q&A: How do we know such large numbers are prime?
+
+> **Student:** Once you choose two prime numbers, how do you make sure they are prime, since they are very large?
+>
+> **Lecturer:** There are particular **tests for primality** in practice. And, by the way, there was recent news in this regard. Has anybody heard?
+>
+> **Student:** [unclear in the recording] … hypothesis?
+>
+> **Lecturer:** Right, thank you. It is about how prime numbers are distributed. In general this is not known, or was not known. There was just this hypothesis from, I think, the 1950s or so. Now, with the help of AI, there apparently is a proof; the news was roughly two weeks ago. However, if I remember correctly, this proof is something like 10,000 pages long, and I don't know whether somebody has checked it already. I hope it can be split into parts so it can be checked in parallel. So, since a few weeks, there possibly exists a proof about the distribution of prime numbers.
+>
+> In general, though, there are tests for primality. You can imagine that this is a mathematical field of its own: analysis of prime numbers, their distribution, and so on. In practice you take a candidate, maybe with some hints about the distribution, and then you test whether the number is prime or not.
+
+[Editor's note: the name of the hypothesis is not intelligible in the recording, and the lecturer was unsure about the details of the news item. They are kept as said and have not been verified.]
+
+### In-class Q&A: Do we have to do this every time?
+
+> **Student:** Does RSA have to do this every single time when choosing p?
+>
+> **Lecturer:** First of all, you do not change the key that frequently. We are not talking about symmetric keys. Symmetric keys are needed very frequently: these are so-called **session keys**, and each time you communicate you generate a completely new key for symmetric encryption. For asymmetric encryption you do not need that, because you usually **keep the key for a longer period of time**, and you also do not use it to encrypt a lot of data.
+>
+> The key property here is that **p and q must stay secret**. If you generated a new key using the same p and q, there is a chance that someone could get these numbers, and then the method is broken. You rely on the secrecy of p and q. There are of course methods for generating related keys; remember, we discussed related keys when we talked about AES. With related keys you possibly reuse something from before. But in general, the quality of protection depends on the secrecy of p and q, and **reusing them is a potential risk**.
+>
+> The good news is that you do not need to generate keys very often. But let's first look at the general idea of how it works, and then we will discuss the implementation.
+
+### Recap of key generation, and why e and d are interchangeable
+
+So: you select two primes, compute the product, compute φ(n) = (p − 1)(q − 1), get a candidate for e, run the Euclidean algorithm to check that it is invertible, and if so release n and e. Then you compute the private key d with the extended Euclidean algorithm.
+
+Earlier I told you it does not matter which key you release. As you can see here, **e and d are in a way equivalent**: you can release one and keep the other secret. For example, you could just as well have selected d first, checked that it has a multiplicative inverse (the answer is yes, of course), and computed its inverse with the extended Euclidean algorithm. They are interchangeable as we use them in the calculation, **because each is the multiplicative inverse of the other**.
+
+And clearly, if
+
+e · d ≡ 1 (mod φ(n)),
+
+then their product is some factor times φ(n) plus 1:
+
+e · d = k · φ(n) + 1.
+
+This is just another way of writing it.
+
+### Encryption and decryption
+
+The last thing for today; we continue next time.
+
+We take two primes, compute the product, and find a number that is the multiplicative inverse modulo φ(n). If you release n but nobody knows the factors, **there is no efficient way to compute φ(n)**.
+
+You need to **encode your message as numbers smaller than n**. Then it is as simple as this:
+
+- **Encryption:** take the message m to the power of e, modulo n. Both e and n are parts of the public key.
+
+  **c = mᵉ mod n**
+
+- **Decryption:** take the ciphertext c to the power of d, also modulo n.
+
+  **m = cᵈ mod n**
+
+I will not go into details now; we will do it without stress at the beginning of the next lecture. But as you can already imagine: you raise the message to the power of e and then to the power of d, and e times d "yields 1", so you get m to the power of 1, which means the original message.
+
+[Editor's note: more precisely, e · d is not 1 but k · φ(n) + 1, so (mᵉ)ᵈ = m^(k·φ(n)+1) ≡ m (mod n). Why the m^(k·φ(n)) part disappears is what the next lecture covers.]
+
+### Outlook
+
+In the next lecture we will look at RSA more closely and in more detail. We will also discuss how to **perform the calculation efficiently**, because with big numbers you will quickly reach numbers that are no longer manageable. We will look at more efficient methods for that, and then we will start looking into … [the recording ends here].
+
 
