@@ -326,4 +326,73 @@ Therefore k, n and k − n, n have exactly the same common divisors, and in part
 
 [Editor's note: the lecturer closed by restating direction 1; the second calculation actually proves direction 2, as written above.]
 
+[Gap in the recording here.]
+
+### What we actually care about: gcd = 1
+
+… [then there exists a] **multiplicative inverse**. This is the case we are interested in. We are not interested in finding the GCD in general; we are interested in the case where the **GCD is 1**, because then a multiplicative inverse exists.
+
+The Euclidean algorithm on its own is pretty straightforward, but it only tells us **whether** the inverse exists. If it does not exist, the number is not interesting for us in crypto: we skip it and try another number until we find one that yields GCD 1. Once we have found such a number, the next step is **finding the inverse**.
+
+---
+
+## 8. The extended Euclidean algorithm
+
+To find the inverse we run the so-called **extended Euclidean algorithm**. It is simply another representation of the Euclidean algorithm, and it yields the multiplicative inverse.
+
+We return to the example from last time that we did not finish: **a = 15, n = 26**. We found that gcd(26, 15) = 1, so a multiplicative inverse exists.
+
+### Step 1: Write each line of the Euclidean algorithm as an equation
+
+For each line we write what the bigger number is equal to:
+
+| Line | Equation | Remainder |
+|---|---|---|
+| 1 | 26 = 1 · 15 + 11 | 11 |
+| 2 | 15 = 1 · 11 + 4 | 4 |
+| 3 | 11 = 2 · 4 + 3 | 3 |
+| 4 | 4 = 1 · 3 + 1 | 1 |
+| 5 | 3 = 3 · 1 + 0 | 0 |
+
+> **Lecturer:** Up to this point, everything clear? … Okay. We just rewrote what each number equals in terms of this operation.
+
+### Step 2: Express every remainder in terms of the original inputs 26 and 15
+
+The idea is to always write the remainder as a combination of our **two original inputs**, 26 and 15, keeping the coefficients explicit.
+
+- **Remainder 11:** 11 = 26 − 1 · 15. (Just line 1 rewritten for the remainder.)
+
+- **Remainder 4:** 4 = 15 − 1 · 11.
+  But I always want to see my original numbers, so I am unhappy with the 11.
+
+  > **Lecturer:** What do I do with the 11?
+  >
+  > **Student:** Replace it using the first equation.
+  >
+  > **Lecturer:** Right. I already know 11 in the form I like.
+
+  4 = 15 − 1 · (26 − 1 · 15) = **2 · 15 − 1 · 26**
+
+- **Remainder 3:** 3 = 11 − 2 · 4. Here I do not like 11 and 4, but I know how to replace both, because I did it before:
+
+  3 = (26 − 1 · 15) − 2 · (2 · 15 − 1 · 26) = **3 · 26 − 5 · 15**
+
+  [Editor's note: the lecturer was unsure whether the coefficient was 2 or 3 ("you need to double check"). It is 3: 3 · 26 − 5 · 15 = 78 − 75 = 3.]
+
+- **Remainder 1:** 1 = 4 − 1 · 3 = (2 · 15 − 1 · 26) − (3 · 26 − 5 · 15) = **7 · 15 − 4 · 26**
+
+  [Check: 7 · 15 − 4 · 26 = 105 − 104 = 1. ✓]
+
+In every step I keep the input numbers and only calculate the coefficients. This is a pretty straightforward process; it is once again the Euclidean algorithm, just written differently.
+
+### Step 3: From the last line to the inverse
+
+Now we come to the special situation we are interested in, which only works if **gcd = 1**. In the last line we have 1 equal to something. In general:
+
+1 = i · a + j · n
+
+where a and n are the original numbers. Now we apply the **modulo n** operation to both sides. What is 1 mod n? It is still 1. …
+
+[Editor's note, anticipating the next part: since j · n ≡ 0 (mod n), we get 1 ≡ i · a (mod n), so i is the inverse of a. In the example, 1 = 7 · 15 − 4 · 26, so **15⁻¹ ≡ 7 (mod 26)**. Check: 7 · 15 = 105 = 4 · 26 + 1.]
+
 [Transcript continues; to be added.]
