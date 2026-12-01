@@ -1,0 +1,256 @@
+# ICS Lecture Transcript: MAC Review, Replay Attacks, Start of Asymmetric Encryption
+
+*Cleaned-up transcript of the lecture recording (Introduction to Cyber Security, Prof. Panchenko). Obvious speech-recognition errors are corrected, filler is removed, and the text is split by topic. Wording follows the lecturer as closely as possible. Editor's notes are in [square brackets].*
+
+*Status: in progress. The asymmetric-encryption part will be extended as more of the recording comes in.*
+
+---
+
+## 1. Recap: Why naive MAC constructions are not enough
+
+We saw that the naive constructions (secret prefix and secret suffix: simply putting the key in front of or behind the message and hashing) are not a good idea. That is why we looked at two alternatives that are widely used.
+
+## 2. HMAC
+
+### Rough idea
+
+The first alternative was **HMAC**. The idea is that we embed the key twice:
+
+- The key is placed in front of the message to be protected (similar to secret prefix), and this goes into the **inner hash function**.
+- The result is then hashed again together with the key in the **outer hash function**.
+
+This is only the rough idea. In reality we do not use exactly the same key in both places. We do something similar to a key schedule: the inner and the outer key are both derived from the same key, but with a small modification.
+
+### In detail
+
+Let *x* be our message.
+
+1. The key is **XORed with the inner padding (ipad)**.
+2. The result is extended by (concatenated with) the message *x*.
+3. This data is given to the hash function. That is the inner hash.
+4. For the outer hash, we take the **key XORed with the outer padding (opad)**, and append the output of the inner hash.
+5. This is again given to the hash function, and the result is our **message authentication code (MAC)**.
+
+[Formula, as on the slides: HMAC_k(x) = h( (k⁺ ⊕ opad) ‖ h( (k⁺ ⊕ ipad) ‖ x ) )]
+
+For the inner and outer padding we use **repeating constants**: one repeating byte for the inner padding and another for the outer padding. [Standard values: ipad = 0x36 repeated, opad = 0x5C repeated. The recording only partly captured these.]
+
+## 3. CBC-MAC / CMAC
+
+The alternative construction we looked at is the **cipher-based MAC**, where we apply **CBC mode**, which we know from encrypting long messages.
+
+The idea is that instead of producing an output at each step of the encryption, we only care about the **final output**, the last block of the encryption. That last block is the MAC.
+
+### Attacks and the fix
+
+We also said that there are attacks on this scheme. Someone who observes message authentication codes is, under certain circumstances, able to derive a **correct MAC for a message that the original sender never created**. However, this message cannot be chosen arbitrarily. It is artificially constructed from pieces of MACs that were observed before.
+
+To protect against this, **CMAC** applies **two different subkeys** to the last block:
+
+- one key if **no padding** was applied to the last block (the message fills the last block completely),
+- another key if the last block **was padded**, which is the much more frequent case.
+
+Either of these keys prevents an attacker from constructing a MAC for something the original sender never sent.
+
+## 4. Replay attacks
+
+The last thing we discussed: even if we have a perfect embedding of the secret key into a hash function, there is still one attack that remains possible, the **replay attack**.
+
+A replay attack does not change the message. It simply **re-inserts the same message several times**. This can be bad enough. For example, we looked at a transaction: if you repeat the transaction, a much higher amount of money is transferred than originally planned.
+
+**MACs on their own do not protect against replay at all.** In a replay attack the message is not modified; as the name says, it is just re-sent.
+
+We said that at least three methods can be used to protect against replay.
+
+### In-class Q&A
+
+> **Lecturer:** What are the methods to protect against replay?
+>
+> **Student:** Include some kind of code at the end of the message that marks it as the end?
+>
+> **Lecturer:** I don't think so. A code alone would not protect in general. Maybe you are thinking of what we discussed about protecting secret prefix embedding. But a message with a code can simply be replayed.
+>
+> **Student:** A sequence number?
+>
+> **Lecturer:** Right, we can have a **counter**.
+>
+> **Student:** The authentication code?
+>
+> **Lecturer:** No. Message authentication codes on their own do not protect against replay.
+>
+> **Student:** Something like a timestamp?
+>
+> **Lecturer:** Right, a **timestamp**.
+>
+> **Student:** Random nonces.
+>
+> **Lecturer:** Right, **nonces**.
+
+### Method 1: Counter (sequence number)
+
+The receiver keeps track of the current, i.e. last seen, counter value and **does not accept a counter value it has seen before**. Each new message must carry an incremented counter.
+
+### Method 2: Timestamp
+
+A timestamp restricts the **time window** in which a message is valid. If the message is sent (replayed) at a later point in time, it is simply ignored.
+
+Problems:
+
+- It requires **time synchronization** between the parties.
+- You must define a **tolerance window**. You cannot work with an exact millisecond, because clocks are never perfectly synchronized and the network adds delay.
+- Within that window, what if you receive several messages? For example, a timestamp is valid for 1 minute and you get several messages within that minute. You need some way to tell whether one of them is a replay.
+
+### Method 3: Nonces
+
+Insert something **random (a nonce)** into the message. The problem for the receiving party is that it must **keep track of all nonces it has seen before**.
+
+Combining nonces with timestamps solves both problems, including the one just described for timestamps: include a nonce *and* a timestamp. Then the receiver only needs to keep the nonces that were used within the current validity window (e.g. ± 1 minute). Once a message falls outside that window, its nonce no longer matters. Otherwise the list of nonces you have to store would grow without limit.
+
+### Summary
+
+Those are the main methods to protect against replay. Once again: MACs alone do not protect against it, because in a replay the original message is not modified, only re-inserted.
+
+---
+
+## 5. Asymmetric encryption (start)
+
+[The recording has a gap here. The last sentence of the review reads "That concluded our discussion on the …", and the next fragment continues with "… on cryptography, which is about asymmetric encryption." Roughly: the review of symmetric cryptography is finished, and the lecture moves on to the next part of cryptography.]
+
+That concludes our discussion of [symmetric cryptography]. The next part on cryptography is about **asymmetric encryption**.
+
+We said that asymmetric encryption has a beautiful property: each participating party has a **pair of keys**, which we call the **private key** and the **public key**.
+
+However, we also said that this difference between private and public is somehow **virtual**, virtual in the sense that these two keys match each other, …
+
+[Small gap in the recording here.]
+
+### Confidentiality
+
+… and knowledge of the public key is not enough to decrypt the message. If someone encrypts a message with your public key, nobody can read it except you, who has access to the private key. Only with the private key can the message be decrypted and its content seen.
+
+### Digital signatures and non-repudiation
+
+Another positive aspect shows up when we use asymmetric encryption for **digital signatures**. The idea is that you use your **private key to encrypt the hash of a message**. Everyone who has the public key can then decrypt this signature and check whether the message was indeed signed by you. "Signed" here means: the hash value was encrypted with your private key.
+
+Only with this asymmetric principle is it possible to guarantee **non-repudiation**. There is exactly one legitimate user who has access to the private key. This is the opposite of everything we do with symmetric encryption, where at least two parties have access to the key. They have to: if you hold a secret key and you are the only one who has it, you are the only one who can encrypt and decrypt with it, so you need to share it. Therefore, **signatures with non-repudiation are only possible with asymmetric encryption**.
+
+### Trust in public keys
+
+Another important aspect: the public key can be released and published everywhere. But then you need a **source of trust**. You need to know whether a particular key really belongs to a particular entity. Otherwise the whole effort makes little sense, because an attacker could replace the key and say "this is the key of [some person]".
+
+So you need a mechanism to check that a particular key indeed belongs to a particular entity. This is extremely important: if it does not work, it does not matter how sophisticated the encryption algorithm is. The whole effort would be useless.
+
+### Why we still use symmetric encryption: hybrid encryption
+
+We also briefly discussed why we still have symmetric encryption despite these nice properties of asymmetric encryption. The main reason is **performance**: symmetric encryption is much faster than asymmetric encryption.
+
+That is why in practice you would never use asymmetric encryption for a whole, long communication. Usually, at the **beginning** of the communication, asymmetric methods are used to **agree on or exchange a symmetric key**, and all subsequent encryption is simply symmetric.
+
+This happens every time you communicate: with an encrypted Wi-Fi connection, or a TLS/SSL connection to any website. At the beginning, your browser negotiates a symmetric key with the other party, and this symmetric key is then used to encrypt all the following communication.
+
+### In-class Q&A: Are the two keys really interchangeable?
+
+> **Student:** You said the public and the private key can essentially be switched. But if I generate an RSA key pair with ssh-keygen, the private key is longer; they are not the same length. Why is that, why can't they be switched, and does it have any influence on security?
+>
+> **Lecturer:** Of course it depends on the concrete implementation and its consequences. When we look at concrete methods, you will see that the keys themselves are interchangeable. From an abstract point of view, the two keys simply match each other, and which one you publish and which one you keep is, in general, your choice. A concrete implementation may apply optimizations, for example to be more efficient, and with such optimizations one of the keys may become more sensitive. So it is a matter of implementation. But in general they are interchangeable; that is the message.
+
+[Editor's note: the private-key file from ssh-keygen is longer because it stores more than the private exponent, e.g. the primes p and q and precomputed values for faster (CRT-based) decryption. This is the kind of implementation optimization the lecturer refers to.]
+
+---
+
+## 6. Modular arithmetic
+
+Within the chapter on asymmetric encryption, we started looking at **modular arithmetic**, more precisely **modular addition** and **modular multiplication**.
+
+### Multiplicative inverse
+
+Most interesting for us was multiplication, especially the case where a **multiplicative inverse** exists. A multiplicative inverse of a number is another number which, multiplied with the original number, gives **1 mod n**.
+
+Our examples showed that sometimes the inverse exists and sometimes not:
+
+- **Modulo 6:** for 1 and 5 an inverse exists (we hit 1 in the multiplication table). For 2, 3 and 4 it does not.
+- **Modulo 5:** every number (other than 0) has a multiplicative inverse.
+
+The question was: what does this depend on? The answer is the theorem that says:
+
+> **A multiplicative inverse of a mod n exists if and only if a and n are relatively prime**, i.e. gcd(a, n) = 1.
+
+Relatively prime means that the two numbers share **no common divisor except 1**. We do not yet know in detail how to calculate the inverse; we only know that the **extended Euclidean algorithm** is applied for this. But it will exist.
+
+### Euler's phi function
+
+The number of integers (smaller than n) that are relatively prime to n is called **φ(n)**, **Euler's phi function**.
+
+- **n prime:** all numbers smaller than n share no common divisor with n, so **φ(n) = n − 1**.
+- **n = p · q, a product of two different primes p and q:** this is the case we are particularly interested in for RSA. The number of integers relatively prime to n is **φ(n) = (p − 1)(q − 1)**.
+
+Why is that? That is what we discuss now. What we want to show is: if n is the product of two primes p and q, then φ(n) = (p − 1)(q − 1).
+
+### Proof that φ(pq) = (p − 1)(q − 1)
+
+**The set we look at.** Consider the set of positive integers smaller than n, since we work modulo n:
+
+{1, 2, 3, …, n − 1} = {1, 2, 3, …, pq − 1}
+
+because n is the product p · q. So pq − 1 is the last element of this set, and the set has **pq − 1 elements**.
+
+**Integers that are not relatively prime to n.** Now we look at the integers in this set that are *not* relatively prime to n. I will divide them into two sets.
+
+> **Lecturer:** Can you name at least one number that is not relatively prime to n? First of all, what does relatively prime mean?
+>
+> **Student:** The greatest common divisor is 1.
+>
+> **Lecturer:** Exactly. So we are looking for numbers whose GCD with n is not 1. What is n divisible by?
+>
+> **Student:** p and q.
+>
+> **Lecturer:** So name one such number.
+>
+> **Student:** p.
+>
+> **Lecturer:** Yes. Another one?
+>
+> **Student:** q.
+>
+> **Lecturer:** Are these the only two numbers, or are there more? p and q are of course factors of n, but they are not the only numbers we are looking for. What about 2p?
+>
+> **Student:** That one too. Same for 3p, and so on.
+>
+> **Lecturer:** Up to where?
+>
+> **Student:** As long as it stays below n.
+
+So we get two sets:
+
+- **Multiples of p:** p, 2p, 3p, …, (q − 1)p. The last one is (q − 1)p, because q · p = n is no longer in the set.
+- **Multiples of q:** q, 2q, 3q, …, (p − 1)q. Exactly the same reasoning.
+
+These are the integers in our set that are not relatively prime to n.
+
+As additional info: any integer that shares a factor (other than 1) with n must contain p or q as a factor. Conversely, **any integer that contains neither p nor q as a factor is relatively prime to n**. So we take the whole set and subtract all numbers in these two sets.
+
+The two sets **do not overlap**, because p and q are (different) primes: a number below pq cannot be a multiple of both p and q.
+
+**Counting.**
+
+> **Lecturer:** How many unique integers are in the first set?
+>
+> **Student:** q − 1.
+>
+> **Lecturer:** Very good. And in the second set? A very difficult question…
+>
+> **Student:** p − 1.
+
+Since the sets do not overlap, together they contain **(q − 1) + (p − 1)** unique integers.
+
+**Computing φ(n).** φ(n) is the number of integers relatively prime to n. We take the total number of elements, pq − 1, and remove those that are not relatively prime to n, i.e. the numbers in the two sets:
+
+φ(n) = (pq − 1) − [(q − 1) + (p − 1)]
+
+Opening the brackets:
+
+φ(n) = pq − 1 − q + 1 − p + 1 = pq − p − q + 1 = **(p − 1)(q − 1)**
+
+[The recording stops in the middle of this calculation ("pq minus p plus q plus …"). The last step is completed here from the math.]
+
+[Transcript continues; to be added.]
