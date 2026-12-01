@@ -395,4 +395,79 @@ where a and n are the original numbers. Now we apply the **modulo n** operation 
 
 [Editor's note, anticipating the next part: since j · n ≡ 0 (mod n), we get 1 ≡ i · a (mod n), so i is the inverse of a. In the example, 1 = 7 · 15 − 4 · 26, so **15⁻¹ ≡ 7 (mod 26)**. Check: 7 · 15 = 105 = 4 · 26 + 1.]
 
+[Small gap in the recording here.]
+
+### Summary: what we did
+
+So, by this calculation, what did we get?
+
+1. We used the **regular Euclidean algorithm** to find the GCD, and we were interested in the particular case where the GCD is 1.
+2. Having found that the GCD is 1, we applied the **extended Euclidean algorithm**. It is a kind of rewriting of the original one: we always represent the remainder as a sum of coefficients multiplied by our original numbers.
+3. We go down to the line where the remainder is **1**. That is our condition and why it works: we are interested in the case where the remainder we consider is 1.
+4. Then **the coefficient next to the smaller number is the multiplicative inverse of the smaller number modulo the bigger number.** Here: 1 = **7** · 15 − 4 · 26, so 15⁻¹ ≡ 7 (mod 26).
+
+### In-class Q&A: Does it work the other way around?
+
+> **Student:** If we work modulo 15, would 4 then be the multiplicative inverse of 26?
+>
+> **Lecturer:** That would not happen, because 26 is greater than 15. This works for the smaller number: we find the multiplicative inverse of the smaller number modulo the bigger number. Otherwise it would not make sense; the bigger number is not a valid number modulo the smaller number. By definition it would be wrong. So in this case it is not symmetric. Good remark.
+
+[Editor's note: the lecturer's answer is not quite precise. Modulo 15, the number 26 is simply 26 mod 15 = 11, and since gcd(11, 15) = 1 it does have an inverse. The same equation gives it: reducing 1 = 7 · 15 − 4 · 26 modulo 15 yields 1 ≡ −4 · 26 ≡ −4 · 11 (mod 15). So the inverse is **−4 ≡ 11 (mod 15)**, not 4 (the sign matters). Check: 11 · 11 = 121 = 8 · 15 + 1. What is true is that the procedure as taught is meant to give the inverse of the smaller number modulo the bigger one.]
+
+### Human-friendly vs. machine-friendly version
+
+What we did is, I would say, the **human-friendly version**. If you need to program it, you do it a bit differently: the "boring" way shown on the next slide, where you initialize some values and simply follow the steps. Once you have thought about it and know how it works, you can reproduce it. In both cases you get exactly the same result.
+
+Which one you learn by heart is up to you. As a human I would of course prefer the human-friendly version. But if you need to write code, you would use this method.
+
+**The machine-friendly method.** You keep track of an index i, a quotient **Qᵢ**, the remainders **Rᵢ**, and two coefficients **Uᵢ** and **Vᵢ**.
+
+- **Step 0:** initialize the remainder with 26 (the bigger number); U and V are 1 and 0.
+- **Step 1:** take the smaller number, 15; U and V are 0 and 1. Divide 26 by 15: the quotient 1 is your coefficient Q₁.
+- Then follow the regular operation: divide 15 by 11, and so on. It is all similar to the steps we did by hand, just arranged so that it can be programmed more easily.
+
+At the end, the result is already there at **step 5**: the V value is **7**, and this is your a⁻¹.
+
+[Editor's reconstruction of the table, using Rᵢ₊₁ = Rᵢ₋₁ − Qᵢ · Rᵢ and the same rule for U and V. It matches the lecturer's result.]
+
+| i | Qᵢ | Rᵢ | Uᵢ | Vᵢ |
+|---|---|---|---|---|
+| 0 | – | 26 | 1 | 0 |
+| 1 | 1 | 15 | 0 | 1 |
+| 2 | 1 | 11 | 1 | −1 |
+| 3 | 2 | 4 | −1 | 2 |
+| 4 | 1 | 3 | 3 | −5 |
+| 5 | 3 | **1** | −4 | **7** |
+| 6 | – | 0 | | |
+
+In every row, Rᵢ = Uᵢ · 26 + Vᵢ · 15. At step 5, 1 = −4 · 26 + 7 · 15, the same equation as before, so 15⁻¹ ≡ 7 (mod 26).
+
+I am not going to execute it step by step here; it yields exactly the same number we derived, in my view, in an easier way. If you prefer this one, use it, no problem. If you need to program it, you would have to think a bit more about how to formalize the human-friendly version, which is why the version on the slide is straightforward to implement.
+
+> **Student:** There is also an easier way, using the remainder function …
+>
+> **Lecturer:** There are certainly several methods for calculating it, and it is up to you which one you use. These are not the only possible methods. I simply use these two; I call one human-friendly and the other machine-friendly. There are others you might prefer. The main thing is that you get the same result. That is what matters.
+
+The slides also contain another example of the standard Euclidean algorithm for your reference.
+
+### Wrap-up of the preliminaries
+
+That was our preliminary introduction. Once again:
+
+- A **multiplicative inverse exists only in some cases**: when the two numbers are **relatively prime**, i.e. they share no common divisor except 1.
+- To check whether this is the case, apply the **regular Euclidean algorithm**. If the GCD is 1, the numbers are relatively prime.
+- Then apply **any version of the extended Euclidean algorithm** you like to get the multiplicative inverse.
+
+---
+
+## 9. One-way functions
+
+Now we are ready to discuss the next steps towards encryption.
+
+The main problem, or challenge, in developing asymmetric encryption methods is to find methods or functions that allow **generating a pair of private and public keys** such that **the private key cannot easily be computed from the public key**.
+
+For this, one uses so-called **one-way functions**. The idea is: **with some additional knowledge**, you can **efficiently** compute one key from the other. **Without this additional information**, it would be very difficult in a mathematical sense. And …
+
+[Editor's note: this additional knowledge is usually called a **trapdoor**, and such functions are called trapdoor one-way functions.]
+
 [Transcript continues; to be added.]
