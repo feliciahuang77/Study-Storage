@@ -202,3 +202,18 @@ details.work ol.steps li{margin:6px 0; line-height:1.65}
 details.work ol.steps li::marker{font-weight:700; color:var(--muted)}
 details.work p.ans{border-top:1px dashed var(--line); padding-top:8px; margin:8px 0 2px}
 details.work ol.steps li span.zh{display:block; margin-top:2px}
+/* units 13–14: steps, code lab, svg figures */
+ol.steps{padding-left:1.5em} ol.steps > li{margin:8px 0}
+.codeh{font:600 12.5px Inter,"Noto Sans SC",sans-serif; color:var(--muted); margin:14px 0 -4px; letter-spacing:.03em}
+pre.code{border-left:4px solid var(--accent)}
+pre.out{background:var(--panel); border:1px dashed var(--line); border-left:4px solid var(--thm-b)}
+table.lines td:first-child{width:38%; font-size:13px; word-break:break-word}
+table.lines td:first-child code{white-space:pre-wrap}
+figure.svgfig{background:var(--panel); color:var(--ink)}
+figure.svgfig svg{max-width:100%; height:auto}
+figure.svgfig figcaption{color:var(--ink)}
+figure.svgfig figcaption .zh{color:var(--zh)}
+figure.svgfig figcaption div.zh{background:var(--zh-bg)}
+figure.stairs{display:flex; flex-wrap:wrap; justify-content:center; gap:8px}
+figure.stairs svg{width:160px}
+figure.stairs figcaption{flex-basis:100%}
