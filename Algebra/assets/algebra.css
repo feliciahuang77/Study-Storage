@@ -195,4 +195,10 @@ a.ref:hover{text-decoration:underline}
 .layer .lh{font:700 13.5px Inter,"Noto Sans SC",sans-serif; color:var(--accent)}
 .layer .flow{margin:6px 0 2px}
 .layers .arr{text-align:center; color:var(--muted); font:600 13px Inter,"Noto Sans SC",sans-serif; margin:4px 0}
-.src{display:inline-block; font:600 11.5px Inter,"Noto Sans SC",sans-serif; color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+.src{display:inline-block; font:600 11.5px Inter,"Noto Sans SC",sans-serif; color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap; max-width:100%}
+@media (max-width:600px){.src{white-space:normal}}
+details.work ol.steps{margin:8px 0; padding-left:1.6em}
+details.work ol.steps li{margin:6px 0; line-height:1.65}
+details.work ol.steps li::marker{font-weight:700; color:var(--muted)}
+details.work p.ans{border-top:1px dashed var(--line); padding-top:8px; margin:8px 0 2px}
+details.work ol.steps li span.zh{display:block; margin-top:2px}
