@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第3章 作业二：CWE Top 25 与具体 CWE 分析</title>
+<style>
+:root{
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#ffffff; --soft:#f5f7fb;
+  --accent:#1f5fbf; --accent-soft:#e8f0fc; --warn:#b45309; --warn-soft:#fdf3e3;
+  --ok:#15803d; --ok-soft:#e8f6ec; --red:#b91c1c; --red-soft:#fdecec;
+  --code-bg:#0f1623; --code-ink:#e6edf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+    --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+    --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+    --code-bg:#0a0e16; --code-ink:#e6edf6;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+  --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+  --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.72}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+header.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:6px 0 6px}
+.subtitle{color:var(--muted);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+h2{font-size:21px;margin:38px 0 12px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.35;break-after:avoid}
+h3{font-size:17px;margin:24px 0 8px;break-after:avoid}
+h4{font-size:15.5px;margin:16px 0 6px;color:var(--accent);break-after:avoid}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent);word-break:break-all}
+.en{color:var(--muted);font-style:italic}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);break-inside:avoid}
+.box .t{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:4px;display:block}
+.box.orig{background:var(--soft)} .box.orig .t{color:var(--muted)}
+.box.note{background:var(--accent-soft);border-color:transparent} .box.note .t{color:var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:transparent} .box.warn .t{color:var(--warn)}
+.box.ok{background:var(--ok-soft);border-color:transparent} .box.ok .t{color:var(--ok)}
+.box.red{background:var(--red-soft);border-color:transparent} .box.red .t{color:var(--red)}
+.task{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:12px 16px 10px;margin:16px 0;break-inside:avoid}
+.task .tt{font-weight:700;font-size:16px;margin-bottom:4px}
+.task .tt span{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;break-inside:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+tr{break-inside:avoid}
+code{font-family:"JetBrains Mono","Consolas","DejaVu Sans Mono",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;break-inside:avoid}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.opt{list-style:none;padding-left:0}
+.opt li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0}
+.opt li.right{border-color:var(--ok);background:var(--ok-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr} h1{font-size:25px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft);break-inside:avoid}
+.card b{color:var(--accent)}
+footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--bg:#fff}
+  body{font-size:11pt;line-height:1.62}
+  main{max-width:none;padding:0}
+  .nav{display:none}
+  a{color:var(--accent);text-decoration:none}
+  h2{margin-top:26px}
+}
+</style></head>
+<body><main>
+<header class="cover">
+  <div class="kicker">Software Security · Exercises · WS 2026/27 · 第 3 章</div>
+  <h1>作业二：CWE Top 25 与具体 CWE 分析</h1>
+  <p class="subtitle">Homework II — 分组调整与 Moodle 提交说明；作业二任务；作业一展示</p>
+  <div class="meta">
+    <span class="chip">课次 <b>2026-10-28</b></span>
+    <span class="chip">BTU Cottbus-Senftenberg</span>
+    <span class="chip">Prof. Dr. Leen Lambers · Dr. Jens Kosiol</span>
+  </div>
+</header>
+<nav class="toc"><b>本章目录</b><ol><li>课程通知：分组调整</li><li>课程通知：Moodle 提交与评审</li><li>作业二（Homework II）任务</li><li>交付要求</li><li>讲解：作业二思路与 CWE 选择建议</li></ol></nav>
+
+<h2>1. 课程通知：分组调整</h2>
+<ul>
+<li>如果组里有不活跃的成员，请在练习课结束后发邮件告知老师。</li>
+<li>老师会在当天按需要重新分组。</li>
+<li>如有新成员加入，请从下一份作业开始让对方参与（即使你们原本是朋友组）。</li>
+</ul>
+
+<h2>2. 课程通知：Moodle 提交与评审</h2>
+<p>Moodle 的同伴评审功能对小组支持不好，因此：</p>
+<ul>
+<li><b>每组只上传一次</b>，作为小组共同提交。</li>
+<li>提交文件的页眉写明：<b>组名、参与成员姓名、作业 / 项目编号</b>。</li>
+<li>系统显示“你尚未完成该活动”没关系，老师能核对每组一份。</li>
+<li>有问题的组请在当晚 23:59 前修正（上传已重新开放）。</li>
+</ul>
+<h3>评审时间线</h3>
+<ul>
+<li>老师第二天上午分配评审。</li>
+<li>两周内完成评审（截止 <b>3.11.2026</b>），以<b>单个 PDF</b> 通过 Moodle 上传。</li>
+<li>建议组内轮流负责上传：上传提交的人，也负责上传本组分配到的评审。</li>
+</ul>
+
+<h2>3. 作业二 <span class="en">Homework II</span></h2>
+<div class="meta"><span class="chip">发布 <b>26.10.2026</b></span><span class="chip">截止 <b>10.11.2026</b>（周二晚）</span><span class="chip">展示 <b>11.11. / 18.11.</b></span></div>
+
+<div class="task"><div class="tt"><span>Task 1</span>CWE Top 25 与 OWASP Top 10 对比</div>
+<div class="box orig"><span class="t">原文</span>Familiarize yourself with the CWE Top 25 Most Dangerous Software Weaknesses (<a href="https://cwe.mitre.org/data/definitions/1435.html">cwe.mitre.org/data/definitions/1435.html</a>). What are differences and what are commonalities to the OWASP Top 10?</div>
+<p><b>要求：</b>了解 CWE Top 25 最危险软件弱点，说明它与 OWASP Top 10 的异同。</p></div>
+
+<div class="task"><div class="tt"><span>Task 2</span>每人分析一个 CWE</div>
+<div class="box orig"><span class="t">原文</span>Pick one CWE per group member (preferably base types) from distinct CWE categories. For each selected CWE provide a summary (roughly 200 words); a demonstrative example (distinct from examples used in lecture); a brief explanation (again, roughly 200 words) of how to potentially mitigate the CWE in your selected example.</div>
+<p>每位组员选一个 CWE（最好是 <b>Base 类型</b>），且各自来自<b>不同类别</b>。每个 CWE 需提供：</p>
+<ol>
+<li>摘要（约 200 词）</li>
+<li>示范例子（不能与讲课中的例子相同）</li>
+<li>针对你的例子，如何缓解该 CWE 的简要说明（约 200 词）</li>
+</ol>
+<div class="box red"><span class="t">⚠ 重要</span>每组至少要选一个<b>其他组都没选过</b>的 CWE。请使用 Moodle 中的 Etherpad Lite 同步选择。<br>
+格式示例：<code>Group Z: CWE-324 (A02), …</code>（表示 Z 组选择了 Cryptographic Failures 类别下的 CWE-324）</div></div>
+
+<h2>4. 交付要求</h2>
+<ul>
+<li>简洁的书面报告，与作业一一样<b>注明来源</b>。</li>
+<li>Moodle 提交，截止 10.11. 晚。</li>
+</ul>
+<p>本次课的后半部分是 <b>作业一的展示</b>。</p>
+
+<h2>5. 讲解：作业二思路</h2>
+<h3>5.1 CWE Top 25 与 OWASP Top 10 的异同</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>CWE Top 25</th><th>OWASP Top 10</th></tr>
+<tr><td>维护方</td><td>MITRE（与 CISA 合作）</td><td>OWASP 社区</td></tr>
+<tr><td>单位</td><td>单个 CWE 弱点</td><td>风险类别（每类包含多个 CWE）</td></tr>
+<tr><td>范围</td><td>所有软件（含 C/C++ 内存错误，如 CWE-787、CWE-416）</td><td>聚焦 Web 应用</td></tr>
+<tr><td>数据来源</td><td>NVD 中 CVE 的 CWE 映射，结合出现频率与 CVSS 严重度打分</td><td>贡献的测试数据 + 社区问卷</td></tr>
+<tr><td>更新</td><td>大致每年</td><td>每几年（2017、2021、2025）</td></tr>
+<tr><td>侧重</td><td>具体、技术性的根因</td><td>意识与风险，部分类别偏设计和流程（如 Insecure Design、Supply Chain）</td></tr>
+</table></div>
+<p><b>共同点：</b>都基于真实数据、用于提升意识与优先排序；都不是完整标准；内容重叠很大（注入、XSS、访问控制缺失、认证问题等都在两个列表中出现）；OWASP 每个类别都通过 CWE 映射，两者可以互相对照。</p>
+
+<h3>5.2 选择 CWE 的参考（按 OWASP Top 10:2025 类别）</h3>
+<div class="table-wrap"><table>
+<tr><th>OWASP 类别</th><th>可选 Base 类 CWE 示例</th></tr>
+<tr><td>A01 Broken Access Control</td><td>CWE-639 用户可控键绕过授权（IDOR）、CWE-22 路径遍历、CWE-918 SSRF</td></tr>
+<tr><td>A02 Security Misconfiguration</td><td>CWE-611 XXE、CWE-614 Cookie 缺少 Secure 属性</td></tr>
+<tr><td>A04 Cryptographic Failures</td><td>CWE-327 使用已破解的加密算法、CWE-916 密码哈希计算量不足</td></tr>
+<tr><td>A05 Injection</td><td>CWE-89 SQL 注入、CWE-78 OS 命令注入、CWE-79 XSS</td></tr>
+<tr><td>A07 Authentication Failures</td><td>CWE-307 未限制认证尝试次数、CWE-798 硬编码凭据</td></tr>
+<tr><td>A08 Software or Data Integrity Failures</td><td>CWE-502 不可信数据反序列化</td></tr>
+</table></div>
+<div class="box warn"><span class="t">提示</span>CWE 与 OWASP 类别的对应关系请以 <a href="https://top10.owasp.org/2025/">OWASP 官网</a>每个类别页面下的 “List of Mapped CWEs” 为准。选题前先查 Etherpad，避免与其他组重复。</div>
+
+<h3>5.3 单个 CWE 的写作模板</h3>
+<pre><code>CWE-89: Improper Neutralization of Special Elements used in an SQL Command (Base, A05)
+1. Summary (~200 words)
+   - 什么是弱点 / 根因 / 常见出现位置 / 后果（CIA）/ 真实案例（CVE）
+2. Demonstrative example（自己的例子）
+3. Mitigation (~200 words)
+   - 针对上面的例子具体怎么改 + 通用防御（纵深防御）
+4. References</code></pre>
+<p>示例（Python / FastAPI 风格）：</p>
+<pre><code># 有漏洞：字符串拼接 SQL
+@app.get("/orders")
+def orders(customer: str):
+    q = f"SELECT * FROM orders WHERE customer = '{customer}'"
+    return db.execute(q).fetchall()
+# 攻击：/orders?customer=' OR '1'='1  → 返回所有订单
+
+# 修复：参数化查询
+@app.get("/orders")
+def orders(customer: str):
+    q = text("SELECT * FROM orders WHERE customer = :c")
+    return db.execute(q, {"c": customer}).fetchall()</code></pre>
+
+<footer>根据 SW-SEC-2627-Ex-03 课件整理。<span class="box-inline">标注“讲解/提示”的内容是整理时补充的说明，不属于原课件，请以课件与老师说明为准。</span><div class="nav"><a href="第02章_作业一辅导.html">← 第2章</a><a href="第04章_作业二辅导.html">第4章 →</a></div></footer>
+</main></body></html>

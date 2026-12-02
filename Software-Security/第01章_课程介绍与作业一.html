@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第1章 课程介绍与作业一</title>
+<style>
+:root{
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#ffffff; --soft:#f5f7fb;
+  --accent:#1f5fbf; --accent-soft:#e8f0fc; --warn:#b45309; --warn-soft:#fdf3e3;
+  --ok:#15803d; --ok-soft:#e8f6ec; --red:#b91c1c; --red-soft:#fdecec;
+  --code-bg:#0f1623; --code-ink:#e6edf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+    --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+    --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+    --code-bg:#0a0e16; --code-ink:#e6edf6;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+  --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+  --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.72}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+header.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:6px 0 6px}
+.subtitle{color:var(--muted);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+h2{font-size:21px;margin:38px 0 12px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.35;break-after:avoid}
+h3{font-size:17px;margin:24px 0 8px;break-after:avoid}
+h4{font-size:15.5px;margin:16px 0 6px;color:var(--accent);break-after:avoid}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent);word-break:break-all}
+.en{color:var(--muted);font-style:italic}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);break-inside:avoid}
+.box .t{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:4px;display:block}
+.box.orig{background:var(--soft)} .box.orig .t{color:var(--muted)}
+.box.note{background:var(--accent-soft);border-color:transparent} .box.note .t{color:var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:transparent} .box.warn .t{color:var(--warn)}
+.box.ok{background:var(--ok-soft);border-color:transparent} .box.ok .t{color:var(--ok)}
+.box.red{background:var(--red-soft);border-color:transparent} .box.red .t{color:var(--red)}
+.task{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:12px 16px 10px;margin:16px 0;break-inside:avoid}
+.task .tt{font-weight:700;font-size:16px;margin-bottom:4px}
+.task .tt span{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;break-inside:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+tr{break-inside:avoid}
+code{font-family:"JetBrains Mono","Consolas","DejaVu Sans Mono",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;break-inside:avoid}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.opt{list-style:none;padding-left:0}
+.opt li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0}
+.opt li.right{border-color:var(--ok);background:var(--ok-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr} h1{font-size:25px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft);break-inside:avoid}
+.card b{color:var(--accent)}
+footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--bg:#fff}
+  body{font-size:11pt;line-height:1.62}
+  main{max-width:none;padding:0}
+  .nav{display:none}
+  a{color:var(--accent);text-decoration:none}
+  h2{margin-top:26px}
+}
+</style></head>
+<body><main>
+<header class="cover">
+  <div class="kicker">Software Security · Exercises · WS 2026/27 · 第 1 章</div>
+  <h1>课程介绍与作业一</h1>
+  <p class="subtitle">Introduction & Homework I — 课程组织、考核方式、项目与时间表；作业一布置</p>
+  <div class="meta">
+    <span class="chip">课次 <b>2026-10-14</b></span>
+    <span class="chip">BTU Cottbus-Senftenberg</span>
+    <span class="chip">Prof. Dr. Leen Lambers · Dr. Jens Kosiol</span>
+  </div>
+</header>
+<nav class="toc"><b>本章目录</b><ol><li>考核方式（Assignments）</li><li>项目概览与被测系统 SUT</li><li>组织方式与同伴评审（Peer Review）</li><li>选择题测验与准入考试条件</li><li>时间表与会议安排</li><li>线上会议规范</li><li>作业一（Homework I）任务与交付要求</li></ol></nav>
+
+<h2>1. 考核方式 <span class="en">Assignments</span></h2>
+<div class="table-wrap"><table>
+<tr><th>形式</th><th>说明</th><th>评估方式</th></tr>
+<tr><td>每周选择题测验<br><span class="en">Weekly MC tests</span></td><td>每次练习课开始时进行</td><td>Moodle 自动评分</td></tr>
+<tr><td>作业<br><span class="en">Homework</span></td><td>写作练习，含阅读任务</td><td>课上展示提交内容 + 全体讨论</td></tr>
+<tr><td>小组项目<br><span class="en">Team-based project</span></td><td>以小组形式完成</td><td>课上展示与讨论结果；同伴评审</td></tr>
+<tr><td>同伴评审<br><span class="en">Peer review</span></td><td>评审其他小组的项目</td><td>完成即可（Done）</td></tr>
+</table></div>
+
+<h2>2. 项目概览与被测系统 <span class="en">Project &amp; SUT</span></h2>
+<p>项目共 <b>4 个部分</b>，目标是：<b>学会在被测系统（System-Under-Test, SUT）中发现漏洞</b>。</p>
+<ul>
+<li>完成各类安全测试（security testing）</li>
+<li>理解安全设计与安全编码实践（secure design &amp; coding practices）</li>
+<li>编写并理解安全需求（security requirements）</li>
+<li>评估 SUT 的安全风险（security risk）</li>
+</ul>
+<div class="box orig"><span class="t">课程设计来源</span>Elder et al., “Structuring a Comprehensive Software Security Course Around the OWASP Application Security Verification Standard”, ICSE-SEET 2021；以及 Laurie Williams 的课程设计。</div>
+
+<h3>被测系统：Damn Vulnerable RESTaurant</h3>
+<p>仓库地址：<a href="https://github.com/theowni/Damn-Vulnerable-Restaurant-API-Game">github.com/theowni/Damn-Vulnerable-Restaurant-API-Game</a>。一个用于安全训练的开源 Web 应用示例。</p>
+<ul>
+<li>内置黑客挑战（hacking challenges）</li>
+<li>可作为安全扫描器的测试目标</li>
+<li>技术栈：<b>Python + FastAPI + PostgreSQL</b></li>
+</ul>
+
+<h2>3. 组织方式与同伴评审</h2>
+<h3>分组与节奏</h3>
+<ul>
+<li>随机分组，每组 3–4 人（视总人数而定）。</li>
+<li>前几周：两份作业，用于熟悉基本概念并搭建环境（阅读与写作任务；安装 Damn Vulnerable RESTaurant）。</li>
+<li>11 月中旬项目开始，<b>每部分 2 周</b>：
+  <ul><li>第 1 周（线下长会）：讨论上一部分 / 发布下一部分</li>
+  <li>第 2 周（线上短会）：进度、答疑、动手演示</li></ul></li>
+</ul>
+<h3>同伴评审 <span class="en">Peer Review</span></h3>
+<ul>
+<li>每份作业 / 每个项目部分，每组会被随机分配去评审另一组的成果。</li>
+<li>每位组员预计投入约 <b>1 小时</b>阅读对方成果。</li>
+<li>检查：事实正确性、简洁性、可理解性等，并整合成一份简短评审交给对方。</li>
+<li>写成“你自己也乐意收到”的评审：<b>礼貌</b>、<b>肯定好的部分</b>、<b>诚实指出错误</b>（避免对方在考试中重犯）。</li>
+<li>评审流程通过 Moodle 组织。</li>
+</ul>
+
+<h2>4. 选择题测验与准入考试条件</h2>
+<p>每次练习课开始有 3–5 道简单选择题，覆盖<b>上一次讲课</b>内容，通过 Moodle 进行。</p>
+<div class="box red"><span class="t">⚠ 考试准入条件（必须全部满足）</span>
+所有任务（作业、项目、作业与项目的展示、同伴评审、选择题测验）都必须参加。
+<ul>
+<li><b>选择题（个人）</b>：正确率 ≥ 75%</li>
+<li><b>作业与项目（小组）</b>：每份都已提交；每位组员都在练习课上展示过至少一道题的解答；积极参与讨论</li>
+<li><b>同伴评审（小组）</b>：每份评审都已提交</li>
+</ul></div>
+
+<h2>5. 时间表与会议安排</h2>
+<h3>提交节点</h3>
+<div class="table-wrap"><table>
+<tr><th>任务</th><th>发布</th><th>提交（Moodle）</th><th>结果展示</th></tr>
+<tr><td>作业一 Homework I</td><td>14.10.</td><td>27.10.</td><td>28.10.</td></tr>
+<tr><td>作业二 Homework II</td><td>26.10.</td><td>10.11.</td><td>11.11.</td></tr>
+<tr><td>项目第一部分 Part I</td><td>09.11.</td><td>24.11.</td><td>25.11.</td></tr>
+<tr><td>项目第二部分 Part II</td><td>23.11.</td><td>06.12.*</td><td>09.12.</td></tr>
+<tr><td>项目第三部分 Part III</td><td>07.12.</td><td>05.01.</td><td>13.01.（偏离两周节奏）</td></tr>
+<tr><td>项目第四部分 Part IV</td><td>04.01.</td><td>19.01.</td><td>20.01.</td></tr>
+</table></div>
+<div class="box warn"><span class="t">提示：日期差异</span>* 本课件写 Part II 截止 06.12.，但第 5 章（11.11.）与第 7 章（25.11.）的课件都写的是 <b>08.12.</b>，以较新的 08.12. 为准，最好在 Moodle 再确认。</div>
+
+<h3>每周会议一览</h3>
+<div class="table-wrap"><table>
+<tr><th>日期</th><th>内容</th><th>形式</th></tr>
+<tr><td>14.10.</td><td>课程介绍；发布作业一</td><td>线上</td></tr>
+<tr><td>21.10.</td><td>选择题；讲课回顾；作业一答疑</td><td>线上</td></tr>
+<tr><td>28.10.</td><td>选择题；回顾；发布作业二；讨论作业一</td><td>线下</td></tr>
+<tr><td>04.11.</td><td>选择题；回顾；作业答疑</td><td>线上</td></tr>
+<tr><td>11.11.</td><td>选择题；回顾；发布项目 Part 1；讨论作业二</td><td>线上</td></tr>
+<tr><td>18.11.</td><td>选择题；回顾；项目答疑；Hacking Lab</td><td>线上</td></tr>
+<tr><td>25.11.</td><td>选择题；回顾；发布 Part 2；讨论 Part 1</td><td>线下</td></tr>
+<tr><td>02.12.</td><td>选择题；回顾；项目答疑；Hacking Lab</td><td>线上</td></tr>
+<tr><td>09.12.</td><td>选择题；回顾；发布 Part 3；讨论 Part 2</td><td>线下</td></tr>
+<tr><td>16.12.</td><td>客座讲座 Osama Al-Wardi</td><td>线上</td></tr>
+<tr><td>06.01.</td><td>选择题；回顾；发布 Part 4；Hacking Lab</td><td>线上</td></tr>
+<tr><td>13.01.</td><td>选择题；回顾；项目答疑；讨论 Part 3</td><td>线下</td></tr>
+<tr><td>20.01.</td><td>选择题；回顾；讨论 Part 4</td><td>线下</td></tr>
+<tr><td>27.01.</td><td>机动：回顾与考试准备，或取消</td><td>线上（如开会）</td></tr>
+</table></div>
+<div class="box warn"><span class="t">重要</span>项目展示日（25.11.、9.12.、13.1.、20.1.）上课时间为 <b>9:00–11:30</b>。（第 2 章的通知改为 9:00–11:15。）</div>
+
+<h2>6. 线上会议规范 <span class="en">Netiquette</span></h2>
+<p>线上会议使用 <b>Webex</b>（链接见原课件第 12 页）。</p>
+<ul>
+<li>进入会议时关闭麦克风。</li>
+<li>至少在互动环节打开摄像头；在私人空间可使用背景虚化 / 虚拟背景。</li>
+<li>欢迎随时打开麦克风提问、打断。</li>
+</ul>
+
+<h2>7. 作业一 <span class="en">Homework I</span></h2>
+<div class="meta"><span class="chip">发布 <b>14.10.2026</b></span><span class="chip">截止 <b>27.10.2026</b>（周二晚）</span><span class="chip">展示 <b>28.10.</b></span></div>
+
+<div class="task"><div class="tt"><span>Task 1</span>熟悉 CWE</div>
+<div class="box orig"><span class="t">原文</span>Familiarize yourself with CWEs: What are the differences to the OWASP classification and CVEs? What kind of information does a CWE provide?</div>
+<p><b>要求：</b>了解 CWE；说明它与 OWASP 分类、CVE 的区别；CWE 条目包含哪些信息。</p></div>
+
+<div class="task"><div class="tt"><span>Task 2</span>Log4j 漏洞</div>
+<div class="box orig"><span class="t">原文</span>Summarize the log4j-related vulnerability. Mention CVEs and CWEs that are relevant. Describe the impact the vulnerability has to a system in terms of the CIA triad. Check the references in lecture slides if more information is necessary.</div>
+<p><b>要求：</b>总结 log4j 相关漏洞，列出相关 CVE 与 CWE，并按 CIA 三元组说明它对系统的影响。</p></div>
+
+<div class="task"><div class="tt"><span>Task 3</span>搭建 Damn Vulnerable RESTaurant</div>
+<div class="box orig"><span class="t">原文</span>Get the Damn Vulnerable RESTaurant running as described under the “Ethical Hackers Approach”.</div>
+<p>按 README 中 <a href="https://github.com/theowni/Damn-Vulnerable-Restaurant-API-Game#-ethical-hackers-approach">Ethical Hackers Approach</a> 一节把系统跑起来。课上只检查是否能正常运行。</p></div>
+
+<h3>交付要求 <span class="en">Deliverable</span></h3>
+<ul>
+<li>一份简洁的书面报告。</li>
+<li>Task 1 和 Task 2 <b>各自</b>包含四节：<b>Introduction、Summary、Actual Content、References</b>。</li>
+<li>Moodle 提交，截止 27.10. 晚。</li>
+</ul>
+<div class="box note"><span class="t">讲解：报告结构示例</span>
+<pre><code>Group X – Homework I  (成员姓名)
+Task 1: CWE
+  1 Introduction      为什么要分类弱点、本节回答哪些问题
+  2 Summary           3–5 句结论
+  3 Actual Content    CWE vs. CVE vs. OWASP；CWE 条目字段
+  4 References
+Task 2: Log4j
+  1 Introduction  2 Summary  3 Actual Content (CVE/CWE/CIA)  4 References
+Task 3: 运行截图（可选）</code></pre></div>
+<p>Task 1、Task 2 的知识点讲解见 <b>第 2 章</b>。</p>
+
+<footer>根据 SW-SEC-2627-Ex-01 课件整理。<span class="box-inline">标注“讲解/提示”的内容是整理时补充的说明，不属于原课件，请以课件与老师说明为准。</span><div class="nav"><span></span><a href="第02章_作业一辅导.html">第2章 →</a></div></footer>
+</main></body></html>
