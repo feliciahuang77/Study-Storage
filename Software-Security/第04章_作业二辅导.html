@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第4章 作业二辅导：OWASP Top 10（2025）</title>
+<style>
+:root{
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#ffffff; --soft:#f5f7fb;
+  --accent:#1f5fbf; --accent-soft:#e8f0fc; --warn:#b45309; --warn-soft:#fdf3e3;
+  --ok:#15803d; --ok-soft:#e8f6ec; --red:#b91c1c; --red-soft:#fdecec;
+  --code-bg:#0f1623; --code-ink:#e6edf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+    --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+    --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+    --code-bg:#0a0e16; --code-ink:#e6edf6;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+  --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+  --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.72}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+header.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:6px 0 6px}
+.subtitle{color:var(--muted);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+h2{font-size:21px;margin:38px 0 12px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.35;break-after:avoid}
+h3{font-size:17px;margin:24px 0 8px;break-after:avoid}
+h4{font-size:15.5px;margin:16px 0 6px;color:var(--accent);break-after:avoid}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent);word-break:break-all}
+.en{color:var(--muted);font-style:italic}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);break-inside:avoid}
+.box .t{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:4px;display:block}
+.box.orig{background:var(--soft)} .box.orig .t{color:var(--muted)}
+.box.note{background:var(--accent-soft);border-color:transparent} .box.note .t{color:var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:transparent} .box.warn .t{color:var(--warn)}
+.box.ok{background:var(--ok-soft);border-color:transparent} .box.ok .t{color:var(--ok)}
+.box.red{background:var(--red-soft);border-color:transparent} .box.red .t{color:var(--red)}
+.task{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:12px 16px 10px;margin:16px 0;break-inside:avoid}
+.task .tt{font-weight:700;font-size:16px;margin-bottom:4px}
+.task .tt span{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;break-inside:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+tr{break-inside:avoid}
+code{font-family:"JetBrains Mono","Consolas","DejaVu Sans Mono",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;break-inside:avoid}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.opt{list-style:none;padding-left:0}
+.opt li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0}
+.opt li.right{border-color:var(--ok);background:var(--ok-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr} h1{font-size:25px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft);break-inside:avoid}
+.card b{color:var(--accent)}
+footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--bg:#fff}
+  body{font-size:11pt;line-height:1.62}
+  main{max-width:none;padding:0}
+  .nav{display:none}
+  a{color:var(--accent);text-decoration:none}
+  h2{margin-top:26px}
+}
+</style></head>
+<body><main>
+<header class="cover">
+  <div class="kicker">Software Security · Exercises · WS 2026/27 · 第 4 章</div>
+  <h1>作业二辅导：OWASP Top 10（2025）</h1>
+  <p class="subtitle">Recap · Supporting Homework II — 后续课程安排；选择题回顾（Fail open）；OWASP Top 10 与 2025 版变化</p>
+  <div class="meta">
+    <span class="chip">课次 <b>2026-11-04</b></span>
+    <span class="chip">BTU Cottbus-Senftenberg</span>
+    <span class="chip">Prof. Dr. Leen Lambers · Dr. Jens Kosiol</span>
+  </div>
+</header>
+<nav class="toc"><b>本章目录</b><ol><li>后续练习课安排</li><li>选择题回顾：MC 3 第 1 题</li><li>软件安全标准与资源（复习）</li><li>OWASP Top Ten</li><li>2021 → 2025 的变化</li><li>讲解：考点速记</li></ol></nav>
+
+<h2>1. 后续练习课安排</h2>
+<h3>下一次（11.11.）</h3>
+<ul>
+<li>介绍项目，并展示作业二。</li>
+<li><b>线上进行</b>（虽然是展示课），请打开摄像头。</li>
+<li>尽量覆盖更多 CWE，每个展示 <b>3–5 分钟</b>，内容与作业一致：<b>核心问题是什么？后果？有说明力的例子？缓解措施？</b></li>
+<li>可能在 18.11. 继续展示。</li>
+</ul>
+<h3>18.11.</h3>
+<p>简短的练习课，之后是一个<b>可选的入门环节</b>，帮助几乎没有 Web 开发经验的同学上手项目（URL 结构、浏览器 DevTools）。内容见第 6 章。</p>
+
+<h2>2. 选择题回顾：MC 3 第 1 题</h2>
+<div class="box orig"><span class="t">题目</span>A web application checks whether a user is authorized to perform an operation. If the authorization service times out, the application allows the operation to continue so that users can still access the service. Which statement best describes the problem?</div>
+<p>（一个 Web 应用会检查用户是否有权执行操作。如果授权服务超时，应用就放行，以保证用户仍能使用服务。哪项最能描述这个问题？）</p>
+<ul class="opt">
+<li class="right"><b>a.</b> The application <b>fails open</b>: an error in a security-critical check results in access being allowed. ✔</li>
+<li><b>b.</b> The application fails closed: the operation is rejected whenever a check cannot be completed.</li>
+<li><b>c.</b> The application has a cryptographic failure because timeouts are not encrypted.</li>
+<li><b>d.</b> The application has a logging failure because every timeout must be displayed to the user.</li>
+</ul>
+<div class="box note"><span class="t">讲解</span>
+<b>答案 a。</b>安全检查出错时默认放行，叫 <b>fail open</b>，违反了 “fail securely / fail-safe defaults” 原则。正确做法是 <b>fail closed</b>（b 描述的就是正确行为，而不是问题）。c、d 是干扰项：超时与加密无关，日志也不应把每次超时显示给用户。<br>
+这正好对应 OWASP Top 10:2025 新增的 <b>A10 Mishandling of Exceptional Conditions</b>（异常情况处理不当）。
+<pre><code># fail open（错误）
+try:
+    allowed = authz.check(user, op, timeout=2)
+except TimeoutError:
+    allowed = True      # ← 出错就放行
+
+# fail closed（正确）
+try:
+    allowed = authz.check(user, op, timeout=2)
+except TimeoutError:
+    log.warning("authz timeout")
+    allowed = False     # ← 出错就拒绝</code></pre></div>
+
+<h2>3. 软件安全标准与资源（复习）</h2>
+<p>OWASP、ASVS、CVE、CWE 的定义同第 2 章第 4 节。</p>
+
+<h2>4. OWASP Top Ten</h2>
+<ul>
+<li>面向开发者的<b>意识文档</b>，列出 Web 应用安全中最关键的 10 类问题，由全球安全专家共同编写。<a href="https://owasp.org/Top10/">owasp.org/Top10</a></li>
+<li>始于 2004 年。</li>
+<li>关注<b>根因而不是症状</b>，例如：
+  <ul><li>Cryptographic failure（根因）→ Sensitive data exposure（症状）</li>
+  <li>Misconfiguration（根因）→ Denial of service（症状）</li></ul></li>
+<li>每个类别涵盖多个 CWE。</li>
+<li>不是标准，而是衡量组织安全措施是否足够的<b>标尺</b>：检查 Top 10 中的问题是否都已缓解。</li>
+</ul>
+
+<h2>5. 2021 → 2025 的变化</h2>
+<div class="table-wrap"><table>
+<tr><th>2025 排名</th><th>2025 类别</th><th>来自 2021</th><th>变化</th></tr>
+<tr><td>A01</td><td>Broken Access Control</td><td>A01 Broken Access Control（并入 A10 SSRF）</td><td>不变，吸收 SSRF</td></tr>
+<tr><td>A02</td><td>Security Misconfiguration</td><td>A05</td><td>↑ 3</td></tr>
+<tr><td>A03</td><td><b>Software Supply Chain Failures</b>*</td><td>A06 Vulnerable and Outdated Components</td><td>新（扩展）↑ 3</td></tr>
+<tr><td>A04</td><td>Cryptographic Failures</td><td>A02</td><td>↓ 2</td></tr>
+<tr><td>A05</td><td>Injection</td><td>A03</td><td>↓ 2</td></tr>
+<tr><td>A06</td><td>Insecure Design</td><td>A04</td><td>↓ 2</td></tr>
+<tr><td>A07</td><td>Authentication Failures</td><td>A07 Identification and Authentication Failures</td><td>改名</td></tr>
+<tr><td>A08</td><td>Software or Data Integrity Failures</td><td>A08 Software and Data Integrity Failures</td><td>不变</td></tr>
+<tr><td>A09</td><td>Security Logging &amp; Alerting Failures*</td><td>A09 Security Logging and Monitoring Failures</td><td>改名（强调告警）</td></tr>
+<tr><td>A10</td><td><b>Mishandling of Exceptional Conditions</b></td><td>—</td><td>全新</td></tr>
+</table></div>
+<p class="en">* 来自社区问卷（From the Survey）。来源：<a href="https://top10.owasp.org/2025/">top10.owasp.org/2025</a></p>
+
+<h2>6. 讲解：考点速记</h2>
+<div class="grid2">
+<div class="card"><b>两个新类别</b><br>A03 Software Supply Chain Failures；A10 Mishandling of Exceptional Conditions</div>
+<div class="card"><b>被合并</b><br>2021 的 A10 SSRF 并入 A01 Broken Access Control</div>
+<div class="card"><b>上升最多</b><br>Security Misconfiguration（A05 → A02）</div>
+<div class="card"><b>Fail open vs. fail closed</b><br>安全检查失败时应默认拒绝（fail closed）</div>
+</div>
+
+<footer>根据 SW-SEC-2627-Ex-04 课件整理。<span class="box-inline">标注“讲解/提示”的内容是整理时补充的说明，不属于原课件，请以课件与老师说明为准。</span><div class="nav"><a href="第03章_作业二.html">← 第3章</a><a href="第05章_项目组织与第一部分.html">第5章 →</a></div></footer>
+</main></body></html>

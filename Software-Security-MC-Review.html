@@ -123,7 +123,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top:
 <div class="wrap">
   <a class="back" href="./">← Study Storage</a>
   <h1><span class="grad">Software Security</span> MC 复习</h1>
-  <p class="sub">点选答案即时判分，附英文解析 + 中文注释 + 相关知识点。按 MC2 / MC3 / MC5 / MC6 分类。</p>
+  <p class="sub">点选答案即时判分，附英文解析 + 中文注释 + 相关知识点。按 MC2 / MC3 / MC5 / MC6 / MC8 分类。</p>
 
   <div class="bar">
     <div class="tabs" id="tabs"></div>
@@ -546,6 +546,117 @@ const DATA = [
     kp: [
       'Fix: store secrets in environment variables or a secrets manager (Vault, AWS Secrets Manager); rotate any secret ever committed, since git history keeps it. <span class="zhc">用环境变量/密钥管理服务；泄露过的密钥要轮换</span>',
       'Other good SAST targets: SQL string concatenation, dangerous functions (eval, strcpy), weak crypto APIs, missing input validation. <span class="zhc">其他适合 SAST 的问题</span>'] }
+]},
+
+{ id: 'MC8', name: 'MC8 · DAST, Code Review & SCA', zh: 'DAST、代码审查与 SCA', labels: 'ABCD', qs: [
+  { q: 'A DAST tool sends requests to a running web application, observes responses, and attempts to identify vulnerabilities. Which classification is most appropriate?',
+    qzh: 'DAST 工具向运行中的 Web 应用发送请求、观察响应并识别漏洞。哪种分类最合适？',
+    opts: [
+      'Dynamic, necessarily white-box, manual testing',
+      'Static, black-box, automated testing',
+      'Dynamic, primarily black-box, automated testing',
+      'Static, white-box, manual testing'],
+    ans: 2,
+    en: 'The application must be running (dynamic), the tool only uses the external interface without source code (primarily black-box), and the tool performs the tests itself (automated).',
+    zh: '要运行应用 → <b>动态</b>；只通过外部接口、不看源码 → <b>主要是黑盒</b>；由工具执行 → <b>自动化</b>。',
+    why: [
+      'Wrong: DAST does not need source code and is tool-driven. <span class="zhc">错：DAST 不需要源码，也不是手工。</span>',
+      'Wrong: "static" describes SAST. <span class="zhc">错：static 是 SAST 的特征。</span>',
+      'Correct. <span class="zhc">正确。</span>',
+      'Wrong: this describes manual code review. <span class="zhc">错：这是人工代码审查。</span>'],
+    kp: [
+      'SAST = static, white-box, automated; DAST = dynamic, black-box, automated; code review = static, white-box, manual; pentest = dynamic, mostly black-box, manual. <span class="zhc">四种方法的分类</span>'] },
+
+  { q: 'In the lecture, DAST is classified as potentially complete but unsound. What does this description mean?',
+    qzh: '讲课中把 DAST 归为“可能 complete 但 unsound”，这是什么意思？',
+    opts: [
+      'It does not produce false positives, but it may miss vulnerabilities.',
+      'It detects all relevant vulnerabilities within its defined scope, but some reported findings may be false positives.',
+      'DAST is a dynamic technique and not a static one.',
+      'It guarantees that every reported vulnerability has high CVSS-score.'],
+    ans: 0,
+    en: 'In the lecture\'s terms, complete = every reported finding is real (no false positives); sound = every vulnerability in scope is found (no false negatives). DAST only reports what it actually observed in responses, so its findings are real, but it misses whatever it cannot reach.',
+    zh: '按课上的定义：<b>complete = 报出来的都是真的（没有误报）</b>，<b>sound = 范围内的都能找到（没有漏报）</b>。DAST 是“亲眼看到才算数”，所以报的基本是真的；但到不了的功能测不到，所以会漏报。<br>⚠ 易错：complete 的日常意思是“找全了”，容易误选 B。B 描述的其实是 sound but incomplete，也就是 SAST 的特点。',
+    why: [
+      'Correct: complete (no false positives) but unsound (false negatives). <span class="zhc">正确：无误报，但会漏报。</span>',
+      'Wrong: this is "sound but incomplete", which describes SAST. <span class="zhc">错：这是 sound but incomplete，是 SAST 的特点。</span>',
+      'Wrong: true, but it does not explain complete/unsound. <span class="zhc">错：说法没错，但没回答 complete/unsound 的含义。</span>',
+      'Wrong: soundness/completeness have nothing to do with CVSS. <span class="zhc">错：与 CVSS 无关。</span>'],
+    kp: [
+      'Sound → no false negatives (may over-report, e.g. SAST). Complete → no false positives (may under-report, e.g. DAST). <span class="zhc">sound 不漏报，complete 不误报</span>',
+      'Other sources (bug-finding literature) sometimes use the words the other way round, so always use the lecture\'s definitions in the exam. <span class="zhc">不同文献用法可能相反，考试以课件定义为准</span>'] },
+
+  { q: 'A DAST scanner tests a web application by sending HTTP requests to its public interface. It does not have access to internal source code or information about the application\'s internal structure. What is the main limitation of this approach?',
+    qzh: 'DAST 扫描器只通过公开接口发送 HTTP 请求，无法访问源码和内部结构。这种方法的主要局限是什么？',
+    opts: [
+      'It can only detect vulnerabilities in HTML and JavaScript.',
+      'It may fail to reach functionality that requires specific credentials, workflows, or application states.',
+      'It cannot test authentication because authentication is always a static property.',
+      'It cannot identify vulnerabilities that produce observable responses.'],
+    ans: 1,
+    en: 'A black-box scanner does not know which functions exist. Functionality behind logins, multi-step workflows or particular states is often never reached, which is why DAST is unsound.',
+    zh: '黑盒扫描器不知道内部有哪些功能，需要登录、特定操作顺序（如先下单再支付）或特定状态的功能往往<b>到达不了</b>，这就是 DAST 会漏报的主要原因。',
+    why: [
+      'Wrong: DAST tests server responses, not only HTML/JS. <span class="zhc">错：DAST 测的是服务器行为。</span>',
+      'Correct: limited reachability. <span class="zhc">正确：可达性受限。</span>',
+      'Wrong: authentication is runtime behaviour and DAST can test it. <span class="zhc">错：认证是运行时行为，DAST 能测。</span>',
+      'Wrong: the opposite; DAST relies on observable responses. <span class="zhc">错：说反了，DAST 依赖可观察的响应。</span>'],
+    kp: [
+      'Mitigation: give the scanner credentials, record login sequences, or combine with manual testing. <span class="zhc">提供凭据 / 录制登录流程 / 配合手工测试</span>'] },
+
+  { q: 'A developer claims that a code review is unnecessary because the application already passed an automated SAST scan. Which response is most accurate?',
+    qzh: '开发者说应用已经通过 SAST 扫描，所以不需要代码审查。哪种回应最准确？',
+    opts: [
+      'A sound SAST technique detects every security weakness that a human reviewer could find.',
+      'Secure code review is only useful when no automated tools are available.',
+      'Because SAST and secure code review are both sound techniques, one should rather augment the use of a SAST tool by a complete technique like software composition analysis.',
+      'Manual secure code review can identify context-dependent problems and design flaws that automated tools may miss.'],
+    ans: 3,
+    en: 'SAST rules match known code patterns and do not understand business context. Human reviewers can spot context-dependent problems (e.g. authorization logic, IDOR) and design flaws.',
+    zh: 'SAST 只能匹配已知代码模式，看不懂业务上下文。<b>人工审查</b>能发现依赖上下文的问题（如授权逻辑、IDOR）和<b>设计缺陷</b>。',
+    why: [
+      'Wrong: soundness only holds within the tool\'s rule scope. <span class="zhc">错：sound 只在工具规则范围内成立。</span>',
+      'Wrong: review complements tools. <span class="zhc">错：人工审查是工具的补充。</span>',
+      'Wrong: mixes concepts; SCA analyses dependencies, not own code. <span class="zhc">错：概念混用，SCA 分析的是依赖。</span>',
+      'Correct. <span class="zhc">正确。</span>'],
+    kp: [
+      'Defense in depth for verification: combine SAST, DAST, SCA, code review and pentesting. <span class="zhc">多种方法结合</span>'] },
+
+  { q: 'A team uses an SCA tool to scan dependencies during every build. What is the main advantage of integrating SCA into the CI/CD pipeline?',
+    qzh: '团队在每次构建时用 SCA 扫描依赖。把 SCA 接入 CI/CD 的主要好处是什么？',
+    opts: [
+      'It eliminates the need to maintain a dependency inventory.',
+      'It allows dependency-related security issues to be detected regularly and closer to the point where changes are introduced.',
+      'It guarantees that no vulnerable dependency can enter production.',
+      'It fixes many dependency-related vulnerabilities with minimal developer involvement.'],
+    ans: 1,
+    en: 'Scanning on every build finds dependency issues continuously and early (shift left), close to the change that introduced them, where they are cheap to fix.',
+    zh: '每次构建都扫描 → <b>持续、尽早</b>发现问题（shift left），离引入改动的时间点近，修复成本低。',
+    why: [
+      'Wrong: SCA itself relies on a dependency inventory. <span class="zhc">错：SCA 本身就依赖依赖清单。</span>',
+      'Correct. <span class="zhc">正确。</span>',
+      'Wrong: SCA only knows already-published vulnerabilities; no guarantee. <span class="zhc">错：只能发现已知漏洞，不能保证。</span>',
+      'Wrong: SCA detects, it does not automatically fix. <span class="zhc">错：SCA 负责发现，不负责修复。</span>'],
+    kp: [
+      'Absolute wording ("eliminates", "guarantees") is usually a sign of a wrong option. <span class="zhc">绝对化说法一般是错项</span>'] },
+
+  { q: 'A development team uses software composition analysis (SCA). Which activity is most directly associated with its first step?',
+    qzh: '团队使用软件成分分析（SCA）。哪项活动与它的第一步最直接相关？',
+    opts: [
+      'Updating all dependencies to their newest variant.',
+      'Testing the most relied upon dependencies manually through their user interfaces.',
+      'Rewriting all third-party libraries in-house.',
+      'Identifying and listing the application\'s direct and transitive dependencies.'],
+    ans: 3,
+    en: 'SCA starts by building an inventory of all direct and transitive dependencies (often as an SBOM). Only then can they be matched against vulnerability databases and assessed.',
+    zh: 'SCA 第一步是<b>建立依赖清单</b>（直接依赖 + 传递依赖，常用 SBOM 表示），之后才能和漏洞库（NVD、OSV 等）比对、评估风险并决定升级或替换。',
+    why: [
+      'Wrong: updating comes later and may break things. <span class="zhc">错：升级是后续步骤。</span>',
+      'Wrong: SCA is automated analysis, not manual UI testing. <span class="zhc">错：SCA 是自动分析。</span>',
+      'Wrong: unrealistic and not part of SCA. <span class="zhc">错：不现实，也不属于 SCA。</span>',
+      'Correct. <span class="zhc">正确。</span>'],
+    kp: [
+      'SCA steps: 1. inventory dependencies 2. match against known vulnerabilities (CVE) 3. assess risk and licences 4. remediate. <span class="zhc">SCA 四步</span>'] }
 ]}
 ];
 

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第6章 Part I 辅导：ASVS、渗透测试与工具入门</title>
+<style>
+:root{
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#ffffff; --soft:#f5f7fb;
+  --accent:#1f5fbf; --accent-soft:#e8f0fc; --warn:#b45309; --warn-soft:#fdf3e3;
+  --ok:#15803d; --ok-soft:#e8f6ec; --red:#b91c1c; --red-soft:#fdecec;
+  --code-bg:#0f1623; --code-ink:#e6edf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+    --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+    --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+    --code-bg:#0a0e16; --code-ink:#e6edf6;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+  --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+  --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.72}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+header.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:6px 0 6px}
+.subtitle{color:var(--muted);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+h2{font-size:21px;margin:38px 0 12px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.35;break-after:avoid}
+h3{font-size:17px;margin:24px 0 8px;break-after:avoid}
+h4{font-size:15.5px;margin:16px 0 6px;color:var(--accent);break-after:avoid}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent);word-break:break-all}
+.en{color:var(--muted);font-style:italic}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);break-inside:avoid}
+.box .t{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:4px;display:block}
+.box.orig{background:var(--soft)} .box.orig .t{color:var(--muted)}
+.box.note{background:var(--accent-soft);border-color:transparent} .box.note .t{color:var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:transparent} .box.warn .t{color:var(--warn)}
+.box.ok{background:var(--ok-soft);border-color:transparent} .box.ok .t{color:var(--ok)}
+.box.red{background:var(--red-soft);border-color:transparent} .box.red .t{color:var(--red)}
+.task{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:12px 16px 10px;margin:16px 0;break-inside:avoid}
+.task .tt{font-weight:700;font-size:16px;margin-bottom:4px}
+.task .tt span{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;break-inside:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+tr{break-inside:avoid}
+code{font-family:"JetBrains Mono","Consolas","DejaVu Sans Mono",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;break-inside:avoid}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.opt{list-style:none;padding-left:0}
+.opt li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0}
+.opt li.right{border-color:var(--ok);background:var(--ok-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr} h1{font-size:25px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft);break-inside:avoid}
+.card b{color:var(--accent)}
+footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--bg:#fff}
+  body{font-size:11pt;line-height:1.62}
+  main{max-width:none;padding:0}
+  .nav{display:none}
+  a{color:var(--accent);text-decoration:none}
+  h2{margin-top:26px}
+}
+</style></head>
+<body><main>
+<header class="cover">
+  <div class="kicker">Software Security · Exercises · WS 2026/27 · 第 6 章</div>
+  <h1>Part I 辅导：ASVS、渗透测试与工具入门</h1>
+  <p class="subtitle">Recap · Supporting Project Part I — ASVS 需求格式；系统化与探索式渗透测试；测试用例模板；OWASP ZAP；URL、DevTools、Swagger UI</p>
+  <div class="meta">
+    <span class="chip">课次 <b>2026-11-18</b></span>
+    <span class="chip">BTU Cottbus-Senftenberg</span>
+    <span class="chip">Prof. Dr. Leen Lambers · Dr. Jens Kosiol</span>
+  </div>
+</header>
+<nav class="toc"><b>本章目录</b><ol><li>课程提醒：下周线下展示</li><li>OWASP ASVS 与需求编号</li><li>渗透测试</li><li>系统化 vs. 探索式渗透测试</li><li>测试用例模板与规划（含完整示例）</li><li>工具：OWASP ZAP</li><li>入门：URL 结构及其在渗透测试中的用途</li><li>入门：浏览器开发者工具</li><li>入门：Swagger 与 Swagger UI</li></ol></nav>
+
+<h2>1. 课程提醒</h2>
+<div class="box warn"><span class="t">下周（25.11.）线下练习课</span>
+<ul><li>内容：项目第一部分的展示</li>
+<li>地点：LG1A，304 室；时间：<b>9:00–11:15</b></li>
+<li>如果打算展示，请在 Moodle Etherpad 登记。</li>
+<li>Task 2 和 Task 3 的展示最好包含<b>测试执行的现场演示</b>。</li></ul></div>
+
+<h2>2. OWASP ASVS 与需求编号</h2>
+<ul>
+<li>开放的 Web 应用安全验证标准。</li>
+<li>提供一套高层的“需求或测试”，供架构师、开发者、测试人员、安全人员、工具厂商和用户定义、构建、测试和验证安全应用。</li>
+<li>ASVS 需求以“需要验证什么”的形式表述，<b>必须结合具体被测系统加以调整</b>才有效。[Elder+21]</li>
+</ul>
+<h3>需求示例（ASVS 5.0）</h3>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Description</th><th>Level</th></tr>
+<tr><td><b>6.3.1</b></td><td>Verify that controls to prevent attacks such as credential stuffing and password brute force are implemented according to the application’s security documentation.</td><td>1</td></tr>
+</table></div>
+<p>编号格式：<code>&lt;chapter&gt;.&lt;section&gt;.&lt;requirement&gt;</code>。例如 6.3.1 属于章节 <b>V6 Authentication</b> 下的小节 <b>V6.3 General Authentication Security</b>。</p>
+
+<h2>3. 渗透测试 <span class="en">Penetration testing</span></h2>
+<p>一种<b>基于经验的手工测试</b>，可以借助开发团队之外的经验来测试应用系统。[Sommerville18]</p>
+<ul>
+<li>也称 pentesting、道德黑客（ethical hacking）。</li>
+<li>渗透测试团队的目标是通过<b>模拟攻击</b>、发挥创造力找到攻破系统安全的新方法。</li>
+</ul>
+<p class="en">参考：<a href="https://wstg.owasp.org/v4.2/3-The_OWASP_Testing_Framework/0-The_Web_Security_Testing_Framework/#a-typical-sdlc-testing-workflow">WSTG – A typical SDLC testing workflow</a></p>
+
+<h2>4. 系统化 vs. 探索式渗透测试</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>系统化 <span class="en">Systematic</span></th><th>探索式 <span class="en">Exploratory</span></th></tr>
+<tr><td>做法</td><td>测试者有条理地制定并记录测试计划（也叫测试用例规格 test case specification），再手工执行</td><td>测试者基于已有知识“即兴设计并执行测试”</td></tr>
+<tr><td>覆盖</td><td>测试用例全面覆盖系统的安全目标，例如系统地覆盖 ASVS 中的控制目标和安全需求</td><td>取决于测试者的经验与直觉</td></tr>
+<tr><td>本课程</td><td>项目 Part I</td><td>项目 Part IV</td></tr>
+</table></div>
+<p>实践中两者常常结合使用。[Elder+21]</p>
+
+<h2>5. 测试用例模板与规划</h2>
+<div class="grid2">
+<div class="card"><b>测试用例模板</b>
+<ul>
+<li>Test objective：ASVS_id, ASVS_version</li>
+<li>Test id：ASVS_id - test_id</li>
+<li>Repeatable steps：1. … 2. … 3. …</li>
+<li>Expected results：1. … 2. …</li>
+<li>Actual results：1. … 2. …</li>
+</ul></div>
+<div class="card"><b>测试用例规划</b>
+<p>目标：详细、<b>可重复</b>的执行说明，任何人读了都能做出相同步骤。每个测试用例都有：</p>
+<ul>
+<li>测试目标的描述</li>
+<li>唯一且有说明性的标识符</li>
+<li>输入值，即可重复步骤</li>
+<li>预期结果</li>
+<li>执行后补充实际结果</li>
+</ul></div>
+</div>
+
+<div class="box note"><span class="t">讲解：按模板写的完整示例（ASVS 6.3.1）</span>
+<pre><code>Test objective : ASVS 6.3.1, ASVS 5.0.0
+                 防止凭据填充 / 密码暴力破解的控制已实现
+Test id        : 6.3.1-01  登录接口对同一账号的连续失败尝试有限制
+
+Repeatable steps:
+ 1. 注册测试账号 user01 / CorrectPass!1
+ 2. 对 POST /token 连续发送 20 次错误密码：
+    for i in $(seq 1 20); do
+      curl -s -o /dev/null -w "%{http_code}\n" -X POST \
+        http://localhost:&lt;port&gt;/token \
+        -d "username=user01&amp;password=wrong$i"
+    done
+ 3. 第 21 次使用正确密码登录
+
+Expected results:
+ 1. 若干次失败后返回 429 / 账号锁定 / 需要验证码
+ 2. 第 21 次在锁定期内仍被拒绝
+
+Actual results:
+ 1. 20 次均返回 401，没有任何限制        ← 示意
+ 2. 第 21 次返回 200 和 access_token
+ => 不满足 6.3.1（CWE-307），相关代码：&lt;文件&gt;:&lt;行号&gt;</code></pre>
+其他用例可以是：6.3.1-02 同一 IP 对多个账号尝试（password spraying）；6.3.1-03 锁定后多久解除等。</div>
+
+<h2>6. 工具：OWASP ZAP</h2>
+<ul>
+<li>Zed Attack Proxy (ZAP)：免费开源的渗透测试工具，由 OWASP 维护。<a href="https://www.zaproxy.org/">zaproxy.org</a></li>
+<li><b>中间人代理（man-in-the-middle proxy）</b>：ZAP 位于测试者的浏览器与 Web 应用之间，可以拦截、查看浏览器和应用之间的消息，按需修改内容，再转发到目的地。</li>
+</ul>
+<pre><code>浏览器 (Client) ──HTTP request──▶  ZAP  ──▶  Web Server
+               ◀─HTTP response──  拦截 / 查看 / 修改  ◀──</code></pre>
+
+<h2>7. 入门：URL 结构</h2>
+<p>示例：<code>https://milan.milanovic.org:443/subscribe?utm_source=site#top</code></p>
+<div class="table-wrap"><table>
+<tr><th>组成</th><th>示例</th><th>说明</th></tr>
+<tr><td>协议 Protocol</td><td><code>https</code></td><td>服务器与浏览器之间通信所用协议</td></tr>
+<tr><td>子域名 Subdomain（可选）+ 域名 Domain</td><td><code>milan</code> + <code>milanovic.org</code></td><td>以人可读的形式（而非 IP 地址）表示资源地址</td></tr>
+<tr><td>端口 Port</td><td><code>443</code></td><td>使用标准端口时可省略（http 为 80，https 为 443）</td></tr>
+<tr><td>路径 Path</td><td><code>/subscribe</code></td><td>资源在服务器上的位置</td></tr>
+<tr><td>查询参数 Query parameters</td><td><code>utm_source=site</code></td><td>键值对，用于向服务器发送附加信息；与路径一起随 HTTP 请求发送</td></tr>
+<tr><td>片段 Fragment</td><td><code>#top</code></td><td><b>不发送给服务器</b>，只标记资源中的某个位置</td></tr>
+</table></div>
+<h3>URL 在渗透测试中的用途</h3>
+<ul>
+<li><b>信息收集</b>：了解可用资源、命名和结构（尝试 <code>/admin</code>、<code>/api</code>、<code>/users</code> 等有意思的路径）。</li>
+<li><b>敏感信息暴露</b>：URL 中是否包含内部标识符、token 等。</li>
+<li><b>访问控制测试</b>：需要认证的页面能否通过猜地址直接访问（路径篡改）？</li>
+<li><b>参数篡改</b>：登录后查询中出现 <code>?user=42</code>，改成 <code>?user=43</code> 会怎样？</li>
+</ul>
+
+<h2>8. 入门：浏览器开发者工具 <span class="en">DevTools</span></h2>
+<p>DevTools 是帮助开发者检查和调试网站的工具集合，所有现代浏览器都有类似功能。</p>
+<p>在渗透测试中，它们能看到很多浏览器不显示的信息：</p>
+<ul>
+<li>完整 HTML 代码（包括隐藏字段、id、硬编码参数等）</li>
+<li>发送到客户端并在客户端执行的 JavaScript 代码</li>
+<li>客户端与服务器之间实际发送的 HTTP 请求</li>
+</ul>
+<p>并且提供修改这些数据的方法。</p>
+<div class="box note"><span class="t">讲解：常用面板</span>
+<b>Elements</b>：查看 / 修改 DOM，找隐藏字段 · <b>Network</b>：看请求头、Cookie、响应体，可 “Copy as cURL” 后修改重发 · <b>Application</b>：查看 localStorage、Cookie 中的 token · <b>Console</b>：执行 JS · <b>Sources</b>：阅读前端代码。</div>
+
+<h2>9. 入门：Swagger 与 Swagger UI</h2>
+<p>Swagger 是一组用于描述、记录和交互 REST API 的工具。</p>
+<ul>
+<li><b>REST API</b>：应用通过 HTTP 请求与服务器通信的接口。</li>
+<li><b>OpenAPI Specification (OAS)</b>：描述 API 的标准格式，包括端点、参数、请求体和响应。</li>
+<li><b>Swagger UI</b>：读取 OpenAPI 规范，以交互形式展示 API 文档的网页界面。</li>
+</ul>
+<p>Swagger UI 通常允许用户：浏览所有 API 端点；查看支持的 HTTP 方法；检查必填和可选参数；查看预期的请求体和响应格式；直接在浏览器中执行 API 请求。</p>
+<div class="box warn"><span class="t">重点</span>API 文档可能会暴露网站图形界面中<b>无法（直接）访问的功能</b>。</div>
+
+<h3>Swagger UI 在渗透测试中的用法</h3>
+<div class="table-wrap"><table>
+<tr><th>方向</th><th>可以检查什么</th></tr>
+<tr><td><b>I. 探索端点，发现攻击面</b></td><td>管理端点（如 <code>/admin</code>）；网站上无法访问的端点；泄露敏感信息的端点；调试或诊断端点</td></tr>
+<tr><td><b>II. 测试认证 / 授权</b></td><td>不登录能否访问端点？低权限用户能否访问需要高权限的端点？用户能否访问其他用户的信息？</td></tr>
+<tr><td><b>III. 发送 HTTP 请求</b></td><td>篡改请求参数 / 请求体：省略必填参数或添加意外参数会怎样？服务器是否校验数据类型？用户能否修改本应只由服务器控制的属性？能否提交异常或恶意输入（注入）？<br>分析响应和错误消息：是否无意中返回密码哈希、用户角色和权限、服务器内部路径、其他用户的敏感信息？</td></tr>
+</table></div>
+<div class="box note"><span class="t">讲解：对应的常见弱点</span>
+未认证访问 → CWE-306 · 越权访问他人数据（IDOR）→ CWE-639 · 修改服务器控制的属性（如 <code>role</code>）→ CWE-915 批量赋值 · 错误信息泄露 → CWE-209 · 注入 → CWE-89 / CWE-78 等。</div>
+<p>本次课中间还有 <b>作业二 Task 2（单个 CWE）的展示</b>。</p>
+
+<footer>根据 SW-SEC-2627-Ex-06 课件整理。<span class="box-inline">标注“讲解/提示”的内容是整理时补充的说明，不属于原课件，请以课件与老师说明为准。</span><div class="nav"><a href="第05章_项目组织与第一部分.html">← 第5章</a><a href="第07章_项目第二部分.html">第7章 →</a></div></footer>
+</main></body></html>

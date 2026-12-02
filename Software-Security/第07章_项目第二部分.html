@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第7章 项目第二部分：静态分析（SAST）</title>
+<style>
+:root{
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#ffffff; --soft:#f5f7fb;
+  --accent:#1f5fbf; --accent-soft:#e8f0fc; --warn:#b45309; --warn-soft:#fdf3e3;
+  --ok:#15803d; --ok-soft:#e8f6ec; --red:#b91c1c; --red-soft:#fdecec;
+  --code-bg:#0f1623; --code-ink:#e6edf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+    --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+    --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+    --code-bg:#0a0e16; --code-ink:#e6edf6;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+  --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+  --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.72}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+header.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:6px 0 6px}
+.subtitle{color:var(--muted);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+h2{font-size:21px;margin:38px 0 12px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.35;break-after:avoid}
+h3{font-size:17px;margin:24px 0 8px;break-after:avoid}
+h4{font-size:15.5px;margin:16px 0 6px;color:var(--accent);break-after:avoid}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent);word-break:break-all}
+.en{color:var(--muted);font-style:italic}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);break-inside:avoid}
+.box .t{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:4px;display:block}
+.box.orig{background:var(--soft)} .box.orig .t{color:var(--muted)}
+.box.note{background:var(--accent-soft);border-color:transparent} .box.note .t{color:var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:transparent} .box.warn .t{color:var(--warn)}
+.box.ok{background:var(--ok-soft);border-color:transparent} .box.ok .t{color:var(--ok)}
+.box.red{background:var(--red-soft);border-color:transparent} .box.red .t{color:var(--red)}
+.task{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:12px 16px 10px;margin:16px 0;break-inside:avoid}
+.task .tt{font-weight:700;font-size:16px;margin-bottom:4px}
+.task .tt span{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;break-inside:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+tr{break-inside:avoid}
+code{font-family:"JetBrains Mono","Consolas","DejaVu Sans Mono",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;break-inside:avoid}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.opt{list-style:none;padding-left:0}
+.opt li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0}
+.opt li.right{border-color:var(--ok);background:var(--ok-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr} h1{font-size:25px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft);break-inside:avoid}
+.card b{color:var(--accent)}
+footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--bg:#fff}
+  body{font-size:11pt;line-height:1.62}
+  main{max-width:none;padding:0}
+  .nav{display:none}
+  a{color:var(--accent);text-decoration:none}
+  h2{margin-top:26px}
+}
+</style></head>
+<body><main>
+<header class="cover">
+  <div class="kicker">Software Security · Exercises · WS 2026/27 · 第 7 章</div>
+  <h1>项目第二部分：静态分析（SAST）</h1>
+  <p class="subtitle">Project Part II — LLM 访问（GWDG ChatAI）；Part II 任务：SAST 工具对比、真假阳性判定、LLM 分析</p>
+  <div class="meta">
+    <span class="chip">课次 <b>2026-11-25</b></span>
+    <span class="chip">BTU Cottbus-Senftenberg</span>
+    <span class="chip">Prof. Dr. Leen Lambers · Dr. Jens Kosiol</span>
+  </div>
+</header>
+<nav class="toc"><b>本章目录</b><ol><li>通知：LLM 访问</li><li>Part II 任务</li><li>Part II 交付要求</li><li>讲解：SAST 工作流程与模板</li></ol></nav>
+
+<h2>1. 通知：LLM 访问</h2>
+<ul>
+<li>使用 BTU 账号（作为 AcademicID，见 <a href="https://docs.gwdg.de/doku.php?id=en:services:general_services:academicid:start">GWDG AcademicID 说明</a>）即可使用 GWDG 的 <b>ChatAI</b> 服务：<a href="https://docs.hpc.gwdg.de/services/ai-services/chat-ai/index.html">Chat AI 文档</a>。</li>
+<li>GWDG 是德国的科研机构。</li>
+<li>通过 ChatAI 可以使用 GWDG 本地托管的开放权重模型，也可以<b>匿名访问</b>商业厂商的外部模型。</li>
+<li>GWDG 保证不存储聊天记录或其他用户数据。</li>
+</ul>
+
+<h2>2. Part II 任务</h2>
+<div class="meta"><span class="chip">发布 <b>24.11.2026</b></span><span class="chip">截止 <b>8.12.2026</b></span><span class="chip">展示 <b>9.12.</b></span></div>
+<p>小组选择两个 SAST 工具，在 Damn Vulnerable RESTaurant 上运行，分析结果，并将两者相互比较，再与 LLM 的分析结果比较。</p>
+
+<div class="task"><div class="tt"><span>Task 1</span>运行两个 SAST 工具</div>
+<p>从<b>讲课课件给出的列表</b>中选两个 SAST 工具，都在 SUT 上运行。</p></div>
+
+<div class="task"><div class="tt"><span>Task 2</span>比较两个工具的输出</div>
+<ul>
+<li>每个工具报告了多少个漏洞？</li>
+<li>哪些漏洞只有一个工具报告、另一个没有？哪些两个都报告了？</li>
+<li>关于某些特殊类型的漏洞，有没有有意思的发现？……</li>
+</ul></div>
+
+<div class="task"><div class="tt"><span>Task 3</span>判定真 / 假阳性</div>
+<p>每位组员选 <b>2 条告警</b>（来自任一工具），判断它是<b>真阳性还是假阳性</b>。如果是真阳性：</p>
+<ul><li>把该漏洞映射到 <b>CWE</b> 和 <b>ASVS 控制项</b>；</li>
+<li>尝试在运行中的应用里<b>利用</b>该漏洞。</li></ul></div>
+
+<div class="task"><div class="tt"><span>Task 4</span>LLM 分析</div>
+<p>每位组员选一个被某工具报告了漏洞的<b>文件</b>，让 LLM 对该文件做漏洞分析。</p>
+<ul>
+<li>提示词中提供总体任务（安全分析）与 SUT 信息，<b>但不要包含 SAST 工具的结果！</b></li>
+<li>把每份 LLM 报告与 SAST 工具的报告比较（方法同 Task 2）。</li>
+<li>从每份 LLM 报告中再选 1 条<b>额外的</b>告警（不同于 Task 3 已选的），按 Task 3 的方法分析。</li>
+</ul></div>
+
+<h2>3. Part II 交付要求</h2>
+<p>一份报告，包含：</p>
+<ol>
+<li>对所选 SAST 工具的（简要）论证。</li>
+<li>Task 2 比较结果的关键异同和发现（简要）。</li>
+<li>Task 3 分析结果的简要总结，<b>有说服力地论证</b>真 / 假阳性的判定。</li>
+<li>LLM 部分（Task 4）的报告，结构同上两项。</li>
+<li><b>附录</b>：帮助理解报告的细节，例如：
+  <ul><li>SAST 工具生成的报告；</li>
+  <li>所用的提示词与 LLM 生成的结果；</li>
+  <li>可能的漏洞利用步骤；</li><li>……</li></ul></li>
+</ol>
+<p>本次课还包括 <b>项目 Part 1 的展示</b>，以及 <b>作业二 Task 2（单个 CWE）展示的继续</b>。</p>
+
+<h2>4. 讲解：SAST 工作流程与模板</h2>
+<div class="box warn"><span class="t">提示</span>工具必须从讲课课件的列表中选。下面的工具只是 Python 项目常见的例子，请对照课件确认。</div>
+<div class="table-wrap"><table>
+<tr><th>工具</th><th>特点</th><th>运行示例</th></tr>
+<tr><td>Bandit</td><td>专门针对 Python，基于 AST 的规则，轻量</td><td><code>bandit -r app/ -f json -o bandit.json</code></td></tr>
+<tr><td>Semgrep</td><td>多语言，基于模式匹配，规则集丰富（含 FastAPI 相关）</td><td><code>semgrep --config auto --json -o semgrep.json .</code></td></tr>
+<tr><td>CodeQL</td><td>语义查询，支持数据流 / 污点分析</td><td><code>codeql database create</code> + <code>codeql database analyze</code></td></tr>
+<tr><td>SonarQube</td><td>代码质量 + 安全热点，需要服务端</td><td><code>sonar-scanner</code></td></tr>
+</table></div>
+
+<h3>4.1 Task 2 对比表模板</h3>
+<div class="table-wrap"><table>
+<tr><th>告警 / 漏洞类型</th><th>文件:行</th><th>工具 A</th><th>工具 B</th><th>LLM</th><th>CWE</th></tr>
+<tr><td>例：SQL 拼接</td><td>…/orders.py:42</td><td>✔</td><td>✘</td><td>✔</td><td>CWE-89</td></tr>
+<tr><td>例：硬编码密钥</td><td>…/config.py:10</td><td>✔</td><td>✔</td><td>✘</td><td>CWE-798</td></tr>
+<tr><td>合计</td><td></td><td>n</td><td>m</td><td>k</td><td></td></tr>
+</table></div>
+<p>可以讨论的问题：为什么工具 A 能发现数据流类问题而 B 不能？哪类漏洞（如访问控制、业务逻辑 / IDOR）是 SAST 普遍发现不了的？严重度评级是否一致？</p>
+
+<h3>4.2 Task 3 判定步骤</h3>
+<ol>
+<li>打开告警所在代码，理解上下文。</li>
+<li>追踪数据流：输入是否<b>攻击者可控</b>？中间有没有校验、转义或参数化？</li>
+<li>代码是否<b>可达</b>（被某个 API 端点调用）？</li>
+<li>判定：可控 + 可达 + 无有效防护 → <b>真阳性</b>；否则说明哪一环不成立 → <b>假阳性</b>。</li>
+<li>真阳性：映射 CWE 与 ASVS（如 CWE-89 → ASVS V1 Encoding and Sanitization 相关需求），并在运行的系统中尝试利用，记录可复现步骤。</li>
+</ol>
+<div class="box note"><span class="t">单条告警记录模板</span>
+<pre><code>Alert     : [工具] 规则 ID / 描述 / 严重度
+Location  : app/apis/...py:行号
+Analysis  : 数据来源 → 处理 → 汇点（sink）
+Verdict   : True positive / False positive，理由 ……
+CWE       : CWE-xxx    ASVS : x.y.z (5.0.0)
+Exploit   : 请求 / 步骤 / 结果截图（真阳性时）</code></pre></div>
+
+<h3>4.3 Task 4 提示词骨架</h3>
+<pre><code>You are a security code reviewer. Analyse the following file from
+"Damn Vulnerable RESTaurant" (Python, FastAPI, PostgreSQL REST API)
+for security vulnerabilities. For each finding give: line(s),
+description, CWE, severity and a short justification.
+
+&lt;paste file content here&gt;</code></pre>
+<p>不要粘贴 SAST 结果；在报告中写明所用模型与平台（如 GWDG ChatAI + 具体模型名）。</p>
+
+<footer>根据 SW-SEC-2627-Ex-07 课件整理。<span class="box-inline">标注“讲解/提示”的内容是整理时补充的说明，不属于原课件，请以课件与老师说明为准。</span><div class="nav"><a href="第06章_PartI辅导.html">← 第6章</a><span></span></div></footer>
+</main></body></html>

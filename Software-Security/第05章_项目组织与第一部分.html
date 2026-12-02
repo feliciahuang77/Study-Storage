@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第5章 项目组织与第一部分：系统化渗透测试</title>
+<style>
+:root{
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#ffffff; --soft:#f5f7fb;
+  --accent:#1f5fbf; --accent-soft:#e8f0fc; --warn:#b45309; --warn-soft:#fdf3e3;
+  --ok:#15803d; --ok-soft:#e8f6ec; --red:#b91c1c; --red-soft:#fdecec;
+  --code-bg:#0f1623; --code-ink:#e6edf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+    --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+    --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+    --code-bg:#0a0e16; --code-ink:#e6edf6;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+  --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+  --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.72}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+header.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:6px 0 6px}
+.subtitle{color:var(--muted);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+h2{font-size:21px;margin:38px 0 12px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.35;break-after:avoid}
+h3{font-size:17px;margin:24px 0 8px;break-after:avoid}
+h4{font-size:15.5px;margin:16px 0 6px;color:var(--accent);break-after:avoid}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent);word-break:break-all}
+.en{color:var(--muted);font-style:italic}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);break-inside:avoid}
+.box .t{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:4px;display:block}
+.box.orig{background:var(--soft)} .box.orig .t{color:var(--muted)}
+.box.note{background:var(--accent-soft);border-color:transparent} .box.note .t{color:var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:transparent} .box.warn .t{color:var(--warn)}
+.box.ok{background:var(--ok-soft);border-color:transparent} .box.ok .t{color:var(--ok)}
+.box.red{background:var(--red-soft);border-color:transparent} .box.red .t{color:var(--red)}
+.task{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:12px 16px 10px;margin:16px 0;break-inside:avoid}
+.task .tt{font-weight:700;font-size:16px;margin-bottom:4px}
+.task .tt span{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;break-inside:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+tr{break-inside:avoid}
+code{font-family:"JetBrains Mono","Consolas","DejaVu Sans Mono",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;break-inside:avoid}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.opt{list-style:none;padding-left:0}
+.opt li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0}
+.opt li.right{border-color:var(--ok);background:var(--ok-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr} h1{font-size:25px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft);break-inside:avoid}
+.card b{color:var(--accent)}
+footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--bg:#fff}
+  body{font-size:11pt;line-height:1.62}
+  main{max-width:none;padding:0}
+  .nav{display:none}
+  a{color:var(--accent);text-decoration:none}
+  h2{margin-top:26px}
+}
+</style></head>
+<body><main>
+<header class="cover">
+  <div class="kicker">Software Security · Exercises · WS 2026/27 · 第 5 章</div>
+  <h1>项目组织与第一部分：系统化渗透测试</h1>
+  <p class="subtitle">Organization & Project Part I — 项目总览、时间表；Part I 任务（ASVS 需求选择、测试计划、LLM 对比）与交付</p>
+  <div class="meta">
+    <span class="chip">课次 <b>2026-11-11</b></span>
+    <span class="chip">BTU Cottbus-Senftenberg</span>
+    <span class="chip">Prof. Dr. Leen Lambers · Dr. Jens Kosiol</span>
+  </div>
+</header>
+<nav class="toc"><b>本章目录</b><ol><li>项目组织方式</li><li>项目内容（四个部分）</li><li>时间表</li><li>Part I 任务</li><li>Part I 交付要求</li><li>参考资料</li><li>讲解：Part I 工作流程与模板</li></ol></nav>
+
+<h2>1. 项目组织方式</h2>
+<p>项目与两份作业的组织方式完全相同，只是任务更偏<b>动手</b>、不那么偏概念。</p>
+<ul>
+<li>继续使用原来的小组。</li>
+<li>提交与同伴评审仍通过 Moodle。</li>
+<li>保持两周一个周期（圣诞假期除外）。</li>
+</ul>
+<div class="box note"><span class="t">新要求</span>你们的解答要注重<b>可复现性</b>（reproducibility）：别人按你的报告能重现结果。</div>
+
+<h2>2. 项目内容</h2>
+<p>被测系统（SUT）：<b>Damn Vulnerable RESTaurant</b></p>
+<div class="table-wrap"><table>
+<tr><th>部分</th><th>主题</th></tr>
+<tr><td>Part I</td><td>系统化渗透测试 <span class="en">Systematic penetration testing</span></td></tr>
+<tr><td>Part II</td><td>静态分析 <span class="en">Static analysis</span></td></tr>
+<tr><td>Part III</td><td>动态分析与方法比较 <span class="en">Dynamic analysis and comparison of methods</span></td></tr>
+<tr><td>Part IV</td><td>探索式渗透测试与漏洞缓解 <span class="en">Exploratory penetration testing and vulnerability mitigation</span></td></tr>
+</table></div>
+
+<h2>3. 时间表</h2>
+<div class="table-wrap"><table>
+<tr><th>部分</th><th>开始</th><th>提交（Moodle）</th><th>展示</th></tr>
+<tr><td>Part I</td><td>11.11.</td><td>24.11.</td><td>25.11.</td></tr>
+<tr><td>Part II</td><td>23.11.</td><td>08.12.</td><td>09.12.</td></tr>
+<tr><td>Part III</td><td>07.12.</td><td>05.01.</td><td>13.01.（偏离两周节奏）</td></tr>
+<tr><td>Part IV</td><td>04.01.</td><td>19.01.</td><td>20.01.</td></tr>
+</table></div>
+
+<h2>4. Part I 任务</h2>
+<div class="meta"><span class="chip">发布 <b>10.11.2026</b></span><span class="chip">截止 <b>24.11.2026</b></span></div>
+<p>小组一起熟悉 <a href="https://asvs.owasp.org/">ASVS</a> 和 SUT，并对 SUT 进行系统化渗透测试。</p>
+
+<div class="task"><div class="tt"><span>Task 1</span>选择 ASVS 需求</div>
+<p>选择<b>组员人数 × 2</b> 条 ASVS 需求，用来测试 SUT。所选需求必须：</p>
+<ul>
+<li>与该系统相关；</li>
+<li>属于安全验证级别 <b>L1 和 / 或 L2</b>；</li>
+<li>来自 ASVS 的<b>至少 4 个不同章节</b>。</li>
+</ul></div>
+
+<div class="task"><div class="tt"><span>Task 2</span>每人计划并执行两条需求的测试</div>
+<p>每位组员负责其中两条需求，且这两条来自<b>不同章节</b>。</p>
+<ul>
+<li><b>先写测试计划</b>（一条需求通常包含多个测试用例）。</li>
+<li>如果执行时偏离了计划（例如因为执行中获得的新信息），记录为什么、怎么偏离的。</li>
+<li>如果发现漏洞，尝试<b>追溯到源代码中的根本缺陷</b>。</li>
+<li>报告测试结果时，要让读者要么<b>确信 SUT 满足该需求</b>，要么<b>能复现发现的漏洞</b>。</li>
+</ul></div>
+
+<div class="task"><div class="tt"><span>Task 3</span>用 LLM 生成替代测试计划</div>
+<p>每位组员从自己的两条需求中选一条，用 LLM 生成另一份测试计划。</p>
+<ul>
+<li>提示词中提供：总体任务（如渗透测试的测试计划生成、测试用例模板）、SUT 信息、要测试的需求。<b>但不要包含你自己的测试计划！</b></li>
+<li>执行生成的测试计划。如果无法执行，可以把失败原因反馈给 LLM，让它修正（<b>最多 3 次</b>）。</li>
+<li>从内容和执行结果两方面比较人工计划与生成计划。</li>
+</ul></div>
+
+<h2>5. Part I 交付要求</h2>
+<p>一份报告，包含：</p>
+<ol>
+<li>所选 ASVS 需求清单，附<b>简要的选择理由</b>，以及每条需求到相关 <b>CWE 的映射</b>。</li>
+<li>每条所选需求的<b>测试计划</b>。</li>
+<li>每份测试计划的<b>执行报告</b>：
+  <ul><li>清楚说明漏洞存在与否；</li>
+  <li>把发现的漏洞追溯到源代码中的根本缺陷（如可能）；</li>
+  <li>写到别人能复现失败，或能判断你对该需求测试得有多仔细。</li></ul></li>
+<li>每份 <b>LLM 生成的测试计划</b>：
+  <ul><li>提示词与提示过程，所用 LLM 和系统（例如 “ChatGPT web interface with GPT-6”）；</li>
+  <li>（最终版）测试计划；</li>
+  <li>简短的执行报告；</li>
+  <li>人工与生成测试计划异同的简短讨论。</li></ul></li>
+</ol>
+
+<h2>6. 参考资料</h2>
+<ul>
+<li>讲课课件：ASVS（9.11.2026，第 180–186 页）；渗透测试（16.11.2026，第 188 页起）</li>
+<li>OWASP ASVS 5.0.0：<a href="https://asvs.owasp.org/">asvs.owasp.org</a></li>
+<li>OWASP Web Security Testing Guide：<a href="https://wstg.owasp.org/latest/">wstg.owasp.org/latest</a>
+  <ul><li>第 4 节：如何测试什么（测试思路）</li><li>第 5 节：报告的内容与结构</li></ul></li>
+</ul>
+<p>本次课后半部分为 <b>作业二的展示</b>。</p>
+
+<h2>7. 讲解：Part I 工作流程与模板</h2>
+<h3>7.1 建议流程</h3>
+<ol>
+<li>跑通 SUT，打开 API 文档（FastAPI 一般在 <code>/docs</code>），列出所有端点与角色。</li>
+<li>浏览 ASVS 5.0 各章（如 V1 Encoding &amp; Sanitization、V6 Authentication、V7 Session Management、V8 Authorization、V16 Security Logging &amp; Error Handling 等），挑与 SUT 相关的 L1/L2 需求。</li>
+<li>在组内分工，确认满足“≥ 4 章”和“每人两条来自不同章”。</li>
+<li>先写测试计划（模板见第 6 章），再执行，记录请求 / 响应 / 截图。</li>
+<li>发现漏洞后，在源码中定位到具体文件和行。</li>
+<li>做 LLM 部分，保存完整对话。</li>
+</ol>
+
+<h3>7.2 需求选择表示例</h3>
+<div class="table-wrap"><table>
+<tr><th>ASVS ID</th><th>章节</th><th>级别</th><th>为什么与 SUT 相关</th><th>相关 CWE</th><th>负责人</th></tr>
+<tr><td>6.3.1</td><td>V6 Authentication</td><td>L1</td><td>SUT 有登录接口，可能缺少暴力破解防护</td><td>CWE-307</td><td>A</td></tr>
+<tr><td>8.x.x</td><td>V8 Authorization</td><td>L1</td><td>订单 / 用户接口按 ID 访问，可能存在 IDOR</td><td>CWE-639</td><td>A</td></tr>
+<tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+</table></div>
+<div class="box warn"><span class="t">提示</span>ASVS 5.0 的编号与 4.0 不同，请直接从 asvs.owasp.org 复制当前版本的 ID 和原文，并注明版本号。</div>
+
+<h3>7.3 LLM 提示词骨架</h3>
+<pre><code>You are a penetration tester. Create a systematic test plan for the
+following OWASP ASVS 5.0.0 requirement.
+
+System under test: Damn Vulnerable RESTaurant, a REST API built with
+Python/FastAPI and PostgreSQL, running locally at http://localhost:&lt;port&gt;.
+API documentation is available at /docs. Roles: customer, employee, chef ...
+
+Requirement: &lt;ASVS ID&gt; – &lt;requirement text&gt; (Level &lt;L1/L2&gt;)
+
+Use this template for each test case:
+- Test objective: ASVS_id, ASVS_version
+- Test id: ASVS_id-test_id
+- Repeatable steps
+- Expected results
+(Leave "Actual results" empty.)</code></pre>
+<h3>7.4 人工 vs. LLM 比较维度</h3>
+<div class="table-wrap"><table>
+<tr><th>维度</th><th>人工计划</th><th>LLM 计划</th></tr>
+<tr><td>测试用例数量与覆盖面</td><td></td><td></td></tr>
+<tr><td>是否贴合 SUT（端点、角色是否真实存在）</td><td></td><td></td></tr>
+<tr><td>可执行性（需要几轮修正）</td><td></td><td></td></tr>
+<tr><td>是否发现漏洞 / 结果是否一致</td><td></td><td></td></tr>
+<tr><td>步骤的精确度与可复现性</td><td></td><td></td></tr>
+</table></div>
+
+<footer>根据 SW-SEC-2627-Ex-05 课件整理。<span class="box-inline">标注“讲解/提示”的内容是整理时补充的说明，不属于原课件，请以课件与老师说明为准。</span><div class="nav"><a href="第04章_作业二辅导.html">← 第4章</a><a href="第06章_PartI辅导.html">第6章 →</a></div></footer>
+</main></body></html>
