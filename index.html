@@ -111,6 +111,15 @@ h1 .grad {
     margin: 26px 0 12px; font-size: 0.95rem; font-weight: 700; color: var(--muted);
 }
 .section-title:first-child { margin-top: 0; }
+details.group > summary { cursor: pointer; list-style: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+details.group > summary::-webkit-details-marker { display: none; }
+details.group > summary .chev { display: inline-block; width: 1em; text-align: center; font-size: 1.1rem; line-height: 1; transition: transform 0.2s; }
+details.group[open] > summary .chev { transform: rotate(90deg); }
+details.group > summary:hover { color: var(--text); }
+details.group { margin-top: 18px; }
+details.group:first-child { margin-top: 0; }
+details.group > summary.section-title { margin: 0 0 12px; padding: 6px 0; }
+details.group:not([open]) > summary.section-title { margin-bottom: 0; }
 .section-title .count { font-weight: 500; font-size: 0.8rem; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 
@@ -205,9 +214,11 @@ const CONFIG = {
 // 分类：按文件路径匹配，从上往下第一个匹配的分类生效；都不匹配的归到「其他」。
 // 新网页想进某一类，在对应的 match 里加关键字，或者放进对应文件夹（例如 Algebra/、IT-Law/）。
 const CATEGORIES = [
-    { name: '🗣️ 语言 Language', match: /^eap\/|german|deutsch|english|ielts|toefl|(^|[\/\-_ ])gre([\-_ .]|$)|synonym|dictation|phonic|vocab|德语|英语|雅思/i },
+    { name: '🇩🇪 德语 German',    match: /german|deutsch|德语/i },
+    { name: '🇬🇧 英语 English',   match: /^eap\/|english|ielts|toefl|(^|[\/\-_ ])gre([\-_ .]|$)|synonym|dictation|phonic|vocab|英语|雅思/i },
     { name: '🧮 数学 Math',      match: /^algebra\/|algebra|math|数学|代数/i },
     { name: '⚖️ 法律 Law',       match: /^it-law\/|law|legal|法律/i },
+    { name: '🛡️ 软件安全 Software Security', match: /^software-security\//i },
     { name: '🔐 ICS',            match: /(^|[\/\-_ ])ics([\-_ .]|$)|security|secur|arp|mitm|安全/i },
 ];
 const OTHER_CATEGORY = '📄 其他';
@@ -353,15 +364,24 @@ function render(base) {
         return;
     }
 
-    // 按分类分组（语言 / 数学 / 法律 / ICS / 其他）
+    // 按分类分组（德语 / 英语 / 数学 / 法律 / 软件安全 / ICS / 其他）
     const groups = new Map();
     shown.forEach(p => { const g = p.category; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); });
     const keys = [...groups.keys()].sort((a, b) => categoryRank(a) - categoryRank(b));
 
+    // 每个分类可折叠；收起状态记在本浏览器里。搜索时全部展开，方便看到结果
+    const collapsed = store.get('nav_collapsed', []);
     listEl.innerHTML = keys.map(k => `
-        <div class="section-title">${highlight(k, kw)} <span class="count">${groups.get(k).length}</span></div>
-        <div class="grid">${groups.get(k).map(p => cardHTML(p, kw, base)).join('')}</div>
+        <details class="group" data-cat="${esc(k)}" ${kw || !collapsed.includes(k) ? 'open' : ''}>
+            <summary class="section-title"><span class="chev">›</span>${highlight(k, kw)} <span class="count">${groups.get(k).length}</span></summary>
+            <div class="grid">${groups.get(k).map(p => cardHTML(p, kw, base)).join('')}</div>
+        </details>
     `).join('');
+    if (!kw) listEl.querySelectorAll('details.group').forEach(d => d.addEventListener('toggle', () => {
+        const set = new Set(store.get('nav_collapsed', []));
+        d.open ? set.delete(d.dataset.cat) : set.add(d.dataset.cat);
+        store.set('nav_collapsed', [...set]);
+    }));
 }
 
 function renderRecent(base) {
