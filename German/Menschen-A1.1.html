@@ -254,6 +254,71 @@ main{padding-block:24px 60px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;font-size:.9rem;max-width:90vw}
 .toast[hidden]{display:none}
 .family{width:100%;max-width:560px;display:block;margin:6px auto 0}
+/* gamification */
+.lvl{font-weight:700;color:var(--accent)}
+.pop{position:fixed;z-index:70;pointer-events:none;font-family:var(--f-display);font-weight:800;color:var(--ok);font-size:1.25rem;animation:pop .9s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-42px)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:65;width:100%;height:100%}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0);display:grid;place-items:center;flex:none}
+.ring span{width:50px;height:50px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--ink)}
+.stat.flex{display:flex;gap:14px;align-items:center}
+.stat.flex b{font-size:1.05rem}
+.stat.flex span{display:block}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.badge .bi{font-size:2rem;display:block}
+.badge b{display:block;font-size:.9rem;margin-top:4px}
+.badge small{color:var(--muted);font-size:.78rem}
+.badge.locked{opacity:.45;filter:grayscale(1)}
+.map{display:grid;gap:12px}
+.mrow{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.mrow .ml b{display:block;font-family:var(--f-display)}
+.path{display:flex;align-items:flex-start;justify-content:space-between;position:relative;gap:6px}
+.path::before{content:"";position:absolute;left:12%;right:12%;top:27px;height:4px;border-radius:2px;background:var(--line)}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);flex:1;min-width:0;text-align:center}
+.node .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:1.3rem;color:#fff;border:4px solid var(--surface);box-shadow:var(--shadow);transition:transform .15s}
+.node:hover .dot{transform:scale(1.08)}
+.node.todo .dot{filter:saturate(.3);opacity:.75}
+.node.next .dot{animation:bob 1.6s ease-in-out infinite;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.node small{font-size:.78rem;color:var(--muted);line-height:1.3}
+.node .ck{position:absolute;top:-2px;left:calc(50% + 16px);background:var(--ok);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:.75rem;border:2px solid var(--surface)}
+@media (max-width:600px){.mrow{grid-template-columns:1fr}.node .dot{width:48px;height:48px;font-size:1.05rem}.path::before{top:23px}.node small{font-size:.72rem}.node .ck{left:calc(50% + 12px)}}
+.hero-art{position:relative;height:120px;margin-top:12px;overflow:hidden}
+.hb{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:6px 12px;font-weight:600;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite;cursor:pointer;white-space:nowrap}
+.hb:hover{border-color:var(--accent)}
+@keyframes float{50%{transform:translateY(-8px)}}
+.section{scroll-margin-top:calc(var(--hh,58px) + 64px)}
+.subnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,58px));z-index:15;background:var(--bg);padding-block:8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:12px;border-bottom:1px solid var(--line)}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.86rem}
+.subnav button:hover{border-color:var(--accent)}
+.hide-zh .w:not(.peek) .zh,.hide-de .w:not(.peek) .de,.hide-de .w:not(.peek) .pl{filter:blur(6px);user-select:none}
+.bub.mine .de-line{filter:blur(7px);transition:filter .2s}
+.bub.mine.peek .de-line{filter:none}
+.bub.turn .tx{box-shadow:0 0 0 3px var(--accent)}
+.bub{animation:rise .35s ease-out backwards}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.flip{perspective:1000px;max-width:420px;margin:0 auto;cursor:pointer}
+.flip-in{position:relative;height:240px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:1px solid var(--line);background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--surface)}
+.face .fe{font-size:3.6rem;line-height:1.1}
+.face .fd{font-family:var(--f-display);font-size:1.6rem;font-weight:700}
+.art-word{text-align:center;margin:14px 0 4px;min-height:150px}
+.art-word .fe{font-size:3.4rem;display:block;line-height:1.1}
+.art-word b{font-family:var(--f-display);font-size:2rem}
+.art-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.art-btns button{border:0;border-radius:16px;padding:18px 6px;color:#fff;font-family:var(--f-display);font-size:1.5rem;font-weight:800;transition:transform .1s}
+.art-btns button:active{transform:scale(.95)}
+.art-btns small{display:block;font-size:.7rem;opacity:.8;font-family:var(--f-body);font-weight:500}
+.timer{height:10px;background:var(--surface-2);border-radius:99px;overflow:hidden;flex:1 1 120px}
+.timer i{display:block;height:100%;background:var(--accent);transition:width .2s linear}
+.combo{font-family:var(--f-display);font-weight:800;color:var(--g-f);min-width:3em}
+.flash-ok{animation:fok .35s}.flash-bad{animation:shake .3s}
+@keyframes fok{50%{transform:scale(1.07)}}
+.mode .best{display:block;font-size:.75rem;color:var(--accent);margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -272,7 +337,7 @@ main{padding-block:24px 60px}
     </nav>
     <div class="tools">
       <label class="speed" for="rate">语速<input id="rate" type="range" min="0.5" max="1.2" step="0.1" value="0.9"></label>
-      <span class="pill" title="练习积分">⭐ <b id="score">0</b></span>
+      <span class="pill" title="等级和积分"><b class="lvl" id="lvl">Lv.1</b> ⭐ <b id="score">0</b></span>
       <button class="iconbtn" id="themeBtn" title="切换深浅色">🌓</button>
     </div>
   </div>
@@ -289,6 +354,7 @@ main{padding-block:24px 60px}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
 /* =========================================================
@@ -820,7 +886,42 @@ let stars=new Set(store.get("mz_stars",[]));
 let done=new Set(store.get("mz_done",[]));
 let score=store.get("mz_score",0);
 function saveStars(){store.set("mz_stars",[...stars])}
-function addScore(p){score=Math.max(0,score+p);store.set("mz_score",score);$("#score").textContent=score}
+function todayKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+let days=new Set(store.get("mz_days",[]));
+let daily=store.get("mz_daily",{d:"",p:0});
+let best=store.get("mz_best",{});
+let badges=new Set(store.get("mz_badges",[]));
+let bestStreak=store.get("mz_bstreak",0);
+const DAILY_GOAL=100;
+const level=()=>Math.floor(score/200)+1;
+function dayStreak(){const d=new Date();if(!days.has(todayKey(d)))d.setDate(d.getDate()-1);let c=0;while(days.has(todayKey(d))){c++;d.setDate(d.getDate()-1)}return c}
+function updateHeader(){$("#score").textContent=score;$("#lvl").textContent="Lv."+level()}
+let lastEl=null;document.addEventListener("pointerdown",e=>{lastEl=e.target},true);
+function popAt(el,t){if(!el||!el.isConnected)el=$("#score");const r=el.getBoundingClientRect();const d=document.createElement("div");d.className="pop";d.textContent=t;d.style.left=(r.left+r.width/2-14)+"px";d.style.top=(r.top-4)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),900)}
+function addScore(p,el){const lv=level();score=Math.max(0,score+p);store.set("mz_score",score);const k=todayKey();if(daily.d!==k)daily={d:k,p:0};const before=daily.p;daily.p+=p;store.set("mz_daily",daily);days.add(k);store.set("mz_days",[...days]);updateHeader();
+  if(p>0)popAt(el||lastEl,"+"+p);
+  if(level()>lv)setTimeout(()=>{toast("⬆️ 升级了！现在是 Lv."+level());confetti()},300);
+  else if(before<DAILY_GOAL&&daily.p>=DAILY_GOAL)setTimeout(()=>{toast("🎯 今日目标 "+DAILY_GOAL+" 分完成！");confetti()},300);
+  checkBadges()}
+const BADGES=[
+ ["first","🌱","Erster Schritt","第一次答对",()=>score>=10],
+ ["s5","🔥","连对 5 题","练习中连续答对 5 题",()=>bestStreak>=5],
+ ["s15","⚡","连对 15 题","练习中连续答对 15 题",()=>bestStreak>=15],
+ ["quiz","💯","满分小测","任意一课小测全对",()=>Object.values(best).some(v=>v===100)],
+ ["l1","📗","第一课","学完 Lektion 1",()=>done.has(1)],
+ ["m1","🥉","Modul 1","学完第 1–3 课",()=>[1,2,3].every(n=>done.has(n))],
+ ["m2","🥈","Modul 2","学完第 4–6 课",()=>[4,5,6].every(n=>done.has(n))],
+ ["m3","🥇","Modul 3","学完第 7–9 课",()=>[7,8,9].every(n=>done.has(n))],
+ ["all","🏆","A1.1 毕业","12 课全部学完",()=>done.size>=12],
+ ["art","💃","词性舞者","der/das/die 冲刺 150 分",()=>store.get("mz_art",0)>=150],
+ ["stars","⭐","收藏家","收藏 10 个词",()=>stars.size>=10],
+ ["d3","📅","坚持 3 天","连续学习 3 天",()=>dayStreak()>=3],
+ ["d7","🗓️","坚持 7 天","连续学习 7 天",()=>dayStreak()>=7],
+ ["p1000","💎","1000 分","累计 1000 分",()=>score>=1000]];
+function checkBadges(){const got=BADGES.filter(b=>!badges.has(b[0])&&b[4]());if(!got.length)return;got.forEach(b=>badges.add(b[0]));store.set("mz_badges",[...badges]);setTimeout(()=>{toast("🏅 新徽章："+got.map(b=>b[1]+" "+b[2]).join("、"));confetti()},700)}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("#confetti");const ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=["#2f6fe0","#22a05a","#e0453a","#f0b400","#7f9cff","#ff8ad8"];
+  const ps=Array.from({length:130},()=>({x:innerWidth/2+(Math.random()-.5)*innerWidth*.4,y:innerHeight*.3,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6,vr:(Math.random()-.5)*.4}));let t=0;
+  const step=()=>{ctx.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.33;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);ctx.restore()});if(++t<120)requestAnimationFrame(step);else ctx.clearRect(0,0,c.width,c.height)};step()}
 
 function gender(w){const de=w[0],pl=w[1];if(pl==="Pl.")return"p";if(/^der /.test(de))return"m";if(/^das /.test(de))return"n";if(/^die /.test(de))return"f";return""}
 function allWords(lessons){const out=[];(lessons||LESSONS.map(l=>l.n)).forEach(n=>LESSONS[n-1].words.forEach(w=>out.push({de:w[0],pl:w[1],zh:w[2],e:w[3],n})));return out}
@@ -839,7 +940,10 @@ function speak(text){return new Promise(res=>{if(!synth){toast("这个浏览器�
 let playToken=0;
 async function playAll(container,btn){const my=++playToken;if(btn&&btn.dataset.on){btn.dataset.on="";btn.textContent="▶ 全部播放";playToken++;synth&&synth.cancel();$$(".playing").forEach(e=>e.classList.remove("playing"));return}
   if(btn){btn.dataset.on="1";btn.textContent="■ 停止"}
-  for(const el of $$("[data-say]",container)){if(my!==playToken)break;el.classList.add("playing");el.scrollIntoView({block:"nearest",behavior:"smooth"});await speak(el.dataset.say);el.classList.remove("playing");await new Promise(r=>setTimeout(r,350))}
+  for(const el of $$("[data-say]",container)){if(my!==playToken)break;el.scrollIntoView({block:"nearest",behavior:"smooth"});
+    if(el.classList.contains("mine")){el.classList.remove("peek");el.classList.add("turn");await new Promise(r=>setTimeout(r,1800+el.dataset.say.length*70));if(my!==playToken){el.classList.remove("turn");break}el.classList.remove("turn");el.classList.add("peek","playing");await speak(el.dataset.say);el.classList.remove("playing")}
+    else{el.classList.add("playing");await speak(el.dataset.say);el.classList.remove("playing")}
+    await new Promise(r=>setTimeout(r,350))}
   if(btn&&my===playToken){btn.dataset.on="";btn.textContent="▶ 全部播放"}}
 
 /* ---------- sound effects ---------- */
@@ -849,7 +953,7 @@ function sfx(type){try{actx=actx||new (window.AudioContext||window.webkitAudioCo
   seq.forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type==="bad"?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(.18,t+d);g.gain.exponentialRampToValueAtTime(.001,t+d+.22);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}}
 
 let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400)}
-function celebrate(msg){$("#celeMsg").textContent=msg;$("#overlay").hidden=false;sfx("win")}
+function celebrate(msg){$("#celeMsg").textContent=msg;$("#overlay").hidden=false;sfx("win");confetti()}
 $("#celeBtn").onclick=()=>{$("#overlay").hidden=true};
 
 /* ---------- theme ---------- */
@@ -859,9 +963,10 @@ $("#themeBtn").onclick=()=>{theme=themes[(themes.indexOf(theme)+1)%3];store.set(
 
 /* ---------- global click: speak ---------- */
 document.addEventListener("click",e=>{
-  const st=e.target.closest(".star");if(st){e.stopPropagation();const k=st.dataset.k;if(stars.has(k)){stars.delete(k);st.classList.remove("on")}else{stars.add(k);st.classList.add("on")}saveStars();return}
+  const st=e.target.closest(".star");if(st){e.stopPropagation();const k=st.dataset.k;if(stars.has(k)){stars.delete(k);st.classList.remove("on")}else{stars.add(k);st.classList.add("on")}saveStars();checkBadges();return}
+  const j=e.target.closest("[data-jump]");if(j){const tg=$(j.dataset.jump);tg&&tg.scrollIntoView({behavior:"smooth",block:"start"});return}
   const pa=e.target.closest("[data-playall]");if(pa){playAll($(pa.dataset.playall),pa);return}
-  const s=e.target.closest("[data-say]");if(s&&!e.target.closest(".stage")){speak(s.dataset.say);return}
+  const s=e.target.closest("[data-say]");if(s&&!e.target.closest(".stage")){s.classList.add("peek");speak(s.dataset.say);return}
   const t=e.target.closest(".s");if(t){speak(sayText(t.textContent))}
 });
 
@@ -877,20 +982,28 @@ function setNav(v){$$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==
 
 function viewPlan(){setNav("plan");
   const next=LESSONS.find(l=>!done.has(l.n))||LESSONS[0];
+  const ds=dayStreak(),dp=daily.d===todayKey()?daily.p:0,pct=Math.min(100,Math.round(dp/DAILY_GOAL*100));
+  const bubbles=[["Hallo!",2,8],["Danke schön!",40,0],["Tschüs!",74,14],["Wie geht's?",12,52],["Guten Morgen!",50,46],["Super!",84,64]];
   const weeks=[];let wk=1;LESSONS.forEach(l=>{weeks.push(`<tr><td>第 ${wk++} 周</td><td><a href="#lesson-${l.n}">Lektion ${l.n}</a> · ${esc(l.de)}</td><td>${esc(l.topic)}</td><td>Kursbuch S. ${l.kb} · Arbeitsbuch Lektion ${l.n}</td></tr>`);if(l.n%3===0)weeks.push(`<tr class="rev"><td>第 ${wk++} 周</td><td><b>${MOD[l.m].name} 复习</b></td><td>复习 Lektion ${l.n-2}–${l.n}：词汇听写 + 语法闯关</td><td>Kursbuch Modul-Plus · Arbeitsbuch Wiederholungsstation</td></tr>`)});
   app.innerHTML=`
   <section class="hero">
     <div><div class="eyebrow">Deutsch als Fremdsprache · A1.1</div><h1>跟着 Menschen<br>一课一课学德语</h1>
-    <p>12 课按 Kursbuch 的顺序编排，每课都有词卡、对话、语法表和练习。点任何德语都能听发音。</p>
-    <div class="row" style="margin-top:16px"><a class="btn" href="#lesson-${next.n}" style="text-decoration:none">继续学习：Lektion ${next.n}</a><a class="btn ghost" href="#sounds" style="text-decoration:none">先练发音</a></div></div>
-    <div class="stats"><div class="stat"><b>${done.size}/12</b><span>已完成课</span></div><div class="stat"><b>${stars.size}</b><span>收藏的词</span></div><div class="stat"><b>${score}</b><span>练习积分</span></div></div>
+    <p>12 课按 Kursbuch 的顺序排成一条闯关路线。每课有词卡、对话、语法和练习，点任何德语都能听发音。</p>
+    <div class="row" style="margin-top:16px"><a class="btn" href="#lesson-${next.n}" style="text-decoration:none">▶ 继续：Lektion ${next.n}</a><a class="btn ghost" href="#practice" id="quickArt" style="text-decoration:none">💃 来一局 der/das/die</a></div>
+    <div class="hero-art">${bubbles.map((x,i)=>`<span class="hb" data-say="${esc(x[0])}" style="left:${x[1]}%;top:${x[2]}%;animation-delay:${(i*.7).toFixed(1)}s">${esc(x[0])}</span>`).join("")}</div></div>
+    <div><div class="stats"><div class="stat"><b>${done.size}/12</b><span>已学完的课</span></div><div class="stat"><b>${ds}🔥</b><span>连续学习天数</span></div><div class="stat"><b>Lv.${level()}</b><span>再得 ${200-score%200} 分升级</span></div></div>
+    <div class="stat flex" style="margin-top:10px"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div><b>今日目标：${dp} / ${DAILY_GOAL} 分</b><span class="muted">${pct>=100?"今天的目标完成了，Super! 🎉":"答对 1 题 +10 分，玩一两轮练习就能完成"}</span></div></div></div>
   </section>
-  <section class="section"><div class="section-head"><div><h2>12 课 · 4 个模块</h2><p>点课名进入；学完后在课文页底部点“标记为已学完”。</p></div></div>
-  <div class="modules">${[1,2,3,4].map(m=>`<div class="module"><h3 style="background:${MOD[m].bg}"><span>${MOD[m].name}</span><span>${MOD[m].zh}</span></h3>${LESSONS.filter(l=>l.m===m).map(l=>`<a class="lrow" href="#lesson-${l.n}"><span class="lnum" style="background:${MOD[m].bg}">${l.n}</span><span class="t"><b>${esc(l.de)}</b><small>${esc(l.zh)} · ${esc(l.topic)}</small></span>${done.has(l.n)?'<span class="done-badge">已学完</span>':""}</a>`).join("")}</div>`).join("")}</div></section>
+  <section class="section"><div class="section-head"><div><h2>学习地图</h2><p>按顺序闯关。闪动的是下一课；圆点下显示本课小测的最好成绩。🏁 是模块复习。</p></div></div>
+  <div class="map">${[1,2,3,4].map(m=>`<div class="mrow"><div class="ml"><span class="eyebrow" style="color:${MOD[m].c}">${MOD[m].name}</span><b>${MOD[m].zh}</b></div><div class="path">${LESSONS.filter(l=>l.m===m).map(l=>`<a class="node ${done.has(l.n)?"done":l.n===next.n?"next":"todo"}" href="#lesson-${l.n}" title="${esc(l.de)}"><span class="dot" style="background:${MOD[m].bg}">${l.n}</span>${done.has(l.n)?'<span class="ck">✓</span>':""}<small>${esc(l.topic.split("、")[0])}${best[l.n]!=null?`<br>小测 ${best[l.n]}%`:""}</small></a>`).join("")}<a class="node ${[0,1,2].every(k=>done.has(m*3-2+k))?"done":"todo"}" href="#practice" data-review="${m}" title="${MOD[m].name} 复习"><span class="dot" style="background:${MOD[m].bg}">🏁</span><small>模块复习</small></a></div></div>`).join("")}</div></section>
+  <section class="section"><div class="section-head"><div><h2>徽章</h2><p>已获得 ${badges.size} / ${BADGES.length}</p></div></div>
+  <div class="badges">${BADGES.map(x=>`<div class="badge ${badges.has(x[0])?"":"locked"}"><span class="bi">${x[1]}</span><b>${esc(x[2])}</b><small>${esc(x[3])}</small></div>`).join("")}</div></section>
   <section class="section"><div class="section-head"><div><h2>每课 4 步</h2><p>建议每周 1 课，每次 30–40 分钟。</p></div></div>
   <div class="steps">${DAYS.map(d=>`<div class="step"><div style="font-size:1.6rem">${d[3]}</div><span class="eyebrow">第 ${d[0]} 次</span><b>${d[1]}</b><p>${d[2]}</p></div>`).join("")}</div></section>
   <section class="section"><div class="section-head"><div><h2>16 周课程表</h2><p>每 3 课后安排一周模块复习，对应教材的 Modul-Plus 和练习册的 Wiederholungsstation。</p></div></div>
   <div class="tablebox"><table class="plan"><tr><th>周</th><th>内容</th><th>主题</th><th>教材页码</th></tr>${weeks.join("")}</table></div></section>`;
+  $$("[data-review]").forEach(x=>x.onclick=()=>{const m=+x.dataset.review;prac.lessons=[m*3-2,m*3-1,m*3];prac.mode="gram"});
+  $("#quickArt").onclick=()=>{prac.mode="artikel"};
 }
 
 function viewLesson(n){setNav("lesson");const L=LESSONS[n-1];if(!L)return viewPlan();const c=lessonColor(n);
@@ -902,32 +1015,35 @@ function viewLesson(n){setNav("lesson");const L=LESSONS[n-1];if(!L)return viewPl
     <div class="emo">${L.emo}</div>
   </section>
   <div class="goals">${L.goals.map(g=>`<span class="goal">✓ ${esc(g)}</span>`).join("")}</div>
+  <nav class="subnav" aria-label="本课目录">${[["#sec-words","🔤 词汇"],["#sec-dialog","💬 对话"],["#sec-phr","🗣️ 常用句"],["#sec-gram","📐 语法"],["#sec-sound","👂 发音"],["#sec-quiz","✅ 小测"]].map(x=>`<button data-jump="${x[0]}">${x[1]}</button>`).join("")}</nav>
 
-  <section class="section" id="sec-words"><div class="section-head"><div><h2>① 词汇 Bildlexikon</h2><p>点卡片听发音，★ 收藏生词。</p></div><div class="row">${legend}<button class="btn small" data-playall="#wgrid">▶ 全部播放</button></div></div>
+  <section class="section" id="sec-words"><div class="section-head"><div><h2>① 词汇 Bildlexikon</h2><p>点卡片听发音，★ 收藏生词。</p></div><div class="row">${legend}<button class="chip" data-hide="zh">🙈 遮中文</button><button class="chip" data-hide="de">🙈 遮德语</button><button class="btn small" data-playall="#wgrid">▶ 全部播放</button></div></div>
   <div class="grid-w" id="wgrid">${L.words.map(w=>wordCard({de:w[0],pl:w[1],zh:w[2],e:w[3]})).join("")}</div></section>
 
-  <section class="section"><div class="section-head"><div><h2>② 对话：${esc(L.dialog.title)}</h2><p>先听，再看中文，最后自己扮演一个角色。</p></div><button class="btn small" data-playall="#chat">▶ 全部播放</button></div>
-  <div class="chat" id="chat">${L.dialog.lines.map(([p,de,zh])=>`<div class="bub ${p?"r":""}" data-say="${esc(de)}"><span class="av">${ppl[p][1]}</span><div class="tx"><div class="who">${esc(ppl[p][0])}</div><div>${esc(de)}</div><div class="zh">${esc(zh)}</div></div></div>`).join("")}</div></section>
+  <section class="section" id="sec-dialog"><div class="section-head"><div><h2>② 对话：${esc(L.dialog.title)}</h2><p>先听一遍，再选一个角色：你的台词会被遮住，播放到你时先自己说，再看答案。</p></div><div class="row"><div class="chips" id="roles"><button class="chip on" data-r="-1">看全部</button><button class="chip" data-r="0">🎭 我演 ${esc(ppl[0][0])}</button><button class="chip" data-r="1">🎭 我演 ${esc(ppl[1][0])}</button></div><button class="btn small" data-playall="#chat">▶ 全部播放</button></div></div>
+  <div class="chat" id="chat">${L.dialog.lines.map(([p,de,zh],i)=>`<div class="bub ${p?"r":""}" data-p="${p}" data-say="${esc(de)}" style="animation-delay:${(i*.08).toFixed(2)}s"><span class="av">${ppl[p][1]}</span><div class="tx"><div class="who">${esc(ppl[p][0])}</div><div class="de-line">${esc(de)}</div><div class="zh">${esc(zh)}</div></div></div>`).join("")}</div></section>
 
-  <section class="section"><div class="section-head"><div><h2>③ 常用句 Kommunikation</h2><p>这些句子可以直接拿来用。</p></div><button class="btn small" data-playall="#phr">▶ 全部播放</button></div>
+  <section class="section" id="sec-phr"><div class="section-head"><div><h2>③ 常用句 Kommunikation</h2><p>这些句子可以直接拿来用。</p></div><button class="btn small" data-playall="#phr">▶ 全部播放</button></div>
   <div class="phrases" id="phr">${L.phrases.map(p=>`<div class="ph" data-say="${esc(sayText(p[0]).replace(/ – /g,". "))}"><div class="de">${esc(p[0])}</div><div class="zh">${esc(p[1])}</div></div>`).join("")}</div></section>
 
-  <section class="section"><div class="section-head"><div><h2>④ 语法 Grammatik</h2><p>虚线下的德语可以点击朗读。</p></div></div>${L.grammar}</section>
+  <section class="section" id="sec-gram"><div class="section-head"><div><h2>④ 语法 Grammatik</h2><p>虚线下的德语可以点击朗读。</p></div></div>${L.grammar}</section>
 
-  <section class="section"><div class="section-head"><div><h2>⑤ 发音小贴士</h2></div></div>
+  <section class="section" id="sec-sound"><div class="section-head"><div><h2>⑤ 发音小贴士</h2></div></div>
   <div class="gcard"><h3>${L.sound.t}</h3><p>${L.sound.d}</p><a href="${L.sound.link}">去发音页完整练习 →</a></div></section>
 
-  <section class="section"><div class="section-head"><div><h2>⑥ 本课小测 Test</h2><p>参照练习册每课的 Test 部分。做完点“批改”。</p></div></div>
+  <section class="section" id="sec-quiz"><div class="section-head"><div><h2>⑥ 本课小测 Test</h2><p>参照练习册每课的 Test 部分。做完点“批改”。</p></div></div>
   <div class="quiz" id="quiz"></div><div class="row" style="margin-top:12px"><button class="btn" id="grade">批改</button><button class="btn ghost" id="requiz">重做</button><span id="qres" class="muted"></span></div>
-  <div class="row" style="margin-top:18px"><span class="muted">更多练习：</span>${[["match","连连看"],["pics","听音选图"],["build","拼句子"],["dict","听写"]].map(m=>`<button class="btn small ghost" data-go="${m[0]}">${m[1]}</button>`).join("")}</div></section>
+  <div class="row" style="margin-top:18px"><span class="muted">更多练习：</span>${[["artikel","💃 der/das/die 冲刺"],["flash","🃏 闪卡"],["match","🎮 连连看"],["pics","🖼️ 听音选图"],["build","🧩 拼句子"],["dict","✍️ 听写"]].map(m=>`<button class="btn small ghost" data-go="${m[0]}">${m[1]}</button>`).join("")}</div></section>
 
   <div class="lnav">${n>1?`<a class="btn ghost" style="text-decoration:none" href="#lesson-${n-1}">← Lektion ${n-1}</a>`:"<span></span>"}
   <button class="btn" id="markDone" style="background:${done.has(n)?"var(--ok)":"var(--accent)"}">${done.has(n)?"✓ 已学完（点击取消）":"标记为已学完"}</button>
   ${n<12?`<a class="btn ghost" style="text-decoration:none" href="#lesson-${n+1}">Lektion ${n+1} →</a>`:"<span></span>"}</div>`;
   renderQuiz($("#quiz"),L.quiz);
-  $("#grade").onclick=()=>gradeQuiz($("#quiz"),L.quiz,$("#qres"));
+  $("#grade").onclick=()=>gradeQuiz($("#quiz"),L.quiz,$("#qres"),n);
+  $$("#roles .chip").forEach(b=>b.onclick=()=>{const r=+b.dataset.r;$$("#roles .chip").forEach(x=>x.classList.toggle("on",x===b));$$("#chat .bub").forEach(el=>{el.classList.toggle("mine",r>=0&&+el.dataset.p===r);el.classList.remove("peek","turn")});if(r>=0)toast("点“全部播放”：轮到你时先自己说出来，再看答案")});
+  $$("[data-hide]").forEach(b=>b.onclick=()=>{b.classList.toggle("on");$("#wgrid").classList.toggle("hide-"+b.dataset.hide,b.classList.contains("on"));$$("#wgrid .peek").forEach(x=>x.classList.remove("peek"))});
   $("#requiz").onclick=()=>{renderQuiz($("#quiz"),L.quiz);$("#qres").textContent=""};
-  $("#markDone").onclick=()=>{done.has(n)?done.delete(n):done.add(n);store.set("mz_done",[...done]);viewLesson(n);if(done.has(n))toast("Lektion "+n+" 已标记为学完 🎉")};
+  $("#markDone").onclick=()=>{done.has(n)?done.delete(n):done.add(n);store.set("mz_done",[...done]);viewLesson(n);checkBadges();if(done.has(n))confetti();if(done.has(n))toast("Lektion "+n+" 已标记为学完 🎉")};
   $$("[data-go]").forEach(b=>b.onclick=()=>{prac.lessons=[n];prac.mode=b.dataset.go;location.hash="practice"});
   $$(".w").forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();speak(el.dataset.say)}}));
 }
@@ -941,11 +1057,11 @@ function renderQuiz(box,items){box.innerHTML=items.map((it,i)=>{const q=esc(it.q
   const order=shuffle(it.o.map((o,k)=>k));return `<div class="qi" data-i="${i}"><div class="q">${i+1}. ${q}</div><div class="qo">${order.map(k=>`<button data-k="${k}">${esc(it.o[k])}</button>`).join("")}</div><div class="ex"></div></div>`}).join("");
   $$(".qo button",box).forEach(b=>b.onclick=()=>{$$("button",b.parentNode).forEach(x=>x.classList.remove("pick"));b.classList.add("pick")});
   $$("input",box).forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){const nx=inp.closest(".qi").nextElementSibling;nx&&$("input",nx)&&$("input",nx).focus()}}))}
-function gradeQuiz(box,items,res){let ok=0;items.forEach((it,i)=>{const el=$(`.qi[data-i="${i}"]`,box);let r=0,shown="";
+function gradeQuiz(box,items,res,n){let ok=0;items.forEach((it,i)=>{const el=$(`.qi[data-i="${i}"]`,box);let r=0,shown="";
   if(it.t==="f"){r=checkFill($("input",el).value,it.a);shown=it.a[0]}else{const p=$(".pick",el);r=p&&+p.dataset.k===it.a?2:0;shown=it.o[it.a]}
   el.classList.remove("ok","bad");el.classList.add(r?"ok":"bad");if(r)ok++;
   $(".ex",el).textContent=r===2?"✓ "+(it.ex||"正确"):r===1?"✓ 基本正确，标准写法："+shown:"✗ 正确答案："+shown+(it.ex?"（"+it.ex+"）":"")});
-  res.textContent=`${ok} / ${items.length} 题正确`;addScore(ok*5);if(ok===items.length)celebrate("本课小测全对！+"+ok*5+" 分");}
+  res.textContent=`${ok} / ${items.length} 题正确`;if(n){const pc=Math.round(ok/items.length*100);best[n]=Math.max(best[n]||0,pc);store.set("mz_best",best)}addScore(ok*5,$("#grade"));if(ok===items.length)celebrate("本课小测全对！+"+ok*5+" 分");}
 
 /* ---------- 发音 ---------- */
 function viewSounds(){setNav("sounds");
@@ -994,21 +1110,61 @@ function viewGrammar(){setNav("grammar");
    PRACTICE
    ========================================================= */
 const prac={lessons:LESSONS.map(l=>l.n),mode:"match"};
-const MODES=[["match","🎮","连连看","德语 ↔ 中文配对"],["amatch","👂","听音连连看","只听不看德语"],["pics","🖼️","听音选图","听单词选图片"],["build","🧩","拼句子","把词块排成句子"],["dict","✍️","听写","听单词写出来"],["gram","📐","语法闯关","各课语法题"],["num","🔢","数字","听数字、选读法"],["clock","🕒","时钟","看钟说时间"]];
+const MODES=[["artikel","💃","der/das/die 冲刺","45 秒限时判断词性"],["flash","🃏","闪卡","翻卡自测，不会的自动收藏"],["match","🎮","连连看","德语 ↔ 中文配对"],["amatch","👂","听音连连看","只听不看德语"],["pics","🖼️","听音选图","听单词选图片"],["build","🧩","拼句子","把词块排成句子"],["dict","✍️","听写","听单词写出来"],["gram","📐","语法闯关","各课语法题"],["num","🔢","数字","听数字、选读法"],["clock","🕒","时钟","看钟说时间"]];
 function viewPractice(){setNav("practice");
   app.innerHTML=`<section><div class="section-head"><div><div class="eyebrow">Übungen</div><h2>练习</h2><p>先选课（可多选），再选一种练习。每答对 1 题 +10 分。</p></div><span class="pill">连对 <b id="streak">0</b></span></div>
   <div class="chips" id="pchips"><button class="chip" data-l="all">全选</button>${LESSONS.map(l=>`<button class="chip ${prac.lessons.includes(l.n)?"on":""}" data-l="${l.n}">L${l.n}</button>`).join("")}</div>
-  <div class="modes" style="margin-top:14px" id="modes">${MODES.map(m=>`<button class="mode ${prac.mode===m[0]?"on":""}" data-m="${m[0]}"><span class="e">${m[1]}</span><b>${m[2]}</b><small>${m[3]}</small></button>`).join("")}</div>
+  <div class="modes" style="margin-top:14px" id="modes">${MODES.map(m=>`<button class="mode ${prac.mode===m[0]?"on":""}" data-m="${m[0]}"><span class="e">${m[1]}</span><b>${m[2]}</b><small>${m[3]}</small>${m[0]==="artikel"&&store.get("mz_art",0)?`<span class="best">最高 ${store.get("mz_art",0)} 分</span>`:""}</button>`).join("")}</div>
   <div class="stage" id="stage"></div></section>`;
   $$("#pchips .chip").forEach(c=>c.onclick=()=>{const v=c.dataset.l;if(v==="all")prac.lessons=prac.lessons.length===12?[1]:LESSONS.map(l=>l.n);else{const n=+v;prac.lessons=prac.lessons.includes(n)?prac.lessons.filter(x=>x!==n):[...prac.lessons,n].sort((a,b)=>a-b);if(!prac.lessons.length)prac.lessons=[n]}
     $$("#pchips .chip").forEach(x=>x.classList.toggle("on",prac.lessons.includes(+x.dataset.l)));startMode()});
   $$("#modes .mode").forEach(b=>b.onclick=()=>{prac.mode=b.dataset.m;$$("#modes .mode").forEach(x=>x.classList.toggle("on",x===b));startMode()});
   startMode()}
 let streak=0;
-function hit(ok){if(ok){streak++;addScore(10);sfx("ok")}else{streak=0;sfx("bad")}const s=$("#streak");if(s)s.textContent=streak}
+function hit(ok){if(ok){streak++;if(streak>bestStreak){bestStreak=streak;store.set("mz_bstreak",bestStreak)}addScore(10);sfx("ok")}else{streak=0;sfx("bad")}const s=$("#streak");if(s)s.textContent=streak}
 function stageTop(title,i,total,extra=""){return `<div class="stage-top"><b>${title}</b><div class="progressbar"><i style="width:${Math.round(i/total*100)}%"></i></div><span class="muted" style="font-variant-numeric:tabular-nums">${Math.min(i+1,total)} / ${total}</span>${extra}</div>`}
-function startMode(){const st=$("#stage");if(!st)return;synth&&synth.cancel();({match:()=>runMatch(false),amatch:()=>runMatch(true),pics:runPics,build:runBuild,dict:runDict,gram:runGram,num:runNum,clock:runClock})[prac.mode]()}
+function startMode(){const st=$("#stage");if(!st)return;synth&&synth.cancel();clearInterval(artTimer);({artikel:runArtikel,flash:runFlash,match:()=>runMatch(false),amatch:()=>runMatch(true),pics:runPics,build:runBuild,dict:runDict,gram:runGram,num:runNum,clock:runClock})[prac.mode]()}
 function roundEnd(msg,again){$("#stage").innerHTML=`<div style="text-align:center;padding:30px 0"><div style="font-size:3rem">🎉</div><h2>完成！</h2><p class="muted">${msg}</p><button class="btn" id="again">再来一轮</button></div>`;$("#again").onclick=again;celebrate(msg)}
+
+/* der/das/die 冲刺 */
+let artTimer=null;
+function runArtikel(){clearInterval(artTimer);const pool=allWords(prac.lessons).filter(w=>/^(der|das|die) /.test(w.de)&&w.pl!=="Pl."&&!w.de.includes("/"));
+  if(pool.length<5){$("#stage").innerHTML="<p>所选课里名词太少，多选几课再玩。</p>";return}
+  const st=$("#stage");const LEN=45;
+  st.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:3rem">💃🕺</div><h2>der · das · die 冲刺</h2><p class="muted">${LEN} 秒内判断尽可能多名词的词性。连续答对有加成！<br>电脑上可以按键盘 1 / 2 / 3。</p><p>最高分：<b>${store.get("mz_art",0)}</b></p><button class="btn" id="go">开始！</button></div>`;
+  let pts=0,combo=0,cur=null,miss=[],right=0,running=false,ended=false;
+  const next=()=>{let c;do{c=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&c===cur);cur=c;$("#aw").innerHTML=`<span class="fe">${cur.e}</span><b>${esc(cur.de.replace(/^(der|das|die) /,""))}</b><div class="muted">${esc(cur.zh)}</div>`};
+  const answer=a=>{if(!running||ended)return;const art=cur.de.split(" ")[0];const ok=a===art;const aw=$("#aw");aw.classList.remove("flash-ok","flash-bad");void aw.offsetWidth;aw.classList.add(ok?"flash-ok":"flash-bad");
+    if(ok){combo++;right++;const g=10+Math.min(combo-1,5)*2;pts+=g;sfx("ok");popAt($(`.art-btns [data-a="${a}"]`),"+"+g);$("#ap").textContent=pts;$("#cb").textContent=combo>=3?"🔥×"+combo:"";next()}
+    else{combo=0;miss.push(cur);sfx("bad");$("#cb").textContent="";running=false;aw.insertAdjacentHTML("beforeend",`<div class="fb bad" style="display:inline-block">正确：<b>${esc(cur.de)}</b></div>`);speak(cur.de);setTimeout(()=>{if(!ended&&$("#aw")){running=true;next()}},1100)}};
+  const end=()=>{if(ended)return;ended=true;running=false;clearInterval(artTimer);const prev=store.get("mz_art",0);const bestA=Math.max(prev,pts);store.set("mz_art",bestA);if(pts)addScore(Math.round(pts/2),$("#stage"));
+    const uniq=[...new Map(miss.map(w=>[w.de,w])).values()];
+    st.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:3rem">${pts>prev&&pts>0?"🏆":"⏱️"}</div><h2>${pts} 分</h2><p class="muted">答对 ${right} 个${pts>prev&&pts>0?" · 新纪录！":" · 最高 "+bestA+" 分"} · 换算练习积分 +${Math.round(pts/2)}</p>
+    ${uniq.length?`<p>要记住的词（点击听）：</p><div class="row" style="justify-content:center">${uniq.map(w=>`<button class="tok" data-sp="${esc(w.de)}"><span class="${{der:"gm",das:"gn",die:"gf"}[w.de.split(" ")[0]]}">${esc(w.de.split(" ")[0])}</span> ${esc(w.de.split(" ").slice(1).join(" "))}</button>`).join("")}</div>`:""}
+    <div style="margin-top:16px"><button class="btn" id="again">再来一局</button></div></div>`;
+    $$("[data-sp]",st).forEach(b=>b.onclick=()=>speak(b.dataset.sp));$("#again").onclick=runArtikel;if(pts>prev&&pts>0)confetti();checkBadges()};
+  $("#go").onclick=()=>{st.innerHTML=`<div class="stage-top"><b>💃 Artikel-Tanz</b><div class="timer"><i id="tb" style="width:100%"></i></div><span style="font-variant-numeric:tabular-nums">⏱ <b id="tl">${LEN}</b>s</span><span>得分 <b id="ap">0</b></span><span class="combo" id="cb"></span></div>
+    <div class="art-word" id="aw"></div><div class="art-btns"><button style="background:#2f6fe0" data-a="der">der<small>阳性 · 1</small></button><button style="background:#1f8f50" data-a="das">das<small>中性 · 2</small></button><button style="background:#d63c31" data-a="die">die<small>阴性 · 3</small></button></div>`;
+    $$(".art-btns button").forEach(b=>b.onclick=()=>answer(b.dataset.a));running=true;next();const t0=Date.now();
+    artTimer=setInterval(()=>{if(!$("#tl")){clearInterval(artTimer);return}const left=Math.max(0,LEN-(Date.now()-t0)/1000);$("#tl").textContent=Math.ceil(left);$("#tb").style.width=(left/LEN*100)+"%";if(left<=0)end()},200)}}
+
+/* 闪卡 */
+function runFlash(){let pool=allWords(prac.lessons);if(prac.flashStar){const sp=pool.filter(w=>stars.has(w.de));if(sp.length)pool=sp;else{toast("所选课里还没有收藏的词，先练全部");prac.flashStar=false}}
+  const deck=pick(pool,Math.min(15,pool.length));let i=0,know=0;
+  if(!deck.length){$("#stage").innerHTML="<p>没有词可练。</p>";return}
+  const next=()=>{if(i>=deck.length)return roundEnd(`闪卡：认识 ${know} / ${deck.length}。${deck.length-know?"不会的 "+(deck.length-know)+" 个已加入 ★ 收藏，可以点“只练收藏”再过一遍。":"全部认识！"}`,runFlash);
+    const w=deck[i];const g=gender([w.de,w.pl]);const gl={m:"阳性 der",n:"中性 das",f:"阴性 die",p:"复数"}[g]||"";
+    $("#stage").innerHTML=stageTop("🃏 闪卡",i,deck.length,`<button class="chip ${prac.flashStar?"on":""}" id="fs">★ 只练收藏</button>`)+`<div class="flip" id="fc" role="button" tabindex="0" aria-label="点击翻面"><div class="flip-in"><div class="face"><span class="fe">${w.e}</span><span class="fd">${esc(w.de)}</span><span class="muted">想一想意思，再点卡片翻面</span></div><div class="face back"><span class="fd" style="font-size:1.5rem">${esc(w.zh)}</span><span>${esc(w.de)}</span><span class="muted">${w.pl&&w.pl!=="Pl."?"复数 "+esc(w.pl):""}${gl?" · "+gl:""}</span></div></div></div>
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn ghost" id="no">😕 还不会 <small class="muted">←</small></button><button class="btn ghost" id="say">🔊</button><button class="btn" id="yes">😊 会了 →</button></div>`;
+    const fc=$("#fc");fc.onclick=()=>fc.classList.toggle("on");speak(sayText(w.de));
+    $("#say").onclick=()=>speak(sayText(w.de));
+    $("#fs").onclick=()=>{prac.flashStar=!prac.flashStar;runFlash()};
+    $("#no").onclick=()=>{stars.add(w.de);saveStars();i++;next()};
+    $("#yes").onclick=()=>{know++;addScore(5,$("#yes"));sfx("ok");i++;next()}};
+  next()}
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if($(".art-btns")&&["1","2","3"].includes(e.key)){e.preventDefault();$$(".art-btns button")[+e.key-1].click();return}
+  if($("#fc")){if(e.key===" "){e.preventDefault();$("#fc").click()}else if(e.key==="ArrowRight")$("#yes").click();else if(e.key==="ArrowLeft")$("#no").click()}});
 
 /* 连连看 */
 function runMatch(audio){const pool=allWords(prac.lessons);let round=0;const rounds=3;
@@ -1113,12 +1269,14 @@ function runClock(){const total=8;let i=0,ok=0;
   next()}
 
 /* ---------- router ---------- */
-function route(){const h=location.hash.slice(1)||"plan";synth&&synth.cancel();playToken++;let m;
+function setHH(){const t=$(".top");if(t)document.documentElement.style.setProperty("--hh",t.offsetHeight+"px")}
+addEventListener("resize",setHH);
+function route(){const h=location.hash.slice(1)||"plan";synth&&synth.cancel();playToken++;clearInterval(artTimer);setHH();let m;
   if((m=h.match(/^lesson-(\d+)$/)))viewLesson(Math.min(12,Math.max(1,+m[1])));else({plan:viewPlan,sounds:viewSounds,words:viewWords,grammar:viewGrammar,practice:viewPractice}[h]||viewPlan)();
   $("#nav a[data-v=lesson]").href="#lesson-"+(m?m[1]:(LESSONS.find(l=>!done.has(l.n))||LESSONS[0]).n);
   window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
-$("#score").textContent=score;
+updateHeader();
 route();
 </script>
 </body>
