@@ -1042,7 +1042,9 @@ const ALL_CARDS = [
 ["V08", 2, "德国法比 GDPR 多出的培训义务（raising awareness，如 BTU 钓鱼测试邮件）：**§ 22 (2) S. 2 No. 3 BDSG**。", "No. 2 日志（谁改了病历里的用药）也是 GDPR 没写的。"],
 ["V08", 2, "勒索软件把病历全部加密、没人看到数据，也算 personal data breach（无法访问）：**Art. 4 (12) GDPR**。", "有完整备份 → unlikely to result in a risk → 不用报，但要记录。"],
 ["V08", 1, "NIS2 / § 32 BSIG 的早期预警时限：**24 hours**。", "同一事件可能同时要按 GDPR、BSIG、DORA 报告。"],
-["V08", 1, "Digital Omnibus 提案把报告时限从 72 小时改为 **96 hours**（尚未生效）。", "还计划：high risk 才报监管机构、single entry point。考试按现行 Art. 33 答。"]
+["V08", 1, "Digital Omnibus 提案把报告时限从 72 小时改为 **96 hours**（尚未生效）。", "还计划：high risk 才报监管机构、single entry point。仍在 Trilogue，现行 GDPR、§ 25 TDDDG、72 小时继续有效。"],
+["V08", 1, "欧洲议会、欧盟理事会、欧盟委员会三方谈判立法叫 **Trilogue**。", "Digital Omnibus：理事会 2026 年 10 月底已有立场，议会还没有（约 1.840 份修正案）。"],
+["V08", 1, "已在欧盟官方公报公布、已生效的是 **AI Omnibus**（不是数据 / GDPR 的 Digital Omnibus）。", "7 月 24 日公布于 Official Journal（Amtsblatt）。"]
 ];
 
 /* 题目对应的「划线英文原文」：答案条文号 → [[条文号, 英文（[[ ]] = 高亮词）, 德语]]。
@@ -1595,6 +1597,14 @@ const QUIZ_KW = {
 "96 hours": [
 "Digital Omnibus proposal",
 "提案：72 → 96 小时，尚未生效"
+],
+"Trilogue": [
+"Parliament + Council + Commission",
+"欧盟三方立法谈判"
+],
+"AI Omnibus": [
+"published in the Official Journal",
+"AI 法规简化包，已公布生效"
 ]
 };
 const KW_CITE = (c) => QUIZ_KW[c.answer] ? "quiz:" + c.answer : KEYWORDS[c.answer] ? c.answer : (EN_HINTS[c.answer] ? EN_HINTS[c.answer].r[0][0] : "");
