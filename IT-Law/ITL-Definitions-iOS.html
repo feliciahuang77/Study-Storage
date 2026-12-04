@@ -1133,7 +1133,11 @@ const DEFS = [
 {"l": "V08", "s": 2, "c": "Art. 34 (3) b) GDPR", "t": "Communication of a personal data breach to the data subject", "tag": "", "en": "the controller has taken [[subsequent measures]] which ensure that the high risk … is [[no longer likely to materialise]]", "de": "durch nachfolgende Maßnahmen sichergestellt, dass das hohe Risiko … aller Wahrscheinlichkeit nach nicht mehr besteht", "n": ""},
 {"l": "V08", "s": 3, "c": "Art. 34 (3) c) GDPR", "t": "Communication of a personal data breach to the data subject", "tag": "", "en": "[[disproportionate effort]] … there shall instead be a [[public communication]] or similar measure whereby the data subjects are informed in an [[equally effective manner]]", "de": "unverhältnismäßiger Aufwand … öffentliche Bekanntmachung … vergleichbar wirksam informiert", "n": "3 万名患者的 U 盘案；只在官网子页面发新闻不一定 equally effective"},
 {"l": "V08", "s": 1, "c": "Art. 34 (4) GDPR", "t": "Communication of a personal data breach to the data subject", "tag": "", "en": "the supervisory authority … may [[require it to do so]] or may decide that any of the conditions referred to in paragraph 3 are met", "de": "kann die Aufsichtsbehörde … verlangen, dies nachzuholen", "n": ""},
-{"l": "V08", "s": 3, "c": "§ 43 (4) BDSG", "t": "Administrative fines (use restriction)", "tag": "", "en": "A notification pursuant to Article 33 … or a communication pursuant to Article 34 (1) … may be used in [[proceedings pursuant to the Act on Regulatory Offences]] against the person required to provide [it] … [[only with the consent]] of that person", "de": "darf in einem Verfahren nach dem Gesetz über Ordnungswidrigkeiten gegen den Meldepflichtigen … nur mit Zustimmung des Meldepflichtigen … verwendet werden", "n": "use restriction ≠ immunity；不挡 Art. 82 GDPR"}
+{"l": "V08", "s": 3, "c": "§ 43 (4) BDSG", "t": "Administrative fines (use restriction)", "tag": "", "en": "A notification pursuant to Article 33 … or a communication pursuant to Article 34 (1) … may be used in [[proceedings pursuant to the Act on Regulatory Offences]] against the person required to provide [it] … [[only with the consent]] of that person", "de": "darf in einem Verfahren nach dem Gesetz über Ordnungswidrigkeiten gegen den Meldepflichtigen … nur mit Zustimmung des Meldepflichtigen … verwendet werden", "n": "use restriction ≠ immunity；不挡 Art. 82 GDPR"},
+{"l": "V08", "s": 2, "c": "Art. 82 (3) GDPR", "t": "Right to compensation and liability", "tag": "", "en": "exempt from liability … if it [[proves that it is not in any way responsible]] for the event giving rise to the damage", "de": "von der Haftung befreit, wenn er nachweist, dass er in keinerlei Hinsicht … verantwortlich ist", "n": "控制者举证自己没有任何责任可免责"},
+{"l": "V08", "s": 2, "c": "Art. 83 (2) S. 1 GDPR", "t": "General conditions for imposing administrative fines", "tag": "", "en": "fines shall be imposed [[in addition to, or instead of, measures referred to in … Article 58(2)]]", "de": "zusätzlich zu oder anstelle von Maßnahmen nach Artikel 58 Absatz 2", "n": ""},
+{"l": "V08", "s": 3, "c": "§ 45 BDSG", "t": "Scope (Part 3 – Directive (EU) 2016/680)", "tag": "", "en": "apply to the processing of personal data by the [[public bodies responsible for the prevention, investigation, detection or prosecution of criminal offences]] or punishment", "de": "durch die für die Verhütung, Ermittlung, Aufdeckung, Verfolgung oder Ahndung von Straftaten … zuständigen öffentlichen Stellen", "n": "陷阱：BDSG Teil 3 转化 Directive 2016/680（警察、检察院、法院），不属于 GDPR"},
+{"l": "V08", "s": 2, "c": "§ 64 (3) BDSG", "t": "Requirements for the security of data processing (Part 3)", "tag": "", "en": "[[equipment access control]], [[data media control]], [[storage control]], [[user control]], [[data access control]], transmission control, input control …", "de": "Zugangskontrolle, Datenträgerkontrolle, Speicherkontrolle, Benutzerkontrolle, Zugriffskontrolle …", "n": "像旧 § 9 BDSG 附件，但只适用于刑事执法；公司 IT 安全答 Art. 32 GDPR"}
 ];
 
 const LECTURES = [
@@ -1574,7 +1578,11 @@ const KEYWORDS = {"§ 203 (1) StGB":["unlawfully discloses / another's secret / 
 "Art. 34 (2) GDPR":["clear and plain language / Art. 33 (3) b)–d)", "用清楚简单的语言，至少含 33 (3) b)–d)"],
 "Art. 34 (3) b) GDPR":["subsequent measures / no longer likely to materialise", "事后措施使高风险不再可能发生"],
 "Art. 34 (4) GDPR":["supervisory authority may require", "监管机构可以要求通知本人"],
-"§ 43 (4) BDSG":["use restriction / only with the consent", "报告内容未经同意不得用于罚款程序"]};
+"§ 43 (4) BDSG":["use restriction / only with the consent", "报告内容未经同意不得用于罚款程序"],
+"Art. 82 (3) GDPR":["not in any way responsible", "证明自己毫无责任可免责"],
+"Art. 83 (2) S. 1 GDPR":["in addition to, or instead of, Art. 58 (2)", "罚款可以和 Art. 58 (2) 措施并用或替代"],
+"§ 45 BDSG":["police / prosecution / courts — not GDPR", "BDSG 第 3 部分只适用于刑事执法机关"],
+"§ 64 (3) BDSG":["access / data media / storage / user control (law enforcement only)", "执法领域的 14 项控制清单，与 GDPR 无关"]};
 function kwOf(c) { return KEYWORDS[KW_CITE(c)] || null; }
 function kwBtnHTML(c) { return kwOf(c) ? '<button class="kw-toggle" type="button">🔑 关键词</button>' : ""; }
 function kwBoxHTML(c) {
