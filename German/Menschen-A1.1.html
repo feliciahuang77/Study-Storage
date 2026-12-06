@@ -1299,8 +1299,8 @@ function viewGrammarBase(){setNav("grammar");
    PRACTICE
    ========================================================= */
 const prac={lessons:LESSONS.map(l=>l.n),mode:"match",custom:null};
-const MODES=[["artikel","💃","der/das/die 冲刺","45 秒限时判断词性"],["flash","🃏","闪卡","翻卡自测，不会的自动收藏"],["match","🎮","连连看","德语 ↔ 中文配对"],["amatch","👂","听音连连看","只听不看德语"],["pics","🖼️","听音选图","听单词选图片"],["build","🧩","拼句子","把词块排成句子"],["dict","✍️","听写","听单词写出来"],["gram","📐","语法闯关","各课语法题"],["num","🔢","数字","听数字、选读法"],["clock","🕒","时钟","看钟说时间"],["pron","👤","代词变格","ich → mich / mir / mein"],["konj","🔁","动词变位","kommen、sein …"],["wfrage","❓","W-疑问词","Wo? Woher? Wie?"],["stellung","📍","动词放哪儿","第 1 位还是第 2 位"],["siedu","🤝","Sie 还是 du","正式还是随便"],["ktab","📋","变位填表","整张表填完"],["laut","🔤","拼读规则","字母组合读什么音"],["hoeren","👂","听音辨词","Wein 还是 Wien？"]];
-const MODE_GROUPS=[["词汇",["artikel","flash","match","amatch","pics","dict"]],["语法小练习",["ktab","konj","pron","wfrage","stellung","siedu","gram","build"]],["发音",["laut","hoeren"]],["数字和时间",["num","clock"]]];
+const MODES=[["artikel","💃","der/das/die 冲刺","45 秒限时判断词性"],["flash","🃏","闪卡","翻卡自测，不会的自动收藏"],["match","🎮","连连看","德语 ↔ 中文配对"],["amatch","👂","听音连连看","只听不看德语"],["pics","🖼️","听音选图","听单词选图片"],["build","🧩","拼句子","把词块排成句子"],["dict","✍️","听写","听单词写出来"],["gram","📐","语法闯关","各课语法题"],["num","🔢","数字","听数字、选读法"],["clock","🕒","时钟","看钟说时间"],["pron","👤","代词变格","ich → mich / mir / mein"],["konj","🔁","动词变位","kommen、sein …"],["wfrage","❓","W-疑问词","Wo? Woher? Wie?"],["stellung","📍","动词放哪儿","第 1 位还是第 2 位"],["siedu","🤝","Sie 还是 du","正式还是随便"],["ktab","📋","变位填表","整张表填完"],["laut","🔤","拼读规则","字母组合读什么音"],["hoeren","👂","听音辨词","Wein 还是 Wien？"],["zahl","✏️","数字拼写","写数字、拼 21–99、辨 13/30"]];
+const MODE_GROUPS=[["词汇",["artikel","flash","match","amatch","pics","dict"]],["语法小练习",["ktab","konj","pron","wfrage","stellung","siedu","gram","build"]],["发音",["laut","hoeren"]],["数字和时间",["zahl","num","clock"]]];
 function viewPractice(){setNav("practice");
   app.innerHTML=`<section><div class="section-head"><div><div class="eyebrow">Übungen</div><h2>练习</h2><p>先选课（可多选），再选一种练习。每答对 1 题 +10 分。</p></div><span class="pill">连对 <b id="streak">0</b></span></div>
   ${prac.custom?`<div class="custom-bar"><span>正在练：<b>${esc(prac.custom.t)}</b>（${prac.custom.words.length} 个词）</span><button class="btn small ghost" id="clrCustom">改回按课练习</button></div>`:""}<div class="chips" id="pchips"${prac.custom?' style="display:none"':""}><button class="chip" data-l="all">全选</button>${LESSONS.map(l=>`<button class="chip ${prac.lessons.includes(l.n)?"on":""}" data-l="${l.n}">L${l.n}</button>`).join("")}</div>
@@ -1314,7 +1314,7 @@ function viewPractice(){setNav("practice");
 let streak=0;
 function hit(ok){if(ok){streak++;if(streak>bestStreak){bestStreak=streak;store.set("mz_bstreak",bestStreak)}addScore(10);sfx("ok")}else{streak=0;sfx("bad")}const s=$("#streak");if(s)s.textContent=streak}
 function stageTop(title,i,total,extra=""){return `<div class="stage-top"><b>${title}</b><div class="progressbar"><i style="width:${Math.round(i/total*100)}%"></i></div><span class="muted" style="font-variant-numeric:tabular-nums">${Math.min(i+1,total)} / ${total}</span>${extra}</div>`}
-function startMode(scroll){const st=$("#stage");if(!st)return;synth&&synth.cancel();clearInterval(artTimer);({artikel:runArtikel,flash:runFlash,match:()=>runMatch(false),amatch:()=>runMatch(true),pics:runPics,build:runBuild,dict:runDict,gram:runGram,num:runNum,clock:runClock,pron:runPron,konj:runKonj,wfrage:runWfrage,stellung:runStellung,siedu:runSiedu,ktab:runKtab,laut:runLaut,hoeren:runHoeren})[prac.mode]();if(scroll===true)scrollStage()}
+function startMode(scroll){const st=$("#stage");if(!st)return;synth&&synth.cancel();clearInterval(artTimer);({artikel:runArtikel,flash:runFlash,match:()=>runMatch(false),amatch:()=>runMatch(true),pics:runPics,build:runBuild,dict:runDict,gram:runGram,num:runNum,clock:runClock,pron:runPron,konj:runKonj,wfrage:runWfrage,stellung:runStellung,siedu:runSiedu,ktab:runKtab,laut:runLaut,hoeren:runHoeren,zahl:runZahl})[prac.mode]();if(scroll===true)scrollStage()}
 function roundEnd(msg,again){$("#stage").innerHTML=`<div style="text-align:center;padding:30px 0"><div style="font-size:3rem">🎉</div><h2>完成！</h2><p class="muted">${msg}</p><button class="btn" id="again">再来一轮</button></div>`;$("#again").onclick=again;celebrate(msg)}
 
 /* der/das/die 冲刺 */
@@ -1488,6 +1488,7 @@ function wNum(){const r=(a,b)=>Array.from({length:b-a+1},(_,k)=>a+k);
   <div class="ncard"><h3>🔢 数字转换器</h3><p class="muted" style="margin:4px 0 0">输入 0–999 999 的任意数字，看德语怎么写，点 🔊 听。</p>
    <div class="conv"><input id="nin" type="number" inputmode="numeric" min="0" max="999999" value="47" aria-label="数字"><button class="btn small" id="nsay">🔊</button><button class="btn small ghost" id="nrnd">🎲 随机</button><span class="out" id="nout"></span></div>
    <div class="row" style="margin-top:10px"><a class="btn small ghost" href="#practice" id="toNum">🎧 去做数字听力 →</a></div></div>
+  ${numTipHtml()}
   <div class="ncard"><h3>0 – 12 · 要整块背下来</h3><div class="ngrid">${r(0,12).map(n=>nt(n)).join("")}</div></div>
   <div class="ncard"><h3>13 – 19 · 个位 + zehn</h3><div class="ngrid">${r(13,19).map(n=>nt(n,null,esc(numDe(n)).replace(/zehn$/,'<span class="t">zehn</span>'))).join("")}</div><div class="tip">注意：sech<b>zehn</b>（不是 sechszehn）、sieb<b>zehn</b>（不是 siebenzehn）。</div></div>
   <div class="ncard"><h3>整十 · -zig</h3><div class="ngrid">${[20,30,40,50,60,70,80,90,100].map(n=>nt(n,n===100?"hundert":null)).join("")}</div><div class="tip">drei<b>ß</b>ig 用 ß；sech<b>zig</b>、sieb<b>zig</b> 同样去掉字母。</div></div>
@@ -1497,7 +1498,7 @@ function wNum(){const r=(a,b)=>Array.from({length:b-a+1},(_,k)=>a+k);
   <div class="ncard"><div class="vhead"><h3>💬 数字例句</h3><button class="btn small" data-playall="#nsen">▶ 全部播放</button></div><div class="slist" id="nsen">${NUMSEN.map(s=>`<div class="srow" data-say="${esc(s[0])}">${esc(s[0])}<small>${esc(s[1])}</small></div>`).join("")}</div></div>`;
   const inp=$("#nin"),out=$("#nout");const upd=()=>{const n=Math.floor(+inp.value);out.textContent=(inp.value!==""&&n>=0&&n<=999999)?numDe(n):"请输入 0–999 999"};
   inp.oninput=upd;$("#nsay").onclick=()=>{upd();if(!/^请/.test(out.textContent))speak(out.textContent)};$("#nrnd").onclick=()=>{const k=Math.random();inp.value=k<.4?Math.floor(Math.random()*100):k<.8?Math.floor(Math.random()*1000):Math.floor(Math.random()*100000);upd();speak(out.textContent)};
-  $("#toNum").onclick=()=>{prac.custom=null;prac.mode="num"};upd()}
+  $("#toNum").onclick=()=>{prac.custom=null;prac.mode="num"};$("#toZahl").onclick=()=>{prac.custom=null;prac.mode="zahl";location.hash="practice"};upd()}
 
 /* 分类词表 */
 function wTheme(){const groups=[...new Set(VOCAB.map(c=>c.g))];if(!VOCAB.some(c=>c.id===wf.cat))wf.cat=VOCAB[0].id;
@@ -1820,6 +1821,41 @@ function runHoeren(){const q=pick(LAUT_PAIRS,10);let i=0,ok=0;
     $("#stage").innerHTML=stageTop("👂 听音辨词",i,q.length)+`<div style="text-align:center"><button class="btn" id="rep">🔊 播放</button> <button class="btn ghost" id="slow">🐢 慢速</button></div><p class="sub-q" style="margin-top:10px">你听到的是哪个词？</p>${optsHtml([a,b])}<div id="fb"></div>`;
     const play=r=>{const o=+rateEl.value;if(r){rateEl.value=0.6}speak(t).then(()=>{rateEl.value=o})};$("#rep").onclick=()=>play(false);$("#slow").onclick=()=>play(true);setTimeout(()=>play(false),250);
     bindOpts(t,good=>{if(good)ok++;hit(good);$("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}">${good?"✓ ":"✗ "}是 <b>${esc(t)}</b>。${esc(a)} / ${esc(b)} = ${esc(zh)}</div><div class="row" style="margin-top:10px"><button class="btn small ghost" data-sp="${esc(a)}">🔊 ${esc(a)}</button><button class="btn small ghost" data-sp="${esc(b)}">🔊 ${esc(b)}</button><button class="btn" id="nx">下一题 →</button></div>`;$$("[data-sp]",$("#fb")).forEach(x=>x.onclick=()=>speak(x.dataset.sp));nextBtn(()=>{i++;next()})})};
+  next()}
+
+/* v6: 数字发音要点 + 数字拼写练习 */
+const NUMTIP=[["drei","3","dr + ei","d 后面直接接小舌音 r（喉咙后部轻轻摩擦），再读 ei =“爱”。不是 dh，也不是英语的卷舌 r：大概像“德-来”连得很快。"],
+ ["sechs","6","chs = ks","chs 读 ks，像“赛克斯”。"],["sieben","7","ie = 长“衣”","ie 拉长，词尾 -en 很轻。"],["acht","8","ch = 喉音 [x]","a 后面的 ch 从喉咙里出来，像“阿赫特”。"],
+ ["neun","9","eu = oi","eu 读“奥伊”，像英语 boy。"],["zehn","10","z = ts（拼音 c）","z 读 ts，像拼音的 c（“次”），不是 ch（“吃”）。eh 是长音 e，h 不发音。"],
+ ["zwölf","12","z = ts，w = v，ö","ts-v-ö-lf。ö 不是 ue：嘴唇保持 o 的圆形，舌头发 e，像圆唇的“额”。"],
+ ["sechzehn","16","去掉 s","sechs + zehn → sech·zehn，s 去掉。"],["siebzehn","17","去掉 en","sieben + zehn → sieb·zehn，-en 去掉。"],
+ ["zwanzig","20","zwan- + -zig","不是 zweizig！词尾 -zig 读“次伊希” [tsɪç]。"],["dreißig","30","ß，不是 z","30 用 -ßig（“赛希”），只有它不用 -zig。"],
+ ["sechzig","60","去掉 s","和 16 一样：sech·zig。"],["siebzig","70","去掉 en","和 17 一样：sieb·zig。"],
+ ["einundzwanzig","21","个位 + und + 十位","倒着说，写成一个词；1 写 ein，不是 eins。"],["hundert","100","(ein)hundert","100 = hundert 或 einhundert，101 = hunderteins。"]];
+function numTipHtml(){return `<div class="ncard" id="ntip"><div class="vhead"><h3>🗣️ 数字发音要点（按你的笔记整理）</h3><button class="btn small" id="toZahl">✏️ 数字拼写练习 →</button></div>
+ <div class="gscroll"><table class="gt lt"><tr><th>数字</th><th>要点</th><th>说明</th></tr>${NUMTIP.map(r=>`<tr><td><span class="s"><b>${esc(r[0])}</b></span> <span class="muted">${r[1]}</span></td><td class="ipa">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</table></div>
+ <div class="tip">你笔记里标对的：sechs 的 ks、neun 的 oi、zwanzig 的 z = ts、dreißig 的 ß、16 / 17 / 60 / 70 去掉字母。顺手改的三处：drei 不读 dhai（见第一行）；zehn 的 z 是拼音 <b>c</b> 不是 ch；zwölf 的 ö 不是 ue（ue 更接近 ü）。</div></div>`}
+
+const ZCONF=[[13,30],[14,40],[15,50],[16,60],[17,70],[18,80],[19,90],[23,32],[45,54],[67,76],[12,20],[2,3]];
+const ZWRONG=[[17,["siebenzehn","siebzehn","siebenzehen"],1],[16,["sechszehn","sechzehn","sechzen"],1],[70,["siebenzig","siebzig","siebzich"],1],[60,["sechszig","sechzig","sechsig"],1],[30,["dreizig","dreißig","dreisig"],1],[20,["zweizig","zwanzig","zwanzich"],1],[21,["einszwanzig","einundzwanzig","zwanzigundeins"],1],[11,["elf","einzehn","elfe"],0],[12,["zweizehn","zwölf","zwelf"],1],[100,["hundert","einhunderd","hunderd"],0],[6,["sechs","sex","zechs"],0],[10,["zehn","zen","tsehn"],0]];
+function runZahl(){const total=10;let i=0,ok=0;
+  const mk=()=>{const ty=i%4;
+    if(ty===0){const n=Math.random()<.5?Math.floor(Math.random()*20):[20,30,40,50,60,70,80,90][Math.floor(Math.random()*8)]+Math.floor(Math.random()*10);return{ty:"type",n}}
+    if(ty===1){const n=21+Math.floor(Math.random()*79);return n%10===0?{ty:"build",n:n+1}:{ty:"build",n}}
+    if(ty===2){const z=ZWRONG[Math.floor(Math.random()*ZWRONG.length)];return{ty:"spell",z}}
+    const c=ZCONF[Math.floor(Math.random()*ZCONF.length)];return{ty:"hear",c,n:c[Math.random()<.5?0:1]}};
+  const fin=(good,ans,n)=>{if(good)ok++;hit(good);$("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}">${good?"✓ ":"✗ 正确："}<b>${n} = ${esc(ans)}</b>${NUMTIP.find(r=>r[1]==String(n))?"<br><small>"+esc(NUMTIP.find(r=>r[1]==String(n))[3])+"</small>":""}</div><div style="margin-top:10px"><button class="btn small ghost" id="rep">🔊 听</button> <button class="btn" id="nx">下一题 →</button></div>`;speak(ans);$("#rep").onclick=()=>speak(ans);nextBtn(()=>{i++;next()})};
+  const next=()=>{if(i>=total)return roundEnd(`数字拼写：${ok} / ${total} 正确`,runZahl);const t=mk();const top=stageTop("✏️ 数字拼写",i,total);
+    if(t.ty==="type"){const ans=numDe(t.n);$("#stage").innerHTML=top+`<div class="big-q" style="font-size:2.4rem">${t.n}</div><p class="sub-q">用德语写出来（小写）</p><input class="tin" id="zin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 dreizehn">${kbdHtml()}<div class="row" style="margin-top:12px"><button class="btn" id="chk">检查</button></div><div id="fb"></div>`;
+      const inp=$("#zin");bindKbd(inp);const chk=()=>{$("#chk").disabled=true;const r=checkFill(inp.value.replace(/\s/g,""),[ans]);inp.classList.add(r?"ok":"bad");fin(!!r,ans,t.n)};$("#chk").onclick=chk;inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("#chk").disabled)chk()});return}
+    if(t.ty==="build"){const o=t.n%10,te=t.n-o;const parts=[o===1?"ein":ONES[o],"und",TENS[te/10]];const ans=parts.join("");const toks=shuffle([...parts,o===1?"eins":ONES[(o%9)+1]]);let sel=[];
+      const draw=()=>{$("#stage").innerHTML=top+`<div class="big-q" style="font-size:2.4rem">${t.n}</div><p class="sub-q">按德语的顺序点词块：先个位，再 und，最后十位</p><div class="ans" style="margin-top:10px;justify-content:center">${sel.map((x,k)=>`<button class="tok" data-a="${k}">${esc(toks[x])}</button>`).join("")||'<span class="muted">点下面的词块</span>'}</div><div class="pool" style="justify-content:center">${toks.map((w,k)=>sel.includes(k)?"":`<button class="tok" data-p="${k}">${esc(w)}</button>`).join("")}</div><div class="row" style="margin-top:12px;justify-content:center"><button class="btn" id="chk" ${sel.length===3?"":"disabled"}>检查</button></div><div id="fb"></div>`;
+        $$("[data-p]").forEach(b=>b.onclick=()=>{if(sel.length<3){sel.push(+b.dataset.p);draw()}});$$("[data-a]").forEach(b=>b.onclick=()=>{sel.splice(+b.dataset.a,1);draw()});
+        $("#chk").onclick=()=>{$("#chk").disabled=true;$$("[data-a],[data-p]").forEach(x=>x.disabled=true);fin(sel.map(k=>toks[k]).join("")===ans,ans,t.n)}};
+      draw();return}
+    if(t.ty==="spell"){const [n,opts,a]=t.z;$("#stage").innerHTML=top+`<div class="big-q" style="font-size:2.4rem">${n}</div><p class="sub-q">哪个拼法是对的？</p>${optsHtml(shuffle(opts))}<div id="fb"></div>`;bindOpts(opts[a],g=>fin(g,opts[a],n));return}
+    const ans=numDe(t.n);$("#stage").innerHTML=top+`<div style="text-align:center"><button class="btn" id="play">🔊 播放</button></div><p class="sub-q" style="margin-top:10px">你听到的是哪个数字？</p>${optsHtml(shuffle(t.c.map(String)))}<div id="fb"></div>`;
+    $("#play").onclick=()=>speak(ans);setTimeout(()=>speak(ans),250);bindOpts(String(t.n),g=>fin(g,ans,t.n))};
   next()}
 
 function setHH(){const t=$(".top");if(t)document.documentElement.style.setProperty("--hh",t.offsetHeight+"px")}
