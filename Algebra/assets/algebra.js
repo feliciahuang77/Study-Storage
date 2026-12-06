@@ -92,3 +92,80 @@
   var rt = document.getElementById('railToc');
   if (rt) rt.onclick = function(){ if (window.innerWidth <= 900) toggleToc(); else scrollTocToActive(); };
 })();
+
+// ---- glossary read-aloud 术语朗读 (Web Speech API; works offline on iOS / macOS / Android / Chrome) ----
+(function(){
+  var terms = document.querySelectorAll('.gterm');
+  var synth = window.speechSynthesis;
+  if (!terms.length || !synth || !window.SpeechSynthesisUtterance) return;
+  var st = { get:function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set:function(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+  var rate = parseFloat(st.get('alg-tts-rate')) || 0.9;
+  var MAP_EN = [[/∈/g,' in '],[/∉/g,' not in '],[/⊆|⊂/g,' contained in '],[/⊇/g,' contains '],[/→|↦/g,' maps to '],[/⇒/g,' implies '],[/⇔/g,' if and only if '],
+    [/≤/g,' less or equal '],[/≥/g,' greater or equal '],[/≠/g,' not equal '],[/=/g,' equals '],[/×/g,' times '],[/·|⋅/g,' times '],[/…|⋯/g,' and so on '],
+    [/\+/g,' plus '],[/∩/g,' intersect '],[/∪/g,' union '],[/∅/g,' empty set '],[/√/g,' root of '],[/\^/g,' to the '],[/[{}]/g,' ']];
+  var MAP_ZH = [[/∈/g,'属于'],[/∉/g,'不属于'],[/⊆|⊂/g,'包含于'],[/⊇/g,'包含'],[/→|↦/g,'映到'],[/⇒/g,'推出'],[/⇔/g,'当且仅当'],
+    [/≤/g,'小于等于'],[/≥/g,'大于等于'],[/≠/g,'不等于'],[/=/g,'等于'],[/×|·|⋅/g,'乘'],[/…|⋯/g,'等等'],[/∩/g,'交'],[/∪/g,'并'],[/∅/g,'空集'],[/[{}]/g,' ']];
+  // text of an element with formulas replaced by their plain (MathML) reading
+  function speakable(el, zh){
+    var c = el.cloneNode(true);
+    c.querySelectorAll('.katex').forEach(function(k){
+      var m = k.querySelector('.katex-mathml math');
+      var t = m ? m.textContent : k.textContent;
+      (zh ? MAP_ZH : MAP_EN).forEach(function(p){ t = t.replace(p[0], p[1]); });
+      k.replaceWith(document.createTextNode(' ' + t + ' '));
+    });
+    c.querySelectorAll('.tts').forEach(function(b){ b.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  var voices = [];
+  function loadVoices(){ voices = synth.getVoices() || []; }
+  loadVoices(); if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
+  function pick(lang){
+    var pref = lang === 'en' ? /Samantha|Google US English|Microsoft (Aria|Jenny)|Daniel|Karen/i : /Tingting|Ting-Ting|Google 普通话|Xiaoxiao|Meijia/i;
+    var cand = voices.filter(function(v){ return v.lang && v.lang.replace('_','-').toLowerCase().indexOf(lang === 'en' ? 'en' : 'zh') === 0; });
+    if (lang === 'zh') { var cn = cand.filter(function(v){ return /cn|hans/i.test(v.lang); }); if (cn.length) cand = cn; }
+    return cand.filter(function(v){ return pref.test(v.name); })[0] || cand[0] || null;
+  }
+  var current = null;
+  function stop(){ synth.cancel(); if (current) current.classList.remove('on'); current = null; }
+  function say(text, lang, btn){
+    var same = current === btn; stop(); if (same || !text) return;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'en' ? 'en-US' : 'zh-CN'; u.rate = rate;
+    var v = pick(lang); if (v) u.voice = v;
+    u.onend = u.onerror = function(){ if (current === btn) stop(); };
+    current = btn; btn.classList.add('on'); synth.speak(u);
+  }
+  function mk(label, title, fn){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tts'; b.textContent = label; b.title = title; b.setAttribute('aria-label', title);
+    b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); fn(b); }; return b;
+  }
+  function cls(c, b){ b.classList.add(c); return b; }
+  terms.forEach(function(g){
+    var gh = g.querySelector('.gh'), en = g.querySelector(':scope > .en'), zh = g.querySelector(':scope > .zh'), ex = g.querySelector('.gex'), zhn = gh && gh.querySelector('.zhn');
+    if (!gh) return;
+    var word = (function(){ var c = gh.cloneNode(true); var z = c.querySelector('.zhn'); if (z) z.remove(); return speakable(c, false); })();
+    var bar = document.createElement('div'); bar.className = 'ttsbar';
+    var big = mk('🔊', 'Read the term aloud 朗读术语', function(b){ say(word, 'en', b); }); big.classList.add('word');
+    gh.insertBefore(big, gh.firstChild);
+    if (en) bar.appendChild(cls('en', mk('▶ EN 解释', 'Read the English explanation 朗读英文解释', function(b){ say(word + '. ' + speakable(en, false).replace(/[.\s]+$/, '') + (ex ? '. For example: ' + speakable(ex, false).replace(/^e\.g\.\s*/, '') : ''), 'en', b); })));
+    if (zh) bar.appendChild(cls('zh', mk('▶ 中文解释', 'Read the Chinese explanation 朗读中文解释', function(b){ say((zhn ? zhn.textContent + '。' : '') + speakable(zh, true), 'zh', b); })));
+    if (bar.children.length) g.appendChild(bar);
+    gh.style.cursor = 'pointer'; gh.title = '点击朗读 Tap to hear';
+    gh.addEventListener('click', function(e){ if (!e.target.closest('a,button')) say(word, 'en', big); });
+  });
+  // speed control, placed under the search box
+  var s = document.querySelector('main input.search');
+  if (s) {
+    var box = document.createElement('div'); box.className = 'ttsrate';
+    box.innerHTML = '<span>🔊 朗读速度 Speed</span>';
+    [['0.7','慢 slow'],['0.9','中 normal'],['1.1','快 fast']].forEach(function(r){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = r[1]; b.setAttribute('aria-pressed', String(parseFloat(r[0]) === rate));
+      b.onclick = function(){ rate = parseFloat(r[0]); st.set('alg-tts-rate', r[0]); box.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); };
+      box.appendChild(b);
+    });
+    var tip = document.createElement('small'); tip.textContent = '点术语或 🔊 听发音；▶ 读解释，再点一次停止。'; box.appendChild(tip);
+    s.insertAdjacentElement('afterend', box);
+  }
+  window.addEventListener('pagehide', stop);
+})();
