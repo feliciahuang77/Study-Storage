@@ -189,10 +189,15 @@
 /* wrap inline formulas that are wider than their box, so the page never gets wider than the screen */
 (function(){
   function fitMath(){
+    document.querySelectorAll('main .mscroll').forEach(function(w){ var k = w.firstChild; if (k && w.parentNode) { w.parentNode.insertBefore(k, w); w.remove(); } });
     document.querySelectorAll('main .katex').forEach(function(k){
       if (k.closest('.katex-display,.mscroll,.tbl,pre')) return;
-      var p = k.parentElement; if (!p) return;
-      if (k.getBoundingClientRect().width > p.clientWidth + 1){
+      // measure against the nearest block box: inline parents (span.zh, .nobr, mark…) report clientWidth 0
+      var p = k.parentElement;
+      while (p && p !== document.body && /^inline/.test(getComputedStyle(p).display) && getComputedStyle(p).display !== 'inline-block') p = p.parentElement;
+      if (!p) return;
+      var cs = getComputedStyle(p), avail = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (avail > 0 && k.getBoundingClientRect().width > avail + 1){
         var w = document.createElement('span'); w.className = 'mscroll';
         k.parentNode.insertBefore(w, k); w.appendChild(k);
       }
