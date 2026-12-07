@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>EAP C1 Modules 3C–3E · 答案与中文解析</title>
+<style>
+:root{--bg:#f6f3ff;--panel:#fff;--text:#2d264b;--muted:#736b8e;--accent:#6d56d6;--accent-soft:#ede9fe;
+--border:#e4dcff;--th:#f3efff;--model-bg:#f5f3ff;--model-bd:#8b5cf6;--tip-bg:#ecfdf3;--tip-bd:#22c55e;
+--you-bg:#fffbea;--zh-bg:#eef6ff;--zh-bd:#3b82f6;--you-bd:#eab308;--warn-bg:#fff4e6;--warn-bd:#f97316;--code:#f1edff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c1b;--panel:#1a152e;--text:#ece9ff;--muted:#a59fc8;
+--accent:#a78bfa;--accent-soft:#2a2150;--border:#2f2754;--th:#231c40;--model-bg:#211a3d;--model-bd:#a78bfa;--tip-bg:#10261b;
+--tip-bd:#22c55e;--you-bg:#2a2410;--you-bd:#eab308;--zh-bg:#0f1d33;--zh-bd:#60a5fa;--warn-bg:#2b1a0c;--warn-bd:#fb923c;--code:#2a2150}}
+:root[data-theme="dark"]{--bg:#0f0c1b;--panel:#1a152e;--text:#ece9ff;--muted:#a59fc8;--accent:#a78bfa;--accent-soft:#2a2150;
+--border:#2f2754;--th:#231c40;--model-bg:#211a3d;--model-bd:#a78bfa;--tip-bg:#10261b;--tip-bd:#22c55e;--you-bg:#2a2410;
+--you-bd:#eab308;--zh-bg:#0f1d33;--zh-bd:#60a5fa;--warn-bg:#2b1a0c;--warn-bd:#fb923c;--code:#2a2150}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",Roboto,Arial,sans-serif}
+header.top{background:linear-gradient(120deg,#6366f1,#8b5cf6 55%,#c084fc);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 16px 26px}
+header.top .in{max-width:900px;margin:0 auto}header.top h1{margin:0 0 4px;font-size:1.7rem;line-height:1.25}
+header.top p{margin:0;opacity:.9;font-size:.95rem}header.top a{color:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.bar a,.bar button{font:inherit;font-size:.85rem;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+border-radius:999px;padding:5px 12px;text-decoration:none;cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:16px 16px 60px}
+nav.toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:6px 14px;margin:8px 0 20px}
+nav.toc summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--accent)}
+nav.toc ul{margin:4px 0 10px;padding-left:18px}nav.toc li{margin:2px 0}nav.toc a{color:var(--text);text-decoration:none}
+nav.toc li.h1>a{font-weight:700}nav.toc a:hover{color:var(--accent)}
+section.mod{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:4px 18px 14px;margin:0 0 22px;overflow:hidden}
+h1.mod{margin:14px 0 8px;font-size:1.45rem;color:var(--accent);border-bottom:2px solid var(--accent-soft);padding-bottom:6px}
+h2{font-size:1.2rem;margin:26px 0 8px;padding:6px 12px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px}
+h3{font-size:1.04rem;margin:20px 0 6px}h4{margin:14px 0 4px}
+hr{border:none;border-top:1px dashed var(--border);margin:22px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:420px}
+th,td{border:1px solid var(--border);padding:6px 9px;vertical-align:top;text-align:left}th{background:var(--th)}
+blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--model-bd);background:var(--model-bg);border-radius:8px}
+blockquote.zh{border-left:4px solid var(--zh-bd);background:var(--zh-bg)}
+blockquote.you{border:2px dashed var(--you-bd);background:var(--you-bg)}
+blockquote.warn,p.warn{border-left:4px solid var(--warn-bd);background:var(--warn-bg)}
+p.tip,ul.tip{background:var(--tip-bg);border-left:4px solid var(--tip-bd);padding:8px 12px;border-radius:8px}
+p.warn{padding:8px 12px;border-radius:8px}
+blockquote p{margin:6px 0}code{background:var(--code);padding:1px 5px;border-radius:4px}
+a{color:var(--accent)}.foot{color:var(--muted);font-size:.85rem;text-align:center;margin-top:30px}
+.totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;
+border:none;background:var(--accent);color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+@media (max-width:600px){header.top h1{font-size:1.35rem}section.mod{padding:2px 12px 10px}h2{font-size:1.08rem}}
+@media print{.bar,.totop,nav.toc{display:none}body{background:#fff}section.mod{border:none;padding:0}
+header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2,blockquote,p.tip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<h1>📘 EAP C1 Modules 3C–3E</h1>
+<p>Lectures (3) · Seminars (2) · Identifying senses · 题目 + 答案 + 中文解析</p>
+<div class="bar"><a href="../index.html">🏠 Study Storage</a><a href="EAP-Unit3-Creativity.html">Unit 3 全部</a><a href="EAP-Unit4-Information.html">Unit 4</a><a href="EAP-Unit5-Citation.html">Unit 5</a><button id="theme" type="button">🌓 深色/浅色</button></div>
+</div></header>
+<main>
+<nav class="toc"><details open><summary>📑 目录 Contents</summary><ul><li class="h1"><a href="#3c-listening-lectures-3">3C Listening · Lectures (3)</a><ul><li><a href="#task-1-preparing-for-a-lecture">Task 1 Preparing for a lecture</a></li><li><a href="#task-2-establishing-key-themes-in-an-introduction">Task 2 Establishing key themes in an introduction</a></li><li><a href="#task-3-inferring-the-meaning-of-unknown-vocabulary">Task 3 Inferring the meaning of unknown vocabulary</a></li><li><a href="#task-4-note-taking-2-using-different-techniques">Task 4 Note-taking (2): using different techniques</a></li><li><a href="#task-5-critical-thinking-developing-your-stance">Task 5 Critical thinking: developing your stance</a></li></ul></li><li class="h1"><a href="#3d-speaking-seminars-2">3D Speaking · Seminars (2)</a><ul><li><a href="#task-1-reading-in-preparation-for-a-seminar-discussion">Task 1 Reading in preparation for a seminar discussion</a></li><li><a href="#task-2-summarizing-ideas-from-written-sources">Task 2 Summarizing ideas from written sources</a></li><li><a href="#task-3-participating-in-a-seminar-discussion">Task 3 Participating in a seminar discussion</a></li><li><a href="#task-4-critical-thinking-evaluating-performance">Task 4 Critical thinking: evaluating performance</a></li></ul></li><li class="h1"><a href="#3e-vocabulary-identifying-senses">3E Vocabulary · Identifying senses</a><ul><li><a href="#task-1-identifying-general-and-specialized-senses">Task 1 Identifying general and specialized senses</a></li><li><a href="#task-2-understanding-grammatical-differences-in-usage">Task 2 Understanding grammatical differences in usage</a></li></ul></li></ul></details></nav>
+<p class="tip">💡 图例：<b>蓝色框 🀄</b> = 中文题意与解题思路；<b>紫色框</b> = 范文/参考答案；<b>黄色虚线框 🟨</b> = 需要换成你自己的内容；<b>绿色</b> = 技巧；<b>橙色 ⚠️</b> = 依赖课堂视频，上课核对。</p>
+
+<blockquote class="">
+<p><strong>来源：</strong> 上传的 <em>EAP.C1.Modules.3C.DE.pdf</em>（课本 p.049–054）。这 6 页和之前 merged345.pdf 里的 3C–3E 完全相同，所以答案沿用 <em>EAP-Unit3-Creativity</em> 中已核对的版本，这里单独整理成一份，并补充了几处 <strong>思路</strong> 和说明。
+🟨 <strong>[PERSONALISE]</strong> = 换成你自己的想法/专业；🟣 = 范文；💡 = 中文解析与技巧；⚠️ = 依赖课堂视频，需上课核对。</p>
+</blockquote>
+
+<section class="mod"><h1 class="mod" id="3c-listening-lectures-3">3C Listening · Lectures (3)</h1>
+<blockquote class="warn">
+<p class="warn">⚠️ <strong>注意：</strong> 3C 的题大多依赖课堂视频 (Extracts 1–3) 和书后 transcript (p.227)，这份 PDF 里没有。下面凡是标了 <strong>⚠️ 推测</strong> 的答案，是根据讲座主题和常识推出来的，请上课听完后核对。</p>
+</blockquote>
+<h2 id="task-1-preparing-for-a-lecture">Task 1 Preparing for a lecture</h2>
+<h3 id="1-1-lecture-faster-higher-stronger-hero-materials-in-sport-by-jennifer-tilley-biomaterials-dphil-student-university-of-oxford">1.1 Lecture: <em>Faster, Higher, Stronger: Hero Materials in Sport</em> by Jennifer Tilley (Biomaterials DPhil student, University of Oxford)</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>看讲座日程信息，记录：讲者的学科领域、她要讲的应用方向、你是否认出标题中的名言、讲座可能涉及的内容、你对该话题已有的了解。</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is the speaker's subject area?</td>
+<td><strong>Materials science</strong>, specifically <strong>biomaterials</strong> (materials used in or with the human body).</td>
+</tr>
+<tr>
+<td>What application will she talk about?</td>
+<td>The use of new / high-tech <strong>materials in sport</strong> (equipment, clothing, prosthetics).</td>
+</tr>
+<tr>
+<td>Do you recognize the quotation in the title?</td>
+<td>Yes: "<em>Citius, Altius, Fortius</em>" (<em>Faster, Higher, Stronger</em>) is the <strong>Olympic motto</strong>.</td>
+</tr>
+<tr>
+<td>What ideas might the lecture cover?</td>
+<td>how materials improve performance (e.g. running shoes, swimsuits, carbon-fibre bikes, prosthetic blades); world records; whether technology makes sport unfair.</td>
+</tr>
+<tr>
+<td>What do you already know?</td>
+<td>🟨 <em>[e.g. the 2008 Beijing Olympics swimsuits; carbon-fibre running blades used by Paralympic athletes]</em></td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 Lecture title 里的 <em>hero materials</em> 指“明星材料”，即让成绩飞跃的那些新材料。</p>
+<h3 id="1-2-how-might-these-words-relate-to-the-lecture-add-three-more-words">1.2 How might these words relate to the lecture? Add three more words.</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>小组讨论这些词可能怎样出现在讲座中，再补充三个可能出现的词或短语。</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Possible link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>composition 成分</td>
+<td>what a material is made of (e.g. carbon, polymers)</td>
+</tr>
+<tr>
+<td>controversial 有争议的</td>
+<td>high-tech equipment may give an unfair advantage</td>
+</tr>
+<tr>
+<td>fibre 纤维</td>
+<td>carbon fibre in bikes, rackets, prosthetic legs</td>
+</tr>
+<tr>
+<td>Paralympics 残奥会</td>
+<td>prosthetic running blades</td>
+</tr>
+<tr>
+<td>properties 性能</td>
+<td>strength, stiffness, weight, elasticity of a material</td>
+</tr>
+<tr>
+<td>(world) record</td>
+<td>new materials help athletes break records</td>
+</tr>
+<tr>
+<td>strength 强度</td>
+<td>how much force a material can take</td>
+</tr>
+<tr>
+<td>structure 结构</td>
+<td>the internal arrangement of atoms / fibres that gives the properties</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three more words:</strong> <em>lightweight, flexibility / elasticity, polymer, drag, prosthesis, technology doping</em>.</p>
+<hr />
+<h2 id="task-2-establishing-key-themes-in-an-introduction">Task 2 Establishing key themes in an introduction</h2>
+<h3 id="2-1-watch-extract-1-and-note-key-words">2.1 Watch Extract 1 and note key words</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>两人一组看片段 1（引言的第一部分），每人记录与一个主题相关的关键词：一人记材料科学涉及的人员和学科，另一人记与材料相关的词。</p>
+</blockquote>
+<p class="warn">⚠️ 推测（需听视频核对）：</p>
+<ul>
+<li><strong>People and disciplines involved in materials science:</strong> physicists, chemists, biochemists, engineers, (bio)medical scientists; biomaterials, biomechanical engineering.</li>
+<li><strong>Words related to materials:</strong> structure, atomic structure, properties, ceramics, metals, polymers, nano-particles, nano-wires, massive structures (e.g. bridges).</li>
+</ul>
+<h3 id="2-2-which-words-from-task-1-2-have-not-been-mentioned-yet">2.2 Which words from Task 1.2 have not been mentioned yet?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>比较两人的词表，回看 Task 1.2 的预测，哪些词还没有被提到？</p>
+</blockquote>
+<p class="warn">⚠️ 推测：in the introduction the speaker probably talks about <em>structure, properties, composition</em>; the sport-specific words (<em>Paralympics, world record, controversial</em>) are likely to come later in the lecture.</p>
+<h3 id="2-3-complete-the-definition">2.3 Complete the definition</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>补全定义：“材料科学是一门跨学科的学科，它关注……”</p>
+</blockquote>
+<div></div>
+
+<blockquote class="">
+<p>🟣 <strong>Materials science is an interdisciplinary subject that is concerned with</strong> the relationship between the structure of materials (from the atomic level up to large structures) and their properties, and with how materials can be designed and processed for particular applications.</p>
+</blockquote>
+<p class="tip">💡 材料科学的核心公式：<strong>structure → properties → applications / performance</strong>（结构决定性能，性能决定用途）。</p>
+<h3 id="2-4-extract-2-three-reasons-for-improved-sporting-performance-over-the-past-century">2.4 Extract 2: three reasons for improved sporting performance over the past century</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>看片段 2（引言的最后部分），记下讲者给出的过去一百年运动成绩提升的三个原因。</p>
+</blockquote>
+<p class="warn">⚠️ 推测（常见讲法，需听视频核对）：</p>
+<ol>
+<li><strong>Better training and coaching</strong> (more scientific, professional training methods)</li>
+<li><strong>Better nutrition / health and medical support</strong> for athletes</li>
+<li><strong>Better technology and materials</strong> in equipment and clothing (the focus of the lecture)</li>
+</ol>
+<h3 id="2-5-which-reason-is-the-most-significant">2.5 Which reason is the most significant?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>讨论这三个原因中你认为哪个最重要，为什么。</p>
+</blockquote>
+<div></div>
+
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Model answer:</strong> I think improvements in technology are probably the most significant, at least in sports like swimming and cycling, because a new material can lead to a sudden jump in performance, whereas training and nutrition improve gradually. On the other hand, in running, better training is likely to matter more.</p>
+</blockquote>
+<hr />
+<h2 id="task-3-inferring-the-meaning-of-unknown-vocabulary">Task 3 Inferring the meaning of unknown vocabulary</h2>
+<h3 id="3-1-match-examples-a-e-with-techniques-1-5">3.1 Match examples a–e with techniques 1–5</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>讲座中推断生词意思的方法有好几种。把 a–e 五个例子与讲者使用的 1–5 五种方法配对。</p>
+<p><strong>思路：</strong>看生词旁边“额外给了什么”：换个说法 = synonym；看词根 = parts of the word；举日常物品 = example；“X is the ability to…” = definition；动手演示/照片 = visual cue。五个一一对应，没有重复。</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Technique</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a "tiny, tiny little particles, <strong>nano-particles</strong>, of gold"</td>
+<td><strong>3 synonyms</strong></td>
+<td>用 <em>tiny little particles</em> 换个说法解释 <em>nano-particles</em>。</td>
+</tr>
+<tr>
+<td>b "<strong>biomaterials</strong>"</td>
+<td><strong>1 parts of the word</strong></td>
+<td><em>bio-</em>（生命/生物）+ <em>materials</em>，看词根就能猜。</td>
+</tr>
+<tr>
+<td>c "<strong>ceramic</strong> … the plates that you use every day"</td>
+<td><strong>5 examples</strong></td>
+<td>用日常例子（盘子）说明陶瓷。</td>
+</tr>
+<tr>
+<td>d "<strong>Elasticity</strong> is the ability of a material to deform linearly … and then return to its original shape …"</td>
+<td><strong>4 definitions</strong></td>
+<td><em>X is …</em> 标准定义句型。</td>
+</tr>
+<tr>
+<td>e Physical demonstration (photo)</td>
+<td><strong>2 visual cues</strong></td>
+<td>用动作或实物演示。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-2-discuss-the-meaning-of-terms-1-6">3.2 Discuss the meaning of terms 1–6</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>讨论片段 1 和 2 中六个术语的意思。哪些更容易理解？为什么？你用了 3.1 中的哪种方法？</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 massive structure</td>
+<td>a very large construction, e.g. a bridge or building 大型结构</td>
+<td>example / context</td>
+</tr>
+<tr>
+<td>2 biochemist</td>
+<td>a scientist who studies the chemistry of living things 生物化学家</td>
+<td>parts of the word: <em>bio + chem + -ist</em></td>
+</tr>
+<tr>
+<td>3 atomic structure</td>
+<td>the arrangement of atoms inside a material 原子结构</td>
+<td>parts of the word / context</td>
+</tr>
+<tr>
+<td>4 nano-wires</td>
+<td>extremely thin wires, a few billionths of a metre wide 纳米线</td>
+<td>prefix <em>nano-</em> = extremely small</td>
+</tr>
+<tr>
+<td>5 double amputee</td>
+<td>a person who has lost both legs (or arms) 双腿/双臂截肢者</td>
+<td><em>double</em> + <em>amputate</em> (cut off a limb)</td>
+</tr>
+<tr>
+<td>6 biomechanical engineering</td>
+<td>applying mechanics and engineering to the human body, e.g. prosthetic limbs 生物力学工程</td>
+<td>parts of the word: <em>bio + mechanical</em></td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 带前缀的词（<em>bio-, nano-</em>）通常最容易猜；<em>double amputee</em> 这种需要背景知识的最难。</p>
+<hr />
+<h2 id="task-4-note-taking-2-using-different-techniques">Task 4 Note-taking (2): using different techniques</h2>
+<h3 id="4-1-work-in-a-b-c-groups-p-219">4.1 Work in A, B, C groups (p.219)</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>分成 A、B、C 三组，翻到第 219 页，每组按一种不同的笔记方法来记片段 3。</p>
+</blockquote>
+<p class="tip">💡 p.219 不在上传的页面里。三种方法通常是：线性/提纲式笔记 (linear notes)、思维导图 (mind map)、表格 (table)。上课时按老师分的组用对应方法即可。</p>
+<h3 id="4-2-extract-3-polyurethane-swimsuits">4.2 Extract 3 (polyurethane swimsuits)</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>看片段 3（关于聚氨酯泳衣），记笔记回答两个问题：聚氨酯泳衣有什么特性？为什么在比赛中使用它会有争议？</p>
+</blockquote>
+<p class="warn">⚠️ 以下根据公开史实整理，具体措辞需对照视频：</p>
+<p><strong>1 What are the properties of polyurethane swimsuits?</strong>
+- <strong>water-repellent / low friction</strong>: the smooth surface reduces drag 减少阻力
+- <strong>traps air → buoyancy</strong>: the swimmer floats higher in the water 增加浮力
+- <strong>compresses the body</strong> into a streamlined shape 压缩身体，更流线型
+- result: swimmers go faster and use less energy</p>
+<p><strong>2 Why was their use controversial?</strong>
+- around 2008–2009 a huge number of <strong>world records</strong> were broken (over 100) in a very short time
+- critics called it "<strong>technological doping</strong>": the suit, not the athlete, was improving performance 被称为“科技兴奋剂”
+- the suits were expensive, so not all athletes / countries had equal access → <strong>unfair</strong>
+- governing body (FINA) <strong>banned</strong> full-body polyurethane suits from <strong>2010</strong></p>
+<h3 id="4-3-compare-notes">4.3 Compare notes</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>比较 A、B、C 三种笔记风格：C 的笔记更像 A 还是 B？哪种风格最适合这类信息？</p>
+</blockquote>
+<p class="tip">💡 Student A/B/C 的笔记在 p.219，本 PDF 没有附。一般来说：<strong>linear notes / bullet points</strong> 适合按顺序的论述；<strong>mind map</strong> 适合展示概念之间的联系；<strong>table</strong> 适合对比（如 properties vs controversy）。这段内容是“性能 + 争议”，用 <strong>表格或两栏笔记</strong> 最清楚。</p>
+<h3 id="4-4-write-a-description-model">4.4 Write a description (model)</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>合作把笔记整合成一份最终版本，然后写一段话描述聚氨酯在游泳运动中的应用。</p>
+</blockquote>
+<div></div>
+
+<blockquote class="">
+<p>🟣 <strong>Model answer:</strong> Polyurethane swimsuits were introduced in competitive swimming in 2008. The material repels water and traps air, which makes swimmers more buoyant, while the tight suit compresses the body into a streamlined shape. As a result, drag is reduced and swimmers can move faster with less effort. However, the suits were highly controversial: over 100 world records were broken within about two years, and critics argued that this was "technological doping" which gave an unfair advantage to athletes who could afford the suits. Consequently, the governing body banned them from 2010.</p>
+</blockquote>
+<hr />
+<h2 id="task-5-critical-thinking-developing-your-stance">Task 5 Critical thinking: developing your stance</h2>
+<h3 id="5-1-discussion-questions">5.1 Discussion questions</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>小组讨论：在体育中使用高科技材料公平吗？用笔记回应讲者提到的一个观点并评论其影响；还有哪些材料可能有争议？</p>
+</blockquote>
+<div></div>
+
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Model ideas:</strong>
+1. <strong>Fair?</strong> It is fair only if all athletes have equal access to the technology; otherwise sport becomes a competition between engineers and budgets rather than athletes.
+2. <strong>Respond to a point from the lecture:</strong> The lecturer pointed out that polyurethane suits led to a wave of world records. One implication is that records from 2008–2009 are hard to compare with earlier or later ones, which damages the credibility of the sport.
+3. <strong>Other controversial materials:</strong> carbon-fibre prosthetic blades (e.g. debate over whether they give an advantage to Paralympic sprinters racing in the Olympics); "super shoes" with carbon plates in marathon running; aluminium vs wooden baseball bats.</p>
+</blockquote>
+<h3 id="5-2-research-innovation-application-implications">5.2 Research / innovation → application → implications</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>按“研究/创新 → 应用 → 影响”的顺序，想出其他（最好是你专业中）有争议的创新例子。</p>
+</blockquote>
+<div></div>
+
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE]</strong> 例（换成你自己的学科）：<em>CRISPR gene editing</em> (research) → editing human embryos (application) → ethical concerns about "designer babies" (implications)；<em>facial recognition</em> → used by police → privacy and bias concerns。</p>
+</blockquote>
+<hr />
+</section>
+<section class="mod"><h1 class="mod" id="3d-speaking-seminars-2">3D Speaking · Seminars (2)</h1>
+<h2 id="task-1-reading-in-preparation-for-a-seminar-discussion">Task 1 Reading in preparation for a seminar discussion</h2>
+<h3 id="1-1-do-you-think-all-drugs-should-be-banned-in-sport">1.1 Do you think all drugs should be banned in sport?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>你认为体育运动中应该禁止所有药物吗？用一句话写出你的立场。</p>
+</blockquote>
+<div></div>
+
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Example stance:</strong> I believe performance-enhancing drugs should remain banned in elite sport, mainly because they put athletes' health at risk and give an unfair advantage.</p>
+</blockquote>
+<h3 id="1-2-does-the-writer-cooper-believe-that-all-drugs-should-be-banned-in-sport">1.2 Does the writer (Cooper) believe that all drugs should be banned in sport?</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>快速读 Text 1，作者是否认为体育中应禁止所有药物？</p>
+</blockquote>
+<p><strong>No, not entirely.</strong> Cooper questions the traditional reasons for banning drugs. He argues that (1) the <strong>health argument</strong> is weak because elite sport itself is harmful (e.g. American football, injuries in UK football), and (2) the <strong>fairness argument</strong> "does not really stand up to close scrutiny" because sport is already unfair (e.g. "technological doping", richer countries can afford better equipment). The title "<em>Why wage a war on drugs in sport?</em>" also suggests he is sceptical of a total ban.</p>
+<p class="tip">💡 判断作者立场看 <strong>标题 + 评价性语言</strong>：<em>does not really stand up to close scrutiny, emotionally attractive as it is, is clearly a debatable argument</em>。他没有明说“应该解禁”，而是挑战禁药理由，所以答 <em>No / He questions it</em> 最准确。</p>
+<h3 id="1-3-make-notes-on-text-1">1.3 Make notes on Text 1</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>为研讨课做准备，再读一遍 Text 1 并做笔记，包括文本信息（主要论点、背景与引用证据、不同立场：谁说了什么）和个人信息（难懂之处、你的反应、可用于讨论的关键语言）。可以批注、另做笔记或两者结合。</p>
+</blockquote>
+<p><strong>Textual information</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main arguments</td>
+<td>Houlihan's 3 traditional arguments: doping (1) harms athletes, (2) is unfair to competitors, (3) undermines sport in society. Cooper compares them with arguments against recreational drugs. He then challenges (1) and (2).</td>
+</tr>
+<tr>
+<td>Background / evidence</td>
+<td>US: average career of American football player &lt; 4 years; ~5 deaths per year (1997–2007); UK footballers 1,000× higher injury risk than construction/mining; House of Commons report 2007: steroid deaths nowhere near contact sport deaths; GB cycling won 7 of 10 golds in Beijing 2008 with superior legal equipment.</td>
+</tr>
+<tr>
+<td>Different stances</td>
+<td><strong>Houlihan</strong>: summary of reasons for ban. <strong>Waddington &amp; Smith</strong>: elite sport is harmful. <strong>Critics</strong>: "technological doping". <strong>Cooper</strong>: the health and fairness arguments are weak.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Personalized information</strong> 🟨 <em>[your questions, reactions and useful language]</em>, e.g.:
+- Question: Does Cooper deal with the third argument (harm to society)? 这段节选里他没有讨论第三点。
+- Reaction: The comparison between injuries and drug deaths is interesting, but injuries are an accepted part of sport, whereas drugs are a choice.
+- Useful language: <em>There are clear parallels in …</em>, <em>does not stand up to close scrutiny</em>, <em>level the playing field</em>, <em>the edge</em>.</p>
+<h3 id="1-4-1-5-compare-with-the-example-notes-on-p-216-and-develop-your-own-annotation-style">1.4–1.5 Compare with the example notes on p.216 and develop your own annotation style</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>把你的笔记与第 216 页的示例比较，形成自己的批注风格，并补充有用的笔记。</p>
+</blockquote>
+<p class="tip">💡 p.216 的示例不在本 PDF 中。建议：<strong>下划线 = 主要论点；圈出 = 数据/例子；页边写 S/E/Q = Stance / Evidence / Question</strong>。</p>
+<h3 id="academic-language-referring-to-sources-in-a-discussion">Academic language: Referring to sources in a discussion 讨论中引用来源</h3>
+<p><em>Cooper argues that … / According to Jones, … / He goes on to say that … / Overall, I think what Perez is saying is … / Perez seems to be arguing for …</em></p>
+<hr />
+<h2 id="task-2-summarizing-ideas-from-written-sources">Task 2 Summarizing ideas from written sources</h2>
+<h3 id="2-1-spoken-summaries-model">2.1 Spoken summaries (model)</h3>
+<blockquote class="">
+<p>🀄 <strong>题意：</strong>四人一组（三人讲、一人观察）。A 概括禁药的传统理由；B 概括作者对“禁药是因为伤害运动员”这一理由的反驳；C 概括作者对“禁药是因为不公平”这一理由的反驳。用自己的话说，并注明观点来源。</p>
+</blockquote>
+<div></div>
+
+<blockquote class="">
+<p>🟣 <strong>Student A (traditional arguments against drugs in sport):</strong> According to Cooper, Houlihan identified three main reasons that have traditionally been used to ban drugs in sport: first, doping damages athletes' health; secondly, it is unfair to other competitors; and thirdly, it harms the image of sport in society. Cooper points out that these are very similar to the arguments used against recreational drugs.</p>
+</blockquote>
+<div></div>
+
+<blockquote class="">
+<p>🟣 <strong>Student B (the argument that doping harms athletes):</strong> Cooper questions the idea that drugs should be banned because they harm athletes. He argues that elite sport itself is harmful to health, so if harm were the only reason, we would logically have to ban elite sport as well. He suggests that contact sports cause far more deaths and injuries than steroids do.</p>
+</blockquote>
+<div></div>
+
+<blockquote class="">
+<p>🟣 <strong>Student C (the argument that doping is unfair):</strong> The writer accepts that fairness is a powerful argument, but he claims that it doesn't really stand up to close scrutiny, because sport is already unfair in many ways. He explains that athletes from rich countries have access to better, legal technology, which critics call "technological doping", so drugs are not the only thing that creates an uneven playing field.</p>
+</blockquote>
+<p class="tip">💡 按 guidelines：不讲具体例子和数据（<em>A summary doesn't usually include specific examples</em>），用 reporting verbs 标明来源（<em>According to Cooper, he argues, the writer claims</em>）。</p>
+<h3 id="2-2-2-3-observer-feedback-and-discussion">2.2–2.3 Observer feedback and discussion</h3>
+<blockquote class="">
+<p>🀄 <strong>题意：</strong>A、B、C 不看文本和笔记，向小组口头概括；观察员记录大家用的转述语言并反馈。然后讨论：每个人是否都说清了信息来源？用作者名和用 “the text” 各在什么情况下更有效？</p>
+</blockquote>
+<div></div>
+
+<blockquote class="">
+<p>🟣 <strong>Model discussion points:</strong>
+- Using the <strong>author's name</strong> (<em>Cooper argues …</em>) is best when you want to show whose opinion it is, especially when several people are cited (Houlihan, Waddington &amp; Smith).
+- Using <strong>"the text"</strong> (<em>According to the text …</em>) is fine when everyone has read the same text, but it is less precise because it does not separate Cooper's view from the sources he cites.</p>
+</blockquote>
+<hr />
+<h2 id="task-3-participating-in-a-seminar-discussion">Task 3 Participating in a seminar discussion</h2>
+<h3 id="3-1-should-all-drugs-in-sport-be-banned">3.1 'Should all drugs in sport be banned?'</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>围绕“体育中是否应禁止所有药物”进行小组讨论，涵盖主要问题和论点、不同立场、个人反应或疑问，并引用文本内容支持观点。</p>
+</blockquote>
+<div></div>
+
+<blockquote class="you">
+<p>🟨 <strong>[PERSONALISE] Useful seminar moves 讨论用句：</strong>
+- <em>Cooper makes an interesting point when he says that elite sport itself isn't healthy. However, I'm not sure that justifies allowing drugs, because …</em>
+- <em>I'd like to build on what [name] said about fairness …</em>
+- <em>If we accept Cooper's argument about "technological doping", then shouldn't we also regulate equipment more strictly?</em>
+- <em>One question the text doesn't answer is how a sport would control drug use if it were legal.</em></p>
+</blockquote>
+<p><strong>Arguments for a total ban:</strong> health risks (especially for young athletes); pressure on clean athletes to dope; sport as a role model.
+<strong>Arguments against / for allowing some drugs:</strong> sport is already unequal; testing is expensive and imperfect; medically supervised use might be safer than secret use.</p>
+<h2 id="task-4-critical-thinking-evaluating-performance">Task 4 Critical thinking: evaluating performance</h2>
+<p class="tip">💡 4.1–4.3 是反思题，回答自己的感受即可。例：<em>Making a table of the arguments helped me most, because I could refer to the text quickly. Explaining the ideas in my own words helped me understand Cooper's argument about fairness. My stance hasn't changed completely, but I now think the fairness argument is weaker than I thought.</em></p>
+<hr />
+</section>
+<section class="mod"><h1 class="mod" id="3e-vocabulary-identifying-senses">3E Vocabulary · Identifying senses</h1>
+<blockquote class="">
+<p><strong>要点：</strong> 很多常用词在专业领域有更窄的“专业义项” (specialized sense)，而且词性/可数性也可能变化。</p>
+</blockquote>
+<h2 id="task-1-identifying-general-and-specialized-senses">Task 1 Identifying general and specialized senses</h2>
+<h3 id="1-1-general-meanings-with-examples">1.1 General meanings with examples</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>两人一组，说出这六个词的一般含义，各举一个例子。</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>General meaning 一般义</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>concentration</td>
+<td>the ability to focus your attention 专注</td>
+<td><em>The exam requires a lot of concentration.</em></td>
+</tr>
+<tr>
+<td>corridor</td>
+<td>a narrow passage between rooms 走廊</td>
+<td><em>Students wait in the corridor before class.</em></td>
+</tr>
+<tr>
+<td>corruption</td>
+<td>dishonest or illegal behaviour by people in power 腐败</td>
+<td><em>The minister resigned after accusations of corruption.</em></td>
+</tr>
+<tr>
+<td>majority</td>
+<td>the larger number or part of a group 大多数</td>
+<td><em>The majority of students passed.</em></td>
+</tr>
+<tr>
+<td>metre</td>
+<td>a unit of length (100 cm) 米</td>
+<td><em>The room is five metres long.</em></td>
+</tr>
+<tr>
+<td>stress</td>
+<td>mental pressure or worry 压力</td>
+<td><em>Many students suffer from stress before exams.</em></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-2-match-sentences-1-6-with-disciplines">1.2 Match sentences 1–6 with disciplines</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>把句子 1–6 与它们所属的学科配对：化学、计算机科学、生态学、工程学、法律、文学。</p>
+<p><strong>思路：</strong>找句中与学科相关的线索词：parental rights → 法律；species of plant → 生态；data → 计算机；poem → 文学；joint / crack → 工程；organic salts → 化学。</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sentence</th>
+<th>Discipline</th>
+<th>Specialized sense 专业义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 …from birth to the age of <strong>majority</strong></td>
+<td><strong>Law</strong></td>
+<td>the age at which a person legally becomes an adult (usually 18) 法定成年年龄</td>
+</tr>
+<tr>
+<td>2 …confined to the river <strong>corridor</strong></td>
+<td><strong>Ecology</strong></td>
+<td>a narrow strip of habitat that connects areas, e.g. along a river 生态廊道</td>
+</tr>
+<tr>
+<td>3 …protecting data from accidental <strong>corruption</strong></td>
+<td><strong>Computer Science</strong></td>
+<td>errors that damage data so it cannot be read correctly 数据损坏</td>
+</tr>
+<tr>
+<td>4 …not altering a poem's <strong>metre</strong></td>
+<td><strong>Literature</strong></td>
+<td>the rhythm pattern of stressed and unstressed syllables in poetry 格律、韵律</td>
+</tr>
+<tr>
+<td>5 …liable to crack under high tensile <strong>stress</strong></td>
+<td><strong>Engineering</strong></td>
+<td>force acting on a material per unit area 应力</td>
+</tr>
+<tr>
+<td>6 …high <strong>concentrations</strong> of organic and inorganic salts</td>
+<td><strong>Chemistry</strong></td>
+<td>the amount of a substance in a liquid or mixture 浓度</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-3-speculate-on-the-specialized-meanings">1.3 Speculate on the specialized meanings</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>推测这些粗体词在各学科中的专业含义。</p>
+</blockquote>
+<div></div>
+
+<blockquote class="">
+<p>🟣 <strong>Model:</strong> If <em>corruption</em> generally means making something bad or dishonest, then in Computer Science I guess it refers to data that has been damaged so it no longer works properly. If <em>stress</em> means pressure on a person, then in Engineering it probably means physical pressure or force on a material.</p>
+</blockquote>
+<p class="tip">💡 句型 <em>If X generally means …, then in [discipline] I guess it refers to …</em>：从一般义推专业义。</p>
+<hr />
+<h2 id="task-2-understanding-grammatical-differences-in-usage">Task 2 Understanding grammatical differences in usage</h2>
+<h3 id="2-1-concentration-general-vs-specialized-sense">2.1 Concentration: general vs specialized sense</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>看词典中 concentration 的词条，比较一般义和专业义在语法上有什么不同。</p>
+</blockquote>
+<ul>
+<li>General sense (ability to focus) → <strong>uncountable</strong> only: <em>a great deal of concentration</em>.</li>
+<li>Specialized sense (amount of a substance) → <strong>countable and uncountable</strong>, so it can be <strong>plural</strong>: <em>glucose concentrations in the blood</em>.</li>
+</ul>
+<p class="tip">💡 专业义往往“可数化”：可以说 <em>high concentrations</em>，但不能说 <em>*many concentrations</em> 来表示“专注”。</p>
+<h3 id="2-2-2-3-meaning-and-grammatical-difference-of-each-pair">2.2–2.3 Meaning and grammatical difference of each pair</h3>
+<blockquote class="zh">
+<p>🀄 <strong>题意：</strong>说出每组粗体词的意思，并指出两者在语法上的区别：词性不同（名词/动词/形容词），或名词的可数、不可数、复数用法不同。</p>
+<p><strong>思路：</strong>先看粗体词前后的词：前面有 <em>both countries</em> 这种主语、后面跟宾语 → 动词；前面有 <em>three / specific</em> 或词尾加 -s → 可数名词；<em>the … of</em> 后面不能加复数、表示过程 → 不可数名词。再结合语境判断哪个是一般义、哪个是专业义。</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>a</th>
+<th>b</th>
+<th>Grammatical difference 语法区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 generation</td>
+<td>the process of producing (electricity) 发电、产生</td>
+<td>people born around the same time 一代人</td>
+<td>a = <strong>uncountable</strong> noun; b = <strong>countable</strong> noun (<em>three generations</em>)</td>
+</tr>
+<tr>
+<td>2 exhibit(s)</td>
+<td>an object displayed in a museum 展品</td>
+<td>to show (a trend/feature) 表现出</td>
+<td>a = <strong>countable noun</strong>; b = <strong>verb</strong></td>
+</tr>
+<tr>
+<td>3 behaviour(s)</td>
+<td>the way people act in general 行为</td>
+<td>specific actions that can be observed/measured 具体行为</td>
+<td>a = <strong>uncountable</strong>; b = <strong>countable / plural</strong> (psychology usage)</td>
+</tr>
+<tr>
+<td>4 practice(s)</td>
+<td>real action as opposed to theory 实践中</td>
+<td>a usual way of doing something 做法、惯例</td>
+<td>a = <strong>uncountable</strong> (<em>in practice</em>); b = <strong>countable / plural</strong></td>
+</tr>
+<tr>
+<td>5 construct</td>
+<td>an idea or concept created by people 概念建构</td>
+<td>to build 建造</td>
+<td>a = <strong>noun</strong> (stress on the first syllable: <strong>CON</strong>struct); b = <strong>verb</strong> (con<strong>STRUCT</strong>)</td>
+</tr>
+<tr>
+<td>6 means / mean</td>
+<td>a method or way 手段、方式</td>
+<td>the average 平均数</td>
+<td>a = noun <em>means</em> (same form in singular and plural: <em>a means</em>); b = <strong>countable noun</strong> <em>mean</em> (<em>the arithmetic mean</em>)</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tip">💡 记忆技巧：看前面有没有冠词或复数形式。<em>a means</em>（单数也带 s）、<em>the mean</em>（平均数）、<em>mean</em>（动词：意思是）是三个不同的用法。</p></section>
+<p class="foot">EAP C1 · Modules 3C–3E · 课本 p.049–054</p>
+</main>
+<button class="totop" type="button" aria-label="Back to top" onclick="scrollTo({top:0})">↑</button>
+<script>
+(function(){var r=document.documentElement,k='eap-theme';try{var s=localStorage.getItem(k);if(s)r.setAttribute('data-theme',s);}catch(e){}
+document.getElementById('theme').onclick=function(){var d=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+var n=d==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem(k,n);}catch(e){}};})();
+</script>
+</body>
+</html>
