@@ -263,3 +263,9 @@ table.ntab td{padding:2px 10px; border:1px solid var(--line)}
 a.nlink{float:right; margin-left:8px; font:600 11.5px Inter,"Noto Sans SC",sans-serif; padding:1px 7px; border-radius:6px; background:var(--accent-soft); color:var(--accent); text-decoration:none; white-space:nowrap}
 a.nlink:hover{text-decoration:underline}
 .proof{margin:.4em 0}
+/* notes merged into units: translation + explanation blocks */
+.xh{font:600 .78rem/1.4 Inter,system-ui,sans-serif; letter-spacing:.02em; color:var(--muted); margin:0 0 4px}
+.xpl{margin-top:10px; padding:8px 12px; border-radius:8px; background:color-mix(in srgb,var(--panel) 90%,var(--rem-b) 10%); border:1px solid var(--line)}
+.xpl>.zh,.xpl>.en,.xpl>div>.zh,.xpl>div>.en{margin:4px 0}
+.xpl .figtxt{font-size:.92em; margin:6px 0}
+.ntxt .xpl{margin-left:0}
