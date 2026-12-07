@@ -269,3 +269,7 @@ a.nlink:hover{text-decoration:underline}
 .xpl>.zh,.xpl>.en,.xpl>div>.zh,.xpl>div>.en{margin:4px 0}
 .xpl .figtxt{font-size:.92em; margin:6px 0}
 .ntxt .xpl{margin-left:0}
+/* phones: long inline formulas scroll inside their line instead of widening the page */
+.mscroll{display:block; max-width:100%; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; padding:2px 0}
+html,body{overflow-x:clip}
+main :not(pre)>code{overflow-wrap:anywhere}

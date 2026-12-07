@@ -185,3 +185,21 @@
   }
   window.addEventListener('pagehide', stop);
 })();
+
+/* wrap inline formulas that are wider than their box, so the page never gets wider than the screen */
+(function(){
+  function fitMath(){
+    document.querySelectorAll('main .katex').forEach(function(k){
+      if (k.closest('.katex-display,.mscroll,.tbl,pre')) return;
+      var p = k.parentElement; if (!p) return;
+      if (k.getBoundingClientRect().width > p.clientWidth + 1){
+        var w = document.createElement('span'); w.className = 'mscroll';
+        k.parentNode.insertBefore(w, k); w.appendChild(k);
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitMath); else fitMath();
+  window.addEventListener('load', fitMath);
+  window.addEventListener('resize', fitMath);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitMath, 300); });
+})();
