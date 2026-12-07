@@ -28,7 +28,11 @@
   // toc drawer
   var toc = document.getElementById('toc');
   var tocBtn = document.getElementById('tocBtn');
-  function toggleToc(){ body.classList.toggle('toc-open'); if (body.classList.contains('toc-open')) scrollTocToActive(); }
+  var hdr = document.querySelector('header.top');
+  function setHdr(){ if (hdr) document.documentElement.style.setProperty('--hdr', Math.round(hdr.getBoundingClientRect().height) + 'px'); }
+  setHdr(); window.addEventListener('resize', setHdr); window.addEventListener('orientationchange', setHdr);
+  function toggleToc(){ setHdr(); body.classList.toggle('toc-open'); if (body.classList.contains('toc-open')) requestAnimationFrame(scrollTocToActive); }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') body.classList.remove('toc-open'); });
   if (tocBtn) tocBtn.onclick = toggleToc;
   if (toc) toc.addEventListener('click', function(e){ if (e.target.closest('a')) body.classList.remove('toc-open'); });
 
@@ -82,7 +86,10 @@
   }
   function scrollTocToActive(){
     var a = toc && (toc.querySelector('a.on') || toc.querySelector('.tunit.cur'));
-    if (a) a.scrollIntoView({ block: 'center' });
+    if (!a) return;
+    // scroll only the TOC box (scrollIntoView would also move the page on iOS Safari)
+    var tr = toc.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    toc.scrollTop += (ar.top - tr.top) - (toc.clientHeight - ar.height) / 2;
   }
   var ticking = false;
   window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(function(){ update(); ticking = false; }); } }, { passive: true });

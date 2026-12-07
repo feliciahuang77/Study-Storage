@@ -39,7 +39,7 @@ body{margin:0; background:var(--bg); color:var(--ink); font:17px/1.65 "Source Se
 .katex{font-size:1.06em}
 a{color:var(--accent)}
 /* top bar */
-header.top{position:sticky; top:0; z-index:40; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+header.top{position:sticky; top:0; z-index:40; background:color-mix(in srgb,var(--bg) 92%,transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
 .topin{max-width:1320px; margin:0 auto; padding:9px 16px; display:flex; gap:8px; align-items:center}
 .brand{font:700 15px Inter,"Noto Sans SC",sans-serif; margin-right:auto; text-decoration:none; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .btn{font:500 13px Inter,"Noto Sans SC",sans-serif; border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; padding:6px 12px; cursor:pointer; text-decoration:none; white-space:nowrap}
@@ -166,8 +166,11 @@ body.only-zh .en{display:none}
 @media (max-width: 900px){
   .wrap{grid-template-columns:1fr; gap:0}
   main{padding-right:0}
-  nav.toc{position:fixed; inset:52px 0 0 0; max-height:none; background:var(--panel); padding:12px 16px 80px; display:none; z-index:50}
+  /* mobile drawer: align-self must be reset, otherwise WebKit/Blink shrink the fixed box to its content and pin it at top:0 */
+  nav.toc{position:fixed; top:var(--hdr,52px); left:0; right:0; bottom:0; height:auto; max-height:none; align-self:auto; justify-self:auto; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; background:var(--panel); padding:12px 16px calc(90px + env(safe-area-inset-bottom)); display:none; z-index:50; box-shadow:0 8px 24px rgba(0,0,0,.12)}
   body.toc-open nav.toc{display:block}
+  body.toc-open{overflow:hidden}
+  body.toc-open .rail{display:none}
   .brand{font-size:14px}
   .topin{gap:5px; padding:8px 10px}
   .btn{padding:5px 8px; font-size:12px}
@@ -228,3 +231,41 @@ body.only-en .gterm .tts.zh, body.only-zh .gterm .tts.en{display:none}
 .ttsrate button{font:inherit; border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; padding:3px 10px; cursor:pointer}
 .ttsrate button[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent)}
 .ttsrate small{flex-basis:100%; font-weight:400}
+/* ---- lecture notes pages (notes-1..4) ---- */
+.ntext p{margin:.45em 0}
+.ntext .dm{overflow-x:auto; overflow-y:hidden; margin:.5em 0; padding:2px 0}
+.ntxt{margin:14px 0; padding:2px 0}
+.nzh{border-top:1px dashed var(--line); margin-top:8px; padding-top:6px}
+.ntxt .nzh{border-top:none; border-left:3px solid var(--line); padding:2px 0 2px 12px}
+.ndate{display:flex; align-items:center; gap:10px; margin:26px 0 12px; font:600 13px Inter,"Noto Sans SC",sans-serif; color:var(--muted)}
+.ndate::before,.ndate::after{content:""; flex:1; border-top:1px solid var(--line)}
+.nfig{margin:10px auto; text-align:center}
+.nfig img,.nimg{max-width:100%; height:auto; background:#fff; border-radius:6px}
+.nimg{display:block; margin:8px auto; max-height:420px; width:auto}
+.ctr{text-align:center}
+.ctr .tbl{display:flex; justify-content:center}
+.qed{text-align:right}
+.indent{margin-left:1.4em}
+.mp{display:inline-block; vertical-align:top; width:calc(var(--w,50%) - 8px); margin-right:6px}
+@media (max-width:700px){ .mp{display:block; width:100%; margin-right:0} }
+.aside{color:#5b88a8; font-style:italic}
+.c-green{color:#2e7d32} .c-red{color:#c62828} .c-kw{color:#3949ab} .c-muted{color:var(--muted)}
+b.para{font-family:Inter,"Noto Sans SC",sans-serif; font-size:.95em}
+ul.nl,ol.nl{padding-left:1.5em; margin:.4em 0}
+ul.nl li,ol.nl li{margin:.25em 0}
+li.lab{list-style:none}
+li.lab .lb{font-weight:600; display:inline-block; min-width:1.4em; margin-left:-1.5em}
+table.ntab{border-collapse:collapse; margin:6px 0}
+table.ntab td{padding:2px 10px; border:1px solid var(--line)}
+.nbox{border:1px solid var(--line); border-radius:8px; padding:6px 10px; margin:10px 0; background:var(--panel)}
+.nbox .nbh{font:600 13px Inter,"Noto Sans SC",sans-serif; color:var(--muted); margin-bottom:4px}
+.bh .zht{font-weight:500; color:var(--muted); font-size:.92em}
+a.nlink{float:right; margin-left:8px; font:600 11.5px Inter,"Noto Sans SC",sans-serif; padding:1px 7px; border-radius:6px; background:var(--accent-soft); color:var(--accent); text-decoration:none; white-space:nowrap}
+a.nlink:hover{text-decoration:underline}
+.proof{margin:.4em 0}
+/* notes merged into units: translation + explanation blocks */
+.xh{font:600 .78rem/1.4 Inter,system-ui,sans-serif; letter-spacing:.02em; color:var(--muted); margin:0 0 4px}
+.xpl{margin-top:10px; padding:8px 12px; border-radius:8px; background:color-mix(in srgb,var(--panel) 90%,var(--rem-b) 10%); border:1px solid var(--line)}
+.xpl>.zh,.xpl>.en,.xpl>div>.zh,.xpl>div>.en{margin:4px 0}
+.xpl .figtxt{font-size:.92em; margin:6px 0}
+.ntxt .xpl{margin-left:0}
