@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🧮 Algebra · Lecture 30 Nov / 1 Dec transcript (2.6.1 – 2.6.8)</title><meta name="description" content="Cleaned transcript of the Algebra lectures of 30 Nov and 1 Dec 2026 — 课堂录音整理稿">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/katex.css"><link rel="stylesheet" href="assets/algebra.css?v=20261207">
+</head><body>
+<header class="top"><div class="topin">
+<button class="btn" id="tocBtn" aria-label="Contents">☰ 目录</button>
+<a class="brand" href="index.html">🧮 Algebra<span class="long"> · 代数复习站</span></a>
+<span class="seg" role="group" aria-label="Language"><button class="btn" data-lang="both" aria-pressed="true">EN+中</button><button class="btn" data-lang="en" aria-pressed="false">EN</button><button class="btn" data-lang="zh" aria-pressed="false">中</button></span>
+<button class="btn" id="expandAll">展开 ❓</button>
+<button class="btn" id="themeBtn" aria-label="Toggle dark mode">🌓</button>
+</div></header><div class="wrap"><nav class="toc" id="toc" aria-label="Contents">
+<a class="tunit" href="index.html">🏠 Contents 总目录</a>
+<a class="tunit" href="u00-overview.html">00 · Course map &amp; algebraic structures<small>课程主线与代数结构</small></a>
+<a class="tsec" href="u00-overview.html#s-map"><span class="star">★</span>The big picture</a>
+<a class="tsec" href="u00-overview.html#s-0">0 The very basics: groups, rings, fields</a>
+<a class="tunit" href="u01-varieties.html">01 · 1.1 – 1.3 Polynomials, varieties, parametrization<small>多项式、仿射簇、参数化</small></a>
+<a class="tsec" href="u01-varieties.html#s-1-1">1.1 Polynomials and the affine space</a>
+<a class="tsec" href="u01-varieties.html#s-1-2"><span class="star">★</span>1.2 Affine varieties</a>
+<a class="tsec" href="u01-varieties.html#s-1-3">1.3 Parametrization and implicitization</a>
+<a class="tunit" href="u02-ideals.html">02 · 1.4 – 1.5 Ideals and polynomials in one variable<small>理想与一元多项式</small></a>
+<a class="tsec" href="u02-ideals.html#s-1-4"><span class="star">★</span>1.4 Ideals</a>
+<a class="tsec" href="u02-ideals.html#s-1-5">1.5 Polynomials in one variable</a>
+<a class="tunit" href="u03-orders-division.html">03 · 2.1 – 2.2 Monomial orders and division<small>单项式序与多元除法</small></a>
+<a class="tsec" href="u03-orders-division.html#s-2-1"><span class="star">★</span>2.1 Monomial orders</a>
+<a class="tsec" href="u03-orders-division.html#s-2-2"><span class="star">★</span>2.2 A division algorithm in k[x₁,…,xₙ]</a>
+<a class="tunit" href="u04-dickson-hilbert.html">04 · 2.3 – 2.4 Dickson, Hilbert and Gröbner bases<small>Dickson 引理、希尔伯特基定理与 Gröbner 基</small></a>
+<a class="tsec" href="u04-dickson-hilbert.html#s-2-3"><span class="star">★</span>2.3 Monomial ideals and Dickson&#x27;s lemma</a>
+<a class="tsec" href="u04-dickson-hilbert.html#s-2-4"><span class="star">★</span>2.4 Hilbert basis theorem and Gröbner bases</a>
+<a class="tsec" href="u04-dickson-hilbert.html#s-2-4a">2.4.a Topological perspective</a>
+<a class="tunit" href="u05-buchberger.html">05 · 2.5 – 2.6 S-polynomials and Buchberger’s algorithm<small>S-多项式与 Buchberger 算法</small></a>
+<a class="tsec" href="u05-buchberger.html#s-2-5"><span class="star">★</span>2.5 Properties of Gröbner bases: S-polynomials</a>
+<a class="tsec" href="u05-buchberger.html#s-2-6"><span class="star">★</span>2.6 Buchberger’s algorithm</a>
+<a class="tunit" href="u06-elimination-resultants.html">06 · 3.1 – 3.2 Elimination and resultants<small>消元与结式</small></a>
+<a class="tsec" href="u06-elimination-resultants.html#s-3-1"><span class="star">★</span>3.1 Elimination ideals</a>
+<a class="tsec" href="u06-elimination-resultants.html#s-3-2">3.2 Resultants</a>
+<a class="tunit" href="u07-extension.html">07 · 3.3 Extension of solutions and implicitization<small>解的延拓与隐式化</small></a>
+<a class="tsec" href="u07-extension.html#s-3-3"><span class="star">★</span>3.3 Projection and extension of solutions</a>
+<a class="tunit" href="u08-weak-nullstellensatz.html">08 · 4.1 – 4.2 The weak Nullstellensatz<small>弱零点定理</small></a>
+<a class="tsec" href="u08-weak-nullstellensatz.html#s-4-1">4.1 A variant of the S-pair criterion</a>
+<a class="tsec" href="u08-weak-nullstellensatz.html#s-4-2"><span class="star">★</span>4.2 The weak Nullstellensatz</a>
+<a class="tunit" href="u09-strong-nullstellensatz.html">09 · 4.3 – 4.4 Strong Nullstellensatz and the dictionary<small>强零点定理与代数–几何词典</small></a>
+<a class="tsec" href="u09-strong-nullstellensatz.html#s-4-3"><span class="star">★</span>4.3 The strong Nullstellensatz</a>
+<a class="tsec" href="u09-strong-nullstellensatz.html#s-4-4"><span class="star">★</span>4.4 Radical ideals ↔ varieties</a>
+<a class="tunit" href="u10-zariski-closure.html">10 · 4.5 – 5 Zariski topology, closure theorem, dictionary<small>Zariski 拓扑、闭包定理与词典</small></a>
+<a class="tsec" href="u10-zariski-closure.html#s-4-5">4.5 The Zariski topology</a>
+<a class="tsec" href="u10-zariski-closure.html#s-4-6"><span class="star">★</span>4.6 The closure theorem</a>
+<a class="tsec" href="u10-zariski-closure.html#s-5">5 The algebra–geometry dictionary</a>
+<a class="tunit" href="u11-review.html">11 · Course logic map: how everything connects<small>全部课程逻辑梳理：知识点整合与关联</small></a>
+<a class="tsec" href="u11-review.html#s-l1"><span class="star">★</span>L1 One question, one storyline</a>
+<a class="tsec" href="u11-review.html#s-l2"><span class="star">★</span>L2 Concept dependency map</a>
+<a class="tsec" href="u11-review.html#s-l3">L3 The algebra–geometry dictionary</a>
+<a class="tsec" href="u11-review.html#s-l4">L4 One variable vs. several variables</a>
+<a class="tsec" href="u11-review.html#s-l5">L5 The theorem chain: what proves what</a>
+<a class="tsec" href="u11-review.html#s-l6">L6 Recurring ideas and threads</a>
+<a class="tsec" href="u11-review.html#s-l7">L7 Typical tasks and which tool solves them</a>
+<a class="tunit" href="u12-cryptography.html">12 · Cryptography: algebra at work<small>密码学：代数的实际应用</small></a>
+<a class="tsec" href="#s-c1"><span class="star">★</span>C1 Modular arithmetic toolbox</a>
+<a class="tsec" href="#s-c2">C2 Private-key ciphers</a>
+<a class="tsec" href="#s-c3"><span class="star">★</span>C3 RSA public-key cryptography</a>
+<a class="tsec" href="#s-c4">C4 Diffie–Hellman and finite fields</a>
+<a class="tsec" href="#s-c5">C5 Primality testing and factoring</a>
+<a class="tsec" href="#s-c6">C6 Where the course meets cryptography</a>
+<!--u13u14--><a class="tunit" href="u13-notes-completed.html">13 · Lecture notes completed: exercises, proofs, TODOs<small>老师笔记补全：习题、证明、TODO</small></a>
+<a class="tsec" href="u13-notes-completed.html#s-n1">N1 · 0 – 1.2 Entry exercises and varieties</a>
+<a class="tsec" href="u13-notes-completed.html#s-n13">N2 · 1.3 Parametrization and implicitization</a>
+<a class="tsec" href="u13-notes-completed.html#s-n14"><span class="star">★</span>N3 · 1.4 Ideals</a>
+<a class="tsec" href="u13-notes-completed.html#s-n15">N4 · 1.5 Polynomials in one variable</a>
+<a class="tsec" href="u13-notes-completed.html#s-n21">N5 · 2.1 – 2.2 Monomial orders and division</a>
+<a class="tsec" href="u13-notes-completed.html#s-n23"><span class="star">★</span>N6 · 2.3 – 2.4.a Dickson, Hilbert, topology</a>
+<a class="tsec" href="u13-notes-completed.html#s-n25"><span class="star">★</span>N7 · 2.5 S-polynomials</a>
+<a class="tsec" href="u13-notes-completed.html#s-n26"><span class="star">★</span>N8 · 2.6 Buchberger&#x27;s algorithm</a>
+<a class="tunit" href="u14-code-lab.html">14 · Code lab: every SageMath snippet explained<small>代码实验室：每段 SageMath 代码逐行讲解</small></a>
+<a class="tsec" href="u14-code-lab.html#s-c0">K0 · How to run SageMath</a>
+<a class="tsec" href="u14-code-lab.html#s-c1">K1 · Polynomials as dictionaries</a>
+<a class="tsec" href="u14-code-lab.html#s-c2"><span class="star">★</span>K2 · Extended Euclidean algorithm</a>
+<a class="tsec" href="u14-code-lab.html#s-c3">K3 · Section 1.5 algorithms in SageMath</a>
+<a class="tsec" href="u14-code-lab.html#s-c4"><span class="star">★</span>K4 · Multivariate division</a>
+<a class="tsec" href="u14-code-lab.html#s-c5"><span class="star">★</span>K5 · Elimination: parametric → implicit</a>
+<a class="tsec" href="u14-code-lab.html#s-c6"><span class="star">★</span>K6 · Buchberger&#x27;s algorithm</a>
+<a class="tsec" href="u14-code-lab.html#s-c7"><span class="star">★</span>K7 · Solving a system with lex</a>
+<a class="tsec" href="u14-code-lab.html#s-c8">K8 · Example 2.5.2a in SageMath</a>
+<!--/u13u14--><div class="tglob"><a class="tunit" href="glossary.html">📖 Glossary 术语表</a><a class="tunit" href="symbols.html">🔣 Symbols 符号表</a></div></nav><main id="main"><div class="hero"><div class="chap">Lectures 30 Nov &amp; 1 Dec 2026 · transcript 录音稿</div><h1>Lecture transcript: Buchberger's algorithm, minimal and reduced Gröbner bases</h1><div class="h1zh">11 月 30 日 / 12 月 1 日课堂录音整理稿：Buchberger 算法、极小与约化 Gröbner 基</div><p class="en">Cleaned-up recording (your version). The organised notes with proofs, pictures, examples and translations are in <a href="u05-buchberger.html#s-2-6">unit 05, section 2.6</a>; the continuation (end of 2.6.8 – 3.1.4) is in the <a href="lecture-2026-12-07.html">7 Dec transcript</a>.</p><div class="zh">整理后的课堂录音。带证明、图、例子和中文的整理版笔记见 05 单元 2.6 节；后续内容（2.6.8 结尾 – 3.1.4）见 12 月 7 日录音稿。</div></div><div class="idea"><b>Sections 目录</b><ul><li><a href="#s-t1">Part 1: Monday 30 November</a></li><li><a href="#s-t6">Part 2: Tuesday 1 December</a></li></ul></div><p class="en">Cleaned English transcript of the lecture excerpts pasted into the project chat on 30 Nov and 1 Dec 2026. Speech-recognition errors have been corrected (for example "Gromner / Grosvenor / grammar / kernel basis" → Gröbner basis, "Bloomberg / Borg-Berger / Hamburger" → Buchberger, "living / linear terms" → leading terms, "Hilbert-Davis" → Hilbert basis theorem). Filler words have been trimmed, and student questions are marked as <b>Student:</b>. Gaps where the recording was not pasted are marked with <i>[…]</i>.</p>
+<h2 id="s-t1">Part 1: Monday 30 November</h2>
+<h3 id="s-t2">End of the S-pair criterion proof</h3>
+<p class="en">The proof was a bit technical, with a lot of sums, but in essence it is an optimization proof. You take a polynomial in the ideal and look for its representation in terms of the generators of the ideal where every term has a multidegree as low as possible. It then turns out that if the criterion is satisfied, you can go even lower. This will be the basis for the algorithm.</p>
+<h3 id="s-t3">2.6 Buchberger's algorithm</h3>
+<p class="en">Karina is producing some wonderful notes in print, so let me also produce something nice and use colors. I'm in school-teacher mode now: section captions in yellow. So, section 2.6, Buchberger's algorithm.</p>
+<p class="en">Buchberger is no longer doing mathematics; he is more of a management person now. But in the 1960s he devised the theory of Gröbner bases, building on the work of his advisor, Gröbner, who I think initially studied philosophy or something other than mathematics and later switched to mathematics.</p>
+<p class="en"><b>Theorem 2.61.</b> There is an algorithm that constructs a Gröbner basis of the ideal generated by f₁, …, fₛ. That is, we are given an ideal by generators f₁, …, fₛ, but not by a Gröbner basis.</p>
+<p class="en">This criterion is called the S-pair criterion. If you look at it, what would you imagine an algorithm doing? You have an ideal generated by some polynomials. The S-pair criterion tells you when they form a Gröbner basis, but it may be that they don't. If not, what would you do?</p>
+<p class="en"><b>Student:</b> Add the remainder.</p>
+<p class="en">Yes, essentially add the remainder. So the set of generators grows, and then you need to make sure that at some point it saturates. That's the whole idea. It is quite straightforward from the S-pair criterion: expand the list of generators with all non-zero remainders, iteratively, and terminate as soon as all remainders are zero.</p>
+<p class="en">I could have stopped there, but let's write down the algorithm as well. First an auxiliary function, the Buchberger update. Since f₁, …, fₛ are the initial generators, let me use other letters, g₁, …, gₘ.</p>
+<p class="en"><b>BuchbergerUpdate(g₁, …, gₘ)</b></p>
+<ul><li>Assumption: g₁, …, gₘ are non-zero polynomials.</li><li>Result: the list of non-zero remainders of all S-pairs.</li></ul>
+<pre class="code">result := empty list
+for all pairs i &lt; j:
+    r := remainder of S(gᵢ, gⱼ) on division by (g₁, …, gₘ)
+    if r ≠ 0: append r to result
+end for
+return result</pre>
+<p class="en">That prepares the update. Now the main algorithm:</p>
+<p class="en"><b>GröbnerBasis(f₁, …, fₛ)</b></p>
+<ul><li>Assumption: f₁, …, fₛ are non-zero (this is not a real restriction).</li><li>Result: a Gröbner basis of the ideal ⟨f₁, …, fₛ⟩.</li></ul>
+<pre class="code">result := (f₁, …, fₛ)
+new := BuchbergerUpdate(result)
+while new is not empty:
+    extend result by new
+    new := BuchbergerUpdate(result)
+end while
+return result</pre>
+<p class="en"><b>Student:</b> After extending, do the Buchberger update again.</p>
+<p class="en">Exactly, you do that line once more. Very nice, one sees the computer science expert. We produce CS experts here, and I've contributed a tiny bit to that. It is always a pleasure to produce experts and to see that your work makes sense. Not everyone has that privilege; some people hate Mondays.</p>
+<h3 id="s-t4">Correctness and termination</h3>
+<p class="en">When we devise an algorithm there are always two worries. First, does it do the right thing? Second, will it terminate? In a way termination is the primary worry: it might not do the right thing on the first attempt, but you really want it to terminate.</p>
+<p class="en">Here, if the algorithm terminates, it does the right thing. By the S-pair criterion, if GröbnerBasis(f₁, …, fₛ) terminates, it produces a Gröbner basis of I. Why of I? Because in each iteration the ideal generated by the result stays the same. This is the invariant of the algorithm: the result grows, but the ideal it generates does not change. And once we terminate, the S-pair criterion tells us we have a Gröbner basis.</p>
+<p class="en">So it remains to clarify why the algorithm terminates. For this, those who have had coffee have a strategic advantage, because they can do the same thing twice as fast. With Red Bull, three times as fast. And you see, Austria saves us: Buchberger's algorithm, Gröbner bases, Red Bull, all from Austria. Strategically the most important country in the EU. Well, maybe Germany. We are biased.</p>
+<p class="en">Why do you think it terminates? When an algorithm terminates, there is a progress bar somewhere in it. For example, in insertion sort the array is not sorted yet, but each time the sorted range grows by one, so eventually you finish. What object lets us track progress in this algorithm?</p>
+<p class="en"><b>Student:</b> There is technically a finite number of remainders we could add, like n² of them.</p>
+<p class="en">Not quite: remainders contain coefficients and so on, so there are potentially infinitely many of them. But I've been drawing these pictures all the time, so let me draw it again. It is two-dimensional, but it describes pretty well what happens in general. The points are the multidegrees of g₁, …, gₘ. Now you construct some S-polynomial and get a non-zero remainder. Where does it sit? As you saw in examples last time, its leading exponent can land at a new point.</p>
+<p class="en">So what actually grows is the monomial ideal of the leading terms. Each time an update produces a non-zero remainder, a new monomial contributes to the leading-term ideal. This newcomer is the leading multidegree of the remainder.</p>
+<p class="en">To check this, look at the monomial ideal of the leading terms of the result. Writing result = (g₁, …, gₘ), it determines the monomial ideal ⟨LT(g₁), …, LT(gₘ)⟩. By the properties of long division of multivariate polynomials, whenever a non-zero remainder r is computed in line 3 of BuchbergerUpdate, the leading term of r is not in that ideal, because the terms that end up in the remainder are exactly the terms outside it. So the ideal grows.</p>
+<p class="en">If Jₜ is the monomial ideal of leading terms in round t (t a non-negative integer), we obtain a strictly increasing sequence</p>
+<p class="en">J₀ ⊊ J₁ ⊊ J₂ ⊊ ⋯</p>
+<p class="en">So: keep track of the result under construction, and of the monomial ideal of its leading terms. With each iteration that ideal becomes strictly larger. Why can't it grow forever? We had something about this.</p>
+<p class="en"><b>Student:</b> The ascending chain condition.</p>
+<p class="en">Yes. By the ascending chain condition (ACC, 2.47; it's winter, people get ill, so ACC should be familiar to you; I was ill last week myself), a nested sequence of ideals cannot grow indefinitely. So the algorithm will terminate someday. We don't know when. In other courses you usually know when an algorithm terminates. This is a case where you can't predict that well; you only know that it terminates.</p>
+<p class="en"><b>Student:</b> Why is that?</p>
+<p class="en">It depends on the order you choose. With degree lexicographic order you can say a few things about when it terminates. With lexicographic order, which does have its particular applications, it is harder. Let me tell you the story in pictures.</p>
+<p class="en"><b>Lex order.</b> (0,0) &lt; (0,1) &lt; (0,2) &lt; (0,3) &lt; … to infinity, then (1,0) &lt; (1,1) &lt; (1,2) &lt; …, and so on. When you do these divisions you walk backwards in this order. Suppose you start at (4,1). You walk back, maybe jump over some points, and eventually drop to the next column. But when you drop, you might land at (3, 1 000 000). Then you walk down, down, down, and land at (2, 10 000 000), walk down again, then (1, 3 quintillion), then (0, 2¹⁰⁰), and eventually you arrive at 0. You will arrive someday, so the algorithm terminates, but starting from something with 4 in it, the next step might be 3 and something very, very big.</p>
+<p class="en"><b>Deglex order.</b> (0,0) is smallest. Next come (0,1) and (1,0), with (1,0) &gt; (0,1). Then the three points of degree 2: (0,2), (1,1), (2,0). Then the next diagonal, and so on. Here, if you start somewhere, you can actually predict when you reach 0, because there are no jumps up high. You walk along the diagonals and can bound the number of steps. So for deglex calculations you can estimate when you will arrive. The estimate may still be huge when the number of variables is high, but that is not the point.</p>
+<p class="en">I think this is something people don't articulate. In courses like <i>Algorithmen und Programmieren</i> or <i>Algorithmen und Datenstrukturen</i>, the algorithmic courses of the math and CS bachelor's programs, there is a very strong requirement that things work, and the input is combinatorially huge: people sort lists with millions of entries and want to be efficient in that setting. Here, people may have just two variables and are already happy to cope with that. The number of variables is moderate. Also, people know these tasks are hard, so even a single finite algorithm is progress, because you can't do it by hand anyway.</p>
+<p class="en">Is two variables interesting? Sorting a list of two entries is not interesting; you wouldn't build a theory for it. But two variables is very interesting for these problems: elliptic curves in cryptography are defined in two variables, x and y. Even automating one instance is already good. The world is NP-hard anyway.</p>
+<h3 id="s-t5">Example 2.62</h3>
+<p class="en">I have an example for you. At some point I even wanted to parallelize it among you, because it is parallelizable to some extent and involves quite a bit of computation. You asked explicitly for concrete examples, so let's compute one. (That was the end of the proof, by the way.) We use deglex, the order that is more predictable in terms of effort.</p>
+<p class="en">Two small optimizations: 1. Polynomials can be multiplied by non-zero constants without changing any of the ideals in question. We do this to get nice coefficients, for example no denominators. 2. If dropping a polynomial fᵢ changes neither the ideal nor the leading-term ideal, we drop it. Nothing changes, so the algorithm still works.</p>
+<p class="en"><b>Example 2.62.</b> Fix deglex order on ℚ[x, y]. Compute a Gröbner basis of the ideal ⟨f₁, f₂⟩ with</p>
+<ul><li>f₁ = x³ − 2xy</li><li>f₂ = x²y − 2y² + x</li></ul>
+<p class="en">Round 0 in orange, so we can keep track of rounds. On the grid (0 to 3 in each direction), f₁ has leading term x³ and f₂ has leading term x²y. These are our orange monomials, and the monomial ideal they generate covers the region above and to the right of them. That's the start. As we advance, we will see the monomial ideal grow.</p>
+<p class="en">Please try the first iteration yourself. I'll write silently on the board and you can compare. Maybe you're even faster than me, which is easy to achieve, especially with coffee, or Red Bull. Round 1.</p>
+<p class="en"><i>[Gap in the recording. A short fragment from about 12:00 follows.]</i></p>
+<p class="en">… there will be no photo notes added … I can have everything in my script; you'll be able to download it.</p>
+<p class="en"><b>Student (in Chinese, translated):</b> This one is the same as before, it equals 0. So how should we understand this? I actually already did it this way earlier.</p>
+<p class="en">So this exercise is not a waste of time. We like it.</p>
+<h2 id="s-t6">Part 2: Tuesday 1 December</h2>
+<h3 id="s-t7">Example 2.62, continued</h3>
+<p class="en"><i>[Recording starts mid-sentence.]</i></p>
+<p class="en">… so with the addition of the third polynomial, that exponent is now in the monomial ideal. That's the progress: the leading-term ideal grows. That was the first round.</p>
+<p class="en">In the second round we have three polynomials. We computed the three S-polynomials S(f₁,f₂), S(f₁,f₃), S(f₂,f₃) and took their remainders on division by (f₁, f₂, f₃). By the way, I would normally write a semicolon here, rem(S; f₁, f₂, f₃), because the arguments have different meanings: you divide one polynomial by a list, and the semicolon separates the polynomial from the list. But that's easy to fix.</p>
+<p class="en">Dividing, you find:</p>
+<ul><li>S(f₁, f₂) leaves remainder 0.</li><li>S(f₁, f₃) leaves xy.</li><li>S(f₂, f₃) leaves −2y² + x.</li></ul>
+<p class="en">So we have two new polynomials, f₄ and f₅, with leading exponents (1,1) and (0,2). The monomial ideal has grown again, and we are approaching the end: only three monomials are not covered.</p>
+<p class="en"><b>Student:</b> Does the point (0,0) have a meaning?</p>
+<p class="en">Yes, it is the constant 1. If during the process you reach 1, your ideal is the whole ring, the trivial ideal. Think of solving the system f₁ = 0, f₂ = 0: reaching 1 would mean you can combine the two equations to get 1 = 0, so the system has no solution. But this system is solvable: setting everything to 0 gives a solution. So I know (0,0) will never be in the monomial ideal. From that, at most the remaining two points could be added in later steps. Even that is unlikely: by theory I haven't presented yet, adding them would mean the system has a unique solution, and a high-degree system normally has more than one solution over the complex numbers. So it is quite likely we terminate in the next iteration, and that is what happens. That was round 2; round 3 is the showdown.</p>
+<p class="en">In round 3, some S-polynomials reappear, but now we divide by a longer list.</p>
+<ul><li>S(f₁, f₂) is x² (up to sign). Divided by the five polynomials, the remainder is 0. How do you see this without computing? Looking at the picture helps me. x² cannot be divided by the leading term of f₁ or f₂, but f₃ is exactly x², so it just gets swallowed. The polynomial is itself on the list we divide by.</li><li>S(f₁, f₃) is xy. Again, it is not divisible by LT(f₁), LT(f₂) or LT(f₃), but f₄ is exactly xy, so the remainder is 0.</li><li>S(f₁, f₄) is −2xy², at the point (1,2). Not divisible by the leading terms of f₁, f₂, f₃, but f₄ = xy, and xy² is xy times y, so it divides away completely.</li></ul>
+<p class="en">The example was designed not to be too long. So there are seven more pairs. Should we really do it to the end? David Goggins style: why run 10 miles if you can run 100? How much time do you think it would take?</p>
+<p class="en"><b>Student:</b> S(f₂, f₃) we already did in the previous round, so it's just six.</p>
+<p class="en">We know the S-polynomial, but we don't yet know its remainder for the new list, so it still has to be checked. So: (2,3), (2,4), (2,5), (3,4), (3,5), …</p>
+<p class="en"><i>[Gap in the recording.]</i></p>
+<h3 id="s-t8">Minimal Gröbner bases</h3>
+<p class="en">This is about the theory we discussed, and it has immediate implications for practice, with a smaller number of polynomials. Let me reproduce the picture: f₁ here, f₂ here, f₃ here, f₄ and f₅ here.</p>
+<p class="en"><b>Student:</b> I think f₄ and f₅ need to be one lower.</p>
+<p class="en">Let me see. Yes: f₄ goes down one and f₅ down two. Thanks.</p>
+<p class="en">So, can we have a smaller representation?</p>
+<p class="en"><b>Student (Leo):</b> We can remove f₁ and f₂. f₃, f₄, f₅ already form a Gröbner basis.</p>
+<p class="en">Why? The others are "behind": the leading terms of f₃, f₄, f₅ already generate the initial ideal (the ideal of leading terms) that we computed. During the computation we didn't know this yet, so we could not drop anything on the way, but once we are done, we can. Compare the proof of the Hilbert basis theorem: take the polynomials whose leading terms generate the initial ideal. That is exactly what we did. So we can have a smaller Gröbner basis, which is always good. Let's make this a lemma.</p>
+<p class="en"><b>Lemma 2.65.</b> (We sometimes write Gröbner bases as sets; being a Gröbner basis doesn't depend on the ordering of the list.) Let G be a Gröbner basis of an ideal I. If for some p ∈ G</p>
+<p class="en">⟨LT(G)⟩ = ⟨LT(G ∖ {p})⟩,</p>
+<p class="en">then G ∖ {p} is also a Gröbner basis of I.</p>
+<p class="en"><i>Proof.</i> Not much to prove; this is a direct consequence of the definition of a Gröbner basis. ∎</p>
+<p class="en">This motivates minimal Gröbner bases.</p>
+<p class="en"><b>Definition 2.66.</b> A Gröbner basis G of an ideal I is called <i>minimal</i> if:</p>
+<ul><li>every p ∈ G has leading coefficient 1, and</li><li>LT(p) ∉ ⟨LT(G ∖ {p})⟩ for all p ∈ G.</li></ul>
+<p class="en">Minimal is definitely better than non-minimal. Our aim, though, is to define a unique, best, canonical Gröbner basis, and minimal Gröbner bases are not yet unique. Why?</p>
+<p class="en"><b>Student:</b> If the elements aren't just monomials, we can change everything that isn't the leading term, or add something, and it's still a Gröbner basis.</p>
+<p class="en">Right. Say the ideal is generated by two polynomials and {f₁, f₂} is a Gröbner basis with multideg(f₁) &lt; multideg(f₂). Then we can add a multiple of f₁ to f₂ without changing the multidegree of f₂. ⟨f₁, f₁ + f₂⟩ is the same ideal, and {f₁, f₁ + f₂} is another minimal Gröbner basis, because LT(f₁ + f₂) = LT(f₂). You can do this with Example 2.62 as well.</p>
+<p class="en">So we introduce a condition stronger than minimality.</p>
+<p class="en"><b>Definition 2.67.</b> A Gröbner basis G of an ideal I is called <i>reduced</i> if:</p>
+<ul><li>every p ∈ G has leading coefficient 1 (just for scaling), and</li><li>for every p ∈ G, <b>no term</b> of p lies in ⟨LT(G ∖ {p})⟩.</li></ul>
+<p class="en">Compared with minimality, where only the leading term is restricted, here it is every term.</p>
+<p class="en">In the picture: the other leading terms generate a monomial ideal, a staircase region. The condition says that none of p's terms may lie in that region; they all have to be outside it. That is the picture I have in mind.</p>
+<p class="en">Does it exist? Can you always get a reduced Gröbner basis? A minimal one, certainly: remove the redundant polynomials and scale to leading coefficient 1.</p>
+<p class="en"><b>Student:</b> I don't think so; I think non-reducible ones exist.</p>
+<p class="en">Let's see. Here is a Gröbner basis of three polynomials that is reduced: for each polynomial, none of its terms lies in the initial ideal of the others. Now imagine the same picture, but some polynomial has a non-leading term inside the region of the others. That is not allowed. Can we fix it?</p>
+<p class="en"><b>Student:</b> Remove the terms that lie in the monomial ideal of the others.</p>
+<p class="en">Quite close. The easy idea is to divide that polynomial by the others and take the remainder. Dividing removes exactly those terms. So you just reduce the polynomial. That's the whole idea.</p>
+<p class="en"><b>Theorem.</b> Fix a monomial order. Every non-zero ideal I in the polynomial ring has a unique reduced Gröbner basis.</p>
+<p class="en">This is quite a good result because it associates a canonical object to each ideal (for a fixed order). There are two things to show: existence and uniqueness. If you are chasing an animal that should exist and be unique, first check that it exists; otherwise there is nothing to chase.</p>
+<p class="en"><i>Existence.</i> There is a minimal Gröbner basis, because every Gröbner basis can be made minimal by removing polynomials that are redundant for generating the initial ideal by leading terms. Take an arbitrary minimal Gröbner basis G. For each g ∈ G, let g̃ be the remainder of g on division by G ∖ {g}. Then replace g by g̃: take G, remove g, and add g̃. Now, how are the leading terms of g and g̃ related? …</p>
+<p class="en"><i>[The proof was not finished in this lecture.]</i></p>
+<p class="en">I went over time by nine minutes. Why didn't you dare tell me? I'm too obsessed with algebra, and apparently so are you, since you didn't tell me. Sorry for cutting into your lunch break. The lectures will be online, so maybe going over isn't so bad.</p>
+<p class="en">So next we finish reduced Gröbner bases. As an appetizer: in linear algebra you have reduced row echelon form, and in this setting you have reduced Gröbner bases. It turns out that the reduced echelon form is the reduced Gröbner basis in the linear case. What we are doing is extending Gaussian elimination from linear algebra to the nonlinear setting. What we have defined is the analogue of what Gaussian elimination produces, but nonlinear and much more powerful. Once we know there is a canonical Gröbner basis for each ideal, we continue with elimination theory. The next chapter is about elimination. Thank you.</p><nav class="pager"><a class="prev" href="u05-buchberger.html#b-2-6-1"><small>← Notes 笔记</small>05 · 2.6 Buchberger's algorithm</a><a class="next" href="lecture-2026-12-07.html"><small>Next lecture 下一讲 →</small>7 Dec: 2.6.8 – 3.1.4</a></nav></main></div><div class="rail" aria-label="Section navigation"><a id="railPrev" href="#" title="Previous section 上一节">▲<small></small></a><span class="cur" id="railCur"></span><button id="railToc" title="Contents 目录" aria-label="Contents">☰<small>目录</small></button><a id="railNext" href="#" title="Next section 下一节">▼<small></small></a><a href="#" title="Top 顶部" aria-label="Back to top">⤒<small>顶部</small></a></div><script>window.ALG={"sections": [{"u": "u00-overview.html", "id": "s-map", "n": "★", "t": "★ The big picture · 课程主线"}, {"u": "u00-overview.html", "id": "s-0", "n": "0", "t": "0 The very basics: groups, rings, fields · 群、环、域"}, {"u": "u01-varieties.html", "id": "s-1-1", "n": "1.1", "t": "1.1 Polynomials and the affine space · 多项式与仿射空间"}, {"u": "u01-varieties.html", "id": "s-1-2", "n": "1.2", "t": "1.2 Affine varieties · 仿射簇"}, {"u": "u01-varieties.html", "id": "s-1-3", "n": "1.3", "t": "1.3 Parametrization and implicitization · 参数化与隐式化"}, {"u": "u02-ideals.html", "id": "s-1-4", "n": "1.4", "t": "1.4 Ideals · 理想"}, {"u": "u02-ideals.html", "id": "s-1-5", "n": "1.5", "t": "1.5 Polynomials in one variable · 一元多项式"}, {"u": "u03-orders-division.html", "id": "s-2-1", "n": "2.1", "t": "2.1 Monomial orders · 单项式序"}, {"u": "u03-orders-division.html", "id": "s-2-2", "n": "2.2", "t": "2.2 A division algorithm in k[x₁,…,xₙ] · 多元带余除法"}, {"u": "u04-dickson-hilbert.html", "id": "s-2-3", "n": "2.3", "t": "2.3 Monomial ideals and Dickson's lemma · 单项式理想与 Dickson 引理"}, {"u": "u04-dickson-hilbert.html", "id": "s-2-4", "n": "2.4", "t": "2.4 Hilbert basis theorem and Gröbner bases · 希尔伯特基定理与 Gröbner 基"}, {"u": "u04-dickson-hilbert.html", "id": "s-2-4a", "n": "2.4.a", "t": "2.4.a Topological perspective · 拓扑视角"}, {"u": "u05-buchberger.html", "id": "s-2-5", "n": "2.5", "t": "2.5 Properties of Gröbner bases: S-polynomials · Gröbner 基的性质：S-多项式"}, {"u": "u05-buchberger.html", "id": "s-2-6", "n": "2.6", "t": "2.6 Buchberger’s algorithm · Buchberger 算法"}, {"u": "u06-elimination-resultants.html", "id": "s-3-1", "n": "3.1", "t": "3.1 Elimination ideals · 消元理想"}, {"u": "u06-elimination-resultants.html", "id": "s-3-2", "n": "3.2", "t": "3.2 Resultants · 结式"}, {"u": "u07-extension.html", "id": "s-3-3", "n": "3.3", "t": "3.3 Projection and extension of solutions · 投影与解的延拓"}, {"u": "u08-weak-nullstellensatz.html", "id": "s-4-1", "n": "4.1", "t": "4.1 A variant of the S-pair criterion · S-对判别法的变体"}, {"u": "u08-weak-nullstellensatz.html", "id": "s-4-2", "n": "4.2", "t": "4.2 The weak Nullstellensatz · 弱零点定理"}, {"u": "u09-strong-nullstellensatz.html", "id": "s-4-3", "n": "4.3", "t": "4.3 The strong Nullstellensatz · 强零点定理"}, {"u": "u09-strong-nullstellensatz.html", "id": "s-4-4", "n": "4.4", "t": "4.4 Radical ideals ↔ varieties · 根理想与簇的一一对应"}, {"u": "u10-zariski-closure.html", "id": "s-4-5", "n": "4.5", "t": "4.5 The Zariski topology · Zariski 拓扑"}, {"u": "u10-zariski-closure.html", "id": "s-4-6", "n": "4.6", "t": "4.6 The closure theorem · 闭包定理"}, {"u": "u10-zariski-closure.html", "id": "s-5", "n": "5", "t": "5 The algebra–geometry dictionary · 代数–几何词典"}, {"u": "u11-review.html", "id": "s-l1", "n": "L1", "t": "L1 One question, one storyline · 一个问题，一条主线"}, {"u": "u11-review.html", "id": "s-l2", "n": "L2", "t": "L2 Concept dependency map · 概念依赖图"}, {"u": "u11-review.html", "id": "s-l3", "n": "L3", "t": "L3 The algebra–geometry dictionary · 代数–几何词典"}, {"u": "u11-review.html", "id": "s-l4", "n": "L4", "t": "L4 One variable vs. several variables · 一元与多元对比"}, {"u": "u11-review.html", "id": "s-l5", "n": "L5", "t": "L5 The theorem chain: what proves what · 定理链：谁证明了谁"}, {"u": "u11-review.html", "id": "s-l6", "n": "L6", "t": "L6 Recurring ideas and threads · 反复出现的思想与线索"}, {"u": "u11-review.html", "id": "s-l7", "n": "L7", "t": "L7 Typical tasks and which tool solves them · 典型问题与对应工具"}, {"u": "u12-cryptography.html", "id": "s-c1", "n": "C1", "t": "C1 Modular arithmetic toolbox · 模运算工具箱"}, {"u": "u12-cryptography.html", "id": "s-c2", "n": "C2", "t": "C2 Private-key ciphers · 私钥密码"}, {"u": "u12-cryptography.html", "id": "s-c3", "n": "C3", "t": "C3 RSA public-key cryptography · RSA 公钥密码"}, {"u": "u12-cryptography.html", "id": "s-c4", "n": "C4", "t": "C4 Diffie–Hellman and finite fields · Diffie–Hellman 密钥交换与有限域"}, {"u": "u12-cryptography.html", "id": "s-c5", "n": "C5", "t": "C5 Primality testing and factoring · 素性检验与因数分解"}, {"u": "u12-cryptography.html", "id": "s-c6", "n": "C6", "t": "C6 Where the course meets cryptography · 本课内容在密码学中的位置"}, {"u": "u13-notes-completed.html", "id": "s-n1", "n": "N1", "t": "N1 · 0 – 1.2 Entry exercises and varieties · 入门练习与仿射簇"}, {"u": "u13-notes-completed.html", "id": "s-n13", "n": "N2", "t": "N2 · 1.3 Parametrization and implicitization · 参数化与隐式化"}, {"u": "u13-notes-completed.html", "id": "s-n14", "n": "N3", "t": "N3 · 1.4 Ideals · 理想"}, {"u": "u13-notes-completed.html", "id": "s-n15", "n": "N4", "t": "N4 · 1.5 Polynomials in one variable · 一元多项式"}, {"u": "u13-notes-completed.html", "id": "s-n21", "n": "N5", "t": "N5 · 2.1 – 2.2 Monomial orders and division · 单项式序与多元除法"}, {"u": "u13-notes-completed.html", "id": "s-n23", "n": "N6", "t": "N6 · 2.3 – 2.4.a Dickson, Hilbert, topology · Dickson、希尔伯特、拓扑"}, {"u": "u13-notes-completed.html", "id": "s-n25", "n": "N7", "t": "N7 · 2.5 S-polynomials · S-多项式"}, {"u": "u13-notes-completed.html", "id": "s-n26", "n": "N8", "t": "N8 · 2.6 Buchberger's algorithm · Buchberger 算法"}, {"u": "u14-code-lab.html", "id": "s-c0", "n": "K0", "t": "K0 · How to run SageMath · 怎样运行 SageMath"}, {"u": "u14-code-lab.html", "id": "s-c1", "n": "K1", "t": "K1 · Polynomials as dictionaries · 多项式就是字典"}, {"u": "u14-code-lab.html", "id": "s-c2", "n": "K2", "t": "K2 · Extended Euclidean algorithm · 扩展欧几里得算法"}, {"u": "u14-code-lab.html", "id": "s-c3", "n": "K3", "t": "K3 · Section 1.5 algorithms in SageMath · 1.5 节算法的 Sage 代码"}, {"u": "u14-code-lab.html", "id": "s-c4", "n": "K4", "t": "K4 · Multivariate division · 多元带余除法"}, {"u": "u14-code-lab.html", "id": "s-c5", "n": "K5", "t": "K5 · Elimination: parametric → implicit · 消元：参数 → 隐式"}, {"u": "u14-code-lab.html", "id": "s-c6", "n": "K6", "t": "K6 · Buchberger's algorithm · Buchberger 算法"}, {"u": "u14-code-lab.html", "id": "s-c7", "n": "K7", "t": "K7 · Solving a system with lex · 用 lex 基解方程组"}, {"u": "u14-code-lab.html", "id": "s-c8", "n": "K8", "t": "K8 · Example 2.5.2a in SageMath · 例 2.5.2a 的 Sage 代码"}], "page": "u12-cryptography.html"};</script><script src="assets/algebra.js?v=20261207"></script></body></html>
