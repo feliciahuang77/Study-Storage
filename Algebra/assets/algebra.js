@@ -1,3 +1,12 @@
+/* load 📝 notes + 🤖 ask-AI add-on (assets/notes.js / notes.css) */
+(function(){
+  var V = '20261208';
+  var me = document.querySelector('script[src*="assets/algebra.js"]');
+  var base = me ? me.getAttribute('src').replace(/algebra\.js.*$/, '') : 'assets/';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'notes.css?v=' + V; document.head.appendChild(l);
+  var s = document.createElement('script'); s.src = base + 'notes.js?v=' + V; s.defer = true; document.head.appendChild(s);
+})();
+
 (function(){
   var store = { get:function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set:function(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
   var root = document.documentElement, body = document.body;

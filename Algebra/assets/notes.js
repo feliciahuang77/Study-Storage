@@ -1,0 +1,301 @@
+/* 📝 Notes + 🤖 Ask AI for the Algebra site.
+   Select any text (formulas too) -> toolbar: 📝 注释 / ChatGPT / Claude / 复制.
+   Notes are kept in this browser (localStorage key "alg-notes"); 📝 in the top bar lists them, with export / import. */
+(function(){
+  if (window.__algNotes) return; window.__algNotes = true;
+  var KEY = 'alg-notes';
+  var main = document.querySelector('main');
+  if (!main) return;
+  var page = (location.pathname.split('/').pop() || 'index.html');
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch(e){ return []; } }
+  function save(a){ try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch(e){ alertBox('保存失败：浏览器不允许本地存储（可能是无痕模式）。'); return false; } }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  // ---------- text helpers ----------
+  // readable text of a fragment: KaTeX -> $TeX$, drop hidden duplicates and our own UI
+  function readable(node){
+    var c = node.cloneNode(true);
+    if (c.querySelectorAll) {
+      c.querySelectorAll('.katex').forEach(function(k){
+        var a = k.querySelector('annotation[encoding="application/x-tex"]');
+        k.replaceWith(document.createTextNode(a ? ' $' + a.textContent.trim() + '$ ' : k.textContent));
+      });
+      c.querySelectorAll('.katex-html,.tts,.ttsbar,.nbadge,.anote-ui').forEach(function(x){ x.remove(); });
+    }
+    return (c.textContent || '').replace(/[ \t ]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+  }
+  function rangeReadable(r){
+    var f = r.cloneContents(), d = document.createElement('div'); d.appendChild(f);
+    // a selection that starts inside a formula has lost the .katex wrapper: use the annotation if we can find it
+    var k = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement).closest('.katex');
+    if (k && k === (r.endContainer.nodeType === 1 ? r.endContainer : r.endContainer.parentElement).closest('.katex')) {
+      var a = k.querySelector('annotation[encoding="application/x-tex"]'); if (a) return '$' + a.textContent.trim() + '$';
+    }
+    return readable(d);
+  }
+  // where are we: box title, else section heading, plus unit title
+  function context(node){
+    var e = node.nodeType === 1 ? node : node.parentElement;
+    var box = e && e.closest('[id^="b-"]');
+    var sec = null, h;
+    if (box) { h = box.querySelector('.bh'); sec = { id: box.id, title: h ? readable(h) : '' }; }
+    if (!sec) {
+      var hs = main.querySelectorAll('h2[id],section[id] > h2, [id^="s-"]'), last = null;
+      hs.forEach(function(x){ if (x.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) last = x; });
+      if (last) { var t = last.id ? last : last.closest('[id]'); sec = { id: t ? t.id : '', title: readable(last.querySelector ? (last.querySelector('h2') || last) : last).split('\n')[0] }; }
+    }
+    var unit = document.title.replace(/^\W+\s*/, '');
+    return { id: sec ? sec.id : '', title: sec ? sec.title.split('\n')[0].slice(0, 120) : '', unit: unit };
+  }
+  // anchor element for storing a note: nearest box/section with id, else main
+  function anchorOf(node){
+    var e = node.nodeType === 1 ? node : node.parentElement;
+    return (e && e.closest('[id^="b-"],[id^="s-"],[id^="g-"],section[id],div[id].gterm')) || main;
+  }
+  // plain text nodes of an element in document order (skip KaTeX MathML copy and our UI)
+  function textNodes(root){
+    var out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function(n){
+      var p = n.parentElement; if (!p) return NodeFilter.FILTER_REJECT;
+      if (p.closest('.katex-mathml,.anote-ui,.nbadge,script,style,.tts,.ttsbar')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) out.push(n);
+    return out;
+  }
+  function flatText(nodes){ var s = '', map = []; nodes.forEach(function(n){ map.push(s.length); s += n.nodeValue; }); return { s: s, map: map }; }
+  function offsetOf(nodes, flat, node, off){
+    var i = nodes.indexOf(node);
+    if (i < 0) { // container node: find first text node inside / after
+      var probe = document.createRange(); probe.setStart(node, off);
+      for (var j = 0; j < nodes.length; j++) { var r2 = document.createRange(); r2.selectNodeContents(nodes[j]); if (probe.compareBoundaryPoints(Range.START_TO_START, r2) <= 0) return flat.map[j]; }
+      return flat.s.length;
+    }
+    return flat.map[i] + off;
+  }
+  function norm(s){ return s.replace(/\s+/g, ' '); }
+
+  // ---------- highlighting ----------
+  function wrap(root, start, end, note){
+    var nodes = textNodes(root), flat = flatText(nodes), marks = [];
+    nodes.forEach(function(n, i){
+      var a = flat.map[i], b = a + n.nodeValue.length;
+      var s = Math.max(start, a), e = Math.min(end, b);
+      if (s >= e || !n.nodeValue.slice(s - a, e - a).trim()) return;
+      var r = document.createRange(); r.setStart(n, s - a); r.setEnd(n, e - a);
+      var m = el('mark', 'anote'); m.dataset.nid = note.id; m.title = note.note || '';
+      try { r.surroundContents(m); marks.push(m); } catch(err){}
+    });
+    if (marks.length) {
+      var last = marks[marks.length - 1];
+      var b = el('button', 'nbadge', '📝'); b.type = 'button'; b.dataset.nid = note.id; b.title = note.note || '注释';
+      b.setAttribute('aria-label', '查看注释');
+      last.after(b);
+      marks.forEach(function(m){ m.addEventListener('click', function(e){ if (!window.getSelection().isCollapsed) return; e.preventDefault(); openNote(note.id); }); });
+      b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openNote(note.id); });
+    }
+    return marks.length > 0;
+  }
+  function locate(note){
+    var root = (note.anchor && document.getElementById(note.anchor)) || main;
+    var nodes = textNodes(root), flat = flatText(nodes);
+    var hay = flat.s, q = note.quote;
+    var cands = [], i = -1;
+    while ((i = hay.indexOf(q, i + 1)) >= 0) cands.push(i);
+    if (!cands.length) return null;
+    // choose the candidate whose surroundings match best
+    var best = cands[0], bestScore = -1;
+    cands.forEach(function(c){
+      var sc = 0, pre = hay.slice(Math.max(0, c - 40), c), suf = hay.slice(c + q.length, c + q.length + 40);
+      if (note.pre && pre.endsWith(note.pre.slice(-20))) sc += 2;
+      if (note.suf && suf.startsWith(note.suf.slice(0, 20))) sc += 2;
+      if (Math.abs(c - (note.at || 0)) < 5) sc += 1;
+      if (sc > bestScore) { bestScore = sc; best = c; }
+    });
+    return { root: root, start: best, end: best + q.length };
+  }
+  function clearMarks(){
+    document.querySelectorAll('.nbadge').forEach(function(b){ b.remove(); });
+    document.querySelectorAll('mark.anote').forEach(function(m){ var p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); });
+  }
+  function paint(){
+    clearMarks();
+    load().filter(function(n){ return n.page === page; }).forEach(function(n){ var L = locate(n); if (L) wrap(L.root, L.start, L.end, n); n._lost = !L; });
+    updateCount();
+  }
+
+  // ---------- AI links ----------
+  function prompt(text, ctx, mine){
+    var where = [ctx.unit, ctx.title].filter(Boolean).join(' · ');
+    return '我在学一门英文授课的代数课（多项式、理想、Gröbner 基、仿射簇、零点定理，教材风格类似 Cox–Little–O\'Shea）。' +
+      (where ? '\n下面这段来自我的学习笔记「' + where + '」：' : '\n下面是我笔记里的一段：') +
+      '\n\n"""\n' + text.slice(0, 1800) + '\n"""\n\n' +
+      (mine ? '我的问题 / 注释：' + mine + '\n\n' : '') +
+      '请用中英双语解释：它是什么意思、为什么重要、给一个具体的小例子，并说明它在课程主线里起什么作用。公式请用 LaTeX。';
+  }
+  function aiUrl(which, text){
+    var q = encodeURIComponent(text);
+    return which === 'claude' ? 'https://claude.ai/new?q=' + q : 'https://chatgpt.com/?q=' + q;
+  }
+  function openAI(which, text, ctx, mine){ window.open(aiUrl(which, prompt(text, ctx, mine)), '_blank', 'noopener'); }
+
+  // ---------- selection toolbar ----------
+  var bar = el('div', 'anote-ui nbar', '');
+  bar.setAttribute('role', 'toolbar');
+  bar.innerHTML = '<button type="button" data-a="note">📝 注释</button><button type="button" data-a="chatgpt">ChatGPT</button><button type="button" data-a="claude">Claude</button><button type="button" data-a="copy">复制</button>';
+  bar.hidden = true; document.body.appendChild(bar);
+  var cur = null; // {range, text, ctx}
+  function selInfo(){
+    var s = window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return null;
+    var r = s.getRangeAt(0);
+    if (!main.contains(r.commonAncestorContainer)) return null;
+    if ((r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement).closest('.anote-ui,input,textarea')) return null;
+    var text = rangeReadable(r); if (!text || text.length < 1) return null;
+    return { range: r.cloneRange(), text: text, ctx: context(r.startContainer) };
+  }
+  var showTimer = null;
+  function placeBar(){
+    clearTimeout(showTimer);
+    showTimer = setTimeout(function(){
+      cur = selInfo();
+      if (!cur) { bar.hidden = true; return; }
+      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      var rects = Array.prototype.filter.call(cur.range.getClientRects(), function(r){ return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < vh; });
+      var rc = rects.length ? rects[rects.length - 1] : cur.range.getBoundingClientRect();
+      bar.hidden = false;
+      var bw = bar.offsetWidth, bh = bar.offsetHeight;
+      // below the selection (iOS shows its own menu above it), always kept on screen
+      var top = rc.bottom + 10; if (top + bh > vh - 8) top = rc.top - bh - 10;
+      top = Math.min(Math.max(top, 60), vh - bh - 8);
+      var left = Math.min(Math.max(8, rc.left + rc.width / 2 - bw / 2), vw - bw - 8);
+      bar.style.top = top + 'px'; bar.style.left = left + 'px';
+    }, 180);
+  }
+  document.addEventListener('selectionchange', placeBar);
+  window.addEventListener('scroll', function(){ if (!bar.hidden) placeBar(); }, { passive: true });
+  bar.addEventListener('mousedown', function(e){ e.preventDefault(); }); // keep the selection on desktop
+  bar.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b || !cur) return;
+    var a = b.dataset.a, info = cur;
+    if (a === 'chatgpt' || a === 'claude') openAI(a, info.text, info.ctx);
+    else if (a === 'copy') { copy(info.text); flash(b, '已复制'); return; }
+    else if (a === 'note') { bar.hidden = true; newNote(info); }
+  });
+  function copy(t){ if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){}); }
+  function flash(b, t){ var o = b.textContent; b.textContent = t; setTimeout(function(){ b.textContent = o; }, 900); }
+
+  // ---------- note editor ----------
+  var modal = el('div', 'anote-ui nmodal', '');
+  modal.hidden = true; document.body.appendChild(modal);
+  function closeModal(){ modal.hidden = true; modal.innerHTML = ''; document.body.classList.remove('nmodal-open'); }
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  function editor(opts){
+    // opts: {title, quote, ctx, text, onSave, onDelete, onAsk}
+    modal.innerHTML = '<div class="nbox" role="dialog" aria-modal="true" aria-label="注释">' +
+      '<div class="nhead"><b>' + esc(opts.title) + '</b><button type="button" class="nx" aria-label="关闭">✕</button></div>' +
+      (opts.ctx && (opts.ctx.title || opts.ctx.unit) ? '<div class="nwhere">' + esc([opts.ctx.unit, opts.ctx.title].filter(Boolean).join(' · ')) + '</div>' : '') +
+      '<blockquote class="nquote">' + esc(opts.quote.length > 400 ? opts.quote.slice(0, 400) + '…' : opts.quote) + '</blockquote>' +
+      '<textarea rows="4" placeholder="写下你的理解、疑问或提醒…"></textarea>' +
+      '<div class="nbtns"><button type="button" class="pri" data-a="save">保存</button>' +
+      '<button type="button" data-a="chatgpt">问 ChatGPT</button><button type="button" data-a="claude">问 Claude</button>' +
+      (opts.onDelete ? '<button type="button" class="del" data-a="del">删除</button>' : '') + '</div>' +
+      '<div class="nhint">问 AI 时会把这段内容、所在章节和你写的注释一起带过去。</div></div>';
+    var ta = modal.querySelector('textarea'); ta.value = opts.text || '';
+    modal.hidden = false; document.body.classList.add('nmodal-open');
+    setTimeout(function(){ ta.focus(); }, 50);
+    modal.querySelector('.nx').onclick = closeModal;
+    modal.querySelector('.nbtns').onclick = function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      var a = b.dataset.a;
+      if (a === 'save') { opts.onSave(ta.value.trim()); closeModal(); }
+      else if (a === 'del') { opts.onDelete(); closeModal(); }
+      else { openAI(a, opts.quote, opts.ctx || {}, ta.value.trim()); }
+    };
+  }
+  function newNote(info){
+    var anchor = anchorOf(info.range.startContainer);
+    var nodes = textNodes(anchor), flat = flatText(nodes);
+    var s = offsetOf(nodes, flat, info.range.startContainer, info.range.startOffset);
+    var e = offsetOf(nodes, flat, info.range.endContainer, info.range.endOffset);
+    var quote = flat.s.slice(s, e);
+    if (!quote.trim()) return;
+    var note = { id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), page: page, anchor: anchor.id || '',
+      quote: quote, pre: flat.s.slice(Math.max(0, s - 30), s), suf: flat.s.slice(e, e + 30), at: s,
+      text: info.text, ctx: info.ctx, note: '', time: Date.now() };
+    editor({ title: '📝 新注释', quote: info.text, ctx: info.ctx, text: '', onSave: function(t){
+      note.note = t; var all = load(); all.push(note); if (save(all)) { window.getSelection().removeAllRanges(); paint(); }
+    } });
+  }
+  function openNote(id){
+    var all = load(), n = all.find(function(x){ return x.id === id; }); if (!n) return;
+    editor({ title: '📝 注释', quote: n.text || n.quote, ctx: n.ctx, text: n.note, onSave: function(t){
+      var a = load(), x = a.find(function(y){ return y.id === id; }); if (x) { x.note = t; x.edited = Date.now(); save(a); paint(); }
+    }, onDelete: function(){ save(load().filter(function(y){ return y.id !== id; })); paint(); } });
+  }
+  function alertBox(msg){ var t = el('div', 'anote-ui ntoast', esc(msg)); document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 3500); }
+
+  // ---------- "my notes" panel ----------
+  var topin = document.querySelector('header.top .topin');
+  var nbtn = el('button', 'btn anote-ui', '📝<span class="ncount"></span>'); nbtn.type = 'button'; nbtn.id = 'notesBtn'; nbtn.setAttribute('aria-label', '我的注释 My notes');
+  var theme = document.getElementById('themeBtn');
+  if (topin) { if (theme) topin.insertBefore(nbtn, theme); else topin.appendChild(nbtn); }
+  function updateCount(){ var n = load().length; var c = nbtn.querySelector('.ncount'); if (c) c.textContent = n ? ' ' + n : ''; }
+  var panel = el('div', 'anote-ui npanel', ''); panel.hidden = true; document.body.appendChild(panel);
+  function renderPanel(){
+    var all = load().slice().sort(function(a, b){ return (a.page > b.page) - (a.page < b.page) || a.time - b.time; });
+    var h = '<div class="nhead"><b>📝 我的注释 My notes</b><button type="button" class="nx" aria-label="关闭">✕</button></div>' +
+      '<div class="ntools"><button type="button" data-a="export">导出 Export</button><label class="nimp">导入 Import<input type="file" accept="application/json,.json" hidden></label></div>' +
+      '<div class="nhint">选中笔记里的任意文字即可加注释或问 AI。注释只保存在这台设备的这个浏览器里；换设备请用导出 / 导入。</div>';
+    if (!all.length) h += '<p class="nempty">还没有注释。</p>';
+    var lastPage = null;
+    all.forEach(function(n){
+      if (n.page !== lastPage) { h += '<h4>' + esc((n.ctx && n.ctx.unit) || n.page) + '</h4>'; lastPage = n.page; }
+      h += '<a class="nitem" href="' + esc(n.page) + '#note-' + esc(n.id) + '"><span class="nq">' + esc((n.text || n.quote).slice(0, 120)) + '</span>' +
+        (n.note ? '<span class="nn">' + esc(n.note.slice(0, 200)) + '</span>' : '') +
+        '<small>' + esc((n.ctx && n.ctx.title) || '') + (n.page === page && n._lost ? ' · ⚠️ 原文已改动，找不到位置' : '') + '</small></a>';
+    });
+    panel.innerHTML = '<div class="nbox">' + h + '</div>';
+    panel.querySelector('.nx').onclick = function(){ panel.hidden = true; };
+    panel.querySelector('[data-a="export"]').onclick = exportNotes;
+    panel.querySelector('input[type=file]').onchange = function(e){ importNotes(e.target.files[0]); };
+    panel.querySelectorAll('.nitem').forEach(function(a){ a.addEventListener('click', function(){ panel.hidden = true; }); });
+  }
+  nbtn.onclick = function(){ if (panel.hidden) { var all = load(); all.forEach(function(n){ if (n.page === page) { var L = locate(n); n._lost = !L; } }); renderPanel(); panel.hidden = false; } else panel.hidden = true; };
+  panel.addEventListener('click', function(e){ if (e.target === panel) panel.hidden = true; });
+  function exportNotes(){
+    var data = JSON.stringify({ app: 'algebra-notes', v: 1, exported: new Date().toISOString(), notes: load() }, null, 1);
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    a.download = 'algebra-notes-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function importNotes(file){
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      try {
+        var d = JSON.parse(fr.result), list = Array.isArray(d) ? d : d.notes;
+        if (!Array.isArray(list)) throw 0;
+        var all = load(), ids = {}; all.forEach(function(n){ ids[n.id] = 1; });
+        var added = 0; list.forEach(function(n){ if (n && n.id && n.quote && n.page && !ids[n.id]) { all.push(n); added++; } });
+        save(all); paint(); renderPanel(); alertBox('导入了 ' + added + ' 条注释');
+      } catch(e){ alertBox('这个文件不是注释导出文件'); }
+    };
+    fr.readAsText(file);
+  }
+
+  // jump to a note from the list (page#note-<id>)
+  function jump(){
+    var m = location.hash.match(/^#note-(.+)$/); if (!m) return;
+    var all = document.querySelectorAll('mark.anote[data-nid="' + m[1].replace(/"/g, '') + '"]');
+    var mk = Array.prototype.find.call(all, function(x){ var r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0; }) || all[0];
+    if (mk) {
+      var d = mk.closest('details'); if (d) d.open = true;
+      mk.scrollIntoView({ block: 'center' });
+      document.querySelectorAll('mark.anote[data-nid="' + mk.dataset.nid + '"]').forEach(function(x){ x.classList.add('flash'); setTimeout(function(){ x.classList.remove('flash'); }, 1800); });
+    }
+  }
+  function start(){ paint(); jump(); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  window.addEventListener('hashchange', jump);
+  window.addEventListener('storage', function(e){ if (e.key === KEY) paint(); });
+})();
