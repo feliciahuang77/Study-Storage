@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ICS Review Guide</title>
+<meta name="claude:search" content="A bilingual English and Chinese review guide for an introductory cyber security course, with a sidebar table of contents, coloured exam-tip and pitfall boxes, SVG diagrams and worked examples with proofs. It covers security goals, classical and symmetric ciphers (DES, AES, modes), hash functions, MACs, replay protection, and RSA with its number theory. Ends with a searchable glossary and a tickable pre-exam checklist; a study guide or cheat sheet.">
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -182,7 +183,7 @@ table.mod th.noinv{color:var(--warn-bar)}
 figure{margin:18px 0;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
 figure .scroll{overflow-x:auto}
 figure svg{display:block;width:100%;height:auto;margin:0 auto}
-figure img{display:block;margin:0 auto;border-radius:6px;background:#fff}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;background:#fff}
 figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.6;font-family:var(--sans)}
 figcaption .zh-inline{color:var(--muted)}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0}
@@ -297,13 +298,18 @@ body.only-zh .en{display:none}
 <a class="t3" href="#ch2-attackmodels"><span class="n">2.10</span>When is a cipher secure? Attack models</a>
 <a class="t3" href="#ch2-stream"><span class="n">2.11</span>Stream ciphers and RC4</a>
 <a class="t3" href="#ch2-prng"><span class="n">2.12</span>Pseudo-random number generators</a>
-<a class="t2" href="#ch3">Integrity and the step to public key</a>
-<a class="t3" href="#ch3-hash"><span class="n">3.1</span>Hash functions: the three properties</a>
-<a class="t3" href="#ch3-hmac"><span class="n">3.2</span>MACs from hash functions: HMAC</a>
-<a class="t3" href="#ch3-cmac"><span class="n">3.3</span>MACs from block ciphers: CBC-MAC and CMAC</a>
-<a class="t3" href="#ch3-replay"><span class="n">3.4</span>Replay attacks</a>
-<a class="t3" href="#ch3-pk"><span class="n">3.5</span>Asymmetric encryption: first ideas</a>
-<a class="t2" href="#ch4">RSA and the number theory behind it</a>
+<a class="t2" href="#ch3">Integrity protection</a>
+<a class="t3" href="#ch3-hash"><span class="n">3.1</span>Hash functions: definition and the three properties</a>
+<a class="t3" href="#ch3-bday"><span class="n">3.2</span>Birthday problems and brute-force cost</a>
+<a class="t3" href="#ch3-md"><span class="n">3.3</span>MD5, SHA-1 and SHA-2: the Merkle–Damgård design</a>
+<a class="t3" href="#ch3-sha3"><span class="n">3.4</span>SHA-3 (Keccak): the sponge construction</a>
+<a class="t3" href="#ch3-mac"><span class="n">3.5</span>MDCs and MACs</a>
+<a class="t3" href="#ch3-hmac"><span class="n">3.6</span>MACs from hash functions: HMAC</a>
+<a class="t3" href="#ch3-cmac"><span class="n">3.7</span>MACs from block ciphers: CBC-MAC and CMAC</a>
+<a class="t3" href="#ch3-replay"><span class="n">3.8</span>Replay attacks</a>
+<a class="t3" href="#ch3-intenc"><span class="n">3.9</span>Integrity is not encryption</a>
+<a class="t2" href="#ch4">Public key, RSA and the number theory behind it</a>
+<a class="t3" href="#ch3-pk"><span class="n">4.0</span>Asymmetric encryption: first ideas</a>
 <a class="t3" href="#ch4-gcd"><span class="n">4.1</span>Euclidean algorithm</a>
 <a class="t3" href="#ch4-ext"><span class="n">4.2</span>Extended Euclid and modular inverses</a>
 <a class="t3" href="#ch4-phi"><span class="n">4.3</span>Euler’s totient φ(n)</a>
@@ -340,13 +346,18 @@ body.only-zh .en{display:none}
 <a class="t3" href="#ch2-attackmodels"><span class="n">2.10</span>When is a cipher secure? Attack models</a>
 <a class="t3" href="#ch2-stream"><span class="n">2.11</span>Stream ciphers and RC4</a>
 <a class="t3" href="#ch2-prng"><span class="n">2.12</span>Pseudo-random number generators</a>
-<a class="t2" href="#ch3">Integrity and the step to public key</a>
-<a class="t3" href="#ch3-hash"><span class="n">3.1</span>Hash functions: the three properties</a>
-<a class="t3" href="#ch3-hmac"><span class="n">3.2</span>MACs from hash functions: HMAC</a>
-<a class="t3" href="#ch3-cmac"><span class="n">3.3</span>MACs from block ciphers: CBC-MAC and CMAC</a>
-<a class="t3" href="#ch3-replay"><span class="n">3.4</span>Replay attacks</a>
-<a class="t3" href="#ch3-pk"><span class="n">3.5</span>Asymmetric encryption: first ideas</a>
-<a class="t2" href="#ch4">RSA and the number theory behind it</a>
+<a class="t2" href="#ch3">Integrity protection</a>
+<a class="t3" href="#ch3-hash"><span class="n">3.1</span>Hash functions: definition and the three properties</a>
+<a class="t3" href="#ch3-bday"><span class="n">3.2</span>Birthday problems and brute-force cost</a>
+<a class="t3" href="#ch3-md"><span class="n">3.3</span>MD5, SHA-1 and SHA-2: the Merkle–Damgård design</a>
+<a class="t3" href="#ch3-sha3"><span class="n">3.4</span>SHA-3 (Keccak): the sponge construction</a>
+<a class="t3" href="#ch3-mac"><span class="n">3.5</span>MDCs and MACs</a>
+<a class="t3" href="#ch3-hmac"><span class="n">3.6</span>MACs from hash functions: HMAC</a>
+<a class="t3" href="#ch3-cmac"><span class="n">3.7</span>MACs from block ciphers: CBC-MAC and CMAC</a>
+<a class="t3" href="#ch3-replay"><span class="n">3.8</span>Replay attacks</a>
+<a class="t3" href="#ch3-intenc"><span class="n">3.9</span>Integrity is not encryption</a>
+<a class="t2" href="#ch4">Public key, RSA and the number theory behind it</a>
+<a class="t3" href="#ch3-pk"><span class="n">4.0</span>Asymmetric encryption: first ideas</a>
 <a class="t3" href="#ch4-gcd"><span class="n">4.1</span>Euclidean algorithm</a>
 <a class="t3" href="#ch4-ext"><span class="n">4.2</span>Extended Euclid and modular inverses</a>
 <a class="t3" href="#ch4-phi"><span class="n">4.3</span>Euler’s totient φ(n)</a>
@@ -363,7 +374,7 @@ body.only-zh .en{display:none}
   <div class="chap">Introduction to Cyber Security · BTU · WiSe 26/27</div>
   <h1>ICS Review Guide</h1>
   <div class="h1zh">ICS 复习指南（中英对照）</div>
-  <p class="sub">Chapter 1 (Introduction), Chapter 2 (Symmetric Encryption) the lectures on MACs, replay protection and the start of asymmetric encryption, and week 7 on the Euclidean algorithm and RSA with full proofs, sorted by topic.<span class="zh-inline">按知识点整理第 1 章、第 2 章、MAC 与重放攻击防护、非对称加密开头，以及第 7 周的欧几里得算法与 RSA（每个数学算法都讲清原理并给出证明）。每个知识点先给英文原意，再配中文讲解；考点、易错点用彩色框标出；相关练习题可以一键跳转到 ICS Exercise Solutions。</span></p>
+  <p class="sub">Chapter 1 (Introduction), Chapter 2 (Symmetric Encryption), Chapter 3 (Integrity Protection: hash functions, MACs, replay) and Chapter 4 so far (public key, the Euclidean algorithm and RSA), with full proofs for the math, sorted by topic.<span class="zh-inline">按知识点整理第 1 章、第 2 章、第 3 章（完整性保护：哈希、MAC、重放）和第 4 章目前讲到的部分（公钥入门、欧几里得算法与 RSA），每个数学结论都讲清原理并给出证明。每个知识点先给英文原意，再配中文讲解；考点、易错点用彩色框标出；相关练习题可以一键跳转到 ICS Exercise Solutions。</span></p>
   <div class="legend">
     <span class="lg lg-defn">Definition 定义</span>
     <span class="lg lg-zh">中文讲解</span>
@@ -379,8 +390,8 @@ body.only-zh .en{display:none}
 <div class="cards">
   <a class="card" href="#ch1"><span class="no">PART I · CHAPTER 1</span><b>Introduction</b><span>引言：安全目标、攻击、服务与机制</span><small>1.1 – 1.6 · Exercise 1</small></a>
   <a class="card" href="#ch2"><span class="no">PART II · CHAPTER 2</span><b>Symmetric Encryption</b><span>对称加密：古典密码 → DES → AES → 工作模式 → 流密码</span><small>2.1 – 2.12 · Exercises 2, 3, 4</small></a>
-  <a class="card" href="#ch3"><span class="no">PART III · LATEST LECTURES</span><b>Integrity &amp; Public Key</b><span>完整性：哈希、HMAC、CMAC、重放；非对称加密入门</span><small>3.1 – 3.5 · Exercise 5</small></a>
-  <a class="card" href="#ch4"><span class="no">PART IV · WEEK 7</span><b>RSA &amp; Number Theory</b><span>欧几里得、逆元、欧拉定理、RSA、快速幂、攻击，全部带证明</span><small>4.1 – 4.9</small></a>
+  <a class="card" href="#ch3"><span class="no">PART III · CHAPTER 3</span><b>Integrity Protection</b><span>哈希、生日攻击、MD5 / SHA、Keccak、MAC、HMAC、CMAC、重放</span><small>3.1 – 3.9 · Exercise 5</small></a>
+  <a class="card" href="#ch4"><span class="no">PART IV · CHAPTER 4</span><b>Public Key &amp; RSA</b><span>公钥入门、欧几里得、逆元、欧拉定理、RSA、快速幂、攻击，全部带证明</span><small>4.0 – 4.9</small></a>
   <a class="card" href="#glossary"><span class="no">REVIEW TOOLS</span><b>Glossary &amp; Checklist</b><span>英中术语表（可搜索）与考前必记清单</span><small>可勾选进度，自动保存在本机</small></a>
 </div>
 
@@ -727,11 +738,23 @@ loop:
 <details class="qa"><summary>7. WLAN 的 IV 只有 24 位，用 RC4 有什么问题？</summary><div>IV 很快重复 → 同一密钥流被重用 → 得到明文异或；加上 FMS 攻击可恢复密钥（WEP）。</div></details>
 <details class="qa"><summary>8. 攻击者能让系统加密自己选的明文，属于哪种攻击模型？</summary><div>Chosen-plaintext（选择明文攻击）。</div></details>
 <!-- ======================= PART III ======================= -->
-<h2 id="ch3"><span class="pt">Part III · Latest lectures</span>Integrity and the step to public key<span class="hzh">完整性保护与非对称加密入门</span></h2>
-<p class="partnote">From the lecture transcript and your lecture notes (slides for this part are not in the project yet) · <a class="exlink note" href="https://claude.ai/artifact/3NrvsVzM3jMtjEPiK92iSv" target="_blank" rel="noopener"><span class="exn">笔记</span><span>课堂笔记：MACs to Modular Arithmetic</span></a></p>
+<h2 id="ch3"><span class="pt">Part III · Chapter 3</span>Integrity protection<span class="hzh">完整性保护：哈希函数与消息认证码</span></h2>
+<p class="partnote">From the Chapter 3 slides (Integrity Protection, WiSe 26/27), the lecture transcript and your lecture notes · <a class="exlink note" href="https://claude.ai/artifact/3NrvsVzM3jMtjEPiK92iSv" target="_blank" rel="noopener"><span class="exn">笔记</span><span>课堂笔记：MACs to Modular Arithmetic</span></a></p>
 <div class="callout key"><span class="ct">★ 老师的考试提示</span>“There is no exam pattern.” You are expected to understand <i>why</i> an attack works, so that you can invent a fix yourself, even for a scenario never shown in the lecture. Don’t memorise recipes.<span class="zh-inline">没有固定题型：理解攻击成立的根本原因，才能自己设计修复，哪怕是课上没讲过的场景。</span></div>
 
-<h3 id="ch3-hash"><span class="num">3.1</span>Hash functions: the three properties <span class="hzh">哈希函数三性质</span></h3>
+<h3 id="ch3-hash"><span class="num">3.1</span>Hash functions: definition and the three properties <span class="hzh">哈希函数：定义与三性质</span></h3>
+<div class="defn"><span class="dt">Definition · hash function</span>A function h with <b>compression</b> (an input x of arbitrary finite bit length is mapped to an output h(x) of fixed bit length n) and <b>ease of computation</b> (h(x) is easy to compute). The output is called <b>hash value, message digest</b> or <b>fingerprint</b>. A <b>collision</b> is a pair x ≠ x′ with h(x) = h(x′).<span class="zh-inline">压缩（任意长 → 定长 n 位）+ 好算。输出叫哈希值 / 消息摘要 / 指纹。</span></div>
+<p class="en">A good hash function produces outputs that are evenly distributed and look random. A <b>cryptographic</b> hash function additionally makes it computationally infeasible to find an x for a given y, or two inputs that map to the same value.</p>
+<div class="defn"><span class="dt">Theorem 3.1 · every hash function has collisions</span>h cannot be injective. More precisely, by the <b>pigeonhole principle</b>: if N·k + 1 inputs are mapped to N digests, some digest has more than k preimages.</div>
+<div class="proof"><span class="ph">Proof · 鸽笼原理</span>
+<p>If every one of the N digests had at most k preimages, at most N·k inputs could be mapped, but there are N·k + 1. Contradiction. For a hash function the input set (all bit strings) is infinite and the output set has only 2ⁿ elements, so collisions must exist; security can only mean that they are <b>hard to find</b>. <span class="qed">∎</span></p></div>
+<div class="callout example"><span class="ct">✎ 讲义例子 · 6 位 → 4 位</span>64 messages, 16 digests: on average 64 / 16 = 4 messages per digest, so at least one digest has <b>at least 4</b> preimages (if all had ≤ 3, only 48 messages would fit).<span class="zh-inline">鸽笼原理给出“碰撞至少有多少”的感觉：输入越长，每个摘要背后的原像越多。</span></div>
+<div class="tablewrap"><table>
+<tr><th>Type</th><th>Input</th><th>Used for</th></tr>
+<tr><td class="nw"><b>Unkeyed</b><span class="zh-inline">无密钥</span></td><td>message only</td><td><b>MDC</b> (modification detection code): one-way hash (OWHF) or collision-resistant hash (CRHF); other applications</td></tr>
+<tr><td class="nw"><b>Keyed</b><span class="zh-inline">带密钥</span></td><td>message + secret key</td><td><b>MAC</b> (message authentication code, 3.5 – 3.7); other applications</td></tr>
+</table></div>
+<p class="en">The three security properties of an (unkeyed) cryptographic hash function:</p>
 <div class="tablewrap"><table>
 <tr><th>Property</th><th>Meaning</th><th>Generic attack (n-bit hash)</th></tr>
 <tr><td class="nw"><b>Preimage resistance</b><span class="zh-inline">原像抗性（单向性）</span></td><td>given h, hard to find m with H(m) = h</td><td><mark>≈ 2ⁿ</mark></td></tr>
@@ -739,27 +762,143 @@ loop:
 <tr><td class="nw"><b>Collision resistance</b><span class="zh-inline">抗碰撞性</span></td><td>hard to find <i>any</i> pair m ≠ m′ with H(m) = H(m′)</td><td><mark>≈ 2ⁿᐟ²</mark> (birthday)</td></tr>
 </table></div>
 <div class="zh"><span class="tag">讲解</span>抗碰撞要求最高、也最难做到：攻击者可以自由挑两条消息，生日悖论让成本降到 2ⁿᐟ²。所以 SHA-3 的输出长度（224/256/384/512）是对应安全级别的两倍。<b>CR ⇒ 2PR</b>：能找第二原像就一定能造出碰撞，反过来不一定。</div>
-<p class="en">Keccak (the sponge behind SHA-3) can also serve as a pseudo-random number generator. A TLS cipher suite names all the pieces together: cipher + key length + mode (CTR/CBC) + hash (SHA-2/3) for the HMAC.<span class="zh-inline">TLS 套件名里能看到：算法、密钥长度、工作模式、哈希函数（用于 HMAC）。</span></p>
+<div class="defn"><span class="dt">Theorem 3.2 · CR ⇒ 2PR</span>A collision-resistant hash function is also second-preimage resistant.</div>
+<div class="proof"><span class="ph">Proof · 反证（逆否）</span>
+<p>Suppose an algorithm A finds second preimages: given x it outputs x′ ≠ x with h(x′) = h(x). Then pick any x, run A, and output the pair (x, x′). That is a collision, found as fast as A runs. So “2PR broken ⇒ CR broken”, i.e. CR ⇒ 2PR. <span class="qed">∎</span></p>
+<span class="zh-inline">反方向不成立：找碰撞时攻击者可以自由挑两条消息，比“给定 x 找 x′”容易得多（2ⁿᐟ² 对 2ⁿ，见 3.2）。</span></div>
+<p class="en"><b>Random oracle model.</b> The mathematical model of an ideal hash function: for a new message the oracle picks a digest uniformly at random, independently of all earlier ones, records it and returns it; for a message it has seen before it returns the recorded digest. Such an ideal function is as preimage, second-preimage and collision resistant as possible, so it tells us the <b>best security a hash function can have at most</b>: exactly the brute-force costs computed in 3.2.<span class="zh-inline">随机预言机 = 理想哈希：新消息给一个完全随机的新摘要，旧消息给记录下的摘要。它给出“最多能有多安全”的上限。</span></p>
+<div class="tablewrap"><table>
+<tr><th>Term on the slides</th><th>Means</th></tr>
+<tr><td class="nw">One-way (OW) hash function</td><td>preimage resistant<span class="zh-inline">单向 = 原像抗性</span></td></tr>
+<tr><td class="nw">Cryptographic / secure hash function</td><td>preimage + second-preimage + collision resistant</td></tr>
+<tr><td class="nw">Weak collision resistance, TCR</td><td>= second-preimage resistance (target collision resistance)<span class="zh-inline">弱抗碰撞 = 第二原像抗性</span></td></tr>
+<tr><td class="nw">Strong collision resistance</td><td>= collision resistance<span class="zh-inline">强抗碰撞 = 抗碰撞性</span></td></tr>
+</table></div>
 <div class="links"><a class="exlink" href="../ICS-Exercise-Solutions.html#ex5-zh" target="_blank" rel="noopener"><span class="exn">练习 Ex 5</span><span>Tasks 1–2 Preimage, 2nd preimage, collision</span></a></div>
 
-<h3 id="ch3-hmac"><span class="num">3.2</span>MACs from hash functions: HMAC <span class="hzh">基于哈希的 MAC</span></h3>
+<h3 id="ch3-bday"><span class="num">3.2</span>Birthday problems and brute-force cost <span class="hzh">生日问题与暴力攻击代价</span></h3>
+<p class="en">How resistant can a hash function be at most? Model the digests as N = 2ⁿ equally likely values (random oracle) and count how many hashes an attacker needs for success probability ½. The three classroom versions (N = 365 birthdays):</p>
+<div class="tablewrap"><table>
+<tr><th>Problem</th><th>Question</th><th>k for P = ½</th><th>Hash attack it models</th></tr>
+<tr><td class="nw">1</td><td>some student has a <b>predefined</b> birthday</td><td>k ≈ ln 2 · N = 0.69 N (253 for N = 365)</td><td><b>preimage</b>: hit a given y → <mark>0.69 · 2ⁿ</mark></td></tr>
+<tr><td class="nw">2</td><td>some student shares the birthday of the student the professor picked</td><td>0.69 N + 1 (the picked student does not count)</td><td><b>second preimage</b>: hit h(x), x itself excluded → <mark>0.69 · 2ⁿ + 1</mark></td></tr>
+<tr><td class="nw">3</td><td><b>any two</b> students share a birthday</td><td>k ≈ 1.18 √N (23 for N = 365)</td><td><b>collision</b> → <mark>1.18 · 2ⁿᐟ²</mark></td></tr>
+</table></div>
+<div class="proof"><span class="ph">Proof of problem 1 · 讲义上的证明</span>
+<p>One student misses the fixed day with probability 1 − 1/N. The k birthdays are independent, so <b>no one</b> hits it with probability (1 − 1/N)ᵏ, and</p>
+<div class="formula">P = 1 − (1 − 1/N)ᵏ ≈ 1 − e<sup>−k/N</sup> &nbsp;<span class="c">用 1 − x ≈ e⁻ˣ（x 很小时）</span></div>
+<p>Setting P = ½: e<sup>−k/N</sup> = ½ ⇒ k = N · ln 2 ≈ 0.69 N. For N = 365: k ≈ 253 (exactly: 1 − (364/365)²⁵³ = 0.5005). <span class="qed">∎</span></p></div>
+<div class="proof"><span class="ph">Proof of problem 3 · 课堂补充</span>
+<p>Line the students up. The i-th student (i = 0, …, k − 1) must avoid the i birthdays already taken, probability 1 − i/N. So</p>
+<div class="formula">P(no shared birthday) = ∏<sub>i=1</sub><sup>k−1</sup> (1 − i/N) ≈ ∏ e<sup>−i/N</sup> = e<sup>−(1+2+…+(k−1))/N</sup> = e<sup>−k(k−1)/(2N)</sup></div>
+<p>Setting this to ½: k(k − 1) ≈ k² = 2 ln 2 · N ⇒ <b>k ≈ √(2 ln 2) · √N ≈ 1.18 √N</b>. For N = 365: 1.18 · 19.1 ≈ 22.5, so 23 students. For N = 2ⁿ: 1.18 · 2ⁿᐟ². <span class="qed">∎</span></p>
+<span class="zh-inline">关键：两两配对的数目是 k(k−1)/2 ≈ k²/2，比 k 增长快得多，所以碰撞只要 √N 量级。</span></div>
+<div class="tablewrap"><table>
+<tr><th>k (N = 365)</th><td>10</td><td>23</td><td>30</td><td>50</td><td>70</td></tr>
+<tr><th>P(two share a birthday)</th><td>11.7 %</td><td><mark>50.7 %</mark></td><td>70.6 %</td><td>97.0 %</td><td>99.9 %</td></tr>
+</table></div>
+<div class="callout key"><span class="ct">★ 考点 · 攻击方法和代价</span><b>Preimage / 2nd preimage:</b> pick random x′, hash, compare with the target until it matches: O(2ⁿ). <b>Collision:</b> hash random messages, store every hash in a list, compare each new hash with the list: O(2ⁿᐟ²) hashes (plus memory for the list). So an n-bit hash offers at most n/2 bits of collision security: MD5 (128 bit) → 2⁶⁴, SHA-1 (160 bit) → 2⁸⁰, SHA-256 → 2¹²⁸.<span class="zh-inline">这就是为什么哈希输出长度要取安全级别的两倍。</span></div>
+
+<h3 id="ch3-md"><span class="num">3.3</span>MD5, SHA-1 and SHA-2: the Merkle–Damgård design <span class="hzh">MD5、SHA-1、SHA-2 与 MD 结构</span></h3>
+<div class="tablewrap"><table>
+<tr><th>Hash</th><th>Origin</th><th>Output</th><th>Status</th></tr>
+<tr><td class="nw"><b>MD5</b></td><td>Ron Rivest (the R in RSA), 1991, RFC 1321</td><td>128 bit</td><td>broken; collisions on a notebook</td></tr>
+<tr><td class="nw"><b>SHA-1</b></td><td>NSA: SHA 1993, SHA-1 1995 (FIPS 180)</td><td>160 bit</td><td>not recommended since 2016; practical collision 2017</td></tr>
+<tr><td class="nw"><b>SHA-2</b></td><td>from 2002: SHA-256, SHA-384, SHA-512</td><td>256 – 512 bit</td><td>still fine</td></tr>
+<tr><td class="nw"><b>SHA-3</b></td><td>Keccak, contest 2007, winner 2012, standard 2015</td><td>224 – 512 bit</td><td>new design (3.4)</td></tr>
+</table></div>
+<p class="en">MD5, SHA-1 and SHA-2 all use the <b>Merkle–Damgård</b> construction: pad the message, cut it into fixed-size blocks, and feed them one by one into a <b>compression function</b> f together with the previous chaining value. The last chaining value is the hash.</p>
+<figure><div class="scroll"><svg viewBox="0 0 602 152" role="img" aria-label="Merkle–Damgård construction" style="min-width:520px"><rect x="78" y="8" width="70" height="30" rx="5" class="bx"/><text x="113.0" y="27.5" class="t" text-anchor="middle">M₀</text><rect x="198" y="8" width="70" height="30" rx="5" class="bx"/><text x="233.0" y="27.5" class="t" text-anchor="middle">M₁</text><text x="322" y="28" class="t" text-anchor="middle">…</text><rect x="372" y="8" width="170" height="30" rx="5" class="warnbox"/><text x="457.0" y="27.5" class="ts" text-anchor="middle">Mₙ ‖ 10…0 ‖ len</text><rect x="6" y="76" width="44" height="34" rx="5" class="key"/><text x="28.0" y="97.5" class="ts" text-anchor="middle">IV</text><rect x="88" y="70" width="50" height="46" rx="5" class="fn"/><text x="113.0" y="97.5" class="tb" text-anchor="middle">f</text><rect x="208" y="70" width="50" height="46" rx="5" class="fn"/><text x="233.0" y="97.5" class="tb" text-anchor="middle">f</text><rect x="432" y="70" width="50" height="46" rx="5" class="fn"/><text x="457.0" y="97.5" class="tb" text-anchor="middle">f</text><line x1="113" y1="38" x2="113" y2="68" class="ln" marker-end="url(#ah)"/><line x1="233" y1="38" x2="233" y2="68" class="ln" marker-end="url(#ah)"/><line x1="457" y1="38" x2="457" y2="68" class="ln" marker-end="url(#ah)"/><line x1="50" y1="93" x2="86" y2="93" class="ln" marker-end="url(#ah)"/><line x1="138" y1="93" x2="206" y2="93" class="ln" marker-end="url(#ah)"/><line x1="258" y1="93" x2="300" y2="93" class="ln"/><text x="322" y="97" class="t" text-anchor="middle">…</text><line x1="344" y1="93" x2="430" y2="93" class="ln" marker-end="url(#ah)"/><text x="172" y="86" class="ts" text-anchor="middle">H₁</text><text x="388" y="86" class="ts" text-anchor="middle">Hₙ</text><line x1="482" y1="93" x2="516" y2="93" class="ln" marker-end="url(#ah)"/><rect x="518" y="76" width="76" height="34" rx="5" class="good"/><text x="556.0" y="97.5" class="t" text-anchor="middle">h(M)</text><text x="300" y="142" class="ts" text-anchor="middle">f = compression function 压缩函数 · Hᵢ = chaining value 链接值 · h(M) = last Hᵢ</text></svg></div><figcaption>The padding always contains the message length (“MD strengthening”).<span class="zh-inline">最后一块含原消息长度。哈希值就是最后的内部状态，这正是 3.6 里长度扩展攻击的根源。</span></figcaption></figure>
+<div class="defn"><span class="dt">Theorem 3.3 · Merkle–Damgård (课堂补充)</span>If the compression function f is collision resistant, then the hash function h built from it (with length padding) is collision resistant.</div>
+<div class="proof"><span class="ph">Proof · 从后往前找 f 的碰撞</span>
+<p>Take a collision h(M) = h(M′), M ≠ M′, and compare the two computations from the last block backwards.</p>
+<ol>
+<li><b>Different lengths:</b> the last blocks contain different length fields, so the last calls f(Hₙ, last block) and f(H′ₙ′, last block′) have different inputs but the same output: a collision of f.</li>
+<li><b>Same length:</b> same number of blocks. At the last step the outputs agree. If the inputs (chaining value, block) differ, that is a collision of f. If they are equal, the previous chaining values are equal too, and we repeat one step earlier.</li>
+<li>Since M ≠ M′, some block differs, so the walk must stop at a step with different inputs and equal outputs: a collision of f. <span class="qed">∎</span></li>
+</ol>
+<span class="zh-inline">所以设计者只需造一个抗碰撞的压缩函数。反过来，MD 结构的弱点是：输出就是内部状态，可以“接着算”（长度扩展）。</span></div>
+<h4>MD5 in detail <span class="hzh">MD5 细节</span></h4>
+<ul class="en">
+<li><b>Padding:</b> append a 1-bit and zeros, then the 64-bit length of M, so that the total length is a multiple of 512. Padding is at least 1 bit and at most 512 bits. Each 512-bit block Mᵢ is split into 16 words X[0..15] of 32 bits.</li>
+<li><b>State:</b> four 32-bit words A = 01 23 45 67, B = 89 ab cd ef, C = fe dc ba 98, D = 76 54 32 10 (bytes in little-endian order).</li>
+<li><b>Table:</b> T[i] = integer part of 2³² · |sin(i)|, i = 1 … 64 (e.g. T[1] = 0xd76aa478): “nothing up my sleeve” constants.</li>
+<li><b>Rounds:</b> 4 rounds × 16 steps per block, each step <code>a = b + ((a + F(b,c,d) + X[k] + T[i]) &lt;&lt;&lt; s)</code>, with a different Boolean function per round. After round 4 the result is added word by word (mod 2³²) to the state from before the block (feed-forward). Output: A ‖ B ‖ C ‖ D = 128 bits.</li>
+</ul>
+<div class="tablewrap"><table>
+<tr><th>Round</th><th>Function</th><th>Meaning</th></tr>
+<tr><td>1</td><td class="nw"><code>F(X,Y,Z) = XY ∨ ¬X Z</code></td><td>“if X then Y else Z”</td></tr>
+<tr><td>2</td><td class="nw"><code>G(X,Y,Z) = XZ ∨ Y ¬Z</code></td><td>“if Z then X else Y”</td></tr>
+<tr><td>3</td><td class="nw"><code>H(X,Y,Z) = X ⊕ Y ⊕ Z</code></td><td>parity</td></tr>
+<tr><td>4</td><td class="nw"><code>I(X,Y,Z) = Y ⊕ (X ∨ ¬Z)</code></td><td>mixes all three</td></tr>
+</table></div>
+<div class="callout warn"><span class="ct">! 安全性时间线</span><b>MD5:</b> 1993 collision of the compression function (den Boer, Bosselaers) · 2004 Wang et al.: collisions in MD5, MD4, RIPEMD, HAVAL-128 · 2005: a collision in 8 hours on a notebook · 2006: toolkit for MD5 collisions, later on GPUs · since 2010 considered broken · 2012 the <b>Flame</b> malware faked Microsoft signatures with an MD5 collision · 2019 still the default password hash in a quarter of major CMSs. Still fine for non-cryptographic checksums.<br><b>SHA-1:</b> 2004 second-preimage attack in 2¹⁰⁶ · 2005 Wang et al.: collision in 2⁶³ instead of the generic 2⁸⁰ · 2017 a real collision of two PDF files (≈ 6500 CPU years) · browsers stopped accepting SHA-1 TLS certificates by 2017.</div>
+<div class="callout int"><span class="ct">◆ How bad is that? 有多严重</span>Hashes are used for digital signatures (messages and certificates are hashed before signing), challenge–response authentication, MACs, MDCs and key derivation. <b>Only signatures depend on collision resistance</b>; the other uses need (second) preimage resistance, which MD5 and SHA-1 still roughly have. Hence Jon Callas (PGP): “It’s time to walk, but not run, to the fire exit.”<span class="zh-inline">碰撞被攻破首先威胁签名：攻击者准备两份哈希相同的文件，让你签无害的那份，签名对另一份同样有效。</span></div>
+
+<h3 id="ch3-sha3"><span class="num">3.4</span>SHA-3 (Keccak): the sponge construction <span class="hzh">SHA-3 与海绵结构</span></h3>
+<p class="en">SHA-1/-2 work like MD5 (Merkle–Damgård). After the attacks on MD5 and SHA-1, NIST started a public contest in 2007 (SHA-2 was still fine). Of 5 finalists, <b>Keccak</b> won in 2012 with an entirely different construction, the <b>sponge</b>, which can operate on much smaller states. It was standardised as SHA-3 in 2015 (FIPS 202).</p>
+<figure><div class="scroll"><svg viewBox="0 0 536 188" role="img" aria-label="Sponge construction of SHA-3" style="min-width:500px"><text x="16" y="64" class="tb" text-anchor="middle">r</text><text x="16" y="124" class="tb" text-anchor="middle">c</text><rect x="26" y="44" width="30" height="36" rx="5" class="bx"/><text x="41.0" y="66.5" class="ts" text-anchor="middle">0</text><rect x="26" y="104" width="30" height="36" rx="5" class="bx"/><text x="41.0" y="126.5" class="ts" text-anchor="middle">0</text><line x1="56" y1="62" x2="92" y2="62" class="ln"/><line x1="56" y1="122" x2="120" y2="122" class="ln"/><rect x="66" y="6" width="52" height="24" rx="5" class="bx"/><text x="92.0" y="22.5" class="ts" text-anchor="middle">P₀</text><line x1="102" y1="30" x2="102" y2="50" class="ln" marker-end="url(#ah)"/><circle cx="102" cy="62" r="10" class="xo"/><line x1="92" y1="62" x2="112" y2="62" class="xl"/><line x1="102" y1="52" x2="102" y2="72" class="xl"/><line x1="112" y1="62" x2="128" y2="62" class="ln" marker-end="url(#ah)"/><rect x="130" y="40" width="46" height="108" rx="5" class="fn"/><text x="153.0" y="98.5" class="tb" text-anchor="middle">f</text><line x1="120" y1="122" x2="128" y2="122" class="ln" marker-end="url(#ah)"/><line x1="176" y1="62" x2="214" y2="62" class="ln"/><line x1="176" y1="122" x2="248" y2="122" class="ln"/><rect x="188" y="6" width="52" height="24" rx="5" class="bx"/><text x="214.0" y="22.5" class="ts" text-anchor="middle">P₁</text><line x1="224" y1="30" x2="224" y2="50" class="ln" marker-end="url(#ah)"/><circle cx="224" cy="62" r="10" class="xo"/><line x1="214" y1="62" x2="234" y2="62" class="xl"/><line x1="224" y1="52" x2="224" y2="72" class="xl"/><line x1="234" y1="62" x2="248" y2="62" class="ln" marker-end="url(#ah)"/><line x1="240" y1="122" x2="248" y2="122" class="ln" marker-end="url(#ah)"/><rect x="250" y="40" width="46" height="108" rx="5" class="fn"/><text x="273.0" y="98.5" class="tb" text-anchor="middle">f</text><line x1="296" y1="62" x2="410" y2="62" class="ln"/><line x1="296" y1="122" x2="410" y2="122" class="ln" marker-end="url(#ah)"/><line x1="340" y1="62" x2="340" y2="32" class="ln" marker-end="url(#ah)"/><rect x="314" y="6" width="52" height="24" rx="5" class="good"/><text x="340.0" y="22.5" class="ts" text-anchor="middle">Z₀</text><line x1="400" y1="62" x2="410" y2="62" class="ln" marker-end="url(#ah)"/><rect x="412" y="40" width="46" height="108" rx="5" class="fn"/><text x="435.0" y="98.5" class="tb" text-anchor="middle">f</text><line x1="458" y1="62" x2="490" y2="62" class="ln"/><line x1="458" y1="122" x2="490" y2="122" class="ln"/><line x1="474" y1="62" x2="474" y2="32" class="ln" marker-end="url(#ah)"/><rect x="448" y="6" width="52" height="24" rx="5" class="good"/><text x="474.0" y="22.5" class="ts" text-anchor="middle">Z₁</text><text x="510" y="96" class="t" text-anchor="middle">…</text><line x1="30" y1="162" x2="296" y2="162" class="ln dash"/><text x="163" y="178" class="ts" text-anchor="middle">absorbing 吸收：每块 Pᵢ 异或进 r 部分</text><line x1="306" y1="162" x2="520" y2="162" class="ln dash"/><text x="413" y="178" class="ts" text-anchor="middle">squeezing 挤出：每次读出 r 位</text></svg></div><figcaption>State = r + c bits (r = bitrate, c = capacity). Absorb: XOR each r-bit message block into the state, apply f. Squeeze: read r bits, apply f, repeat until enough output.<span class="zh-inline">c 部分从不直接接触输入，也从不输出，是安全性的来源。</span></figcaption></figure>
+<p class="en">The state has 1600 bits, viewed as a 5 × 5 array of 64-bit <b>lanes</b> A[x, y]. f = Keccak-f[1600] is 24 rounds, each of five steps (indices mod 5):</p>
+<div class="tablewrap"><table>
+<tr><th>Step</th><th>Formula</th><th>Purpose</th></tr>
+<tr><td class="nw"><b>θ</b> theta</td><td class="nw"><code>C[x] = A[x,0] ⊕ … ⊕ A[x,4]</code><br><code>D[x] = C[x−1] ⊕ rot(C[x+1], 1)</code><br><code>A[x,y] = A[x,y] ⊕ D[x]</code></td><td><b>diffusion</b>: every bit is influenced by the parities of two neighbouring columns<span class="zh-inline">扩散</span></td></tr>
+<tr><td class="nw"><b>ρ</b> rho + <b>π</b> pi</td><td class="nw"><code>B[y, 2x+3y] = rot(A[x,y], r[x,y])</code></td><td>ρ rotates each lane by a fixed offset (symmetry breaking); π moves lanes to new positions (inter-lane diffusion)<span class="zh-inline">旋转 + 换位置</span></td></tr>
+<tr><td class="nw"><b>χ</b> chi</td><td class="nw"><code>A[x,y] = B[x,y] ⊕ (¬B[x+1,y] ∧ B[x+2,y])</code></td><td>the <b>only non-linear</b> step (AND): differential paths quickly become unpredictable<span class="zh-inline">唯一的非线性步骤</span></td></tr>
+<tr><td class="nw"><b>ι</b> iota</td><td class="nw"><code>A[0,0] = A[0,0] ⊕ RC[i]</code></td><td>round constant, so the 24 rounds are not identical (symmetry breaking)</td></tr>
+</table></div>
+<div class="callout key"><span class="ct">★ 考点 · 设计原则</span>Diffusion (θ, π), non-linearity (χ), symmetry breaking (ρ, ι), resistance to known attacks (differential, linear, algebraic, side channels), and all of it computationally efficient (only XOR, AND, NOT, rotations).<span class="zh-inline">对比 AES：S 盒提供非线性，MixColumns / ShiftRows 提供扩散；这里分别是 χ 和 θ / π。</span></div>
+<div class="zh"><span class="tag">讲解（课堂补充）</span>SHA3-256 用 r = 1088、c = 512；输出长度 d 时取 c = 2d，所以抗碰撞约 2<sup>c/2</sup> = 2<sup>d/2</sup>。因为每次只输出 r 位、c 位永远藏在内部，海绵结构<b>没有长度扩展攻击</b>：对 SHA-3 来说 H(K ‖ m) 其实是安全的 MAC（标准名 KMAC），这是它和 MD 结构最实用的区别。</div>
+<p class="en">Keccak (the sponge behind SHA-3) can also serve as a pseudo-random number generator. A TLS cipher suite names all the pieces together: cipher + key length + mode (CTR/CBC) + hash (SHA-2/3) for the HMAC.<span class="zh-inline">TLS 套件名里能看到：算法、密钥长度、工作模式、哈希函数（用于 HMAC）。</span></p>
+
+<h3 id="ch3-mac"><span class="num">3.5</span>MDCs and MACs <span class="hzh">修改检测码与消息认证码</span></h3>
+<div class="tablewrap"><table>
+<tr><th></th><th>MDC (modification detection code)</th><th>MAC (message authentication code)</th></tr>
+<tr><td class="nw"><b>Computed as</b></td><td>h(M), no key</td><td>h<sub>K</sub>(M) with a shared secret key K</td></tr>
+<tr><td class="nw"><b>Sending</b></td><td>M over the insecure channel; the MDC over a <b>channel immune to change</b></td><td>M ‖ MAC together over the insecure channel</td></tr>
+<tr><td class="nw"><b>Check</b></td><td>Bob hashes M and compares with the MDC</td><td>Bob recomputes h<sub>K</sub>(M) and compares</td></tr>
+<tr><td class="nw"><b>Protects</b></td><td>integrity, only if the MDC itself cannot be changed</td><td>integrity + data origin authentication<span class="zh-inline">完整性 + 来源认证</span></td></tr>
+</table></div>
+<div class="zh"><span class="tag">讲解</span>MDC 的问题：攻击者改了 M 也能重算 h(M)，所以摘要本身必须走“不能被改”的信道（比如电话里念一遍、官网上公布的下载校验值）。MAC 把密钥放进去，攻击者不知道 K 就算不出新标签。</div>
+<div class="defn"><span class="dt">Definition · MAC</span>A family of functions h<sub>K</sub>, parameterised by a secret key K, with <b>ease of computation</b> (given K and x, h<sub>K</sub>(x) is easy), <b>compression</b> (arbitrary length → fixed n bits) and <b>computation resistance</b>: for every K, given any number of pairs (xᵢ, h<sub>K</sub>(xᵢ)), it is infeasible without K to compute any pair (x, h<sub>K</sub>(x)) for a new x different from all xᵢ.<span class="zh-inline">计算抗性：看过再多“消息–标签”对，也造不出新消息的合法标签。3.7 的 CBC-MAC 伪造正是违反了这一条。</span></div>
+
+<h3 id="ch3-hmac"><span class="num">3.6</span>MACs from hash functions: HMAC <span class="hzh">基于哈希的 MAC</span></h3>
 <p class="en">Naive constructions are not enough. <b>Secret prefix</b> <code>H(K ‖ m)</code>: with Merkle–Damgård hashes the tag is the final internal state, so an attacker can continue hashing and get a valid tag for <code>m ‖ pad ‖ x</code> (<b>length extension</b>). <b>Secret suffix</b> <code>H(m ‖ K)</code>: an offline collision <code>H(m) = H(m′)</code> gives a forgery.</p>
 <div class="zh"><span class="tag">讲解</span>前缀法的根本问题：公开的标签就是哈希的内部状态，可以“接着算”。修复思路：哈希两次（HMAC 的做法）、把长度编码进去、或给最后一块加标记。后缀法的问题：只要离线找到碰撞，两条消息的标签就一样。</div>
 <figure><div class="scroll"><svg viewBox="0 0 552 182" role="img" aria-label="HMAC construction" style="min-width:500px"><text x="10" y="14" class="ts" text-anchor="start">inner hash 内层</text><rect x="10" y="22" width="120" height="34" rx="5" class="key"/><text x="70.0" y="43.5" class="ts" text-anchor="middle">K⁺ ⊕ ipad</text><rect x="136" y="22" width="180" height="34" rx="5" class="bx"/><text x="226.0" y="43.5" class="ts" text-anchor="middle">message x</text><line x1="316" y1="39" x2="346" y2="39" class="ln" marker-end="url(#ah)"/><rect x="348" y="18" width="50" height="42" rx="5" class="fn"/><text x="373.0" y="43.5" class="t" text-anchor="middle">h</text><line x1="398" y1="39" x2="428" y2="39" class="ln" marker-end="url(#ah)"/><rect x="430" y="22" width="110" height="34" rx="5" class="bx"/><text x="485.0" y="43.5" class="ts" text-anchor="middle">inner result</text><text x="10" y="104" class="ts" text-anchor="start">outer hash 外层</text><rect x="10" y="112" width="120" height="34" rx="5" class="key"/><text x="70.0" y="133.5" class="ts" text-anchor="middle">K⁺ ⊕ opad</text><rect x="136" y="112" width="110" height="34" rx="5" class="bx"/><text x="191.0" y="133.5" class="ts" text-anchor="middle">inner result</text><path d="M485,56 L485,84 L191,84 L191,110" class="ln" fill="none" marker-end="url(#ah)"/><line x1="246" y1="129" x2="346" y2="129" class="ln" marker-end="url(#ah)"/><rect x="348" y="108" width="50" height="42" rx="5" class="fn"/><text x="373.0" y="133.5" class="t" text-anchor="middle">h</text><line x1="398" y1="129" x2="428" y2="129" class="ln" marker-end="url(#ah)"/><rect x="430" y="110" width="110" height="38" rx="5" class="good"/><text x="485.0" y="133.5" class="t" text-anchor="middle">HMAC</text><text x="275" y="172" class="ts" text-anchor="middle">ipad = 0x36 repeated · opad = 0x5C repeated · ‖ = concatenation</text></svg></div><figcaption>HMAC embeds the key twice: inner hash over (K⁺ ⊕ ipad) ‖ x, outer hash over (K⁺ ⊕ opad) ‖ inner result.<span class="zh-inline">内外两层哈希，内外密钥都由同一个 K 派生（异或不同的填充常量），类似一个小的密钥编排。</span></figcaption></figure>
 <div class="formula">HMAC<sub>k</sub>(x) = h( (k⁺ ⊕ opad) ‖ h( (k⁺ ⊕ ipad) ‖ x ) ) &nbsp; <span class="c">k⁺：密钥填充到一个分组长（过长则先哈希）</span></div>
+<p class="en"><b>Goal (slides):</b> simple constructions such as h(K ‖ m) are insecure for some hash functions, and for others it is unclear. We want a construction whose security depends <b>entirely on the properties of the hash function</b>, whichever hash is used. HMAC (Bellare, Canetti, Krawczyk, IBM and UCSD 1996) meets this goal: it can be <b>proven as secure as the underlying hash</b>. It is mandatory for IPsec and used in SSL/TLS.</p>
+<div class="tablewrap"><table>
+<tr><th>Design choice</th><th>Rationale (slides)</th></tr>
+<tr><td class="nw">Hash, not a block cipher</td><td>hashing is faster than encryption in software; library code is widely available; one hash can easily replace another; there used to be US export restrictions on encryption</td></tr>
+<tr><td class="nw">Hash twice</td><td>the attacker <b>cannot control the input to the outer hash</b>: it is the inner hash value, so the length extension trick no longer gives a valid tag</td></tr>
+<tr><td class="nw">Constants ipad / opad</td><td>ensure that <b>different keys</b> are used for the inner and outer hash (K ⊕ 0x36… vs K ⊕ 0x5C…)</td></tr>
+</table></div>
 <ul>
 <li>Works with <b>any</b> hash function (MD5, SHA-2, SHA-3); as secure as the underlying hash. Long messages are hashed once; the outer hash only processes two blocks.<span class="zh-inline">通用、标准化、TLS 中大量使用。</span></li>
 </ul>
 
-<h3 id="ch3-cmac"><span class="num">3.3</span>MACs from block ciphers: CBC-MAC and CMAC <span class="hzh">基于分组密码的 MAC</span></h3>
+<h3 id="ch3-cmac"><span class="num">3.7</span>MACs from block ciphers: CBC-MAC and CMAC <span class="hzh">基于分组密码的 MAC</span></h3>
 <p class="en">CBC-MAC runs the message through CBC mode and keeps <b>only the last block</b> as the MAC. It uses a block cipher (e.g. AES), no hash function.</p>
 <div class="callout warn"><span class="ct">! 原始 CBC-MAC 可被伪造</span>Seeing tags <code>T_M = E_K(M)</code> and <code>T_P = E_K(P)</code>, the attacker builds <code>M ‖ (P ⊕ T_M)</code>: its second block enters E_K as <code>T_M ⊕ P ⊕ T_M = P</code>, so its tag is <code>T_P</code>. The message cannot be chosen freely; it is spliced from observed MACs, but it was never sent by the sender.<span class="zh-inline">伪造的消息是“拼出来的”，内容多半是垃圾，但对一条从未发送的消息拥有合法 MAC，本身就破坏了完整性。</span></div>
 <figure><div class="scroll"><svg viewBox="0 0 612 166" role="img" aria-label="CMAC" style="min-width:520px"><rect x="30" y="8" width="70" height="26" rx="5" class="bx"/><text x="65.0" y="25.5" class="t" text-anchor="middle">m₁</text><line x1="65" y1="34" x2="65" y2="68" class="ln" marker-end="url(#ah)"/><rect x="30" y="70" width="70" height="30" rx="5" class="fn"/><text x="65.0" y="89.5" class="ts" text-anchor="middle">E_K</text><path d="M100,85 L160,85 L160,50 L223,50" class="ln" fill="none" marker-end="url(#ah)"/><rect x="200" y="8" width="70" height="26" rx="5" class="bx"/><text x="235.0" y="25.5" class="t" text-anchor="middle">m₂</text><line x1="235" y1="34" x2="235" y2="38" class="ln" marker-end="url(#ah)"/><circle cx="235" cy="50" r="10" class="xo"/><line x1="225" y1="50" x2="245" y2="50" class="xl"/><line x1="235" y1="40" x2="235" y2="60" class="xl"/><line x1="235" y1="60" x2="235" y2="68" class="ln" marker-end="url(#ah)"/><rect x="200" y="70" width="70" height="30" rx="5" class="fn"/><text x="235.0" y="89.5" class="ts" text-anchor="middle">E_K</text><line x1="270" y1="85" x2="300" y2="85" class="ln"/><text x="325" y="89" class="t" text-anchor="middle">…</text><path d="M350,85 L372,85 L372,50 L433,50" class="ln" fill="none" marker-end="url(#ah)"/><rect x="396" y="8" width="98" height="26" rx="5" class="bx"/><text x="445.0" y="25.5" class="ts" text-anchor="middle">mₙ (‖10…0)</text><line x1="445" y1="34" x2="445" y2="38" class="ln" marker-end="url(#ah)"/><circle cx="445" cy="50" r="10" class="xo"/><line x1="435" y1="50" x2="455" y2="50" class="xl"/><line x1="445" y1="40" x2="445" y2="60" class="xl"/><rect x="522" y="36" width="70" height="28" rx="5" class="key"/><text x="557.0" y="54.5" class="ts" text-anchor="middle">K1 / K2</text><line x1="522" y1="50" x2="457" y2="50" class="ln" marker-end="url(#ah)"/><line x1="445" y1="60" x2="445" y2="68" class="ln" marker-end="url(#ah)"/><rect x="410" y="70" width="70" height="30" rx="5" class="fn"/><text x="445.0" y="89.5" class="ts" text-anchor="middle">E_K</text><line x1="445" y1="100" x2="445" y2="126" class="ln" marker-end="url(#ah)"/><rect x="405" y="128" width="80" height="30" rx="5" class="good"/><text x="445.0" y="147.5" class="t" text-anchor="middle">tag</text><text x="557" y="84" class="ts" text-anchor="middle">K1: last block full</text><text x="557" y="98" class="ts" text-anchor="middle">K2: last block padded</text><text x="180" y="146" class="ts" text-anchor="middle">CBC-MAC: keep only the last block</text></svg></div><figcaption>CMAC XORs a secret subkey into the last block: K1 if the last block is full, K2 if it was padded (10…0), which is the usual case.<span class="zh-inline">最后一块加入子密钥，攻击者无法控制最后一次加密的输入，上面的拼接攻击失效。K1、K2 由 K 确定性地派生：L = E_K(0¹²⁸)，K1 = L≪1，K2 = K1≪1（最高位为 1 时再 ⊕ 0x87）。</span></figcaption></figure>
+<p class="en"><b>CMAC</b> (NIST SP 800-38B) uses a block cipher E<sub>K</sub> with block length b = 64 or 128. Split M = M₁ ‖ … ‖ Mₙ into b-bit blocks; if Mₙ is shorter, pad it with 10…0. Then run CBC mode with IV 0ᵇ, but XOR the last block with K1 (Mₙ was complete) or K2 (Mₙ was padded).</p>
+<div class="formula">L = E<sub>K</sub>(0ᵇ) &nbsp;&nbsp; R₁₂₈ = 0¹²⁰10000111 (0x87) &nbsp;&nbsp; R₆₄ = 0⁵⁹11011 (0x1B)<br>K1 = L ≪ 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if MSB(L) = 0, &nbsp;else (L ≪ 1) ⊕ R<sub>b</sub><br>K2 = K1 ≪ 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if MSB(K1) = 0, else (K1 ≪ 1) ⊕ R<sub>b</sub></div>
+<div class="callout warn"><span class="ct">! 讲义上的笔误</span>Slide 46 writes “else K1 = L xor R<sub>b</sub>” without the shift. The standard (and the K2 line on the same slide) shifts first: K1 = (L ≪ 1) ⊕ R<sub>b</sub>. This is doubling L in GF(2ᵇ), the same “xtime” idea as in AES MixColumns: shift left, and if a bit falls out, reduce with the field polynomial.<span class="zh-inline">考试按标准写：先左移，最高位是 1 再异或 R_b。</span></div>
+<div class="proof"><span class="ph">Why the forgery works on pure CBC-MAC (IV = 0ᵇ, no masking) · 讲义推导</span>
+<div class="formula">MAC(M ‖ (P ⊕ MAC(M))) = E<sub>K</sub>( E<sub>K</sub>(M ⊕ 0ᵇ) ⊕ P ⊕ MAC(M) ) = E<sub>K</sub>( MAC(M) ⊕ P ⊕ MAC(M) ) = E<sub>K</sub>(P) = MAC(P)</div>
+<p>So MACs of longer messages can be forged from MACs of observed short messages: computation resistance (3.5) fails.</p>
+<p><b>Why masking stops it:</b> in CMAC the observed tag is T_M = E<sub>K</sub>(M ⊕ K1), not E<sub>K</sub>(M). In the spliced message M is no longer the last block, so the chaining value after it is E<sub>K</sub>(M), which the attacker has never seen; and the new last block gets XORed with K1 or K2, which the attacker does not know. The two XORs no longer cancel. <span class="qed">∎</span></p></div>
 <div class="callout int"><span class="ct">◆ HMAC vs CMAC</span>HMAC puts the key into the <b>hash input</b>; CMAC uses the key inside the <b>block cipher</b>. CMAC is usually less efficient than HMAC. Rule: never use the same key for encryption and for integrity protection.<span class="zh-inline">加密和完整性保护不要用同一个密钥。</span></div>
 
-<h3 id="ch3-replay"><span class="num">3.4</span>Replay attacks <span class="hzh">重放攻击</span></h3>
+<h3 id="ch3-replay"><span class="num">3.8</span>Replay attacks <span class="hzh">重放攻击</span></h3>
 <p class="en">Even a perfect MAC leaves one attack open: the attacker does not change the message but simply <b>re-inserts it</b>. Replaying a transaction transfers far more money than intended. <b>MACs alone do not protect against replay.</b></p>
 <figure><div class="scroll"><svg viewBox="0 0 600 132" role="img" aria-label="Replay attack" style="min-width:500px"><rect x="8" y="34" width="76" height="34" rx="5" class="bx"/><text x="46.0" y="55.5" class="t" text-anchor="middle">Alice</text><rect x="506" y="34" width="86" height="34" rx="5" class="bx"/><text x="549.0" y="55.5" class="t" text-anchor="middle">Bank</text><line x1="84" y1="51" x2="504" y2="51" class="ln" marker-end="url(#ah)"/><text x="294" y="44" class="t" text-anchor="middle">“pay Eve 10 €” ‖ MAC ✓</text><rect x="252" y="92" width="84" height="30" rx="5" class="warnbox"/><text x="294.0" y="111.5" class="t" text-anchor="middle">Eve</text><path d="M294,54 L294,90" class="ln-warn dash" fill="none" marker-end="url(#ahw)"/><text x="232" y="86" class="ts" text-anchor="end">records 录下</text><path d="M336,107 L549,107 L549,70" class="ln-warn" fill="none" marker-end="url(#ahw)"/><text x="444" y="124" class="ts" text-anchor="middle">replays ×3 → MAC still valid</text></svg></div><figcaption>The replayed message is unmodified, so its MAC still verifies.<span class="zh-inline">消息原封不动，MAC 照样验证通过。MAC 证明“谁发的”，不证明“是不是新的”。</span></figcaption></figure>
+<p class="en"><b>Slides:</b> replay protection is added by giving the MAC an additional input: time stamps, other counters, or random <b>nonces</b> (“number used once”). Counters are nonces too, but <b>not random</b> nonces.</p>
+<ul class="en">
+<li><b>Counters</b> (time stamps, per-session packet / frame counters): the sender increments the counter on every packet; the receiver accepts a packet only if its counter is <b>larger</b> than in the last packet received. Problems: sender and receiver must stay synchronised (synchronised clocks, or reset to an initial value for each new session), and per-packet counters are hard to use if packets can <b>arrive out of order</b> (UDP, IP).<span class="zh-inline">计数器：要同步；乱序到达的包会被误判为重放。</span></li>
+<li><b>Random nonces</b> (challenge–response): see the figure.</li>
+</ul>
+<figure><div class="scroll"><svg viewBox="0 0 560 182" role="img" aria-label="Replay protection with a random nonce" style="min-width:480px"><rect x="40" y="6" width="90" height="28" rx="5" class="bx"/><text x="85.0" y="24.5" class="tb" text-anchor="middle">Alice</text><rect x="430" y="6" width="90" height="28" rx="5" class="bx"/><text x="475.0" y="24.5" class="tb" text-anchor="middle">Bob</text><line x1="85" y1="34" x2="85" y2="176" class="ln dash"/><line x1="475" y1="34" x2="475" y2="176" class="ln dash"/><line x1="85" y1="62" x2="473" y2="62" class="ln" marker-end="url(#ah)"/><text x="280" y="54" class="ts" text-anchor="middle">① random nonce N (stored by Alice) 随机 nonce</text><line x1="475" y1="108" x2="87" y2="108" class="ln" marker-end="url(#ah)"/><text x="280" y="100" class="tm" text-anchor="middle">② m, MAC_K(m ‖ N)</text><rect x="100" y="128" width="360" height="40" rx="5" class="good"/><text x="280.0" y="146.0" class="ts" text-anchor="middle">③ MAC ok? N is mine and not used before? → accept</text><text x="280.0" y="160.0" class="ts" text-anchor="middle">否则拒绝：重放的旧消息带的是旧 N</text></svg></div><figcaption>Alice chooses the nonce herself, so a recorded old message carries an old nonce and is rejected. Bob does not need a clock or a counter.<span class="zh-inline">随机 nonce 由验证方 Alice 出，她只需记住自己发出且还没用过的 nonce。</span></figcaption></figure>
 <div class="tablewrap"><table>
 <tr><th>Method</th><th>How</th><th>Problems</th></tr>
 <tr><td class="nw"><b>Counter</b> (sequence number)<span class="zh-inline">计数器 / 序列号</span></td><td>receiver keeps the last seen value, rejects any value seen before; each new message carries an incremented counter</td><td>state per sender<span class="zh-inline">接收方要为每个发送方保存计数值</span></td></tr>
@@ -768,7 +907,32 @@ loop:
 </table></div>
 <div class="callout key"><span class="ct">★ 考点 · nonce + timestamp</span>Combine both: the timestamp bounds the window, so the receiver only stores the nonces used within the current window (e.g. ± 1 min). This fixes the unbounded nonce list and the “several messages per window” problem of timestamps.<span class="zh-inline">时间戳限定窗口，窗口内用 nonce 区分；过期的 nonce 可以丢掉。课上老师强调：理解攻击为什么成立，才能自己设计修复。</span></div>
 
-<h3 id="ch3-pk"><span class="num">3.5</span>Asymmetric encryption: first ideas <span class="hzh">非对称加密入门</span></h3>
+<h3 id="ch3-intenc"><span class="num">3.9</span>Integrity is not encryption <span class="hzh">加密不等于完整性</span></h3>
+<p class="en">CMAC uses a block cipher, but <b>encryption alone typically provides no integrity</b>: an attacker may be able to modify a message under encryption without learning what it says.</p>
+<div class="proof"><span class="ph">Example · stream cipher bit flipping 比特翻转</span>
+<p>Encryption: c = M ⊕ K (keystream K). The attacker XORs any M′ into the ciphertext: c ⊕ M′ = (M ⊕ M′) ⊕ K, which decrypts to <b>M ⊕ M′</b>. No key needed.</p>
+<p>If the attacker knows where “pay 100 €” sits, the digit ‘1’ = 0x31 becomes ‘9’ = 0x39 by flipping one bit: c ⊕ 0x08 at that position → “pay 900 €”.</p></div>
+<ul class="en">
+<li>Industry standards say so too (PKCS): “RSA encryption is intended primarily to provide confidentiality … It is not intended to provide integrity.”</li>
+<li>If the plaintext is not recognisable (random-looking data), <b>no mode of operation</b> can detect manipulations such as appended random ciphertext.</li>
+<li>Good practice: <b>always use different keys</b> for integrity protection and for encryption.<span class="zh-inline">要完整性就加 MAC（或用自带认证的模式），而且 MAC 密钥和加密密钥分开。</span></li>
+</ul>
+<div class="callout key"><span class="ct">★ 考点 · 一张表总结第 3 章</span>
+<div class="tablewrap"><table>
+<tr><th>Tool</th><th>Key?</th><th>Gives</th><th>Does not give</th></tr>
+<tr><td>Hash / MDC</td><td>no</td><td>fingerprint; integrity only via a safe channel</td><td>authentication</td></tr>
+<tr><td>MAC (HMAC, CMAC)</td><td>shared secret</td><td>integrity + origin</td><td>freshness (→ replay), non-repudiation</td></tr>
+<tr><td>MAC + nonce / counter</td><td>shared secret</td><td>integrity + origin + freshness</td><td>non-repudiation (both sides know K)</td></tr>
+<tr><td>Encryption</td><td>yes</td><td>confidentiality</td><td>integrity</td></tr>
+</table></div><span class="zh-inline">不可否认性要等到第 4 章的数字签名：只有签名者有私钥。</span></div>
+
+
+<!-- ======================= PART IV ======================= -->
+<h2 id="ch4"><span class="pt">Part IV · Chapter 4 (weeks 6 – 7)</span>Public key, RSA and the number theory behind it<span class="hzh">公钥密码、RSA 与背后的数论：原理和证明</span></h2>
+<p class="partnote">From your week 7 notes (lectures 12.01 – 12.03; Chapter 4 has no slides yet) · <a class="exlink note" href="weekly/第07周-12.01-12.03-欧几里得算法与RSA.pdf" target="_blank" rel="noopener"><span class="exn">笔记</span><span>第 7 周笔记：欧几里得算法与 RSA</span></a> · lecture recording 12.03 (transcript saved separately)</p>
+<div class="zh"><span class="tag">读法</span>这一部分每个算法都按“它做什么 → 为什么对（定理 + 证明）→ 手算例子”来写。灰色竖线框是证明，可以先看例子再回来看证明。标着<b>课堂补充</b>的证明课上没完整讲（欧拉定理老师推迟到下节课），但它们正是“为什么这样算是对的”的答案。</div>
+
+<h3 id="ch3-pk"><span class="num">4.0</span>Asymmetric encryption: first ideas <span class="hzh">非对称加密入门</span></h3>
 <p class="en">Each party has a <b>key pair</b>: a <b>private key</b> and a <b>public key</b>. The difference between “private” and “public” is somehow virtual: the two keys match each other, and whichever one you publish is the public one. No secret channel is needed to share the public key, which solves the key-distribution problem of symmetric crypto.</p>
 <figure><div class="scroll"><svg viewBox="0 0 596 104" role="img" aria-label="Public-key encryption" style="min-width:520px"><rect x="8" y="26" width="56" height="34" rx="5" class="bx"/><text x="36.0" y="47.5" class="t" text-anchor="middle">m</text><line x1="64" y1="43" x2="96" y2="43" class="ln" marker-end="url(#ah)"/><rect x="98" y="20" width="130" height="46" rx="5" class="fn"/><text x="163.0" y="41.0" class="t" text-anchor="middle">Encrypt</text><text x="163.0" y="55.0" class="ts" text-anchor="middle">Bob's public key</text><line x1="228" y1="43" x2="262" y2="43" class="ln" marker-end="url(#ah)"/><rect x="264" y="26" width="56" height="34" rx="5" class="bx"/><text x="292.0" y="47.5" class="t" text-anchor="middle">c</text><line x1="320" y1="43" x2="354" y2="43" class="ln" marker-end="url(#ah)"/><rect x="356" y="20" width="140" height="46" rx="5" class="key"/><text x="426.0" y="41.0" class="t" text-anchor="middle">Decrypt</text><text x="426.0" y="55.0" class="ts" text-anchor="middle">Bob's private key</text><line x1="496" y1="43" x2="528" y2="43" class="ln" marker-end="url(#ah)"/><rect x="530" y="26" width="56" height="34" rx="5" class="bx"/><text x="558.0" y="47.5" class="t" text-anchor="middle">m</text><text x="296" y="94" class="ts" text-anchor="middle">anyone can encrypt for Bob · only Bob can decrypt 人人可加密，只有 Bob 能解密</text></svg></div><figcaption>Encrypt with the receiver’s public key; only the private key decrypts. A signature reverses the roles (sign with the private key, verify with the public key).<span class="zh-inline">加密用对方公钥；签名用自己私钥，别人用公钥验证。</span></figcaption></figure>
 <div class="callout warn"><span class="ct">! 核心问题</span>How do you know a public key really belongs to Bob? Otherwise a man-in-the-middle breaks everything. Self-signing does not help (chicken-and-egg); trust must be bootstrapped (later: certificates, PKI).<span class="zh-inline">公钥的真实性是非对称密码的核心问题。</span></div>
@@ -786,13 +950,7 @@ loop:
 </ul>
 <div class="callout example"><span class="ct">✎ 15⁻¹ mod 26</span>
 <div class="formula" style="white-space:normal">26 = 1·15 + 11 · 15 = 1·11 + 4 · 11 = 2·4 + 3 · 4 = 1·3 + 1<br>1 = 4 − 3 = 3·4 − 11 = 3·15 − 4·11 = 7·15 − 4·26 ⇒ <b>15⁻¹ ≡ 7 (mod 26)</b> (7·15 = 105 = 4·26 + 1)</div></div>
-<p class="en">Roadmap: modular arithmetic → RSA → Diffie-Hellman → ElGamal → efficiency (hybrid) → digital signatures. Week 7 covered the first two steps: see <a href="#ch4">Part IV</a>.</p>
-
-
-<!-- ======================= PART IV ======================= -->
-<h2 id="ch4"><span class="pt">Part IV · Week 7</span>RSA and the number theory behind it<span class="hzh">RSA 与背后的数论：原理和证明</span></h2>
-<p class="partnote">From your week 7 notes (lectures 12.01 – 12.03; Chapter 4 has no slides yet) · <a class="exlink note" href="weekly/第07周-12.01-12.03-欧几里得算法与RSA.pdf" target="_blank" rel="noopener"><span class="exn">笔记</span><span>第 7 周笔记：欧几里得算法与 RSA</span></a> · lecture recording 12.03 (transcript saved separately)</p>
-<div class="zh"><span class="tag">读法</span>这一部分每个算法都按“它做什么 → 为什么对（定理 + 证明）→ 手算例子”来写。灰色竖线框是证明，可以先看例子再回来看证明。标着<b>课堂补充</b>的证明课上没完整讲（欧拉定理老师推迟到下节课），但它们正是“为什么这样算是对的”的答案。</div>
+<p class="en">Roadmap: modular arithmetic → RSA → Diffie-Hellman → ElGamal → efficiency (hybrid) → digital signatures. Week 7 covered the first two steps, 4.1 – 4.9 below.</p>
 
 <h3 id="ch4-gcd"><span class="num">4.1</span>Euclidean algorithm <span class="hzh">欧几里得算法（辗转相除）</span></h3>
 <p class="en">To compute gcd(a, b) with a ≥ b &gt; 0: divide, keep the remainder, and repeat with (b, remainder) until the remainder is 0. The last non-zero remainder is the gcd. No factorisation is needed, which is why it is fast even for 2048-bit numbers.</p>
@@ -1090,14 +1248,35 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 <tr data-c="2"><td>State compromise</td><td>状态泄露</td><td>内部状态被攻击者获得</td><td><a href="#ch2-prng">Ch 2 ↗</a></td></tr>
 <tr data-c="2"><td>Blum Blum Shub</td><td>BBS 生成器</td><td>xᵢ = xᵢ₋₁² mod n，输出最低位</td><td><a href="#ch2-prng">Ch 2 ↗</a></td></tr>
 <tr data-c="3"><td>Hash function</td><td>哈希函数</td><td>任意长输入 → 定长摘要</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Message digest / fingerprint</td><td>消息摘要 / 指纹</td><td>哈希函数的输出</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Compression (property)</td><td>压缩性</td><td>任意长 → 定长 n 位</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Collision</td><td>碰撞</td><td>x ≠ x′ 但 h(x) = h(x′)</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Pigeonhole principle</td><td>鸽笼原理</td><td>Nk+1 只鸽子进 N 个笼</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Keyed / unkeyed hash function</td><td>带密钥 / 无密钥哈希</td><td>MAC / MDC</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
+<tr data-c="3"><td>One-way hash function (OWHF)</td><td>单向哈希函数</td><td>= 原像抗性</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Weak / strong collision resistance</td><td>弱 / 强抗碰撞性</td><td>= 第二原像抗性 / 抗碰撞性</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Target collision resistance (TCR)</td><td>目标抗碰撞性</td><td>= 第二原像抗性</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Random oracle model</td><td>随机预言机模型</td><td>理想哈希：每个新输入给随机摘要</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Birthday attack</td><td>生日攻击</td><td>存表找碰撞，O(2ⁿᐟ²)</td><td><a href="#ch3-bday">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Compression function</td><td>压缩函数</td><td>MD 结构的核心 f</td><td><a href="#ch3-md">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Chaining value</td><td>链接值</td><td>上一块的 f 输出</td><td><a href="#ch3-md">Part III ↗</a></td></tr>
+<tr data-c="3"><td>MD5</td><td>MD5</td><td>128 位，已被攻破</td><td><a href="#ch3-md">Part III ↗</a></td></tr>
+<tr data-c="3"><td>SHA-1 / SHA-2</td><td>SHA-1 / SHA-2</td><td>160 位已淘汰 / 256–512 位</td><td><a href="#ch3-md">Part III ↗</a></td></tr>
+<tr data-c="3"><td>SHA-3 / Keccak</td><td>SHA-3 / Keccak</td><td>海绵结构，2015 标准</td><td><a href="#ch3-sha3">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Sponge construction</td><td>海绵结构</td><td>吸收 + 挤出</td><td><a href="#ch3-sha3">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Bitrate r / capacity c</td><td>比特率 / 容量</td><td>r 进出数据，c 藏在内部</td><td><a href="#ch3-sha3">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Lane (Keccak)</td><td>道</td><td>5×5 状态中 64 位的一个字</td><td><a href="#ch3-sha3">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Round constant</td><td>轮常量</td><td>ι 步骤异或进 A[0,0]</td><td><a href="#ch3-sha3">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Modification detection code (MDC)</td><td>修改检测码</td><td>无密钥摘要，需防篡改信道</td><td><a href="#ch3-mac">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Computation resistance</td><td>计算抗性</td><td>看过标签也造不出新标签</td><td><a href="#ch3-mac">Part III ↗</a></td></tr>
 <tr data-c="3"><td>Preimage / second-preimage resistance</td><td>原像 / 第二原像抗性</td><td>给 h 找 m / 给 m 找 m′</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
 <tr data-c="3"><td>Collision resistance</td><td>抗碰撞性</td><td>找任意一对碰撞很难</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
-<tr data-c="3"><td>Birthday paradox</td><td>生日悖论</td><td>碰撞只需约 2ⁿᐟ²</td><td><a href="#ch3-hash">Part III ↗</a></td></tr>
-<tr data-c="3"><td>Message authentication code (MAC)</td><td>消息认证码</td><td>带密钥的校验值</td><td><a href="#ch3-hmac">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Birthday paradox</td><td>生日悖论</td><td>23 人就有一半概率同生日；碰撞约 1.18·2ⁿᐟ²</td><td><a href="#ch3-bday">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Message authentication code (MAC)</td><td>消息认证码</td><td>带密钥的校验值</td><td><a href="#ch3-mac">Part III ↗</a></td></tr>
 <tr data-c="3"><td>Secret prefix / suffix</td><td>密钥前缀 / 后缀</td><td>H(K‖m) / H(m‖K)，都不安全</td><td><a href="#ch3-hmac">Part III ↗</a></td></tr>
 <tr data-c="3"><td>Length extension attack</td><td>长度扩展攻击</td><td>从公开哈希值继续计算</td><td><a href="#ch3-hmac">Part III ↗</a></td></tr>
 <tr data-c="3"><td>HMAC, ipad / opad</td><td>HMAC，内 / 外填充</td><td>两层哈希嵌入密钥</td><td><a href="#ch3-hmac">Part III ↗</a></td></tr>
-<tr data-c="3"><td>Merkle–Damgård construction</td><td>MD 结构</td><td>压缩函数链式迭代</td><td><a href="#ch3-hmac">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Merkle–Damgård construction</td><td>MD 结构</td><td>压缩函数链式迭代；f 抗碰撞 ⇒ h 抗碰撞</td><td><a href="#ch3-md">Part III ↗</a></td></tr>
 <tr data-c="3"><td>CBC-MAC / CMAC</td><td>基于 CBC 的 MAC</td><td>取 CBC 最后一块；CMAC 加子密钥</td><td><a href="#ch3-cmac">Part III ↗</a></td></tr>
 <tr data-c="3"><td>Subkey K1 / K2</td><td>子密钥</td><td>CMAC 最后一块：未填充 / 已填充</td><td><a href="#ch3-cmac">Part III ↗</a></td></tr>
 <tr data-c="3"><td>Forgery</td><td>伪造</td><td>为未发送的消息造出合法 MAC</td><td><a href="#ch3-cmac">Part III ↗</a></td></tr>
@@ -1105,10 +1284,13 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 <tr data-c="3"><td>Sequence number / counter</td><td>序列号 / 计数器</td><td>拒绝见过的值</td><td><a href="#ch3-replay">Part III ↗</a></td></tr>
 <tr data-c="3"><td>Timestamp</td><td>时间戳</td><td>限定有效时间窗口</td><td><a href="#ch3-replay">Part III ↗</a></td></tr>
 <tr data-c="3"><td>Nonce</td><td>一次性随机数</td><td>number used once</td><td><a href="#ch3-replay">Part III ↗</a></td></tr>
-<tr data-c="3"><td>Asymmetric (public-key) encryption</td><td>非对称（公钥）加密</td><td>每人一对公钥 / 私钥</td><td><a href="#ch3-pk">Part III ↗</a></td></tr>
-<tr data-c="3"><td>Public key / private key</td><td>公钥 / 私钥</td><td>公开的那把叫公钥</td><td><a href="#ch3-pk">Part III ↗</a></td></tr>
-<tr data-c="3"><td>Digital signature</td><td>数字签名</td><td>私钥签名，公钥验证</td><td><a href="#ch3-pk">Part III ↗</a></td></tr>
-<tr data-c="3"><td>Man-in-the-middle</td><td>中间人攻击</td><td>冒充通信双方</td><td><a href="#ch3-pk">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Random nonce / challenge–response</td><td>随机 nonce / 挑战–应答</td><td>验证方出随机数</td><td><a href="#ch3-replay">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Bit-flipping attack</td><td>比特翻转攻击</td><td>流密码密文 ⊕ M′ → 明文 ⊕ M′</td><td><a href="#ch3-intenc">Part III ↗</a></td></tr>
+<tr data-c="3"><td>Data origin authentication</td><td>数据来源认证</td><td>MAC 证明是谁发的</td><td><a href="#ch3-mac">Part III ↗</a></td></tr>
+<tr data-c="4"><td>Asymmetric (public-key) encryption</td><td>非对称（公钥）加密</td><td>每人一对公钥 / 私钥</td><td><a href="#ch3-pk">Part IV ↗</a></td></tr>
+<tr data-c="4"><td>Public key / private key</td><td>公钥 / 私钥</td><td>公开的那把叫公钥</td><td><a href="#ch3-pk">Part IV ↗</a></td></tr>
+<tr data-c="4"><td>Digital signature</td><td>数字签名</td><td>私钥签名，公钥验证</td><td><a href="#ch3-pk">Part IV ↗</a></td></tr>
+<tr data-c="4"><td>Man-in-the-middle</td><td>中间人攻击</td><td>冒充通信双方</td><td><a href="#ch3-pk">Part IV ↗</a></td></tr>
 <tr data-c="4"><td>Greatest common divisor (gcd)</td><td>最大公因数</td><td>gcd(a,b) = gcd(b, a mod b)</td><td><a href="#ch4-gcd">Part IV ↗</a></td></tr>
 <tr data-c="4"><td>Euclidean algorithm</td><td>欧几里得算法 / 辗转相除</td><td>每两步余数至少减半</td><td><a href="#ch4-gcd">Part IV ↗</a></td></tr>
 <tr data-c="4"><td>Extended Euclidean algorithm</td><td>扩展欧几里得算法</td><td>求 x、y 使 ax + ny = gcd</td><td><a href="#ch4-ext">Part IV ↗</a></td></tr>
@@ -1155,22 +1337,27 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 <li><input type="checkbox" id="ck14"><label for="ck14">Attack models weak → strong: ciphertext-only → known-PT → chosen-PT → chosen-CT → adaptive chosen-CT.<span class="zh-inline">攻击模型从弱到强 · <a href="#ch2-attackmodels">复习 ↗</a></span></label></li>
 <li><input type="checkbox" id="ck15"><label for="ck15">Stream ciphers: no integrity, never reuse keystream; RC4 KSA/PRGA, FMS, drop first 256 bytes.<span class="zh-inline">流密码两弱点；RC4 · <a href="#ch2-stream">复习 ↗</a></span></label></li>
 <li><input type="checkbox" id="ck16"><label for="ck16">CSPRNG = next-bit test + state-compromise resistance; BBS construction.<span class="zh-inline">CSPRNG 两要求；BBS · <a href="#ch2-prng">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck17"><label for="ck17">Preimage 2ⁿ, second preimage 2ⁿ, collision 2ⁿᐟ²; CR ⇒ 2PR.<span class="zh-inline">哈希三性质与攻击代价 · <a href="#ch3-hash">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck18"><label for="ck18">Why secret prefix/suffix fail; HMAC formula with ipad 0x36 / opad 0x5C.<span class="zh-inline">前缀/后缀为什么不安全；HMAC 公式 · <a href="#ch3-hmac">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck19"><label for="ck19">CBC-MAC forgery M ‖ (P ⊕ T_M); CMAC subkeys K1 (full) / K2 (padded).<span class="zh-inline">CBC-MAC 伪造；CMAC 子密钥 · <a href="#ch3-cmac">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck20"><label for="ck20">MACs don’t stop replay; counter, timestamp, nonce (+ timestamp) and their problems.<span class="zh-inline">重放三种对策和各自问题 · <a href="#ch3-replay">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck21"><label for="ck21">Public/private key pair; key authenticity problem; inverse ⇔ gcd = 1; φ(pq) = (p−1)(q−1).<span class="zh-inline">公钥入门与数论基础 · <a href="#ch3-pk">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck22"><label for="ck22">Prove gcd(a,b) = gcd(b, a mod b); explain why Euclid needs ≤ 2·log₂ b steps.<span class="zh-inline">欧几里得算法的证明和速度 · <a href="#ch4-gcd">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck23"><label for="ck23">Run extended Euclid as a table (r, q, s, t); prove inverse exists ⇔ gcd = 1; fix negative x by adding n.<span class="zh-inline">扩展欧几里得表格法；逆元存在条件的两个方向 · <a href="#ch4-ext">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck24"><label for="ck24">Prove φ(pq) = (p−1)(q−1) by counting multiples of p and q.<span class="zh-inline">φ(pq) 的计数证明 · <a href="#ch4-phi">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck25"><label for="ck25">Prove Euler’s theorem (multiplying by m permutes ℤₙ*); know why gcd(m,n)=1 is needed.<span class="zh-inline">欧拉定理的置换证明 · <a href="#ch4-euler">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck26"><label for="ck26">RSA keygen, enc, dec by hand (p=3,q=5 and p=5,q=11); gcd(e,φ)=1 is required for d.<span class="zh-inline">RSA 手算全过程 · <a href="#ch4-rsa">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck27"><label for="ck27">Prove (mᵉ)ᵈ ≡ m from ed = 1 + kφ(n) (Euler; full proof mod p and mod q).<span class="zh-inline">RSA 正确性证明 · <a href="#ch4-correct">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck28"><label for="ck28">Square-and-multiply: invariant proof, cost t−1 SQ + HW−1 MUL; 8²⁷ mod 55 = 2.<span class="zh-inline">快速幂：步骤、证明、次数 · <a href="#ch4-sqm">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck29"><label for="ck29">Why e = 65537; why d must be large (Wiener); 100×/1000× slower than AES ⇒ hybrid.<span class="zh-inline">参数选择和混合加密 · <a href="#ch4-practice">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck30"><label for="ck30">e = 3 cube root; gcd attack on re-used primes; φ(n) ⇔ factoring proof (x² − (n−φ+1)x + n = 0); PFS.<span class="zh-inline">四种攻击和前向保密 · <a href="#ch4-attacks">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck17"><label for="ck17">Hash definition (compression, ease of computation); pigeonhole ⇒ collisions exist; three properties; CR ⇒ 2PR proof; weak/strong/TCR terms.<span class="zh-inline">哈希定义、鸽笼原理、三性质与术语 · <a href="#ch3-hash">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck18"><label for="ck18">Birthday problems 1–3: 0.69·N, 0.69·N + 1, 1.18·√N with the e⁻ˣ derivation; costs 2ⁿ, 2ⁿ, 2ⁿᐟ².<span class="zh-inline">生日问题推导与暴力代价 · <a href="#ch3-bday">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck19"><label for="ck19">Merkle–Damgård chain + length padding; f CR ⇒ h CR; MD5 padding, A–D, F/G/H/I, T[i]; MD5/SHA-1 attack timeline; only signatures need CR.<span class="zh-inline">MD 结构、MD5 细节、攻击史 · <a href="#ch3-md">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck20"><label for="ck20">Sponge: r + c = 1600, absorb / squeeze; θ ρ π χ ι and what each one is for (χ = only non-linear step).<span class="zh-inline">海绵结构与 Keccak 五个步骤 · <a href="#ch3-sha3">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck21"><label for="ck21">MDC vs MAC; MAC definition with computation resistance.<span class="zh-inline">MDC 与 MAC 的区别；MAC 定义 · <a href="#ch3-mac">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck22"><label for="ck22">Why secret prefix/suffix fail; HMAC formula with ipad 0x36 / opad 0x5C; why hash twice and why two constants.<span class="zh-inline">前缀/后缀为什么不安全；HMAC 公式和设计理由 · <a href="#ch3-hmac">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck23"><label for="ck23">CBC-MAC forgery M ‖ (P ⊕ T_M) and its derivation; CMAC subkeys L = E_K(0ᵇ), K1, K2 with R_b; why masking helps.<span class="zh-inline">CBC-MAC 伪造推导；CMAC 子密钥计算 · <a href="#ch3-cmac">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck24"><label for="ck24">MACs don’t stop replay; counter, timestamp, nonce (+ timestamp) and their problems; out-of-order packets; random-nonce challenge–response.<span class="zh-inline">重放对策、各自问题、随机 nonce 协议 · <a href="#ch3-replay">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck25"><label for="ck25">Encryption ≠ integrity: stream-cipher bit flip M ⊕ M′; always separate keys.<span class="zh-inline">加密不提供完整性 · <a href="#ch3-intenc">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck26"><label for="ck26">Public/private key pair; key authenticity problem; inverse ⇔ gcd = 1; φ(pq) = (p−1)(q−1).<span class="zh-inline">公钥入门与数论基础 · <a href="#ch3-pk">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck27"><label for="ck27">Prove gcd(a,b) = gcd(b, a mod b); explain why Euclid needs ≤ 2·log₂ b steps.<span class="zh-inline">欧几里得算法的证明和速度 · <a href="#ch4-gcd">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck28"><label for="ck28">Run extended Euclid as a table (r, q, s, t); prove inverse exists ⇔ gcd = 1; fix negative x by adding n.<span class="zh-inline">扩展欧几里得表格法；逆元存在条件的两个方向 · <a href="#ch4-ext">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck29"><label for="ck29">Prove φ(pq) = (p−1)(q−1) by counting multiples of p and q.<span class="zh-inline">φ(pq) 的计数证明 · <a href="#ch4-phi">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck30"><label for="ck30">Prove Euler’s theorem (multiplying by m permutes ℤₙ*); know why gcd(m,n)=1 is needed.<span class="zh-inline">欧拉定理的置换证明 · <a href="#ch4-euler">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck31"><label for="ck31">RSA keygen, enc, dec by hand (p=3,q=5 and p=5,q=11); gcd(e,φ)=1 is required for d.<span class="zh-inline">RSA 手算全过程 · <a href="#ch4-rsa">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck32"><label for="ck32">Prove (mᵉ)ᵈ ≡ m from ed = 1 + kφ(n) (Euler; full proof mod p and mod q).<span class="zh-inline">RSA 正确性证明 · <a href="#ch4-correct">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck33"><label for="ck33">Square-and-multiply: invariant proof, cost t−1 SQ + HW−1 MUL; 8²⁷ mod 55 = 2.<span class="zh-inline">快速幂：步骤、证明、次数 · <a href="#ch4-sqm">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck34"><label for="ck34">Why e = 65537; why d must be large (Wiener); 100×/1000× slower than AES ⇒ hybrid.<span class="zh-inline">参数选择和混合加密 · <a href="#ch4-practice">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck35"><label for="ck35">e = 3 cube root; gcd attack on re-used primes; φ(n) ⇔ factoring proof (x² − (n−φ+1)x + n = 0); PFS.<span class="zh-inline">四种攻击和前向保密 · <a href="#ch4-attacks">复习 ↗</a></span></label></li>
 </ul>
-<p class="foot">Sources: lecture slides Ch. 1 and Ch. 2 (WiSe 26/27), your weekly notes (through week 7, Euclid and RSA), the cleaned-up lecture transcript on MACs and replay, and the exercise solutions. Proofs marked 课堂补充 are standard textbook proofs added where the lecture skipped or postponed them. Slide images: Ch. 2 slides 39 and 69.<span class="zh-inline">勾选进度只保存在你这台设备的浏览器里。</span></p>
+<p class="foot">Sources: lecture slides Ch. 1, Ch. 2 and Ch. 3 (WiSe 26/27), your weekly notes (through week 7, Euclid and RSA), the cleaned-up lecture transcript on MACs and replay, and the exercise solutions. Proofs marked 课堂补充 are standard textbook proofs added where the lecture skipped or postponed them. Slide images: Ch. 2 slides 39 and 69.<span class="zh-inline">勾选进度只保存在你这台设备的浏览器里。</span></p>
 
   </main>
 </div>
