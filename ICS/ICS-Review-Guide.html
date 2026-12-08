@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ICS Review Guide</title><meta name="claude:search" content="ICS Review Guide: bilingual (English + Chinese) exam review for Introduction to Cyber Security, chapters 1-4 (security goals, classical and modern symmetric ciphers, DES, AES, modes, hashes, MACs, replay, RSA and number theory) with design rationale, folded Q&A and worked exercises with reasoning."></head><body><meta name="claude:viewport-fit-sides" content="cover">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ICS Review Guide</title><meta name="claude:search" content="ICS Review Guide: bilingual (English + Chinese) exam review for Introduction to Cyber Security, chapters 1-4 (security goals, symmetric ciphers, DES, AES, modes, hashes, MACs, RSA and number theory, Diffie-Hellman, ElGamal, elliptic curves) with proofs, design rationale, folded Q&amp;A and worked exercises."></head><body><meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -334,6 +334,15 @@ body.only-zh .en{display:none}
 <a class="t3" href="#ch4-sqm"><span class="n">4.7</span>Square-and-multiply</a>
 <a class="t3" href="#ch4-practice"><span class="n">4.8</span>RSA in practice</a>
 <a class="t3" href="#ch4-attacks"><span class="n">4.9</span>Attacks and the security of RSA</a>
+<a class="t2" href="#ch5">Diffie–Hellman, ElGamal and elliptic curves</a>
+<a class="t3" href="#ch5-modexp"><span class="n">5.1</span>Square-and-multiply with reduction at every step</a>
+<a class="t3" href="#ch5-dh"><span class="n">5.2</span>Diffie–Hellman key exchange</a>
+<a class="t3" href="#ch5-mitm"><span class="n">5.3</span>Man-in-the-middle attack on Diffie–Hellman</a>
+<a class="t3" href="#ch5-hard"><span class="n">5.4</span>DLP, CDH and DDH</a>
+<a class="t3" href="#ch5-elgamal"><span class="n">5.5</span>ElGamal encryption</a>
+<a class="t3" href="#ch5-reuse"><span class="n">5.6</span>ElGamal with a reused key</a>
+<a class="t3" href="#ch5-ecc"><span class="n">5.7</span>Elliptic curves: why, and key sizes</a>
+<a class="t3" href="#ch5-curve"><span class="n">5.8</span>Elliptic curves over ℤₚ and point addition</a>
 <a class="t2" href="#ex">Exercises with reasoning</a>
 <a class="t3" href="#ex1"><span class="n">E1</span>Exercise 1 · Terminology</a>
 <a class="t3" href="#ex2"><span class="n">E2</span>Exercise 2 · Basic ciphers</a>
@@ -388,6 +397,15 @@ body.only-zh .en{display:none}
 <a class="t3" href="#ch4-sqm"><span class="n">4.7</span>Square-and-multiply</a>
 <a class="t3" href="#ch4-practice"><span class="n">4.8</span>RSA in practice</a>
 <a class="t3" href="#ch4-attacks"><span class="n">4.9</span>Attacks and the security of RSA</a>
+<a class="t2" href="#ch5">Diffie–Hellman, ElGamal and elliptic curves</a>
+<a class="t3" href="#ch5-modexp"><span class="n">5.1</span>Square-and-multiply with reduction at every step</a>
+<a class="t3" href="#ch5-dh"><span class="n">5.2</span>Diffie–Hellman key exchange</a>
+<a class="t3" href="#ch5-mitm"><span class="n">5.3</span>Man-in-the-middle attack on Diffie–Hellman</a>
+<a class="t3" href="#ch5-hard"><span class="n">5.4</span>DLP, CDH and DDH</a>
+<a class="t3" href="#ch5-elgamal"><span class="n">5.5</span>ElGamal encryption</a>
+<a class="t3" href="#ch5-reuse"><span class="n">5.6</span>ElGamal with a reused key</a>
+<a class="t3" href="#ch5-ecc"><span class="n">5.7</span>Elliptic curves: why, and key sizes</a>
+<a class="t3" href="#ch5-curve"><span class="n">5.8</span>Elliptic curves over ℤₚ and point addition</a>
 <a class="t2" href="#ex">Exercises with reasoning</a>
 <a class="t3" href="#ex1"><span class="n">E1</span>Exercise 1 · Terminology</a>
 <a class="t3" href="#ex2"><span class="n">E2</span>Exercise 2 · Basic ciphers</a>
@@ -401,7 +419,7 @@ body.only-zh .en{display:none}
   <div class="chap">Introduction to Cyber Security · BTU · WiSe 26/27</div>
   <h1>ICS Review Guide</h1>
   <div class="h1zh">ICS 复习指南（中英对照）</div>
-  <p class="sub">Chapter 1 (Introduction), Chapter 2 (Symmetric Encryption), Chapter 3 (Integrity Protection: hash functions, MACs, replay) and Chapter 4 so far (public key, the Euclidean algorithm and RSA), with full proofs for the math, sorted by topic.<span class="zh-inline">按知识点整理第 1 章、第 2 章、第 3 章（完整性保护：哈希、MAC、重放）和第 4 章目前讲到的部分（公钥入门、欧几里得算法与 RSA），每个数学结论都讲清原理并给出证明。每个知识点先给英文原意，再配中文讲解；考点、易错点、设计理由用彩色框标出；每节末尾有折叠的细节问答；最后的“练习精讲”把 Exercise 1–5 每道题配上解题思路和折叠答案。</span></p>
+  <p class="sub">Chapter 1 (Introduction), Chapter 2 (Symmetric Encryption), Chapter 3 (Integrity Protection: hash functions, MACs, replay) and Chapter 4 so far (public key, the Euclidean algorithm, RSA, Diffie–Hellman, ElGamal and the start of elliptic curves), with full proofs for the math, sorted by topic.<span class="zh-inline">按知识点整理第 1 章、第 2 章、第 3 章（完整性保护：哈希、MAC、重放）和第 4 章目前讲到的部分（公钥入门、欧几里得算法、RSA、DH、ElGamal 和椭圆曲线入门），每个数学结论都讲清原理并给出证明。每个知识点先给英文原意，再配中文讲解；考点、易错点、设计理由用彩色框标出；每节末尾有折叠的细节问答；最后的“练习精讲”把 Exercise 1–5 每道题配上解题思路和折叠答案。</span></p>
   <div class="legend">
     <span class="lg lg-defn">Definition 定义</span>
     <span class="lg lg-zh">中文讲解</span>
@@ -421,6 +439,7 @@ body.only-zh .en{display:none}
   <a class="card" href="#ch2"><span class="no">PART II · CHAPTER 2</span><b>Symmetric Encryption</b><span>对称加密：古典密码 → DES → AES → 工作模式 → 流密码</span><small>2.1 – 2.12 · Exercises 2, 3, 4</small></a>
   <a class="card" href="#ch3"><span class="no">PART III · CHAPTER 3</span><b>Integrity Protection</b><span>哈希、生日攻击、MD5 / SHA、Keccak、MAC、HMAC、CMAC、重放</span><small>3.1 – 3.9 · Exercise 5</small></a>
   <a class="card" href="#ch4"><span class="no">PART IV · CHAPTER 4</span><b>Public Key &amp; RSA</b><span>公钥入门、欧几里得、逆元、欧拉定理、RSA、快速幂、攻击，全部带证明</span><small>4.0 – 4.9</small></a>
+  <a class="card" href="#ch5"><span class="no">PART V · CHAPTER 4</span><b>DH, ElGamal &amp; ECC</b><span>每步取模的快速幂、DH 与中间人、DLP/CDH/DDH、ElGamal 与重用攻击、椭圆曲线定义与点加法</span><small>5.1 – 5.8</small></a>
   <a class="card" href="#ex"><span class="no">PART E · EXERCISES</span><b>Exercises with Reasoning</b><span>练习精讲：Exercise 1–5 每题配解题思路，答案折叠</span><small>E1 – E5</small></a>
   <a class="card" href="#glossary"><span class="no">REVIEW TOOLS</span><b>Glossary &amp; Checklist</b><span>英中术语表（可搜索）与考前必记清单</span><small>可勾选进度，自动保存在本机</small></a>
 </div>
@@ -1130,7 +1149,7 @@ loop:
 <!-- ======================= PART IV ======================= -->
 <h2 id="ch4"><span class="pt">Part IV · Chapter 4 (weeks 6 – 7)</span>Public key, RSA and the number theory behind it<span class="hzh">公钥密码、RSA 与背后的数论：原理和证明</span></h2>
 <p class="partnote">From your week 7 notes (lectures 12.01 – 12.03; Chapter 4 has no slides yet) · <a class="exlink note" href="weekly/第07周-12.01-12.03-欧几里得算法与RSA.pdf" target="_blank" rel="noopener"><span class="exn">笔记</span><span>第 7 周笔记：欧几里得算法与 RSA</span></a> · lecture recording 12.03 (transcript saved separately)</p>
-<div class="zh"><span class="tag">读法</span>这一部分每个算法都按“它做什么 → 为什么对（定理 + 证明）→ 手算例子”来写。灰色竖线框是证明，可以先看例子再回来看证明。标着<b>课堂补充</b>的证明课上没完整讲（欧拉定理老师推迟到下节课），但它们正是“为什么这样算是对的”的答案。</div>
+<div class="zh"><span class="tag">读法</span>这一部分每个算法都按“它做什么 → 为什么对（定理 + 证明）→ 手算例子”来写。灰色竖线框是证明，可以先看例子再回来看证明。标着<b>课堂补充</b>的证明课上没完整讲（欧拉定理的互素情形 12.08 已讲，见 4.4），但它们正是“为什么这样算是对的”的答案。</div>
 
 <h3 id="ch3-pk"><span class="num">4.0</span>Asymmetric encryption: first ideas <span class="hzh">非对称加密入门</span></h3>
 <p class="en">Each party has a <b>key pair</b>: a <b>private key</b> and a <b>public key</b>. Mathematically the two keys are a matched pair; “public” and “private” only say which one you publish and which one you keep. No secret channel is needed to share the public key, which solves the key-distribution problem of symmetric crypto.</p>
@@ -1238,7 +1257,7 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 </div>
 <h3 id="ch4-euler"><span class="num">4.4</span>Euler’s theorem <span class="hzh">欧拉定理（RSA 正确性的核心）</span></h3>
 <div class="defn"><span class="dt">Theorem 4.4 · Euler</span>If gcd(m, n) = 1, then <mark>m<sup>φ(n)</sup> ≡ 1 (mod n)</mark>.<br><b>Fermat’s little theorem</b> is the case n = p prime: if p ∤ m then m<sup>p−1</sup> ≡ 1 (mod p).</div>
-<div class="proof"><span class="ph">Proof · 证明（课堂补充：老师推迟到第 8 周讲）</span>
+<div class="proof"><span class="ph">Proof · 证明（12.08 课上讲了互素情形；一般情形下节课讲）</span>
 <p>Let a₁, a₂, …, a<sub>φ</sub> be the φ(n) numbers in {1, …, n} coprime to n. Multiply each by m and reduce mod n: m·a₁, …, m·a<sub>φ</sub>.</p>
 <ol>
 <li><b>Still coprime to n.</b> m and aᵢ both have inverses, so m·aᵢ has the inverse aᵢ⁻¹·m⁻¹. Each m·aᵢ mod n is therefore again one of the a’s.</li>
@@ -1399,6 +1418,169 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 <details class="qa"><summary>什么是前向保密？为什么直接用 RSA 传会话密钥没有前向保密？</summary><div>前向保密：即使长期私钥以后泄露，过去的会话也不能被解密。如果会话密钥是用 RSA 公钥加密后发送的，攻击者录下所有流量，等私钥泄露后就能解开每个会话的密钥。用临时的 Diffie–Hellman（每次新生成、用完即删）协商会话密钥，就没有这个问题。</div></details>
 </div>
 
+<!-- ======================= PART V ======================= -->
+<h2 id="ch5"><span class="pt">Part V · Chapter 4 (week 8)</span>Diffie–Hellman, ElGamal and elliptic curves<span class="hzh">离散对数家族：DH、ElGamal 与椭圆曲线</span></h2>
+<p class="partnote">From your week 8 notes (lecture 12.08; Chapter 4 has no slides yet) · <a class="exlink note" href="weekly/第08周-12.08-欧拉定理DH-ElGamal与ECC.pdf" target="_blank" rel="noopener"><span class="exn">笔记</span><span>第 8 周笔记：欧拉定理、DH、ElGamal 与 ECC</span></a> · lecture recording 12.08 and blackboard photo (transcript saved separately). Euler’s theorem (coprime case) was proved in this lecture; it is in 4.4.</p>
+<div class="zh"><span class="tag">读法</span>RSA 靠“分解难”，这一部分的方法都靠“离散对数难”。顺序是：先复习每步取模的快速幂（5.1），再看 DH 怎样协商密钥（5.2）、为什么怕中间人（5.3）、三个难题的强弱（5.4），然后把加密插进 DH 得到 ElGamal（5.5、5.6），最后换一个群：椭圆曲线（5.7、5.8）。</div>
+
+<h3 id="ch5-modexp"><span class="num">5.1</span>Square-and-multiply with reduction at every step <span class="hzh">每一步都取模的快速幂</span></h3>
+<p class="en">Rule from 4.8: write the exponent in binary, scan left to right; <b>always square, and multiply by x when the next bit is 1</b>. New in this lecture: <b>reduce mod n after every square and every multiply</b>. That means more modular operations, but every intermediate value stays below n. Reducing only at the end would create numbers far too large to compute with. The naive method costs a number of multiplications linear in the exponent; square-and-multiply is logarithmic. Another method (presented in the exercise) gives the same result.</p>
+<div class="callout example"><span class="ct">✎ 例 · Slide example 123⁵⁴ mod 678 = 87</span>54 = 110110₂, prefixes 1 → 11 → 110 → 1101 → 11011 → 110110.
+<div class="tablewrap"><table>
+<thead><tr><th>next bit</th><th>operations (mod 678)</th><th>value</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>SQ 123² = 15129 ≡ 213 · MUL 213·123 ≡ 435</td><td>123³ ≡ 435</td></tr>
+<tr><td>0</td><td>SQ 435² ≡ 63</td><td>123⁶ ≡ 63</td></tr>
+<tr><td>1</td><td>SQ 63² ≡ 579 · MUL 579·123 ≡ 27</td><td>123¹³ ≡ 27</td></tr>
+<tr><td>1</td><td>SQ 27² ≡ 51 · MUL 51·123 ≡ 171</td><td>123²⁷ ≡ 171</td></tr>
+<tr><td>0</td><td>SQ 171² ≡ 87</td><td>123⁵⁴ ≡ <b>87</b></td></tr>
+</tbody></table></div>
+5 SQ + 3 MUL = <b>8 multiplications</b> (each followed by a division for the reduction), instead of 53.<span class="zh-inline">录音里念的中间数识别错了，这里每一步都重新算过。</span></div>
+<div class="callout dsg"><span class="ct">⚙ 为什么这样设计 · 为什么可以中途取模</span><p>(a·b) mod n = ((a mod n)·(b mod n)) mod n，所以中途取模不改变最终结果，却让每一步的数都小于 n。对 2048 位的 n，中间结果最多约 4096 位；如果最后才取模，123⁵⁴ 这样的小例子已经有 113 位十进制数，真实的 2048 位指数根本写不下。</p></div>
+<div class="qablock"><span class="qh">细节问答 · Q&amp;A（点开看答案）</span>
+<details class="qa"><summary>为什么 e = 65537 让加密特别快？</summary><div>65537 = 1 0000 0000 0000 0001₂：开头的 1 之后只有最后一位是 1，所以只要 16 次平方和 1 次乘法。老师的说法：指数里 0 越多，快速幂越快；数的二进制表示是唯一的，但我们可以选指数。</div></details>
+<details class="qa"><summary>中途取模是不是增加了工作量？</summary><div>取模次数多了，但每次乘法的操作数都小于 n，乘法本身快得多。总体上大大节省，而且只有这样才算得动。</div></details>
+</div>
+
+<h3 id="ch5-dh"><span class="num">5.2</span>Diffie–Hellman key exchange <span class="hzh">DH 密钥交换</span></h3>
+<p class="en">Purpose: two parties agree on a <b>symmetric key over a public channel</b>. The protocol is asymmetric in nature, but its result is a shared symmetric key. Its big advantage is <b>perfect forward secrecy</b>: the exchanged values may be public, yet the session key cannot be derived from them, even if long-term keys leak later (compare RSA key transport in 4.9). Security rests on the <b>discrete logarithm problem</b> (RSA: factoring).</p>
+<figure><div class="scroll"><svg viewBox="0 0 560 230" style="max-width:560px" role="img" aria-label="Diffie–Hellman 流程">
+<g font-size="13" fill="currentColor">
+<rect x="10" y="10" width="150" height="34" rx="8" fill="none" stroke="currentColor"/><text x="85" y="32" text-anchor="middle" font-weight="600">Alice · secret a</text>
+<rect x="400" y="10" width="150" height="34" rx="8" fill="none" stroke="currentColor"/><text x="475" y="32" text-anchor="middle" font-weight="600">Bob · secret b</text>
+<text x="280" y="30" text-anchor="middle" opacity=".75">public: p, g</text>
+<text x="85" y="72" text-anchor="middle">A = gᵃ mod p</text><text x="475" y="72" text-anchor="middle">B = gᵇ mod p</text>
+<line x1="160" y1="98" x2="395" y2="98" stroke="#2563eb" stroke-width="2"/><path d="M395 93 L405 98 L395 103Z" fill="#2563eb"/><text x="280" y="92" text-anchor="middle" fill="#2563eb">A</text>
+<line x1="400" y1="128" x2="165" y2="128" stroke="#2563eb" stroke-width="2"/><path d="M165 123 L155 128 L165 133Z" fill="#2563eb"/><text x="280" y="122" text-anchor="middle" fill="#2563eb">B</text>
+<text x="85" y="166" text-anchor="middle">K = Bᵃ mod p</text><text x="475" y="166" text-anchor="middle">K = Aᵇ mod p</text>
+<text x="280" y="200" text-anchor="middle" font-weight="600" fill="#b45309">K = gᵃᵇ mod p · e.g. p=17, g=3, a=7, b=4 → A=11, B=13, K=4</text>
+<text x="280" y="222" text-anchor="middle" opacity=".7">Eve sees p, g, A, B — needs a or b (discrete log)</text>
+</g></svg></div><figcaption>Each side raises the value it receives to its own secret exponent.<span class="zh-inline">把收到的值做自己秘密的次方，双方得到同一个 g^(ab) mod p。</span></figcaption></figure>
+<ol class="en">
+<li>Public: a prime <b>p</b> and a <b>generator g</b> (the powers of g reach every element of ℤₚ*).</li>
+<li>Alice chooses secret a, sends <b>A = gᵃ mod p</b>. Bob chooses secret b, sends <b>B = gᵇ mod p</b>.</li>
+<li>Alice computes <b>Bᵃ</b>, Bob computes <b>Aᵇ</b> (mod p). Both equal <b>g<sup>ab</sup> mod p</b>.</li>
+</ol>
+<div class="defn"><span class="dt">Definition 5.2 · Discrete logarithm problem (DLP)</span>Given p, g and A = gᵃ mod p, find a. No efficient algorithm is known; one has to try all exponents.</div>
+<div class="proof"><span class="ph">Proof · 双方的密钥为什么相同</span>
+<p>Bᵃ ≡ (gᵇ)ᵃ = g<sup>ba</sup> = g<sup>ab</sup> = (gᵃ)ᵇ ≡ Aᵇ (mod p), because exponents of the same base multiply and multiplication is commutative. Reducing A or B mod p before exponentiating does not change the result (5.1). <span class="qed">∎</span></p></div>
+<div class="callout example"><span class="ct">✎ 例 · Lecture example p = 17, g = 3</span><div class="formula">a = 7: A = 3⁷ mod 17 = 11 &nbsp;&nbsp; b = 4: B = 3⁴ mod 17 = 13<br>Alice: 13⁷ mod 17 = 4 &nbsp;&nbsp; Bob: 11⁴ mod 17 = 4 &nbsp;⇒&nbsp; K = 4</div>Public: 11 and 13. Secret: 7 and 4.<span class="zh-inline">课上还用 5.1 的例子说明离散对数：知道 123、678 和 87，没有高效方法求出 54（678 不是素数，只是示意）。</span></div>
+<div class="callout int"><span class="ct">◆ 课堂问答 · 交换了 A 和 B 以后，怎样算共同密钥？</span>Student: Alice sends A to Bob, and Bob raises it to the power b; Alice does the same with her exponent. Lecturer: exactly, the common secret is g<sup>ab</sup> mod p.<span class="zh-inline">要点：拿对方的值，做自己秘密的次方，再 mod p。</span></div>
+<div class="qablock"><span class="qh">细节问答 · Q&amp;A（点开看答案）</span>
+<details class="qa"><summary>生成元 g 是什么意思？</summary><div>g, g², g³, … mod p 能取遍 1 到 p − 1 的所有数。这样 gᵃ 可以是任何值，攻击者无法从值的范围猜出 a 的范围。p = 17 时 3 是生成元：3 的 1 到 16 次方正好是 1 到 16 的一个排列。</div></details>
+<details class="qa"><summary>为什么 DH 有前向保密，RSA 传密钥没有？</summary><div>DH 的会话密钥从不在网上出现，每次会话用新的 a、b，用完删除。RSA 传密钥时，会话密钥的密文被录下来，长期私钥一旦泄露，所有录下的会话都能解开。</div></details>
+<details class="qa"><summary>攻击者看到 p、g、A、B，缺什么？</summary><div>缺 a 或 b。有了其中一个就能算出 K = Bᵃ 或 Aᵇ。求 a 就是离散对数问题。</div></details>
+</div>
+
+<h3 id="ch5-mitm"><span class="num">5.3</span>Man-in-the-middle attack on Diffie–Hellman <span class="hzh">中间人攻击</span></h3>
+<p class="en">DH is secure against a <b>passive</b> eavesdropper, but on its own it is <b>vulnerable to a man-in-the-middle</b>, because A and B are <b>not integrity-protected</b>: nobody knows who really sent them. Eve picks her own a*, b*, runs one exchange with Alice and one with Bob, and ends up with <b>two different keys</b>. Both links are encrypted, but Eve decrypts, reads, modifies and re-encrypts everything.</p>
+<div class="callout int"><span class="ct">◆ 课堂问答 · 怎样让 Bob 确认 A 真的来自 Alice？</span>Student: a signature. Lecturer: right. If A is signed, Eve cannot insert her own value and have Bob plausibly accept it.<span class="zh-inline">对交换的值签名（实际中配合证书确认公钥属于谁，见 4.0 的核心问题）。</span></div>
+<div class="callout warn"><span class="ct">! 易错</span>“DH 是安全的”只对被动攻击者成立。没有认证的 DH 防不了主动攻击。<span class="zh-inline">考试问“DH 能防什么、不能防什么”时两句都要写。</span></div>
+<div class="qablock"><span class="qh">细节问答 · Q&amp;A（点开看答案）</span>
+<details class="qa"><summary>中间人攻击时 Alice 和 Bob 能发现吗？</summary><div>单靠 DH 不能：双方都完成了一次正常的交换，也都得到了能用的密钥，只是对方其实是 Eve。只有认证（签名、证书、事先比对指纹）能发现。</div></details>
+<details class="qa"><summary>签名之后，前向保密还在吗？</summary><div>在。签名只用长期私钥证明“这个 A 是我发的”，会话密钥仍由临时的 a、b 决定。以后签名私钥泄露，攻击者能冒充新的会话，但解不开过去的会话。这就是 4.9 里“DH + RSA 签名”的组合。</div></details>
+</div>
+
+<h3 id="ch5-hard"><span class="num">5.4</span>DLP, CDH and DDH <span class="hzh">三个难题的强弱</span></h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Problem</th><th>Given</th><th>Task</th></tr></thead>
+<tbody>
+<tr><td>Discrete logarithm (DLP)</td><td>gᵃ mod p</td><td>find a</td></tr>
+<tr><td>Computational Diffie–Hellman (CDH)</td><td>gᵃ, gᵇ</td><td>compute g<sup>ab</sup> (the key itself)</td></tr>
+<tr><td>Decisional Diffie–Hellman (DDH)</td><td>gᵃ, gᵇ and a candidate</td><td>decide whether it is g<sup>ab</sup></td></tr>
+</tbody></table></div>
+<div class="defn"><span class="dt">Theorem 5.4 · Reductions</span>DLP solvable ⇒ CDH solvable ⇒ DDH solvable. So DDH is at most as hard as CDH, and CDH at most as hard as DLP. Precisely, the security of Diffie–Hellman rests on the <mark>DDH assumption</mark>; “discrete logarithm” is the rough statement.</div>
+<div class="proof"><span class="ph">Proof · 一步步归约</span>
+<ol>
+<li>DLP ⇒ CDH: from gᵃ compute a, then (gᵇ)ᵃ = g<sup>ab</sup>.</li>
+<li>CDH ⇒ DDH (课堂补充): compute g<sup>ab</sup> and compare it with the candidate. <span class="qed">∎</span></li>
+</ol></div>
+<div class="callout dsg"><span class="ct">⚙ 为什么这样设计 · 为什么要用最弱的假设 DDH</span><p>攻击者不一定要求出 a，他只想要密钥，甚至只想知道“这个值是不是密钥”。DDH 难，意味着连这点信息都得不到，所以协商出的密钥看起来和随机数一样。安全性建立在最容易被攻破的那个问题上，结论才最可靠。</p></div>
+<div class="qablock"><span class="qh">细节问答 · Q&amp;A（点开看答案）</span>
+<details class="qa"><summary>“CDH 比 DLP 容易”是什么意思？</summary><div>不是说 CDH 已经能解，而是：任何能解 DLP 的方法都能拿来解 CDH，反过来不一定。所以 CDH 不会比 DLP 更难。</div></details>
+<details class="qa"><summary>考试里写“DH 基于离散对数问题”算错吗？</summary><div>不算错，老师自己也这样笼统地说。追问“更准确”时答：DH 依赖 DDH 假设，DLP ⇒ CDH ⇒ DDH。</div></details>
+</div>
+
+<h3 id="ch5-elgamal"><span class="num">5.5</span>ElGamal encryption <span class="hzh">ElGamal：把加密插进 DH</span></h3>
+<p class="en">DH only agrees on a key; it does not encrypt. <b>ElGamal</b> plugs encryption into DH. It is slower than RSA and rests on the discrete logarithm / DDH problem.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Step</th><th>ElGamal</th><th>DH counterpart</th></tr></thead>
+<tbody>
+<tr><td>Key generation</td><td>prime p, generator g, secret x; <b>y = gˣ mod p</b>; public (p, g, y), private x</td><td>Alice’s half</td></tr>
+<tr><td>Encrypt 1</td><td>random r; <b>a = gʳ mod p</b></td><td>Bob’s half</td></tr>
+<tr><td>Encrypt 2</td><td>one-time key <b>K = yʳ mod p</b> = g<sup>xr</sup></td><td>shared key</td></tr>
+<tr><td>Encrypt 3</td><td><b>c = m·K mod p</b>; send <b>(a, c)</b></td><td>multiplication instead of AES</td></tr>
+<tr><td>Decrypt</td><td><b>K = aˣ mod p</b>, <b>m = c·K⁻¹ mod p</b></td><td>receiver computes the shared key</td></tr>
+</tbody></table></div>
+<div class="defn"><span class="dt">Theorem 5.5 · Correctness</span>For (a, c) produced as above, c·(aˣ)⁻¹ ≡ m (mod p).</div>
+<div class="proof"><span class="ph">Proof · 双方算出同一个 K</span>
+<p>aˣ ≡ (gʳ)ˣ = g<sup>rx</sup> = (gˣ)ʳ ≡ yʳ = K. K is invertible mod p because p is prime and K ≢ 0. So c·K⁻¹ ≡ m·K·K⁻¹ ≡ m. <span class="qed">∎</span></p></div>
+<div class="callout example"><span class="ct">✎ 例 · 课堂补充，沿用 DH 的数</span><div class="formula">p = 17, g = 3, x = 7 ⇒ y = 11. &nbsp; m = 5, r = 4: a = 3⁴ = 13, K = 11⁴ ≡ 4, c = 5·4 = 20 ≡ 3 → send (13, 3)<br>Decrypt: K = 13⁷ ≡ 4, K⁻¹ = 13 (4·13 = 52 ≡ 1), m = 3·13 = 39 ≡ 5 ✓</div></div>
+<div class="callout int"><span class="ct">◆ 课堂问答 · 怎样算 K⁻¹？</span>Student: extended Euclid? Lecturer: of course. All numbers are integers; K⁻¹ is not 1/K, since real numbers are not part of this group.<span class="zh-inline">K⁻¹ 是模 p 的乘法逆元，用扩展欧几里得算法（4.2）求。</span></div>
+<div class="callout dsg"><span class="ct">⚙ 为什么这样设计 · 为什么 ElGamal 不需要交互</span><p>普通 DH 要等对方回一个值才能得到密钥。ElGamal 把接收方的那一半 y 提前公开成公钥，发送方自己生成另一半 a = gʳ，和密文一起发出去，所以可以“离线”加密，接收方以后再解密。代价是密文长度是明文的两倍（要带上 a）。</p></div>
+<div class="qablock"><span class="qh">细节问答 · Q&amp;A（点开看答案）</span>
+<details class="qa"><summary>ElGamal 的私钥、公钥分别是什么？</summary><div>私钥是指数 x；公钥是 (p, g, y = gˣ mod p)。从 y 求 x 就是离散对数问题。</div></details>
+<details class="qa"><summary>同一条消息加密两次，密文一样吗？</summary><div>不一样，因为每次的 r 不同，a 和 K 都不同。这叫概率加密。教科书 RSA 是确定性的，同一个 m 永远得到同一个 c。</div></details>
+</div>
+
+<h3 id="ch5-reuse"><span class="num">5.6</span>ElGamal with a reused key <span class="hzh">重用 K 的攻击</span></h3>
+<p class="en">For long messages split into blocks it is <b>not safe to use the same K for more than one block</b>. Knowing one block (a standard header, a message that always starts with “hello”) must never help to decrypt another, and here it does.</p>
+<div class="defn"><span class="dt">Theorem 5.6 · Known-plaintext attack on reused K</span>If c₁ = m₁·K and c₂ = m₂·K (mod p) with the same K, and m₁ is known, then <mark>m₂ ≡ c₁⁻¹·c₂·m₁ (mod p)</mark>.</div>
+<div class="proof"><span class="ph">Proof · K 被消掉</span>
+<p>c₁⁻¹·c₂·m₁ ≡ (m₁K)⁻¹·(m₂K)·m₁ = m₁⁻¹K⁻¹·m₂K·m₁ = m₂. Everything on the left is public or known, and c₁⁻¹ comes from extended Euclid. <span class="qed">∎</span></p></div>
+<div class="callout example"><span class="ct">✎ 例</span>p = 17, c₁ = 3, c₂ = 12, m₁ = 5: c₁⁻¹ = 6 (3·6 = 18 ≡ 1), m₂ = 6·12·5 = 360 ≡ <b>3</b>. Check: K = c₁·m₁⁻¹ = 3·7 ≡ 4, and 3·4 = 12 = c₂ ✓.</div>
+<div class="callout dsg"><span class="ct">⚙ 为什么这样设计 · 每块都要新的 r</span><p>K = yʳ 就是一次性密钥，道理和一次一密（2.3）一样：重复使用，两块密文的比值里 K 就消掉了。新的 r 让每块的 K 互不相关。这个攻击需要已知一块明文，条件很强，但现代方案绝不允许“知道一块就能解另一块”。</p></div>
+<div class="qablock"><span class="qh">细节问答 · Q&amp;A（点开看答案）</span>
+<details class="qa"><summary>这和 ECB 的问题有什么相似之处？</summary><div>都是“同一个密钥状态重复使用”泄露了块之间的关系。ECB 里相同明文块得到相同密文块；ElGamal 重用 K 时，密文之比等于明文之比。</div></details>
+</div>
+
+<h3 id="ch5-ecc"><span class="num">5.7</span>Elliptic curves: why, and key sizes <span class="hzh">为什么要椭圆曲线</span></h3>
+<p class="en">Goal: an asymmetric scheme <b>more efficient than RSA</b>. Idea: keep the discrete logarithm problem, but move it to a group where it is <b>harder</b> than in ℤₚ*. Then keys can be shorter and computations use smaller numbers.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Symmetric security (bits)</th><th>RSA (bits)</th><th>ECC (bits)</th></tr></thead>
+<tbody>
+<tr><td>80 (insecure today)</td><td>1024</td><td>160</td></tr>
+<tr><td>112</td><td>2048</td><td>224</td></tr>
+<tr><td>128</td><td>3072</td><td>256</td></tr>
+<tr><td>192</td><td>7680</td><td>384</td></tr>
+<tr><td>256</td><td>15360</td><td>512</td></tr>
+</tbody></table></div>
+<p class="en"><span class="zh-inline">黑板上是 80 / 128 / 256 三行；112、192 两行和 ECC 一列按 NIST SP 800-57 的标准值补全（录音里这一列识别不清）。</span></p>
+<div class="callout int"><span class="ct">◆ 课堂问答 · x² + y² = r² 是什么？</span>Student: a circle. Lecturer: of course, r is the radius. Points either satisfy the equation (on the curve) or not. Adding coefficients, a·x² + b·y² = r², stretches it into an ellipse. We draw over ℝ to understand; crypto computes over ℤₚ.<span class="zh-inline">从圆到椭圆只是为了建立直觉，密码学里的椭圆曲线方程是三次的。</span></div>
+<div class="callout key"><span class="ct">★ 考点</span>128-bit security: RSA 3072 bits vs ECC 256 bits. ECC is between RSA/ElGamal and AES in speed, mainly because its keys are so much shorter.<span class="zh-inline">记住 128 位那一行；新闻里“RSA 和 ECC 可能被 AI 方法攻破”老师的结论是：尚未证实。</span></div>
+
+<h3 id="ch5-curve"><span class="num">5.8</span>Elliptic curves over ℤₚ and point addition <span class="hzh">定义与点加法</span></h3>
+<div class="defn"><span class="dt">Definition 5.8 · Elliptic curve (blackboard)</span>For a prime p &gt; 3, the elliptic curve over ℤₚ is the set of all pairs (x, y) ∈ ℤₚ × ℤₚ with <mark>y² ≡ x³ + a·x + b (mod p)</mark>, together with an imaginary <b>point at infinity 𝒪</b>, where a, b ∈ ℤₚ and <b>4a³ + 27b² ≢ 0 (mod p)</b>.</div>
+<ul class="en">
+<li><b>𝒪</b> is the artificially added <b>neutral element</b> of the group (like 0 for addition, 1 for multiplication).</li>
+<li><b>4a³ + 27b² ≢ 0</b> excludes curves unsuitable for crypto (singular curves with a cusp or self-intersection, where the tangent is not unique; 课堂补充).</li>
+<li>The curve is <b>symmetric about the x-axis</b>: y = ±√(x³ + ax + b).</li>
+<li>The <b>group elements are the points on the curve</b>, not the integers below n. A point off the curve is not an element.</li>
+</ul>
+<figure><div class="scroll"><svg viewBox="0 0 360 300" style="max-width:420px" role="img" aria-label="椭圆曲线上的点加法">
+<line x1="0" y1="150.0" x2="360" y2="150.0" stroke="currentColor" stroke-opacity=".35"/>
+<line x1="146.7" y1="0" x2="146.7" y2="300" stroke="currentColor" stroke-opacity=".35"/>
+<text x="346" y="144.0" fill="currentColor" font-size="12">x</text><text x="152.7" y="14" fill="currentColor" font-size="12">y</text>
+<path d="M346.7,293.9 L344.5,291.4 L342.4,288.9 L340.3,286.5 L338.2,284.1 L336.1,281.7 L334.0,279.3 L332.0,277.0 L329.9,274.6 L327.8,272.3 L325.7,270.0 L323.7,267.8 L321.6,265.5 L319.6,263.3 L317.5,261.1 L315.5,258.9 L313.4,256.7 L311.4,254.6 L309.4,252.4 L307.4,250.3 L305.3,248.2 L303.3,246.2 L301.3,244.1 L299.3,242.1 L297.3,240.1 L295.4,238.1 L293.4,236.2 L291.4,234.3 L289.4,232.4 L287.5,230.5 L285.5,228.6 L283.5,226.8 L281.6,225.0 L279.7,223.2 L277.7,221.4 L275.8,219.7 L273.9,217.9 L271.9,216.3 L270.0,214.6 L268.1,213.0 L266.2,211.3 L264.3,209.8 L262.4,208.2 L260.5,206.7 L258.7,205.2 L256.8,203.7 L254.9,202.3 L253.1,200.8 L251.2,199.5 L249.4,198.1 L247.5,196.8 L245.7,195.5 L243.8,194.3 L242.0,193.1 L240.2,191.9 L238.4,190.8 L236.6,189.7 L234.8,188.7 L233.0,187.7 L231.2,186.8 L229.4,185.9 L227.6,185.0 L225.8,184.2 L224.0,183.4 L222.3,182.7 L220.5,182.1 L218.8,181.5 L217.0,181.0 L215.3,180.5 L213.6,180.1 L211.8,179.7 L210.1,179.4 L208.4,179.1 L206.7,178.9 L205.0,178.8 L203.3,178.7 L201.6,178.6 L199.9,178.7 L198.2,178.7 L196.6,178.8 L194.9,179.0 L193.2,179.1 L191.6,179.4 L190.0,179.6 L188.3,179.9 L186.7,180.2 L185.0,180.6 L183.4,181.0 L181.8,181.4 L180.2,181.8 L178.6,182.2 L177.0,182.6 L175.4,183.1 L173.8,183.6 L172.3,184.1 L170.7,184.5 L169.1,185.0 L167.6,185.5 L166.0,186.0 L164.5,186.6 L162.9,187.1 L161.4,187.6 L159.9,188.1 L158.4,188.6 L156.9,189.1 L155.4,189.6 L153.9,190.1 L152.4,190.6 L150.9,191.1 L149.4,191.5 L147.9,192.0 L146.5,192.5 L145.0,193.0 L143.6,193.4 L142.1,193.8 L140.7,194.3 L139.2,194.7 L137.8,195.1 L136.4,195.5 L135.0,195.9 L133.6,196.3 L132.2,196.7 L130.8,197.1 L129.4,197.4 L128.1,197.8 L126.7,198.1 L125.3,198.4 L124.0,198.8 L122.6,199.1 L121.3,199.3 L120.0,199.6 L118.6,199.9 L117.3,200.2 L116.0,200.4 L114.7,200.6 L113.4,200.9 L112.1,201.1 L110.9,201.3 L109.6,201.4 L108.3,201.6 L107.1,201.8 L105.8,201.9 L104.6,202.1 L103.3,202.2 L102.1,202.3 L100.9,202.4 L99.7,202.5 L98.5,202.5 L97.3,202.6 L96.1,202.7 L94.9,202.7 L93.7,202.7 L92.6,202.7 L91.4,202.7 L90.3,202.7 L89.1,202.7 L88.0,202.6 L86.9,202.6 L85.7,202.5 L84.6,202.4 L83.5,202.3 L82.4,202.2 L81.4,202.1 L80.3,202.0 L79.2,201.9 L78.2,201.7 L77.1,201.5 L76.1,201.4 L75.0,201.2 L74.0,201.0 L73.0,200.7 L72.0,200.5 L71.0,200.3 L70.0,200.0 L69.0,199.7 L68.0,199.5 L67.1,199.2 L66.1,198.9 L65.2,198.5 L64.2,198.2 L63.3,197.9 L62.4,197.5 L61.5,197.1 L60.6,196.8 L59.7,196.4 L58.8,196.0 L57.9,195.5 L57.1,195.1 L56.2,194.7 L55.4,194.2 L54.6,193.7 L53.7,193.3 L52.9,192.8 L52.1,192.3 L51.3,191.7 L50.5,191.2 L49.8,190.7 L49.0,190.1 L48.3,189.5 L47.5,188.9 L46.8,188.4 L46.1,187.7 L45.4,187.1 L44.7,186.5 L44.0,185.8 L43.3,185.2 L42.7,184.5 L42.0,183.8 L41.4,183.1 L40.7,182.4 L40.1,181.7 L39.5,180.9 L38.9,180.2 L38.4,179.4 L37.8,178.6 L37.2,177.8 L36.7,177.0 L36.2,176.2 L35.7,175.3 L35.2,174.5 L34.7,173.6 L34.2,172.7 L33.8,171.8 L33.3,170.9 L32.9,170.0 L32.5,169.0 L32.1,168.0 L31.7,167.0 L31.3,166.0 L31.0,164.9 L30.7,163.9 L30.4,162.8 L30.1,161.6 L29.8,160.5 L29.6,159.3 L29.4,158.0 L29.2,156.7 L29.0,155.3 L28.9,153.9 L28.8,152.2 L28.7,150.0 L28.7,150.0 L28.8,147.8 L28.9,146.1 L29.0,144.7 L29.2,143.3 L29.4,142.0 L29.6,140.7 L29.8,139.5 L30.1,138.4 L30.4,137.2 L30.7,136.1 L31.0,135.1 L31.3,134.0 L31.7,133.0 L32.1,132.0 L32.5,131.0 L32.9,130.0 L33.3,129.1 L33.8,128.2 L34.2,127.3 L34.7,126.4 L35.2,125.5 L35.7,124.7 L36.2,123.8 L36.7,123.0 L37.2,122.2 L37.8,121.4 L38.4,120.6 L38.9,119.8 L39.5,119.1 L40.1,118.3 L40.7,117.6 L41.4,116.9 L42.0,116.2 L42.7,115.5 L43.3,114.8 L44.0,114.2 L44.7,113.5 L45.4,112.9 L46.1,112.3 L46.8,111.6 L47.5,111.1 L48.3,110.5 L49.0,109.9 L49.8,109.3 L50.5,108.8 L51.3,108.3 L52.1,107.7 L52.9,107.2 L53.7,106.7 L54.6,106.3 L55.4,105.8 L56.2,105.3 L57.1,104.9 L57.9,104.5 L58.8,104.0 L59.7,103.6 L60.6,103.2 L61.5,102.9 L62.4,102.5 L63.3,102.1 L64.2,101.8 L65.2,101.5 L66.1,101.1 L67.1,100.8 L68.0,100.5 L69.0,100.3 L70.0,100.0 L71.0,99.7 L72.0,99.5 L73.0,99.3 L74.0,99.0 L75.0,98.8 L76.1,98.6 L77.1,98.5 L78.2,98.3 L79.2,98.1 L80.3,98.0 L81.4,97.9 L82.4,97.8 L83.5,97.7 L84.6,97.6 L85.7,97.5 L86.9,97.4 L88.0,97.4 L89.1,97.3 L90.3,97.3 L91.4,97.3 L92.6,97.3 L93.7,97.3 L94.9,97.3 L96.1,97.3 L97.3,97.4 L98.5,97.5 L99.7,97.5 L100.9,97.6 L102.1,97.7 L103.3,97.8 L104.6,97.9 L105.8,98.1 L107.1,98.2 L108.3,98.4 L109.6,98.6 L110.9,98.7 L112.1,98.9 L113.4,99.1 L114.7,99.4 L116.0,99.6 L117.3,99.8 L118.6,100.1 L120.0,100.4 L121.3,100.7 L122.6,100.9 L124.0,101.2 L125.3,101.6 L126.7,101.9 L128.1,102.2 L129.4,102.6 L130.8,102.9 L132.2,103.3 L133.6,103.7 L135.0,104.1 L136.4,104.5 L137.8,104.9 L139.2,105.3 L140.7,105.7 L142.1,106.2 L143.6,106.6 L145.0,107.0 L146.5,107.5 L147.9,108.0 L149.4,108.5 L150.9,108.9 L152.4,109.4 L153.9,109.9 L155.4,110.4 L156.9,110.9 L158.4,111.4 L159.9,111.9 L161.4,112.4 L162.9,112.9 L164.5,113.4 L166.0,114.0 L167.6,114.5 L169.1,115.0 L170.7,115.5 L172.3,115.9 L173.8,116.4 L175.4,116.9 L177.0,117.4 L178.6,117.8 L180.2,118.2 L181.8,118.6 L183.4,119.0 L185.0,119.4 L186.7,119.8 L188.3,120.1 L190.0,120.4 L191.6,120.6 L193.2,120.9 L194.9,121.0 L196.6,121.2 L198.2,121.3 L199.9,121.3 L201.6,121.4 L203.3,121.3 L205.0,121.2 L206.7,121.1 L208.4,120.9 L210.1,120.6 L211.8,120.3 L213.6,119.9 L215.3,119.5 L217.0,119.0 L218.8,118.5 L220.5,117.9 L222.3,117.3 L224.0,116.6 L225.8,115.8 L227.6,115.0 L229.4,114.1 L231.2,113.2 L233.0,112.3 L234.8,111.3 L236.6,110.3 L238.4,109.2 L240.2,108.1 L242.0,106.9 L243.8,105.7 L245.7,104.5 L247.5,103.2 L249.4,101.9 L251.2,100.5 L253.1,99.2 L254.9,97.7 L256.8,96.3 L258.7,94.8 L260.5,93.3 L262.4,91.8 L264.3,90.2 L266.2,88.7 L268.1,87.0 L270.0,85.4 L271.9,83.7 L273.9,82.1 L275.8,80.3 L277.7,78.6 L279.7,76.8 L281.6,75.0 L283.5,73.2 L285.5,71.4 L287.5,69.5 L289.4,67.6 L291.4,65.7 L293.4,63.8 L295.4,61.9 L297.3,59.9 L299.3,57.9 L301.3,55.9 L303.3,53.8 L305.3,51.8 L307.4,49.7 L309.4,47.6 L311.4,45.4 L313.4,43.3 L315.5,41.1 L317.5,38.9 L319.6,36.7 L321.6,34.5 L323.7,32.2 L325.7,30.0 L327.8,27.7 L329.9,25.4 L332.0,23.0 L334.0,20.7 L336.1,18.3 L338.2,15.9 L340.3,13.5 L342.4,11.1 L344.5,8.6 L346.7,6.1" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="0.0" y1="135.4" x2="320.0" y2="74.7" stroke="#d97706" stroke-width="1.6"/>
+<line x1="271.8" y1="83.8" x2="271.8" y2="216.2" stroke="#d97706" stroke-dasharray="4 4" stroke-width="1.4"/>
+<circle cx="33.3" cy="129.1" r="4.5" fill="currentColor"/><text x="27.3" y="117.1" fill="currentColor" font-size="14">P</text><circle cx="146.7" cy="107.6" r="4.5" fill="currentColor"/><text x="130.7" y="97.6" fill="currentColor" font-size="14">Q</text><circle cx="271.8" cy="83.8" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="181.8" y="79.8" fill="currentColor" font-size="14">第三个交点</text><circle cx="271.8" cy="216.2" r="4.5" fill="#dc2626"/><text x="187.8" y="222.2" fill="#dc2626" font-size="14">R = P + Q</text>
+</svg></div><figcaption>Addition is defined geometrically: line through P and Q, third intersection, mirror at the x-axis.<span class="zh-inline">直接把坐标相加得到的点一般不在曲线上，所以加法是人为定义的：画线、找第三个交点、关于 x 轴镜像。</span></figcaption></figure>
+<ul class="en">
+<li><b>P ≠ Q:</b> draw the line through P and Q; it meets the curve in a third point; its mirror image is <b>R = P + Q</b>.</li>
+<li><b>P = Q (doubling):</b> draw the <b>tangent</b> at P; it meets the curve again; the mirror image is <b>2P</b>.</li>
+</ul>
+<div class="callout int"><span class="ct">◆ 课堂问答 · 点倍乘怎样算？</span>Student: write the tangent’s equation and plug it into the curve. Lecturer: very good. How many solutions? Student: two. Lecturer: one we know; compute the other, flip the sign of y, and you get 2P.<span class="zh-inline">还有一个学生提到“有个带 λ 的公式”，老师说那是由这个几何定义推出来的。</span></div>
+<div class="defn"><span class="dt">Formulas (课堂补充, next lecture)</span>λ = (y₂ − y₁)/(x₂ − x₁) if P ≠ Q; &nbsp; λ = (3x₁² + a)/(2y₁) if P = Q.<br>x₃ = λ² − x₁ − x₂, &nbsp; y₃ = λ(x₁ − x₃) − y₁ &nbsp; (all mod p; division = multiplying by the inverse).</div>
+<div class="proof"><span class="ph">Proof · 公式从哪里来（课堂补充）</span>
+<p>The line is y = λx + c. Substituting into y² = x³ + ax + b gives x³ − λ²x² + … = 0, a cubic with roots x₁, x₂, x₃. The sum of the roots equals the negated x²-coefficient: x₁ + x₂ + x₃ = λ², so x₃ = λ² − x₁ − x₂. The third point on the line has y = λ(x₃ − x₁) + y₁; mirroring flips the sign: y₃ = λ(x₁ − x₃) − y₁. For doubling, λ is the tangent slope from implicit differentiation: 2y·y′ = 3x² + a. <span class="qed">∎</span></p></div>
+<div class="callout example"><span class="ct">✎ 例 · y² ≡ x³ + 2x + 2 (mod 17), P = (5, 1)</span><div class="formula">λ = (3·25 + 2)·(2·1)⁻¹ = 77·9 ≡ 9·9 = 81 ≡ 13<br>x₃ = 13² − 10 = 159 ≡ 6, &nbsp; y₃ = 13·(5 − 6) − 1 = −14 ≡ 3 &nbsp;⇒&nbsp; 2P = (6, 3)</div>Check: 3² = 9 and 6³ + 2·6 + 2 = 230 ≡ 9 (mod 17) ✓.</div>
+<div class="qablock"><span class="qh">细节问答 · Q&amp;A（点开看答案）</span>
+<details class="qa"><summary>椭圆曲线上的“离散对数”是什么？</summary><div>群运算是点加法，所以“幂”变成了“倍数”：kP = P + P + … + P。已知 P 和 Q = kP，求 k 就是椭圆曲线离散对数问题（ECDLP）。kP 本身可以用“倍乘再加”（类似 square-and-multiply）快速算出。（课堂补充，下节课继续）</div></details>
+<details class="qa"><summary>直线和曲线正好只交两点时怎么办？</summary><div>如果 Q 是 P 的镜像（x 相同、y 相反），连线是竖直的，没有第三个交点，规定 P + Q = 𝒪，即 Q = −P。这正是需要无穷远点的原因。</div></details>
+<details class="qa"><summary>为什么在实数上画图，却在 ℤₚ 上计算？</summary><div>实数上的图帮助理解“画线、镜像”的规则；但实数有舍入误差、数也没有上界，不适合密码学。在 ℤₚ 上，曲线只是一堆离散的点，图形看不出来，但同样的公式（除法换成乘逆元）仍然成立。</div></details>
+</div>
+
 <!-- ======================= PART E ======================= -->
 <h2 id="ex"><span class="pt">Part E · Exercises</span>Exercises with reasoning<span class="hzh">练习精讲：先想思路，再看答案</span></h2>
 <div class="zh"><span class="tag">怎么用</span>每道题三层：<b>题目</b>（英文原题 + 中文意思）→ <b>解题思路</b>（蓝框：从哪里下手、用到哪条知识点）→ <b>答案</b>（折叠，先自己做再点开）。思路框右上角的“复习”链接跳回对应小节。绿色按钮打开练习解答页的完整版（带全部图）。</div>
@@ -1470,6 +1652,7 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
   <button type="button" class="chip" data-c="2" aria-pressed="false">Ch 2</button>
   <button type="button" class="chip" data-c="3" aria-pressed="false">Part III</button>
   <button type="button" class="chip" data-c="4" aria-pressed="false">Part IV</button>
+  <button type="button" class="chip" data-c="5" aria-pressed="false">Part V</button>
   <span class="gcount" id="gcount"></span>
 </div>
 <div class="tablewrap"><table id="gloss">
@@ -1634,47 +1817,64 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 <tr data-c="4"><td>Post-quantum cryptography</td><td>后量子密码</td><td>抵抗量子计算机</td><td><a href="#ch4-attacks">Part IV ↗</a></td></tr>
 <tr data-c="4"><td>Discrete logarithm problem</td><td>离散对数问题</td><td>DH、ElGamal、ECC 的基础</td><td><a href="#ch4-attacks">Part IV ↗</a></td></tr>
 <tr data-c="4"><td>Perfect forward secrecy</td><td>前向保密</td><td>私钥泄露不影响过去会话</td><td><a href="#ch4-attacks">Part IV ↗</a></td></tr>
+<tr data-c="5"><td>Generator (primitive root)</td><td>生成元</td><td>g 的幂取遍 ℤₚ* 的所有元素</td><td><a href="#ch5-dh">Part V ↗</a></td></tr>
+<tr data-c="5"><td>Computational Diffie–Hellman (CDH)</td><td>计算 DH 问题</td><td>由 gᵃ、gᵇ 算 gᵃᵇ</td><td><a href="#ch5-hard">Part V ↗</a></td></tr>
+<tr data-c="5"><td>Decisional Diffie–Hellman (DDH)</td><td>判定 DH 问题</td><td>判断候选值是不是 gᵃᵇ；DH 的严格假设</td><td><a href="#ch5-hard">Part V ↗</a></td></tr>
+<tr data-c="5"><td>Man-in-the-middle attack</td><td>中间人攻击</td><td>Eve 和双方各协商一把密钥；用签名防御</td><td><a href="#ch5-mitm">Part V ↗</a></td></tr>
+<tr data-c="5"><td>ElGamal encryption</td><td>ElGamal 加密</td><td>(gʳ, m·yʳ)；解密乘 (aˣ)⁻¹</td><td><a href="#ch5-elgamal">Part V ↗</a></td></tr>
+<tr data-c="5"><td>Probabilistic encryption</td><td>概率加密</td><td>同一明文每次密文不同（新的 r）</td><td><a href="#ch5-elgamal">Part V ↗</a></td></tr>
+<tr data-c="5"><td>Elliptic curve</td><td>椭圆曲线</td><td>y² ≡ x³ + ax + b (mod p) 加上 𝒪</td><td><a href="#ch5-curve">Part V ↗</a></td></tr>
+<tr data-c="5"><td>Point at infinity 𝒪</td><td>无穷远点</td><td>椭圆曲线群的单位元</td><td><a href="#ch5-curve">Part V ↗</a></td></tr>
+<tr data-c="5"><td>Point addition / doubling</td><td>点加法 / 点倍乘</td><td>画线（切线）交第三点再镜像</td><td><a href="#ch5-curve">Part V ↗</a></td></tr>
+<tr data-c="5"><td>ECDLP</td><td>椭圆曲线离散对数问题</td><td>已知 P、kP 求 k</td><td><a href="#ch5-curve">Part V ↗</a></td></tr>
 </tbody></table></div>
 
 <!-- ======================= CHECKLIST ======================= -->
 <h2 id="checklist"><span class="pt">Review tools</span>Before the exam<span class="hzh">考前必记清单</span></h2>
 <p class="progress" id="ckprog"></p>
 <ul class="checks">
-<li><input type="checkbox" id="ck1"><label for="ck1">CIA three goals; five X.800 services (confidentiality, integrity, authentication, non-repudiation, access control).<span class="zh-inline">CIA 三目标；五种安全服务 · <a href="#ch1-goals">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck2"><label for="ck2">Attack table: snooping/traffic analysis = passive → C; modification/masquerade/replay = active → I; repudiation; DoS → A.<span class="zh-inline">攻击 → 主动/被动 → 威胁目标 对应表 · <a href="#ch1-attacks">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck3"><label for="ck3">Threat vs attack vs exploit vs incident; policy vs mechanism.<span class="zh-inline">四个词的区别；策略 vs 机制 · <a href="#ch1-attacks">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck4"><label for="ck4">Which layer failed: Debian OpenSSL (implementation), WEP (protocol), A5/2 (primitive).<span class="zh-inline">三个案例分别出在哪一层 · <a href="#ch1-why">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck5"><label for="ck5">Kerckhoffs’ principle; avalanche effect; D_K(E_K(M)) = M.<span class="zh-inline">Kerckhoffs 原则、雪崩效应 · <a href="#ch2-basics">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck6"><label for="ck6">OTP: perfect secrecy iff #keys = #plaintexts and keys equiprobable; 3 problems (key length, no integrity, no reuse).<span class="zh-inline">一次一密充要条件和三个缺点 · <a href="#ch2-otp">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck7"><label for="ck7">Entropy formula; plaintext low / ciphertext high; hill-climbing 5 steps.<span class="zh-inline">熵公式、爬山算法五步 · <a href="#ch2-cryptanalysis">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck8"><label for="ck8">Confusion = substitution (S-box, hide key); diffusion = permutation (hide statistics).<span class="zh-inline">混淆 = 替换；扩散 = 置换 · <a href="#ch2-block">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck9"><label for="ck9">DES: 64-bit block, 56-bit key, 16 Feistel rounds, f = E → ⊕k → 8 S-boxes → P; shift 1 in rounds 1, 2, 9, 16.<span class="zh-inline">DES 数字、f 函数四步、移位规则 · <a href="#ch2-des">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck10"><label for="ck10">S-box lookup: outer bits = row, middle 4 bits = column.<span class="zh-inline">S 盒查表方法 · <a href="#ch2-des">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck11"><label for="ck11">2DES meet-in-the-middle ≈ 2⁵⁷; 3DES = EDE, 2-key (k1 = k3) and 3-key.<span class="zh-inline">中间相遇 2⁵⁷；3DES EDE · <a href="#ch2-3des">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck12"><label for="ck12">AES: 128-bit block, 10/12/14 rounds, SB-SR-MC-KA, no MC in last round, GF(2⁸).<span class="zh-inline">AES 轮数、四层、最后一轮 · <a href="#ch2-aes">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck13"><label for="ck13">Five modes: formulas; ECB leaks patterns, CBC self-syncs, OFB precomputable, CTR parallel; ECB/CBC need padding; CFB/OFB/CTR decrypt with E_K.<span class="zh-inline">五种模式公式与性质 · <a href="#ch2-modes">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck14"><label for="ck14">Attack models weak → strong: ciphertext-only → known-PT → chosen-PT → chosen-CT → adaptive chosen-CT.<span class="zh-inline">攻击模型从弱到强 · <a href="#ch2-attackmodels">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck15"><label for="ck15">Stream ciphers: no integrity, never reuse keystream; RC4 KSA/PRGA, FMS, drop first 256 bytes.<span class="zh-inline">流密码两弱点；RC4 · <a href="#ch2-stream">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck16"><label for="ck16">CSPRNG = next-bit test + state-compromise resistance; BBS construction.<span class="zh-inline">CSPRNG 两要求；BBS · <a href="#ch2-prng">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck17"><label for="ck17">Hash definition (compression, ease of computation); pigeonhole ⇒ collisions exist; three properties; CR ⇒ 2PR proof; weak/strong/TCR terms.<span class="zh-inline">哈希定义、鸽笼原理、三性质与术语 · <a href="#ch3-hash">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck18"><label for="ck18">Birthday problems 1–3: 0.69·N, 0.69·N + 1, 1.18·√N with the e⁻ˣ derivation; costs 2ⁿ, 2ⁿ, 2ⁿᐟ².<span class="zh-inline">生日问题推导与暴力代价 · <a href="#ch3-bday">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck19"><label for="ck19">Merkle–Damgård chain + length padding; f CR ⇒ h CR; MD5 padding, A–D, F/G/H/I, T[i]; MD5/SHA-1 attack timeline; only signatures need CR.<span class="zh-inline">MD 结构、MD5 细节、攻击史 · <a href="#ch3-md">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck20"><label for="ck20">Sponge: r + c = 1600, absorb / squeeze; θ ρ π χ ι and what each one is for (χ = only non-linear step).<span class="zh-inline">海绵结构与 Keccak 五个步骤 · <a href="#ch3-sha3">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck21"><label for="ck21">MDC vs MAC; MAC definition with computation resistance.<span class="zh-inline">MDC 与 MAC 的区别；MAC 定义 · <a href="#ch3-mac">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck22"><label for="ck22">Why secret prefix/suffix fail; HMAC formula with ipad 0x36 / opad 0x5C; why hash twice and why two constants.<span class="zh-inline">前缀/后缀为什么不安全；HMAC 公式和设计理由 · <a href="#ch3-hmac">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck23"><label for="ck23">CBC-MAC forgery M ‖ (P ⊕ T_M) and its derivation; CMAC subkeys L = E_K(0ᵇ), K1, K2 with R_b; why masking helps.<span class="zh-inline">CBC-MAC 伪造推导；CMAC 子密钥计算 · <a href="#ch3-cmac">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck24"><label for="ck24">MACs don’t stop replay; counter, timestamp, nonce (+ timestamp) and their problems; out-of-order packets; random-nonce challenge–response.<span class="zh-inline">重放对策、各自问题、随机 nonce 协议 · <a href="#ch3-replay">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck25"><label for="ck25">Encryption ≠ integrity: stream-cipher bit flip M ⊕ M′; always separate keys.<span class="zh-inline">加密不提供完整性 · <a href="#ch3-intenc">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck26"><label for="ck26">Public/private key pair; key authenticity problem; inverse ⇔ gcd = 1; φ(pq) = (p−1)(q−1).<span class="zh-inline">公钥入门与数论基础 · <a href="#ch3-pk">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck27"><label for="ck27">Prove gcd(a,b) = gcd(b, a mod b); explain why Euclid needs ≤ 2·log₂ b steps.<span class="zh-inline">欧几里得算法的证明和速度 · <a href="#ch4-gcd">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck28"><label for="ck28">Run extended Euclid as a table (r, q, s, t); prove inverse exists ⇔ gcd = 1; fix negative x by adding n.<span class="zh-inline">扩展欧几里得表格法；逆元存在条件的两个方向 · <a href="#ch4-ext">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck29"><label for="ck29">Prove φ(pq) = (p−1)(q−1) by counting multiples of p and q.<span class="zh-inline">φ(pq) 的计数证明 · <a href="#ch4-phi">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck30"><label for="ck30">Prove Euler’s theorem (multiplying by m permutes ℤₙ*); know why gcd(m,n)=1 is needed.<span class="zh-inline">欧拉定理的置换证明 · <a href="#ch4-euler">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck31"><label for="ck31">RSA keygen, enc, dec by hand (p=3,q=5 and p=5,q=11); gcd(e,φ)=1 is required for d.<span class="zh-inline">RSA 手算全过程 · <a href="#ch4-rsa">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck32"><label for="ck32">Prove (mᵉ)ᵈ ≡ m from ed = 1 + kφ(n) (Euler; full proof mod p and mod q).<span class="zh-inline">RSA 正确性证明 · <a href="#ch4-correct">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck33"><label for="ck33">Square-and-multiply: invariant proof, cost t−1 SQ + HW−1 MUL; 8²⁷ mod 55 = 2.<span class="zh-inline">快速幂：步骤、证明、次数 · <a href="#ch4-sqm">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck34"><label for="ck34">Why e = 65537; why d must be large (Wiener); 100×/1000× slower than AES ⇒ hybrid.<span class="zh-inline">参数选择和混合加密 · <a href="#ch4-practice">复习 ↗</a></span></label></li>
-<li><input type="checkbox" id="ck35"><label for="ck35">e = 3 cube root; gcd attack on re-used primes; φ(n) ⇔ factoring proof (x² − (n−φ+1)x + n = 0); PFS.<span class="zh-inline">四种攻击和前向保密 · <a href="#ch4-attacks">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck1"><label for="ck1">Square-and-multiply with reduction mod n at every step; 123⁵⁴ mod 678 = 87 in 8 multiplications.<span class="zh-inline">每步取模的快速幂 · <a href="#ch5-modexp">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck2"><label for="ck2">DH by hand: p=17, g=3, a=7, b=4 → A=11, B=13, K=4; why it gives forward secrecy.<span class="zh-inline">DH 手算和前向保密 · <a href="#ch5-dh">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck3"><label for="ck3">Describe the MITM attack on unauthenticated DH and the fix (sign A and B).<span class="zh-inline">中间人攻击与签名 · <a href="#ch5-mitm">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck4"><label for="ck4">DLP ⇒ CDH ⇒ DDH; DH precisely relies on DDH.<span class="zh-inline">三个难题的归约 · <a href="#ch5-hard">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck5"><label for="ck5">ElGamal keygen, encrypt (a, c) = (gʳ, m·yʳ), decrypt m = c·(aˣ)⁻¹; correctness proof.<span class="zh-inline">ElGamal 全过程 · <a href="#ch5-elgamal">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck6"><label for="ck6">Reused K: m₂ = c₁⁻¹·c₂·m₁; fresh r per block.<span class="zh-inline">重用 K 的攻击 · <a href="#ch5-reuse">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck7"><label for="ck7">Key sizes: 128-bit ≙ RSA 3072 ≙ ECC 256; EC definition with 𝒪 and 4a³+27b² ≠ 0; geometric addition/doubling.<span class="zh-inline">ECC 密钥长度、定义和点加法 · <a href="#ch5-ecc">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck8"><label for="ck8">CIA three goals; five X.800 services (confidentiality, integrity, authentication, non-repudiation, access control).<span class="zh-inline">CIA 三目标；五种安全服务 · <a href="#ch1-goals">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck9"><label for="ck9">Attack table: snooping/traffic analysis = passive → C; modification/masquerade/replay = active → I; repudiation; DoS → A.<span class="zh-inline">攻击 → 主动/被动 → 威胁目标 对应表 · <a href="#ch1-attacks">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck10"><label for="ck10">Threat vs attack vs exploit vs incident; policy vs mechanism.<span class="zh-inline">四个词的区别；策略 vs 机制 · <a href="#ch1-attacks">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck11"><label for="ck11">Which layer failed: Debian OpenSSL (implementation), WEP (protocol), A5/2 (primitive).<span class="zh-inline">三个案例分别出在哪一层 · <a href="#ch1-why">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck12"><label for="ck12">Kerckhoffs’ principle; avalanche effect; D_K(E_K(M)) = M.<span class="zh-inline">Kerckhoffs 原则、雪崩效应 · <a href="#ch2-basics">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck13"><label for="ck13">OTP: perfect secrecy iff #keys = #plaintexts and keys equiprobable; 3 problems (key length, no integrity, no reuse).<span class="zh-inline">一次一密充要条件和三个缺点 · <a href="#ch2-otp">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck14"><label for="ck14">Entropy formula; plaintext low / ciphertext high; hill-climbing 5 steps.<span class="zh-inline">熵公式、爬山算法五步 · <a href="#ch2-cryptanalysis">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck15"><label for="ck15">Confusion = substitution (S-box, hide key); diffusion = permutation (hide statistics).<span class="zh-inline">混淆 = 替换；扩散 = 置换 · <a href="#ch2-block">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck16"><label for="ck16">DES: 64-bit block, 56-bit key, 16 Feistel rounds, f = E → ⊕k → 8 S-boxes → P; shift 1 in rounds 1, 2, 9, 16.<span class="zh-inline">DES 数字、f 函数四步、移位规则 · <a href="#ch2-des">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck17"><label for="ck17">S-box lookup: outer bits = row, middle 4 bits = column.<span class="zh-inline">S 盒查表方法 · <a href="#ch2-des">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck18"><label for="ck18">2DES meet-in-the-middle ≈ 2⁵⁷; 3DES = EDE, 2-key (k1 = k3) and 3-key.<span class="zh-inline">中间相遇 2⁵⁷；3DES EDE · <a href="#ch2-3des">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck19"><label for="ck19">AES: 128-bit block, 10/12/14 rounds, SB-SR-MC-KA, no MC in last round, GF(2⁸).<span class="zh-inline">AES 轮数、四层、最后一轮 · <a href="#ch2-aes">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck20"><label for="ck20">Five modes: formulas; ECB leaks patterns, CBC self-syncs, OFB precomputable, CTR parallel; ECB/CBC need padding; CFB/OFB/CTR decrypt with E_K.<span class="zh-inline">五种模式公式与性质 · <a href="#ch2-modes">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck21"><label for="ck21">Attack models weak → strong: ciphertext-only → known-PT → chosen-PT → chosen-CT → adaptive chosen-CT.<span class="zh-inline">攻击模型从弱到强 · <a href="#ch2-attackmodels">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck22"><label for="ck22">Stream ciphers: no integrity, never reuse keystream; RC4 KSA/PRGA, FMS, drop first 256 bytes.<span class="zh-inline">流密码两弱点；RC4 · <a href="#ch2-stream">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck23"><label for="ck23">CSPRNG = next-bit test + state-compromise resistance; BBS construction.<span class="zh-inline">CSPRNG 两要求；BBS · <a href="#ch2-prng">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck24"><label for="ck24">Hash definition (compression, ease of computation); pigeonhole ⇒ collisions exist; three properties; CR ⇒ 2PR proof; weak/strong/TCR terms.<span class="zh-inline">哈希定义、鸽笼原理、三性质与术语 · <a href="#ch3-hash">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck25"><label for="ck25">Birthday problems 1–3: 0.69·N, 0.69·N + 1, 1.18·√N with the e⁻ˣ derivation; costs 2ⁿ, 2ⁿ, 2ⁿᐟ².<span class="zh-inline">生日问题推导与暴力代价 · <a href="#ch3-bday">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck26"><label for="ck26">Merkle–Damgård chain + length padding; f CR ⇒ h CR; MD5 padding, A–D, F/G/H/I, T[i]; MD5/SHA-1 attack timeline; only signatures need CR.<span class="zh-inline">MD 结构、MD5 细节、攻击史 · <a href="#ch3-md">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck27"><label for="ck27">Sponge: r + c = 1600, absorb / squeeze; θ ρ π χ ι and what each one is for (χ = only non-linear step).<span class="zh-inline">海绵结构与 Keccak 五个步骤 · <a href="#ch3-sha3">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck28"><label for="ck28">MDC vs MAC; MAC definition with computation resistance.<span class="zh-inline">MDC 与 MAC 的区别；MAC 定义 · <a href="#ch3-mac">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck29"><label for="ck29">Why secret prefix/suffix fail; HMAC formula with ipad 0x36 / opad 0x5C; why hash twice and why two constants.<span class="zh-inline">前缀/后缀为什么不安全；HMAC 公式和设计理由 · <a href="#ch3-hmac">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck30"><label for="ck30">CBC-MAC forgery M ‖ (P ⊕ T_M) and its derivation; CMAC subkeys L = E_K(0ᵇ), K1, K2 with R_b; why masking helps.<span class="zh-inline">CBC-MAC 伪造推导；CMAC 子密钥计算 · <a href="#ch3-cmac">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck31"><label for="ck31">MACs don’t stop replay; counter, timestamp, nonce (+ timestamp) and their problems; out-of-order packets; random-nonce challenge–response.<span class="zh-inline">重放对策、各自问题、随机 nonce 协议 · <a href="#ch3-replay">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck32"><label for="ck32">Encryption ≠ integrity: stream-cipher bit flip M ⊕ M′; always separate keys.<span class="zh-inline">加密不提供完整性 · <a href="#ch3-intenc">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck33"><label for="ck33">Public/private key pair; key authenticity problem; inverse ⇔ gcd = 1; φ(pq) = (p−1)(q−1).<span class="zh-inline">公钥入门与数论基础 · <a href="#ch3-pk">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck34"><label for="ck34">Prove gcd(a,b) = gcd(b, a mod b); explain why Euclid needs ≤ 2·log₂ b steps.<span class="zh-inline">欧几里得算法的证明和速度 · <a href="#ch4-gcd">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck35"><label for="ck35">Run extended Euclid as a table (r, q, s, t); prove inverse exists ⇔ gcd = 1; fix negative x by adding n.<span class="zh-inline">扩展欧几里得表格法；逆元存在条件的两个方向 · <a href="#ch4-ext">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck36"><label for="ck36">Prove φ(pq) = (p−1)(q−1) by counting multiples of p and q.<span class="zh-inline">φ(pq) 的计数证明 · <a href="#ch4-phi">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck37"><label for="ck37">Prove Euler’s theorem (multiplying by m permutes ℤₙ*); know why gcd(m,n)=1 is needed.<span class="zh-inline">欧拉定理的置换证明 · <a href="#ch4-euler">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck38"><label for="ck38">RSA keygen, enc, dec by hand (p=3,q=5 and p=5,q=11); gcd(e,φ)=1 is required for d.<span class="zh-inline">RSA 手算全过程 · <a href="#ch4-rsa">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck39"><label for="ck39">Prove (mᵉ)ᵈ ≡ m from ed = 1 + kφ(n) (Euler; full proof mod p and mod q).<span class="zh-inline">RSA 正确性证明 · <a href="#ch4-correct">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck40"><label for="ck40">Square-and-multiply: invariant proof, cost t−1 SQ + HW−1 MUL; 8²⁷ mod 55 = 2.<span class="zh-inline">快速幂：步骤、证明、次数 · <a href="#ch4-sqm">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck41"><label for="ck41">Why e = 65537; why d must be large (Wiener); 100×/1000× slower than AES ⇒ hybrid.<span class="zh-inline">参数选择和混合加密 · <a href="#ch4-practice">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck42"><label for="ck42">e = 3 cube root; gcd attack on re-used primes; φ(n) ⇔ factoring proof (x² − (n−φ+1)x + n = 0); PFS.<span class="zh-inline">四种攻击和前向保密 · <a href="#ch4-attacks">复习 ↗</a></span></label></li>
 </ul>
 <p class="foot">Sources: lecture slides Ch. 1, Ch. 2 and Ch. 3 (WiSe 26/27), your weekly notes (through week 7, Euclid and RSA), the cleaned-up lecture transcript on MACs and replay, and the exercise solutions. Proofs marked 课堂补充 are standard textbook proofs added where the lecture skipped or postponed them. Slide images: Ch. 2 slides 39 and 69.<span class="zh-inline">勾选进度只保存在你这台设备的浏览器里。</span></p>
 
@@ -1725,4 +1925,5 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
   filt();
 })();
 </script>
+
 </body></html>
