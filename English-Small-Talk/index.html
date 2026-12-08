@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💬 Small Talk Gym · English small talk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="logo" onclick="go('home')">💬 Small Talk Gym</button>
+  <div class="stats">
+    <a class="pill" href="../index.html" title="Back to Study Storage" style="text-decoration:none">🏠</a>
+    <span class="pill" title="Points">⭐ <b id="pts">0</b></span>
+    <span class="pill" title="Streak of correct answers">🔥 <b id="streak">0</b></span>
+    <button class="pill" onclick="go('box')" title="My study box">📚</button>
+  </div>
+</header>
+<main id="app"></main>
+<div id="confetti"></div>
+<footer>Made from Felicia's class notes · extra questions adapted from <a href="https://esldiscussions.com" target="_blank" rel="noopener">esldiscussions.com</a></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
