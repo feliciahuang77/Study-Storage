@@ -12,6 +12,42 @@
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
+  // ---------- LaTeX in notes: $...$ inline, $$...$$ display (KaTeX, loaded on first use) ----------
+  var katexP = null;
+  function needKatex(){
+    if (window.katex) return Promise.resolve(window.katex);
+    if (katexP) return katexP;
+    var me = document.querySelector('script[src*="notes.js"]');
+    var base = me ? me.getAttribute('src').replace(/notes\.js.*$/, '') : 'assets/';
+    katexP = new Promise(function(res, rej){
+      var sc = document.createElement('script'); sc.src = base + 'katex.min.js?v=0.16.11';
+      sc.onload = function(){ res(window.katex); }; sc.onerror = function(){ katexP = null; rej(); };
+      document.head.appendChild(sc);
+    });
+    return katexP;
+  }
+  function hasMath(t){ return /\$[^$]/.test(t || '') || /\\\(|\\\[/.test(t || ''); }
+  // text -> HTML with formulas typeset; plain text is escaped, newlines kept
+  function mathHTML(t){
+    t = t || '';
+    var out = '', re = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\$((?:\\\$|[^$\n])+?)\$|\\\(([\s\S]+?)\\\)/g, last = 0, m;
+    while ((m = re.exec(t))) {
+      out += esc(t.slice(last, m.index)).replace(/\n/g, '<br>');
+      var tex = m[1] || m[2] || m[3] || m[4], disp = !!(m[1] || m[2]);
+      if (window.katex) {
+        try { out += window.katex.renderToString(tex, { displayMode: disp, throwOnError: true, strict: 'ignore' }); }
+        catch (e) { out += '<span class="nerr" title="' + esc(String(e.message || e).replace(/^KaTeX parse error:\s*/, '')) + '">' + esc(m[0]) + '</span>'; }
+      } else out += esc(m[0]);
+      last = re.lastIndex;
+    }
+    return out + esc(t.slice(last)).replace(/\n/g, '<br>');
+  }
+  // fill an element with rendered note text (renders plain first, then typesets once KaTeX is there)
+  function renderInto(node, t){
+    node.innerHTML = mathHTML(t);
+    if (hasMath(t) && !window.katex) needKatex().then(function(){ node.innerHTML = mathHTML(t); }).catch(function(){});
+  }
+
   // ---------- text helpers ----------
   // readable text of a fragment: KaTeX -> $TeX$, drop hidden duplicates and our own UI
   function readable(node){
@@ -136,7 +172,11 @@
     var q = encodeURIComponent(text);
     return which === 'claude' ? 'https://claude.ai/new?q=' + q : 'https://chatgpt.com/?q=' + q;
   }
-  function openAI(which, text, ctx, mine){ window.open(aiUrl(which, prompt(text, ctx, mine)), '_blank', 'noopener'); }
+  function openAI(which, text, ctx, mine){
+    // a real link click: works with iOS popup blocking and in sandboxed viewers where window.open fails
+    var a = document.createElement('a'); a.href = aiUrl(which, prompt(text, ctx, mine)); a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 0);
+  }
 
   // ---------- selection toolbar ----------
   var bar = el('div', 'anote-ui nbar', '');
@@ -189,18 +229,48 @@
   function closeModal(){ modal.hidden = true; modal.innerHTML = ''; document.body.classList.remove('nmodal-open'); }
   modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  // [label, TeX]; ¦ marks where the cursor goes
+  var SYMS = [
+    ['$', ''], ['x²', '^{¦}'], ['xᵢ', '_{¦}'], ['a/b', '\\frac{¦}{}'], ['√', '\\sqrt{¦}'],
+    ['∈', '\\in '], ['∉', '\\notin '], ['⊆', '\\subseteq '], ['⊊', '\\subsetneq '], ['⟨⟩', '\\langle ¦ \\rangle'],
+    ['⇒', '\\Rightarrow '], ['⇔', '\\Leftrightarrow '], ['≠', '\\neq '], ['≤', '\\leq '], ['∣', '\\mid '],
+    ['·', '\\cdot '], ['…', '\\dots '], ['∩', '\\cap '], ['∪', '\\cup '], ['∅', '\\emptyset '],
+    ['ℚ', '\\mathbb{Q}'], ['ℂ', '\\mathbb{C}'], ['k[x]', 'k[x_1,\\dots,x_n]'], ['LT', '\\operatorname{LT}(¦)'], ['LM', '\\operatorname{LM}(¦)'],
+    ['S(f,g)', 'S(f,g)'], ['𝐕', '\\mathbf{V}(¦)'], ['𝐈', '\\mathbf{I}(¦)'], ['√I', '\\sqrt{I}'], ['α', '\\alpha ']
+  ];
   function editor(opts){
     // opts: {title, quote, ctx, text, onSave, onDelete, onAsk}
-    modal.innerHTML = '<div class="nbox" role="dialog" aria-modal="true" aria-label="注释">' +
+    modal.innerHTML = '<div class="anbox" role="dialog" aria-modal="true" aria-label="注释">' +
       '<div class="nhead"><b>' + esc(opts.title) + '</b><button type="button" class="nx" aria-label="关闭">✕</button></div>' +
       (opts.ctx && (opts.ctx.title || opts.ctx.unit) ? '<div class="nwhere">' + esc([opts.ctx.unit, opts.ctx.title].filter(Boolean).join(' · ')) + '</div>' : '') +
       '<blockquote class="nquote">' + esc(opts.quote.length > 400 ? opts.quote.slice(0, 400) + '…' : opts.quote) + '</blockquote>' +
-      '<textarea rows="4" placeholder="写下你的理解、疑问或提醒…"></textarea>' +
+      '<div class="nsym" aria-label="插入符号">' + SYMS.map(function(x, i){ return '<button type="button" data-i="' + i + '" title="' + esc(x[1].replace('¦', '') || '$…$') + '">' + x[0] + '</button>'; }).join('') + '</div>' +
+      '<textarea rows="4" placeholder="写下你的理解、疑问或提醒…  公式用 $...$，例如 $LT(f) \\mid LT(g)$"></textarea>' +
+      '<div class="nprev" aria-live="polite"></div>' +
       '<div class="nbtns"><button type="button" class="pri" data-a="save">保存</button>' +
       '<button type="button" data-a="chatgpt">问 ChatGPT</button><button type="button" data-a="claude">问 Claude</button>' +
       (opts.onDelete ? '<button type="button" class="del" data-a="del">删除</button>' : '') + '</div>' +
       '<div class="nhint">问 AI 时会把这段内容、所在章节和你写的注释一起带过去。</div></div>';
     var ta = modal.querySelector('textarea'); ta.value = opts.text || '';
+    var prev = modal.querySelector('.nprev');
+    function upd(){ var v = ta.value; prev.hidden = !hasMath(v); if (!prev.hidden) renderInto(prev, v); }
+    ta.addEventListener('input', upd); upd();
+    needKatex().then(upd).catch(function(){});
+    modal.querySelector('.nsym').addEventListener('mousedown', function(e){ e.preventDefault(); });
+    modal.querySelector('.nsym').onclick = function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      var sn = SYMS[+b.dataset.i][1], st = ta.selectionStart, en = ta.selectionEnd, v = ta.value;
+      // inside $...$ already? then insert bare TeX, otherwise wrap it in $...$
+      var inMath = (v.slice(0, st).replace(/\\\$/g, '').split('$').length - 1) % 2 === 1;
+      var ins, caret;
+      if (!sn) { ins = inMath ? '$' : '$$'; caret = 1; }
+      else {
+        ins = inMath ? sn : '$' + sn + '$';
+        var k = ins.indexOf('¦'); ins = ins.replace('¦', ''); caret = k >= 0 ? k : ins.length;
+      }
+      ta.value = v.slice(0, st) + ins + v.slice(en);
+      ta.focus(); ta.setSelectionRange(st + caret, st + caret); upd();
+    };
     modal.hidden = false; document.body.classList.add('nmodal-open');
     setTimeout(function(){ ta.focus(); }, 50);
     modal.querySelector('.nx').onclick = closeModal;
@@ -251,10 +321,11 @@
     all.forEach(function(n){
       if (n.page !== lastPage) { h += '<h4>' + esc((n.ctx && n.ctx.unit) || n.page) + '</h4>'; lastPage = n.page; }
       h += '<a class="nitem" href="' + esc(n.page) + '#note-' + esc(n.id) + '"><span class="nq">' + esc((n.text || n.quote).slice(0, 120)) + '</span>' +
-        (n.note ? '<span class="nn">' + esc(n.note.slice(0, 200)) + '</span>' : '') +
+        (n.note ? '<span class="nn">' + mathHTML(n.note) + '</span>' : '') +
         '<small>' + esc((n.ctx && n.ctx.title) || '') + (n.page === page && n._lost ? ' · ⚠️ 原文已改动，找不到位置' : '') + '</small></a>';
     });
-    panel.innerHTML = '<div class="nbox">' + h + '</div>';
+    panel.innerHTML = '<div class="anbox">' + h + '</div>';
+    if (!window.katex && all.some(function(n){ return hasMath(n.note); })) needKatex().then(function(){ if (!panel.hidden) renderPanel(); }).catch(function(){});
     panel.querySelector('.nx').onclick = function(){ panel.hidden = true; };
     panel.querySelector('[data-a="export"]').onclick = exportNotes;
     panel.querySelector('input[type=file]').onchange = function(e){ importNotes(e.target.files[0]); };
