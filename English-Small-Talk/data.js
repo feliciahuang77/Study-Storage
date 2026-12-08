@@ -530,6 +530,78 @@ const TOPICS = [
       { t: "order", a: "Have you ever read your horoscope?", ex: "Have you ever + past participle?" },
       { t: "mc", q: "I ___ my horoscope this morning.", o: ["read", "have read", "reading"], ex: "this morning (finished) → past simple. read /red/." }
     ]
+  },
+  {
+    id: "texting", emoji: "📱", title: "Texting abbreviations", color: "#2ec4b6",
+    intro: "Short forms people use in WhatsApp and text messages, with what they mean in Chinese. Use them with friends, not in emails to teachers!",
+    corrections: [
+      ["omw to home", "omw home", "home has no 'to': on my way home."],
+      ["Thx you!", "Thx! / Thank you!", "thx already means thanks, so don't add 'you'."],
+      ["Tbh I'm agree.", "Tbh, I agree.", "agree is a verb: no 'am'."],
+      ["Idk where is it.", "Idk where it is.", "After 'I don't know where…', use normal word order: it is."],
+      ["Wanna to come?", "Wanna come?", "wanna = want to, so no extra 'to'."],
+      ["Ttyl, I will text you tomorrow later.", "Ttyl, I'll text you tomorrow.", "ttyl already means 'talk to you later'."]
+    ],
+    phrases: [
+      ["btw", "by the way · 顺便说一下"],
+      ["lol", "laughing out loud · 哈哈，笑死"],
+      ["idk", "I don't know · 我不知道"],
+      ["tbh", "to be honest · 说实话"],
+      ["omw", "on my way · 在路上了"],
+      ["brb", "be right back · 马上回来"],
+      ["asap", "as soon as possible · 尽快"],
+      ["imo", "in my opinion · 我觉得"],
+      ["np", "no problem · 没问题"],
+      ["ty / thx", "thank you / thanks · 谢谢"],
+      ["pls / plz", "please · 请"],
+      ["ttyl", "talk to you later · 回头聊"],
+      ["fyi", "for your information · 告诉你一下"],
+      ["jk", "just kidding · 开玩笑的"],
+      ["nvm", "never mind · 算了，没事"],
+      ["ikr", "I know, right? · 就是说啊！"],
+      ["omg", "oh my god · 天哪"],
+      ["rn", "right now · 现在"],
+      ["tmr / tmrw", "tomorrow · 明天"],
+      ["u / ur / r", "you / your, you're / are · 你 / 你的 / 是"],
+      ["gonna / wanna", "going to / want to · 要做 / 想要"],
+      ["hbu / wbu", "how about you? / what about you? · 你呢？"],
+      ["ofc", "of course · 当然"],
+      ["smth / sb", "something / somebody · 某事 / 某人"]
+    ],
+    models: [
+      { q: "hey, where r u? 😅", a: "omw! brb in 5 min, the bus is late 🙈", zh: "在路上了！5分钟就到，公交车晚点了" },
+      { q: "wanna grab coffee tmr?", a: "ofc! idk when my class ends tho, I'll text u asap", zh: "当然！不过我不知道几点下课，我尽快发消息给你" },
+      { q: "how was the party? 🎉", a: "tbh it was a bit boring lol. hbu, did u have fun?", zh: "说实话有点无聊哈哈。你呢，玩得开心吗？" }
+    ],
+    discuss: [
+      "Which abbreviations do you use most when you text?",
+      "Do you use emojis a lot? Which ones?",
+      "Do you prefer texting or calling? Why?",
+      "Are there texting abbreviations in Chinese, like 'yyds' or '666'?",
+      "When is it NOT okay to use abbreviations?",
+      "Have you ever misunderstood a text message?",
+      "Do older people in your family text differently from you?",
+      "How quickly do you usually reply to messages?"
+    ],
+    exercises: [
+      { t: "mc", q: "What does 'btw' mean?", o: ["by the way", "back to work", "before the weekend"], ex: "btw = by the way (顺便说一下)." },
+      { t: "mc", q: "What does 'idk' mean?", o: ["I don't know", "I did know", "I'd like"], ex: "idk = I don't know." },
+      { t: "mc", q: "What does 'tbh' mean?", o: ["to be honest", "to be here", "thanks, bye, hi"], ex: "tbh = to be honest (说实话)." },
+      { t: "mc", q: "Your friend asks 'where r u?' You're on the bus. Reply:", o: ["omw!", "brb!", "nvm!"], ex: "omw = on my way. brb = be right back, nvm = never mind." },
+      { t: "mc", q: "You need to leave the chat for 2 minutes. Write:", o: ["brb", "ttyl", "fyi"], ex: "brb = be right back. ttyl is for a longer break." },
+      { t: "mc", q: "What does 'imo' mean?", o: ["in my opinion", "I miss you", "it's my order"], ex: "imo = in my opinion (我觉得)." },
+      { t: "mc", q: "Someone says 'thx!' The best short reply is:", o: ["np!", "jk!", "omg!"], ex: "np = no problem." },
+      { t: "mc", q: "'Can u send it asap?' means:", o: ["as soon as possible", "after school, a person", "always say a please"], ex: "asap = as soon as possible (尽快)." },
+      { t: "mc", q: "Which one fits an email to your teacher?", o: ["Thank you, see you tomorrow.", "thx, cu tmr", "ty, ttyl"], ex: "Abbreviations are for friends; write full words in emails." },
+      { t: "fill", q: "lol = laughing out ___", a: ["loud"], ex: "lol = laughing out loud (哈哈)." },
+      { t: "fill", q: "ttyl = talk to you ___", a: ["later"], ex: "ttyl = talk to you later (回头聊)." },
+      { t: "fill", q: "jk = just ___", a: ["kidding", "joking"], ex: "jk = just kidding (开玩笑的)." },
+      { t: "fill", q: "nvm = never ___", a: ["mind"], ex: "nvm = never mind (算了)." },
+      { t: "fill", q: "fyi = for your ___", a: ["information"], ex: "fyi = for your information." },
+      { t: "order", a: "By the way, are you coming to class tomorrow?", ex: "btw → By the way. Write it out in full in formal messages." },
+      { t: "order", a: "I don't know where it is.", ex: "idk → I don't know. Then normal word order: where it is." }
+    ]
+
   }
 ];
 
@@ -609,5 +681,28 @@ const CHEATSHEET = [
       <span>Really? How come?</span><span>That sounds fun!</span><span>Oh no, that's a shame.</span><span>Same here!</span>
       <span>Me neither.</span><span>What about you?</span><span>I know what you mean.</span><span>No way!</span>
       <span>How was it?</span><span>Tell me more!</span><span>It was nice chatting with you.</span><span>See you in class!</span></div>`
+  },
+  {
+    title: "📱 Texting abbreviations", color: "#2ec4b6",
+    html: `<table><tr><th>Short</th><th>Meaning</th><th>中文</th></tr>
+      <tr><td>btw</td><td>by the way</td><td>顺便说一下</td></tr>
+      <tr><td>lol</td><td>laughing out loud</td><td>哈哈</td></tr>
+      <tr><td>idk</td><td>I don't know</td><td>我不知道</td></tr>
+      <tr><td>tbh</td><td>to be honest</td><td>说实话</td></tr>
+      <tr><td>omw</td><td>on my way</td><td>在路上了</td></tr>
+      <tr><td>brb</td><td>be right back</td><td>马上回来</td></tr>
+      <tr><td>asap</td><td>as soon as possible</td><td>尽快</td></tr>
+      <tr><td>imo</td><td>in my opinion</td><td>我觉得</td></tr>
+      <tr><td>np</td><td>no problem</td><td>没问题</td></tr>
+      <tr><td>ty / thx</td><td>thank you / thanks</td><td>谢谢</td></tr>
+      <tr><td>ttyl</td><td>talk to you later</td><td>回头聊</td></tr>
+      <tr><td>fyi</td><td>for your information</td><td>告诉你一下</td></tr>
+      <tr><td>jk</td><td>just kidding</td><td>开玩笑的</td></tr>
+      <tr><td>nvm</td><td>never mind</td><td>算了</td></tr>
+      <tr><td>ikr</td><td>I know, right?</td><td>就是说啊</td></tr>
+      <tr><td>rn / tmr</td><td>right now / tomorrow</td><td>现在 / 明天</td></tr>
+      <tr><td>u / r / ur</td><td>you / are / your, you're</td><td>你 / 是 / 你的</td></tr>
+      <tr><td>hbu</td><td>how about you?</td><td>你呢？</td></tr></table>
+      <p>✋ Only with friends. In emails to teachers or offices, write full words.</p>`
   }
 ];
