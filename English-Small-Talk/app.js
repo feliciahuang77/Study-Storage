@@ -116,7 +116,7 @@ function topic(id, tab) {
   if (!t) return home();
   const tabs = TABS.filter(([k]) => !((k === "fix" || k === "spot") && !t.corrections.length) && !(k === "models" && !t.models.length && !t.phrases.length));
   app.innerHTML = `
-  <section class="thead" style="background:${t.color}">
+  <section class="thead" style="--c:${t.color}">
     <button class="back" onclick="go('home')">← All topics</button>
     <h2>${t.emoji} ${esc(t.title)}</h2><p>${esc(t.intro)}</p>
   </section>
@@ -174,7 +174,7 @@ function quiz(el, list, onDone, title = "Quiz", review = false) {
     };
 
     if (ex.t === "mc") {
-      qz.innerHTML = `<p class="q">${esc(ex.q)}</p><div class="opts">${shuffle(ex.o).map(o => `<button class="opt">${esc(o)}</button>`).join("")}</div>`;
+      qz.innerHTML = `<p class="q">${esc(ex.q)}</p><div class="opts">${shuffle(ex.o).map(o => `<button class="opt">${o === "—" ? "(no word)" : esc(o)}</button>`).join("")}</div>`;
       qz.querySelectorAll(".opt").forEach(b => b.onclick = () => {
         const ok = b.textContent === ex.o[0];
         qz.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.textContent === ex.o[0]) x.classList.add("ok"); });
@@ -284,8 +284,8 @@ function spot(el, corrections, rounds = 10) {
       <div class="prog"><i style="width:${i / items.length * 100}%"></i></div>
       <p class="q" style="text-align:center;font-size:1.5rem">“${esc(it.s)}”</p>
       <div class="btnrow" style="justify-content:center" id="choice">
-        <button class="btn" style="background:#e3f9ec" data-v="1">✅ Correct</button>
-        <button class="btn" style="background:#ffe7e7" data-v="0">❌ Mistake</button>
+        <button class="btn yes" data-v="1">✅ Correct</button>
+        <button class="btn no" data-v="0">❌ Mistake</button>
       </div><div id="fb"></div></div>`;
     el.querySelectorAll("#choice button").forEach(b => b.onclick = () => {
       const ok = (b.dataset.v === "1") === it.isRight;
@@ -327,7 +327,7 @@ function talk(el, t) {
     if (window._timer) { clearInterval(window._timer); window._timer = null; }
     left = 60;
     const q = deck[i % deck.length];
-    el.innerHTML = `<div class="talk" style="background:${t.color}">
+    el.innerHTML = `<div class="talk" style="--c:${t.color}">
         <div>Card ${(i % deck.length) + 1} / ${deck.length}</div>
         <div class="tq">${esc(q)}</div>
         <div class="timer" id="tm">⏱️ 60</div></div>
@@ -355,7 +355,7 @@ function talk(el, t) {
 
 // ---------- cheat sheet ----------
 function cheat() {
-  app.innerHTML = `<section class="thead" style="background:linear-gradient(135deg,#4d96ff,#6bcb77)">
+  app.innerHTML = `<section class="thead" style="--c:#3b6fd8">
     <button class="back" onclick="go('home')">← All topics</button>
     <h2>📒 Cheat sheet</h2><p>All your grammar points from class on one page.</p></section>
     ${CHEATSHEET.map(c => `<div class="cheat" style="--c:${c.color}"><h3>${c.title}</h3><div class="body">${c.html}</div></div>`).join("")}
@@ -365,7 +365,7 @@ function cheat() {
 // ---------- mix ----------
 function mix() {
   const all = TOPICS.flatMap(withIds);
-  app.innerHTML = `<section class="thead" style="background:linear-gradient(135deg,#ff6a88,#ffa62b)">
+  app.innerHTML = `<section class="thead" style="--c:#e0503a">
     <button class="back" onclick="go('home')">← All topics</button>
     <h2>🎲 Quick mix</h2><p>15 random questions from every topic.</p></section><section id="body"></section>`;
   quiz($("#body"), shuffle(all).slice(0, 15), null, "🎲 Quick mix");
@@ -381,7 +381,7 @@ function box() {
   const ans = ex => ex.t === "mc" ? ex.o[0] : ex.t === "fill" ? ex.a[0] : ex.a;
   const fmt = ms => new Date(ms).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   const byTopic = TOPICS.map(t => [t, wrongEx.filter(e => e._tid === t.id).sort((a, b) => S.wrong[exKey(b)].n - S.wrong[exKey(a)].n)]).filter(([, l]) => l.length);
-  app.innerHTML = `<section class="thead" style="background:linear-gradient(135deg,#5e60ce,#c77dff)">
+  app.innerHTML = `<section class="thead" style="--c:#6a4fc9">
     <button class="back" onclick="go('home')">← All topics</button>
     <h2>📚 My study box</h2><p>Your progress, mistakes and saved sentences are kept here automatically.</p></section>
   <div class="statgrid">
@@ -419,7 +419,7 @@ function box() {
   $("#bk").value = code;
   const msg = t => { $("#msg").textContent = t; };
   if ($("#rev")) $("#rev").onclick = () => {
-    app.innerHTML = `<section class="thead" style="background:linear-gradient(135deg,#5e60ce,#c77dff)"><button class="back" onclick="go('box')">← Study box</button>
+    app.innerHTML = `<section class="thead" style="--c:#6a4fc9"><button class="back" onclick="go('box')">← Study box</button>
       <h2>🔁 Review my mistakes</h2><p>Get them right to clear them from your box.</p></section><section id="body"></section>`;
     quiz($("#body"), shuffle(wrongEx).slice(0, 15), null, "🔁 Mistake review", true);
   };
