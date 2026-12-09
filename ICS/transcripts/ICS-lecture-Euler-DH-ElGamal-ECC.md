@@ -76,7 +76,7 @@ For e = 65 537 the first bit is the leading 1, then only zeros, and only the fin
 
 This is not the only method. There are others that yield exactly the same result; Fabian will present another one in the exercise. Which one you apply is up to you.
 
-**Reduce at every step.** You could apply the modulo only at the end, but that is extremely inefficient: you would raise everything to the full power, get a gigantic number, and only then reduce. You are much better off **reducing modulo n after every square and every multiply**. You get many more modular operations, but each one keeps the numbers small. [The lecturer read intermediate values from the slide, e.g. a number around 54 000 that reduces to a three-digit number modulo 678; the exact numbers are garbled in the recording.]
+**Reduce at every step.** You could apply the modulo only at the end, but that is extremely inefficient: you would raise everything to the full power, get a gigantic number, and only then reduce. You are much better off **reducing modulo n after every square and every multiply**. You get many more modular operations, but each one keeps the numbers small. [The lecturer read the values from the slide "Efficiency of RSA (2)": 123⁴ = 213 · 213 ≡ 621 and 123⁸ = 621 · 621 = 385 641 ≡ 537 (mod 678), which illustrate doubling the exponent. The slide prints 213 · 213 as 54 369; the correct product is 45 369, which is still ≡ 621.]
 
 **Slide example: 123⁵⁴ mod 678.** 54 = 110110₂. Scanning left to right, the prefixes are 1 → 11 → 110 → 1101 → 11011 → 110110. Next bit 1: square and multiply; next bit 0: only square; reduce modulo 678 after each operation. The result is **87**, and only **8 multiplications** (each followed by a division for the modular reduction) are necessary.
 
@@ -179,7 +179,7 @@ This relies on the strong assumption that you know the plaintext of one block, b
 | 128 (fine) | 3072 | 256 |
 | 256 | 15 360 | 512 |
 
-[The recording mentions "160, 256 and … 112"; the standard comparison values (NIST SP 800-57) are 160 / 224 / 256 / 384 / 512 bits of ECC for 80 / 112 / 128 / 192 / 256 bits of symmetric security, with RSA 1024 / 2048 / 3072 / 7680 / 15 360. "112" is probably the 112-bit symmetric level, which corresponds to RSA 2048 and ECC 224.]
+[The recording mentions "160, 256 and … 112". The Chapter 4 slide "Comparable Key Sizes for Equivalent Security" gives the full table: symmetric 56 / 80 / 112 / 128 / 192 / 256 ↔ RSA and DH 512 / 1024 / 2048 / 3072 / 7680 / 15 360 ↔ ECC 112 / 160 / 224 / 256 / 384 / 512. The "112" is the ECC size in the first row.]
 
 Computation with smaller numbers is more efficient; that is the main reason to prefer ECC. The idea: base the scheme on the **discrete logarithm problem**, but in a group where it is **more difficult** than in the cyclic group of integers ℤ*ₚ used for Diffie–Hellman. For that we consider polynomials.
 
