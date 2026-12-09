@@ -2,7 +2,7 @@
 const KEY = "smalltalkgym-v1";
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
-const S = Object.assign({ pts: 0, streak: 0, best: {}, wrong: {}, stars: [], log: [], days: {}, answered: 0 }, saved);
+const S = Object.assign({ pts: 0, streak: 0, best: {}, speed: {}, wrong: {}, stars: [], log: [], days: {}, answered: 0 }, saved);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const $ = (s, el = document) => el.querySelector(s);
 const app = $("#app");
@@ -78,43 +78,65 @@ function go(view, arg, tab) {
   else if (view === "cheat") cheat();
   else if (view === "mix") mix();
   else if (view === "box") box();
-  try { history.replaceState(null, "", view === "topic" ? "#" + arg : view === "home" ? location.pathname : "#" + view); } catch (e) {}
+  else if (view === "arcade") arcade(arg);
+  try { history.replaceState(null, "", view === "topic" ? "#" + arg : view === "arcade" ? "#play-" + arg : view === "home" ? location.pathname : "#" + view); } catch (e) {}
   window.scrollTo(0, 0);
 }
 window.go = go;
 
 // ---------- home ----------
+const HERO_SVG = `<svg viewBox="0 0 320 220" aria-hidden="true">
+  <defs><radialGradient id="glow" cx="50%" cy="70%" r="55%"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="160" cy="160" r="130" fill="url(#glow)"/>
+  <path d="M40 200 C38 150 52 110 44 60 C60 100 66 150 70 200 Z M56 92 L30 70 M60 130 L86 112" fill="#1b1310" stroke="#1b1310" stroke-width="7" stroke-linecap="round"/>
+  <path d="M270 200 C276 140 262 100 280 50 C288 110 292 150 296 200 Z M282 96 L306 80 M286 136 L262 120" fill="#1b1310" stroke="#1b1310" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="160" cy="203" rx="120" ry="12" fill="#1b1310"/>
+  <path d="M118 196 L202 182 M120 182 L200 198" stroke="#5a3a24" stroke-width="12" stroke-linecap="round"/>
+  <path class="flame f1" d="M160 186 C132 170 138 140 152 118 C154 136 162 138 166 124 C170 108 164 96 170 84 C192 110 196 150 184 172 C178 182 170 186 160 186 Z" fill="#ff7a29" stroke="#1b1310" stroke-width="5" stroke-linejoin="round"/>
+  <path class="flame f2" d="M160 184 C146 176 148 160 156 148 C158 158 164 158 166 150 C170 160 176 172 160 184 Z" fill="#ffd36b"/>
+  <g class="bubble"><path d="M180 40 h104 a12 12 0 0 1 12 12 v30 a12 12 0 0 1 -12 12 h-66 l-14 14 v-14 h-24 a12 12 0 0 1 -12 -12 v-30 a12 12 0 0 1 12 -12 z" fill="#efe2c4" stroke="#1b1310" stroke-width="4"/>
+  <text x="232" y="74" text-anchor="middle" font-family="Grenze Gotisch, serif" font-size="20" fill="#1b1310">How's it going?</text></g>
+</svg>`;
+
 function home() {
   const total = TOPICS.length;
   const done = TOPICS.filter(t => S.best[t.id] >= 80).length;
   app.innerHTML = `
   <section class="hero">
-    <div class="big">💬</div>
-    <h1>Hi Felicia! Ready for some small talk? 👋</h1>
-    <p>Practice the questions, tenses and phrases from your class. You've mastered <b>${done}/${total}</b> topics.</p>
+    <div class="big">${HERO_SVG}</div>
+    <div class="herotext">
+    <h1>Felicia's Small Talk Quest</h1>
+    <p>Clear each chamber, beat the grammar bosses, and talk your way out. Chambers cleared: <b>${done}/${total}</b></p>
     <div class="btnrow">
       <button class="btn primary" onclick="go('mix')">🎲 Quick mix (15 questions)</button>
       <button class="btn" onclick="go('cheat')">📒 Cheat sheet</button>
       <button class="btn" onclick="go('box')">📚 My study box${Object.keys(S.wrong).length ? ` (${Object.keys(S.wrong).length} to review)` : ""}</button>
-    </div>
+    </div></div>
   </section>
+  <h2 class="sect">🎮 Arcade</h2>
+  <div class="arcade">
+    <button class="acard" onclick="go('arcade','boss')"><b>⚔️ Boss battle</b><span>Beat the Grammar Titan with questions from every topic</span></button>
+    <button class="acard" onclick="go('arcade','memory')"><b>🧠 Memory match</b><span>Flip cards and match each mistake with its fix</span></button>
+    <button class="acard" onclick="go('arcade','speed')"><b>⚡ Speed round</b><span>45 seconds: correct or mistake? Best: ${(S.speed || {}).all || 0}</span></button>
+  </div>
+  <h2 class="sect">🗺️ Chambers</h2>
   <div class="grid">
     ${TOPICS.map(t => `
       <button class="tcard" style="--c:${t.color}" onclick="go('topic','${t.id}')">
         <div class="em">${t.emoji}</div>
         <h3>${esc(t.title)}</h3>
-        <small>${t.exercises.length} exercises · ${t.discuss.length} talk cards</small>
+        <small>${t.exercises.length} exercises · ${S.best[t.id] >= 80 ? "✅ cleared" : (S.best[t.id] || 0) + "%"}</small>
         <div class="bar"><i style="width:${S.best[t.id] || 0}%"></i></div>
       </button>`).join("")}
   </div>`;
 }
 
 // ---------- topic ----------
-const TABS = [["practice", "🎯 Practice"], ["fix", "🃏 Say it right"], ["spot", "🕵️ Right or wrong?"], ["models", "💬 Model answers"], ["talk", "🎲 Talk cards"]];
+const TABS = [["practice", "🎯 Practice"], ["boss", "⚔️ Boss battle"], ["memory", "🧠 Memory"], ["speed", "⚡ Speed"], ["fix", "🃏 Say it right"], ["spot", "🕵️ Right or wrong?"], ["models", "💬 Model answers"], ["talk", "🎲 Talk cards"]];
 function topic(id, tab) {
   const t = byId(id);
   if (!t) return home();
-  const tabs = TABS.filter(([k]) => !((k === "fix" || k === "spot") && !t.corrections.length) && !(k === "models" && !t.models.length && !t.phrases.length));
+  const tabs = TABS.filter(([k]) => !((k === "fix" || k === "spot" || k === "speed") && !t.corrections.length) && !(k === "models" && !t.models.length && !t.phrases.length));
   app.innerHTML = `
   <section class="thead" style="--c:${t.color}">
     <button class="back" onclick="go('home')">← All topics</button>
@@ -125,6 +147,9 @@ function topic(id, tab) {
   const body = $("#body");
   if (tab === "practice") quiz(body, shuffle(withIds(t)), score => { S.best[id] = Math.max(S.best[id] || 0, score); save(); }, t.emoji + " " + t.title);
   if (tab === "fix") fixCards(body, t);
+  if (tab === "boss") boss(body, id);
+  if (tab === "memory") memory(body, id);
+  if (tab === "speed") speed(body, id);
   if (tab === "spot") spot(body, t.corrections);
   if (tab === "models") models(body, t);
   if (tab === "talk") talk(body, t);
@@ -372,7 +397,7 @@ function mix() {
 }
 
 // ---------- study box ----------
-const BLANK = () => ({ pts: 0, streak: 0, best: {}, wrong: {}, stars: [], log: [], days: {}, answered: 0 });
+const BLANK = () => ({ pts: 0, streak: 0, best: {}, speed: {}, wrong: {}, stars: [], log: [], days: {}, answered: 0 });
 function box() {
   const wrongEx = Object.keys(S.wrong).map(k => {
     const [tid, i] = k.split(":"); const t = byId(tid);
@@ -445,4 +470,4 @@ function box() {
 // ---------- start ----------
 renderStats();
 const h = location.hash.slice(1);
-if (h === "cheat" || h === "mix" || h === "box") go(h); else if (byId(h)) go("topic", h); else home();
+if (h === "cheat" || h === "mix" || h === "box") go(h); else if (/^play-(memory|boss|speed)$/.test(h)) go("arcade", h.slice(5)); else if (byId(h)) go("topic", h); else home();

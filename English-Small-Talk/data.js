@@ -601,6 +601,61 @@ const TOPICS = [
       { t: "order", a: "By the way, are you coming to class tomorrow?", ex: "btw → By the way. Write it out in full in formal messages." },
       { t: "order", a: "I don't know where it is.", ex: "idk → I don't know. Then normal word order: where it is." }
     ]
+  },
+  {
+    id: "holiday", emoji: "🏕️", title: "Dates & holidays", color: "#ff8c42",
+    intro: "Weekend trips, bike tours, campfires, holiday food and meeting someone in person.",
+    corrections: [
+      ["We drive with the car in the near of another village.", "We drive to other villages nearby.", "'drive' already means by car. other + plural: other villages. nearby = in the area."],
+      ["To depend of the school season", "It depends on the school season.", "depend on (not of)."],
+      ["To make a bike tour", "to go on a bike tour / to go for a bike ride", "go on a tour / a trip."],
+      ["To learn about the kitchen of another region", "to learn about the cuisine of another region", "kitchen = the room. cuisine (/kwɪˈziːn/) = a style of food."],
+      ["We are come together at the fire.", "We gather around the fire. / We come together around the fire.", "No 'are' before a normal verb."],
+      ["Everyone will return his hometown.", "Everyone will return to their hometown.", "return to a place. 'their' for everyone."],
+      ["I was very impressed from the dishes.", "I was very impressed by / with the dishes.", "impressed by / with."],
+      ["At this point he don't meet her in real.", "At this point he hadn't met her in person.", "Before another past moment → past perfect: hadn't met."],
+      ["To meet in personal", "to meet in person", "in person = face to face (见面)."]
+    ],
+    phrases: [
+      ["dough /doʊ/", "Rhymes with 'go'. We made the dough for the dumplings. (面团)"],
+      ["cuisine /kwɪˈziːn/", "I love Sichuan cuisine. (菜系)"],
+      ["to go on a bike tour", "We went on a bike tour around the lake."],
+      ["to gather around the fire", "In the evening we gathered around the campfire."],
+      ["It depends on...", "It depends on the weather / the season."],
+      ["to meet in person", "We chatted online for a month before we met in person."],
+      ["Where did you go on holiday?", "We went to the Spreewald for a long weekend."]
+    ],
+    models: [
+      { q: "What did you do on your last holiday?", a: "We went on a bike tour and drove to some small villages nearby. In the evening we all gathered around the fire. I also learned a lot about the local cuisine, and I was really impressed by the dishes!", zh: "" },
+      { q: "When do people travel in China?", a: "It depends on the season. During Chinese New Year, everyone returns to their hometown, so trains are super crowded.", zh: "看季节。春节的时候大家都回老家，火车特别挤。" },
+      { q: "How did they meet?", a: "They chatted online for months. At that point he hadn't met her in person yet, so the first date was really exciting!", zh: "" }
+    ],
+    discuss: [
+      "What's the best holiday you've ever had?",
+      "Do you prefer holidays in nature or in a city?",
+      "Have you ever been on a bike tour?",
+      "What local food have you tried on holiday that impressed you?",
+      "What do people in your country do during the biggest holiday of the year?",
+      "What's a good idea for a first date?",
+      "Have you ever met an online friend in person?",
+      "Do you prefer planning every detail of a trip or just going?",
+      "Have you ever sat around a campfire? What did you do?"
+    ],
+    exercises: [
+      { t: "mc", q: "It depends ___ the school season.", o: ["on", "of", "from"], ex: "depend on." },
+      { t: "mc", q: "Last summer we went ___ a bike tour.", o: ["on", "to make", "for make"], ex: "go on a bike tour." },
+      { t: "mc", q: "I love learning about the ___ of other regions. (菜系)", o: ["cuisine", "kitchen", "cooking room"], ex: "cuisine /kwɪˈziːn/ = a style of food." },
+      { t: "mc", q: "In the evening we ___ around the fire.", o: ["gathered", "are come together", "were gather"], ex: "gather around the fire." },
+      { t: "fill", q: "During Chinese New Year, everyone returns ___ their hometown.", a: ["to"], ex: "return to a place." },
+      { t: "mc", q: "I was very impressed ___ the dishes.", o: ["by", "from", "of"], ex: "impressed by / with." },
+      { t: "mc", q: "At that point, he ___ her in person yet.", o: ["hadn't met", "don't meet", "didn't meeting"], ex: "Past perfect: before another moment in the past." },
+      { t: "fill", q: "We chatted online before we met in ___.", a: ["person"], ex: "meet in person = 见面." },
+      { t: "mc", q: "We drove to some ___ villages nearby.", o: ["other", "others", "another"], ex: "other + plural noun (no -s on other)." },
+      { t: "mc", q: "'Dough' sounds like…", o: ["go", "tough", "cow"], ex: "dough /doʊ/ rhymes with go, so, no." },
+      { t: "order", a: "Where did you go on holiday?", ex: "Where + did + you + go?" },
+      { t: "order", a: "Have you ever met an online friend in person?", ex: "Have you ever + past participle?" },
+      { t: "mc", q: "Everyone will return to ___ hometown.", o: ["their", "his", "theirs"], ex: "Use 'their' after everyone / someone." }
+    ]
 
   }
 ];
@@ -653,7 +708,8 @@ const CHEATSHEET = [
       <span>travel <b>to</b></span><span>interested <b>in</b></span><span>agree <b>with</b></span><span>afraid <b>of</b></span><span>scared <b>of</b></span>
       <span>feel <b>about</b></span><span>get <b>on/off</b> a train</span><span>fly <b>via</b></span><span>have a lot <b>in</b> common</span>
       <span>believe <b>in</b></span><span>prefer X <b>to</b> Y</span><span>prefer + noun (no to)</span><span>easy <b>for</b> sb <b>to</b> do</span>
-      <span>a waste <b>of</b> time</span><span>a family <b>of</b> 6</span></div>`
+      <span>a waste <b>of</b> time</span><span>a family <b>of</b> 6</span>
+      <span>depend <b>on</b></span><span>impressed <b>by / with</b></span><span>meet <b>in</b> person</span><span>return <b>to</b> a place</span><span>go <b>on</b> a bike tour</span><span>gather <b>around</b> the fire</span></div>`
   },
   {
     title: "🧩 Tricky word forms", color: "#00c2a8",
@@ -669,6 +725,12 @@ const CHEATSHEET = [
       <tr><td>adapt quick</td><td>adapt quickly</td></tr>
       <tr><td>absolute negative</td><td>absolutely negative</td></tr>
       <tr><td>an interesting travel</td><td>an interesting trip</td></tr></table>`
+  },
+  {
+    title: "⏪ Past perfect (had + V3)", color: "#ff8c42",
+    html: `<p>Use it for something that happened (or didn't happen) <b>before another moment in the past</b>.</p>
+      <ul><li>At that point he <b>hadn't met</b> her in person.</li><li>When I arrived, the class <b>had</b> already <b>started</b>.</li>
+      <li>I'<b>d</b> just <b>bought</b> the phone a few months before.</li></ul>`
   },
   {
     title: "🔁 used to", color: "#5e60ce",
