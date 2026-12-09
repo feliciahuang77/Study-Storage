@@ -123,7 +123,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top:
 <div class="wrap">
   <a class="back" href="index.html">← Software Security 目录</a>
   <h1><span class="grad">Software Security</span> MC 复习</h1>
-  <p class="sub">点选答案即时判分，附英文解析 + 中文注释 + 相关知识点。按 MC2 / MC3 / MC5 / MC6 / MC8 分类。</p>
+  <p class="sub">点选答案即时判分，附英文解析 + 中文注释 + 相关知识点。按 MC2 / MC3 / MC5 / MC6 / MC8 / MC9 分类。</p>
 
   <div class="bar">
     <div class="tabs" id="tabs"></div>
@@ -657,6 +657,124 @@ const DATA = [
       'Correct. <span class="zhc">正确。</span>'],
     kp: [
       'SCA steps: 1. inventory dependencies 2. match against known vulnerabilities (CVE) 3. assess risk and licences 4. remediate. <span class="zhc">SCA 四步</span>'] }
+]},
+
+{ id: 'MC9', name: 'MC9 · Logging, Monitoring & Code Review', zh: '日志、监控与代码审查', labels: 'ABCD', qs: [
+  { q: 'An application team is defining which security-relevant events should be logged. Which set is the most appropriate?',
+    qzh: '团队在确定哪些安全相关事件需要记录日志。哪一组最合适？',
+    opts: [
+      'Only database errors and application crashes, because other events are not security-relevant.',
+      'Every high-value transaction, including all associated personal and financial details.',
+      'Only failed logins, because successful actions do not provide useful security information.',
+      'Successful and failed logins, session changes, authorization changes, and sensitive-data modifications.'],
+    ans: 3,
+    en: 'Security logging should cover authentication (both successful and failed logins), session events, changes to permissions/roles, and changes to sensitive data. Together these let you detect attacks and reconstruct what an attacker did.',
+    zh: '应记录：<b>登录成功和失败</b>、会话变化、<b>权限变更</b>、敏感数据修改。只记失败不够，因为攻击者最终<b>成功</b>登录那一刻才最关键；但日志里也不能写入敏感数据本身。',
+    why: [
+      'Wrong: far too narrow; logins, permission changes etc. are clearly security-relevant. <span class="zhc">错：范围太窄。</span>',
+      'Wrong (trap): logging the transaction is fine, but writing all personal and financial details into logs is a data-protection risk. <span class="zhc">陷阱：日志里不能写入全部个人/金融细节，会造成数据泄露和 GDPR 问题。</span>',
+      'Wrong: a successful login after many failures (or from an unusual place) is exactly the signal of a compromise. <span class="zhc">错：成功登录同样重要，比如暴力破解后终于成功。</span>',
+      'Correct: covers authentication, sessions, authorization and sensitive data changes. <span class="zhc">正确：认证、会话、授权、敏感数据变更。</span>'],
+    kp: [
+      'Never log: passwords, session tokens, keys, full card numbers, unnecessary personal data. Mask or hash where needed. <span class="zhc">不要记录密码、会话 token、密钥、完整卡号等</span>',
+      'Also log: input validation failures, access-control failures, admin actions, use of high-risk functions. <span class="zhc">还应记录：输入校验失败、访问控制失败、管理员操作</span>',
+      'OWASP A09: Security Logging and Alerting Failures; OWASP Logging Cheat Sheet. <span class="zhc">OWASP A09</span>'] },
+
+  { q: 'Besides identifying vulnerabilities, what is an important organisational benefit of conducting (secure) code reviews?',
+    qzh: '除了发现漏洞之外，（安全）代码审查在组织层面上还有什么重要好处？',
+    opts: [
+      'They save expenses because they make investments into commercial SAST and DAST tools unnecessary.',
+      'They reduce the need for developers to understand unfamiliar components.',
+      'They guarantee that future changes cannot introduce security regressions.',
+      'They help distribute knowledge and train junior developers.'],
+    ans: 3,
+    en: 'Code reviews spread knowledge across the team: reviewers learn other parts of the codebase, and junior developers learn secure coding practices from feedback. This reduces dependence on single people and raises the security level of the team over time.',
+    zh: '代码审查能<b>传播知识、培养新人</b>：审查者熟悉别人写的模块，初级开发者从反馈中学到安全编码习惯，减少"只有某一个人懂这段代码"的风险。',
+    why: [
+      'Wrong: reviews complement tools; they do not replace SAST/DAST. <span class="zhc">错：代码审查与工具互补，不能替代。</span>',
+      'Wrong: the opposite; reviews make developers read and understand unfamiliar code. <span class="zhc">错：恰恰相反，审查让人去理解不熟悉的代码。</span>',
+      'Wrong: nothing can guarantee no future regressions (absolute wording). <span class="zhc">错："保证"这类绝对化说法通常错。</span>',
+      'Correct: knowledge sharing and training. <span class="zhc">正确：知识共享与培训新人。</span>'],
+    kp: [
+      'Code review = static, white-box, manual. Strength: understands context and business logic. Weakness: slow, expensive, depends on reviewer skill. <span class="zhc">代码审查的分类与优缺点</span>',
+      'Other benefits: consistent coding standards, shared code ownership (lower "bus factor"), fewer defects before release. <span class="zhc">统一规范、共同拥有代码、降低单点依赖</span>'] },
+
+  { q: 'Which option correctly distinguishes logging, auditing, and monitoring?',
+    qzh: '哪个选项正确区分了 logging（记录日志）、auditing（审计）和 monitoring（监控）？',
+    opts: [
+      'Logging and auditing are identical; monitoring is only used during development.',
+      'Logging reviews access rights; auditing generates events; monitoring replaces event storage.',
+      'Logging records events; auditing examines records or activities; monitoring observes systems and events for relevant conditions.',
+      'Logging identifies attacks; auditing stores events; monitoring examines source code for vulnerabilities.'],
+    ans: 2,
+    en: 'Logging = recording events. Auditing = examining those records or activities (often after the fact) to check compliance or investigate. Monitoring = continuously observing systems and events to notice relevant conditions (e.g., an attack in progress) and raise alerts.',
+    zh: '<b>Logging 记录</b>事件；<b>Auditing 审计</b>是检查记录或活动（通常事后，看是否合规、调查事件）；<b>Monitoring 监控</b>是持续观察系统和事件，发现异常情况并告警（通常实时）。',
+    why: [
+      'Wrong: they are different, and monitoring is mainly used in production. <span class="zhc">错：三者不同，监控主要用于生产环境。</span>',
+      'Wrong: the roles are mixed up, and monitoring does not replace storage. <span class="zhc">错：职责被打乱。</span>',
+      'Correct: record → examine → observe. <span class="zhc">正确：记录 → 检查 → 观察。</span>',
+      'Wrong: logging only records; examining source code is code review/SAST. <span class="zhc">错：日志本身不识别攻击；看源码是代码审查。</span>'],
+    kp: [
+      'Logging is the foundation: without logs there is nothing to audit or monitor. <span class="zhc">日志是审计和监控的基础</span>',
+      'Monitoring tools: SIEM, IDS/IPS, dashboards with alert rules. Auditing: periodic reviews, forensic investigation, compliance checks. <span class="zhc">监控工具与审计活动举例</span>'] },
+
+  { q: 'A company deploys automated instrumentation that records security-related events while its application is running. The logging system has limited knowledge of internal execution paths and may miss relevant events or generate misleading records. How is this approach classified in the lecture\'s scheme?',
+    qzh: '公司部署自动化插桩，在应用运行时记录安全事件。日志系统对内部执行路径了解有限，可能漏掉事件或产生误导性记录。按课程分类方法应如何归类？',
+    opts: [
+      'Dynamic, automated, black-box, sound, and incomplete.',
+      'Dynamic, automated, gray-box, usually unsound and incomplete.',
+      'Dynamic, manual, white-box, unsound and incomplete.',
+      'Static, manual, white-box, sound, and complete.'],
+    ans: 1,
+    en: 'It runs while the app executes (dynamic), it is a deployed tool (automated), it has some but limited inside knowledge through instrumentation (gray-box). It may miss events (incomplete) and may produce misleading records (unsound, i.e., false alarms).',
+    zh: '运行时记录 → <b>动态</b>；自动插桩 → <b>自动化</b>；有部分内部信息但了解有限 → <b>灰盒</b>；会漏掉事件 → <b>incomplete</b>；会产生误导性记录 → <b>unsound</b>。',
+    why: [
+      'Wrong: instrumentation gives some internal view (not pure black-box), and misleading records mean it is not sound. <span class="zhc">错：有插桩所以不是纯黑盒；有误导记录所以不是 sound。</span>',
+      'Correct: dynamic, automated, gray-box, unsound and incomplete. <span class="zhc">正确。</span>',
+      'Wrong: it is automated, and limited internal knowledge is not white-box. <span class="zhc">错：是自动化的，也不是白盒。</span>',
+      'Wrong: it runs at runtime (not static), and it is neither sound nor complete. <span class="zhc">错：是运行时的，也不 sound / complete。</span>'],
+    kp: [
+      'In this course: <b>sound</b> = no false positives (every reported issue is real); <b>complete</b> = no false negatives (nothing relevant is missed). <span class="zhc">本课定义：sound = 无误报；complete = 无漏报</span>',
+      'Use the wording as hints: "may miss events" → incomplete; "misleading records" → unsound; "limited knowledge of internals" → gray-box. <span class="zhc">从题干关键词判断</span>',
+      'Compare MC8: DAST was classified as potentially complete but unsound. <span class="zhc">对比 MC8 中 DAST 的分类</span>'] },
+
+  { q: 'A security log entry should provide enough context to understand an event. Which combination best represents a desirable generic structure for the content of the log?',
+    qzh: '安全日志条目应提供足够的上下文来理解事件。哪种组合最能代表理想的日志内容通用结构？',
+    opts: [
+      'Password, session identifier, IP address, and complete request body.',
+      'Timestamp, source or location, actor, and action or event.',
+      'File size, server capacity, developer name, and application version.',
+      'Browser version, operating system, database password, and error message.'],
+    ans: 1,
+    en: 'A useful log entry answers: when (timestamp), where (source/location, e.g., host, IP, component), who (actor, e.g., user ID), and what (action/event and its outcome).',
+    zh: '好的日志条目回答 <b>When / Where / Who / What</b>：时间戳、来源或位置、操作者、动作或事件（以及结果）。',
+    why: [
+      'Wrong: passwords, session IDs and full request bodies must not be logged (sensitive data). <span class="zhc">错：密码和会话 ID 绝不能写进日志。</span>',
+      'Correct: when, where, who, what. <span class="zhc">正确：何时、何地、何人、何事。</span>',
+      'Wrong: irrelevant for understanding a security event. <span class="zhc">错：与理解安全事件无关。</span>',
+      'Wrong: contains a database password, a serious leak. <span class="zhc">错：包含数据库密码，严重泄露。</span>'],
+    kp: [
+      'Use synchronized clocks (NTP) and a consistent time zone/format (e.g., ISO 8601, UTC) so events can be correlated. <span class="zhc">时间同步与统一格式，方便关联分析</span>',
+      'Prevent log injection: encode/sanitize user input before writing it into logs (CWE-117). <span class="zhc">防止日志注入</span>'] },
+
+  { q: 'A development team wants to assign risk profiles to individual code modules to decide where secure code review effort should be concentrated. Which set of criteria is most appropriate?',
+    qzh: '团队想给各个代码模块打风险画像，决定安全代码审查的重点。哪组标准最合适？',
+    opts: [
+      'Developer experience, documentation length, programming language, and file age',
+      'Number of tests, number of contributors, release date, and directory structure',
+      'Module size, comment count, naming conventions, and formatting consistency',
+      'Exposure, data sensitivity, privilege level, complexity, and vulnerability history'],
+    ans: 3,
+    en: 'Review effort should go where risk is highest: code that is exposed to attackers (e.g., internet-facing input), handles sensitive data, runs with high privileges, is complex, or has had vulnerabilities before.',
+    zh: '风险高的地方优先审查：<b>暴露面</b>（是否直接处理外部输入）、<b>数据敏感度</b>、<b>权限级别</b>、<b>复杂度</b>、<b>历史漏洞</b>。例如登录、支付、文件上传模块应重点审查。',
+    why: [
+      'Wrong: these say little about security risk. <span class="zhc">错：与安全风险关系不大。</span>',
+      'Wrong: project metadata, not risk factors. <span class="zhc">错：只是项目元数据。</span>',
+      'Wrong: code style and size, not security risk. <span class="zhc">错：只是代码风格。</span>',
+      'Correct: classic risk factors for prioritizing review. <span class="zhc">正确：典型的风险因素。</span>'],
+    kp: [
+      'Risk-based prioritization: risk ≈ likelihood × impact. Exposure and history raise likelihood; sensitivity and privilege raise impact. <span class="zhc">风险 = 可能性 × 影响</span>',
+      'Typical high-risk areas: authentication, authorization, session handling, crypto, input parsing, file upload, payment. <span class="zhc">典型高风险模块</span>'] }
 ]}
 ];
 
