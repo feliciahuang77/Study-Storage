@@ -184,3 +184,73 @@ function arcade(kind) {
     <h2>${titles[kind]}</h2><p>Mixed from every topic.</p></section><section id="body"></section>`;
   ({ memory, boss, speed })[kind]($("#body"), "all");
 }
+
+// ---------- lesson & dialogue views ----------
+const plain = h => h.replace(/<s>.*?<\/s>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+function lessonView(el, t) {
+  el.innerHTML = `<div class="panel lesson">
+    ${t.pic && PICS[t.pic] ? `<div class="picbox">${PICS[t.pic]}</div>` : ""}
+    ${t.lesson.map(([h, body], i) => `<div class="lpoint"><span class="lnum">${i + 1}</span><div><h4>${esc(h)}</h4><p>${body}</p>
+      ${sayBtn(plain(body).replace(/[·→]/g, ","), "🔊 Listen")}</div></div>`).join("")}
+    <div class="actions">
+      ${t.dialogue ? `<button class="btn" onclick="go('topic','${t.id}','dialogue')">🎭 Hear the dialogue</button>` : ""}
+      <button class="btn primary" onclick="go('topic','${t.id}','practice')">🎯 Practice now</button>
+      <button class="btn" onclick="go('topic','${t.id}','boss')">⚔️ Boss battle</button>
+    </div></div>`;
+}
+
+function voicesFor(names) {
+  const vs = ("speechSynthesis" in window ? speechSynthesis.getVoices() : []).filter(v => /^en(-|_|$)/i.test(v.lang));
+  const map = {};
+  names.forEach((n, i) => { map[n] = { voice: vs.length ? vs[(i * 3) % vs.length] : null, pitch: [1, 1.25, 0.85, 1.1][i % 4], rate: 0.95 }; });
+  return map;
+}
+function sayLine(text, v, done) {
+  if (!("speechSynthesis" in window)) { setTimeout(done, 400); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = (v.voice && v.voice.lang) || "en-GB"; if (v.voice) u.voice = v.voice; u.pitch = v.pitch; u.rate = v.rate;
+  let fired = false; const fin = () => { if (!fired) { fired = true; done && done(); } };
+  u.onend = fin; u.onerror = fin;
+  setTimeout(fin, 1500 + text.length * 90);
+  speechSynthesis.speak(u);
+}
+function dialogueView(el, t) {
+  const names = [...new Set(t.dialogue.map(d => d[0]))];
+  const me = names.includes("Felicia") ? "Felicia" : names[names.length - 1];
+  let run = 0;
+  el.innerHTML = `<div class="panel">
+    <p class="muted" style="margin-top:0">Tap a bubble to hear it. Press ▶️ to hear the whole conversation, or 🎭 to play <b>${esc(me)}</b> yourself: say your line out loud, then reveal it.</p>
+    <div class="actions" style="margin-top:0">
+      <button class="btn primary" id="playall">▶️ Play all</button>
+      <button class="btn" id="role">🎭 Role-play as ${esc(me)}</button>
+      <button class="btn ghost" id="stop">⏹ Stop</button>
+    </div>
+    <div class="chat">${t.dialogue.map(([n, line], i) => `<div class="bub ${n === me ? "me" : "them"}" data-i="${i}"><b>${esc(n)}</b><span>${esc(line)}</span></div>`).join("")}</div>
+    <div id="turn"></div>
+    <div class="actions"><button class="btn" onclick="go('topic','${t.id}','practice')">🎯 Practice this grammar →</button></div></div>`;
+  const bubs = [...el.querySelectorAll(".bub")];
+  const clear = () => bubs.forEach(b => b.classList.remove("now"));
+  const stop = () => { run++; if ("speechSynthesis" in window) speechSynthesis.cancel(); clear(); bubs.forEach(b => b.classList.remove("hide")); $("#turn", el).innerHTML = ""; };
+  bubs.forEach(b => b.onclick = () => { if (b.classList.contains("hide")) return; stop(); const [n, line] = t.dialogue[+b.dataset.i]; b.classList.add("now"); sayLine(line, voicesFor(names)[n], clear); });
+  const play = (role) => {
+    stop(); const my = run; const vm = voicesFor(names);
+    if (role) bubs.forEach((b, i) => { if (t.dialogue[i][0] === me) b.classList.add("hide"); });
+    const step = i => {
+      if (my !== run) return;
+      clear();
+      if (i >= t.dialogue.length) { $("#turn", el).innerHTML = role ? `<div class="fb ok"><b>Great role-play! 🎉</b> +10 points</div>` : ""; if (role) award(10); return; }
+      const [n, line] = t.dialogue[i]; const b = bubs[i];
+      b.classList.add("now"); b.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (role && n === me) {
+        $("#turn", el).innerHTML = `<div class="fb"><b>🎤 Your turn!</b> Say ${esc(me)}'s line out loud, then reveal it.
+          <div class="actions"><button class="btn primary" id="rev">👀 Reveal & hear it</button></div></div>`;
+        $("#rev", el).onclick = () => { b.classList.remove("hide"); $("#turn", el).innerHTML = ""; sayLine(line, vm[n], () => setTimeout(() => step(i + 1), 300)); };
+      } else sayLine(line, vm[n], () => setTimeout(() => step(i + 1), 300));
+    };
+    step(0);
+  };
+  $("#playall", el).onclick = () => play(false);
+  $("#role", el).onclick = () => play(true);
+  $("#stop", el).onclick = stop;
+}
+if ("speechSynthesis" in window) speechSynthesis.getVoices();

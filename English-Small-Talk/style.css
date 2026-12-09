@@ -222,3 +222,21 @@ textarea{width:100%;font:inherit;font-size:.9rem;padding:10px;border:3px solid v
   .statgrid,.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
   .tcard h3{font-size:1.25rem}.talk .tq{font-size:1.7rem}
 }
+
+/* lessons & dialogues */
+.sub{margin:-6px 0 12px;color:var(--muted)}
+.picbox{background:#f8eed6;border:3px solid var(--ink);border-radius:var(--wob);padding:8px;margin-bottom:16px}
+.lpic{width:100%;height:auto;display:block}
+.lpoint{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:2px dashed #c9b48a}
+.lpoint h4{margin:0;font-size:1.45rem;line-height:1.1}
+.lpoint p{margin:4px 0 6px}
+.lpoint i{color:#5a3a24}
+.lpoint b{background:linear-gradient(transparent 55%,#ffd36b99 55%)}
+.lnum{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ember);border:3px solid var(--ink);font-weight:800;font-family:"Grenze Gotisch",serif;font-size:1.2rem}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.bub{max-width:82%;padding:10px 14px;border:3px solid var(--ink);border-radius:18px;box-shadow:0 3px 0 var(--ink);cursor:pointer;transition:transform .15s}
+.bub b{display:block;font-size:.8rem;color:var(--pmuted)}
+.bub.them{align-self:flex-start;background:#f8eed6;border-bottom-left-radius:4px}
+.bub.me{align-self:flex-end;background:var(--fire);border-bottom-right-radius:4px}
+.bub.now{transform:scale(1.03);box-shadow:0 0 0 4px var(--ember),0 3px 0 var(--ink)}
+.bub.hide span{filter:blur(7px);user-select:none}

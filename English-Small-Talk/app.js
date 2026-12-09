@@ -74,7 +74,7 @@ function go(view, arg, tab) {
   if (window._timer) { clearInterval(window._timer); window._timer = null; }
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   if (view === "home") home();
-  else if (view === "topic") topic(arg, tab || "practice");
+  else if (view === "topic") topic(arg, tab || (byId(arg) && byId(arg).lesson ? "lesson" : "practice"));
   else if (view === "cheat") cheat();
   else if (view === "mix") mix();
   else if (view === "box") box();
@@ -119,24 +119,25 @@ function home() {
     <button class="acard" onclick="go('arcade','memory')"><b>🧠 Memory match</b><span>Flip cards and match each mistake with its fix</span></button>
     <button class="acard" onclick="go('arcade','speed')"><b>⚡ Speed round</b><span>45 seconds: correct or mistake? Best: ${(S.speed || {}).all || 0}</span></button>
   </div>
-  <h2 class="sect">🗺️ Chambers</h2>
+  ${[["talk", "🗺️ Small talk chambers", "Your class notes, topic by topic."], ["grammar", "📜 Grammar Academy", "Short illustrated lessons with dialogues you can listen to, then practice and boss battles."], ["phrase", "🗝️ Phrase Vault", "Phrasal verbs, idioms and natural speech."]].map(([kind, title, sub]) => `
+  <h2 class="sect">${title}</h2><p class="sub">${sub}</p>
   <div class="grid">
-    ${TOPICS.map(t => `
+    ${TOPICS.filter(t => t.kind === kind).map(t => `
       <button class="tcard" style="--c:${t.color}" onclick="go('topic','${t.id}')">
         <div class="em">${t.emoji}</div>
         <h3>${esc(t.title)}</h3>
         <small>${t.exercises.length} exercises · ${S.best[t.id] >= 80 ? "✅ cleared" : (S.best[t.id] || 0) + "%"}</small>
         <div class="bar"><i style="width:${S.best[t.id] || 0}%"></i></div>
       </button>`).join("")}
-  </div>`;
+  </div>`).join("")}`;
 }
 
 // ---------- topic ----------
-const TABS = [["practice", "🎯 Practice"], ["boss", "⚔️ Boss battle"], ["memory", "🧠 Memory"], ["speed", "⚡ Speed"], ["fix", "🃏 Say it right"], ["spot", "🕵️ Right or wrong?"], ["models", "💬 Model answers"], ["talk", "🎲 Talk cards"]];
+const TABS = [["lesson", "📖 Lesson"], ["dialogue", "🎭 Dialogue"], ["practice", "🎯 Practice"], ["boss", "⚔️ Boss battle"], ["memory", "🧠 Memory"], ["speed", "⚡ Speed"], ["fix", "🃏 Say it right"], ["spot", "🕵️ Right or wrong?"], ["models", "💬 Model answers"], ["talk", "🎲 Talk cards"]];
 function topic(id, tab) {
   const t = byId(id);
   if (!t) return home();
-  const tabs = TABS.filter(([k]) => !((k === "fix" || k === "spot" || k === "speed") && !t.corrections.length) && !(k === "models" && !t.models.length && !t.phrases.length));
+  const tabs = TABS.filter(([k]) => !(k === "lesson" && !t.lesson) && !(k === "dialogue" && !t.dialogue) && !((k === "fix" || k === "spot" || k === "speed") && !t.corrections.length) && !(k === "models" && !t.models.length && !t.phrases.length));
   app.innerHTML = `
   <section class="thead" style="--c:${t.color}">
     <button class="back" onclick="go('home')">← All topics</button>
@@ -147,6 +148,8 @@ function topic(id, tab) {
   const body = $("#body");
   if (tab === "practice") quiz(body, shuffle(withIds(t)), score => { S.best[id] = Math.max(S.best[id] || 0, score); save(); }, t.emoji + " " + t.title);
   if (tab === "fix") fixCards(body, t);
+  if (tab === "lesson") lessonView(body, t);
+  if (tab === "dialogue") dialogueView(body, t);
   if (tab === "boss") boss(body, id);
   if (tab === "memory") memory(body, id);
   if (tab === "speed") speed(body, id);
