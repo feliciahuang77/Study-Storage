@@ -1,6 +1,6 @@
 /* load 📝 notes + 🤖 ask-AI add-on (assets/notes.js / notes.css) */
 (function(){
-  var V = '20261212';
+  var V = '20261210n';
   var me = document.querySelector('script[src*="assets/algebra.js"]');
   var base = me ? me.getAttribute('src').replace(/algebra\.js.*$/, '') : 'assets/';
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'notes.css?v=' + V; document.head.appendChild(l);

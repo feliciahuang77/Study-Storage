@@ -9,6 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/notes.css">
+<script>window.SSNotesPage=function(){var m=location.hash.match(/^#(ex\d+-(?:en|zh))/);return "ICS-Exercise-Solutions.html"+(m?"#"+m[1]:"")};</script>
+<script src="assets/notes.js" defer data-key="ics-ex-notes" data-katex="ICS/assets/" data-course="我在学 BTU Cottbus 的 Introduction to Cyber Security（英文授课，内容包括安全目标、古典密码、DES/AES、工作模式、哈希函数、MAC、RSA、Diffie-Hellman 等），下面是练习课参考答案里的内容。"></script>
 <style>
 /* Layout: sticky header with exercise tabs + language switch; left table of contents, one reading column (the approved PDF layout, adapted for screens). */
 :root{
@@ -2373,6 +2376,7 @@ So GF(2) is a field, the smallest one. <span class="qed">∎</span></div>
       var a=document.createElement("a");a.href="#"+location.hash.slice(1);a.className=h.tagName==="H2"?"t2":"t3";a.textContent=h.textContent;
       a.onclick=function(ev){ev.preventDefault();tgt.scrollIntoView({behavior:"smooth",block:"start"})};toc.appendChild(a);links.push([tgt,a])});
     window.__tocLinks=links;
+    if(window.SSNotes)SSNotes.paint();
     var p=document.getElementById("prev"), nx=document.getElementById("next");
     var pe=EX[state.ex-2], ne=EX[state.ex];
     p.hidden=!pe; nx.hidden=!ne;

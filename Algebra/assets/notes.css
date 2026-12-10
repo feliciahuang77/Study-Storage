@@ -40,3 +40,7 @@ body.nmodal-open{overflow:hidden}
 .nprev .katex-display{margin:.4em 0}
 .nitem .nn .katex-display{margin:.3em 0; overflow-x:auto}
 .nerr{color:#c0392b; border-bottom:1px dotted #c0392b}
+
+/* site switch off (home page → 📝 注释框: 关): hide the UI, keep the notes */
+html.notes-off .nbar,html.notes-off .nbadge,html.notes-off #notesBtn,html.notes-off .npanel{display:none!important}
+html.notes-off mark.anote{background:none!important;cursor:auto;padding:0}
