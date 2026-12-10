@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ICS Review Guide</title><meta name="claude:search" content="ICS Review Guide: bilingual (English + Chinese) exam review for Introduction to Cyber Security, chapters 1-4 (security goals, symmetric ciphers, DES, AES, modes, hashes, MACs, RSA and number theory, Diffie-Hellman, ElGamal, elliptic curves) with proofs, slide supplements, design rationale, folded Q&A, worked exercises with reasoning, and personal notes with LaTeX on any selected text."></head><body><meta name="claude:viewport-fit-sides" content="cover">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ICS Review Guide</title><meta name="claude:search" content="ICS Review Guide: bilingual (English + Chinese) exam review for Introduction to Cyber Security, chapters 1-4 (security goals, symmetric ciphers, DES, AES, modes, hashes, MACs, RSA and number theory, Diffie-Hellman, ElGamal, elliptic curves including point addition formulas, cyclic groups and the ECDLP) with proofs, slide supplements, design rationale, folded Q&amp;A, worked exercises with reasoning, and personal notes with LaTeX on any selected text."></head><body><meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -330,6 +330,7 @@ body.nmodal-open{overflow:hidden}
 /* site switch off (home page → 📝 注释框: 关): hide the UI, keep the notes */
 html.notes-off .nbar,html.notes-off .nbadge,html.notes-off #notesBtn,html.notes-off .npanel{display:none!important}
 html.notes-off mark.anote{background:none!important;cursor:auto;padding:0}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -400,6 +401,8 @@ html.notes-off mark.anote{background:none!important;cursor:auto;padding:0}
 <a class="t3" href="#ch5-reuse"><span class="n">5.6</span>ElGamal with a reused key</a>
 <a class="t3" href="#ch5-ecc"><span class="n">5.7</span>Elliptic curves: why, and key sizes</a>
 <a class="t3" href="#ch5-curve"><span class="n">5.8</span>Elliptic curves over ℤₚ and point addition</a>
+<a class="t3" href="#ch5-group"><span class="n">5.9</span>Point at infinity, inverses and the cyclic group</a>
+<a class="t3" href="#ch5-ecdlp"><span class="n">5.10</span>The elliptic curve discrete logarithm problem</a>
 <a class="t2" href="#ex">Exercises with reasoning</a>
 <a class="t3" href="#ex1"><span class="n">E1</span>Exercise 1 · Terminology</a>
 <a class="t3" href="#ex2"><span class="n">E2</span>Exercise 2 · Basic ciphers</a>
@@ -463,6 +466,8 @@ html.notes-off mark.anote{background:none!important;cursor:auto;padding:0}
 <a class="t3" href="#ch5-reuse"><span class="n">5.6</span>ElGamal with a reused key</a>
 <a class="t3" href="#ch5-ecc"><span class="n">5.7</span>Elliptic curves: why, and key sizes</a>
 <a class="t3" href="#ch5-curve"><span class="n">5.8</span>Elliptic curves over ℤₚ and point addition</a>
+<a class="t3" href="#ch5-group"><span class="n">5.9</span>Point at infinity, inverses and the cyclic group</a>
+<a class="t3" href="#ch5-ecdlp"><span class="n">5.10</span>The elliptic curve discrete logarithm problem</a>
 <a class="t2" href="#ex">Exercises with reasoning</a>
 <a class="t3" href="#ex1"><span class="n">E1</span>Exercise 1 · Terminology</a>
 <a class="t3" href="#ex2"><span class="n">E2</span>Exercise 2 · Basic ciphers</a>
@@ -1483,8 +1488,8 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 
 <!-- ======================= PART V ======================= -->
 <h2 id="ch5"><span class="pt">Part V · Chapter 4 (week 8)</span>Diffie–Hellman, ElGamal and elliptic curves<span class="hzh">离散对数家族：DH、ElGamal 与椭圆曲线</span></h2>
-<p class="partnote">From your week 8 notes (lecture 12.08; checked against the Chapter 4 slides, slide-only facts in green “讲义补充” boxes) · <a class="exlink note" href="weekly/第08周-12.08-欧拉定理DH-ElGamal与ECC.pdf" target="_blank" rel="noopener"><span class="exn">笔记</span><span>第 8 周笔记：欧拉定理、DH、ElGamal 与 ECC</span></a> · lecture recording 12.08 and blackboard photo (transcript saved separately). Euler’s theorem (coprime case) was proved in this lecture; it is in 4.4.</p>
-<div class="zh"><span class="tag">读法</span>RSA 靠“分解难”，这一部分的方法都靠“离散对数难”。顺序是：先复习每步取模的快速幂（5.1），再看 DH 怎样协商密钥（5.2）、为什么怕中间人（5.3）、三个难题的强弱（5.4），然后把加密插进 DH 得到 ElGamal（5.5、5.6），最后换一个群：椭圆曲线（5.7、5.8）。</div>
+<p class="partnote">From your week 8 notes (lectures 12.08 and 12.10; checked against the Chapter 4 slides, slide-only facts in green “讲义补充” boxes) · <a class="exlink note" href="weekly/第08周-12.08-12.10-欧拉定理DH-ElGamal与ECC.pdf" target="_blank" rel="noopener"><span class="exn">笔记</span><span>第 8 周笔记：欧拉定理、DH、ElGamal 与 ECC</span></a> · lecture recordings 12.08 (with blackboard photo) and 12.10 (transcripts saved separately). Euler’s theorem (coprime case) was proved in this lecture; it is in 4.4.</p>
+<div class="zh"><span class="tag">读法</span>RSA 靠“分解难”，这一部分的方法都靠“离散对数难”。顺序是：先复习每步取模的快速幂（5.1），再看 DH 怎样协商密钥（5.2）、为什么怕中间人（5.3）、三个难题的强弱（5.4），然后把加密插进 DH 得到 ElGamal（5.5、5.6），最后换一个群：椭圆曲线（5.7 动机、5.8 定义和点加法公式、5.9 单位元/逆元/循环群和 mod 17 的完整例子、5.10 ECDLP）。</div>
 
 <h3 id="ch5-modexp"><span class="num">5.1</span>Square-and-multiply with reduction at every step <span class="hzh">每一步都取模的快速幂</span></h3>
 <p class="en">Rule from 4.8: write the exponent in binary, scan left to right; <b>always square, and multiply by x when the next bit is 1</b>. New in this lecture: <b>reduce mod n after every square and every multiply</b>. That means more modular operations, but every intermediate value stays below n. Reducing only at the end would create numbers far too large to compute with. The naive method costs a number of multiplications linear in the exponent; square-and-multiply is logarithmic. Another method (presented in the exercise) gives the same result.</p>
@@ -1641,14 +1646,156 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 <li><b>P = Q (doubling):</b> draw the <b>tangent</b> at P; it meets the curve again; the mirror image is <b>2P</b>.</li>
 </ul>
 <div class="callout int"><span class="ct">◆ 课堂问答 · 点倍乘怎样算？</span>Student: write the tangent’s equation and plug it into the curve. Lecturer: very good. How many solutions? Student: two. Lecturer: one we know; compute the other, flip the sign of y, and you get 2P.<span class="zh-inline">还有一个学生提到“有个带 λ 的公式”，老师说那是由这个几何定义推出来的。</span></div>
-<div class="defn"><span class="dt">Formulas (课堂补充, next lecture)</span>λ = (y₂ − y₁)/(x₂ − x₁) if P ≠ Q; &nbsp; λ = (3x₁² + a)/(2y₁) if P = Q.<br>x₃ = λ² − x₁ − x₂, &nbsp; y₃ = λ(x₁ − x₃) − y₁ &nbsp; (all mod p; division = multiplying by the inverse).</div>
+<div class="defn"><span class="dt">Theorem 5.8 · Point addition formulas (lecture 12.10; the lecturer writes the slope λ as s)</span>λ = (y₂ − y₁)·(x₂ − x₁)⁻¹ if P ≠ Q; &nbsp; λ = (3x₁² + a)·(2y₁)⁻¹ if P = Q.<br>x₃ = λ² − x₁ − x₂, &nbsp; y₃ = λ(x₁ − x₃) − y₁ &nbsp; (all mod p; division = multiplying by the inverse).</div>
 <div class="proof"><span class="ph">Proof · 公式从哪里来（课堂补充）</span>
 <p>The line is y = λx + c. Substituting into y² = x³ + ax + b gives x³ − λ²x² + … = 0, a cubic with roots x₁, x₂, x₃. The sum of the roots equals the negated x²-coefficient: x₁ + x₂ + x₃ = λ², so x₃ = λ² − x₁ − x₂. The third point on the line has y = λ(x₃ − x₁) + y₁; mirroring flips the sign: y₃ = λ(x₁ − x₃) − y₁. For doubling, λ is the tangent slope from implicit differentiation: 2y·y′ = 3x² + a. <span class="qed">∎</span></p></div>
 <div class="callout example"><span class="ct">✎ 例 · y² ≡ x³ + 2x + 2 (mod 17), P = (5, 1)</span><div class="formula">λ = (3·25 + 2)·(2·1)⁻¹ = 77·9 ≡ 9·9 = 81 ≡ 13<br>x₃ = 13² − 10 = 159 ≡ 6, &nbsp; y₃ = 13·(5 − 6) − 1 = −14 ≡ 3 &nbsp;⇒&nbsp; 2P = (6, 3)</div>Check: 3² = 9 and 6³ + 2·6 + 2 = 230 ≡ 9 (mod 17) ✓.</div>
+<div class="callout int"><span class="ct">◆ 课堂问答 · 12.10：斜率里的除法怎么办？</span>Lecturer: why is division not a good idea? Student: you can end up with a real number. Lecturer: right, and that is not an element of our finite field. Student: divide by an irreducible polynomial? Lecturer: no, there is no irreducible polynomial here. We <b>convert division into multiplication by the inverse</b>, found with the extended Euclidean algorithm, and reduce mod p.<span class="zh-inline">所以斜率实际写成 s = (y₂ − y₁)·(x₂ − x₁)⁻¹ mod p。4 ÷ 2 没问题，但 4 ÷ 3、21 ÷ 5 就出了有限域，所以一律乘逆元。</span></div>
+<div class="callout dsg"><span class="ct">⚙ 为什么这样设计 · 加法是“人为”的</span><p>老师特别强调：点加法<b>不是数学上必须这样</b>，而是为了做离散对数而约定的运算。这样约定，结果总在曲线上（封闭），再加上 𝒪 当单位元、镜像点当逆元，曲线上的点就成了群。计算机不画线，所以要把“画线、求交点”变成公式：已知两个根，三次方程的第三个根由韦达定理直接给出。</p></div>
 <div class="qablock"><span class="qh">细节问答 · Q&amp;A（点开看答案）</span>
-<details class="qa"><summary>椭圆曲线上的“离散对数”是什么？</summary><div>群运算是点加法，所以“幂”变成了“倍数”：kP = P + P + … + P。已知 P 和 Q = kP，求 k 就是椭圆曲线离散对数问题（ECDLP）。kP 本身可以用“倍乘再加”（类似 square-and-multiply）快速算出。（课堂补充，下节课继续）</div></details>
+<details class="qa"><summary>椭圆曲线上的“离散对数”是什么？</summary><div>群运算是点加法，所以“幂”变成了“倍数”：kP = P + P + … + P。已知 P 和 Q = kP，求 k 就是椭圆曲线离散对数问题（ECDLP）。kP 本身可以用“倍乘再加”（类似 square-and-multiply）快速算出。详见 5.10。</div></details>
 <details class="qa"><summary>直线和曲线正好只交两点时怎么办？</summary><div>如果 Q 是 P 的镜像（x 相同、y 相反），连线是竖直的，没有第三个交点，规定 P + Q = 𝒪，即 Q = −P。这正是需要无穷远点的原因。</div></details>
 <details class="qa"><summary>为什么在实数上画图，却在 ℤₚ 上计算？</summary><div>实数上的图帮助理解“画线、镜像”的规则；但实数有舍入误差、数也没有上界，不适合密码学。在 ℤₚ 上，曲线只是一堆离散的点，图形看不出来，但同样的公式（除法换成乘逆元）仍然成立。</div></details>
+</div>
+<h3 id="ch5-group"><span class="num">5.9</span>Point at infinity, inverses and the cyclic group <span class="hzh">单位元、逆元与循环群（mod 17 例子）</span></h3>
+<p class="en">Lecture 12.10. A group needs a <b>neutral element</b>. For integers it was 0 (addition) or 1 (multiplication), but our elements are <b>points</b>: “add 0” makes no sense, and (0, 0) is not on the curve. The neutral element is the artificial <b>point at infinity 𝒪</b> from the definition, imagined very far away in the y-direction.</p>
+<div class="defn"><span class="dt">Theorem 5.9 · Identity and inverse</span><mark>P + 𝒪 = P</mark> for every point P. If <mark>P = (x, y)</mark> then <mark>−P = (x, −y)</mark> (in ℤₚ: (x, p − y)), and <b>P + (−P) = 𝒪</b>.</div>
+<div class="proof"><span class="ph">Why · 用“画线、镜像”的规则看</span>
+<p>The line from P to a point infinitely far up is (almost) <b>vertical</b>. It meets the curve again at the mirror image of P; mirroring that once more gives back <b>P</b>. For P and −P the connecting line is vertical, so the “third intersection” is 𝒪 itself, and there is nothing left to mirror. 𝒪 is on the curve <b>by definition</b>: the curve is the solution set <i>plus</i> 𝒪. <span class="qed">∎</span></p></div>
+<div class="callout warn"><span class="ct">! 易错</span>(5, 1) + (5, 1) is <b>not</b> (10, 2). Coordinates are never added directly.<span class="zh-inline">考试里这样写一定错：要用倍乘公式，结果是 (6, 3)。</span></div>
+
+<p class="en"><b>Generator.</b> P is a generator if P, 2P, 3P, … reaches <b>every</b> element of the group, without exception. In Diffie–Hellman the operation was exponentiation (g¹, g², …); here it is point addition. If a point only reaches a subset, a target point can only come from a subset of starting points and brute force gets easier.</p>
+<div class="defn"><span class="dt">Theorem 5.9b · Prime group order</span>If the number of points <b>#E</b> (including 𝒪) is <b>prime</b>, then <mark>every point except 𝒪 is a generator</mark>.</div>
+<div class="proof"><span class="ph">Proof · 拉格朗日定理（课堂补充，老师课上不证）</span>
+<p>The multiples of P form a subgroup; its size is the order ord(P). By Lagrange, ord(P) divides #E. With #E prime, ord(P) is 1 or #E, and ord(P) = 1 only for P = 𝒪. So every P ≠ 𝒪 has order #E and generates the whole group. <span class="qed">∎</span></p></div>
+
+<div class="callout example"><span class="ct">✎ 例 · E: y² ≡ x³ + 2x + 2 (mod 17), P = (5, 1)</span><div class="formula">P on E? 1² = 1, 5³ + 2·5 + 2 = 137 = 8·17 + 1 ≡ 1 ✓<br>2P: s = 77·2⁻¹ ≡ 9·9 ≡ 13<br>&nbsp;&nbsp;&nbsp;&nbsp;x₃ = 169 − 10 ≡ 6, y₃ = 13·(−1) − 1 = −14 ≡ 3 ⇒ <b>2P = (6, 3)</b><br>3P = 2P + P: s = (1 − 3)·(5 − 6)⁻¹ = 2<br>&nbsp;&nbsp;&nbsp;&nbsp;x₃ = 4 − 11 ≡ 10, y₃ = 2·(6 − 10) − 3 ≡ 6 ⇒ <b>3P = (10, 6)</b></div>Every result can be checked by plugging it into the curve equation.</div>
+<div class="tablewrap"><table>
+<thead><tr><th>k</th><th>kP</th><th>k</th><th>kP</th><th>k</th><th>kP</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>(5, 1)</td><td>8</td><td>(13, 7)</td><td>15</td><td>(3, 16)</td></tr>
+<tr><td>2</td><td>(6, 3)</td><td>9</td><td>(7, 6)</td><td>16</td><td>(10, 11)</td></tr>
+<tr><td>3</td><td>(10, 6)</td><td>10</td><td>(7, 11)</td><td>17</td><td>(6, 14)</td></tr>
+<tr><td>4</td><td>(3, 1)</td><td>11</td><td>(13, 10)</td><td>18</td><td>(5, 16) = −P</td></tr>
+<tr><td>5</td><td>(9, 16)</td><td>12</td><td>(0, 11)</td><td>19</td><td><b>𝒪</b></td></tr>
+<tr><td>6</td><td>(16, 13)</td><td>13</td><td>(16, 4)</td><td>20</td><td>(5, 1) = P</td></tr>
+<tr><td>7</td><td>(0, 6)</td><td>14</td><td>(9, 1)</td><td>21</td><td>(6, 3) = 2P</td></tr>
+</tbody></table></div>
+<p class="en"><span class="zh-inline">课上老师只给了 2P、3P = (10, 6) 和 18P = (5, 16)，其余是按公式补算的。</span></p>
+<figure><div class="scroll">
+<svg viewBox="0 0 380 380" style="max-width:440px" role="img" aria-label="y² = x³ + 2x + 2 mod 17 的 18 个点">
+<line x1="34.0" y1="346.0" x2="34.0" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="346.0" x2="366.0" y2="346.0" stroke="currentColor" stroke-opacity=".12"/>
+<text x="34.0" y="362.0" text-anchor="middle" fill="currentColor" font-size="10">0</text>
+<text x="26.0" y="349.5" text-anchor="end" fill="currentColor" font-size="10">0</text>
+<line x1="54.8" y1="346.0" x2="54.8" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="325.2" x2="366.0" y2="325.2" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="75.5" y1="346.0" x2="75.5" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="304.5" x2="366.0" y2="304.5" stroke="currentColor" stroke-opacity=".12"/>
+<text x="75.5" y="362.0" text-anchor="middle" fill="currentColor" font-size="10">2</text>
+<text x="26.0" y="308.0" text-anchor="end" fill="currentColor" font-size="10">2</text>
+<line x1="96.2" y1="346.0" x2="96.2" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="283.8" x2="366.0" y2="283.8" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="117.0" y1="346.0" x2="117.0" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="263.0" x2="366.0" y2="263.0" stroke="currentColor" stroke-opacity=".12"/>
+<text x="117.0" y="362.0" text-anchor="middle" fill="currentColor" font-size="10">4</text>
+<text x="26.0" y="266.5" text-anchor="end" fill="currentColor" font-size="10">4</text>
+<line x1="137.8" y1="346.0" x2="137.8" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="242.2" x2="366.0" y2="242.2" stroke="currentColor" stroke-opacity=".12"/>
+<text x="137.8" y="362.0" text-anchor="middle" fill="currentColor" font-size="10">5</text>
+<text x="26.0" y="245.8" text-anchor="end" fill="currentColor" font-size="10">5</text>
+<line x1="158.5" y1="346.0" x2="158.5" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="221.5" x2="366.0" y2="221.5" stroke="currentColor" stroke-opacity=".12"/>
+<text x="158.5" y="362.0" text-anchor="middle" fill="currentColor" font-size="10">6</text>
+<text x="26.0" y="225.0" text-anchor="end" fill="currentColor" font-size="10">6</text>
+<line x1="179.2" y1="346.0" x2="179.2" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="200.8" x2="366.0" y2="200.8" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="200.0" y1="346.0" x2="200.0" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="180.0" x2="366.0" y2="180.0" stroke="currentColor" stroke-opacity=".12"/>
+<text x="200.0" y="362.0" text-anchor="middle" fill="currentColor" font-size="10">8</text>
+<text x="26.0" y="183.5" text-anchor="end" fill="currentColor" font-size="10">8</text>
+<line x1="220.8" y1="346.0" x2="220.8" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="159.2" x2="366.0" y2="159.2" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="241.5" y1="346.0" x2="241.5" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="138.5" x2="366.0" y2="138.5" stroke="currentColor" stroke-opacity=".12"/>
+<text x="241.5" y="362.0" text-anchor="middle" fill="currentColor" font-size="10">10</text>
+<text x="26.0" y="142.0" text-anchor="end" fill="currentColor" font-size="10">10</text>
+<line x1="262.2" y1="346.0" x2="262.2" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="117.8" x2="366.0" y2="117.8" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="283.0" y1="346.0" x2="283.0" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="97.0" x2="366.0" y2="97.0" stroke="currentColor" stroke-opacity=".12"/>
+<text x="283.0" y="362.0" text-anchor="middle" fill="currentColor" font-size="10">12</text>
+<text x="26.0" y="100.5" text-anchor="end" fill="currentColor" font-size="10">12</text>
+<line x1="303.8" y1="346.0" x2="303.8" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="76.2" x2="366.0" y2="76.2" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="324.5" y1="346.0" x2="324.5" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="55.5" x2="366.0" y2="55.5" stroke="currentColor" stroke-opacity=".12"/>
+<text x="324.5" y="362.0" text-anchor="middle" fill="currentColor" font-size="10">14</text>
+<text x="26.0" y="59.0" text-anchor="end" fill="currentColor" font-size="10">14</text>
+<line x1="345.2" y1="346.0" x2="345.2" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="34.8" x2="366.0" y2="34.8" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="366.0" y1="346.0" x2="366.0" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="34.0" y1="14.0" x2="366.0" y2="14.0" stroke="currentColor" stroke-opacity=".12"/>
+<text x="366.0" y="362.0" text-anchor="middle" fill="currentColor" font-size="10">16</text>
+<text x="26.0" y="17.5" text-anchor="end" fill="currentColor" font-size="10">16</text>
+<line x1="34.0" y1="169.6" x2="366.0" y2="169.6" stroke="#d97706" stroke-dasharray="5 4" stroke-width="1.3"/>
+<text x="366.0" y="164.6" text-anchor="end" fill="#d97706" font-size="10">y = 8.5：P 和 −P 关于它对称</text>
+<circle cx="137.8" cy="325.2" r="5" fill="#dc2626"/>
+<text x="145.8" y="329.2" text-anchor="start" fill="#dc2626" font-size="11">P</text>
+<circle cx="158.5" cy="283.8" r="5" fill="#16a34a"/>
+<text x="166.5" y="287.8" text-anchor="start" fill="#16a34a" font-size="11">2P</text>
+<circle cx="241.5" cy="221.5" r="5" fill="#2563eb"/>
+<text x="249.5" y="225.5" text-anchor="start" fill="#2563eb" font-size="11">3P</text>
+<circle cx="96.2" cy="325.2" r="5" fill="#2563eb"/>
+<text x="104.2" y="329.2" text-anchor="start" fill="#2563eb" font-size="11">4P</text>
+<circle cx="220.8" cy="14.0" r="5" fill="#2563eb"/>
+<text x="228.8" y="18.0" text-anchor="start" fill="#2563eb" font-size="11">5P</text>
+<circle cx="366.0" cy="76.2" r="5" fill="#2563eb"/>
+<text x="358.0" y="80.2" text-anchor="end" fill="#2563eb" font-size="11">6P</text>
+<circle cx="34.0" cy="221.5" r="5" fill="#2563eb"/>
+<text x="42.0" y="225.5" text-anchor="start" fill="#2563eb" font-size="11">7P</text>
+<circle cx="303.8" cy="200.8" r="5" fill="#2563eb"/>
+<text x="295.8" y="204.8" text-anchor="end" fill="#2563eb" font-size="11">8P</text>
+<circle cx="179.2" cy="221.5" r="5" fill="#2563eb"/>
+<text x="187.2" y="225.5" text-anchor="start" fill="#2563eb" font-size="11">9P</text>
+<circle cx="179.2" cy="117.8" r="5" fill="#2563eb"/>
+<text x="187.2" y="121.8" text-anchor="start" fill="#2563eb" font-size="11">10P</text>
+<circle cx="303.8" cy="138.5" r="5" fill="#2563eb"/>
+<text x="295.8" y="142.5" text-anchor="end" fill="#2563eb" font-size="11">11P</text>
+<circle cx="34.0" cy="117.8" r="5" fill="#2563eb"/>
+<text x="42.0" y="121.8" text-anchor="start" fill="#2563eb" font-size="11">12P</text>
+<circle cx="366.0" cy="263.0" r="5" fill="#2563eb"/>
+<text x="358.0" y="267.0" text-anchor="end" fill="#2563eb" font-size="11">13P</text>
+<circle cx="220.8" cy="325.2" r="5" fill="#2563eb"/>
+<text x="228.8" y="329.2" text-anchor="start" fill="#2563eb" font-size="11">14P</text>
+<circle cx="96.2" cy="14.0" r="5" fill="#2563eb"/>
+<text x="104.2" y="18.0" text-anchor="start" fill="#2563eb" font-size="11">15P</text>
+<circle cx="241.5" cy="117.8" r="5" fill="#2563eb"/>
+<text x="249.5" y="121.8" text-anchor="start" fill="#2563eb" font-size="11">16P</text>
+<circle cx="158.5" cy="55.5" r="5" fill="#2563eb"/>
+<text x="166.5" y="59.5" text-anchor="start" fill="#2563eb" font-size="11">17P</text>
+<circle cx="137.8" cy="14.0" r="5" fill="#dc2626"/>
+<text x="145.8" y="18.0" text-anchor="start" fill="#dc2626" font-size="11">18P = −P</text>
+</svg>
+</div><figcaption>Over ℤ₁₇ the “curve” is just 18 scattered points (+ 𝒪 = 19). kP and (19 − k)P are inverses: same x, y and 17 − y.<span class="zh-inline">在 ℤₚ 上已经看不出曲线形状，但“关于 x 轴对称”变成了“关于 y = 8.5 对称”：y 和 17 − y 互为相反数。</span></figcaption></figure>
+<div class="callout int"><span class="ct">◆ 课堂问答 · 18P = (5, 16) 是什么点？</span>Lecturer: have we seen this x before? Student: it is our initial point. Lecturer: and 16? Think of −14. Student: −1. Lecturer: right, 16 ≡ −1, so <b>18P = −P</b>. Then 19P = −P + P = <b>𝒪</b>, 20P = 𝒪 + P = <b>P</b>, 21P = 2P, and it starts all over.<span class="zh-inline">20P 时第三个交点是 −P，镜像后才是 P：−P 只是中间步骤。这个群有 19 个元素，19 是素数，所以除 𝒪 外每个点都是生成元。</span></div>
+<div class="callout key"><span class="ct">★ 考点</span>Hand-compute 2P and P + Q mod p (multiply by inverses, never divide); know −P = (x, −y), P + 𝒪 = P, P + (−P) = 𝒪; group of prime order ⇒ every point ≠ 𝒪 is a generator.<span class="zh-inline">mod 17 的例子最好自己从 2P 一直算到 5P 练手。</span></div>
+<div class="qablock"><span class="qh">细节问答 · Q&amp;A（点开看答案）</span>
+<details class="qa"><summary>为什么 (0, 0) 不能当单位元？</summary><div>群的元素只能是曲线上的点。y² ≡ x³ + 2x + 2 在 (0, 0) 处是 0 ≡ 2，不成立，所以 (0, 0) 不是元素。单位元只能人为加进来，就是 𝒪。</div></details>
+<details class="qa"><summary>学生问“点自己加自己，坐标都是正的，所以在第一象限？”怎么理解？</summary><div>老师答“对”。准确地说：ℤ₁₇ 里坐标只取 0 到 16 这些代表元，负数 −14 也写成 3。“象限”在 ℤₚ 里没有几何意义，曲线只是一堆离散的点。</div></details>
+<details class="qa"><summary>如果群有 20 个元素，还能随便选起点吗？</summary><div>不能。点的阶可以是 20 的任意因子（2、4、5、10 …），有的点只生成小的子群，暴力搜索就容易了。所以实际中要选元素个数是素数（或含大素因子、并在大素数阶子群里计算）的曲线。</div></details>
+<details class="qa"><summary>怎样算出曲线上有多少个点？</summary><div>老师说下节课开头讲。常用结论是 Hasse 定理：#E 在 p + 1 − 2√p 和 p + 1 + 2√p 之间（课堂补充）。p = 17 时范围约 9.8 到 26.2，例子里正好是 19。</div></details>
+</div>
+
+<h3 id="ch5-ecdlp"><span class="num">5.10</span>The elliptic curve discrete logarithm problem <span class="hzh">ECDLP：私钥就是步数</span></h3>
+<div class="defn"><span class="dt">Definition 5.10 · ECDLP</span>Given the curve, a starting point P and <mark>T = d·P = P + P + … + P (d times)</mark>, find d. The coordinates of <b>T are the public key</b>; the number of steps <b>d is the private key</b>, a large random number. (Slides: Q = kP, k private, Q public.)</div>
+<div class="callout int"><span class="ct">◆ 课堂问答 · dP 是什么？谁是秘密？</span>Student: is it the group cardinality? Lecturer: no, it is just a point on the curve with x and y coordinates; that is the public key. The secret? Student: P? Lecturer: no, the <b>number of steps</b>.<span class="zh-inline">老师一度用同一个字母表示群的元素个数，后来改叫 L。元素个数（素数）保证任何起点都是生成元；d 是随机大数，才是私钥。</span></div>
+<div class="callout dsg"><span class="ct">⚙ 为什么这样设计 · 自己大步跳，攻击者只能小步走</span><p>攻击者只能 P, 2P, 3P, … 一步步加，每步都看是不是 T。知道 d 的人可以<b>倍乘</b>：有了 1 000 000·P，倍乘一次就是 2 000 000·P，攻击者却要算中间一百万个点；再倍乘到 4 000 000·P，攻击者又要算两百万个。按 d 的二进制位“倍乘再加”（double-and-add，就是 5.1 的 square-and-multiply 换成点运算）只要约 2·log₂d 次点运算，暴力要约 d 次。</p></div>
+<div class="callout example"><span class="ct">✎ 例 · 16P 要几步？</span><div class="formula">P → 2P → 4P → 8P → 16P: 4 doublings<br>P, 2P, 3P, …, 16P: 15 additions</div>With the table above: 16P = (10, 11).</div>
+<div class="callout slide"><span class="ct">▤ 讲义补充 · ECDLP on the slides</span>Security of ECC is the difficulty of finding k from Q = kP. Known methods (brute force, Pollard’s rho) take <b>exponential</b> time, versus sub-exponential for discrete logs in GF(p) and for factoring.<span class="zh-inline">这就是 ECC 256 位相当于 RSA 3072 位的原因。</span></div>
+<div class="qablock"><span class="qh">细节问答 · Q&amp;A（点开看答案）</span>
+<details class="qa"><summary>ECDLP 和 DH 里的 DLP 有什么对应关系？</summary><div>DH：gᵈ mod p，已知 g 和结果求指数 d。ECC：d·P，已知 P 和 T 求倍数 d。“求幂”换成了“重复点加”，“square-and-multiply”换成了“double-and-add”，难题的结构一样。</div></details>
+<details class="qa"><summary>下节课还要讲什么？</summary><div>老师预告：把 ECDLP 定义得更精确、怎样估计群的元素个数、实际用哪些曲线，然后椭圆曲线部分就基本结束。讲义后面还有 ECDH、ECDSA、数字签名、PKCS#1、DSS。</div></details>
 </div>
 
 <!-- ======================= PART E ======================= -->
@@ -1896,7 +2043,10 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 <tr data-c="5"><td>Elliptic curve</td><td>椭圆曲线</td><td>y² ≡ x³ + ax + b (mod p) 加上 𝒪</td><td><a href="#ch5-curve">Part V ↗</a></td></tr>
 <tr data-c="5"><td>Point at infinity 𝒪</td><td>无穷远点</td><td>椭圆曲线群的单位元</td><td><a href="#ch5-curve">Part V ↗</a></td></tr>
 <tr data-c="5"><td>Point addition / doubling</td><td>点加法 / 点倍乘</td><td>画线（切线）交第三点再镜像</td><td><a href="#ch5-curve">Part V ↗</a></td></tr>
-<tr data-c="5"><td>ECDLP</td><td>椭圆曲线离散对数问题</td><td>已知 P、kP 求 k</td><td><a href="#ch5-curve">Part V ↗</a></td></tr>
+<tr data-c="5"><td>ECDLP</td><td>椭圆曲线离散对数问题</td><td>已知 P、T = dP 求 d；T 公钥，d 私钥</td><td><a href="#ch5-ecdlp">Part V ↗</a></td></tr>
+<tr data-c="5"><td>Inverse point −P</td><td>逆元点</td><td>(x, −y)；P + (−P) = 𝒪</td><td><a href="#ch5-group">Part V ↗</a></td></tr>
+<tr data-c="5"><td>Generator / order of a point</td><td>生成元 / 点的阶</td><td>P 的倍数取遍整个群；#E 为素数时除 𝒪 外都是生成元</td><td><a href="#ch5-group">Part V ↗</a></td></tr>
+<tr data-c="5"><td>Double-and-add</td><td>倍乘再加</td><td>按 d 的二进制位算 dP，约 2·log₂d 次点运算</td><td><a href="#ch5-ecdlp">Part V ↗</a></td></tr>
 </tbody></table></div>
 
 <!-- ======================= CHECKLIST ======================= -->
@@ -1945,6 +2095,9 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 <li><input type="checkbox" id="ck40"><label for="ck40">ElGamal keygen, encrypt (a, c) = (gʳ, m·yʳ), decrypt m = c·(aˣ)⁻¹; correctness proof.<span class="zh-inline">ElGamal 全过程 · <a href="#ch5-elgamal">复习 ↗</a></span></label></li>
 <li><input type="checkbox" id="ck41"><label for="ck41">Reused K: m₂ = c₁⁻¹·c₂·m₁; fresh r per block.<span class="zh-inline">重用 K 的攻击 · <a href="#ch5-reuse">复习 ↗</a></span></label></li>
 <li><input type="checkbox" id="ck42"><label for="ck42">Key sizes: 128-bit ≙ RSA 3072 ≙ ECC 256; EC definition with 𝒪 and 4a³+27b² ≠ 0; geometric addition/doubling.<span class="zh-inline">ECC 密钥长度、定义和点加法 · <a href="#ch5-ecc">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck43"><label for="ck43">Point addition/doubling formulas mod p, division = multiply by inverse; 2P of (5,1) on y²=x³+2x+2 mod 17 is (6,3).<span class="zh-inline">点加法公式手算 · <a href="#ch5-curve">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck44"><label for="ck44">P + 𝒪 = P, −P = (x, −y), (5,1)+(5,1) ≠ (10,2); 18P = −P, 19P = 𝒪; prime #E ⇒ every point ≠ 𝒪 generates.<span class="zh-inline">单位元、逆元、循环群 · <a href="#ch5-group">复习 ↗</a></span></label></li>
+<li><input type="checkbox" id="ck45"><label for="ck45">ECDLP: T = dP, T public, d private; double-and-add vs brute force.<span class="zh-inline">ECDLP 与倍乘 · <a href="#ch5-ecdlp">复习 ↗</a></span></label></li>
 </ul>
 <p class="foot">Sources: lecture slides Ch. 1, Ch. 2 and Ch. 3 (WiSe 26/27), your weekly notes (through week 7, Euclid and RSA), the cleaned-up lecture transcript on MACs and replay, and the exercise solutions. Proofs marked 课堂补充 are standard textbook proofs added where the lecture skipped or postponed them. Slide images: Ch. 2 slides 39 and 69.<span class="zh-inline">勾选进度只保存在你这台设备的浏览器里。</span></p>
 
