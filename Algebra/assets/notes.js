@@ -7,6 +7,8 @@
   var main = document.querySelector('main');
   if (!main) return;
   var page = (location.pathname.split('/').pop() || 'index.html');
+  function uiOff(){ try { return localStorage.getItem('ss-notes-ui') === 'off'; } catch(e){ return false; } } // site switch (home page 📝 注释框); notes stay saved
+  function applyUI(){ document.documentElement.classList.toggle('notes-off', uiOff()); }
   function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch(e){ return []; } }
   function save(a){ try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch(e){ alertBox('保存失败：浏览器不允许本地存储（可能是无痕模式）。'); return false; } }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -196,7 +198,7 @@
   function placeBar(){
     clearTimeout(showTimer);
     showTimer = setTimeout(function(){
-      cur = selInfo();
+      cur = uiOff() ? null : selInfo();
       if (!cur) { bar.hidden = true; return; }
       var vw = document.documentElement.clientWidth, vh = window.innerHeight;
       var rects = Array.prototype.filter.call(cur.range.getClientRects(), function(r){ return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < vh; });
@@ -368,5 +370,6 @@
   function start(){ paint(); jump(); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
   window.addEventListener('hashchange', jump);
-  window.addEventListener('storage', function(e){ if (e.key === KEY) paint(); });
+  window.addEventListener('storage', function(e){ if (e.key === KEY) paint(); if (e.key === 'ss-notes-ui') applyUI(); });
+  applyUI();
 })();

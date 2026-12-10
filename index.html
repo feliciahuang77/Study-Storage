@@ -75,6 +75,17 @@ h1 .grad {
     border-bottom: 1px solid transparent; transition: border-color 0.2s;
 }
 .toolbar.stuck { border-bottom-color: var(--border); }
+/* 全站设置：📝 注释框开关（各页面读 localStorage "ss-notes-ui"，关掉只隐藏，不删注释） */
+.prefs { display: flex; justify-content: flex-end; margin-top: 8px; }
+.sw {
+    display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; font: inherit; font-size: 0.85rem;
+    color: var(--muted); background: var(--input-bg); border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+}
+.sw .dot { width: 30px; height: 16px; border-radius: 999px; background: var(--border); position: relative; transition: background 0.2s; }
+.sw .dot::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: left 0.2s; }
+.sw[aria-checked="true"] { color: var(--text); }
+.sw[aria-checked="true"] .dot { background: var(--accent); }
+.sw[aria-checked="true"] .dot::after { left: 16px; }
 .search { position: relative; }
 .search input {
     width: 100%; padding: 13px 44px 13px 44px; font-size: 16px; font-family: inherit;
@@ -186,6 +197,11 @@ footer a { color: inherit; }
             <input type="search" id="search-input" placeholder="搜索标题、文件名或文件夹…" autocomplete="off" enterkeyhint="search">
             <button class="clear" id="search-clear" aria-label="清空搜索">✕</button>
         </div>
+        <div class="prefs">
+            <button class="sw" id="notes-switch" type="button" role="switch" aria-checked="true" title="选中文字加注释（代数课、ICS 等页面）。全站生效；关掉只是隐藏，已存的注释不会删除">
+                <span>📝 注释框</span><span class="dot"></span><span id="notes-state">开</span>
+            </button>
+        </div>
     </div>
 
     <section class="recent" id="recent" hidden>
@@ -198,6 +214,17 @@ footer a { color: inherit; }
     <footer id="footer"></footer>
 </div>
 
+<script>
+/* 📝 注释框 site switch */
+(function () {
+    var KEY = 'ss-notes-ui', b = document.getElementById('notes-switch'), t = document.getElementById('notes-state');
+    function on() { try { return localStorage.getItem(KEY) !== 'off'; } catch (e) { return true; } }
+    function show() { b.setAttribute('aria-checked', on()); t.textContent = on() ? '开' : '关'; }
+    b.addEventListener('click', function () { try { localStorage.setItem(KEY, on() ? 'off' : 'on'); } catch (e) {} show(); });
+    window.addEventListener('storage', function (e) { if (e.key === KEY) show(); });
+    show();
+})();
+</script>
 <script>
 // ==========================================
 // ⚙️ 配置：一般不用改。放在 GitHub Pages 上时会自动识别用户名和仓库名。
