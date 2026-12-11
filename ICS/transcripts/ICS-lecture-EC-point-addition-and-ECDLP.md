@@ -2,7 +2,7 @@
 
 *Cleaned-up transcript of the lecture recording of 10 December 2026 (Introduction to Cyber Security, Prof. Panchenko). Obvious speech-recognition errors are corrected, filler is removed, and the text is split by topic. Wording follows the lecturer as closely as possible. Editor's notes are in [square brackets].*
 
-*Status: one recording fragment. It starts in the middle of the recap of CDH and DDH and runs to the end of the lecture. The general case of Euler's theorem, announced for the start of this lecture, is not in the recording. Continues `ICS-lecture-Euler-DH-ElGamal-ECC.md` (8 December).*
+*Status: one recording fragment plus five blackboard photos (point addition formulas, definition, mod 17 example, cyclic group, T = ℓP). It starts in the middle of the recap of CDH and DDH and runs to the end of the lecture. The general case of Euler's theorem, announced for the start of this lecture, is not in the recording. Continues `ICS-lecture-Euler-DH-ElGamal-ECC.md` (8 December).*
 
 *Speech-recognition fixes used throughout: "BBR", "BBR1" = DLP / CDH / DDH (by context); "G to the power of 18", "g to the power of AD" = g^(ab); "1p", "month-E", "module T", "modulo T", "117" (in "6, 117") = mod p / mod 17; "Elgamal" = ElGamal; "P for AS" = key sizes for AES; "equivalence problem", "discrete event problem" = discrete logarithm problem; "circuit" = circle; "phantom" = tangent; "2m, m plus m" = 2P = P + P; "x and q" = P and Q; "X and M" = s and m; "is false", "is as false" = "is as follows"; "Greek" = crypto; "final field" = finite field; "extended Euclidean algebra" = extended Euclidean algorithm; "multiple element" = neutral element; "minus 2", "minus 1", "minus 3" (for points) = −P; "x and minus 1" = (x, −y); "10 to 2" = (10, 2); "point T", "2t", "2D" = point P, 2P; "Quantity" = point at infinity; "difficult" (as a group) = Diffie–Hellman; "27t squared" = 27b².*
 
@@ -341,7 +341,7 @@ Like modular arithmetic, it is a **cyclic group**: we stay within the set, we ha
 
 ## 12. When is every point a generator?
 
-This is an important moment. We want points that are generators; the easiest case for us is that **all points we consider are generators**: whichever point you take, you can derive all the elements. When does that happen? Group theory gives the answer. We will not prove it here (maybe in the exercise class), it is not our goal. We need to know the **exact number of elements**, and **if this number is prime, then all elements except the point at infinity are generators**. Take any of them as the starting point.
+This is an important moment. We want points that are generators; the easiest case for us is that **all points we consider are generators**: whichever point you take, you can derive all the elements. When does that happen? Group theory gives the answer. We will not prove it here (maybe in the exercise class), it is not our goal. We need to know the **exact number of elements** [board: “group cardinality / order #E = 19”], and **if this number [d on the board] is prime, then all elements except the point at infinity are generators**. Take any of them as the starting point.
 
 [Editor: this follows from Lagrange's theorem. The order of every element divides the group order; if the group order is prime, every element other than 𝒪 has order equal to the group order. In the example, #E = 19 is prime (18 affine points plus 𝒪), so every point except 𝒪 generates the whole group.]
 
@@ -351,7 +351,9 @@ How to determine this number we will discuss at the beginning of the next lectur
 
 Instead, let's discuss how we define the discrete logarithm problem over elliptic curves. We have some **starting point P** and add it to itself some number of times, **d times**:
 
-  P + P + … + P = **d·P = T**
+  P + P + … + P = **ℓ·P = T**
+
+[Board: the brace under P + … + P is labelled d, then the line continues “= ℓP = T”. Since d already denoted the group cardinality (“If d is group cardinality and it is prime …”), the number of steps is ℓ.]
 
 > **Lecturer:** What is T? What kind of number is that?
 >
@@ -365,23 +367,23 @@ The coordinates of T are going to be your **public key**.
 >
 > **Student:** [P?]
 >
-> **Lecturer:** No, not P. [The number d,] the **number of steps**.
+> **Lecturer:** No, not P. [The number ℓ,] the **number of steps**.
 
-[The letters are hard to follow in the recording; this follows the usual notation T = d·P. The slides write Q = k·P, with k the private key and Q the public key.]
+[The slides write Q = k·P, with k the private key and Q the public key.]
 
 > **Lecturer:** Why can't the attacker compute it efficiently? If I am the attacker, what would I have to do?
 >
-> **Student:** Find which d was used.
+> **Student:** Find which ℓ was used.
 >
-> **Lecturer:** My approach for brute force: I always add, P + P + P + P, and eventually I end up at that point. Then I know the value. Why can the one who knows d do it much more efficiently? Do I need to go step by step, always adding P?
+> **Lecturer:** My approach for brute force: I always add, P + P + P + P, and eventually I end up at that point. Then I know the value. Why can the one who knows ℓ do it much more efficiently? Do I need to go step by step, always adding P?
 >
 > **Student:** [No, you can make big steps.]
 
 I can do 1 million plus 1 million: I have the coordinates of 1 000 000·P, I just double the point and get 2 000 000·P right away. The attacker needs a million intermediate steps, because any of those intermediate steps might lead to T. Then I add 2 million plus 2 million and get 4 million; the attacker needs to calculate everything between 2 million and 4 million. For me it is just one step.
 
-That is roughly the idea. d is exactly the random number [the private key].
+That is roughly the idea, why this is hard without knowing ℓ. And ℓ is exactly the random number [the private key].
 
-[On the board the same letter had also been used for the number of elements of the group.] Sorry, that was just an unlucky selection of terms; these are different things. Let's call the other one, I don't know, **L**. We need to know the group cardinality so that we know we can start with any point and that any point is a valid generator. But in reality we have our starting point, and our **secret is the number of steps**. It is a big number. We can reach it efficiently because we can make huge steps; the one performing the brute force has to make slow steps.
+[The brace had first been labelled d, the letter already used for the group cardinality.] Sorry, that was just an unlucky selection of terms; these are different things. Let's call this, I don't know, **ℓ**. We need to know the group cardinality so that we know we can start with any point and that any point is a valid generator. But in reality we have our starting point, and our **secret is the number of steps**. It is a big number. We can reach it efficiently because we can make huge steps; the one performing the brute force has to make slow steps.
 
 ## 14. Outlook
 
