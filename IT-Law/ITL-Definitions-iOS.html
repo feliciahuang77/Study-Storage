@@ -789,6 +789,8 @@ body.searching .word-bank, body.searching #submitBtn, body.searching #flipAllBtn
 .kw-en { font-size: 13px; font-weight: 700; color: var(--primary); line-height: 1.5; }
 .kw-zh { font-size: 12.5px; color: var(--text-main); margin-top: 2px; line-height: 1.5; }
 </style>
+<link rel="stylesheet" href="../assets/notes.css">
+<script src="../assets/notes.js" defer data-key="itl-notes" data-math="off" data-katex="../Algebra/assets/" data-root="#quiz-container" data-course="我在学 BTU Cottbus 的 IT Security Law（德国律师 Seiler 用英文授课，内容是 GDPR、BDSG、IT 安全相关的德国和欧盟法律），下面是我的条文卡片里的内容。"></script>
 </head>
 
 <body class="mode-flip">
@@ -1330,6 +1332,7 @@ function renderPage() {
     container.appendChild(card);
     if (query) reveal(card, c);                 // 搜索结果直接显示答案
   });
+  if (window.SSNotes) window.SSNotes.paint();
 }
 
 /* ---------- 条文号 → 英文 ---------- */

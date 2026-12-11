@@ -6,6 +6,8 @@
      data-katex   folder with katex.min.js / katex.css (default: this script's folder)
      data-course  one sentence about the course, put in front of "ask AI" prompts
      data-root    selector of the content to annotate (default "main")
+     data-math    "off" = this subject needs no formulas: no KaTeX, no symbol bar, $ stays a plain dollar sign (default on).
+                  The ∑ button in the 📝 panel overrides it per subject (localStorage "ss-math:" + data-key); notes are never changed.
    A page that swaps its content (tabs) sets window.SSNotesPage = function(){ return "file.html#tab" } and calls SSNotes.paint() after each swap.
    Site switch: the home page's "📝 注释框" sets localStorage "ss-notes-ui" = "off" → html.notes-off hides the toolbar,
    highlights, badges and the 📝 button. Turning it back on shows everything again; saved notes are untouched. */
@@ -13,7 +15,8 @@
   if (window.__ssNotes) return; window.__ssNotes = true;
   var ME = document.currentScript || document.querySelector('script[src*="notes.js"]');
   var CFG = (ME && ME.dataset) || {};
-  var KEY = CFG.key || 'ss-notes', UIKEY = 'ss-notes-ui';
+  var KEY = CFG.key || 'ss-notes', UIKEY = 'ss-notes-ui', MATHKEY = 'ss-math:' + KEY;
+  function mathOn(){ try { var v = localStorage.getItem(MATHKEY); if (v === 'on' || v === 'off') return v === 'on'; } catch(e){} return CFG.math !== 'off'; }
   var main = document.querySelector(CFG.root || 'main');
   if (!main) return;
   var FILE = (location.pathname.split('/').pop() || 'index.html');
@@ -40,10 +43,11 @@
     });
     return katexP;
   }
-  function hasMath(t){ return /\$[^$]/.test(t || '') || /\\\(|\\\[/.test(t || ''); }
+  function hasMath(t){ if (!mathOn()) return false; return /\$[^$]/.test(t || '') || /\\\(|\\\[/.test(t || ''); }
   // text -> HTML with formulas typeset; plain text is escaped, newlines kept
   function mathHTML(t){
     t = t || '';
+    if (!mathOn()) return esc(t).replace(/\n/g, '<br>');
     var out = '', re = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\$((?:\\\$|[^$\n])+?)\$|\\\(([\s\S]+?)\\\)/g, last = 0, m;
     while ((m = re.exec(t))) {
       out += esc(t.slice(last, m.index)).replace(/\n/g, '<br>');
@@ -258,8 +262,8 @@
       '<div class="nhead"><b>' + esc(opts.title) + '</b><button type="button" class="nx" aria-label="关闭">✕</button></div>' +
       (opts.ctx && (opts.ctx.title || opts.ctx.unit) ? '<div class="nwhere">' + esc([opts.ctx.unit, opts.ctx.title].filter(Boolean).join(' · ')) + '</div>' : '') +
       '<blockquote class="nquote">' + esc(opts.quote.length > 400 ? opts.quote.slice(0, 400) + '…' : opts.quote) + '</blockquote>' +
-      '<div class="nsym" aria-label="插入符号">' + SYMS.map(function(x, i){ return '<button type="button" data-i="' + i + '" title="' + esc(x[1].replace('¦', '') || '$…$') + '">' + x[0] + '</button>'; }).join('') + '</div>' +
-      '<textarea rows="4" placeholder="写下你的理解、疑问或提醒…  公式用 $...$，例如 $2^{128}$"></textarea>' +
+      (mathOn() ? '<div class="nsym" aria-label="插入符号">' + SYMS.map(function(x, i){ return '<button type="button" data-i="' + i + '" title="' + esc(x[1].replace('¦', '') || '$…$') + '">' + x[0] + '</button>'; }).join('') + '</div>' : '') +
+      '<textarea rows="4" placeholder="写下你的理解、疑问或提醒…' + (mathOn() ? '  公式用 $...$，例如 $2^{128}$' : '') + '"></textarea>' +
       '<div class="nprev" aria-live="polite"></div>' +
       '<div class="nbtns"><button type="button" class="pri" data-a="save">保存</button>' +
       '<button type="button" data-a="chatgpt">问 ChatGPT</button><button type="button" data-a="claude">问 Claude</button>' +
@@ -269,9 +273,10 @@
     var prev = modal.querySelector('.nprev');
     function upd(){ var v = ta.value; prev.hidden = !hasMath(v); if (!prev.hidden) renderInto(prev, v); }
     ta.addEventListener('input', upd); upd();
-    needKatex().then(upd).catch(function(){});
-    modal.querySelector('.nsym').addEventListener('mousedown', function(e){ e.preventDefault(); });
-    modal.querySelector('.nsym').onclick = function(e){
+    if (mathOn()) needKatex().then(upd).catch(function(){});
+    var symBar = modal.querySelector('.nsym') || document.createElement('div');
+    symBar.addEventListener('mousedown', function(e){ e.preventDefault(); });
+    symBar.onclick = function(e){
       var b = e.target.closest('button'); if (!b) return;
       var sn = SYMS[+b.dataset.i][1], st = ta.selectionStart, en = ta.selectionEnd, v = ta.value;
       // inside $...$ already? then insert bare TeX, otherwise wrap it in $...$
@@ -329,7 +334,7 @@
   function renderPanel(){
     var all = load().slice().sort(function(a, b){ return (a.page > b.page) - (a.page < b.page) || a.time - b.time; });
     var h = '<div class="nhead"><b>📝 我的注释 My notes</b><button type="button" class="nx" aria-label="关闭">✕</button></div>' +
-      '<div class="ntools"><button type="button" data-a="export">导出 Export</button><label class="nimp">导入 Import<input type="file" accept="application/json,.json" hidden></label></div>' +
+      '<div class="ntools"><button type="button" data-a="math" title="这门课的注释里要不要渲染 LaTeX 公式（只影响显示，不改注释）">∑ 数学公式：' + (mathOn() ? '开' : '关') + '</button><button type="button" data-a="export">导出 Export</button><label class="nimp">导入 Import<input type="file" accept="application/json,.json" hidden></label></div>' +
       '<div class="nhint">选中笔记里的任意文字即可加注释或问 AI。注释只保存在这台设备的这个浏览器里；换设备请用导出 / 导入。</div>';
     if (!all.length) h += '<p class="nempty">还没有注释。</p>';
     var lastPage = null;
@@ -343,6 +348,7 @@
     if (!window.katex && all.some(function(n){ return hasMath(n.note); })) needKatex().then(function(){ if (!panel.hidden) renderPanel(); }).catch(function(){});
     panel.querySelector('.nx').onclick = function(){ panel.hidden = true; };
     panel.querySelector('[data-a="export"]').onclick = exportNotes;
+    panel.querySelector('[data-a="math"]').onclick = function(){ try { localStorage.setItem(MATHKEY, mathOn() ? 'off' : 'on'); } catch(e){} paint(); renderPanel(); };
     panel.querySelector('input[type=file]').onchange = function(e){ importNotes(e.target.files[0]); };
     panel.querySelectorAll('.nitem').forEach(function(a){ a.addEventListener('click', function(){ panel.hidden = true; try { sessionStorage.setItem('ss-notes-jump', a.dataset.nid); } catch(e){} setTimeout(jump, 60); }); });
   }
@@ -386,7 +392,7 @@
   function start(){ paint(); jump(); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
   window.addEventListener('hashchange', jump);
-  window.addEventListener('storage', function(e){ if (e.key === KEY) paint(); if (e.key === UIKEY) applyUI(); });
+  window.addEventListener('storage', function(e){ if (e.key === KEY || e.key === MATHKEY) paint(); if (e.key === UIKEY) applyUI(); });
   applyUI();
   window.SSNotes = { paint: function(){ paint(); jump(); } };
 })();
