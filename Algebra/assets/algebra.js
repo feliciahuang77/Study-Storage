@@ -30,6 +30,27 @@
     root.dataset.theme = dark ? 'light' : 'dark'; store.set('alg-theme', root.dataset.theme);
   };
 
+  // 🧠 Socratic "think first, then read" mode: box bodies stay hidden until revealed
+  (function(){
+    var boxes = document.querySelectorAll('main .box'); if (!boxes.length) return;
+    var ex0 = document.getElementById('expandAll');
+    var sb = document.createElement('button'); sb.className = 'btn'; sb.id = 'socBtn';
+    sb.title = 'Socratic mode: think first, then read · 先想后看'; sb.textContent = '🧠';
+    if (ex0) ex0.parentNode.insertBefore(sb, ex0);
+    boxes.forEach(function(b){
+      var after = b.querySelector(':scope > .soc-think') || b.querySelector(':scope > .bh'); if (!after) return;
+      var r = document.createElement('button'); r.className = 'soc-reveal'; r.type = 'button';
+      r.textContent = '👀 I have thought about it, show the text · 想好了，显示内容';
+      r.onclick = function(){ b.classList.add('soc-open'); };
+      after.parentNode.insertBefore(r, after.nextSibling);
+    });
+    function setSoc(on){ body.classList.toggle('soc-mode', on); sb.setAttribute('aria-pressed', on); sb.textContent = '🧠'; store.set('alg-soc', on ? '1' : '0'); }
+    sb.onclick = function(){ setSoc(!body.classList.contains('soc-mode')); };
+    setSoc(store.get('alg-soc') === '1');
+    function openHash(){ var id = decodeURIComponent(location.hash.slice(1)); if (!id) return; var el = document.getElementById(id); var b = el && el.closest ? el.closest('.box') : null; if (b) b.classList.add('soc-open'); }
+    window.addEventListener('hashchange', openHash); openHash();
+  })();
+
   // expand all details
   var ex = document.getElementById('expandAll'), open = false;
   if (ex) ex.onclick = function(){ open = !open; document.querySelectorAll('main details').forEach(function(d){ d.open = open; }); ex.textContent = open ? '收起 ❓' : '展开 ❓'; };
