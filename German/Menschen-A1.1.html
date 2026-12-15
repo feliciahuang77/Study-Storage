@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Menschen A1.1 学习站</title>
+<meta name="claude:search" content="A German A1 study site organized by textbook lesson, with word cards, lively illustrated dialogues, grammar notes, pronunciation pages and quizzes. Learners tap German text to hear it and play a dark hand-drawn dungeon quiz game with random, timed and sentence-building modes. Interface in Chinese.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Grenze+Gotisch:wght@500;700&display=swap">
@@ -151,7 +152,18 @@ main{padding-block:24px 60px}
 .bub.r .tx{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
 .bub .who{font-size:.72rem;color:var(--muted);font-weight:600}
 .bub .zh{font-size:.85rem;color:var(--muted)}
-@media (max-width:520px){.bub{max-width:94%}}
+.chat{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 5%,var(--surface)),var(--surface))}
+.narr{align-self:center;max-width:92%;text-align:center;font-size:.82rem;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line);border-radius:999px;padding:5px 14px;margin:4px 0;animation:rise .35s ease-out backwards}
+.bub .de-line{font-size:1.02rem;line-height:1.4;font-weight:500}
+.bub .tx{box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.bub.who2{align-self:center;max-width:92%}.bub.who2 .tx{background:color-mix(in srgb,#f59f00 18%,var(--surface));border:1px solid color-mix(in srgb,#f59f00 45%,transparent)}
+.bub.who2 .de-line{font-style:italic}
+.bub.playing .tx{box-shadow:0 0 0 2px var(--accent)}
+.chat.hide-zh .bub .zh{display:none}
+#chatZh.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#sec-dialog #roles .chip,#chatZh{white-space:nowrap;flex:0 0 auto}
+@media (max-width:520px){.chat{padding:12px 8px;gap:8px;border-radius:14px}.bub{max-width:90%;gap:6px}.bub .av{width:28px;height:28px;font-size:1rem}.bub .tx{padding:7px 10px;border-radius:14px 14px 14px 4px}.bub.r .tx{border-radius:14px 14px 4px 14px}.bub .de-line{font-size:.98rem}.bub .zh{font-size:.8rem}.narr{font-size:.78rem;padding:4px 10px;border-radius:12px}
+#sec-dialog .section-head .row{width:100%;gap:6px}#sec-dialog #roles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}}
 
 /* grammar */
 .gcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
@@ -375,6 +387,9 @@ input,select,textarea{font-size:16px}
 .azx:hover,.azw:hover{color:var(--accent)}
 @media (max-width:560px){.azrow{grid-template-columns:1fr;gap:2px}}
 .ncard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.abc-real{margin-top:14px}.reallinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.reallinks a{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.reallinks a:hover{border-color:var(--accent)}.reallinks a span{font-size:.84rem;color:var(--muted)}
 .ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
 .nt{background:var(--surface-2);border-radius:12px;padding:8px;text-align:center;cursor:pointer;border:2px solid transparent}
 .nt b{display:block;font-family:var(--f-display);font-size:1.5rem;line-height:1.1}
@@ -835,6 +850,21 @@ html.ar-lock body{position:fixed;left:0;right:0;width:100%}
 #arena.hurt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 90px 30px rgba(210,30,30,.55);animation:arRed .6s ease-out forwards}
 @keyframes arQuake{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,0)}}
 @keyframes arRed{from{opacity:1}to{opacity:0}}
+.ar-order{display:block!important}.ar-line{min-height:52px;border-radius:12px;border:1.5px dashed #6b533e;background:rgba(0,0,0,.35);padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center;justify-content:center}
+.ar-line .ph{color:var(--a-dim)!important;font-size:.85rem;background:none!important;border:0!important;box-shadow:none!important;padding:0}.ar-line.ok{border:1.5px solid var(--a-ok);background:rgba(47,107,57,.35)}.ar-line.bad{border:1.5px solid #ff7b70;background:rgba(122,36,36,.35);animation:arShake .35s}
+.ar-tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ar-tile{padding:9px 12px;border-radius:10px;background:linear-gradient(170deg,#3b2e24,#271e18)!important;border:1.5px solid #6b533e!important;color:var(--a-ink)!important;box-shadow:0 3px 0 #000;font-weight:700;font-size:1.02rem;font-family:var(--f-display)}
+.ar-tile:active{transform:translateY(2px);box-shadow:0 1px 0 #000}.ar-tile.used{visibility:hidden}.ar-line .ar-tile{background:linear-gradient(170deg,#e9d9b4,#cdb58a)!important;color:#20160e!important;border-color:#8a6d4a!important}
+.ar-pairs{grid-template-columns:1fr 1fr!important}.ar-pc{display:flex;flex-direction:column;gap:7px}
+.ar-pb{min-height:44px;padding:7px 8px;border-radius:11px;background:linear-gradient(170deg,#3b2e24,#271e18)!important;border:1.5px solid #6b533e!important;color:var(--a-ink)!important;box-shadow:0 3px 0 #000;font-weight:600;font-size:.95rem;line-height:1.2;overflow-wrap:anywhere}
+.ar-pb.de{font-family:var(--f-display)}.ar-pb.sel{border-color:var(--a-gold)!important;box-shadow:0 0 0 2px var(--a-gold),0 3px 0 #000}
+.ar-pb.ok{background:linear-gradient(170deg,#2f6b39,#1d4425)!important;border-color:var(--a-ok)!important;opacity:.6}.ar-pb.bad{border-color:#ff7b70!important;animation:arShake .35s}
+.ar-opts.tf .ar-opt{text-align:center;padding:12px 8px;font-size:1.15rem}.ar-opts.tf .ar-opt i{display:none}
+.ar-dlgq{font-family:var(--f-display);font-size:1.12rem;line-height:1.35;background:rgba(90,60,30,.1);border-radius:12px;padding:8px 12px;text-align:left}.ar-dlgq small{display:block;font-size:.72rem;color:#7a5a38;font-family:inherit;font-weight:700}
+.ar-timer{position:absolute;left:14px;right:14px;bottom:6px;height:4px;border-radius:2px;background:rgba(90,60,30,.2);overflow:hidden}.ar-timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c0392b,#e9b44c);transform-origin:left;animation:arTime linear forwards}
+.ar-timer.stop i{animation-play-state:paused}@keyframes arTime{to{transform:scaleX(0)}}
+.ar-mode.fate{grid-column:1/-1;background:linear-gradient(160deg,#33224a,#170f24)!important;border-color:#7a5aa8!important}.ar-mode.fate b{font-size:1.4rem}
+.ar-banner.fate{top:52%;font-size:clamp(1.2rem,5.5vw,1.8rem);color:#d9c2ff;text-shadow:0 0 18px rgba(150,90,255,.8),0 2px 0 #000;animation-duration:2.5s}
 .ar-banner{position:absolute;left:0;right:0;top:38%;text-align:center;font-family:var(--f-goth);font-size:clamp(2rem,9vw,3.2rem);color:#ffcf7a;text-shadow:0 0 20px rgba(255,100,30,.8),0 3px 0 #000;pointer-events:none;z-index:4;animation:arBan 1.3s ease-out forwards}
 @keyframes arBan{0%{transform:scale(2.2);opacity:0;letter-spacing:.4em}25%{transform:scale(1);opacity:1;letter-spacing:.05em}75%{opacity:1}100%{opacity:0;transform:scale(.95)}}
 
@@ -964,15 +994,20 @@ const LESSONS = [
   ["das Land","¨-er","国家","🗺️"],["Deutschland","","德国","🇩🇪"],["Österreich","","奥地利","🇦🇹"],["die Schweiz","","瑞士","🇨🇭"],["Spanien","","西班牙","🇪🇸"],["Frankreich","","法国","🇫🇷"],["die Türkei","","土耳其","🇹🇷"],["der Iran","","伊朗","🇮🇷"],["Mexiko","","墨西哥","🇲🇽"],["China","","中国","🇨🇳"],
   ["das Alphabet","-e","字母表","🔠"],["buchstabieren","","拼读（逐个字母念）","🔡"],["heißen","","叫（名字）","📛"],["kommen","","来","🚶"],["sein","","是","🟰"]
  ],
- dialog:{title:"语言班第一天",people:[["Lin","👩🏻"],["Jonas","🧑🏼"]],lines:[
-  [1,"Hallo! Ich bin Jonas. Und wer bist du?","你好！我是约纳斯。你是谁？"],
-  [0,"Hallo, Jonas. Ich heiße Lin.","你好，约纳斯。我叫林。"],
-  [1,"Woher kommst du, Lin?","林，你从哪里来？"],
-  [0,"Ich komme aus China. Und du?","我来自中国。你呢？"],
-  [1,"Ich komme aus Österreich, aus Wien.","我来自奥地利，维也纳。"],
-  [0,"Wie geht's dir?","你好吗？"],
-  [1,"Danke, gut! Und dir?","谢谢，很好！你呢？"],
-  [0,"Auch gut. Tschüs, bis morgen!","也很好。拜拜，明天见！"]]},
+ dialog:{title:"第一天，名字说错了",people:[["Lin", "👩🏻"], ["Jonas", "🧑🏼"], ["Frau Berger", "👩🏼‍🏫"]],lines:[
+  [-1, "", "🏫 语言学校，早上 8:55。Lin 抱着书冲进教室……"],
+  [1, "Hallo! Ich bin Jonas. Und wer bist du?", "你好！我是约纳斯。你是谁？"],
+  [0, "Hallo, Jonas! Ich heiße Lin.", "你好，约纳斯！我叫林。"],
+  [1, "Wie bitte? Lynn?", "什么？Lynn？"],
+  [0, "Nein, Lin: L – I – N. 😅", "不是，是 Lin：L-I-N。"],
+  [1, "Ah, Lin! Woher kommst du?", "啊，Lin！你从哪里来？"],
+  [0, "Ich komme aus China. Und du? Kommst du aus Deutschland?", "我来自中国。你呢？你是德国人吗？"],
+  [1, "Nein, ich komme aus Österreich – aus Wien!", "不是，我来自奥地利，维也纳！"],
+  [-1, "", "🔔 9:00，老师走进教室"],
+  [2, "Guten Morgen! Mein Name ist Berger. Wie geht es Ihnen?", "早上好！我姓贝格尔。大家好吗？"],
+  [0, "Danke, sehr gut!", "谢谢，非常好！"],
+  [1, "Es geht … 😴", "还行吧……"],
+  [2, "Ha! Herzlich willkommen, Jonas!", "哈！欢迎你，约纳斯！"]]},
  phrases:[
   ["Wie heißt du? – Ich heiße Lin.","你叫什么？——我叫林。"],["Wie heißen Sie? – Mein Name ist Wagner.","您叫什么？——我姓瓦格纳。"],["Wer ist das? – Das ist Paco.","这是谁？——这是帕科。"],["Woher kommen Sie? – Ich komme aus China.","您来自哪里？——我来自中国。"],["Er kommt aus Mexiko.","他来自墨西哥。"],["Wie geht es Ihnen? – Sehr gut, danke. Und Ihnen?","您好吗？——很好，谢谢。您呢？"],["Wie geht es dir? – Es geht.","你好吗？——还行。"],["Wie bitte?","什么？请再说一遍？"],["Können Sie das bitte buchstabieren?","您能拼一下吗？"],["Ich buchstabiere: L-I-N.","我拼一下：L-I-N。"],["Auf Wiedersehen, Frau Wagner!","再见，瓦格纳女士！"]],
  grammar:`<div class="ggrid">
@@ -1000,7 +1035,7 @@ const LESSONS = [
   {t:"f",q:"___ heißen Sie? – Ich heiße Wagner.",a:["Wie"],ex:"问名字：Wie heißen Sie?"},
   {t:"f",q:"Wer ___ (sein) du? – Ich bin Lin.",a:["bist"],ex:"sein：ich bin, du bist, er ist, Sie sind"},
   {t:"c",q:"早上 8 点见到老师，你说：",o:["Guten Morgen!","Guten Abend!","Gute Nacht!"],a:0},
-  {t:"c",q:"Ich komme aus ___ Schweiz.",o:["der","die","dem"],a:0,ex:"die Schweiz → aus der Schweiz"},
+  {t:"c",q:"没听清对方的名字，你说：",o:["Wie bitte?","Wie geht's?","Woher kommst du?"],a:0,ex:"Wie bitte? = 什么？请再说一遍"},
   {t:"c",q:"Wie geht's? – ___ 😐",o:["Es geht.","Sehr gut!","Tschüs!"],a:0}
  ]},
 
@@ -1012,14 +1047,19 @@ const LESSONS = [
   ["arbeiten","","工作","💻"],["wohnen","","居住","🏠"],["leben","","生活","🌱"],["verheiratet","","已婚","💍"],["geschieden","","离婚的","💔"],["Single / ledig","","单身","🧍"],["zusammen","","一起","👫"],["allein","","独自","🚶"],
   ["das Kind","-er","孩子","👶"],["alt","","老；……岁","🎂"],["das Jahr","-e","年","📆"],["die Zahl","-en","数字","🔢"],["haben","","有","🤲"]
  ],
- dialog:{title:"派对上聊工作",people:[["Lin","👩🏻"],["Sven","🧔🏼"]],lines:[
-  [1,"Was machst du beruflich, Lin?","林，你是做什么工作的？"],
-  [0,"Ich bin Studentin. Ich studiere Informatik. Und du?","我是大学生，学计算机。你呢？"],
-  [1,"Ich bin Ingenieur. Ich arbeite bei Siemens.","我是工程师，在西门子工作。"],
-  [0,"Wohnst du hier in Berlin?","你住在柏林吗？"],
-  [1,"Ja. Meine Frau und ich wohnen zusammen in Berlin.","对。我和我妻子一起住在柏林。"],
-  [0,"Ach, du bist verheiratet! Habt ihr Kinder?","哦，你结婚了！你们有孩子吗？"],
-  [1,"Ja, wir haben zwei Kinder. Sie sind vier und sechs.","有，我们有两个孩子，四岁和六岁。"]]},
+ dialog:{title:"派对上，他是谁？",people:[["Lin", "👩🏻"], ["Sven", "🧔🏼"]],lines:[
+  [-1, "", "🎉 周五晚上，朋友家的派对。"],
+  [1, "Hallo! Ich bin Sven. Und du?", "你好！我是斯文。你呢？"],
+  [0, "Ich heiße Lin. Hallo, Sven!", "我叫林。你好，斯文！"],
+  [1, "Was machst du beruflich, Lin?", "林，你是做什么工作的？"],
+  [0, "Ich bin Studentin. Und ich arbeite als Kellnerin. Und du?", "我是大学生，还在当服务员。你呢？"],
+  [1, "Ich bin Ingenieur. Ich arbeite bei Siemens.", "我是工程师，在西门子工作。"],
+  [0, "Wohnst du hier in Berlin?", "你住在柏林吗？"],
+  [1, "Ja. Meine Frau und ich wohnen zusammen in Berlin.", "对，我和我妻子一起住在柏林。"],
+  [0, "Ach, du bist verheiratet! Habt ihr Kinder?", "哦，你结婚了！你们有孩子吗？"],
+  [-1, "", "📱 斯文马上掏出手机给她看照片"],
+  [1, "Ja, zwei! Ben und Emma. Sie sind vier und sechs Jahre alt.", "有，两个！本和艾玛，四岁和六岁。"],
+  [1, "Emma ist sechs – aber sie ist der Boss! 😂", "艾玛才六岁，可家里她说了算！"]]},
  phrases:[
   ["Was sind Sie von Beruf? – Ich bin Ärztin.","您的职业是什么？——我是医生。"],["Was machst du beruflich? – Ich arbeite als Kellnerin.","你做什么工作？——我当服务员。"],["Ich arbeite bei X-Media.","我在 X-Media 公司工作。"],["Ich mache eine Ausbildung als Friseurin.","我在接受理发师职业培训。"],["Ich mache ein Praktikum bei BMW.","我在宝马实习。"],["Wo wohnst du? – Ich wohne in Köln.","你住哪儿？——我住在科隆。"],["Wie alt bist du? – Ich bin 24 Jahre alt.","你几岁？——我 24 岁。"],["Bist du verheiratet? – Nein, ich bin Single.","你结婚了吗？——没有，我单身。"],["Wir haben ein Kind.","我们有一个孩子。"],["Ich habe keine Kinder.","我没有孩子。"],["Wir leben nicht zusammen.","我们不住在一起。"]],
  grammar:`<div class="ggrid">
@@ -1056,13 +1096,18 @@ const LESSONS = [
   ["der Großvater / Opa","¨ / -s","祖父；外祖父","👴"],["die Großmutter / Oma","¨ / -s","祖母；外祖母","👵"],["die Großeltern","Pl.","祖父母","👴👵"],["der Enkel","-","孙子；外孙","👶"],["die Enkelin","-nen","孙女；外孙女","🍼"],["der Mann","¨-er","丈夫；男人","🤵"],["die Frau","-en","妻子；女人","👰"],["der Freund","-e","朋友；男朋友","🧑‍🤝‍🧑"],["die Freundin","-nen","朋友；女朋友","💁‍♀️"],["der Kollege","-n","同事（男）","👔"],["die Kollegin","-nen","同事（女）","👩‍💼"],
   ["die Sprache","-n","语言","🗣️"],["Deutsch","","德语","🇩🇪"],["Englisch","","英语","🇬🇧"],["Chinesisch","","汉语","🇨🇳"],["Spanisch","","西班牙语","🇪🇸"],["Französisch","","法语","🇫🇷"],["Italienisch","","意大利语","🇮🇹"],["Russisch","","俄语","🇷🇺"],["sprechen","","说（语言）","💬"],["ein bisschen","","一点儿","🤏"],["studieren","","上大学；学（专业）","📚"],["doch","","（否定问句的肯定回答）是的","☝️"]
  ],
- dialog:{title:"看照片",people:[["Mia","👩🏽"],["Lin","👩🏻"]],lines:[
-  [0,"Wer ist das? Ist das deine Schwester?","这是谁？是你姐姐吗？"],
-  [1,"Nein, das ist meine Mutter!","不是，这是我妈妈！"],
-  [0,"Deine Mutter? Sie ist nicht sehr alt, oder?","你妈妈？她不太老吧？"],
-  [1,"Doch, sie ist 52. Und das ist mein Vater.","是的，她 52 岁了。这是我爸爸。"],
-  [0,"Sprechen deine Eltern Deutsch?","你父母说德语吗？"],
-  [1,"Mein Vater spricht ein bisschen Englisch. Meine Mutter spricht nur Chinesisch.","我爸爸会一点英语，我妈妈只会说汉语。"]]},
+ dialog:{title:"这是你姐姐吗？",people:[["Mia", "👩🏽"], ["Lin", "👩🏻"]],lines:[
+  [-1, "", "📸 Lin 在翻手机相册，Mia 凑过来看。"],
+  [0, "Oh, wer ist das? Ist das deine Schwester?", "哦，这是谁？是你姐姐吗？"],
+  [1, "Nein! Das ist meine Mutter. 😄", "不是！这是我妈妈。"],
+  [0, "Was?! Deine Mutter? Sie ist nicht alt!", "什么？！你妈妈？她一点都不老！"],
+  [1, "Doch! Sie ist 52.", "老啦！她 52 岁了。"],
+  [0, "Wow! Und der Mann hier? Ist das dein Vater?", "哇！那这个男的呢？是你爸爸吗？"],
+  [1, "Ja, das ist mein Vater. Und das sind meine Großeltern.", "对，这是我爸爸。这两位是我爷爷奶奶。"],
+  [0, "Sprechen deine Eltern Deutsch?", "你爸妈会说德语吗？"],
+  [1, "Nein. Mein Vater spricht ein bisschen Englisch. Meine Mutter spricht nur Chinesisch.", "不会。我爸会一点英语，我妈只会说中文。"],
+  [0, "Und dein Opa?", "那你爷爷呢？"],
+  [1, "Mein Opa? Er spricht Chinesisch – und er spricht sehr viel! 😂", "我爷爷？他说中文，而且话特别多！"]]},
  phrases:[
   ["Das ist meine Mutter.","这是我妈妈。"],["Das sind meine Eltern.","这是我的父母。"],["Ist das deine Frau? – Nein, das ist meine Schwester.","这是你妻子吗？——不，这是我姐姐。"],["Ist das nicht dein Bruder? – Doch!","这不是你兄弟吗？——是啊！"],["Hast du Geschwister? – Ja, einen Bruder.","你有兄弟姐妹吗？——有，一个兄弟。"],["Mein Sohn heißt Leo.","我儿子叫莱奥。"],["Welche Sprachen sprichst du?","你会说哪些语言？"],["Ich spreche Chinesisch und ein bisschen Deutsch.","我说汉语和一点德语。"],["Sprechen Sie Englisch? – Ja, sehr gut.","您说英语吗？——是的，说得很好。"],["Meine Oma spricht Französisch.","我奶奶说法语。"]],
  grammar:`<svg class="family" viewBox="0 0 560 230" role="img" aria-label="家谱图">
@@ -1107,13 +1152,19 @@ const LESSONS = [
   ["teuer","","贵","💸"],["billig","","便宜","🤑"],["günstig","","划算","👍"],["schön","","漂亮","😍"],["hässlich","","丑","🙈"],["modern","","现代","✨"],["praktisch","","实用","🧰"],["groß","","大","🐘"],["klein","","小","🐭"],["lang","","长","📏"],["kurz","","短","✂️"],["gut / schlecht","","好 / 差","👍"],["finden","","觉得","🤔"],["brauchen","","需要","🙋"],
   ["hundert","","一百","💯"],["tausend","","一千","🔟"],["eine Million","","一百万","🏦"]
  ],
- dialog:{title:"在家具店",people:[["Verkäufer","🧑‍💼"],["Lin","👩🏻"]],lines:[
-  [0,"Guten Tag! Brauchen Sie Hilfe?","您好！需要帮忙吗？"],
-  [1,"Ja, bitte. Wie viel kostet denn der Tisch?","好的。这张桌子多少钱？"],
-  [0,"Er kostet 1.290 Euro. Er kommt aus Italien.","1290 欧元。它是意大利产的。"],
-  [1,"Oh, das ist aber teuer! Und was kostet die Lampe?","哦，太贵了！那盏灯多少钱？"],
-  [0,"Sie kostet nur 49 Euro. Das ist ein Sonderangebot.","只要 49 欧，是特价。"],
-  [1,"Die Lampe finde ich wirklich schön. Und nicht teuer!","我觉得这盏灯真好看，而且不贵！"]]},
+ dialog:{title:"搬家第一周，逛家具店",people:[["Verkäufer", "🧑‍💼"], ["Lin", "👩🏻"]],lines:[
+  [-1, "", "🛋️ 周六，家具店。Lin 刚搬家，家里什么都没有。"],
+  [0, "Guten Tag! Brauchen Sie Hilfe?", "您好！需要帮忙吗？"],
+  [1, "Ja, bitte. Wie viel kostet der Tisch?", "要的。这张桌子多少钱？"],
+  [0, "Der Tisch? Er kostet 1.290 Euro.", "这张桌子？1290 欧元。"],
+  [1, "Was?! Das ist aber teuer! 😱", "什么？！也太贵了吧！"],
+  [0, "Er kommt aus Italien. Er ist sehr schön, oder?", "它是意大利来的，很漂亮吧？"],
+  [1, "Hm … Er ist schön, aber zu groß. Und das Sofa da?", "嗯……漂亮是漂亮，可是太大了。那边那个沙发呢？"],
+  [0, "Das Sofa kostet nur 399 Euro. Es ist ein Sonderangebot!", "沙发只要 399 欧元，是特价！"],
+  [1, "Und wie finden Sie die Lampe?", "那您觉得这盏灯怎么样？"],
+  [0, "Die Lampe? Sie ist modern und praktisch – und nur 19 Euro!", "这盏灯？又时髦又实用，才 19 欧元！"],
+  [1, "Die Lampe finde ich sehr schön. Das Sofa auch!", "我觉得这盏灯很好看，沙发也是！"],
+  [0, "Sehr gut! Das macht dann 418 Euro.", "太好了！一共 418 欧元。"]]},
  phrases:[
   ["Brauchen Sie Hilfe? – Ja, bitte. / Nein, danke.","需要帮忙吗？——好的。/ 不用，谢谢。"],["Wie viel kostet der Tisch?","这张桌子多少钱？"],["Was kostet die Lampe? – Sie kostet 119 Euro.","这盏灯多少钱？——119 欧。"],["Das ist sehr günstig.","这很划算。"],["Das ist aber teuer!","这也太贵了！"],["Der Schrank ist zu groß.","这个柜子太大了。"],["Wie findest du das Sofa?","你觉得这个沙发怎么样？"],["Ich finde es sehr schön.","我觉得它很漂亮。"],["Das finde ich auch.","我也这么觉得。"],["Das finde ich nicht.","我不这么觉得。"],["Das macht 9 Euro 95.","一共 9 欧 95。"]],
  grammar:`<div class="ggrid">
@@ -1141,15 +1192,19 @@ const LESSONS = [
   ["die Farbe","-n","颜色","🎨"],["rot","","红","🔴"],["blau","","蓝","🔵"],["gelb","","黄","🟡"],["grün","","绿","🟢"],["schwarz","","黑","⚫"],["weiß","","白","⚪"],["braun","","棕","🟤"],["orange","","橙","🟠"],["grau","","灰","🩶"],
   ["das Holz","","木头","🪵"],["das Papier","","纸","📄"],["das Metall","-e","金属","🔩"],["der Kunststoff / das Plastik","","塑料","🧴"],["das Glas","¨-er","玻璃；杯子","🥛"],["rund","","圆的","⭕"],["eckig","","有棱角的","🟦"],["leicht","","轻","🪶"],["bestellen","","订购","🛒"]
  ],
- dialog:{title:"德语怎么说？",people:[["Lin","👩🏻"],["Frau Weber","👩🏼‍🏫"]],lines:[
-  [0,"Entschuldigung, wie heißt das auf Deutsch?","打扰一下，这个德语怎么说？"],
-  [1,"Das ist eine Uhr.","这是一块手表。"],
-  [0,"Wie bitte? Noch einmal, bitte.","什么？请再说一遍。"],
-  [1,"Eine Uhr. Die Uhr ist schwarz und rund.","一块手表。这块表是黑色的、圆的。"],
-  [0,"Wie schreibt man das?","这个怎么写？"],
-  [1,"U – H – R.","U-H-R。"],
-  [0,"Danke!","谢谢！"],
-  [1,"Bitte. Kein Problem!","不客气，没问题！"]]},
+ dialog:{title:"跳蚤市场的怪东西",people:[["Lin", "👩🏻"], ["Herr Kraus", "👴🏼"]],lines:[
+  [-1, "", "🧺 周日的跳蚤市场。Lin 拿起一个奇怪的东西……"],
+  [0, "Entschuldigung, was ist das? Ist das eine Uhr?", "打扰一下，这是什么？是钟吗？"],
+  [1, "Nein, das ist keine Uhr. Das ist ein Fotoapparat!", "不，这不是钟，这是照相机！"],
+  [0, "Ein Foto…? Wie bitte? Noch einmal, bitte.", "一个照……？什么？请再说一遍。"],
+  [1, "Ein Fo-to-ap-pa-rat. Er ist sehr alt – und aus Metall.", "照-相-机。它很老了，是金属做的。"],
+  [0, "Wie schreibt man das?", "这个词怎么写？"],
+  [1, "F – O – T – O … Ach, das ist eine Kamera! 😄", "F-O-T-O……哎，就是相机嘛！"],
+  [0, "Haha, danke! Und die Tasche hier? Ist sie aus Kunststoff?", "哈哈，谢谢！那这个包呢？是塑料的吗？"],
+  [1, "Nein, sie ist aus Papier! Sie ist sehr leicht.", "不，是纸做的！特别轻。"],
+  [0, "Aus Papier? Super! Und die Farbe – braun und grün. Schön!", "纸做的？太棒了！颜色是棕色加绿色，好看！"],
+  [0, "Danke!", "谢谢！"],
+  [1, "Bitte, gern! Kein Problem.", "不客气！没问题。"]]},
  phrases:[
   ["Was ist das? – Das ist ein Schlüssel.","这是什么？——这是一把钥匙。"],["Ist das eine Brille? – Nein, das ist keine Brille.","这是眼镜吗？——不，这不是眼镜。"],["Das ist kein Kugelschreiber, das ist ein Bleistift.","这不是圆珠笔，是铅笔。"],["Entschuldigung, wie heißt das auf Deutsch?","打扰一下，这个德语怎么说？"],["Wie schreibt man das?","这个怎么写？"],["Noch einmal, bitte.","请再说一遍。"],["Die Brille ist aus Metall.","这副眼镜是金属的。"],["Die Tasche ist rot und eckig.","这个包是红色的、方的。"],["Danke! – Bitte. / Gern. / Kein Problem.","谢谢！——不客气。/ 乐意。/ 没问题。"],["Ich glaube, das ist ein P.","我觉得这是个 P。"]],
  grammar:`<div class="ggrid">
@@ -1180,13 +1235,18 @@ const LESSONS = [
   ["der Laptop","-s","笔记本电脑","💻"],["die E-Mail","-s","电子邮件","📧"],["das Handy","-s","手机","📱"],["die SMS","-","短信","💬"],["die Briefmarke","-n","邮票","📮"],["die Rechnung","-en","账单；发票","🧾"],["das Telefon","-e","电话","☎️"],["das Formular","-e","表格","📋"],["der Drucker","-","打印机","🖨️"],["die Maus","¨-e","鼠标","🖱️"],["der Computer","-","电脑","🖥️"],["der Stift","-e","笔","🖍️"],["das Notizbuch","¨-er","笔记本","📓"],["der Kalender","-","日历","📅"],["der Bildschirm","-e","屏幕","🖵"],["das Büro","-s","办公室","🏢"],["das Papier","-e","纸","📄"],["der Termin","-e","约会；预约","🗓️"],["der Chef","-s","老板（男）","🤵"],["die Chefin","-nen","老板（女）","👩‍💼"],["der See","-n","湖","🏞️"],
   ["brauchen","","需要","🙋"],["suchen","","寻找","🔍"],["schreiben","","写","✍️"],["Wie viele?","","多少个？","🔢"]
  ],
- dialog:{title:"打电话",people:[["Lin","👩🏻"],["Herr Brenner","👨🏻‍💼"]],lines:[
-  [1,"Brenner IT-Consulting, guten Tag. Hier ist Brenner.","布伦纳 IT 咨询，您好，我是布伦纳。"],
-  [0,"Guten Tag, Herr Brenner. Hier ist Lin Wang.","您好，布伦纳先生。我是王林。"],
-  [1,"Ah, Frau Wang! Haben Sie die Rechnungen?","啊，王女士！账单在您那儿吗？"],
-  [0,"Ja, ich habe die Rechnungen. Ich brauche noch ein Formular.","在，账单在我这儿。我还需要一张表格。"],
-  [1,"Kein Problem. Ich schreibe Ihnen eine E-Mail.","没问题，我给您写封邮件。"],
-  [0,"Danke! Auf Wiederhören!","谢谢！再见！（电话用语）"]]},
+ dialog:{title:"上班第一天，电话响了",people:[["Lin", "👩🏻"], ["Herr Brenner", "👨🏻‍💼"]],lines:[
+  [-1, "", "☎️ 周一早上，Lin 在新公司上班第一天，电话响了。"],
+  [0, "Brenner IT-Consulting, Lin Wang. Guten Tag!", "布伦纳 IT 咨询，我是王林。您好！"],
+  [1, "Guten Tag, Frau Wang. Hier ist Brenner. Haben Sie die Rechnungen?", "您好，王女士。我是布伦纳。账单在您那儿吗？"],
+  [0, "Ja, ich habe die Rechnungen. Aber ich suche den Drucker.", "在我这儿。可是我在找打印机。"],
+  [1, "Den Drucker? Oh … wir haben keinen Drucker. Er ist kaputt! 😬", "打印机？哦……我们没有打印机，它坏了！"],
+  [0, "Oh nein! Und ich brauche einen Laptop und ein Handy.", "糟糕！我还需要一台笔记本电脑和一部手机。"],
+  [1, "Laptops haben wir. Aber Handys … haben wir leider keine.", "笔记本电脑有。可是手机……很遗憾没有。"],
+  [0, "Und Briefmarken? Ich brauche zehn Briefmarken.", "那邮票呢？我需要十张邮票。"],
+  [1, "Briefmarken?! Frau Wang, wir schreiben E-Mails! 😄", "邮票？！王女士，我们都写电子邮件啦！"],
+  [0, "Ach so! Okay. Danke, Herr Brenner. Auf Wiederhören!", "原来如此！好的，谢谢布伦纳先生。再见！（电话用语）"],
+  [1, "Auf Wiederhören!", "再见！"]]},
  phrases:[
   ["Brenner IT, guten Tag. Hier ist …","布伦纳 IT，您好，我是……"],["Hallo, hier ist Marlene.","喂，我是玛蕾娜。"],["Tschüs! / Auf Wiederhören!","拜拜！/ 再见！（电话里）"],["Wo ist denn der Schlüssel?","钥匙到底在哪儿？"],["Ich habe einen Laptop und zwei Handys.","我有一台笔记本电脑和两部手机。"],["Ich brauche keinen Drucker.","我不需要打印机。"],["Wie viele Drucker hast du?","你有几台打印机？"],["Ich suche die Rechnungen.","我在找账单。"],["Sie haben heute drei neue Termine.","您今天有三个新预约。"]],
  grammar:`<div class="ggrid">
@@ -1223,14 +1283,20 @@ const LESSONS = [
   ["kochen","","做饭","🍳"],["singen","","唱歌","🎤"],["lesen","","读","📖"],["Freunde treffen","","见朋友","👫"],["im Internet surfen","","上网","🌐"],["schwimmen","","游泳","🏊"],["fotografieren","","拍照","📸"],["Fußball spielen","","踢足球","⚽"],["malen","","画画","🎨"],["backen","","烘焙","🧁"],["Musik hören","","听音乐","🎧"],["spazieren gehen","","散步","🚶"],["Schach spielen","","下国际象棋","♟️"],["Rad fahren","","骑自行车","🚴"],["Ski fahren","","滑雪","⛷️"],["tanzen","","跳舞","💃"],["Gitarre spielen","","弹吉他","🎸"],["Tennis spielen","","打网球","🎾"],
   ["das Hobby","-s","爱好","⭐"],["die Freizeit","","空闲时间","🏖️"],["gern","","喜欢（做）","❤️"],["toll","","很棒","🤩"],["wirklich","","真的","💯"],["immer","","总是","🔁"],["oft","","经常","🔂"],["manchmal","","有时","🌗"],["nie","","从不","🚫"],["können","","能；会","💪"]
  ],
- dialog:{title:"卡拉 OK 之后",people:[["Jonas","🧑🏼"],["Lin","👩🏻"]],lines:[
-  [0,"Wow, du kannst ja super singen!","哇，你唱得太棒了！"],
-  [1,"Oh, danke! Ich singe sehr gern. Und du?","哦，谢谢！我很喜欢唱歌。你呢？"],
-  [0,"Ich kann gar nicht singen. Aber ich kann gut kochen.","我完全不会唱歌，但我很会做饭。"],
-  [1,"Was machst du noch gern in der Freizeit?","你空闲时还喜欢做什么？"],
-  [0,"Ich fahre oft Rad und ich spiele manchmal Schach.","我经常骑车，有时下棋。"],
-  [1,"Kannst du mir Schach zeigen?","你能教我下棋吗？"],
-  [0,"Ja, gern!","好啊，乐意！"]]},
+ dialog:{title:"KTV 里的意外",people:[["Jonas", "🧑🏼"], ["Lin", "👩🏻"]],lines:[
+  [-1, "", "🎤 周五晚上，KTV 包厢。Lin 刚唱完一首。"],
+  [0, "Wow, Lin! Du kannst ja super singen!", "哇，林！你唱得太棒了！"],
+  [1, "Oh, danke! Ich singe sehr gern. Und du? Singst du auch gern?", "哦，谢谢！我很喜欢唱歌。你呢？你也喜欢唱吗？"],
+  [0, "Ich? Nein! Ich kann gar nicht singen. 🙈", "我？不不！我完全不会唱。"],
+  [1, "Wirklich nicht?", "真的不会？"],
+  [0, "Wirklich nicht. Aber ich kann gut kochen – und tanzen!", "真的不会。不过我很会做饭，还会跳舞！"],
+  [1, "Toll! Was machst du noch gern in der Freizeit?", "厉害！你空闲时间还喜欢做什么？"],
+  [0, "Ich fahre oft Rad und ich spiele manchmal Schach. Und du?", "我经常骑车，有时下棋。你呢？"],
+  [1, "Ich lese gern und ich gehe oft schwimmen.", "我喜欢看书，也经常去游泳。"],
+  [0, "Hm … Kann ich mal das Mikrofon haben?", "嗯……我能用一下麦克风吗？"],
+  [1, "Ja, klar! 🎤", "当然！"],
+  [-1, "", "🎶 Jonas 开唱了……全场安静了三秒。"],
+  [1, "Jonas … du kannst wirklich toll … tanzen! 😂", "约纳斯……你真的很会……跳舞！"]]},
  phrases:[
   ["Du kannst ja super tanzen!","你跳舞跳得太棒了！"],["Sie können aber toll Ski fahren!","您滑雪滑得真好！"],["Vielen Dank! / Oh, danke!","非常感谢！/ 哦，谢谢！"],["Ich kann ein bisschen Schach spielen.","我会一点国际象棋。"],["Ich kann gar nicht singen.","我完全不会唱歌。"],["Was sind deine Hobbys? – Mein Hobby ist Fußball.","你的爱好是什么？——我的爱好是足球。"],["Was machst du in der Freizeit? – Ich lese gern.","你空闲时做什么？——我喜欢看书。"],["Das macht Spaß!","这很有意思！"],["Wie oft gehst du ins Kino? – Manchmal.","你多久去一次电影院？——有时候。"],["Kann ich mal telefonieren? – Ja, klar.","我能打个电话吗？——当然。"],["Nein, das geht leider nicht. / Tut mir leid.","不行，很遗憾。/ 抱歉。"]],
  grammar:`<div class="ggrid">
@@ -1246,7 +1312,7 @@ const LESSONS = [
   {t:"f",q:"Ihr ___ (können) super tanzen.",a:["könnt"]},
   {t:"c",q:"哪一句语序正确？",o:["Ich kann gut schwimmen.","Ich kann schwimmen gut.","Ich schwimmen kann gut."],a:0,ex:"实义动词原形放句末"},
   {t:"f",q:"Fährst du gern Rad? – Ja, ich ___ (fahren) gern Rad.",a:["fahre"]},
-  {t:"f",q:"Sie ___ (lesen) gern Krimis.（她）",a:["liest"]},
+  {t:"c",q:"Wie oft spielst du Tennis? – ___（从不）😅",o:["Nie.","Oft.","Immer."],a:0,ex:"immer 总是 · oft 经常 · manchmal 有时 · nie 从不"},
   {t:"c",q:"Du kannst super singen! – ___",o:["Oh, danke!","Nein, tut mir leid.","Wie bitte?"],a:0},
   {t:"c",q:"Kann ich mal telefonieren? – ___（同意）",o:["Ja, klar.","Nein, das geht leider nicht.","Nicht so gern."],a:0}
  ]},
@@ -1260,13 +1326,18 @@ const LESSONS = [
   ["das Kino","-s","电影院","🎬"],["das Theater","-","剧院","🎭"],["das Museum","Museen","博物馆","🏛️"],["das Café","-s","咖啡馆","☕"],["die Ausstellung","-en","展览","🖼️"],["die Disco","-s","迪厅","🪩"],["das Schwimmbad","¨-er","游泳馆","🏊"],["das Konzert","-e","音乐会","🎵"],["die Kneipe","-n","小酒馆","🍺"],["das Restaurant","-s","餐馆","🍽️"],
   ["leider","","可惜","😔"],["vielleicht","","也许","🤷"],["die Idee","-n","主意","💡"],["Lust haben","","有兴致","😃"]
  ],
- dialog:{title:"约看电影（聊天）",people:[["Manuel","🧑🏽"],["Lin","👩🏻"]],lines:[
-  [0,"Hast du heute Nachmittag Zeit?","你今天下午有空吗？"],
-  [1,"Nein, leider nicht. Heute Nachmittag habe ich Deutschkurs.","可惜没有，今天下午我有德语课。"],
-  [0,"Und heute Abend? Gehen wir ins Kino?","那今天晚上呢？我们去看电影吧？"],
-  [1,"Gute Idee! Wann denn?","好主意！几点？"],
-  [0,"Um halb acht?","七点半？"],
-  [1,"Okay. Dann bis halb acht!","好的，那七点半见！"]]},
+ dialog:{title:"约电影，然后迟到了",people:[["Manuel", "🧑🏽"], ["Lin", "👩🏻"]],lines:[
+  [-1, "", "💬 聊天记录 · 周三下午"],
+  [0, "Hallo Lin! Hast du heute Abend Zeit? 🎬", "嗨林！你今晚有空吗？"],
+  [1, "Heute Abend? Leider nicht. Heute Abend habe ich Deutschkurs. 😩", "今晚？可惜没空，今晚我有德语课。"],
+  [0, "Schade! Und am Freitag? Gehen wir ins Kino?", "真可惜！那周五呢？我们去看电影吧？"],
+  [1, "Am Freitag kann ich. Gute Idee! Wann denn?", "周五我可以。好主意！几点？"],
+  [0, "Der Film beginnt um Viertel vor acht.", "电影七点四十五开始。"],
+  [1, "Okay! Und vielleicht um sieben ins Café?", "好！要不七点先去咖啡馆？"],
+  [0, "Super! Dann bis Freitag – um sieben im Café Mio!", "太好了！那周五见，七点在 Mio 咖啡馆！"],
+  [-1, "", "⏰ 周五 19:20……"],
+  [0, "Lin?! Wo bist du? Es ist zwanzig nach sieben! 😤", "林？！你在哪儿？已经七点二十了！"],
+  [1, "Sorry!! Ich komme! Noch zehn Minuten! 🏃‍♀️", "对不起！！我来了！还要十分钟！"]]},
  phrases:[
   ["Hast du heute Abend Zeit?","你今晚有空吗？"],["Gehen wir ins Kino? – Gute Idee!","我们去看电影吧？——好主意！"],["Vielleicht können wir morgen ins Theater gehen?","也许我们明天可以去剧院？"],["Lust auf Schwimmbad? – Nein, ich habe keine Lust.","想去游泳吗？——不，我不想去。"],["Tut mir leid, ich kann leider nicht.","抱歉，我去不了。"],["Heute Abend habe ich leider keine Zeit.","今晚我可惜没时间。"],["Wann denn? – Um drei. / Am Dienstag.","什么时候？——三点。/ 周二。"],["Wie spät ist es? / Wie viel Uhr ist es?","几点了？"],["Es ist Viertel nach drei.","三点一刻。"],["Es ist halb sechs.","五点半。"],["Am Montagabend spiele ich Fußball.","周一晚上我踢足球。"],["Ich kann leider doch nicht kommen.","很抱歉我还是来不了了。"]],
  grammar:`<div class="ggrid">
@@ -1294,15 +1365,19 @@ const LESSONS = [
   ["das Frühstück","-e","早餐","🍳"],["die Vorspeise","-n","前菜","🥣"],["das Hauptgericht","-e","主菜","🍛"],["das Dessert","-s","甜点","🍮"],
   ["essen","","吃","🍴"],["trinken","","喝","🥤"],["frühstücken","","吃早饭","🌄"],["schmecken","","尝起来","😋"],["der Hunger","","饿","🤤"],["der Durst","","渴","🏜️"],["mögen","","喜欢","❤️"],["möchten","","想要","🙏"]
  ],
- dialog:{title:"在朋友家吃饭",people:[["Anna","👩🏼"],["Lin","👩🏻"]],lines:[
-  [0,"Bitte sehr! Das ist Kartoffelsuppe.","请吧！这是土豆汤。"],
-  [1,"Oh, vielen Dank! Guten Appetit!","哦，太感谢了！祝好胃口！"],
-  [0,"Danke, gleichfalls! Schmeckt's?","谢谢，你也是！好吃吗？"],
-  [1,"Ja, die Suppe schmeckt sehr gut!","嗯，汤非常好喝！"],
-  [0,"Möchtest du noch etwas Suppe?","你还要点汤吗？"],
-  [1,"Nein, danke. Ich bin satt.","不了，谢谢，我饱了。"],
-  [0,"Möchtest du einen Kaffee oder einen Tee?","你要咖啡还是茶？"],
-  [1,"Einen Tee, bitte. Ich mag keinen Kaffee.","请给我茶，我不喜欢咖啡。"]]},
+ dialog:{title:"在朋友家吃饭",people:[["Anna", "👩🏼"], ["Lin", "👩🏻"]],lines:[
+  [-1, "", "🍲 晚上七点，Anna 家，桌上冒着热气。"],
+  [0, "Hallo Lin! Hast du Hunger?", "嗨林！你饿了吗？"],
+  [1, "Ja, sehr! Mmh … was ist das?", "饿死了！嗯……这是什么？"],
+  [0, "Das ist Kartoffelsuppe. Und als Hauptgericht gibt es Fisch.", "这是土豆汤。主菜是鱼。"],
+  [1, "Oh … ich mag keinen Fisch. 😬", "哦……我不喜欢吃鱼。"],
+  [0, "Kein Problem! Möchtest du Nudeln mit Tomaten?", "没问题！你要番茄面吗？"],
+  [1, "Ja, gern! Guten Appetit!", "好呀！祝好胃口！"],
+  [0, "Danke, gleichfalls! … Und? Schmeckt's?", "谢谢，你也是！……怎么样？好吃吗？"],
+  [1, "Mmh, die Suppe schmeckt sehr gut!", "嗯，汤特别好喝！"],
+  [0, "Möchtest du noch etwas Suppe?", "还要点汤吗？"],
+  [1, "Nein, danke. Ich bin satt. Aber … gibt es auch Dessert? 🍰", "不了，谢谢，我饱了。不过……有甜点吗？"],
+  [0, "Haha, natürlich! Schokoladenkuchen!", "哈哈，当然有！巧克力蛋糕！"]]},
  phrases:[
   ["Was isst du gern zum Frühstück?","你早餐喜欢吃什么？"],["Ich esse gern Müsli. Und du?","我喜欢吃麦片。你呢？"],["Ich mag keinen Käse, aber Brötchen esse ich sehr gern.","我不喜欢奶酪，但很喜欢小面包。"],["Wann frühstückst du? – In der Woche um sechs.","你几点吃早饭？——工作日六点。"],["Am Sonntag frühstücke ich oft erst um elf.","周日我经常十一点才吃早饭。"],["Möchten Sie einen Kaffee? – Oh ja, gern.","您要咖啡吗？——好的，谢谢。"],["Möchten Sie noch etwas Suppe? – Nein, danke!","您还要点汤吗？——不了，谢谢！"],["Guten Appetit! – Danke, gleichfalls.","祝好胃口！——谢谢，你也是。"],["Das schmeckt sehr gut.","这非常好吃。"],["Als Vorspeise essen wir Suppe.","前菜我们吃汤。"],["Ich habe Hunger.","我饿了。"]],
  grammar:`<div class="ggrid">
@@ -1330,14 +1405,17 @@ const LESSONS = [
   ["das Gleis","-e","轨道；站台号","🛤️"],["der Bahnsteig","-e","站台","🚏"],["die Haltestelle","-n","车站（公交）","🚏"],["der Koffer","-","行李箱","🧳"],["das Gepäck","","行李","🎒"],["die Durchsage","-n","广播通知","📢"],
   ["einsteigen","","上车","⬆️"],["aussteigen","","下车","⬇️"],["umsteigen","","换乘","🔄"],["ankommen","","到达","🏁"],["abfahren","","出发","🚀"],["anrufen","","打电话给","📞"],["einkaufen","","购物","🛍️"],["fernsehen","","看电视","📺"],["abholen","","接（人）","🙌"],["mitbringen","","带来","🎁"],["nehmen","","拿；乘坐","✋"],["Vorsicht!","","小心！","⚠️"]
  ],
- dialog:{title:"在路上打电话",people:[["Lin","👩🏻"],["Opa Wang","👴🏻"]],lines:[
-  [1,"Hallo Lin! Wo bist du jetzt?","喂，林！你现在在哪儿？"],
-  [0,"Ich bin am Bahnhof. Ich steige jetzt in die U-Bahn ein.","我在火车站，现在上地铁了。"],
-  [1,"Wann kommst du an?","你什么时候到？"],
-  [0,"In vierzig Minuten. Ich steige am Marienplatz um.","四十分钟后。我在玛利亚广场换乘。"],
-  [1,"Soll ich dich abholen?","要我去接你吗？"],
-  [0,"Nein, danke. Ich rufe dich an. Bis bald!","不用，谢谢。我给你打电话。回头见！"],
-  [1,"Gut, dann bis später. Pass auf dich auf!","好，那待会儿见。注意安全！"]]},
+ dialog:{title:"火车站，站台改了！",people:[["Lin", "👩🏻"], ["Jonas", "🧑🏼"], ["Durchsage", "📢"]],lines:[
+  [-1, "", "🚉 法兰克福火车站，人很多。Lin 给 Jonas 打电话。"],
+  [1, "Hallo Lin! Wo bist du jetzt?", "喂，林！你现在在哪儿？"],
+  [0, "Ich bin am Bahnhof. Mein Zug fährt um zwei Uhr ab – auf Gleis 7.", "我在火车站。我的火车两点开，在 7 站台。"],
+  [1, "Und wann kommst du in Köln an?", "那你几点到科隆？"],
+  [0, "Um Viertel nach drei.", "三点一刻。"],
+  [1, "Gut! Ich hole dich am Bahnhof ab.", "好！我去火车站接你。"],
+  [0, "Super, danke! Bringst du etwas zum Essen mit? Ich habe Hunger! 😋", "太好了，谢谢！你能带点吃的吗？我饿了！"],
+  [2, "Achtung an Gleis 7: Der ICE nach Köln fährt heute von Gleis 9 ab. Bitte Vorsicht!", "7 站台请注意：开往科隆的 ICE 今天改从 9 站台发车。请注意安全！"],
+  [0, "Oh nein! Gleis 9! Ich rufe dich gleich an! 🏃‍♀️", "糟了！9 站台！我待会儿给你打电话！"],
+  [1, "Okay! Bis später – pass auf dich auf!", "好！待会儿见，注意安全！"]]},
  phrases:[
   ["Ich steige jetzt in die U-Bahn ein.","我现在上地铁了。"],["Wann kommst du in Hamburg an?","你什么时候到汉堡？"],["Ich rufe dich morgen an.","我明天给你打电话。"],["Wo fährt der Zug nach München ab? – Auf Gleis 10.","去慕尼黑的火车从哪儿开？——10 号站台。"],["Wo steigen wir aus? – Am Bahnhof.","我们在哪儿下车？——在火车站。"],["Holst du mich am Bahnhof ab? – Ja, klar.","你来火车站接我吗？——当然。"],["Nimmst du ein Taxi? – Nein, ich nehme die S-Bahn.","你打车吗？——不，我坐城铁。"],["Nächster Halt: Hauptbahnhof.","下一站：中央火车站。"],["Bitte Vorsicht an Gleis 2!","2 号站台请注意！"],["Also dann, bis morgen! / Mach's gut!","那就明天见！/ 保重！"]],
  grammar:`<div class="ggrid">
@@ -1351,7 +1429,7 @@ const LESSONS = [
   {t:"c",q:"ankommen：“你什么时候到？”",o:["Wann kommst du an?","Wann ankommst du?","Wann kommst an du?"],a:0},
   {t:"f",q:"Ich steige jetzt in die U-Bahn ___.",a:["ein"]},
   {t:"f",q:"Wir steigen am Bahnhof ___.（下车）",a:["aus"]},
-  {t:"f",q:"Du ___ (nehmen) ein Taxi.",a:["nimmst"]},
+  {t:"c",q:"fernsehen：“晚上我看电视。”",o:["Am Abend sehe ich fern.","Am Abend fernsehe ich.","Am Abend ich sehe fern."],a:0,ex:"可分动词：变位部分在第 2 位，前缀 fern 放句末"},
   {t:"c",q:"Wo fährt der Zug nach München ab? – ___",o:["Auf Gleis 10.","Um 10 Uhr.","Mit dem Bus."],a:0},
   {t:"f",q:"Holst du mich am Bahnhof ___?",a:["ab"]},
   {t:"c",q:"车站广播里的“请小心”：",o:["Bitte Vorsicht!","Gute Reise!","Mach's gut!"],a:0}
@@ -1364,13 +1442,18 @@ const LESSONS = [
   ["gestern","","昨天","⏪"],["letzte Woche","","上周","📆"],["letzten Montag","","上周一","🗓️"],["der Terminkalender","-","日程本","📒"],
   ["gemacht","","machen → 做了","✅"],["gearbeitet","","arbeiten → 工作了","✅"],["geschrieben","","schreiben → 写了","✅"],["gegessen","","essen → 吃了","✅"],["getrunken","","trinken → 喝了","✅"],["eingekauft","","einkaufen → 买了东西","✅"],["angerufen","","anrufen → 打了电话","✅"],["telefoniert","","telefonieren → 打了电话","✅"],["aufgeräumt","","aufräumen → 收拾了","✅"]
  ],
- dialog:{title:"晚上的电话",people:[["Jonas","🧑🏼"],["Lin","👩🏻"]],lines:[
-  [0,"Hallo Lin! Was hast du heute gemacht?","喂，林！你今天做了什么？"],
-  [1,"Von neun bis eins habe ich Deutsch gelernt.","九点到一点我学了德语。"],
-  [1,"Dann habe ich mit Mia gegessen.","然后我和米娅一起吃了饭。"],
-  [0,"Und am Nachmittag?","那下午呢？"],
-  [1,"Ich habe eingekauft und die Wohnung aufgeräumt. Und du?","我买了东西，收拾了房子。你呢？"],
-  [0,"Ich habe viel gearbeitet und ab sechs ferngesehen.","我工作了很多，六点以后看了电视。"]]},
+ dialog:{title:"你今天干嘛了？",people:[["Jonas", "🧑🏼"], ["Lin", "👩🏻"]],lines:[
+  [-1, "", "📞 晚上十点，Jonas 打来电话。"],
+  [0, "Hallo Lin! Was hast du heute gemacht?", "喂，林！你今天做了什么？"],
+  [1, "Puh, viel! Von neun bis eins habe ich Deutsch gelernt.", "呼，好多事！九点到一点我学了德语。"],
+  [0, "Vier Stunden?! Und dann?", "四个小时？！然后呢？"],
+  [1, "Dann habe ich mit Mia gegessen und eingekauft.", "然后我和米娅吃了饭，又去买了东西。"],
+  [0, "Und am Nachmittag?", "那下午呢？"],
+  [1, "Ich habe die Wohnung aufgeräumt und Hausaufgaben gemacht. Und du?", "我收拾了房子，做了作业。你呢？"],
+  [0, "Ich … habe lange geschlafen. Ab zwölf habe ich gefrühstückt. Und ab drei habe ich ferngesehen. 😅", "我……睡了个懒觉。十二点开始吃早饭，三点以后看电视。"],
+  [1, "Jonas! Hast du auch gearbeitet?", "约纳斯！你就没干点活？"],
+  [0, "Ja! Ich habe eine E-Mail geschrieben. Eine! 💪", "有啊！我写了一封邮件。整整一封！"],
+  [1, "Haha, super, Jonas! 😂", "哈哈，真棒啊，约纳斯！"]]},
  phrases:[
   ["Was hast du gestern gemacht?","你昨天做了什么？"],["Von neun bis eins habe ich gearbeitet.","我九点到一点在工作。"],["Ab 16 Uhr habe ich Cello geübt.","我从 16 点开始练了大提琴。"],["Ich habe eine E-Mail geschrieben.","我写了一封邮件。"],["Hast du Frau Weber angerufen?","你给韦伯女士打电话了吗？"],["Hast du schon eingekauft?","你已经买过东西了吗？"],["Ich habe den ganzen Tag telefoniert.","我打了一整天电话。"],["Letzten Freitag habe ich Freunde eingeladen.","上周五我请了朋友来。"],["Wir haben viel gelacht.","我们笑了很多。"],["Was hast du sonst noch gemacht?","你还做了什么？"]],
  grammar:`<div class="ggrid">
@@ -1400,14 +1483,18 @@ const LESSONS = [
   ["das Fest","-e","节日；庆祝","🎉"],["der Geburtstag","-e","生日","🎂"],["die Hochzeit","-en","婚礼","💒"],["Silvester","","跨年夜","🎆"],["der Karneval","","狂欢节","🤡"],["das Oktoberfest","","啤酒节","🍺"],["der Besucher","-","参观者","👥"],
   ["feiern","","庆祝","🥳"],["passieren","","发生","❗"],["dauern","","持续","⏳"],["gegangen","","gehen → 走了","🚶"],["geflogen","","fliegen → 飞了","✈️"],["gefahren","","fahren → 坐车去了","🚗"],["gekommen","","kommen → 来了","🏁"],["gewesen","","sein → 在过","📍"]
  ],
- dialog:{title:"假期聊天",people:[["Mia","👩🏽"],["Lin","👩🏻"]],lines:[
-  [0,"Was hast du im Oktober gemacht?","你十月做了什么？"],
-  [1,"Ich bin nach München gefahren. Ich war auf dem Oktoberfest!","我去了慕尼黑，去了啤酒节！"],
-  [0,"Toll! Wie war es?","太棒了！怎么样？"],
-  [1,"Super. Wir haben viel getanzt und viele nette Leute getroffen.","很棒。我们跳了很多舞，认识了很多好人。"],
-  [0,"Ich bin im Sommer in die Schweiz geflogen.","我夏天飞去了瑞士。"],
-  [1,"Und Silvester? Feierst du in Berlin?","那跨年呢？你在柏林过吗？"],
-  [0,"Ja, am Brandenburger Tor!","对，在勃兰登堡门！"]]},
+ dialog:{title:"假期去哪儿了？",people:[["Mia", "👩🏽"], ["Lin", "👩🏻"]],lines:[
+  [-1, "", "🍂 十一月，Lin 和 Mia 在咖啡馆。"],
+  [0, "Lin, was hast du im Oktober gemacht?", "林，你十月做什么了？"],
+  [1, "Ich bin nach München gefahren – zum Oktoberfest! 🥨", "我去了慕尼黑，去了啤酒节！"],
+  [0, "Echt? Hast du getanzt?", "真的？你跳舞了吗？"],
+  [1, "Ja! Wir haben viel getanzt, Musik gehört und viele nette Leute getroffen.", "跳了！我们跳了很多舞、听了音乐，还认识了很多好人。"],
+  [0, "Toll! Und was hast du getrunken? Bier?", "太棒了！那你喝了什么？啤酒？"],
+  [1, "Nein, nur Wasser! 😄 Und du? Was hast du im Sommer gemacht?", "没有，只喝了水！你呢？夏天你做了什么？"],
+  [0, "Ich bin in die Schweiz geflogen. Ich bin viel Rad gefahren.", "我飞去了瑞士，骑了很多车。"],
+  [1, "Super! Und Silvester? Feierst du in Berlin?", "真好！那跨年呢？你在柏林过吗？"],
+  [0, "Ja! Kommst du auch? 🎆", "对！你也来吗？"],
+  [1, "Gute Idee! Ich komme!", "好主意！我来！"]]},
  phrases:[
   ["Ich habe letzte Woche Geburtstag gefeiert.","我上周过了生日。"],["Henry ist vor drei Monaten nach Hamburg gekommen.","亨利三个月前来到汉堡。"],["Letztes Jahr bin ich nach München geflogen.","去年我飞去了慕尼黑。"],["Wir sind in die Schweiz gefahren.","我们开车去了瑞士。"],["Warst du schon mal in Deutschland?","你去过德国吗？"],["Im Sommer fahren wir gern Rad.","夏天我们喜欢骑车。"],["Das Oktoberfest gibt es seit 1810.","啤酒节从 1810 年就有了。"],["Es ist im September und Oktober.","它在九月和十月。"],["Es dauert etwa zwei Wochen.","它持续大约两周。"],["Wir haben Musik gehört und getanzt.","我们听了音乐、跳了舞。"]],
  grammar:`<div class="ggrid">
@@ -1625,6 +1712,7 @@ function viewPlan(){setNav("plan");
   $("#quickArt").onclick=()=>{prac.mode="artikel"};
 }
 
+const dlgSay=de=>de.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,"").replace(/\s+/g," ").trim();
 function viewLesson(n){setNav("lesson");const L=LESSONS[n-1];if(!L)return viewPlan();const c=lessonColor(n);
   const ppl=L.dialog.people;
   app.innerHTML=`
@@ -1639,8 +1727,8 @@ function viewLesson(n){setNav("lesson");const L=LESSONS[n-1];if(!L)return viewPl
   <section class="section" id="sec-words"><div class="section-head"><div><h2>① 词汇 Bildlexikon</h2><p>点卡片听发音，★ 收藏生词。</p></div><div class="row">${legend}<button class="chip" data-hide="zh">🙈 遮中文</button><button class="chip" data-hide="de">🙈 遮德语</button><button class="btn small" data-playall="#wgrid">▶ 全部播放</button></div></div>
   <div class="grid-w" id="wgrid">${L.words.map(w=>wordCard({de:w[0],pl:w[1],zh:w[2],e:w[3]})).join("")}</div>${lessonScene(n)}</section>
 
-  <section class="section" id="sec-dialog"><div class="section-head"><div><h2>② 对话：${esc(L.dialog.title)}</h2><p>先听一遍，再选一个角色：你的台词会被遮住，播放到你时先自己说，再看答案。</p></div><div class="row"><div class="chips" id="roles"><button class="chip on" data-r="-1">看全部</button><button class="chip" data-r="0">🎭 我演 ${esc(ppl[0][0])}</button><button class="chip" data-r="1">🎭 我演 ${esc(ppl[1][0])}</button></div><button class="btn small" data-playall="#chat">▶ 全部播放</button></div></div>
-  <div class="chat" id="chat">${L.dialog.lines.map(([p,de,zh],i)=>`<div class="bub ${p?"r":""}" data-p="${p}" data-say="${esc(de)}" style="animation-delay:${(i*.08).toFixed(2)}s"><span class="av">${ppl[p][1]}</span><div class="tx"><div class="who">${esc(ppl[p][0])}</div><div class="de-line">${esc(de)}</div><div class="zh">${esc(zh)}</div></div></div>`).join("")}</div></section>
+  <section class="section" id="sec-dialog"><div class="section-head"><div><h2>② 对话：${esc(L.dialog.title)}</h2><p>先听一遍，再选一个角色：你的台词会被遮住，播放到你时先自己说，再看答案。</p></div><div class="row"><div class="chips" id="roles"><button class="chip on" data-r="-1">看全部</button>${ppl.map((p,k)=>L.dialog.lines.some(l=>l[0]===k)?`<button class="chip" data-r="${k}">🎭 我演 ${esc(p[0])}</button>`:"").join("")}</div><button class="chip" id="chatZh">🙈 遮中文</button><button class="btn small" data-playall="#chat">▶ 全部播放</button></div></div>
+  <div class="chat" id="chat">${L.dialog.lines.map(([p,de,zh],i)=>p<0?`<div class="narr" style="animation-delay:${(i*.08).toFixed(2)}s">${esc(zh)}</div>`:`<div class="bub ${p===1?"r":""} who${p}" data-p="${p}" data-say="${esc(dlgSay(de))}" style="animation-delay:${(i*.08).toFixed(2)}s"><span class="av">${ppl[p][1]}</span><div class="tx"><div class="who">${esc(ppl[p][0])}</div><div class="de-line">${esc(de)}</div><div class="zh">${esc(zh)}</div></div></div>`).join("")}</div></section>
 
   <section class="section" id="sec-phr"><div class="section-head"><div><h2>③ 常用句 Kommunikation</h2><p>这些句子可以直接拿来用。</p></div><button class="btn small" data-playall="#phr">▶ 全部播放</button></div>
   <div class="phrases" id="phr">${L.phrases.map(p=>`<div class="ph" data-say="${esc(sayText(p[0]).replace(/ – /g,". "))}"><div class="de">${esc(p[0])}</div><div class="zh">${esc(p[1])}</div></div>`).join("")}</div></section>
@@ -1653,18 +1741,18 @@ function viewLesson(n){setNav("lesson");const L=LESSONS[n-1];if(!L)return viewPl
   ${rwsHtml(n)}
   <section class="section" id="sec-quiz"><div class="section-head"><div><h2>⑦ 本课小测 Test</h2><p>参照练习册每课的 Test 部分。做完点“批改”。</p></div></div>
   <div class="quiz" id="quiz"></div><div class="row" style="margin-top:12px"><button class="btn" id="grade">批改</button><button class="btn ghost" id="requiz">重做</button><span id="qres" class="muted"></span></div>
-  <div class="row" style="margin-top:18px"><span class="muted">更多练习：</span>${[["artikel","💃 der/das/die 冲刺"],["flash","🃏 闪卡"],["match","🎮 连连看"],["pics","🖼️ 听音选图"],["build","🧩 拼句子"],["dict","✍️ 听写"],["memo","🧠 翻牌记忆"],["sort","🗃️ 词性分拣"],["rain","🌧️ 单词雨"],["ballon","🎈 拼词气球"]].map(m=>`<button class="btn small ghost" data-go="${m[0]}">${m[1]}</button>`).join("")}${SCN.map((s,k)=>s.L===n?`<button class="btn small ghost" data-go="bild" data-scene="${k}">🔎 看图找词</button>`:"").join("")}</div></section>
+  </section>
 
   <div class="lnav">${n>1?`<a class="btn ghost" style="text-decoration:none" href="#lesson-${n-1}">← Lektion ${n-1}</a>`:"<span></span>"}
   <button class="btn" id="markDone" style="background:${done.has(n)?"var(--ok)":"var(--accent)"}">${done.has(n)?"✓ 已学完（点击取消）":"标记为已学完"}</button>
   ${n%3===0?`<a class="btn ghost" style="text-decoration:none" href="#modul-${n/3}">🏁 Modul ${n/3} 复习 →</a>`:`<a class="btn ghost" style="text-decoration:none" href="#lesson-${n+1}">Lektion ${n+1} →</a>`}</div>`;
   renderQuiz($("#quiz"),L.quiz);bindRws(n);
   $("#grade").onclick=()=>gradeQuiz($("#quiz"),L.quiz,$("#qres"),n);
+  $("#chatZh").onclick=e=>{const b=e.currentTarget;b.classList.toggle("on");$("#chat").classList.toggle("hide-zh",b.classList.contains("on"))};
   $$("#roles .chip").forEach(b=>b.onclick=()=>{const r=+b.dataset.r;$$("#roles .chip").forEach(x=>x.classList.toggle("on",x===b));$$("#chat .bub").forEach(el=>{el.classList.toggle("mine",r>=0&&+el.dataset.p===r);el.classList.remove("peek","turn")});if(r>=0)toast("点“全部播放”：轮到你时先自己说出来，再看答案")});
   $$("[data-hide]").forEach(b=>b.onclick=()=>{b.classList.toggle("on");$("#wgrid").classList.toggle("hide-"+b.dataset.hide,b.classList.contains("on"));$$("#wgrid .peek").forEach(x=>x.classList.remove("peek"))});
   $("#requiz").onclick=()=>{renderQuiz($("#quiz"),L.quiz);$("#qres").textContent=""};
   $("#markDone").onclick=()=>{done.has(n)?done.delete(n):done.add(n);store.set("mz_done",[...done]);viewLesson(n);checkBadges();if(done.has(n))confetti();if(done.has(n))toast("Lektion "+n+" 已标记为学完 🎉")};
-  $$("[data-go]").forEach(b=>b.onclick=()=>{prac.lessons=[n];prac.mode=b.dataset.go;location.hash="practice"});
   $$(".w").forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();speak(el.dataset.say)}}));
 }
 
@@ -1688,7 +1776,14 @@ function viewSounds(){setNav("sounds");
   app.innerHTML=`<section><div class="section-head"><div><div class="eyebrow">Aussprache</div><h2>发音</h2><p>先学字母，再按发音规则练习。下划线标出的是要注意的字母。</p></div></div>
   <h3 style="margin-bottom:10px">字母表 Das Alphabet</h3>
   <div class="abc" id="abc">${ALPHABET.map(a=>`<button data-say="${esc(a[0]==="ß"?"Eszett":a[0]==="Y"?"Ypsilon":a[0])}"><b>${a[0]}${a[0].length===1&&a[0]!=="ß"?" "+a[0].toLowerCase():""}</b><small>${esc(a[1])}</small></button>`).join("")}</div>
-  <div class="row" style="margin-top:10px"><button class="btn small" data-playall="#abc">▶ 全部播放</button><button class="btn small ghost" data-jump="#laut">📋 字母组合速查表</button><button class="btn small ghost" data-gol="laut">🔤 拼读练习</button><button class="btn small ghost" data-gol="hoeren">👂 听音辨词</button><span class="muted">练习：用字母拼读你的名字，比如 <span class="s">L – I – N</span></span></div></section>
+  <div class="row" style="margin-top:10px"><button class="btn small" data-playall="#abc">▶ 全部播放</button><button class="btn small ghost" data-jump="#laut">📋 字母组合速查表</button><button class="btn small ghost" data-gol="laut">🔤 拼读练习</button><button class="btn small ghost" data-gol="hoeren">👂 听音辨词</button><span class="muted">练习：用字母拼读你的名字，比如 <span class="s">L – I – N</span></span></div>
+  <div class="ncard abc-real"><div class="vhead"><h3>🎧 真人发音（iPhone 推荐用这个）</h3></div>
+  <p class="muted" style="margin:0 0 10px">iPhone 的系统朗读读单个字母常常不准（比如把 C、J、V、Y 读成英语）。下面两个大学德语课网站是母语者录音，手机 Safari 能直接播放。</p>
+  <div class="reallinks">
+  <a href="https://coerll.utexas.edu/dib/pho.php?k=1" target="_blank" rel="noopener"><b>Deutsch im Blick · 德州大学</b><span>每个字母一段 MP3，带 2 个例词，还有整张字母表连读 →</span></a>
+  <a href="https://joycep.myweb.port.ac.uk/abinitio/alphabet/index.html" target="_blank" rel="noopener"><b>University of Portsmouth · 朴茨茅斯大学</b><span>点字母右边的喇叭听母语者读 →</span></a>
+  </div>
+  <div class="tip">⚠️ 最容易读错的：<span class="s">C</span> = tse · <span class="s">J</span> = jot · <span class="s">V</span> = fau · <span class="s">W</span> = we · <span class="s">Y</span> = Ypsilon · <span class="s">Z</span> = tset · <span class="s">ß</span> = Eszett</div></div></section>
   <section class="section"><div class="section-head"><div><h2>发音规则</h2><p>点单词听读，跟着念三遍。</p></div></div>
   <div class="ggrid">${SOUNDS.map(g=>`<div class="sgroup"><h3>${esc(g.t)} <span class="ipa">${esc(g.ipa)}</span></h3><p>${esc(g.d)}</p><div class="swords">${g.w.map(w=>`<button class="sw" data-say="${esc(strip(w[0]))}"><b>${w[0]}</b><small>${esc(w[1])}</small></button>`).join("")}</div></div>`).join("")}</div></section>
   <section class="section" id="laut"><div class="section-head"><div><h2>字母组合 → 读音 速查表</h2><p>看到这些组合就这样读。点例词听发音。</p></div><div class="row"><button class="btn small" data-gol="laut">🔤 拼读规则练习</button><button class="btn small ghost" data-gol="hoeren">👂 听音辨词</button></div></div>${lautTable()}</section>
@@ -2090,46 +2185,46 @@ const EXTRA={
   q:[{t:"c",q:"Was ist Julia Hoffmann von Beruf?",o:["Lehrerin","Ärztin","Sekretärin"],a:1},{t:"f",q:"Tom Kraus arbeitet in ___.",a:["Stuttgart"]},{t:"c",q:"Wie alt ist Sara?",o:["24","26","36"],a:1},{t:"c",q:"Sara ist …",o:["verheiratet","nicht verheiratet","geschieden"],a:1},{t:"f",q:"Sara arbeitet ___ Grafikerin.",a:["als"],ex:"als + 职业，不加冠词"}]},
  write:{t:"写一张个人档案 Steckbrief",task:"写 5–6 句：名字、年龄、住在哪里、职业、婚姻状况、孩子。",tpl:["Ich heiße …","Ich bin … Jahre alt.","Ich wohne in …","Ich bin … von Beruf. / Ich arbeite als … bei …","Ich bin (nicht) verheiratet / Single.","Ich habe … Kinder / keine Kinder."],model:"Ich heiße Lin und bin 28 Jahre alt. Ich wohne in Hamburg. Ich bin Ingenieurin von Beruf und arbeite bei Airbus. Ich bin verheiratet. Ich habe ein Kind, es heißt Mia."},
  talk:{t:"问一问对方的情况",cards:[["问对方的职业（正式）","Was sind Sie von Beruf?"],["问朋友做什么工作","Was machst du beruflich?"],["说你在 Siemens 工作","Ich arbeite bei Siemens."],["问对方住在哪里","Wo wohnst du? / Wo wohnen Sie?"],["问对方几岁","Wie alt bist du?"],["说你 31 岁","Ich bin einunddreißig Jahre alt."],["说你没有孩子","Ich habe keine Kinder."],["接龙：2 – 4 – 6 – … 下一个是？","acht"]]}},
-3:{read:{t:"Lin 的家庭照片",src:"Lesen · Familie",lines:[["Das ist meine Familie.","这是我的家人。"],["Mein Vater heißt Hao. Er ist 58 und arbeitet als Lehrer.","我爸爸叫 Hao，58 岁，是老师。"],["Meine Mutter heißt Yan. Sie spricht ein bisschen Englisch.","我妈妈叫 Yan，会说一点英语。"],["Ich habe einen Bruder. Er studiert in Berlin und spricht sehr gut Deutsch.","我有一个哥哥，他在柏林上大学，德语说得很好。"],["Meine Oma lebt auch bei uns. Sie ist schon 82.","我奶奶也和我们住在一起，她已经 82 岁了。"],["Und das bin ich. Ich lerne Deutsch und Spanisch.","这个是我。我在学德语和西班牙语。"]],
+3:{read:{t:"Lin 的家庭照片",src:"Lesen · Familie",lines:[["Das ist meine Familie.","这是我的家人。"],["Mein Vater heißt Hao. Er ist 58 und arbeitet als Lehrer.","我爸爸叫 Hao，58 岁，是老师。"],["Meine Mutter heißt Yan. Sie spricht ein bisschen Englisch.","我妈妈叫 Yan，会说一点英语。"],["Mein Bruder heißt Bo. Er studiert in Berlin und spricht sehr gut Deutsch.","我哥哥叫 Bo，他在柏林上大学，德语说得很好。"],["Meine Oma lebt auch in Shanghai. Sie ist schon 82.","我奶奶也住在上海，她已经 82 岁了。"],["Und das bin ich. Ich lerne Deutsch und Spanisch.","这个是我。我在学德语和西班牙语。"]],
   q:[{t:"c",q:"Was ist der Vater von Beruf?",o:["Arzt","Lehrer","Ingenieur"],a:1},{t:"c",q:"Ist Lins Bruder in China?",o:["Ja, in China.","Nein, er studiert in Berlin.","Nein, er wohnt in Wien."],a:1},{t:"f",q:"Die Oma ist ___ Jahre alt. (数字写德语或阿拉伯数字都行)",a:["82","zweiundachtzig"]},{t:"c",q:"Spricht die Mutter Englisch?",o:["Ja, ein bisschen.","Nein, gar nicht.","Ja, perfekt."],a:0}]},
  write:{t:"介绍你的家人",task:"选 2–3 个家人，写他们叫什么、多大、住哪里、会说什么语言。",tpl:["Das ist mein / meine …","Er / Sie heißt …","Er / Sie ist … Jahre alt.","Er / Sie wohnt in …","Er / Sie spricht …","Ich habe … Geschwister."],model:"Das ist meine Schwester. Sie heißt Fang und ist 25 Jahre alt. Sie wohnt in Peking und spricht Chinesisch und Englisch. Das ist mein Opa. Er ist 80 und spricht nur Chinesisch."},
- talk:{t:"ja – nein – doch",cards:[["Ist das deine Mutter?（是）","Ja, das ist meine Mutter."],["Ist das dein Bruder?（不是，是我爸爸）","Nein, das ist mein Vater."],["Ist das nicht deine Schwester?（是的）","Doch, das ist meine Schwester."],["Sprichst du nicht Englisch?（会说）","Doch, ich spreche Englisch."],["Hast du Geschwister?（一个妹妹）","Ja, ich habe eine Schwester."],["Ist dein Bruder verheiratet?（没有）","Nein, er ist nicht verheiratet."],["问对方会说哪些语言","Welche Sprachen sprichst du?"]]}},
+ talk:{t:"ja – nein – doch",cards:[["Ist das deine Mutter?（是）","Ja, das ist meine Mutter."],["Ist das dein Bruder?（不是，是我爸爸）","Nein, das ist mein Vater."],["Ist das nicht deine Schwester?（是的）","Doch, das ist meine Schwester."],["Sprichst du nicht Englisch?（会说）","Doch, ich spreche Englisch."],["Hast du Geschwister?（有，一个妹妹）","Ja, eine Schwester."],["Ist dein Bruder verheiratet?（没有）","Nein, er ist nicht verheiratet."],["问对方会说哪些语言","Welche Sprachen sprichst du?"]]}},
 4:{read:{t:"家具店的周末特价",src:"Lesen · Möbelhaus",lines:[["Möbel Klein – Super-Angebote am Wochenende!","Klein 家具店 · 周末超值特价！"],["Der Tisch aus Holz kostet nur 149 Euro.","木桌只要 149 欧元。"],["Das Sofa ist groß und sehr bequem – 699 Euro.","沙发又大又舒服，699 欧元。"],["Die Lampe kommt aus Italien. Sie kostet 89,90 Euro.","台灯来自意大利，89.90 欧元。"],["Der Schrank ist leider nicht im Angebot: 1.250 Euro.","衣柜可惜不打折：1250 欧元。"],["Vier Stühle zusammen kosten 199 Euro.","四把椅子一起 199 欧元。"]],
-  q:[{t:"f",q:"Wie viel kostet der Tisch? ___ Euro",a:["149","hundertneunundvierzig"]},{t:"c",q:"Woher kommt die Lampe?",o:["aus Italien","aus Spanien","aus Polen"],a:0},{t:"c",q:"Was ist am teuersten?",o:["das Sofa","der Schrank","die Stühle"],a:1},{t:"c",q:"Das Sofa ist …",o:["klein und billig","groß und bequem","alt und hässlich"],a:1},{t:"f",q:"Der Tisch ist sehr günstig. → ___ ist sehr günstig. (er/es/sie)",a:["Er"]}]},
- write:{t:"评价酒店房间",task:"想象你在看一间酒店房间，写 4–5 句你觉得家具怎么样。",tpl:["Das Zimmer ist …","Der Tisch / Das Bett / Die Lampe ist …","Ich finde den Schrank …","Das Sofa ist zu …","Das finde ich (nicht) schön."],model:"Das Zimmer ist klein, aber schön. Das Bett ist neu und modern. Die Lampe finde ich hässlich. Der Schrank ist zu klein. Aber der Tisch ist sehr praktisch."},
+  q:[{t:"f",q:"Wie viel kostet der Tisch? ___ Euro",a:["149","hundertneunundvierzig"]},{t:"c",q:"Woher kommt die Lampe?",o:["aus Italien","aus Spanien","aus Polen"],a:0},{t:"c",q:"Was kostet 1.250 Euro?",o:["das Sofa","der Schrank","die Stühle"],a:1},{t:"c",q:"Das Sofa ist …",o:["klein und billig","groß und bequem","alt und hässlich"],a:1},{t:"f",q:"Der Tisch ist sehr günstig. → ___ ist sehr günstig. (er/es/sie)",a:["Er"]}]},
+ write:{t:"评价酒店房间",task:"想象你在看一间酒店房间，写 4–5 句你觉得家具怎么样。",tpl:["Das Zimmer ist …","Der Tisch / Das Bett / Die Lampe ist …","Ich finde die Lampe …","Das Sofa ist zu …","Das finde ich (nicht) schön."],model:"Das Zimmer ist klein, aber schön. Das Bett ist neu und modern. Die Lampe finde ich hässlich. Der Schrank ist zu klein. Aber der Tisch ist sehr praktisch."},
  talk:{t:"问价格、说价格",cards:[["问桌子多少钱","Wie viel kostet der Tisch?"],["说：它 79.90 欧元（der Schrank）","Er kostet neunundsiebzig Euro neunzig."],["说：那可真贵！","Das ist aber teuer!"],["问朋友觉得沙发怎么样","Wie findest du das Sofa?"],["说：我觉得它很漂亮（das Bett）","Ich finde es sehr schön."],["店员问要不要帮忙","Brauchen Sie Hilfe?"],["读出 1.499 €","tausendvierhundertneunundneunzig Euro"]]}},
 5:{read:{t:"网店商品介绍",src:"Lesen · Produktinformationen",lines:[["Super-Tasche ROT – neu!","超级红色包——新款！"],["Material: Leder. Farbe: rot. Form: eckig.","材料：皮革。颜色：红色。形状：方形。"],["Die Tasche ist groß und praktisch, aber sehr leicht.","这个包很大很实用，但非常轻。"],["Startpreis: nur 1 Euro!","起拍价：只要 1 欧元！"],["Uhr KLASSIK: rund, aus Metall, schwarz. Wie neu.","经典手表：圆形，金属，黑色。几乎全新。"],["Die Uhr hat leider keine Batterie.","可惜这块表没有电池。"]],
   q:[{t:"c",q:"Die Tasche ist aus …",o:["Holz","Leder","Glas"],a:1},{t:"c",q:"Welche Form hat die Uhr?",o:["eckig","rund","lang"],a:1},{t:"f",q:"Die Uhr hat ___ Batterie. (否定冠词)",a:["keine"]},{t:"c",q:"Die Tasche ist …",o:["schwer","leicht","klein"],a:1}]},
  write:{t:"填写订购单 Formular",task:"像网购那样填表：姓、名、街道、邮编和城市、商品、颜色。",tpl:["Familienname: …","Vorname: …","Straße, Hausnummer: …","PLZ, Wohnort: …","Artikel: …","Farbe: …"],model:"Familienname: Wang\nVorname: Lin\nStraße, Hausnummer: Gartenstraße 12\nPLZ, Wohnort: 10115 Berlin\nArtikel: 1 Tasche\nFarbe: blau"},
  talk:{t:"问“这个用德语怎么说”",cards:[["问这个用德语怎么叫","Wie heißt das auf Deutsch?"],["问这个怎么写","Wie schreibt man das?"],["请对方再说一遍","Noch einmal, bitte."],["说：这不是圆珠笔，是铅笔","Das ist kein Kuli, das ist ein Bleistift."],["描述：表是圆的、黑色的","Die Uhr ist rund und schwarz."],["描述：瓶子是玻璃的","Die Flasche ist aus Glas."],["别人谢你，你回答","Bitte. / Gern. / Kein Problem."]]}},
-6:{read:{t:"一封邮件和一条短信",src:"Lesen · E-Mail und SMS",lines:[["Liebe Marlene, wo ist denn der Drucker? Ich brauche ihn heute.","亲爱的 Marlene，打印机在哪儿？我今天要用。"],["Ich habe zwei Rechnungen, aber keine Briefmarken.","我有两张账单，但没有邮票。"],["Hast du einen Kalender für 2027? Viele Grüße, Jonas","你有 2027 年的日历吗？问好，Jonas"],["SMS: Hi Jonas, der Drucker ist im Büro von Herrn Lang.","短信：嗨 Jonas，打印机在 Lang 先生的办公室。"],["Briefmarken habe ich auch nicht. Aber ich habe einen Kalender für dich! M.","邮票我也没有。不过我有一本日历给你！M."]],
-  q:[{t:"c",q:"Was braucht Jonas heute?",o:["den Drucker","einen Laptop","das Handy"],a:0},{t:"c",q:"Hat Jonas Briefmarken?",o:["Ja, viele.","Nein, keine.","Ja, zwei."],a:1},{t:"f",q:"Der Drucker ist im Büro von Herrn ___.",a:["Lang"]},{t:"f",q:"Marlene hat ___ Kalender für Jonas. (不定冠词第四格)",a:["einen"],ex:"der Kalender → einen Kalender"}]},
- write:{t:"回一条短信",task:"同事问你有没有东西。用第四格回答：有什么、没有什么、需要什么。",tpl:["Hallo …,","ich habe einen / ein / eine …","Ich habe keinen / kein / keine …","Ich brauche …","Bis morgen! / Viele Grüße"],model:"Hallo Jonas, ich habe einen Laptop und zwei Handys, aber keinen Drucker. Ich brauche noch Papier. Hast du eine Maus für mich? Viele Grüße, Lin"},
- talk:{t:"打电话",cards:[["接公司电话：Brenner IT，你好，我是…","Brenner IT, guten Tag. Hier ist …"],["打给朋友：喂，我是 Lin","Hallo, hier ist Lin."],["问：您能慢一点说吗？","Können Sie bitte langsam sprechen?"],["正式电话的告别","Auf Wiederhören!"],["说：我需要一台新电脑","Ich brauche einen neuen Computer."],["问：你有几台打印机？","Wie viele Drucker hast du?"],["说：我没有办公室","Ich habe kein Büro."]]}},
+6:{read:{t:"一封邮件和一条短信",src:"Lesen · E-Mail und SMS",lines:[["Liebe Marlene, wo ist denn der Drucker? Ich brauche den Drucker heute.","亲爱的 Marlene，打印机在哪儿？我今天要用打印机。"],["Ich habe zwei Rechnungen, aber keine Briefmarken.","我有两张账单，但没有邮票。"],["Hast du einen Kalender für 2027? Viele Grüße, Jonas","你有 2027 年的日历吗？问好，Jonas"],["SMS: Hi Jonas, Herr Lang hat den Drucker.","短信：嗨 Jonas，打印机在 Lang 先生那儿。"],["Briefmarken habe ich auch nicht. Aber ich habe einen Kalender! M.","邮票我也没有。不过我有一本日历！M."]],
+  q:[{t:"c",q:"Was braucht Jonas heute?",o:["den Drucker","einen Laptop","das Handy"],a:0},{t:"c",q:"Hat Jonas Briefmarken?",o:["Ja, viele.","Nein, keine.","Ja, zwei."],a:1},{t:"f",q:"Herr ___ hat den Drucker.",a:["Lang"]},{t:"f",q:"Marlene hat ___ Kalender. (不定冠词第四格)",a:["einen"],ex:"der Kalender → einen Kalender"}]},
+ write:{t:"回一条短信",task:"同事问你有没有东西。用第四格回答：有什么、没有什么、需要什么。",tpl:["Hallo …,","ich habe einen / ein / eine …","Ich habe keinen / kein / keine …","Ich brauche …","Bis morgen! / Viele Grüße"],model:"Hallo Jonas, ich habe einen Laptop und zwei Handys, aber keinen Drucker. Ich brauche noch Papier. Hast du eine Maus? Viele Grüße, Lin"},
+ talk:{t:"打电话",cards:[["接公司电话：Brenner IT，你好，我是…","Brenner IT, guten Tag. Hier ist …"],["打给朋友：喂，我是 Lin","Hallo, hier ist Lin."],["没听清，请对方再说一遍","Wie bitte? Noch einmal, bitte."],["正式电话的告别","Auf Wiederhören!"],["说：我需要一台电脑","Ich brauche einen Computer."],["问：你有几台打印机？","Wie viele Drucker hast du?"],["说：我没有办公室","Ich habe kein Büro."]]}},
 7:{read:{t:"爱好论坛",src:"Lesen · Hobbys",lines:[["Ben (19): Ich spiele oft Fußball und kann sehr gut kochen.","Ben（19 岁）：我常踢足球，做饭很拿手。"],["Aber singen kann ich gar nicht!","但我完全不会唱歌！"],["Ida (34): Mein Hobby ist Fotografieren. Ich mache jeden Tag Fotos.","Ida（34 岁）：我的爱好是摄影，每天都拍照。"],["Ich kann auch ein bisschen Gitarre spielen.","我也会弹一点吉他。"],["Karl (67): Ich gehe gern spazieren und spiele manchmal Schach.","Karl（67 岁）：我喜欢散步，有时下国际象棋。"],["Schwimmen kann ich leider nicht.","可惜我不会游泳。"]],
   q:[{t:"c",q:"Was kann Ben nicht?",o:["kochen","singen","Fußball spielen"],a:1},{t:"c",q:"Was ist Idas Hobby?",o:["Fotografieren","Schach","Kochen"],a:0},{t:"c",q:"Wie oft spielt Karl Schach?",o:["immer","manchmal","nie"],a:1},{t:"f",q:"Karl ___ nicht schwimmen. (können)",a:["kann"]}]},
- write:{t:"说说你会什么、喜欢什么",task:"写 4–5 句：你的爱好、多久做一次、会什么、不会什么。",tpl:["Mein Hobby ist …","Ich … gern / oft / manchmal …","Ich kann gut / ein bisschen …","… kann ich gar nicht.","Das macht Spaß!"],model:"Mein Hobby ist Lesen. Ich lese jeden Abend. Ich kann ein bisschen Klavier spielen. Tanzen kann ich gar nicht. Am Wochenende gehe ich oft schwimmen, das macht Spaß!"},
+ write:{t:"说说你会什么、喜欢什么",task:"写 4–5 句：你的爱好、多久做一次、会什么、不会什么。",tpl:["Mein Hobby ist …","Ich … gern / oft / manchmal …","Ich kann gut / ein bisschen …","… kann ich gar nicht.","Das macht Spaß!"],model:"Mein Hobby ist Lesen. Ich lese jeden Abend. Ich kann ein bisschen Klavier spielen. Tanzen kann ich gar nicht. Ich gehe oft schwimmen, das macht Spaß!"},
  talk:{t:"活动宾果：问一问",cards:[["问：你经常踢足球吗？","Spielst du oft Fußball?"],["回答：是的，我经常踢","Ja, ich spiele oft Fußball."],["问：你会做饭吗？","Kannst du kochen?"],["称赞朋友舞跳得好","Du kannst ja super tanzen!"],["别人夸你，你道谢","Oh, danke! / Vielen Dank!"],["请求：我能打个电话吗？","Kann ich mal telefonieren?"],["拒绝：抱歉，不行","Nein, das geht leider nicht. Tut mir leid."]]}},
-8:{read:{t:"聊天记录",src:"Lesen · SMS, Chat",lines:[["Lena: Hast du am Samstag Zeit? Gehen wir ins Kino?","Lena：你周六有空吗？去看电影？"],["Max: Am Samstag kann ich leider nicht. Ich arbeite bis 18 Uhr.","Max：周六我不行，我工作到 18 点。"],["Lena: Und am Sonntag? Um drei vielleicht?","Lena：那周日呢？三点怎么样？"],["Max: Gute Idee! Treffen wir uns am Café Mio?","Max：好主意！我们在 Mio 咖啡馆见？"],["Lena: Okay, bis Sonntag! 😊","Lena：好的，周日见！"]],
-  q:[{t:"c",q:"Warum kann Max am Samstag nicht?",o:["Er ist krank.","Er arbeitet.","Er hat keine Lust."],a:1},{t:"c",q:"Wann treffen sie sich?",o:["am Samstag um drei","am Sonntag um drei","am Sonntag um sechs"],a:1},{t:"f",q:"Max arbeitet ___ 18 Uhr.",a:["bis"]},{t:"f",q:"___ Sonntag (am / um / im)",a:["Am"]}]},
+8:{read:{t:"聊天记录",src:"Lesen · SMS, Chat",lines:[["Lena: Hast du am Samstag Zeit? Gehen wir ins Kino?","Lena：你周六有空吗？去看电影？"],["Max: Am Samstag kann ich leider nicht. Ich arbeite bis 18 Uhr.","Max：周六我不行，我工作到 18 点。"],["Lena: Und am Sonntag? Um drei vielleicht?","Lena：那周日呢？三点怎么样？"],["Max: Gute Idee! Gehen wir vorher ins Café Mio?","Max：好主意！我们先去 Mio 咖啡馆？"],["Lena: Okay, bis Sonntag! 😊","Lena：好的，周日见！"]],
+  q:[{t:"c",q:"Warum kann Max am Samstag nicht?",o:["Er ist krank.","Er arbeitet.","Er hat keine Lust."],a:1},{t:"c",q:"Wann gehen Lena und Max ins Kino?",o:["am Samstag um drei","am Sonntag um drei","am Sonntag um sechs"],a:1},{t:"f",q:"Max arbeitet ___ 18 Uhr.",a:["bis"]},{t:"f",q:"___ Sonntag (am / um / im)",a:["Am"]}]},
  write:{t:"写邀请或拒绝",task:"给朋友写一条消息：约他/她做一件事（时间、地点），或者礼貌地拒绝。",tpl:["Hallo …, hast du am … Zeit?","Gehen wir … ? / Wir können …","Um … Uhr?","Tut mir leid, am … kann ich leider nicht.","Vielleicht am …?","Bis bald!"],model:"Hallo Tom, hast du am Freitagabend Zeit? Gehen wir ins Konzert? Es beginnt um acht Uhr. Ich habe zwei Karten! Bis bald, Lin"},
  talk:{t:"约时间",cards:[["问：你今晚有空吗？","Hast du heute Abend Zeit?"],["提议：我们去游泳池？","Gehen wir ins Schwimmbad?"],["接受：好主意！什么时候？","Gute Idee! Wann denn?"],["拒绝：抱歉，我没时间","Tut mir leid, ich habe leider keine Zeit."],["问：几点了？","Wie spät ist es?"],["说：现在 4:45（口语）","Es ist Viertel vor fünf."],["说：周一晚上我踢足球","Am Montagabend spiele ich Fußball."]]}},
-9:{read:{t:"漫画：Harry 叔叔做饭",src:"Lesen · Comic",lines:[["🧑‍🍳 Onkel Harry kocht heute für die Familie.","🧑‍🍳 Harry 叔叔今天给全家做饭。"],["🍲 Als Vorspeise gibt es Fischsuppe. Paul mag keinen Fisch.","🍲 前菜是鱼汤。Paul 不喜欢鱼。"],["🥩 Das Hauptgericht ist Braten mit Kartoffeln. „Lecker!“, sagt Oma.","🥩 主菜是烤肉配土豆。奶奶说：“真好吃！”"],["🍰 Zum Dessert möchte Paul Schokoladenkuchen. Aber der Kuchen ist weg!","🍰 甜点 Paul 想吃巧克力蛋糕。可是蛋糕不见了！"],["🐶 Der Hund sieht sehr zufrieden aus …","🐶 那只狗看起来非常满足……"]],
-  q:[{t:"c",q:"Was ist die Vorspeise?",o:["Salat","Fischsuppe","Braten"],a:1},{t:"c",q:"Was mag Paul nicht?",o:["Kuchen","Fisch","Kartoffeln"],a:1},{t:"f",q:"Schokolade + Kuchen = der ___",a:["Schokoladenkuchen"],ex:"复合名词，冠词看最后一个词"},{t:"c",q:"Wo ist der Kuchen?",o:["im Schrank","Der Hund hat ihn gegessen.","bei Oma"],a:1}]},
+9:{read:{t:"漫画：Harry 叔叔做饭",src:"Lesen · Comic",lines:[["🧑‍🍳 Onkel Harry kocht heute für die Familie.","🧑‍🍳 Harry 叔叔今天给全家做饭。"],["🍲 Als Vorspeise gibt es Fischsuppe. Paul mag keinen Fisch.","🍲 前菜是鱼汤。Paul 不喜欢鱼。"],["🥩 Das Hauptgericht ist Braten mit Kartoffeln. „Lecker!“, sagt Oma.","🥩 主菜是烤肉配土豆。奶奶说：“真好吃！”"],["🍰 Zum Dessert möchte Paul Schokoladenkuchen. Aber der Kuchen ist weg!","🍰 甜点 Paul 想吃巧克力蛋糕。可是蛋糕不见了！"],["🐶 Und der Hund? Er ist sehr zufrieden …","🐶 那只狗呢？它一脸满足……"]],
+  q:[{t:"c",q:"Was ist die Vorspeise?",o:["Salat","Fischsuppe","Braten"],a:1},{t:"c",q:"Was mag Paul nicht?",o:["Kuchen","Fisch","Kartoffeln"],a:1},{t:"f",q:"Schokolade + Kuchen = der ___",a:["Schokoladenkuchen"],ex:"复合名词，冠词看最后一个词"},{t:"c",q:"Wer hat den Kuchen? 🤔",o:["Oma","der Hund","Paul"],a:1}]},
  write:{t:"你的早餐",task:"写你早上几点吃早餐、吃什么喝什么、喜欢什么、不喜欢什么。",tpl:["Ich frühstücke um …","Ich esse gern …","Ich trinke …","Ich mag keinen / kein / keine …","Am Sonntag …"],model:"In der Woche frühstücke ich um sieben Uhr. Ich esse gern Brötchen mit Käse und trinke Tee. Ich mag keinen Kaffee. Am Sonntag frühstücke ich erst um zehn, dann esse ich auch ein Ei."},
  talk:{t:"在别人家做客",cards:[["主人问你要不要咖啡","Möchten Sie einen Kaffee?"],["回答：好的，谢谢","Ja, gern. Danke."],["主人问还要汤吗，你拒绝","Nein, danke. Ich bin satt."],["开饭前说","Guten Appetit!"],["回答 Guten Appetit","Danke, gleichfalls!"],["称赞饭菜","Das schmeckt sehr gut!"],["说：我饿了","Ich habe Hunger."]]}},
-10:{read:{t:"车站广播",src:"Lesen · Durchsagen",lines:[["Achtung an Gleis 3: Der ICE nach München fährt heute von Gleis 5 ab.","3 站台请注意：开往慕尼黑的 ICE 今天改从 5 站台发车。"],["Der Zug aus Berlin kommt heute 20 Minuten später an.","从柏林来的火车今天晚点 20 分钟到达。"],["Nächster Halt: Hauptbahnhof. Hier können Sie in die S-Bahn umsteigen.","下一站：中央火车站，可换乘城铁。"],["Bitte Vorsicht an der Bahnsteigkante!","请注意站台边缘！"],["Liebe Fahrgäste, bitte steigen Sie hier aus. Der Zug endet hier.","各位乘客，请在本站下车，列车终点站到了。"]],
-  q:[{t:"f",q:"Der ICE nach München fährt von Gleis ___ ab.",a:["5","fünf"]},{t:"c",q:"Der Zug aus Berlin …",o:["kommt pünktlich an","kommt 20 Minuten später an","fährt nicht"],a:1},{t:"c",q:"Wo kann man in die S-Bahn umsteigen?",o:["am Flughafen","am Hauptbahnhof","an Gleis 3"],a:1},{t:"f",q:"Bitte steigen Sie hier ___. (下车)",a:["aus"]}]},
+10:{read:{t:"车站广播",src:"Lesen · Durchsagen",lines:[["Achtung an Gleis 3: Der ICE nach München fährt heute von Gleis 5 ab.","3 站台请注意：开往慕尼黑的 ICE 今天改从 5 站台发车。"],["Der Zug aus Berlin kommt heute 20 Minuten später an.","从柏林来的火车今天晚点 20 分钟到达。"],["Nächster Halt: Hauptbahnhof. Hier können Sie in die S-Bahn umsteigen.","下一站：中央火车站，可换乘城铁。"],["Bitte Vorsicht an der Bahnsteigkante!","请注意站台边缘！"],["Der Zug endet hier. Alle Fahrgäste steigen hier aus.","列车终点站到了，所有乘客在本站下车。"]],
+  q:[{t:"f",q:"Der ICE nach München fährt von Gleis ___ ab.",a:["5","fünf"]},{t:"c",q:"Der Zug aus Berlin …",o:["kommt pünktlich an","kommt 20 Minuten später an","fährt nicht"],a:1},{t:"c",q:"Wo kann man in die S-Bahn umsteigen?",o:["am Flughafen","am Hauptbahnhof","an Gleis 3"],a:1},{t:"f",q:"Alle Fahrgäste steigen hier ___. (下车)",a:["aus"]}]},
  write:{t:"告诉朋友你几点到",task:"给朋友发消息：坐什么车、几点到、在哪儿换乘、请他/她来接。",tpl:["Hallo …, ich fahre mit dem …","Ich steige in … um.","Ich komme um … in … an.","Holst du mich am … ab?","Ich rufe dich an."],model:"Hallo Anna, ich fahre heute mit dem Zug nach Hamburg. Ich steige in Hannover um und komme um 17:40 Uhr an. Holst du mich am Bahnhof ab? Ich rufe dich vorher an. Bis später!"},
  talk:{t:"掷骰子：可分动词造句",cards:[["einsteigen – wo – du?","Wo steigst du ein?"],["ankommen – wann – der Zug?","Wann kommt der Zug an?"],["anrufen – ich – dich – morgen","Ich rufe dich morgen an."],["einkaufen – wir – heute","Wir kaufen heute ein."],["abholen – du – mich – am Bahnhof?","Holst du mich am Bahnhof ab?"],["umsteigen – Sie – in Köln","Sie steigen in Köln um."],["fernsehen – er – am Abend","Er sieht am Abend fern."]]}},
-11:{read:{t:"日程本和一封邮件",src:"Lesen · Terminkalender, E-Mail",lines:[["Montag: 8:30–10:30 Büro · 12:30 Mittagessen mit Lutz · 18:30 Fußball","周一：8:30–10:30 办公室 · 12:30 和 Lutz 吃午饭 · 18:30 足球"],["Liebe Sabine, heute war ein langer Tag!","亲爱的 Sabine，今天真是漫长的一天！"],["Von halb neun bis halb elf habe ich im Büro gearbeitet.","八点半到十点半我在办公室工作。"],["Mittags habe ich mit Lutz gegessen. Wir haben viel gelacht.","中午我和 Lutz 吃了饭，我们笑得很开心。"],["Am Abend habe ich Fußball gespielt. Jetzt bin ich sehr müde. Viele Grüße, David","晚上我踢了足球。现在很累。问好，David"]],
-  q:[{t:"c",q:"Wann hat David im Büro gearbeitet?",o:["von 8:30 bis 10:30","von 12:30 bis 13:30","ab 18:30"],a:0},{t:"c",q:"Mit wem hat David gegessen?",o:["mit Sabine","mit Lutz","allein"],a:1},{t:"f",q:"Am Abend hat David Fußball ___. (spielen 的分词)",a:["gespielt"]},{t:"f",q:"Wir haben viel ___. (lachen 的分词)",a:["gelacht"]}]},
- write:{t:"写你的一天",task:"用现在完成时写昨天做了什么，用 von … bis、ab、um 说时间。",tpl:["Gestern bin ich um … aufgestanden.","Von … bis … habe ich … gearbeitet / gelernt.","Um … habe ich … gegessen.","Ab … Uhr habe ich …","Am Abend habe ich …"],model:"Gestern habe ich von neun bis eins gearbeitet. Um eins habe ich mit Kollegen gegessen. Ab drei Uhr habe ich Deutsch gelernt. Am Abend habe ich eingekauft und dann ferngesehen."},
+11:{read:{t:"日程本和一封邮件",src:"Lesen · Terminkalender, E-Mail",lines:[["Montag: 8:30–10:30 Büro · 12:30 Mittagessen mit Lutz · 18:30 Fußball","周一：8:30–10:30 办公室 · 12:30 和 Lutz 吃午饭 · 18:30 足球"],["Liebe Sabine, heute habe ich viel gemacht!","亲爱的 Sabine，我今天做了好多事！"],["Von halb neun bis halb elf habe ich im Büro gearbeitet.","八点半到十点半我在办公室工作。"],["Mittags habe ich mit Lutz gegessen. Wir haben viel gelacht.","中午我和 Lutz 吃了饭，我们笑得很开心。"],["Am Abend habe ich Fußball gespielt. Jetzt bin ich sehr müde. Viele Grüße, David","晚上我踢了足球。现在很累。问好，David"]],
+  q:[{t:"c",q:"Wann hat David im Büro gearbeitet?",o:["von 8:30 bis 10:30","von 12:30 bis 13:30","ab 18:30"],a:0},{t:"c",q:"Wer hat mit David gegessen?",o:["Sabine","Lutz","niemand"],a:1},{t:"f",q:"Am Abend hat David Fußball ___. (spielen 的分词)",a:["gespielt"]},{t:"f",q:"Wir haben viel ___. (lachen 的分词)",a:["gelacht"]}]},
+ write:{t:"写你的一天",task:"用现在完成时写昨天做了什么，用 von … bis、ab、um 说时间。",tpl:["Gestern habe ich um … gefrühstückt.","Von … bis … habe ich … gearbeitet / gelernt.","Um … habe ich … gegessen.","Ab … Uhr habe ich …","Am Abend habe ich …"],model:"Gestern habe ich von neun bis eins gearbeitet. Um eins habe ich mit Kollegen gegessen. Ab drei Uhr habe ich Deutsch gelernt. Am Abend habe ich eingekauft und dann ferngesehen."},
  talk:{t:"完成时宾果：上周你……吗？",cards:[["问：你上周五写邮件了吗？","Hast du letzten Freitag E-Mails geschrieben?"],["回答：是的，我写了","Ja, ich habe E-Mails geschrieben."],["问：你昨天看电视了吗？","Hast du gestern ferngesehen?"],["问：你周日睡懒觉了吗？","Hast du am Sonntag lange geschlafen?"],["说：我整天都在打电话","Ich habe den ganzen Tag telefoniert."],["说：我已经买过东西了","Ich habe schon eingekauft."],["问：你还做了什么？","Was hast du sonst noch gemacht?"]]}},
-12:{read:{t:"德国的三个节日",src:"Lesen · Informationstexte",lines:[["Karneval: Im Februar feiern viele Menschen in Köln Karneval. Sie tragen Kostüme und tanzen auf der Straße.","狂欢节：二月很多人在科隆过狂欢节，穿奇装异服在街上跳舞。"],["Oktoberfest: Das Fest in München gibt es seit 1810. Es dauert etwa zwei Wochen.","啤酒节：慕尼黑的这个节日从 1810 年开始，大约持续两周。"],["Es beginnt im September und endet im Oktober.","它九月开始，十月结束。"],["Silvester: Am 31. Dezember feiert man das neue Jahr – mit Freunden, Sekt und Feuerwerk.","跨年夜：12 月 31 日和朋友一起，用香槟和烟花迎接新年。"],["Weihnachtsmarkt: Im Dezember gibt es in fast jeder Stadt einen Weihnachtsmarkt.","圣诞市场：十二月几乎每座城市都有圣诞市场。"]],
+12:{read:{t:"德国的三个节日",src:"Lesen · Informationstexte",lines:[["Karneval: Im Februar feiern viele Menschen in Köln Karneval. Sie singen und tanzen – den ganzen Tag!","狂欢节：二月很多人在科隆过狂欢节，唱歌跳舞一整天！"],["Oktoberfest: Das Fest in München gibt es seit 1810. Es dauert etwa zwei Wochen.","啤酒节：慕尼黑的这个节日从 1810 年开始，大约持续两周。"],["Es beginnt im September und endet im Oktober.","它九月开始，十月结束。"],["Silvester: Am 31. Dezember feiert man das neue Jahr – mit Freunden, Sekt und Feuerwerk.","跨年夜：12 月 31 日和朋友一起，用香槟和烟花迎接新年。"],["Weihnachtsmarkt: Im Dezember gibt es in fast jeder Stadt einen Weihnachtsmarkt.","圣诞市场：十二月几乎每座城市都有圣诞市场。"]],
   q:[{t:"c",q:"Wo feiern viele Menschen Karneval?",o:["in Köln","in Hamburg","in Zürich"],a:0},{t:"f",q:"Das Oktoberfest gibt es seit ___.",a:["1810"]},{t:"c",q:"Wie lange dauert das Oktoberfest?",o:["zwei Tage","zwei Wochen","zwei Monate"],a:1},{t:"c",q:"Wann ist Silvester?",o:["am 1. Januar","am 24. Dezember","am 31. Dezember"],a:2},{t:"f",q:"___ Dezember gibt es den Weihnachtsmarkt. (im / am / um)",a:["Im"]}]},
- write:{t:"写一次旅行或节日",task:"用完成时写：你去了哪里（sein）、做了什么（haben）、觉得怎么样。",tpl:["Letztes Jahr bin ich nach … gefahren / geflogen.","Ich bin … Tage geblieben.","Wir haben … besichtigt / gefeiert / gegessen.","Es war toll / langweilig / super.","Im … fahre ich wieder hin."],model:"Letzten Sommer bin ich nach Wien geflogen. Ich bin fünf Tage geblieben. Ich habe das Schloss Schönbrunn besichtigt und viel Kuchen gegessen. Am Abend sind wir ins Konzert gegangen. Es war wunderbar!"},
- talk:{t:"你曾经……吗？",cards:[["问：你去过德国吗？","Warst du schon mal in Deutschland?"],["问：你过过狂欢节吗？","Hast du schon einmal Karneval gefeiert?"],["问：你坐飞机去过澳大利亚吗？","Bist du schon einmal nach Australien geflogen?"],["回答：是的，去年","Ja, letztes Jahr."],["说：我们跳了舞，听了音乐","Wir haben getanzt und Musik gehört."],["说：上周我过了生日","Letzte Woche habe ich Geburtstag gefeiert."],["说：夏天我们喜欢骑车","Im Sommer fahren wir gern Rad."]]}}
+ write:{t:"写一次旅行或节日",task:"用完成时写：你去了哪里（sein）、做了什么（haben）、觉得怎么样。",tpl:["Letztes Jahr bin ich nach … gefahren / geflogen.","Ich bin … Tage geblieben.","Wir haben … besichtigt / gefeiert / gegessen.","Das hat (viel) Spaß gemacht!","Im … fahre ich wieder hin."],model:"Letzten Sommer bin ich nach Wien geflogen. Ich bin fünf Tage geblieben. Ich habe das Schloss Schönbrunn besichtigt und viel Kuchen gegessen. Am Abend sind wir ins Konzert gegangen. Das hat viel Spaß gemacht!"},
+ talk:{t:"你曾经……吗？",cards:[["问：你去过德国吗？","Bist du schon einmal nach Deutschland gefahren?"],["问：你过过狂欢节吗？","Hast du schon einmal Karneval gefeiert?"],["问：你坐飞机去过澳大利亚吗？","Bist du schon einmal nach Australien geflogen?"],["回答：是的，去年","Ja, letztes Jahr."],["说：我们跳了舞，听了音乐","Wir haben getanzt und Musik gehört."],["说：上周我过了生日","Letzte Woche habe ich Geburtstag gefeiert."],["说：夏天我们喜欢骑车","Im Sommer fahren wir gern Rad."]]}}
 };
 
 const MPLUS={
@@ -2588,7 +2683,7 @@ const arEmo=w=>`<div class="ar-emo">${w.e||"❔"}</div>`;
 const arClean=w=>{const b=bare(w.de);return /^[A-Za-zÄÖÜäöüß \-]+$/.test(b)&&b.length<=16&&!w.de.includes("/")};
 function arUml(s){return s.replace(/(Au|au|[aouAOU])(?=[^aouAOUäöüÄÖÜ]*$)/,m=>({Au:"Äu",au:"äu",a:"ä",o:"ö",u:"ü",A:"Ä",O:"Ö",U:"Ü"}[m]))}
 function arPlural(stem,pl){const m={"-n":"n","-en":"en","-nen":"nen","-e":"e","-er":"er","-s":"s","-se":"se","-":""};if(pl in m)return stem+m[pl];if(pl==="¨")return arUml(stem);if(pl==="¨-e")return arUml(stem)+"e";if(pl==="¨-er")return arUml(stem)+"er";if(/^[A-ZÄÖÜ][a-zäöüß]+$/.test(pl))return pl;return null}
-function arNum(){const r=Math.random();return r<.35?arRi(0,20):r<.75?arRi(21,99):r<.92?arRi(100,999):arRi(1000,9999)}
+function arNum(){if(arMax()<4)return Math.random()<.4?arRi(0,20):arRi(21,100);const r=Math.random();return r<.35?arRi(0,20):r<.75?arRi(21,99):r<.92?arRi(100,999):arRi(1000,9999)}
 function arNumOpts(n){const o=n%10,t=Math.floor(n/10)%10;const c=new Set([n]);if(o!==t&&n%100>=20&&o>=2)c.add(n-n%100+o*10+t);if(n>=13&&n<=19)c.add((n-10)*10);if(n%10===0&&n>=30&&n<=90)c.add(n/10+10);c.add(n+10);c.add(n>1?n-1:n+2);c.add(n+1);c.add(n+100);return shuffle([n,...shuffle([...c].filter(x=>x!==n&&x>=0)).slice(0,3)])}
 const arEuro=e=>e===1?"ein":numDe(e);
 const AR_GEN={
@@ -2601,7 +2696,7 @@ const AR_GEN={
    const alts=["-e","-en","-n","-s","¨-er","-er","¨-e","-","¨"].map(x=>arPlural(st,x));return{g:"plural",k:"plural:"+w.de,tag:"👥 复数",p:`${arEmo(w)}<div class="ar-de" style="color:${arGcol(w)}">${esc(w.de)}</div>`,sub:"复数是哪个？（全部用 die）",type:"mc",opts:arOpts("die "+ans,alts.map(x=>"die "+x)),a:"die "+ans,show:`${w.de} → die ${ans}（${w.pl}）`,sayAns:"die "+ans}},
  nhear(){const n=arNum();return{g:"nhear",k:"nhear:"+n,tag:"🔢 听数字",p:`<button class="ar-play" data-arsay>🔊</button>`,sub:"听数字，用阿拉伯数字写下来",say:String(n),type:"in",num:1,a:[String(n)],show:`${n} = ${numDe(n)}`}},
  nread(){const n=arNum();return{g:"nread",k:"nread:"+n,tag:"🔢 读数字",p:`<div class="ar-big">${n.toLocaleString("de-DE")}</div>`,sub:"哪个是正确的读法？",type:"mc",opts:arNumOpts(n).map(numDe),a:numDe(n),show:`${n} = ${numDe(n)}`,sayAns:String(n)}},
- nwrite(){const n=Math.random()<.8?arRi(0,100):arRi(101,999);const a=[numDe(n)];if(n===1)a.push("ein");if(n===100)a.push("einhundert");if(n>100&&n<200)a.push("ein"+numDe(n));return{g:"nwrite",k:"nwrite:"+n,tag:"🔢 写数字",p:`<div class="ar-big">${n}</div>`,sub:"用德语写出来（一个词，小写）",type:"in",a,show:`${n} = ${numDe(n)}`,sayAns:String(n)}},
+ nwrite(){const n=Math.random()<.8||arMax()<4?arRi(0,100):arRi(101,999);const a=[numDe(n)];if(n===1)a.push("ein");if(n===100)a.push("einhundert");if(n>100&&n<200)a.push("ein"+numDe(n));return{g:"nwrite",k:"nwrite:"+n,tag:"🔢 写数字",p:`<div class="ar-big">${n}</div>`,sub:"用德语写出来（一个词，小写）",type:"in",a,show:`${n} = ${numDe(n)}`,sayAns:String(n)}},
  math(){const op=arR(["plus","plus","minus","mal"]);let a,b,r;if(op==="plus"){a=arRi(1,50);b=arRi(1,49);r=a+b}else if(op==="minus"){a=arRi(10,99);b=arRi(1,a);r=a-b}else{a=arRi(2,10);b=arRi(2,10);r=a*b}
    const t=`${numDe(a)} ${op} ${numDe(b)}`;return{g:"math",k:"math:"+t,tag:"➗ 德语算术",p:`<div class="ar-de" style="font-size:1.3rem">${t} = ?</div>`,sub:"用阿拉伯数字写出结果 · <b>plus</b> 加 · <b>minus</b> 减 · <b>mal</b> 乘",say:t,type:"in",num:1,a:[String(r)],show:`${a} ${op==="mal"?"×":op==="plus"?"+":"−"} ${b} = ${r}（${numDe(r)}）`,sayAns:`${t} ist ${numDe(r)}`}},
  price(){const e=arRi(1,30),c=arR([0,10,20,25,40,50,80,90,95,99]);const txt=c=>`${arEuro(e)} Euro${c?" "+numDe(c):""}`;const fig=`${e},${String(c).padStart(2,"0")} €`;
@@ -2614,15 +2709,67 @@ const AR_GEN={
  pron(){const [s,pi,c,zh]=arR(PTPL);const P=PRON[pi];const ans=P[2+c];let full=s.replace("___",ans);full=full.charAt(0).toUpperCase()+full.slice(1);return{g:"pron",k:"pron:"+s+pi,tag:"👤 代词",p:`<div class="ar-de" style="font-size:1.3rem">${esc(s).replace("___","<u>　　</u>")}</div>`,sub:`${esc(zh)} · <span class="ar-hint">${P[0]} · ${CASES[c][0]} ${CASES[c][1]}</span>`,type:"mc",opts:shuffle([...new Set(P.slice(2))]),a:ans,show:full,sayAns:full}},
  siedu(){const [sc,a,b,k]=arR(SDQ);const ans=k?b:a;return{g:"siedu",k:"siedu:"+sc,tag:"🤝 Sie / du",p:`<div style="font-size:1.05rem;font-weight:600">${esc(sc)}</div>`,sub:"你应该怎么说？",type:"mc",opts:shuffle([a,b]),a:ans,show:ans+(k?"（du：朋友、家人、孩子）":"（Sie：陌生人、长辈、正式场合）"),sayAns:ans}}
 };
+
+/* ---------- v10：只出已学内容 + 新题型 ---------- */
+const arMax=()=>Math.max(...prac.lessons);
+const AR_REQ={plural:6,nhear:2,nread:2,nwrite:2,math:2,price:4,ord:99,clock:8};
+const VERB_L={kommen:1,sein:1,"heißen":1,leben:2,wohnen:2,lernen:2,machen:2,haben:2,arbeiten:2,sprechen:3,fahren:7,spielen:7,essen:9,trinken:9,"möchten":9};
+const WFQ_L={"___ kommen Sie?":1,"___ heißen Sie?":1,"___ ist das?":1,"___ geht es Ihnen?":1,"___ wohnst du?":2,"___ machst du?":2,"___ alt bist du?":2,"___ ist dein Beruf?":2,"___ Sprache sprichst du?":3,"___ kostet das?":4,"___ spricht da?":6,"___ kommt der Bus?":8,"___ hast du Zeit?":8};
+const WOPT_L={Wer:1,Wie:1,Woher:1,Was:2,Wo:2,Welche:3,"Wie viel":4,Wann:8};
+const SDQ_L={"你问一位不认识的老先生叫什么名字。":1,"你问同班同学从哪里来。":1,"你问好朋友最近怎么样。":1,"你问一个 6 岁的小朋友几岁了。":2,"你问新公司的上司住在哪里。":2,"你在网上和同龄语伴聊天，问对方做什么工作。":2,"你在火车站问陌生人会不会说英语。":3,"你问老师今天有没有时间。":8,"你问妹妹要不要喝咖啡。":9,"你问妈妈要不要一起去。":10};
+const AR_PRON=[["___ kommt aus China.",2,0,"他来自中国。",1],["Wie geht es ___?",8,2,"您好吗？",1],["Wie geht es ___?",1,2,"你好吗？",1],["___ wohnen in Berlin.",5,0,"我们住在柏林。",2],["Das ist ___ Bruder.",0,3,"这是我哥哥。",3],["Wo ist ___ Vater?",1,3,"你爸爸在哪？",3],["Das sind ___ Eltern.",0,3,"这是我父母。",3],["Das Kind ist müde. ___ schläft.",4,0,"孩子累了，在睡觉。",4],["Ich rufe ___ morgen an.",1,1,"我明天给你打电话。",10],["Holst du ___ am Bahnhof ab?",0,1,"你来火车站接我吗？",10]];
+const arHasZh=t=>/[一-鿿]/.test(t);
+function arSpoken(lessons){const out=[];lessons.forEach(n=>{const D=LESSONS[n-1].dialog;let prev=null;D.lines.forEach(l=>{if(l[0]<0)return;const it={n,who:D.people[l[0]][0],de:l[1],zh:l[2],prev};out.push(it);prev=it})});return out}
+Object.assign(AR_GEN,{
+ konj(){const mx=arMax();const vs=VERBS.filter(v=>(VERB_L[v[0]]||99)<=mx);const ps=PERS.filter((p,i)=>mx>=2||[0,1,2,3,4,8].includes(i));const v=arR(vs),p=arR(ps);const ans=v[2][p[2]];const typed=Math.random()<.5;
+   return{g:"konj",k:"konj:"+v[0]+":"+p[0]+p[1],tag:"🔁 动词变位",p:`<div class="ar-de">${esc(p[0])} <u>　　</u></div>`,sub:`<b>${esc(v[0])}</b> ${esc(v[1])}${p[1]?` · <span class="ar-hint">${esc(p[0])} = ${esc(p[1])}</span>`:""}`,type:typed?"in":"mc",opts:typed?null:arOpts(ans,v[2]),a:typed?[ans]:ans,show:`${p[0]} ${ans}`,sayAns:`${p[0]} ${ans}`}},
+ wfrage(){const mx=arMax();const pool=WFQ.filter(x=>(WFQ_L[x[0]]||99)<=mx);if(!pool.length)return null;const [s,a,r]=arR(pool);const wo=WOPTS.filter(x=>(WOPT_L[x]||99)<=mx&&x!==a&&!(/^Wie/.test(a)&&/^Wie/.test(x)));const opts=shuffle([a,...pick(wo,3)]);const full=s.replace("___",a);
+   return{g:"wfrage",k:"wfrage:"+s,tag:"❓ 疑问词",p:`<div class="ar-de" style="font-size:1.3rem">${esc(s).replace("___","<u>　　</u>")}</div>`,sub:"— "+esc(r),type:"mc",opts,a,show:full+" — "+r,sayAns:full}},
+ pron(){const mx=arMax();const pool=AR_PRON.filter(x=>x[4]<=mx);const [s,pi,c,zh]=arR(pool);const P=PRON[pi];const ans=P[2+c];let full=s.replace("___",ans);full=full.charAt(0).toUpperCase()+full.slice(1);
+   return{g:"pron",k:"pron:"+s+pi,tag:"👤 代词",p:`<div class="ar-de" style="font-size:1.3rem">${esc(s).replace("___","<u>　　</u>")}</div>`,sub:esc(zh),type:"mc",opts:shuffle([...new Set(P.slice(2))]),a:ans,show:full,sayAns:full}},
+ siedu(){const mx=arMax();const pool=SDQ.filter(x=>(SDQ_L[x[0]]||99)<=mx);const [sc,a,b,k]=arR(pool);const ans=k?b:a;
+   return{g:"siedu",k:"siedu:"+sc,tag:"🤝 Sie / du",p:`<div style="font-size:1.05rem;font-weight:600">${esc(sc)}</div>`,sub:"你应该怎么说？",type:"mc",opts:shuffle([a,b]),a:ans,show:ans+(k?"（du：朋友、家人、孩子）":"（Sie：陌生人、长辈、正式场合）"),sayAns:ans}},
+ lquiz(){const items=[];prac.lessons.forEach(n=>LESSONS[n-1].quiz.forEach((it,i)=>items.push({it,n,i})));if(!items.length)return null;const {it,n,i}=arR(items);
+   const ans=it.t==="c"?it.o[it.a]:it.a[0];const full=it.q.includes("___")?it.q.replace("___",ans):it.q+" → "+ans;const sayA=arHasZh(full)?(arHasZh(ans)?"":ans):full.replace(/\s*\(.*?\)|（.*?）/g,"");
+   const base={g:"lquiz",k:`lq:${n}:${i}`,tag:`📝 L${n} 小测`,p:`<div class="ar-de" style="font-size:1.2rem;line-height:1.35">${esc(it.q).replace(/___/g,"<u>　　</u>")}</div>`,show:full+(it.ex?"（"+it.ex+"）":""),sayAns:sayA};
+   return it.t==="c"?{...base,sub:"选出正确答案",type:"mc",opts:shuffle(it.o.slice()),a:ans}:{...base,sub:"填空：只写空格里缺的部分",type:"in",a:it.a.slice()}},
+ order(){const src=[];prac.lessons.forEach(n=>{const L=LESSONS[n-1];L.phrases.forEach(p=>{const d=p[0].split(" – "),z=p[1].split("——");if(d.length===z.length)d.forEach((x,k)=>src.push([x,z[k]]))});L.dialog.lines.forEach(l=>{if(l[0]>=0)src.push([l[1],l[2]])})});
+   const ok=src.map(([d,z])=>[dlgSay(d),z]).filter(([d])=>!/[\/()…]|\.\.\.|\d{3,}/.test(d)&&/[.!?]$/.test(d)&&d.split(" ").length>=3&&d.split(" ").length<=7);if(!ok.length)return null;const [d,z]=arR(ok);
+   const words=d.replace(/[.!?]$/,"").split(" ");let t=shuffle(words.map((_,k)=>k));if(t.every((x,k)=>x===k))t=t.reverse();
+   return{g:"order",k:"order:"+d,tag:"🧩 拼句",p:`<div class="ar-zh" style="font-size:1.1rem">${esc(z)}</div>`,sub:"按顺序点词，拼出这句德语（点错了可以点上面的词退回）",type:"order",words,tiles:t,a:d,show:d,sayAns:d}},
+ dlg(){let sp=arSpoken(prac.lessons).filter(x=>x.prev&&dlgSay(x.de).length<=64);if(!sp.length)return null;const x=arR(sp);const a=dlgSay(x.de);
+   let pool=arSpoken(prac.lessons.length>1?prac.lessons:LESSONS.map(l=>l.n)).map(y=>dlgSay(y.de)).filter(y=>y!==a&&y!==dlgSay(x.prev.de)&&y.length<=64);
+   return{g:"dlg",k:"dlg:"+x.n+":"+a,tag:`💬 对话接龙 · L${x.n}`,p:`<div class="ar-dlgq"><small>${esc(x.prev.who)}：</small>${esc(dlgSay(x.prev.de))}</div>`,sub:`下一句 <b>${esc(x.who)}</b> 怎么接？`,say:dlgSay(x.prev.de),type:"mc",opts:arOpts(a,pool),a,show:a+"（"+x.zh+"）",sayAns:a}},
+ tf(){const ws=arWords().filter(w=>w.zh);const w=arR(ws);const truth=Math.random()<.5;const zh=truth?w.zh:arR(ws.filter(x=>x.zh!==w.zh)).zh;
+   return{g:"tf",k:"tf:"+w.de+":"+zh,tag:"⚡ 对还是错",p:`<div class="ar-de" style="color:${arGcol(w)}">${esc(w.de)}</div><div class="ar-zh" style="margin-top:4px">= ${esc(zh)} ？</div>`,sub:"意思对吗？",say:sayText(w.de),type:"mc",fixed:1,opts:["✓ 对","✗ 错"],a:truth?"✓ 对":"✗ 错",show:w.de+" = "+w.zh}},
+ pairs(){const ws=uniqBy(uniqBy(arWords().filter(w=>w.zh&&w.de.length<=22),w=>w.zh),w=>w.de);if(ws.length<4)return null;const s=pick(ws,4);
+   return{g:"pairs",k:"pairs:"+s.map(w=>w.de).join("|"),tag:"🃏 配对",p:`<div class="ar-zh" style="font-size:1.05rem">把德语和中文配成对</div>`,sub:"先点左边的德语，再点右边的中文 · 错 2 次以上这只怪就赢了",type:"pairs",items:s.map(w=>({de:w.de,zh:w.zh})),a:"",show:s.map(w=>w.de+" = "+w.zh).join(" · ")}}
+});
+const AR_FATES=[{n:"⏳ 沙漏诅咒",d:"每题限时 15 秒",tsec:15},{n:"🕯️ 残烛诅咒",d:"只有 3 点灵火",hp:3},{n:"✨ 金币祝福",d:"本轮得分 ×2",mult:2},{n:"🌙 平静之夜",d:"没有特殊规则"},{n:"🔥 狂怒之夜",d:"限时 12 秒，但得分 ×2",tsec:12,mult:2}];
+function arRenderSpecial(q,box){
+  if(q.type==="order"){box.className="ar-opts ar-order";box.innerHTML=`<div class="ar-line" id="arLine"><span class="ph">点下面的词…</span></div><div class="ar-tiles">${q.tiles.map(k=>`<button type="button" class="ar-tile" data-k="${k}">${esc(q.words[k])}</button>`).join("")}</div>`;
+    const line=$("#arLine");const check=()=>{const got=$$(".ar-tile",line).map(b=>b.textContent);const ph=$(".ph",line);if(ph)ph.style.display=got.length?"none":"";if(got.length<q.words.length)return;const good=got.join(" ")===q.words.join(" ");line.classList.add(good?"ok":"bad");$$("#arOpts .ar-tile").forEach(b=>b.disabled=true);arResolve(good,good?2:0)};
+    $$(".ar-tiles .ar-tile",box).forEach(b=>b.onclick=()=>{if(AR.answered||b.classList.contains("used"))return;b.classList.add("used");const c=document.createElement("button");c.type="button";c.className="ar-tile";c.textContent=b.textContent;c.onclick=()=>{if(AR.answered)return;c.remove();b.classList.remove("used");check()};line.appendChild(c);SND.flip&&SND.flip();check()});return}
+  if(q.type==="pairs"){box.className="ar-opts ar-pairs";const L=shuffle(q.items.map((x,k)=>k)),R=shuffle(q.items.map((x,k)=>k));let sel=null,miss=0,done=0;
+    box.innerHTML=`<div class="ar-pc">${L.map(k=>`<button type="button" class="ar-pb de" data-k="${k}">${esc(q.items[k].de)}</button>`).join("")}</div><div class="ar-pc">${R.map(k=>`<button type="button" class="ar-pb" data-k="${k}">${esc(q.items[k].zh)}</button>`).join("")}</div>`;
+    $$(".ar-pb.de",box).forEach(b=>b.onclick=()=>{if(AR.answered||b.disabled)return;$$(".ar-pb.de",box).forEach(x=>x.classList.toggle("sel",x===b));sel=b;speak(sayText(q.items[+b.dataset.k].de))});
+    $$(".ar-pb:not(.de)",box).forEach(b=>b.onclick=()=>{if(AR.answered||b.disabled||!sel)return;if(sel.dataset.k===b.dataset.k){sel.classList.remove("sel");sel.classList.add("ok");b.classList.add("ok");sel.disabled=b.disabled=true;sel=null;done++;SND.pop&&SND.pop();if(done===q.items.length)arResolve(miss<=1,2)}
+      else{miss++;b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");sfx("bad");if(miss>=2){$$(".ar-pb",box).forEach(x=>x.disabled=true);arResolve(false,0)}}})}}
+function arTimerStart(q){if(!AR.tsec||AR.answered)return;const sec=q.type==="mc"?AR.tsec:Math.round(AR.tsec*2.2);const t=document.createElement("div");t.className="ar-timer";t.innerHTML=`<i style="animation-duration:${sec}s"></i>`;$("#arCard").appendChild(t);
+  arLater(()=>{if(AR.cur!==q||AR.answered)return;if(q.type==="mc")$$("#arOpts .ar-opt").forEach(x=>{x.classList.add(q.opts[+x.dataset.k]===q.a?"ok":"dim")});$$("#arOpts button").forEach(b=>b.disabled=true);const inp=$("#arIn");if(q.type==="in"){inp.classList.add("bad")}
+    arResolve(false,0);const v=$("#arVerdict");v.innerHTML="⏳ 时间到！ "+v.innerHTML},sec*1000)}
 const AR_MODES={
- mix:{e:"⚔️",t:"混合试炼",d:"词汇 · 语法 · 数字全部混在一起",g:{mean:3,rev:3,hear:3,art:3,spell:3,plural:2,nhear:2,nread:1,nwrite:1,math:1,price:1,ord:1,clock:1,konj:3,wfrage:2,pron:2,siedu:1}},
- vocab:{e:"📖",t:"词汇试炼",d:"词义 · 听力 · 拼写 · 词性 · 复数",g:{mean:3,rev:3,hear:3,art:3,spell:4,plural:2}},
+ mix:{e:"⚔️",t:"混合试炼",d:"词汇 · 语法 · 数字 · 句子全部混在一起",g:{mean:3,rev:3,hear:3,art:3,spell:3,plural:2,nhear:2,nread:1,nwrite:1,math:1,price:1,clock:1,konj:3,wfrage:2,pron:1,siedu:1,lquiz:3,order:2,dlg:2,tf:1,pairs:1}},
+ rand:{e:"🎲",t:"命运骰子",d:"所有题型随机乱入 · 每轮抽一张命运牌（限时 / 残烛 / 双倍分…）",g:{mean:2,rev:2,hear:2,art:2,spell:2,plural:1,nhear:1,nread:1,nwrite:1,math:1,price:1,clock:1,konj:2,wfrage:2,pron:1,siedu:1,lquiz:3,order:2,dlg:2,tf:2,pairs:2}},
+ vocab:{e:"📖",t:"词汇试炼",d:"词义 · 听力 · 拼写 · 词性 · 配对",g:{mean:3,rev:3,hear:3,art:3,spell:4,plural:2,tf:2,pairs:2}},
  gram:{e:"📐",t:"语法试炼",d:"变位 · 疑问词 · 代词 · Sie/du",g:{konj:5,wfrage:3,pron:3,siedu:2,art:2,plural:2}},
+ sent:{e:"🧩",t:"句子试炼",d:"拼句 · 对话接龙 · 本课小测",g:{lquiz:5,order:5,dlg:4,wfrage:1,siedu:1}},
+ blitz:{e:"⏳",t:"闪电试炼",d:"每题 8 秒 · 对错判断 · 词义 · 词性",g:{tf:6,mean:3,rev:3,art:3,hear:2,siedu:1}},
  num:{e:"🔢",t:"数字试炼",d:"听写数字 · 读写 · 算术 · 价格 · 钟点",g:{nhear:4,nread:3,nwrite:3,math:3,price:2,ord:2,clock:2}},
  review:{e:"📕",t:"错题复仇",d:"只打你做错过的题，连对 2 次就移出错题本"}};
 function arBuild(mode,len){
   if(mode==="review"){const l=Object.values(arLog()).sort((a,b)=>b.n-a.n||b.t-a.t);return shuffle(l.slice(0,Math.max(len,40))).slice(0,len).map(e=>arRe(e.q))}
-  const g=AR_MODES[mode].g,bag=[];for(const k in g)for(let j=0;j<g[k];j++)bag.push(k);const out=[],seen=new Set();
+  const g=AR_MODES[mode].g,bag=[];const mx=arMax();for(const k in g){if((AR_REQ[k]||1)>mx)continue;for(let j=0;j<g[k];j++)bag.push(k)}if(!bag.length)return[];const out=[],seen=new Set();
   const old=Object.values(arLog()).filter(e=>g[e.q.g]);shuffle(old).slice(0,Math.min(3,Math.floor(len/7))).forEach(e=>{seen.add(e.q.k);out.push(Object.assign(arRe(e.q),{old:1}))});
   let tries=0;while(out.length<len&&tries++<len*40){const k=arR(bag);let q=null;try{q=AR_GEN[k]()}catch(e){q=null}if(!q||seen.has(q.k))continue;
     const last=out.slice(-2);if(last.length===2&&last.every(x=>x.g===q.g))continue;seen.add(q.k);out.push(q)}
@@ -2667,9 +2814,9 @@ function arSet(s){AR.el.dataset.s=s;AR.el.classList.toggle("review",s==="play"&&
 /* ---------- 营地（主页） ---------- */
 function arHome(){arClear();synth&&synth.cancel();$("#arIn").blur();arSet("home");const st=arStats(),lc=arLogCount();
   $("#arMain").innerHTML=`<div class="ar-wrap"><div class="ar-title">${arGateSvg}<h2>Wortgruft</h2><p>词之地牢 · 每一题都是一只怪 · 每轮随机抽题</p></div>
-  <div class="ar-modes">${["mix","vocab","gram","num","review"].map(k=>{const m=AR_MODES[k];const dis=k==="review"&&!lc;return `<button class="ar-mode ${k==="mix"?"main":""}" data-am="${k}"${dis?" disabled":""}><span class="e">${m.e}</span><b>${m.t}</b><small>${dis?"还没有错题，先去打几轮":m.d}</small>${k==="review"&&lc?`<span class="cnt">${lc}</span>`:""}</button>`}).join("")}</div>
+  <div class="ar-modes">${["mix","rand","vocab","gram","sent","num","blitz","review"].map(k=>{const m=AR_MODES[k];const dis=k==="review"&&!lc;return `<button class="ar-mode ${k==="mix"?"main":k==="rand"?"fate":""}" data-am="${k}"${dis?" disabled":""}><span class="e">${m.e}</span><b>${m.t}</b><small>${dis?"还没有错题，先去打几轮":m.d}</small>${k==="review"&&lc?`<span class="cnt">${lc}</span>`:""}</button>`}).join("")}</div>
   <div class="ar-h">每轮题数</div><div class="ar-seg" id="arLen">${[20,30,40].map(n=>`<button class="${AR.len===n?"on":""}" data-n="${n}">${n} 题</button>`).join("")}</div>
-  <div class="ar-h">出题范围</div><div class="ar-seg" id="arLes"><button data-l="all" class="${prac.lessons.length===12?"on":""}">全部</button>${LESSONS.map(l=>`<button data-l="${l.n}" class="${prac.lessons.length<12&&prac.lessons.includes(l.n)?"on":""}">L${l.n}</button>`).join("")}</div>
+  <div class="ar-h">出题范围 <small style="font-family:inherit;font-size:.72rem;color:var(--a-dim)">只出到所选最高一课为止学过的内容</small></div><div class="ar-seg" id="arLes"><button data-l="all" class="${prac.lessons.length===12?"on":""}">全部</button>${LESSONS.map(l=>`<button data-l="${l.n}" class="${prac.lessons.length<12&&prac.lessons.includes(l.n)?"on":""}">L${l.n}</button>`).join("")}</div>
   <div class="ar-links"><button class="ar-link" data-v="log">📕 错题本 <small>${lc?`${lc} 道待复仇`:"空空如也"}</small></button><button class="ar-link" data-v="table">🔢 数字表 <small>0 – 1 000 000 · 点一下听</small></button></div>
   <div class="ar-stat"><span>最高分 <b>${st.best}</b></span><span>已闯 <b>${st.runs}</b> 轮</span><span>全通关 <b>${st.wins}</b> 次</span></div>
   <p class="ar-stat" style="margin-top:6px">电脑上可以按 1–4 选答案，Enter 继续</p></div>`;
@@ -2680,12 +2827,12 @@ function arHome(){arClear();synth&&synth.cancel();$("#arIn").blur();arSet("home"
   $$("#arMain .ar-link").forEach(b=>b.onclick=()=>b.dataset.v==="log"?arLogView():arTable())}
 
 /* ---------- 一轮 ---------- */
-function arStart(mode){arClear();const len=AR.len;AR.review=mode==="review";AR.q=arBuild(mode,len);if(!AR.q.length){toast("错题本是空的");return arHome()}
-  Object.assign(AR,{i:0,hp:AR_HP,combo:0,maxc:0,pts:0,ok:0,miss:[],answered:false,busy:false});arSet("play");arHud();
+function arStart(mode){arClear();const len=AR.len;AR.review=mode==="review";AR.fate=mode==="rand"?arR(AR_FATES):null;AR.tsec=mode==="blitz"?8:(AR.fate&&AR.fate.tsec)||0;AR.mult=(AR.fate&&AR.fate.mult)||1;AR.maxhp=(AR.fate&&AR.fate.hp)||AR_HP;AR.q=arBuild(mode,len);if(!AR.q.length){toast(mode==="review"?"错题本是空的":"所选的课还没学到这类题（数字从 L2 开始）");return arHome()}
+  Object.assign(AR,{i:0,hp:AR.maxhp,combo:0,maxc:0,pts:0,ok:0,miss:[],answered:false,busy:false});arSet("play");arHud();
   $("#arMain").innerHTML=`<div class="ar-scene"><svg class="ar-torch l" viewBox="0 0 26 64" aria-hidden="true"><path d="M9 30h8l-2 32h-4Z" fill="#3b2414" stroke="#0b0708" stroke-width="2"/><path d="M6 28h14v5H6Z" fill="#5d4837" stroke="#0b0708" stroke-width="2"/><g class="fl"><path d="M13 2C7 10 5 16 6 21c1 5 13 5 14 0 1-5-1-11-7-19Z" fill="#ff7a30"/><path d="M13 11c-3 4-4 7-3 9 1 3 5 3 6 0 1-2 0-5-3-9Z" fill="#ffd36a"/></g></svg><svg class="ar-torch r" viewBox="0 0 26 64" aria-hidden="true"><path d="M9 30h8l-2 32h-4Z" fill="#3b2414" stroke="#0b0708" stroke-width="2"/><path d="M6 28h14v5H6Z" fill="#5d4837" stroke="#0b0708" stroke-width="2"/><g class="fl"><path d="M13 2C7 10 5 16 6 21c1 5 13 5 14 0 1-5-1-11-7-19Z" fill="#ff7a30"/><path d="M13 11c-3 4-4 7-3 9 1 3 5 3 6 0 1-2 0-5-3-9Z" fill="#ffd36a"/></g></svg><div class="ar-foe" id="arFoe"></div><div class="ar-shadow"></div><div class="ar-foename" id="arFoeName"></div></div><div class="ar-card" id="arCard"></div>`;
-  arBanner(AR.review?"Rache!":"Runde 1");arShow()}
+  arBanner(AR.review?"Rache!":"Runde 1");const fb=AR.fate?AR.fate.n+" · "+AR.fate.d:AR.tsec?"⏳ 每题 "+AR.tsec+" 秒":"";if(fb)setTimeout(()=>{const b=document.createElement("div");b.className="ar-banner fate";b.textContent=fb;AR.el.appendChild(b);setTimeout(()=>b.remove(),2600)},1300);arShow()}
 function arBanner(t){const b=document.createElement("div");b.className="ar-banner";b.textContent=t;AR.el.appendChild(b);setTimeout(()=>b.remove(),1400)}
-function arHud(lostAt,gain){$("#arHp").innerHTML=Array.from({length:AR_HP},(_,k)=>arFlame(k<AR.hp)).join("");const hs=$$("#arHp svg");if(lostAt!=null&&hs[lostAt])hs[lostAt].classList.add("lost");if(gain&&hs[AR.hp-1])hs[AR.hp-1].classList.add("gain");
+function arHud(lostAt,gain){$("#arHp").innerHTML=Array.from({length:AR.maxhp||AR_HP},(_,k)=>arFlame(k<AR.hp)).join("");const hs=$$("#arHp svg");if(lostAt!=null&&hs[lostAt])hs[lostAt].classList.add("lost");if(gain&&hs[AR.hp-1])hs[AR.hp-1].classList.add("gain");
   $("#arBar").style.width=(AR.i/AR.q.length*100)+"%";$("#arRoom").textContent=`Raum ${Math.min(AR.i+1,AR.q.length)} / ${AR.q.length}`;$("#arPts").textContent=AR.pts;
   const c=$("#arCombo");const t=AR.combo>=3?"🔥 ×"+AR.combo:"";if(c.textContent!==t){c.textContent=t;c.classList.remove("big");void c.offsetWidth;if(t)c.classList.add("big")}}
 function arIsBoss(){return!AR.review&&AR.i===AR.q.length-1}
@@ -2696,21 +2843,22 @@ function arShow(){const q=AR.q[AR.i];AR.cur=q;AR.answered=false;AR.busy=false;ar
   const card=$("#arCard");card.className="ar-card";void card.offsetWidth;card.classList.add("in");
   card.innerHTML=`<div class="ar-tag"><span>${q.tag}</span>${q.old?'<span class="old">🩸 旧敌（错过的题）</span>':""}</div><div class="ar-p">${q.p}</div><div class="ar-sub">${q.sub||""}${q.say&&!/data-arsay/.test(q.p)?` <button class="ar-play sm" data-arsay aria-label="再听一遍">🔊</button>`:""}</div>`;
   $("#arVerdict").hidden=true;$("#arNext").hidden=true;const opts=$("#arOpts"),row=$("#arInRow"),inp=$("#arIn");
-  if(q.type==="mc"){row.hidden=true;if(document.activeElement===inp)inp.blur();opts.hidden=false;opts.className="ar-opts"+(q.g==="art"?" three":"");
+  if(q.type==="order"||q.type==="pairs"){row.hidden=true;if(document.activeElement===inp)inp.blur();opts.hidden=false;arRenderSpecial(q,opts)}
+  else if(q.type==="mc"){row.hidden=true;if(document.activeElement===inp)inp.blur();opts.hidden=false;opts.className="ar-opts"+(q.g==="art"?" three":"")+(q.g==="tf"?" tf":"");
     opts.innerHTML=q.opts.map((o,k)=>`<button type="button" class="ar-opt ${q.g==="art"?o:""}" data-k="${k}"><i>${k+1}</i>${esc(o)}</button>`).join("");
     $$(".ar-opt",opts).forEach(b=>b.onclick=()=>arPick(b))}
   else{opts.hidden=true;opts.innerHTML="";row.hidden=false;$("#arKeys").style.display=q.num?"none":"";const im=q.num?"numeric":"text";
     const had=document.activeElement===inp;if(inp.getAttribute("inputmode")!==im){inp.setAttribute("inputmode",im);if(had){inp.blur()}}inp.value="";inp.className="";inp.disabled=false;inp.placeholder=q.num?"写数字…":"在这里输入…";
     inp.focus({preventScroll:true})}
-  if(q.say)arLater(()=>speak(q.say),q.g==="hear"||q.g==="nhear"?350:500)}
+  if(q.say)arLater(()=>speak(q.say),q.g==="hear"||q.g==="nhear"?350:500);arTimerStart(q)}
 function arPick(b){if(AR.answered||AR.busy)return;const q=AR.cur;const val=q.opts[+b.dataset.k];const good=val===q.a;
   $$("#arOpts .ar-opt").forEach(x=>{const v=q.opts[+x.dataset.k];if(v===q.a)x.classList.add("ok");else if(x!==b)x.classList.add("dim")});if(!good)b.classList.add("bad");arResolve(good,good?2:0)}
 function arCheckIn(){const q=AR.cur,inp=$("#arIn");if(!q||q.type!=="in"||AR.answered)return;const v=inp.value.trim();if(!v){inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");return}
   let r;if(q.num){r=parseInt(v.replace(/\D/g,""),10)===+q.a[0]?2:0}else r=checkFill(v,q.a);inp.classList.add(r?"ok":"bad");arResolve(!!r,r)}
-function arResolve(good,r){const q=AR.cur;AR.answered=true;const boss=arIsBoss();const fe=$("#arFoe");
-  if(good){AR.ok++;AR.combo++;AR.maxc=Math.max(AR.maxc,AR.combo);let g=10+Math.min(AR.combo-1,10)*2;if(boss)g*=2;if(q.old||AR.review)g+=5;AR.pts+=g;
+function arResolve(good,r){const q=AR.cur;AR.answered=true;const tb=$("#arCard .ar-timer");if(tb)tb.classList.add("stop");const boss=arIsBoss();const fe=$("#arFoe");
+  if(good){AR.ok++;AR.combo++;AR.maxc=Math.max(AR.maxc,AR.combo);let g=10+Math.min(AR.combo-1,10)*2;if(boss)g*=2;if(q.old||AR.review)g+=5;g*=AR.mult||1;AR.pts+=g;
     fe.querySelector(".ar-slash").classList.add("go");fe.classList.remove("in");void fe.offsetWidth;fe.classList.add("hit");arDmg("+"+g);SND.hit();
-    let gain=false;if(!AR.review&&AR.combo%5===0&&AR.hp<AR_HP){AR.hp++;gain=true}
+    let gain=false;if(!AR.review&&AR.combo%5===0&&AR.hp<(AR.maxhp||AR_HP)){AR.hp++;gain=true}
     const mastered=(q.old||AR.review)?arLogHit(q):false;
     arLater(()=>{fe.classList.add("dead");arBurst()},260);
     const v=$("#arVerdict");v.className="ar-verdict ok";v.innerHTML=`${r===1?"✓ 基本正确，注意拼写：":"✓ Richtig! "}<b>${esc(q.show)}</b>${gain?"<small>🔥 连对 5 题，恢复 1 点灵火</small>":""}${mastered?"<small>📕 这道错题已经掌握，移出错题本</small>":""}`;v.hidden=false;
