@@ -123,7 +123,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top:
 <div class="wrap">
   <a class="back" href="index.html">← Software Security 目录</a>
   <h1><span class="grad">Software Security</span> MC 复习</h1>
-  <p class="sub">点选答案即时判分，附英文解析 + 中文注释 + 相关知识点。按 MC2 / MC3 / MC5 / MC6 / MC8 / MC9 分类。</p>
+  <p class="sub">点选答案即时判分，附英文解析 + 中文注释 + 相关知识点。按 MC2 / MC3 / MC5 / MC6 / MC8 / MC9 / MC10 分类。</p>
 
   <div class="bar">
     <div class="tabs" id="tabs"></div>
@@ -775,6 +775,109 @@ const DATA = [
     kp: [
       'Risk-based prioritization: risk ≈ likelihood × impact. Exposure and history raise likelihood; sensitivity and privilege raise impact. <span class="zhc">风险 = 可能性 × 影响</span>',
       'Typical high-risk areas: authentication, authorization, session handling, crypto, input parsing, file upload, payment. <span class="zhc">典型高风险模块</span>'] }
+]},
+
+{ id: 'MC10', name: 'MC10 · Threat Modeling: Attack Trees, STRIDE & CAPEC', zh: '威胁建模：攻击树、STRIDE 与 CAPEC', labels: 'ABCD', qs: [
+  { q: 'In an attack tree, an attacker can achieve a parent goal in two different ways: (i) stealing a password; (ii) exploiting a password-reset weakness. How should the relationship between these two branches be represented?',
+    qzh: '攻击树中，攻击者可以用两种不同方式实现父目标：(i) 窃取密码；(ii) 利用密码重置漏洞。这两个分支之间的关系应如何表示？',
+    opts: ['As an OR relationship', 'As an AND relationship', 'As a trust boundary', 'As a probability annotation'],
+    ans: 0,
+    en: 'Either branch alone is enough to reach the parent goal, so they are alternatives: an OR node. An AND node is used only when all child steps must be completed together.',
+    zh: '两条路径<b>任选其一</b>就能达成父目标 → <b>OR 节点</b>。只有当所有子步骤都必须完成时（例如"拿到密码 <b>且</b> 绕过 MFA"）才用 <b>AND</b>。',
+    why: [
+      'Correct: alternative ways to the same goal = OR. <span class="zhc">正确：多种可选方式 = OR。</span>',
+      'Wrong: AND means both steps are required. <span class="zhc">错：AND 表示两步都必须完成。</span>',
+      'Wrong: trust boundaries belong to data flow diagrams, not attack trees. <span class="zhc">错：信任边界是数据流图里的概念。</span>',
+      'Wrong: probabilities or costs can be added as annotations, but they do not express the logical relationship. <span class="zhc">错：概率/成本只是附加标注，不表示逻辑关系。</span>'],
+    kp: [
+      'Attack tree: root = attacker goal; children = sub-goals/steps; leaves = concrete attacks. <span class="zhc">根 = 攻击目标，叶子 = 具体攻击步骤</span>',
+      'OR node: cost = cheapest child. AND node: cost = sum of all children. Defenders only need to block every OR path, but one step of an AND path. <span class="zhc">OR 取最便宜的分支；AND 要累加所有分支</span>'] },
+
+  { q: 'Which statement best distinguishes CAPEC, CWE, and CVE?',
+    qzh: '哪项最能区分 CAPEC、CWE 和 CVE？',
+    opts: [
+      'CAPEC describes weaknesses, CWE identifies individual vulnerabilities, and CVE describes attack patterns.',
+      'CAPEC lists affected products, CWE lists security requirements, and CVE lists attack trees.',
+      'CAPEC describes attack patterns, CWE describes weakness types, and CVE identifies specific publicly known vulnerabilities.',
+      'CAPEC and CWE identify individual vulnerabilities, while CVE describes general attack techniques.'],
+    ans: 2,
+    en: 'CAPEC (Common Attack Pattern Enumeration and Classification) catalogues how attackers attack. CWE (Common Weakness Enumeration) catalogues types of weaknesses in software. CVE (Common Vulnerabilities and Exposures) gives IDs to specific, publicly known vulnerabilities in specific products.',
+    zh: '<b>CAPEC = 攻击模式</b>（攻击者怎么攻击）；<b>CWE = 弱点类型</b>（代码里哪类错误，如 CWE-89 SQL 注入）；<b>CVE = 具体的已公开漏洞</b>（某产品某版本的某个漏洞，如 CVE-2021-44228 Log4Shell）。',
+    why: [
+      'Wrong: all three definitions are shuffled. <span class="zhc">错：三者定义被打乱。</span>',
+      'Wrong: none of these match. <span class="zhc">错：完全对不上。</span>',
+      'Correct. <span class="zhc">正确。</span>',
+      'Wrong: only CVE identifies individual vulnerabilities; CAPEC describes attack techniques. <span class="zhc">错：只有 CVE 指具体漏洞。</span>'],
+    kp: [
+      'Abstraction: CAPEC (attack side, general) ↔ CWE (weakness side, general) ↔ CVE (concrete instance). They cross-reference each other. <span class="zhc">三者互相引用：攻击模式利用弱点类型，具体漏洞归类到 CWE</span>',
+      'Example: CAPEC-66 SQL Injection exploits CWE-89; CVE entries for SQL injection in specific products map to CWE-89. CVSS scores the severity of a CVE. <span class="zhc">例子与 CVSS 的作用</span>'] },
+
+  { q: 'A user performs a sensitive operation but later denies having performed it. The application cannot provide reliable records linking the operation to that user. Which STRIDE category is most relevant?',
+    qzh: '用户执行了敏感操作后否认，应用无法提供可靠记录把操作和该用户关联起来。最相关的 STRIDE 类别是？',
+    opts: ['Repudiation', 'Denial of Service', 'Spoofing', 'Information Disclosure'],
+    ans: 0,
+    en: 'Repudiation means a user can deny an action and the system cannot prove otherwise. The countermeasure is non-repudiation: reliable, tamper-resistant audit logs, digital signatures and strong authentication.',
+    zh: '<b>Repudiation（抵赖）</b>：用户否认做过某事，系统拿不出证据。对策是<b>不可抵赖性</b>：可靠且防篡改的审计日志、数字签名、强认证。和 MC9 的日志题、MC3 的日志保护题相关联。',
+    why: [
+      'Correct: denying an action without evidence = repudiation. <span class="zhc">正确。</span>',
+      'Wrong: DoS is about making the service unavailable. <span class="zhc">错：拒绝服务是让服务不可用。</span>',
+      'Wrong: spoofing is pretending to be someone else. <span class="zhc">错：伪装是冒充他人身份。</span>',
+      'Wrong: information disclosure is leaking data to unauthorized people. <span class="zhc">错：信息泄露是数据被未授权者看到。</span>'],
+    kp: [
+      'STRIDE ↔ violated property: Spoofing–Authentication, Tampering–Integrity, Repudiation–Non-repudiation, Information disclosure–Confidentiality, Denial of service–Availability, Elevation of privilege–Authorization. <span class="zhc">STRIDE 与被破坏的安全属性一一对应</span>'] },
+
+  { q: "A team writes a scenario in which a malicious user attempts to access another customer's account by manipulating an object identifier. Which threat modelling technique is most directly represented?",
+    qzh: '团队写了一个场景：恶意用户通过篡改对象标识符访问其他客户的账户。最直接对应哪种威胁建模技术？',
+    opts: ['An attack tree', 'A data flow diagram', 'A misuse case', 'A normal use case'],
+    ans: 2,
+    en: 'A misuse (abuse) case is a use-case-style scenario written from the attacker\'s point of view: what a malicious actor tries to do with the system. Here the scenario describes a malicious user and a concrete abuse (IDOR).',
+    zh: '<b>Misuse case（滥用用例）</b>：用"用例"的形式从<b>攻击者视角</b>描述场景。题干关键词：<b>scenario</b> + <b>malicious user</b>。这里描述的攻击就是 IDOR（不安全的直接对象引用，水平越权）。',
+    why: [
+      'Wrong: an attack tree is a hierarchical decomposition of a goal, not a single scenario. <span class="zhc">错：攻击树是目标分解的层级结构。</span>',
+      'Wrong: a DFD models data flows and trust boundaries of the system. <span class="zhc">错：数据流图描述系统的数据流与信任边界。</span>',
+      'Correct: a scenario of malicious use = misuse case. <span class="zhc">正确：恶意使用场景 = 滥用用例。</span>',
+      'Wrong: a normal use case describes legitimate user behaviour. <span class="zhc">错：普通用例描述正常用户行为。</span>'],
+    kp: [
+      'Misuse cases "threaten" normal use cases; security use cases "mitigate" misuse cases. They help derive security requirements and test cases (compare MC6 Q5). <span class="zhc">滥用用例可用来推导安全需求和测试用例</span>',
+      'IDOR: change id=123 to id=124 and see another user\'s data. Fix: check object ownership on the server for every request. <span class="zhc">IDOR 的例子与修复</span>'] },
+
+  { q: 'A threat modeller creates a tree with the root goal "Gain unauthorised access to an administrator account." The goal is decomposed into several possible attack strategies. What does this tree primarily represent?',
+    qzh: '威胁建模者画了一棵树，根目标是"未经授权访问管理员账户"，并分解为若干可能的攻击策略。这棵树主要表示什么？',
+    opts: [
+      'A list of security requirements ordered by priority',
+      'A record of vulnerabilities found during testing',
+      "The application's normal execution flow",
+      'A hierarchy of possible attack steps and strategies'],
+    ans: 3,
+    en: 'This is an attack tree: the root is the attacker\'s goal, and it is broken down hierarchically into sub-goals and concrete attack steps, combined with AND/OR nodes.',
+    zh: '这就是<b>攻击树</b>：根节点是攻击目标，逐层分解为子目标和具体攻击步骤，形成<b>可能攻击路径的层级结构</b>。',
+    why: [
+      'Wrong: requirements may be derived from it, but the tree itself models attacks. <span class="zhc">错：可从中推导需求，但树本身描述攻击。</span>',
+      'Wrong: it describes possible attacks, not confirmed test findings. <span class="zhc">错：是可能的攻击，不是测试结果。</span>',
+      'Wrong: normal flow is a use case or flowchart. <span class="zhc">错：正常流程是用例/流程图。</span>',
+      'Correct. <span class="zhc">正确。</span>'],
+    kp: [
+      'Leaves can be annotated with cost, difficulty, required skill or probability to find the most likely path. <span class="zhc">叶子可标注成本、难度、概率，找出最可能的攻击路径</span>',
+      'Compare: DFD = what the system looks like; STRIDE = what can go wrong per element; attack tree = how a goal can be reached; misuse case = scenario from attacker view. <span class="zhc">四种威胁建模技术对比</span>'] },
+
+  { q: 'A development team consults CAPEC after identifying that an application accepts user-controlled file paths. How can the catalogue help the team?',
+    qzh: '团队发现应用接受用户可控的文件路径后查阅 CAPEC。这个目录能如何帮助团队？',
+    opts: [
+      "It can prove whether the application's implementation is exploitable.",
+      'It can automatically patch the affected application code.',
+      'It can determine the exact risk of the application without further analysis.',
+      'It can suggest attack patterns involving path manipulation and related attack techniques.'],
+    ans: 3,
+    en: 'CAPEC is a knowledge catalogue of attack patterns. Given a feature like user-controlled file paths, it points the team to relevant patterns (e.g., path traversal, CAPEC-126) with descriptions, prerequisites and mitigations, which feed threat modelling and testing.',
+    zh: 'CAPEC 是<b>攻击模式知识库</b>：能提示相关攻击（如<b>路径遍历 Path Traversal</b>，<code>../../etc/passwd</code>），给出前提条件与缓解措施，帮助威胁建模和设计测试。它本身不能证明、修复或精确评估风险。',
+    why: [
+      'Wrong: a catalogue cannot prove exploitability; that needs testing/analysis. <span class="zhc">错：证明可利用性需要测试。</span>',
+      'Wrong: CAPEC is documentation, not a patching tool. <span class="zhc">错：CAPEC 只是文档，不能打补丁。</span>',
+      'Wrong: risk depends on the specific application context. <span class="zhc">错：风险取决于具体上下文。</span>',
+      'Correct: it suggests relevant attack patterns. <span class="zhc">正确：提供相关攻击模式。</span>'],
+    kp: [
+      'Path traversal = CAPEC-126, weakness CWE-22. Fix: canonicalize the path and check it stays inside an allowed base directory, or map user input to an allow-list of file IDs. <span class="zhc">路径遍历的编号与修复</span>',
+      'Absolute words ("prove", "automatically", "exact ... without further analysis") usually mark wrong options. <span class="zhc">绝对化说法通常是错项</span>'] }
 ]}
 ];
 
