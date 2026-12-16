@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#120b0a">
+<title>ICS 密码冥府</title>
+<meta name="claude:search" content="一个中文的密码学解谜游戏网页，分成七个地下领域：古典密码、DES、AES 与有限域、模运算与快速幂、RSA、Diffie-Hellman 与 ElGamal、椭圆曲线。每一关都要一步步亲手算出加密和解密的中间值，提示用转盘、S 盒表、状态矩阵、点阵图等图形展示。暗色手绘哥特风，烛火、羊皮纸和余烬光效，适配手机，像一个闯关式的密码学练习册。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
+<style>
+:root{color-scheme:dark;
+ --bg:#120b0a;--bg2:#1c1210;--pan:#241915;--pan2:#2f221b;--pap:#3a2a20;--ink:#f2e6cc;--dim:#b9a585;--mute:#8a7660;
+ --gold:#e8b452;--gold2:#ffd98a;--blood:#cf3d4a;--ember:#ff8a3d;--soul:#5fdcc2;--line:#5c4636;--line2:#7a5d45;
+ --f-brush:"Ma Shan Zheng","STKaiti","KaiTi","Kaiti SC",serif;
+ --f-fell:"IM Fell English SC","IM Fell English",Georgia,serif;
+ --f-body:"PingFang SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+ --f-mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+ --rr:16px 20px 14px 22px/20px 14px 22px 16px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+b,strong{color:var(--gold2);font-weight:700}
+code,.m{font-family:var(--f-mono);font-size:.92em;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:5px;color:#ffe3b0;overflow-wrap:anywhere}
+sub,sup{line-height:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- app frame ---------- */
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+ background:radial-gradient(120% 60% at 50% -8%,#4a2318 0%,#231310 42%,var(--bg) 100%);
+ padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#fx::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 140px 40px rgba(0,0,0,.8)}
+.emb{position:absolute;bottom:-8px;width:4px;height:4px;border-radius:50%;background:#ffb25a;box-shadow:0 0 8px 2px rgba(255,120,40,.65);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}80%{opacity:.4}100%{transform:translate3d(var(--dx,20px),-105vh,0);opacity:0}}
+#top{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:56px;flex:0 0 auto}
+#top .bk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1.5px solid var(--line2);color:var(--dim);font-size:1.2rem;flex:0 0 auto}
+#top .tt{flex:1;min-width:0}
+#top .tt b{display:block;font-family:var(--f-brush);font-weight:400;font-size:1.35rem;line-height:1.1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .tt span{display:block;font-size:.8rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .fl{display:flex;gap:1px;flex:0 0 auto}
+#top .fl svg{width:22px;height:28px}
+#top .fl .off{opacity:.2;filter:grayscale(1)}
+#main{position:relative;z-index:1;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px 24px}
+.wrap{max-width:760px;margin:0 auto}
+#dock{position:relative;z-index:3;flex:0 0 auto;background:linear-gradient(180deg,#2b1d16,#140c0a);border-top:2px solid var(--gold);box-shadow:0 -10px 30px rgba(0,0,0,.55);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:none}
+#dock.on{display:block}
+#dock .in{max-width:760px;margin:0 auto}
+
+/* ---------- home ---------- */
+.hero{position:relative;margin:0 -16px;padding:4px 16px 0;text-align:center}
+.hero svg.scene{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
+.hero h1{font-family:var(--f-brush);font-weight:400;font-size:clamp(2.5rem,11vw,3.4rem);line-height:1.05;margin:-6px 0 2px;color:var(--ink);text-shadow:0 0 18px rgba(255,140,60,.35),0 3px 0 #000}
+.hero .en{font-family:var(--f-fell);color:var(--gold);letter-spacing:.04em;font-size:1rem}
+.hero p{color:var(--dim);margin:8px auto 0;max-width:34em;font-size:.95rem}
+.stats{display:flex;justify-content:center;gap:18px;margin:12px 0 6px;flex-wrap:wrap}
+.stats div{text-align:center}
+.stats b{display:block;font-family:Georgia,var(--f-body);font-size:1.6rem;line-height:1;color:var(--gold)}
+.stats span{font-size:.8rem;color:var(--dim)}
+.realms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}
+.realm{position:relative;display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px 12px 10px;border-radius:var(--rr);
+ background:linear-gradient(135deg,var(--pan2),var(--pan));border:2px solid var(--line);box-shadow:0 6px 0 #0a0605,0 10px 24px rgba(0,0,0,.45);transition:transform .15s}
+.realm:active{transform:translateY(2px)}
+.realm .em{flex:0 0 auto;width:78px;height:78px}
+.realm .em svg{width:100%;height:100%}
+.realm h3{margin:0;font-family:var(--f-brush);font-weight:400;font-size:1.45rem;line-height:1.1;color:var(--c,var(--gold))}
+.realm .s{font-size:.85rem;color:var(--dim);margin:2px 0 6px}
+.realm .pg{height:8px;border-radius:6px;background:rgba(0,0,0,.45);overflow:hidden;border:1px solid var(--line)}
+.realm .pg i{display:block;height:100%;background:linear-gradient(90deg,#7a2c14,var(--c,var(--gold)));border-radius:6px}
+.realm .n{font-size:.78rem;color:var(--mute);margin-top:4px}
+.sect{font-family:var(--f-brush);font-weight:400;font-size:1.5rem;color:var(--gold);margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+.sect::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line2),transparent)}
+.foot{color:var(--mute);font-size:.8rem;text-align:center;margin:28px 0 8px}
+
+/* ---------- realm page ---------- */
+.rhead{display:flex;gap:14px;align-items:center;margin:4px 0 10px}
+.rhead .em{width:96px;height:96px;flex:0 0 auto}
+.rhead h2{margin:0;font-family:var(--f-brush);font-weight:400;font-size:2.2rem;line-height:1.05;color:var(--c)}
+.rhead p{margin:4px 0 0;color:var(--dim);font-size:.92rem}
+.codex{border-radius:var(--rr);background:var(--pap);border:2px solid var(--line2);padding:12px 14px;margin:10px 0 4px;position:relative}
+.codex summary{cursor:pointer;font-family:var(--f-brush);font-size:1.2rem;color:var(--gold2);list-style:none;display:flex;align-items:center;gap:8px;min-height:32px}
+.codex summary::-webkit-details-marker{display:none}
+.codex summary::after{content:"展开";margin-left:auto;font-family:var(--f-body);font-size:.8rem;color:var(--dim)}
+.codex[open] summary::after{content:"收起"}
+.codex ul{margin:8px 0 0;padding-left:1.2em}
+.codex li{margin:4px 0}
+.lvls{display:grid;gap:10px;margin-top:14px}
+.lv{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:var(--rr);background:var(--pan);border:2px solid var(--line);min-height:64px}
+.lv .no{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:1.15rem;font-weight:700;background:radial-gradient(circle at 35% 30%,#4a3426,#1a110d);border:2px solid var(--c,var(--gold));color:var(--c,var(--gold))}
+.lv .tx{flex:1;min-width:0}
+.lv .tx b{display:block;color:var(--ink);font-weight:600}
+.lv .tx span{display:block;font-size:.82rem;color:var(--dim)}
+.lv .st{display:flex;flex:0 0 auto}
+.lv .st svg{width:16px;height:21px}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:8px;margin-right:4px;border:1px solid var(--line2);color:var(--dim);line-height:1.6}
+.tag.e{border-color:#8a5a2a;color:#ffc27a}.tag.d{border-color:#2f7a6c;color:#8ff0db}.tag.x{border-color:#7a3a4a;color:#ff9fb0}
+
+/* ---------- level page ---------- */
+.brief{border-radius:var(--rr);background:linear-gradient(180deg,var(--pap),#2c2019);border:2px solid var(--line2);padding:12px 14px;margin:6px 0 12px;font-size:.95rem}
+.brief .who{display:flex;gap:10px;align-items:flex-start}
+.brief .who svg{flex:0 0 auto;width:54px;height:54px}
+.brief .story{font-style:italic;color:#e9d6b0;font-family:var(--f-fell),var(--f-body)}
+.brief .rule{margin-top:8px}
+.brief .rule p{margin:6px 0}
+.vis{margin:0 0 12px;border-radius:var(--rr);background:radial-gradient(120% 100% at 50% 0%,#2a1d17,#160e0c);border:2px solid var(--line);padding:12px;position:relative}
+.vis:empty{display:none}
+.vis svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.log{display:grid;gap:8px;margin-bottom:12px}
+.lg{border-left:3px solid var(--soul);background:rgba(95,220,194,.06);border-radius:0 12px 12px 0;padding:6px 10px;font-size:.9rem}
+.lg .q{color:var(--dim)}
+.lg .a{font-family:var(--f-mono);color:var(--soul);font-weight:700}
+.lg .w{color:#d8cdb6;margin-top:2px}
+.ask{padding:2px 2px 8px;position:relative;max-height:34vh;overflow-y:auto}
+.ask .k{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--gold)}
+.ask .qq{font-size:1rem;line-height:1.5;margin:4px 0 0}
+.ask .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hintb{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;min-height:36px;flex:0 0 auto;border-radius:20px;border:1.5px dashed var(--soul);color:var(--soul);font-size:.88rem}
+.hintb svg{width:22px;height:22px}
+.hint{margin:0 0 12px;border-radius:14px;background:#14201d;border:1.5px solid #2f6a5f;padding:10px 12px;font-size:.93rem;animation:pop .25s ease-out}
+.hint .t{color:var(--soul);font-weight:700;font-size:.85rem;margin-bottom:4px}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+.msg{font-size:.9rem;margin-top:4px}.msg:empty{display:none}
+.msg.bad{color:#ff8c95}.msg.ok{color:var(--soul)}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.flash .qq{animation:flash .7s ease-out}
+@keyframes flash{0%{color:#5fdcc2}100%{color:inherit}}
+
+/* dock inputs */
+.disp{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.disp .v{flex:1;min-height:46px;border-radius:12px;background:#0b0706;border:2px solid var(--line2);display:flex;align-items:center;padding:0 12px;font-family:var(--f-mono);font-size:1.35rem;letter-spacing:.08em;color:var(--gold2);overflow-x:auto;white-space:nowrap}
+.disp .v.ph{color:var(--mute);font-family:var(--f-body);font-size:.95rem;letter-spacing:0}
+.disp .v .cur{display:inline-block;width:2px;height:1.2em;background:var(--gold);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.kp{display:grid;gap:6px}
+.kp.num{grid-template-columns:repeat(6,minmax(0,1fr))}
+.kp.hex{grid-template-columns:repeat(6,minmax(0,1fr))}
+.kp.abc{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.kp button,.ch button,.bits button{min-height:44px;border-radius:12px;background:linear-gradient(180deg,#3b2b21,#2a1e18);border:1.5px solid var(--line2);box-shadow:0 3px 0 #0a0605;font-size:1.15rem;font-weight:600}
+.kp.abc button{min-height:44px;font-size:1rem;padding:0}
+.kp button:active,.ch button:active,.bits button:active{transform:translateY(2px);box-shadow:0 1px 0 #0a0605}
+.kp .go,.go{background:linear-gradient(180deg,#c9892c,#8a531a)!important;border-color:#f0c070!important;color:#fff7e6;font-family:var(--f-brush);font-size:1.25rem!important;font-weight:400}
+.kp .w2{grid-column:span 2}.kp .w3{grid-column:span 3}
+.ch{display:grid;gap:8px}
+.ch button{text-align:left;padding:8px 12px;font-size:.95rem;font-weight:500;line-height:1.4}
+.ch{max-height:38vh;overflow-y:auto}
+.ch.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ch.two button{text-align:center}
+.bits{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.bits button{width:clamp(30px,10vw,44px);font-family:var(--f-mono);font-size:1.3rem;padding:0}
+.bits button.on{background:linear-gradient(180deg,#e8b452,#a8701e);color:#1a0f08;border-color:#ffe0a0}
+.bits .gap{width:8px}
+.seqv{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;align-items:center;margin-bottom:8px;padding:6px;border-radius:12px;background:#0b0706;border:2px solid var(--line2)}
+.seqv span{padding:4px 10px;border-radius:10px;background:#3a2a20;border:1px solid var(--gold);font-size:.9rem}
+.tapnote{text-align:center;color:var(--soul);padding:10px;font-size:.95rem}
+.dockrow{display:flex;gap:8px}
+.dockrow>*{flex:1}
+
+/* end card */
+.end{text-align:center;border-radius:var(--rr);background:radial-gradient(120% 90% at 50% 0%,#4a2a1a,#221612);border:2px solid var(--gold);padding:18px 14px;margin:6px 0 14px;animation:pop .4s ease-out}
+.end h3{font-family:var(--f-brush);font-weight:400;font-size:2rem;margin:4px 0;color:var(--gold2)}
+.end .bigfl{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.end .bigfl svg{width:40px;height:52px}
+.end .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:14px;background:linear-gradient(180deg,#3b2b21,#2a1e18);border:1.5px solid var(--line2);box-shadow:0 3px 0 #0a0605;font-weight:600}
+.sum{text-align:left;border-radius:var(--rr);background:var(--pap);border:2px solid var(--line2);padding:12px 14px;margin-bottom:12px}
+.sum h4{margin:0 0 6px;font-family:var(--f-brush);font-weight:400;font-size:1.3rem;color:var(--gold)}
+
+/* ---------- visual building blocks ---------- */
+.cap{font-size:.82rem;color:var(--dim);text-align:center;margin-top:6px}
+.grid{display:grid;gap:4px;justify-content:center}
+.cell{min-width:30px;height:34px;display:grid;place-items:center;border-radius:8px;background:#2a1e18;border:1.5px solid var(--line);font-family:var(--f-mono);font-weight:700;font-size:1rem;color:var(--ink)}
+.cell.hl{background:#5a3a16;border-color:var(--gold);color:#fff1cf;box-shadow:0 0 10px rgba(232,180,82,.5)}
+.cell.h2{background:#173a33;border-color:var(--soul);color:#dffff8;box-shadow:0 0 10px rgba(95,220,194,.45)}
+.cell.h3{background:#4a1820;border-color:var(--blood);color:#ffe0e3}
+.cell.dim{opacity:.35}
+.cell.k{background:transparent;border-color:transparent;color:var(--gold);font-family:var(--f-fell)}
+button.cell{cursor:pointer}
+button.cell:active{transform:scale(.94)}
+table.tb{border-collapse:separate;border-spacing:3px;margin:0 auto;font-family:var(--f-mono);font-size:13px}
+table.tb th{color:var(--gold);font-weight:600;padding:2px 4px;text-align:center}
+table.tb td{background:#2a1e18;border:1px solid var(--line);border-radius:6px;text-align:center;padding:5px 4px;min-width:26px;color:var(--ink)}
+table.tb td.hl{background:#5a3a16;border-color:var(--gold);color:#fff1cf}
+table.tb td.h2{background:#173a33;border-color:var(--soul);color:#dffff8}
+table.tb td.rw,table.tb td.cl{background:#2c2418}
+table.tb td button{display:block;width:100%;min-height:30px;font:inherit;color:inherit}
+table.tb.wide td{padding:0;min-width:28px}
+.eq{font-family:var(--f-mono);font-size:1rem;text-align:center;line-height:1.9;color:var(--ink)}
+.eq .g{color:var(--gold2)}.eq .s{color:var(--soul)}.eq .r{color:#ff9aa3}
+.bar{display:flex;align-items:flex-end;gap:2px;height:120px;justify-content:center}
+.bar button{flex:1 1 0;max-width:22px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;padding:0}
+.bar button i{display:block;width:100%;background:linear-gradient(180deg,var(--gold),#7a4a1a);border-radius:4px 4px 0 0}
+.bar button.hl i{background:linear-gradient(180deg,var(--soul),#1f6a5c)}
+.bar button span{font-family:var(--f-mono);font-size:11px;color:var(--dim);line-height:1.3}
+.ctl{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px;flex-wrap:wrap}
+.ctl .btn{min-height:44px;padding:0 14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;background:#0b0706;border:1px solid var(--line2);font-family:var(--f-mono);color:var(--gold2)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.92rem}
+.kv dt{color:var(--dim)}.kv dd{margin:0;font-family:var(--f-mono);color:var(--gold2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="fx"></div>
+ <header id="top"></header>
+ <main id="main"><div class="wrap" id="view"><p style="text-align:center;margin-top:30vh;color:#b9a585">烛火点燃中……</p></div></main>
+ <footer id="dock"><div class="in" id="dockin"></div></footer>
+</div>
+<script>
+/* ===== hand-drawn SVG art (original) ===== */
+const ART = {};
+ART.flame = (on = true, id = '') => `<svg viewBox="0 0 24 32" class="${on ? '' : 'off'}" aria-hidden="true"><defs><radialGradient id="fg${id}" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff4c2"/><stop offset=".45" stop-color="#ffb347"/><stop offset="1" stop-color="#d2402a"/></radialGradient></defs><path d="M12 1.5c1.2 5.3 7.8 8.6 8.6 15.8.7 6.5-3.6 13-8.6 13.2S2.8 25.6 3.3 19.4c.4-4.6 3.2-6.2 3.9-10 1.2 2 1.4 4 1 6 2.6-2.5 4.6-7.6 3.8-13.9z" fill="url(#fg${id})" stroke="#2a0e06" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 30c-2.6-.2-4.5-2.6-4.2-5.4.3-2.5 2.4-3.6 3-6.2 1.6 2.2 4.6 3.8 4.6 7.1 0 2.6-1.4 4.6-3.4 4.5z" fill="#fff0b0" opacity=".85"/></svg>`;
+ART.crow = (s = 54) => `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true"><ellipse cx="32" cy="60" rx="18" ry="3" fill="#000" opacity=".45"/><path d="M14 44c-3-9 1-22 13-26 3-8 13-11 19-5 3 3 4 7 3 10l9 3-9 3c0 9-5 17-15 19l3 7-4-1-3-6-4 1 2 6-4-1-1-6c-5-1-8-2-9-4z" fill="#141010" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 40c4-2 9-1 13 2-5 0-9 2-12 5-3-2-3-5-1-7z" fill="#2a2222" stroke="#000" stroke-width="1.2"/><path d="M27 18l-4-6 7 4zM33 14l1-8 4 8z" fill="#141010" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/><circle cx="40" cy="21" r="4.6" fill="#0a1a17" stroke="#000" stroke-width="1.2"/><circle cx="40.6" cy="20.4" r="2.8" fill="#5fdcc2"/><circle cx="41.4" cy="19.6" r="1" fill="#e8fffa"/><path d="M8 34l-2 14 4 1" fill="none" stroke="#6a4a2a" stroke-width="2" stroke-linecap="round"/><rect x="3" y="48" width="9" height="11" rx="2" fill="#2a1a0e" stroke="#000" stroke-width="1.3"/><rect x="5" y="50" width="5" height="7" rx="1.5" fill="#ffb347"/><circle cx="7.5" cy="53.5" r="4.5" fill="#ffb347" opacity=".25"/></svg>`;
+ART.eye = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/></svg>`;
+
+/* realm emblems — each a small ink-and-glow vignette */
+ART.em = {
+ classic: `<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="40" fill="#1a110d" stroke="#000" stroke-width="2"/><circle cx="50" cy="52" r="34" fill="#3a2a1a" stroke="#d9a441" stroke-width="2"/><circle cx="50" cy="52" r="22" fill="#241811" stroke="#8a6a3a" stroke-width="1.5" stroke-dasharray="3 3"/>${'ABCDEFGHIJKL'.split('').map((c, i) => { const a = i / 12 * Math.PI * 2 - Math.PI / 2; return `<text x="${50 + 28 * Math.cos(a)}" y="${55 + 28 * Math.sin(a)}" font-size="8" text-anchor="middle" fill="#f2e2b8" font-family="IM Fell English SC,serif">${c}</text>` }).join('')}<path d="M50 30l5 22-5 4-5-4z" fill="#d9a441" stroke="#000" stroke-width="1.3"/><circle cx="50" cy="52" r="4" fill="#ffd98a" stroke="#000"/><path d="M14 86c8-6 20-4 26 0M60 86c8-4 18-6 26 0" stroke="#6a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+ des: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="92" rx="40" ry="5" fill="#000" opacity=".5"/><path d="M16 90V34l7-10 7 10v56z" fill="#2a1d16" stroke="#000" stroke-width="2"/><path d="M70 90V34l7-10 7 10v56z" fill="#2a1d16" stroke="#000" stroke-width="2"/><path d="M19 30l4-14 4 14M73 30l4-14 4 14" fill="#3a2a1f" stroke="#000" stroke-width="1.6"/><rect x="20" y="44" width="6" height="9" rx="3" fill="#ffb347"/><rect x="74" y="44" width="6" height="9" rx="3" fill="#5fdcc2"/><path d="M30 50C42 40 58 68 70 58M30 70c12-10 28 18 40 8" stroke="#e8b452" stroke-width="2.4" fill="none"/><path d="M30 58c12 10 28-18 40-8M30 78c12 10 28-18 40-8" stroke="#5fdcc2" stroke-width="2.4" fill="none" opacity=".85"/><circle cx="50" cy="54" r="7" fill="#1a110d" stroke="#e8b452" stroke-width="2"/><path d="M46 54h8M50 50v8" stroke="#e8b452" stroke-width="2"/></svg>`,
+ aes: `<svg viewBox="0 0 100 100"><path d="M18 86h64l-6-10H24z" fill="#2a1d16" stroke="#000" stroke-width="2"/><path d="M24 76c-4-22 0-44 26-48 26 4 30 26 26 48z" fill="#3a1d14" stroke="#000" stroke-width="2"/><ellipse cx="50" cy="40" rx="20" ry="6" fill="#ff7a30" opacity=".35"/>${[0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => `<rect x="${33 + c * 9}" y="${42 + r * 8}" width="7.5" height="6.5" rx="1.5" fill="${(r + c) % 3 ? '#4a2c1a' : '#e8b452'}" stroke="#000" stroke-width=".8"/>`).join('')).join('')}<path d="M40 22c2-8 8-8 10-16 2 8 10 9 10 16" fill="none" stroke="#ffb347" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+ mod: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#0f0a14" stroke="#000" stroke-width="2"/>${Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2 - Math.PI / 2; return `<circle cx="${50 + 34 * Math.cos(a)}" cy="${50 + 34 * Math.sin(a)}" r="${i === 0 ? 4 : 2.4}" fill="${i === 0 ? '#ffd98a' : '#a58ad0'}"/>` }).join('')}<path d="M50 50m-26 0a26 26 0 1 1 26 26a18 18 0 1 1-18-18a10 10 0 1 1 10 10" fill="none" stroke="#a58ad0" stroke-width="2.2"/><circle cx="50" cy="50" r="3" fill="#fff"/></svg>`,
+ rsa: `<svg viewBox="0 0 100 100"><path d="M18 92V40c0-18 14-30 32-30s32 12 32 30v52z" fill="#2a1d16" stroke="#000" stroke-width="2.2"/><path d="M28 92V44c0-13 10-22 22-22s22 9 22 22v48z" fill="#120b09" stroke="#7a5d45" stroke-width="1.6"/><path d="M50 22v70" stroke="#7a5d45" stroke-width="1.6"/><circle cx="38" cy="58" r="7" fill="none" stroke="#cf3d4a" stroke-width="3"/><path d="M38 65v14m0-5h5" stroke="#cf3d4a" stroke-width="3"/><circle cx="62" cy="58" r="7" fill="none" stroke="#e8b452" stroke-width="3"/><path d="M62 65v14m0-5h5" stroke="#e8b452" stroke-width="3"/><text x="38" y="62" font-size="8" text-anchor="middle" fill="#ff9aa3" font-family="IM Fell English SC,serif">p</text><text x="62" y="62" font-size="8" text-anchor="middle" fill="#ffd98a" font-family="IM Fell English SC,serif">q</text></svg>`,
+ dh: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="90" rx="38" ry="5" fill="#000" opacity=".5"/><path d="M28 88c-10-6-12-20-4-30 2 6 6 8 8 6-2-10 2-20 10-26-2 12 8 16 8 30 0 12-10 22-22 20z" fill="#cf3d4a" stroke="#000" stroke-width="1.8"/><path d="M72 88c10-6 12-20 4-30-2 6-6 8-8 6 2-10-2-20-10-26 2 12-8 16-8 30 0 12 10 22 22 20z" fill="#3aa58f" stroke="#000" stroke-width="1.8"/><path d="M50 86c-8-4-8-14-2-20 0 4 2 5 3 4-1-6 2-11 6-14-1 8 5 10 3 20-1 6-5 10-10 10z" fill="#ffd98a" stroke="#000" stroke-width="1.4"/></svg>`,
+ ecc: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#0b0d1a" stroke="#000" stroke-width="2"/><path d="M28 14c22 14 22 22 6 36 16 14 16 22-6 36" fill="none" stroke="#7fb4ff" stroke-width="2.4"/><circle cx="58" cy="50" r="9" fill="none" stroke="#7fb4ff" stroke-width="2"/><path d="M14 30L86 62" stroke="#e8b452" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="28" cy="36" r="3.4" fill="#ffd98a"/><circle cx="64" cy="52" r="3.4" fill="#ffd98a"/><circle cx="78" cy="58" r="3.4" fill="#cf3d4a"/><circle cx="78" cy="42" r="3.4" fill="#5fdcc2"/><path d="M78 55v-10" stroke="#5fdcc2" stroke-width="1.4" stroke-dasharray="2 2"/>${[[20, 70], [70, 20], [84, 84], [16, 50], [40, 86]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="#fff"/>`).join('')}</svg>`
+};
+
+/* home scene: underworld gate over a glowing pool, crooked trees, hanging lanterns */
+ART.scene = () => `<svg class="scene" viewBox="0 0 760 300" role="img" aria-label="地下冥府的入口：拱门、枯树、灯笼与发光的水池">
+<defs>
+<radialGradient id="sk" cx="50%" cy="20%" r="80%"><stop offset="0" stop-color="#5a2a1a"/><stop offset=".55" stop-color="#2a1410"/><stop offset="1" stop-color="#120b0a"/></radialGradient>
+<radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"/><stop offset=".4" stop-color="#ff7a30" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a30" stop-opacity="0"/></radialGradient>
+<linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd6b8"/><stop offset="1" stop-color="#0b3a33"/></linearGradient>
+<linearGradient id="arch" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1c16"/><stop offset=".5" stop-color="#3e2a20"/><stop offset="1" stop-color="#1c120e"/></linearGradient>
+</defs>
+<rect width="760" height="300" fill="url(#sk)"/>
+<path d="M0 210 L60 160 110 190 170 140 240 180 300 150 380 175 460 140 530 175 600 145 670 180 760 150 V300 H0z" fill="#1e1311"/>
+<path d="M0 240 L80 205 150 225 220 200 300 222 380 205 460 225 540 200 620 222 700 205 760 220 V300 H0z" fill="#170f0d"/>
+<ellipse cx="380" cy="150" rx="210" ry="120" fill="url(#gl)" opacity=".55"/>
+<!-- gate -->
+<path d="M270 262 V120 C270 60 320 28 380 28 C440 28 490 60 490 120 V262 H450 V128 C450 88 420 64 380 64 C340 64 310 88 310 128 V262z" fill="url(#arch)" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<path d="M310 262 V128 C310 88 340 64 380 64 C420 64 450 88 450 128 V262z" fill="#0d0807"/>
+<path d="M318 262 V132 C318 96 346 74 380 74 C414 74 442 96 442 132 V262" fill="none" stroke="#e8b452" stroke-width="1.2" stroke-dasharray="2 6" opacity=".6"/>
+<g font-family="IM Fell English SC,serif" font-size="15" fill="#e8b452" text-anchor="middle" opacity=".9"><text x="380" y="52">C · R · Y · P · T · A</text></g>
+<path d="M298 40l-14-16M462 40l14-16M380 28v-14" stroke="#000" stroke-width="3"/>
+<circle cx="380" cy="12" r="6" fill="#e8b452" stroke="#000" stroke-width="2"/>
+<!-- key-shaped glow inside gate -->
+<circle cx="380" cy="150" r="22" fill="none" stroke="#ffd98a" stroke-width="5" opacity=".9"/>
+<path d="M380 172 V232 M380 206 H398 M380 220 H392" stroke="#ffd98a" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<circle cx="380" cy="150" r="40" fill="#ffd98a" opacity=".08"/>
+<!-- pool -->
+<ellipse cx="380" cy="272" rx="150" ry="20" fill="url(#pool)" stroke="#000" stroke-width="2.5"/>
+<ellipse cx="380" cy="268" rx="110" ry="9" fill="#bff7ea" opacity=".25"/>
+<!-- crooked trees (ink) -->
+<path d="M96 262 C100 220 92 196 104 168 C112 150 98 132 112 110 M104 168 C86 158 74 146 70 124 M108 140 C126 132 138 118 140 96 M112 110 C106 96 112 84 120 72" fill="none" stroke="#0a0605" stroke-width="7" stroke-linecap="round"/>
+<path d="M70 124c-8-4-14-2-20 4M140 96c6-6 14-8 22-4M120 72c4-8 2-14-4-20" fill="none" stroke="#0a0605" stroke-width="3" stroke-linecap="round"/>
+<path d="M664 262 C660 226 670 200 656 170 C648 150 664 136 650 112 M656 170 C676 160 690 146 694 124 M652 138 C636 128 624 116 622 98" fill="none" stroke="#0a0605" stroke-width="7" stroke-linecap="round"/>
+<path d="M694 124c8-6 16-4 22 2M622 98c-6-6-14-6-20-2M650 112c-4-8 0-16 6-20" fill="none" stroke="#0a0605" stroke-width="3" stroke-linecap="round"/>
+<!-- lanterns -->
+<g><path d="M140 96 v22" stroke="#0a0605" stroke-width="2"/><rect x="131" y="118" width="18" height="24" rx="4" fill="#2a1a0e" stroke="#000" stroke-width="2"/><rect x="135" y="122" width="10" height="16" rx="3" fill="#ffb347"/><circle cx="140" cy="130" r="18" fill="#ffb347" opacity=".18"/></g>
+<g><path d="M622 98 v26" stroke="#0a0605" stroke-width="2"/><rect x="613" y="124" width="18" height="24" rx="4" fill="#2a1a0e" stroke="#000" stroke-width="2"/><rect x="617" y="128" width="10" height="16" rx="3" fill="#5fdcc2"/><circle cx="622" cy="136" r="18" fill="#5fdcc2" opacity=".18"/></g>
+<!-- the crow guide on the left pillar -->
+<g transform="translate(236 196)">${ART.crow(64).replace('<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">', '').replace('</svg>', '')}</g>
+<!-- skull-ish rocks & scrolls -->
+<path d="M180 262c6-14 30-16 38 0z" fill="#2a1d16" stroke="#000" stroke-width="2"/>
+<path d="M540 262c4-12 26-14 34 0z" fill="#2a1d16" stroke="#000" stroke-width="2"/>
+<g transform="translate(548 236) rotate(-8)"><rect width="34" height="14" rx="3" fill="#d9c49a" stroke="#000" stroke-width="1.6"/><path d="M6 5h20M6 9h14" stroke="#6a4a2a" stroke-width="1.2"/></g>
+</svg>`;
+
+/* ===== math helpers ===== */
+const md = (a, n) => ((a % n) + n) % n;
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a };
+const egcd = (a, b) => { let [r0, r1, s0, s1, t0, t1] = [a, b, 1, 0, 0, 1]; while (r1) { const q = Math.floor(r0 / r1);[r0, r1] = [r1, r0 - q * r1];[s0, s1] = [s1, s0 - q * s1];[t0, t1] = [t1, t0 - q * t1] } return [r0, s0, t0] };
+const inv = (a, n) => { const [g, s] = egcd(md(a, n), n); return g === 1 ? md(s, n) : null };
+const pw = (b, e, n) => { let r = 1 % n; b = md(b, n); while (e > 0) { if (e & 1) r = r * b % n; b = b * b % n; e = Math.floor(e / 2) } return r };
+const isP = n => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true };
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(0, i);[a[i], a[j]] = [a[j], a[i]] } return a };
+const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const L2N = c => AZ.indexOf(c), N2L = n => AZ[md(n, 26)];
+const bin = (v, n) => v.toString(2).padStart(n, '0');
+const hx = v => v.toString(16).toUpperCase().padStart(2, '0');
+const xor = (a, b) => a.split('').map((c, i) => c === b[i] ? '0' : '1').join('');
+const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || (c === '-' ? '⁻' : c)).join('');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const primes = (a, b) => { const r = []; for (let i = a; i <= b; i++) if (isP(i)) r.push(i); return r };
+const isGen = (g, p) => { let x = 1; for (let i = 1; i < p - 1; i++) { x = x * g % p; if (x === 1) return false } return true };
+
+/* ===== realms & levels registry ===== */
+const REALMS = [
+ { id: 'classic', name: '羊皮卷回廊', en: 'Hall of Scrolls', sub: '古典密码：凯撒、频率分析、维吉尼亚、列置换、Playfair、Hill、一次一密', c: '#e0a94a' },
+ { id: 'des', name: '费斯特尔双塔', en: 'Twin Towers of Feistel', sub: 'DES：Feistel 一轮、S 盒查表、密钥编排、中间相遇、3DES', c: '#ff8a5c' },
+ { id: 'aes', name: '伽罗瓦熔炉', en: 'Forge of Galois', sub: 'AES：GF(2ⁿ) 运算、xtime、S 盒、行移位、列混合、轮结构', c: '#ffb347' },
+ { id: 'mod', name: '余数深渊', en: 'Abyss of Remainders', sub: '模运算、欧几里得、扩展欧几里得求逆、快速幂、φ(n)', c: '#b39ae0' },
+ { id: 'rsa', name: '双素之门', en: 'Gate of Two Primes', sub: 'RSA：密钥生成、加密、解密、陷阱、攻破小模数', c: '#ff6b78' },
+ { id: 'dh', name: '双焰契约', en: 'Pact of Two Flames', sub: 'Diffie–Hellman、生成元、中间人、ElGamal 与重用密钥攻击', c: '#5fdcc2' },
+ { id: 'ecc', name: '椭圆星轨', en: 'Elliptic Orbit', sub: '椭圆曲线：在不在曲线上、弦与切线、2P、P+Q、−P 与 𝒪、ECDLP', c: '#8ab8ff' }
+];
+const LV = [];
+const lv = o => { LV.push(o); return o };
+const CODEX = {};
+
+/* ===== save ===== */
+const KEY = 'ics-crypta-v1';
+let SAVE = { stars: {} };
+try { SAVE = Object.assign(SAVE, JSON.parse(localStorage.getItem(KEY) || '{}')) } catch (e) { }
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(SAVE)) } catch (e) { } };
+
+/* ===== DOM ===== */
+const $ = s => document.querySelector(s);
+const view = $('#view'), top_ = $('#top'), dock = $('#dock'), dockin = $('#dockin'), mainEl = $('#main');
+
+/* embers */
+{ const fx = $('#fx'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { fx.innerHTML = Array.from({ length: 16 }, (_, i) => `<i class="emb" style="left:${Math.random() * 100}%;--dx:${ri(-60, 60)}px;animation-duration:${ri(9, 18)}s;animation-delay:${-Math.random() * 18}s"></i>`).join('') } }
+
+const flames = (n, of = 3, pre = 'x') => Array.from({ length: of }, (_, i) => ART.flame(i < n, pre + i)).join('');
+const realmOf = id => REALMS.find(r => r.id === id);
+const lvOf = id => LV.find(l => l.id === id);
+const lvIn = rid => LV.filter(l => l.realm === rid);
+
+function setTop(back, title, sub, fl) {
+ top_.innerHTML = `${back ? `<button class="bk" id="bk" aria-label="返回">←</button>` : ''}<div class="tt"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</div>${fl != null ? `<div class="fl" aria-label="剩余魂火 ${fl}">${flames(fl, 3, 't')}</div>` : ''}`;
+ if (back) $('#bk').onclick = () => { location.hash = back };
+}
+
+/* ===== home ===== */
+function home() {
+ dock.classList.remove('on');
+ setTop(null, 'ICS 密码冥府', 'Crypta · 信息安全复习解谜');
+ const tot = LV.length * 3, got = LV.reduce((s, l) => s + (SAVE.stars[l.id] || 0), 0), done = LV.filter(l => SAVE.stars[l.id]).length;
+ view.innerHTML = `<section class="hero">${ART.scene()}<h1>密码冥府</h1><div class="en">Crypta · a descent through ciphers</div>
+ <p>七个地下领域，每一关都要亲手算出加密和解密的每一步。卡住了就点“墨羽提示”，它会把转盘、S 盒、状态矩阵画给你看，代价是一簇魂火。</p>
+ <div class="stats"><div><b>${done}/${LV.length}</b><span>已破解的关卡</span></div><div><b>${got}</b><span>收集的魂火（共 ${tot}）</span></div></div></section>
+ <h2 class="sect">七个领域</h2>
+ <div class="realms">${REALMS.map(r => { const ls = lvIn(r.id), g = ls.reduce((s, l) => s + (SAVE.stars[l.id] || 0), 0); return `<button class="realm" style="--c:${r.c}" data-go="#r-${r.id}"><div class="em">${ART.em[r.id]}</div><div><h3>${r.name}</h3><div class="s">${r.sub}</div><div class="pg"><i style="width:${Math.round(g / (ls.length * 3) * 100)}%"></i></div><div class="n">${ls.length} 关 · 魂火 ${g}/${ls.length * 3}</div></div></button>` }).join('')}</div>
+ <div class="ctl" style="margin-top:18px"><button class="btn" id="rnd">随机挑一关</button></div>
+ <p class="foot">内容依据 ICS 课程讲义与第 1–8 周笔记。进度只保存在这台设备的浏览器里。</p>`;
+ view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+ $('#rnd').onclick = () => { const l = pick(LV); location.hash = '#l-' + l.id };
+}
+
+/* ===== realm ===== */
+function realm(rid) {
+ const r = realmOf(rid); if (!r) return home();
+ dock.classList.remove('on');
+ setTop('#home', r.name, r.en);
+ const ls = lvIn(rid);
+ view.innerHTML = `<div class="rhead" style="--c:${r.c}"><div class="em">${ART.em[rid]}</div><div><h2>${r.name}</h2><p>${r.sub}</p></div></div>
+ ${CODEX[rid] ? `<details class="codex"><summary>密卷 · 本领域要背的公式</summary>${CODEX[rid]}</details>` : ''}
+ <div class="lvls">${ls.map((l, i) => `<button class="lv" style="--c:${r.c}" data-go="#l-${l.id}"><div class="no">${i + 1}</div><div class="tx"><b>${l.name}</b><span>${(l.tags || []).map(t => `<i class="tag ${t === '加密' ? 'e' : t === '解密' ? 'd' : t === '攻击' ? 'x' : ''}">${t}</i>`).join('')}${l.blurb || ''}</span></div><div class="st">${flames(SAVE.stars[l.id] || 0, 3, 'l' + i)}</div></button>`).join('')}</div>`;
+ view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+}
+
+/* ===== level play ===== */
+let G = null; // current game
+function play(id, fresh) {
+ const L = lvOf(id); if (!L) return home();
+ const r = realmOf(L.realm);
+ const variant = fresh ? 1 : 0;
+ const p = L.gen ? L.gen(variant) : {};
+ p.L = L;
+ const steps = L.steps(p); steps.forEach(st => { if (st.k === 'ch' && !st.two && !st.keep) { const o = typeof st.o === 'function' ? st.o(p) : st.o; st._perm = shuf(o.map((_, j) => j)) } });
+ G = { L, p, steps, i: 0, log: [], hints: 0, wrong: 0, sWrong: 0, showHint: false, input: '', seq: [], bits: '', variant, done: false };
+ render();
+ mainEl.scrollTop = 0;
+}
+const starsNow = () => Math.max(1, 3 - G.hints - Math.floor(G.wrong / 2));
+
+function render() {
+ const { L, p, steps, i } = G, r = realmOf(L.realm);
+ setTop('#r-' + L.realm, L.name, r.name + (G.variant ? ' · 随机局' : ' · 课堂例题'), G.done ? null : starsNow());
+ const st = steps[i];
+ const vis = L.vis ? L.vis(p, G.done ? steps.length : i, G) : '';
+ const logH = G.log.length ? `<details class="codex" ${G.done ? 'open' : ''} style="margin-bottom:12px"><summary>解题记录（${G.log.length} 步）</summary><div class="log" style="margin-top:8px">${G.log.map((x, j) => `<div class="lg"><div class="q">${j + 1}. ${x.q}</div><div><span class="a">${x.a}</span></div>${x.w ? `<div class="w">${x.w}</div>` : ''}</div>`).join('')}</div></details>` : '';
+ let endH = '', hintH = '';
+ if (G.done) {
+  const s = starsNow(); const best = Math.max(SAVE.stars[L.id] || 0, s);
+  endH = `<div class="end" id="end"><div class="bigfl">${flames(s, 3, 'e')}</div><h3>${['', '勉强过关', '干得漂亮', '完美破解'][s]}</h3><div style="color:var(--dim);font-size:.9rem">用了 ${G.hints} 次提示，答错 ${G.wrong} 次 · 本关最佳 ${best} 簇魂火</div>
+  <div class="acts">${L.gen ? `<button class="btn go" id="again">再来一局（换数字）</button>` : ''}<button class="btn" id="next">下一关 →</button><button class="btn" id="back">回到领域</button></div></div>
+  ${L.after ? `<div class="sum"><h4>记住这一关</h4>${L.after(p)}</div>` : ''}`;
+ } else {
+  const h = typeof st.h === 'function' ? st.h(p) : st.h;
+  if (G.showHint && h) hintH = `<div class="hint" id="hint"><div class="t">墨羽说：</div>${h}</div>`;
+ }
+ const fresh = i === 0 && !G.done && !G.log.length;
+ view.innerHTML = `${G.done ? endH : ''}${fresh ? `<div class="brief"><div class="who">${ART.crow(54)}<div>${L.story ? `<div class="story">${L.story}</div>` : ''}<div class="rule">${L.brief || ''}</div></div></div></div>` : `<details class="brief"><summary style="cursor:pointer;color:var(--gold);min-height:32px">规则卷轴（点开重看）</summary><div class="rule">${L.brief || ''}</div></details>`}
+ <div class="vis" id="vis">${vis}</div>${hintH}${logH}<div style="height:8px"></div>`;
+ bindVis();
+ if (G.done) {
+  dock.classList.remove('on');
+  const nx = LV[LV.indexOf(L) + 1];
+  $('#next').onclick = () => location.hash = nx ? '#l-' + nx.id : '#home';
+  $('#back').onclick = () => location.hash = '#r-' + L.realm;
+  if ($('#again')) $('#again').onclick = () => play(L.id, true);
+  mainEl.scrollTop = 0;
+  return;
+ }
+ renderDock(st);
+}
+function askHTML(st) {
+ const h = typeof st.h === 'function' ? st.h(G.p) : st.h;
+ return `<div class="ask" id="ask"><div class="k"><span>第 ${G.i + 1} 步 / 共 ${G.steps.length} 步${st.tag ? ' · ' + st.tag : ''}</span>${h ? `<button class="hintb" id="hb">${ART.crow(22)}${G.showHint ? '提示在上方' : '墨羽提示 −1'}</button>` : ''}</div><div class="qq">${typeof st.q === 'function' ? st.q(G.p) : st.q}</div><div class="msg" id="msg"></div></div>`;
+}
+function showHint() { if (!G.showHint) { G.showHint = true; G.hints++ } const y = mainEl.scrollTop; render(); mainEl.scrollTop = y; requestAnimationFrame(() => { const e = $('#hint'); e && e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }) }
+
+function bindVis() {
+ const v = $('#vis'); if (!v) return;
+ v.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.preventDefault(); const [n, a] = b.dataset.act.split(':'); G.p.act[n](a, G); const y = mainEl.scrollTop; render(); mainEl.scrollTop = y });
+ const st = G.steps[G.i];
+ if (!G.done && st && st.k === 'tap') v.querySelectorAll('[data-v]').forEach(b => b.onclick = () => submit(b.dataset.v));
+}
+
+/* ----- dock input ----- */
+function renderDock(st) {
+ dock.classList.add('on');
+ const k = st.k;
+ let h = '';
+ const disp = (ph) => `<div class="disp"><div class="v ${G.input ? '' : 'ph'}" id="dv">${G.input ? esc(G.input) + '<span class="cur"></span>' : ph}</div></div>`;
+ if (k === 'num') {
+  h = disp(st.ph || '输入数字') + `<div class="kp num">${'1234567890'.split('').map(d => `<button data-k="${d}">${d}</button>`).join('')}<button data-k="-">−</button><button data-k="del">⌫</button><button class="go w2" data-k="ok" style="grid-column:span 6">确认</button></div>`;
+ } else if (k === 'hex') {
+  h = disp(st.ph || '输入十六进制（两位）') + `<div class="kp hex">${'0123456789ABCDEF'.split('').map(d => `<button data-k="${d}">${d}</button>`).join('')}<button data-k="del">⌫</button><button class="go" data-k="ok">确认</button></div>`;
+ } else if (k === 'abc') {
+  const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+  h = disp(st.ph || '用字母键输入') + `<div class="kp abc">${rows[0].split('').map(d => `<button data-k="${d}">${d}</button>`).join('')}<span></span>${rows[1].split('').map(d => `<button data-k="${d}">${d}</button>`).join('')}${rows[2].split('').map(d => `<button data-k="${d}">${d}</button>`).join('')}<button data-k="del" style="grid-column:span 3" aria-label="删除">⌫</button><button class="go" data-k="ok" style="grid-column:span 10">确认</button></div>`;
+ } else if (k === 'bin') {
+  if (G.bits.length !== st.n) G.bits = '0'.repeat(st.n);
+  const grp = st.grp || 4;
+  h = `<div class="bits">${G.bits.split('').map((b, j) => `${j && j % grp === 0 ? '<span class="gap"></span>' : ''}<button class="${b === '1' ? 'on' : ''}" data-b="${j}" aria-label="第 ${j + 1} 位">${b}</button>`).join('')}</div><div class="dockrow"><button class="btn" data-k="clr">清零</button><button class="btn go" data-k="ok">确认</button></div>`;
+ } else if (k === 'ch') {
+  const o = typeof st.o === 'function' ? st.o(G.p) : st.o;
+  h = `<div class="ch ${st.two ? 'two' : ''}">${(st._perm || o.map((_, j) => j)).map(j => `<button data-c="${j}">${o[j]}</button>`).join('')}</div>`;
+ } else if (k === 'seq') {
+  const o = st.o;
+  h = `<div class="seqv">${G.seq.length ? G.seq.map(j => `<span>${o[j]}</span>`).join('') : '<em style="color:var(--mute);font-size:.9rem">按顺序点下面的选项</em>'}</div><div class="ch two">${o.map((x, j) => `<button data-s="${j}" ${G.seq.includes(j) ? 'disabled style="opacity:.35"' : ''}>${x}</button>`).join('')}</div><div class="dockrow" style="margin-top:8px"><button class="btn" data-k="undo">撤销</button><button class="btn go" data-k="ok">确认</button></div>`;
+ } else if (k === 'tap') {
+  h = `<div class="tapnote">在上面的图里点选答案</div>`;
+ } else if (k === 'act') {
+  h = `<div class="tapnote" style="padding:4px 0 8px">${st.note || '在上面的图里操作，好了就确认'}</div><button class="btn go" style="width:100%" data-k="ok">确认</button>`;
+ }
+ dockin.innerHTML = askHTML(st) + h;
+ if ($('#hb')) $('#hb').onclick = showHint;
+ dockin.querySelectorAll('[data-k]').forEach(b => b.onclick = () => key(b.dataset.k, st));
+ dockin.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const j = +b.dataset.b; G.bits = G.bits.slice(0, j) + (G.bits[j] === '1' ? '0' : '1') + G.bits.slice(j + 1); renderDock(st) });
+ dockin.querySelectorAll('[data-c]').forEach(b => b.onclick = () => submit(+b.dataset.c));
+ dockin.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { G.seq.push(+b.dataset.s); renderDock(st) });
+}
+function key(k, st) {
+ if (k === 'ok') {
+  if (st.k === 'bin') return submit(G.bits);
+  if (st.k === 'seq') return submit(G.seq.slice());
+  if (st.k === 'act') return submit(G.p.val ? G.p.val(G) : null);
+  return submit(G.input);
+ }
+ if (k === 'del') G.input = G.input.slice(0, -1);
+ else if (k === 'clr') G.bits = '';
+ else if (k === 'undo') G.seq.pop();
+ else if (k === '-') G.input = G.input.startsWith('-') ? G.input.slice(1) : '-' + G.input;
+ else { const max = st.max || (st.k === 'hex' ? 2 : st.k === 'abc' ? 40 : 12); if (G.input.replace('-', '').length < max) G.input += k }
+ renderDock(st);
+}
+document.addEventListener('keydown', e => {
+ if (!G || G.done || !dock.classList.contains('on') || location.hash.indexOf('#l-') !== 0) return;
+ const st = G.steps[G.i]; if (!st) return;
+ const k = e.key.toUpperCase();
+ if (e.key === 'Enter') { e.preventDefault(); key('ok', st) }
+ else if (e.key === 'Backspace') { if (['num', 'hex', 'abc'].includes(st.k)) { e.preventDefault(); key('del', st) } }
+ else if (st.k === 'num' && /^[0-9]$/.test(k)) key(k, st);
+ else if (st.k === 'num' && k === '-') key('-', st);
+ else if (st.k === 'hex' && /^[0-9A-F]$/.test(k)) key(k, st);
+ else if (st.k === 'abc' && /^[A-Z]$/.test(k)) key(k, st);
+});
+
+function norm(v, st) {
+ if (st.k === 'num') return v === '' || v === '-' ? null : parseInt(v, 10);
+ if (st.k === 'hex') return v ? parseInt(v, 16) : null;
+ if (st.k === 'abc') return String(v).toUpperCase().replace(/[^A-Z]/g, '');
+ return v;
+}
+function submit(raw) {
+ const st = G.steps[G.i]; const v = norm(raw, st);
+ if (v === null || v === '' || (Array.isArray(v) && !v.length)) return;
+ const a = typeof st.a === 'function' && st.k !== 'act' && !st.chk ? st.a(G.p) : st.a;
+ let ok;
+ if (st.chk) ok = st.chk(v, G.p);
+ else if (st.k === 'seq') ok = JSON.stringify(v) === JSON.stringify(a);
+ else if (st.k === 'act') ok = st.a(G.p, G);
+ else ok = String(v) === String(a);
+ if (ok) {
+  const shown = st.show ? st.show(G.p) : st.k === 'ch' ? (typeof st.o === 'function' ? st.o(G.p) : st.o)[v] : st.k === 'seq' ? v.map(j => st.o[j]).join(' → ') : st.k === 'hex' ? hx(v) : st.k === 'tap' && st.tapShow ? st.tapShow(v, G.p) : esc(raw);
+  G.log.push({ q: typeof st.q === 'function' ? st.q(G.p) : st.q, a: shown, w: typeof st.w === 'function' ? st.w(G.p) : st.w || '' });
+  if (st.after) st.after(G.p, v);
+  G.i++; G.input = ''; G.bits = ''; G.seq = []; G.showHint = false; G.sWrong = 0;
+  if (G.i >= G.steps.length) { G.done = true; const s = starsNow(); SAVE.stars[G.L.id] = Math.max(SAVE.stars[G.L.id] || 0, s); persist() }
+  render();
+  requestAnimationFrame(() => { const e = $('#ask'); if (e) e.classList.add('flash'); const v = $('#vis'); if (v && !G.done) mainEl.scrollTo({ top: Math.max(0, v.offsetTop - 8), behavior: 'smooth' }) });
+ } else {
+  G.wrong++; G.sWrong++;
+  const ask = $('#ask'); ask.classList.remove('shake'); void ask.offsetWidth; ask.classList.add('shake');
+  const m = $('#msg'); m.className = 'msg bad';
+  m.innerHTML = (st.bad && st.bad(v, G.p)) || (G.sWrong >= 2 ? '还是不对。点“墨羽提示”看看图。' : '不对，再想想。');
+  setTop('#r-' + G.L.realm, G.L.name, realmOf(G.L.realm).name, starsNow());
+  if (st.k === 'seq') { G.seq = []; renderDock(st); const m2 = $('#msg'); m2.className = 'msg bad'; m2.innerHTML = '顺序不对，再排一次。' }
+ }
+}
+
+/* ===== router ===== */
+function route() {
+ const h = location.hash.slice(1);
+ if (h.startsWith('r-')) realm(h.slice(2));
+ else if (h.startsWith('l-')) play(h.slice(2));
+ else home();
+ if (!h.startsWith('l-')) mainEl.scrollTop = 0;
+}
+
+/* ===== Realm 1: classical ciphers ===== */
+CODEX.classic = `<ul>
+<li>凯撒：<code>E(x) = x + k mod 26</code>，<code>D(y) = y − k mod 26</code>（A = 0）。只有 25 个有效密钥，可暴力；也可频率分析（英语里 E 最多）。</li>
+<li>维吉尼亚：密钥词重复到明文长度，<code>cᵢ = pᵢ + k₍ᵢ mod m₎ mod 26</code>；解密减回去。弱点：密钥重复，猜出长度 m 后每组都是凯撒。</li>
+<li>列置换：按行写入，按密钥数字从小到大逐列读出。解密：密文长度 ÷ 列数，<b>余数</b> = 有几列多一个字母（前面的列）。</li>
+<li>Playfair：5×5（I/J 同格），两两分组、重复字母插 X。同列取下、同行取右、否则取矩形同一行的另一角；解密同列取上、同行取左。</li>
+<li>Hill：<code>c = K·p mod 26</code>，<code>p = K⁻¹·c mod 26</code>；K 可逆 ⇔ <code>gcd(det K, 26) = 1</code>。线性，已知明文攻击可解出 K。</li>
+<li>一次一密：<code>C = M ⊕ K</code>，<code>M = C ⊕ K</code>。密钥真随机、等长、只用一次 ⇒ 完美保密。重用：<code>C₁ ⊕ C₂ = M₁ ⊕ M₂</code>。</li>
+</ul>`;
+
+const WORDS = ['SECRET', 'CIPHER', 'DRAGON', 'SHADOW', 'CANDLE', 'RAVEN', 'ORACLE', 'EMBER', 'TOWER', 'PRIME', 'FIELD', 'CURVE', 'POINT', 'ROUND', 'BLOCK', 'STREAM', 'GHOST', 'LANTERN', 'MIRROR', 'SPIRIT', 'THRONE', 'RIDDLE'];
+const caesar = (w, k) => w.split('').map(c => N2L(L2N(c) + k)).join('');
+
+/* Caesar wheel */
+function wheel(k, hiPlain = [], opts = {}) {
+ const S = 300, C = 150, R1 = 132, R2 = 98, th = 360 / 26;
+ const hp = new Set(hiPlain.map(c => L2N(c)));
+ const outer = AZ.split('').map((c, i) => { const a = (i * th - 90) * Math.PI / 180, x = C + R1 * Math.cos(a), y = C + R1 * Math.sin(a); const h = hp.has(i); return `${h ? `<circle cx="${x}" cy="${y}" r="12" fill="#5a3a16" stroke="#e8b452" stroke-width="1.6"/>` : ''}<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-family="IM Fell English SC,serif" fill="${h ? '#fff1cf' : '#e8d3a8'}" transform="rotate(${i * th} ${x} ${y})">${c}</text>` }).join('');
+ const hc = new Set([...hp].map(i => md(i + k, 26)));
+ const inner = AZ.split('').map((c, j) => { const a = (j * th - 90) * Math.PI / 180, x = C + R2 * Math.cos(a), y = C + R2 * Math.sin(a); const h = hc.has(j); return `${h ? `<circle cx="${x}" cy="${y}" r="11" fill="#173a33" stroke="#5fdcc2" stroke-width="1.6"/>` : ''}<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-family="IM Fell English SC,serif" fill="${h ? '#dffff8' : '#9fe8d8'}" transform="rotate(${j * th} ${x} ${y})">${c}</text>` }).join('');
+ return `<svg viewBox="0 0 ${S} ${S}" width="300" role="img" aria-label="凯撒转盘，k = ${k}">
+ <circle cx="${C}" cy="${C}" r="148" fill="#2a1c14" stroke="#000" stroke-width="3"/><circle cx="${C}" cy="${C}" r="146" fill="none" stroke="#7a5d45" stroke-width="1.5"/>
+ <circle cx="${C}" cy="${C}" r="116" fill="#16201d" stroke="#000" stroke-width="2.5"/>
+ <g style="transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform-origin:${C}px ${C}px;transform:rotate(${-k * th}deg)">${inner}</g>
+ ${outer}
+ <circle cx="${C}" cy="${C}" r="78" fill="#1c130f" stroke="#000" stroke-width="2"/>
+ <text x="${C}" y="${C - 18}" text-anchor="middle" font-size="12" fill="#b9a585">外圈 明文</text>
+ <text x="${C}" y="${C}" text-anchor="middle" font-size="12" fill="#9fe8d8">内圈 密文</text>
+ <text x="${C}" y="${C + 32}" text-anchor="middle" font-size="24" font-family="Georgia,serif" font-style="italic" fill="#ffd98a">k = ${k}</text>
+ <path d="M${C} 2 l-7 -0 l7 12 l7 -12z" fill="#e8b452" stroke="#000"/>
+ </svg>`;
+}
+lv({
+ id: 'caesar', realm: 'classic', name: '凯撒转盘', tags: ['加密', '解密', '攻击'], blurb: '转动内圈，把字母挪 k 格',
+ story: '回廊尽头立着一只青铜转盘，外圈刻着明文，内圈刻着密文。守门的亡灵只认凯撒的语言。',
+ brief: `<p>字母编号 A = 0, B = 1, …, Z = 25。加密 <code>E(x) = (x + k) mod 26</code>，解密 <code>D(y) = (y − k) mod 26</code>。</p><p>转盘上：外圈某个明文字母<b>正对</b>的内圈字母，就是它的密文。</p>`,
+ gen(v) {
+  if (!v) return { w: 'HELLO', k: 5, w2: 'RAVEN', k2: 3, w3: 'EMBER', k3: 11, rot: 0, act: {} };
+  const [a, b, c] = shuf(WORDS); return { w: a, k: ri(3, 23), w2: b, k2: ri(2, 24), w3: c, k3: ri(4, 22), rot: 0, act: {} };
+ },
+ steps: p => {
+  p.act.rot = d => { p.rot = md(p.rot + (+d), 26) };
+  const x = L2N(p.w[0]);
+  return [
+   { k: 'num', q: `明文 <b>${p.w}</b>，密钥 k = ${p.k}。第一个字母 ${p.w[0]} 的编号是 ${x}。加密后的编号 <code>(${x} + ${p.k}) mod 26</code> 是多少？`, a: md(x + p.k, 26), w: `${x} + ${p.k} = ${x + p.k}${x + p.k >= 26 ? `，超过 25 就减 26 得 ${md(x + p.k, 26)}` : ''}，对应字母 <b>${N2L(x + p.k)}</b>。`, h: `把 ${x} 和 ${p.k} 相加；结果 ≥ 26 时减去 26（这就是 mod 26）。在转盘上：外圈 ${p.w[0]} 正对的内圈字母就是答案。`, bad: v => v === x + p.k && v >= 26 ? '别忘了 mod 26：超过 25 要减 26。' : '' },
+   { k: 'abc', q: `写出 <b>${p.w}</b> 的全部密文（k = ${p.k}）。`, a: caesar(p.w, p.k), w: `每个字母都向后挪 ${p.k} 格：${p.w} → <b>${caesar(p.w, p.k)}</b>。`, h: `看上面的转盘：外圈的金色字母是明文，正对着的青色内圈字母就是密文。逐个读出来。`, max: 12 },
+   { k: 'abc', tag: '解密', q: `解密密文 <b>${caesar(p.w2, p.k2)}</b>，已知 k = ${p.k2}。`, a: p.w2, w: `解密是向前挪 ${p.k2} 格：<code>D(y) = y − ${p.k2} mod 26</code>，得到 <b>${p.w2}</b>。`, h: `反着读转盘：在<b>内圈</b>找到密文字母，读它正对的<b>外圈</b>字母。结果是负数时加 26。`, bad: v => v === caesar(caesar(p.w2, p.k2), p.k2) ? '你又往后挪了一次。解密要往<b>前</b>挪（减 k）。' : '', max: 12 },
+   { k: 'num', tag: '暴力破解', q: `截获密文 <b>${caesar(p.w3, p.k3)}</b>，不知道密钥。用转盘下面的 ◀ ▶ 转一转，看哪个 k 能解出有意义的英文单词，然后输入这个 k。`, a: p.k3, w: `k = ${p.k3} 时得到 <b>${p.w3}</b>。凯撒只有 25 个有效密钥，最多试 25 次，这就是<b>暴力破解</b>（brute force）。`, h: `一个一个试：每按一下 ▶，内圈就转一格，下方会显示“如果 k = …，明文是 …”。找出像英文单词的那一个。` }
+  ]
+ },
+ vis(p, i) {
+  if (i <= 1) return wheel(p.k, p.w.split('')) + `<div class="cap">外圈 <b>${p.w}</b> → 内圈 ${i >= 2 ? caesar(p.w, p.k) : '？'}</div>`;
+  if (i === 2) return wheel(p.k2, p.w2.split('').filter((_, j) => false)) + `<div class="cap">在内圈找 ${caesar(p.w2, p.k2)} 的每个字母，读外圈</div>`;
+  const c = caesar(p.w3, p.k3), k = i >= 4 ? p.k3 : p.rot;
+  return wheel(k, []) + `<div class="ctl"><button class="btn" data-act="rot:-1" aria-label="k 减 1">◀</button><span class="pill">k = ${k}：${c} → ${caesar(c, -k)}</span><button class="btn" data-act="rot:1" aria-label="k 加 1">▶</button></div>`;
+ },
+ after: p => `<p>加密向后挪，解密向前挪，两者都要 mod 26。凯撒的密钥空间只有 25，所以靠暴力或频率分析都能轻松破解。</p>`
+});
+
+/* frequency analysis */
+const SENT = ['MEET ME NEAR THE OLD TREE AFTER THE EVENING BELL', 'THE RAVEN SEES EVERY SECRET THE SLEEPERS KEEP', 'NEVER LEAVE THE GATE OPEN WHEN THE EMBERS BURN', 'THREE KEYS WERE HIDDEN BENEATH THE TEMPLE STEPS', 'SEVEN SHEEP SLEEP BESIDE THE GREEN RIVER BED'];
+const freq = s => { const f = Array(26).fill(0); for (const c of s) if (c >= 'A' && c <= 'Z') f[L2N(c)]++; return f };
+lv({
+ id: 'freq', realm: 'classic', name: '频率之眼', tags: ['攻击', '解密'], blurb: '数字母，找出最常见的那个',
+ story: '墙上刻满了被凯撒加密的诅咒。墨羽说：英语里 E 出现得最多，密文里最多的那个字母多半就是 E 变的。',
+ brief: `<p><b>频率分析</b>（frequency analysis）：单表替换不改变字母出现的次数。统计密文里每个字母出现几次，最多的那个很可能对应明文的 <b>E</b>。</p>`,
+ gen(v) { const s = v ? pick(SENT) : SENT[0], k = v ? ri(3, 23) : 7; return { s, k, act: {} } },
+ steps: p => {
+  const c = p.s.split(' ').map(w => caesar(w, p.k)).join(' '); p.c = c;
+  const f = freq(c), mx = f.indexOf(Math.max(...f));
+  return [
+   { k: 'tap', q: '看下面的柱状图：密文里出现次数最多的字母是哪个？点那根柱子。', a: AZ[mx], tapShow: v => v, w: `${AZ[mx]} 出现了 ${f[mx]} 次，远多于其他字母。`, h: '柱子越高，这个字母在密文里出现得越多。点最高的那根。' },
+   { k: 'num', q: `假设 ${AZ[mx]} 是由 E 加密来的。E = 4，${AZ[mx]} = ${mx}。密钥 k 是多少？`, a: p.k, w: `k = ${mx} − 4 = ${p.k}${mx - 4 < 0 ? '（负数加 26）' : ''}。`, h: `凯撒是 c = p + k，所以 k = c − p = ${mx} − 4，再 mod 26。` },
+   { k: 'abc', tag: '解密', q: `用 k = ${p.k} 解密第一个单词 <b>${c.split(' ')[0]}</b>。`, a: p.s.split(' ')[0], w: `${c.split(' ')[0]} → <b>${p.s.split(' ')[0]}</b>。整句是：${p.s}`, h: `每个字母减 ${p.k}（mod 26）。例如 ${c[0]}（${L2N(c[0])}）→ ${L2N(c[0])} − ${p.k} = ${md(L2N(c[0]) - p.k, 26)} → ${N2L(L2N(c[0]) - p.k)}。` },
+   { k: 'ch', q: '为什么频率分析对凯撒、单表替换有效，对维吉尼亚却难得多？', o: ['单表替换把同一个明文字母总是变成同一个密文字母，字母频率原样保留', '凯撒的密钥太短，所以频率会变', '维吉尼亚用了 XOR，所以没有频率'], a: 0, w: '单表：替换固定，频率“搬家”但不变形。多表（维吉尼亚）：同一个字母在不同位置被换成不同字母，频率被抹平。' }
+  ]
+ },
+ vis(p, i) {
+  const f = freq(p.c), mx = Math.max(...f);
+  const top = f.indexOf(mx);
+  return `<div class="m" style="display:block;text-align:center;font-size:1rem;line-height:1.7;letter-spacing:.06em;padding:8px">${i >= 3 ? p.s : p.c}</div>
+  <div class="bar" style="margin-top:8px">${f.map((n, j) => `<button data-v="${AZ[j]}" class="${i >= 1 && j === top ? 'hl' : ''}" aria-label="${AZ[j]} 出现 ${n} 次"><i style="height:${n / mx * 92}%"></i><span>${AZ[j]}</span></button>`).join('')}</div><div class="cap">密文字母出现次数</div>`;
+ },
+ after: p => `<p>频率分析只需要一段足够长的密文。凯撒、单表替换（甚至 Playfair 的字母对）都会被它攻破，所以才有了多表替换和后来的现代密码。</p>`
+});
+
+/* Vigenère */
+const vig = (w, key, s = 1) => w.split('').map((c, i) => N2L(L2N(c) + s * L2N(key[i % key.length]))).join('');
+lv({
+ id: 'vig', realm: 'classic', name: '维吉尼亚长卷', tags: ['加密', '解密'], blurb: '26 个凯撒轮流上阵',
+ story: '一卷长长的羊皮纸，每个字母都换了一种移位。只要记住那个关键词，就能一格一格对上。',
+ brief: `<p>关键词重复写到和明文一样长，第 i 个字母用关键词第 i 个字母的编号移位：<code>cᵢ = pᵢ + kᵢ mod 26</code>。解密：<code>pᵢ = cᵢ − kᵢ mod 26</code>。</p>`,
+ gen(v) {
+  if (!v) return { pt: 'ATTACKATDAWN', key: 'LEMON', dpt: 'CIPHER', dkey: 'ICS' };
+  const pts = ['HIDETHEKEY', 'OPENTHEGATE', 'BURNTHEMAP', 'WAKETHEDEAD', 'FOLLOWTHECROW', 'SEEKTHEFLAME'], keys = ['RAVEN', 'TOMB', 'GHOST', 'ASH', 'LYRE', 'STYX', 'NIGHT'];
+  const [a, b] = shuf(pts); const [k1, k2] = shuf(keys); return { pt: a, key: k1, dpt: b.slice(0, 8), dkey: k2 };
+ },
+ steps: p => {
+  const ks = p.pt.split('').map((_, i) => p.key[i % p.key.length]).join(''), c = vig(p.pt, p.key);
+  return [
+   { k: 'abc', q: `明文 <b>${p.pt}</b>，关键词 <b>${p.key}</b>。先把关键词重复写到和明文一样长（${p.pt.length} 个字母）。`, a: ks, w: `密钥流：<b>${ks}</b>`, h: `${p.key}${p.key}${p.key}… 截到 ${p.pt.length} 个字母。` },
+   { k: 'abc', q: `第 2 个字母 ${p.pt[1]}（${L2N(p.pt[1])}）用密钥字母 ${ks[1]}（${L2N(ks[1])}）加密，得到哪个字母？`, a: c[1], w: `${L2N(p.pt[1])} + ${L2N(ks[1])} = ${L2N(p.pt[1]) + L2N(ks[1])} → mod 26 = ${md(L2N(p.pt[1]) + L2N(ks[1]), 26)} → <b>${c[1]}</b>`, h: `看下面的“滑尺”：上排是明文字母表，下排从 ${ks[1]} 开始。上排 ${p.pt[1]} 正下方就是密文。`, max: 1 },
+   { k: 'abc', q: '写出全部密文。', a: c, w: `${p.pt} + ${ks} → <b>${c}</b>`, h: `逐列相加：每一列“明文编号 + 密钥编号”再 mod 26。上面的表已经帮你对齐了。` },
+   { k: 'abc', tag: '解密', q: `收到密文 <b>${vig(p.dpt, p.dkey)}</b>，关键词 <b>${p.dkey}</b>。解出明文。`, a: p.dpt, w: `逐个减去密钥字母：<b>${p.dpt}</b>`, h: `把 ${p.dkey} 重复写在密文下面，每列做“密文编号 − 密钥编号”，负数加 26。`, bad: v => v === vig(vig(p.dpt, p.dkey), p.dkey) ? '你把密钥又加了一次，解密要<b>减</b>。' : '' },
+   { k: 'ch', tag: '攻击', q: '假如攻击者已经猜出关键词长度 m = ' + p.key.length + '，下一步怎么破？', o: [`每隔 ${p.key.length} 个字母取一组，每组都是一个凯撒密码，分别做频率分析`, '对整段密文做一次频率分析，最多的字母就是 E', '没办法，维吉尼亚是完美保密的'], a: 0, w: '关键词会重复，这是维吉尼亚的致命弱点。位置 i、i+m、i+2m… 用的是同一个移位。' }
+  ]
+ },
+ vis(p, i) {
+  const ks = p.pt.split('').map((_, j) => p.key[j % p.key.length]).join(''), c = vig(p.pt, p.key);
+  if (i >= 3) {
+   const cc = vig(p.dpt, p.dkey), dk = p.dpt.split('').map((_, j) => p.dkey[j % p.dkey.length]).join('');
+   return `<div class="scroll"><table class="tb"><tr><th>密文</th>${cc.split('').map(x => `<td>${x}</td>`).join('')}</tr><tr><th>密钥</th>${dk.split('').map(x => `<td class="h2">${x}</td>`).join('')}</tr><tr><th>明文</th>${p.dpt.split('').map(x => `<td>${i >= 4 ? x : '·'}</td>`).join('')}</tr></table></div><div class="cap">解密：每列 密文 − 密钥（mod 26）</div>`;
+  }
+  const kl = ks[Math.min(i, 1) ? 1 : 1];
+  const slide = `<div class="scroll" style="margin-top:10px"><table class="tb"><tr><th>明</th>${AZ.split('').map(x => `<td class="${x === p.pt[1] ? 'hl' : ''}">${x}</td>`).join('')}</tr><tr><th>${kl}</th>${AZ.split('').map((x, j) => `<td class="${x === p.pt[1] ? 'h2' : ''}">${N2L(j + L2N(kl))}</td>`).join('')}</tr></table></div><div class="cap">滑尺：密钥字母 ${kl} 那一行（tabula recta 的一行）</div>`;
+  return `<div class="scroll"><table class="tb"><tr><th>明文</th>${p.pt.split('').map((x, j) => `<td class="${j === 1 && i === 1 ? 'hl' : ''}">${x}</td>`).join('')}</tr><tr><th>密钥</th>${ks.split('').map((x, j) => `<td class="h2">${i >= 1 ? x : '·'}</td>`).join('')}</tr><tr><th>密文</th>${c.split('').map((x, j) => `<td>${i >= 3 || (i >= 2 && j === 1) ? x : '·'}</td>`).join('')}</tr></table></div>${i <= 1 ? slide : ''}`;
+ },
+ after: p => `<p>维吉尼亚是<b>多表替换</b>：同一个明文字母在不同位置变成不同密文字母，单纯的频率分析失效；但关键词周期重复，猜出长度后就拆成了 m 个凯撒。</p>`
+});
+
+/* columnar transposition */
+const colEnc = (pt, key) => { const n = key.length, cols = Array.from({ length: n }, () => ''); pt.split('').forEach((c, i) => cols[i % n] += c); return key.split('').map((d, j) => [+d, cols[j]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('') };
+const randKey = n => shuf(Array.from({ length: n }, (_, i) => i + 1)).join('');
+const PHR = ['MEETATNOON', 'HIDETHEKEY', 'BURNTHESCROLL', 'SEEKTHECROW', 'GUARDTHEFLAME', 'OPENATMIDNIGHT', 'THEGATEISOPEN', 'CROSSTHERIVER'];
+lv({
+ id: 'col', realm: 'classic', name: '列之迷阵', tags: ['加密', '解密'], blurb: '按行写入、按密钥顺序逐列读出',
+ story: '一面石墙被划成格子。写的时候横着写，读的时候却要按刻在顶上的数字一列一列往下读。',
+ brief: `<p><b>列置换</b>（column transposition）：明文按行写进 n 列的矩形，然后按密钥数字 1, 2, 3… 的顺序<b>逐列</b>读出。只换位置，不换字母。</p><p>解密：密文长度 ÷ 列数，商 = 短列的长度，<b>余数 = 有几列多一个字母</b>（靠左的那几列），据此把密文切回各列。</p>`,
+ gen(v) {
+  if (!v) return { pt: 'ATTACKPOSTPONEDUNTILTWOAMXYZ', key: '4312567', dpt: 'MEETATNOON', dkey: '3142' };
+  const n = ri(5, 6); let pt = pick(PHR.slice(1)); while (pt.length % n) pt += 'XYZQ'[pt.length % 4];
+  let dpt = pick(PHR.filter(x => x !== pt)); const dn = ri(4, 5); if (dpt.length % dn === 0) dpt = dpt.slice(0, -1);
+  return { pt, key: randKey(n), dpt, dkey: randKey(dn) };
+ },
+ steps: p => {
+  const n = p.key.length, rows = p.pt.length / n, first = p.key.indexOf('1'), sec = p.key.indexOf('2');
+  const col = j => p.pt.split('').filter((_, i) => i % n === j).join('');
+  const c = colEnc(p.pt, p.key), dc = colEnc(p.dpt, p.dkey), dn = p.dkey.length, rem = p.dpt.length % dn, q = Math.floor(p.dpt.length / dn);
+  const d1 = p.dkey.indexOf('1');
+  const fakes = shuf([c, colEnc(p.pt, p.key.split('').reverse().join('')), p.key.split('').map((_, j) => col(j)).join('')]);
+  return [
+   { k: 'num', q: `明文 ${p.pt.length} 个字母，密钥 <b>${p.key}</b> 有 ${n} 列。矩形有几行？`, a: rows, w: `${p.pt.length} ÷ ${n} = ${rows} 行。`, h: '字母总数 ÷ 列数。' },
+   { k: 'tap', q: '先读出哪一列？在表格里点那一列顶上的数字。', a: first, tapShow: v => `第 ${+v + 1} 列（密钥数字 1）`, w: `密钥数字 1 在第 ${first + 1} 列，所以先读它。`, h: '不是从左往右读！找密钥里写着 1 的那一列。' },
+   { k: 'abc', q: '把这一列从上到下读出来。', a: col(first), w: `第一段密文：<b>${col(first)}</b>`, h: '在表里这一列已经高亮，从上往下读。' },
+   { k: 'abc', q: '接着读密钥数字 2 的那一列。', a: col(sec), w: `第二段：<b>${col(sec)}</b>`, h: `密钥数字 2 在第 ${sec + 1} 列。` },
+   { k: 'ch', q: '整段密文是哪一个？', o: fakes, a: fakes.indexOf(c), w: `按 1→${n} 的顺序把各列接起来：<b>${c}</b>`, h: '每列一段，按密钥数字从小到大排。' },
+   { k: 'num', tag: '解密', q: `收到密文 <b>${dc}</b>（${p.dpt.length} 个字母，<b>没有填充</b>），密钥 <b>${p.dkey}</b>（${dn} 列）。<br>${p.dpt.length} ÷ ${dn} = ${q} 余 ${rem}。有几列比别的列多一个字母？`, a: rem, w: `余数 ${rem}：最后一行只有 ${rem} 个字母，所以<b>左边 ${rem} 列</b>长 ${q + 1}，其余列长 ${q}。`, h: '余数就是最后一行有几个字母，也就是有几列多一个。' },
+   { k: 'num', tag: '解密', q: `密钥数字 1 在第 ${d1 + 1} 列。这一列有几个字母？（也就是密文开头要切几个字母给它）`, a: d1 < rem ? q + 1 : q, w: `第 ${d1 + 1} 列${d1 < rem ? '在左边的长列里' : '是短列'}，长 ${d1 < rem ? q + 1 : q}。`, h: `左边 ${rem} 列长 ${q + 1}，其余长 ${q}。看第 ${d1 + 1} 列属于哪一种。` },
+   { k: 'abc', tag: '解密', q: '把密文按各列长度切开、填回各列，再按行读出明文。', a: p.dpt, w: `明文：<b>${p.dpt}</b>`, h: '按密钥顺序：密钥 1 的列先拿走开头那几个字母，然后密钥 2 的列……填好以后横着读。表里已经帮你画出每列长度。' }
+  ]
+ },
+ vis(p, i) {
+  if (i <= 5) {
+   const n = p.key.length, rows = p.pt.length / n, first = p.key.indexOf('1'), sec = p.key.indexOf('2');
+   const hl = j => (i >= 2 && j === first) ? 'hl' : (i >= 3 && j === sec) ? 'h2' : '';
+   return `<div class="scroll"><table class="tb"><tr>${p.key.split('').map((d, j) => `<th>${i === 1 ? `<button class="cell k" data-v="${j}" style="min-width:30px;min-height:36px;font-size:1.1rem">${d}</button>` : d}</th>`).join('')}</tr>${Array.from({ length: rows }, (_, r) => `<tr>${p.key.split('').map((_, j) => `<td class="${hl(j)}">${p.pt[r * n + j]}</td>`).join('')}</tr>`).join('')}</table></div><div class="cap">按行写入；顶上是密钥数字</div>`;
+  }
+  const dn = p.dkey.length, rem = p.dpt.length % dn, q = Math.floor(p.dpt.length / dn), rows = Math.ceil(p.dpt.length / dn);
+  const len = j => j < rem ? q + 1 : q;
+  const order = p.dkey.split('').map((d, j) => [+d, j]).sort((a, b) => a[0] - b[0]);
+  const dc = colEnc(p.dpt, p.dkey); let pos = 0; const segs = {}; order.forEach(([d, j]) => { segs[j] = dc.slice(pos, pos + len(j)); pos += len(j) });
+  const show = i >= 7;
+  return `<div class="scroll"><table class="tb"><tr>${p.dkey.split('').map(d => `<th>${d}</th>`).join('')}</tr>${Array.from({ length: rows }, (_, r) => `<tr>${p.dkey.split('').map((_, j) => r < len(j) ? `<td class="${i >= 6 ? (j < rem ? 'hl' : 'h2') : ''}">${show || i >= 8 ? segs[j][r] : '·'}</td>` : '<td style="opacity:.15">×</td>').join('')}</tr>`).join('')}</table></div><div class="cap">${i >= 6 ? `金色 = 长列（${q + 1} 个），青色 = 短列（${q} 个）` : '先算每列有多长'}</div>${i >= 7 ? `<div class="cap">切分：${order.map(([d, j]) => `${d}→${segs[j]}`).join(' · ')}</div>` : ''}`;
+ },
+ after: p => `<p>列置换只是打乱位置，字母频率完全不变。没有填充也能解：<b>余数</b>告诉你哪些列多一个字母——老师提示过这可能是考题。</p>`
+});
+
+/* Playfair */
+const pfGrid = kw => { const s = []; for (const c of (kw + AZ).replace(/J/g, 'I')) if (!s.includes(c) && c !== 'J') s.push(c); return s };
+const pfPos = (g, c) => { const i = g.indexOf(c === 'J' ? 'I' : c); return [Math.floor(i / 5), i % 5] };
+const pf = (g, a, b, d = 1) => { const [r1, c1] = pfPos(g, a), [r2, c2] = pfPos(g, b); if (c1 === c2) return g[md(r1 + d, 5) * 5 + c1] + g[md(r2 + d, 5) * 5 + c2]; if (r1 === r2) return g[r1 * 5 + md(c1 + d, 5)] + g[r2 * 5 + md(c2 + d, 5)]; return g[r1 * 5 + c2] + g[r2 * 5 + c1] };
+const pfType = (g, a, b) => { const [r1, c1] = pfPos(g, a), [r2, c2] = pfPos(g, b); return c1 === c2 ? 'col' : r1 === r2 ? 'row' : 'rect' };
+lv({
+ id: 'playfair', realm: 'classic', name: 'Playfair 方阵', tags: ['加密', '解密'], blurb: '两两一组，同行、同列、矩形三条规则',
+ story: '地上铺着 5×5 的石板，每块刻一个字母。两个字母一组踩上去，脚下的石板会告诉你该跳到哪里。',
+ brief: `<p>关键词逐个填入 5×5 方阵（I/J 同格），剩下按字母表补齐。明文两两一组，同组重复字母中间插 X。</p><p><b>同列</b>：各取下方（到底回顶）。<b>同行</b>：各取右侧（到头回左）。<b>其他</b>：两字母是矩形对角，各取<b>同一行</b>的另一个角。解密：同列取上方、同行取左侧，矩形不变。</p>`,
+ gen(v) {
+  if (!v) return { kw: 'MONARCHY', p1: 'ME', p2: 'ST', p3: 'NT', dw: 'FIRE' };
+  const kw = pick(['PLAYFAIR', 'GHOSTLY', 'CRYPTO', 'WHISKEY', 'DUNGEON', 'BLACKSMITH']); const g = pfGrid(kw);
+  const pairs = t => { for (; ;) { const a = pick(g), b = pick(g); if (a !== b && pfType(g, a, b) === t) return a + b } };
+  const dw = pick(['FIRE', 'BONE', 'MOTH', 'WICK', 'DUSK', 'TOMB', 'HELM', 'CROW', 'SAGE', 'RUNE'].filter(w => w[0] !== w[1] && w[2] !== w[3]));
+  return { kw, p1: pairs('col'), p2: pairs('row'), p3: pairs('rect'), dw };
+ },
+ steps: p => {
+  const g = pfGrid(p.kw); p.g = g;
+  const dc = pf(g, p.dw[0], p.dw[1]) + pf(g, p.dw[2], p.dw[3]);
+  const rule = { col: '同一列 → 各取正下方', row: '同一行 → 各取右边一格', rect: '不同行不同列 → 矩形另一角（保持自己的行）' };
+  const st = (pr, tag) => ({ k: 'abc', q: `加密字母对 <b>${pr}</b>。`, a: pf(g, pr[0], pr[1]), max: 2, w: `${rule[pfType(g, pr[0], pr[1])]}：${pr} → <b>${pf(g, pr[0], pr[1])}</b>`, h: `先在方阵里找到 ${pr[0]} 和 ${pr[1]}（金色）。它们${pfType(g, pr[0], pr[1]) === 'col' ? '在同一列，各往下走一格，到底回到最上面' : pfType(g, pr[0], pr[1]) === 'row' ? '在同一行，各往右走一格，到头回到最左' : '不同行也不同列：以它们为对角画矩形，每个字母沿自己的行走到矩形的另一个角'}。`, pr });
+  return [
+   { k: 'ch', q: '明文 <b>hello</b> 先怎样分组？', o: ['HE LL O', 'HE LX LO', 'HE LO LX', 'HEL LO'], a: 1, w: '同组重复字母（LL）之间插 X：HE LX LO。凑成偶数长度。', h: '两两一组；同一组里两个字母相同（LL）就在中间插入填充字母 X。' },
+   st(p.p1), st(p.p2), st(p.p3),
+   { k: 'abc', tag: '解密', q: `解密密文 <b>${dc}</b>（两组：${dc.slice(0, 2)} ${dc.slice(2)}）。`, a: p.dw, max: 4, w: `${dc.slice(0, 2)} → ${p.dw.slice(0, 2)}，${dc.slice(2)} → ${p.dw.slice(2)}。明文 <b>${p.dw}</b>`, h: '规则反过来：同列取<b>上方</b>，同行取<b>左边</b>，矩形照旧取另一个角。', pr: dc },
+   { k: 'ch', q: 'Playfair 比凯撒强在哪？', o: ['替换单位变成了字母对，约 26×26 ≈ 700 种，单字母频率分析失效', '它的密钥空间比 AES 还大', '它是完美保密的'], a: 0, w: '字母对频率分析仍然可行，对计算机来说穷举也很容易。' }
+  ]
+ },
+ vis(p, i, G) {
+  const g = p.g || pfGrid(p.kw), st = G.steps[i]; const pr = st && st.pr ? st.pr : '';
+  const a = new Set(pr.split('')); const out = i >= 1 && i <= 3 && G.showHint ? new Set(pf(g, pr[0], pr[1]).split('')) : i === 4 && G.showHint ? new Set(pf(g, pr[0], pr[1], -1).split('')) : new Set();
+  return `<div class="grid" style="grid-template-columns:repeat(5,44px)">${g.map(c => `<div class="cell ${a.has(c) ? 'hl' : out.has(c) ? 'h2' : ''}" style="height:44px;font-size:1.2rem">${c === 'I' ? 'I/J' : c}</div>`).join('')}</div><div class="cap">关键词 ${p.kw}${pr ? ` · 当前字母对 <b>${pr}</b>` : ''}${out.size ? ' · 青色 = 结果' : ''}</div>`;
+ },
+ after: p => `<p>三条规则：同列下移、同行右移、矩形换角；解密把“下/右”换成“上/左”。块长为 2 的分组密码，但依然能被字母对频率分析攻破。</p>`
+});
+
+/* Hill */
+lv({
+ id: 'hill', realm: 'classic', name: 'Hill 矩阵锁', tags: ['加密', '解密'], blurb: '明文向量乘密钥矩阵 mod 26',
+ story: '锁上刻着一个 3×3 的数字阵。把字母变成数，乘上去，再 mod 26，锁才会转动。',
+ brief: `<p>字母编码 A = 0 … Z = 25，明文切成长为 n 的列向量 p。加密 <code>c = K · p mod 26</code>，解密 <code>p = K⁻¹ · c mod 26</code>。</p><p>K 可逆的条件：<code>gcd(det K, 26) = 1</code>。</p>`,
+ gen(v) {
+  if (!v) return { n: 3, K: [[6, 24, 1], [13, 16, 10], [20, 17, 15]], Ki: [[8, 5, 10], [21, 8, 21], [21, 12, 8]], pt: 'CAT', kw: 'GYBNQKURP' };
+  let K; do { K = [[ri(1, 25), ri(1, 25)], [ri(1, 25), ri(1, 25)]] } while (gcd(md(K[0][0] * K[1][1] - K[0][1] * K[1][0], 26), 26) !== 1);
+  const det = md(K[0][0] * K[1][1] - K[0][1] * K[1][0], 26), di = inv(det, 26);
+  const Ki = [[md(di * K[1][1], 26), md(-di * K[0][1], 26)], [md(-di * K[1][0], 26), md(di * K[0][0], 26)]];
+  return { n: 2, K, Ki, det, di, pt: pick(['GO', 'OK', 'NO', 'UP', 'HI', 'ME', 'WE', 'IT', 'AX', 'OX']) };
+ },
+ steps: p => {
+  const P = p.pt.split('').map(L2N), mul = (M, v) => M.map(r => r.reduce((s, x, j) => s + x * v[j], 0));
+  const raw = mul(p.K, P), C = raw.map(x => md(x, 26)), ct = C.map(N2L).join(''), raw2 = mul(p.Ki, C);
+  const row = (j, M, v, lab) => ({ k: 'num', q: `${lab}第 ${j + 1} 行：<code>${M[j].map((x, t) => `${x}·${v[t]}`).join(' + ')}</code> mod 26 = ？`, a: md(M[j].reduce((s, x, t) => s + x * v[t], 0), 26), w: `${M[j].reduce((s, x, t) => s + x * v[t], 0)} mod 26 = <b>${md(M[j].reduce((s, x, t) => s + x * v[t], 0), 26)}</b>`, h: `先把乘积加起来得 ${M[j].reduce((s, x, t) => s + x * v[t], 0)}，再减去 26 的倍数（${Math.floor(M[j].reduce((s, x, t) => s + x * v[t], 0) / 26)} × 26）。`, mi: j, M: lab });
+  const s = [];
+  for (let j = 0; j < p.n; j++) s.push(row(j, p.K, P, '加密 '));
+  s.push({ k: 'abc', q: '把结果换回字母，密文是？', a: ct, w: `(${C.join(', ')}) → <b>${ct}</b>`, h: 'A = 0, B = 1 …，把每个数换成字母。' });
+  if (p.n === 3) {
+   s.push({ k: 'ch', tag: '解密', q: 'K 的行列式 det K = 441 ≡ 25 (mod 26)。K 可逆吗？', o: ['可逆：gcd(25, 26) = 1', '不可逆：25 不是素数', '要看 det K 是不是偶数以外的数'], a: 0, w: 'gcd(det K, 26) = 1 ⇒ det K 模 26 有逆元 ⇒ K⁻¹ = (det K)⁻¹ · adj K 存在。题目给出的 K⁻¹ 就是这样算的。', h: '矩阵模 26 可逆 ⇔ 行列式模 26 可逆 ⇔ gcd(det K, 26) = 1。' });
+  } else {
+   s.push({ k: 'num', tag: '解密', q: `解密要 K⁻¹。先算 det K = ${p.K[0][0]}·${p.K[1][1]} − ${p.K[0][1]}·${p.K[1][0]} mod 26 = ？`, a: p.det, w: `det K ≡ <b>${p.det}</b>，gcd(${p.det}, 26) = 1，所以可逆。`, h: '2×2 行列式 = ad − bc，结果 mod 26（负数加 26 的倍数）。' });
+   s.push({ k: 'num', tag: '解密', q: `det K 的逆元：${p.det}⁻¹ mod 26 = ？（找 x 使 ${p.det}·x ≡ 1）`, a: p.di, w: `${p.det} · ${p.di} = ${p.det * p.di} = ${Math.floor(p.det * p.di / 26)}·26 + 1，所以 (det K)⁻¹ = <b>${p.di}</b>。<br>于是 K⁻¹ = ${p.di} · [[d, −b], [−c, a]] = [[${p.Ki[0].join(', ')}], [${p.Ki[1].join(', ')}]] (mod 26)。`, h: `可以从 1 开始试：${p.det}·1, ${p.det}·2, … 哪个 mod 26 等于 1？或者用扩展欧几里得。` });
+  }
+  s.push(row(0, p.Ki, C, '解密 K⁻¹·c '));
+  s.push({ k: 'abc', tag: '解密', q: '把 K⁻¹ · c 全部算完，换回字母，明文是？', a: p.pt, w: `K⁻¹·c = (${raw2.map(x => md(x, 26)).join(', ')}) → <b>${p.pt}</b>`, h: `每一行都按上一步的做法：K⁻¹ 的行 · (${C.join(', ')})，再 mod 26。` });
+  return s;
+ },
+ vis(p, i) {
+  const P = p.pt.split('').map(L2N);
+  const mat = (M, hiR) => `<table class="tb">${M.map((r, j) => `<tr>${r.map(x => `<td class="${j === hiR ? 'hl' : ''}">${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  const vec = (v, cls) => `<table class="tb">${v.map(x => `<tr><td class="${cls}">${x}</td></tr>`).join('')}</table>`;
+  const C = p.K.map(r => md(r.reduce((s, x, j) => s + x * P[j], 0), 26));
+  const dec = i >= (p.n === 3 ? 4 : 5);
+  return `<div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap"><div style="text-align:center"><div class="cap">${dec ? 'K⁻¹' : 'K' + (p.kw ? '（' + p.kw + '）' : '')}</div>${mat(dec ? p.Ki : p.K, dec ? (i === 5 ? 0 : -1) : i)}</div><div style="font-size:1.4rem;color:var(--gold)">·</div><div style="text-align:center"><div class="cap">${dec ? 'c' : 'p = ' + p.pt}</div>${vec(dec ? C : P, 'h2')}</div><div style="font-size:1.4rem;color:var(--gold)">=</div><div style="text-align:center"><div class="cap">${dec ? 'p' : 'c'}</div>${vec(dec ? P.map((x, j) => i >= 7 || (i === 6 && j === 0) ? x : '?') : C.map((x, j) => j < i ? x : '?'), '')}</div></div>`;
+ },
+ after: p => `<p>Hill 是纯线性的：每个已知的明密文块给出 n 个线性方程，n 块就能解出 K（已知明文攻击）。块又小，字母组频率也能用。</p>`
+});
+
+/* OTP */
+lv({
+ id: 'otp', realm: 'classic', name: '一次一密的镜子', tags: ['加密', '解密', '攻击'], blurb: 'XOR 两次就回来了',
+ story: '一面黑镜：把明文和同样长的随机比特叠在一起，镜中的影子谁也看不懂。可是同一把钥匙用两次，镜子就会裂开。',
+ brief: `<p>一次一密（OTP）：<code>C = M ⊕ K</code>，<code>M = C ⊕ K</code>。⊕（XOR）：两位相同得 0，不同得 1。</p><p>条件：K 真随机、与明文等长、<b>只用一次</b>。</p>`,
+ gen(v) {
+  const r8 = () => bin(ri(1, 254), 8);
+  if (!v) return { M: '01001000', K: '10110110', M2: '01001001', alt: '01001110' };
+  let M, M2; do { M = bin(ri(65, 90), 8); M2 = bin(ri(65, 90), 8) } while (M === M2);
+  return { M, K: r8(), M2, alt: bin(ri(65, 90), 8) };
+ },
+ steps: p => {
+  const C = xor(p.M, p.K), C2 = xor(p.M2, p.K), ch = b => String.fromCharCode(parseInt(b, 2));
+  return [
+   { k: 'bin', n: 8, q: `明文 M = <code>${p.M}</code>（字母 ${ch(p.M)}），密钥 K = <code>${p.K}</code>。算出 C = M ⊕ K（点下面的位来翻转）。`, a: C, w: `C = <b>${C}</b>`, h: '逐位比较：上下两位相同 → 0，不同 → 1。上面的表已经把两行对齐了。' },
+   { k: 'bin', n: 8, tag: '解密', q: `接收方拿到 C = <code>${C}</code>，用同一个 K 解密：C ⊕ K = ？`, a: p.M, w: `得回 M = <b>${p.M}</b>。因为 (M ⊕ K) ⊕ K = M ⊕ (K ⊕ K) = M ⊕ 0 = M。`, h: '还是逐位 XOR。XOR 两次同一个 K 等于没做。' },
+   { k: 'bin', n: 8, tag: '攻击', q: `偷懒的发送方用<b>同一个 K</b> 又加密了一条 M₂，得到 C₂ = <code>${C2}</code>。攻击者只看到 C 和 C₂，算 C ⊕ C₂ = ？`, a: xor(C, C2), w: `C ⊕ C₂ = <b>${xor(C, C2)}</b>`, h: `把 ${C} 和 ${C2} 逐位 XOR。` },
+   { k: 'ch', tag: '攻击', q: `对比一下 M ⊕ M₂ = <code>${xor(p.M, p.M2)}</code>。发现了什么？`, o: ['C ⊕ C₂ = M ⊕ M₂：密钥被消掉了，泄露了两段明文的关系', '两者不同，所以重用密钥没问题', 'C ⊕ C₂ 就是密钥 K'], a: 0, w: '(M₁ ⊕ K) ⊕ (M₂ ⊕ K) = M₁ ⊕ M₂。知道其中一段明文就能得到另一段。所以叫“一次”一密。' },
+   { k: 'bin', n: 8, tag: '完美保密', q: `回到 C = <code>${C}</code>。有人猜明文是 <code>${p.alt}</code>（${ch(p.alt)}）。哪把密钥 K′ 能把它加密成 C？`, a: xor(p.alt, C), w: `K′ = M′ ⊕ C = <b>${xor(p.alt, C)}</b>。任何一个候选明文都<b>恰好</b>对应一把密钥。`, h: 'M′ ⊕ K′ = C ⇒ K′ = M′ ⊕ C。' },
+   { k: 'ch', q: '所以为什么说一次一密是完美保密（perfect secrecy）？', o: ['看到密文后，每个明文都同样可能：每个都有恰好一把等概率的密钥与之对应', '因为 XOR 很难计算', '因为密钥比明文短'], a: 0, w: 'Shannon 1949：密钥数 ≥ 明文数且等概率、只用一次 ⇒ 密文不透露任何信息，和攻击者算力无关。代价：密钥和明文一样长；而且不保证完整性（可以翻转比特）。' }
+  ]
+ },
+ vis(p, i) {
+  const C = xor(p.M, p.K), C2 = xor(p.M2, p.K);
+  const row = (lab, b, cls = '') => `<tr><th>${lab}</th>${b.split('').map(x => `<td class="${cls}">${x}</td>`).join('')}</tr>`;
+  const rows = i <= 1 ? [row('M', p.M), row('K', p.K, 'h2'), i >= 1 ? row('C', C, 'hl') : ''] : i <= 3 ? [row('C', C, 'hl'), row('C₂', C2, 'hl'), i >= 3 ? row('C⊕C₂', xor(C, C2), 'h2') : '', i >= 3 ? row('M⊕M₂', xor(p.M, p.M2)) : ''] : [row('M′', p.alt), row('C', C, 'hl'), i >= 5 ? row('K′', xor(p.alt, C), 'h2') : ''];
+  return `<div class="scroll"><table class="tb">${rows.join('')}</table></div><div class="cap">⊕：相同为 0，不同为 1</div>`;
+ },
+ after: p => `<p>OTP 的优点：理论上最安全、XOR 极便宜。缺点：密钥与明文一样长且要真随机、要安全地送到对方、不能重用、不提供完整性。它是<b>流密码</b>的原型。</p>`
+});
+
+/* Affine (extension) */
+lv({
+ id: 'affine', realm: 'classic', name: '仿射回声（拓展）', tags: ['加密', '解密', '拓展'], blurb: '凯撒的升级版，解密要用模逆元',
+ story: '回廊最深处传来回声：先乘一下，再挪一下。要把回声变回原话，得先找到那个乘数的“倒数”。',
+ brief: `<p>课外拓展（讲义没有，但正好练模逆元）：<code>E(x) = (a·x + b) mod 26</code>，<code>D(y) = a⁻¹·(y − b) mod 26</code>。a 必须满足 <code>gcd(a, 26) = 1</code>，否则不可解密。</p>`,
+ gen(v) { if (!v) return { a: 5, b: 8, w: 'AFFINE', dw: 'GHOST' }; const a = pick([3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25]); const [w, dw] = shuf(WORDS); return { a, b: ri(1, 25), w: w.slice(0, 6), dw: dw.slice(0, 5) } },
+ steps: p => {
+  const E = w => w.split('').map(c => N2L(p.a * L2N(c) + p.b)).join(''), ai = inv(p.a, 26), x = L2N(p.w[1]);
+  return [
+   { k: 'num', q: `a = ${p.a}，b = ${p.b}。明文 <b>${p.w}</b> 的第 2 个字母 ${p.w[1]} = ${x}，E(${x}) = (${p.a}·${x} + ${p.b}) mod 26 = ？`, a: md(p.a * x + p.b, 26), w: `${p.a * x + p.b} mod 26 = <b>${md(p.a * x + p.b, 26)}</b> → ${N2L(p.a * x + p.b)}`, h: `先乘再加：${p.a}×${x} = ${p.a * x}，加 ${p.b} 得 ${p.a * x + p.b}，再减去 26 的倍数。` },
+   { k: 'abc', q: `写出 <b>${p.w}</b> 的全部密文。`, a: E(p.w), w: `<b>${E(p.w)}</b>`, h: '每个字母都做 a·x + b mod 26。' },
+   { k: 'ch', q: '下面哪个 a 不能用？', o: ['a = 13', 'a = 7', 'a = 25', 'a = 3'], a: 0, w: 'gcd(13, 26) = 13 ≠ 1，13 模 26 没有逆元：13·2 ≡ 0，不同字母会撞到同一个密文，无法解密。', h: '看 gcd(a, 26) 是否等于 1。' },
+   { k: 'num', tag: '解密', q: `解密需要 a⁻¹：${p.a}⁻¹ mod 26 = ？`, a: ai, w: `${p.a}·${ai} = ${p.a * ai} = ${Math.floor(p.a * ai / 26)}·26 + 1，所以 a⁻¹ = <b>${ai}</b>。`, h: `找 x 使 ${p.a}·x mod 26 = 1。可以用扩展欧几里得，也可以试 1, 3, 5, …（x 必须是奇数且不是 13）。` },
+   { k: 'abc', tag: '解密', q: `解密 <b>${E(p.dw)}</b>：D(y) = ${ai}·(y − ${p.b}) mod 26。`, a: p.dw, w: `<b>${p.dw}</b>`, h: `例如第一个字母 ${E(p.dw)[0]} = ${L2N(E(p.dw)[0])}：${ai}·(${L2N(E(p.dw)[0])} − ${p.b}) = ${ai * (L2N(E(p.dw)[0]) - p.b)} → mod 26 = ${md(ai * (L2N(E(p.dw)[0]) - p.b), 26)} → ${p.dw[0]}。` }
+  ]
+ },
+ vis(p, i) { return `<div class="eq">E(x) = <span class="g">${p.a}</span>·x + <span class="s">${p.b}</span> mod 26<br>D(y) = <span class="g">${i >= 4 ? inv(p.a, 26) : 'a⁻¹'}</span>·(y − <span class="s">${p.b}</span>) mod 26</div>` },
+ after: p => `<p>仿射密码的密钥空间只有 12 × 26 = 312，仍然是单表替换。它和 RSA、ElGamal 一样，解密都离不开<b>模逆元</b>。</p>`
+});
+
+/* ===== Realm 2: DES ===== */
+CODEX.des = `<ul>
+<li>块长 64 位，密钥 64 位其中 8 位校验，<b>有效 56 位</b>；16 轮 Feistel；开头 IP、结尾 IP⁻¹（不增加安全）。</li>
+<li>Feistel 一轮：<code>L₁ = R₀</code>，<code>R₁ = L₀ ⊕ f(R₀, k₁)</code>。f 不必可逆；解密用同一结构、轮密钥倒序。</li>
+<li>f：扩展 E（32→48，扩散）→ ⊕ 48 位轮密钥 → 8 个 S 盒（6→4，混淆）→ 置换 P（扩散）。</li>
+<li>S 盒：首尾两位 = 行（0–3），中间四位 = 列（0–15）。例：S1(100101) → 行 3 列 2 → 8 = 1000。</li>
+<li>密钥编排：PC-1（64→56）分成 C₀、D₀；第 1、2、9、16 轮左移 1 位，其余 2 位，共 28 ⇒ C₁₆ = C₀；PC-2 选 48 位。解密改右移（第 1 轮不移）。</li>
+<li>2DES：中间相遇约 2⁵⁷ 次；3DES = E(k₁)–D(k₂)–E(k₃)，2-key 版 k₁ = k₃。</li>
+</ul>`;
+const TOYS = [6, 11, 3, 9, 6, 0, 13, 3, 8, 15, 1, 11, 4, 12, 7, 1]; // deliberately NOT invertible
+const S1 = [[14, 4, 13, 1, 2, 15, 11, 8, 3, 10, 6, 12, 5, 9, 0, 7], [0, 15, 7, 4, 14, 2, 13, 1, 10, 6, 12, 11, 9, 5, 3, 8], [4, 1, 14, 8, 13, 6, 2, 11, 15, 12, 9, 7, 3, 10, 5, 0], [15, 12, 8, 2, 4, 9, 1, 7, 5, 11, 3, 14, 10, 0, 6, 13]];
+const S2 = [[15, 1, 8, 14, 6, 11, 3, 4, 9, 7, 2, 13, 12, 0, 5, 10], [3, 13, 4, 7, 15, 2, 8, 14, 12, 0, 1, 10, 6, 9, 11, 5], [0, 14, 7, 11, 10, 4, 13, 1, 5, 8, 12, 6, 9, 3, 2, 15], [13, 8, 10, 1, 3, 15, 4, 2, 11, 6, 7, 12, 0, 5, 14, 9]];
+const toyF = (r, k) => bin(TOYS[parseInt(xor(r, k), 2)], 4);
+const mapGrid = (arr, hi = -1) => `<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;margin:8px auto 0">${arr.map((v, j) => `<div class="cell ${j === hi ? 'hl' : ''}" style="font-size:.82rem;height:auto;padding:4px 2px;line-height:1.25;display:block;text-align:center"><span style="color:var(--dim)">${bin(j, 4)}</span><br>→ ${bin(v, 4)}</div>`).join('')}</div>`;
+const toyTable = hi => mapGrid(TOYS, hi);
+
+function feistelSVG(o) {
+ const t = (x, y, s, c = '#f2e6cc', fs = 15) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="${fs}" fill="${c}">${s}</text>`;
+ const box = (x, y, w, h, lab, val, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#2a1e18" stroke="${c}" stroke-width="2"/>${t(x + w / 2, y + 16, lab, '#b9a585', 12)}${t(x + w / 2, y + h - 9, val || '????', val ? '#ffd98a' : '#6a5a48', 15)}`;
+ return `<svg viewBox="0 0 340 300" width="340" role="img" aria-label="Feistel 一轮结构图"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9a585"/></marker></defs>
+ ${box(20, 10, 110, 50, o.top ? o.top[0] : 'L₀', o.L0, '#e8b452')}${box(210, 10, 110, 50, o.top ? o.top[1] : 'R₀', o.R0, '#e8b452')}
+ <path d="M265 60 V128 H222" stroke="#b9a585" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+ ${box(150, 104, 70, 50, 'f', o.f, '#5fdcc2')}${t(185, 176, 'k = ' + o.k, '#9fe8d8', 13)}
+ <path d="M150 129 H96" stroke="#b9a585" stroke-width="2" marker-end="url(#ar)"/>
+ <circle cx="75" cy="129" r="15" fill="#1a110d" stroke="#cf3d4a" stroke-width="2.5"/><path d="M66 129h18M75 120v18" stroke="#cf3d4a" stroke-width="2.5"/>
+ <path d="M75 60 V112" stroke="#b9a585" stroke-width="2" marker-end="url(#ar)"/>
+ <path d="M75 144 V180 L265 232 V236" stroke="#b9a585" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+ <path d="M265 60 V100 M265 160 V180 L75 232 V236" stroke="#b9a585" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+ ${box(20, 240, 110, 50, o.bot ? o.bot[0] : 'L₁ = R₀', o.L1, '#e8b452')}${box(210, 240, 110, 50, o.bot ? o.bot[1] : 'R₁ = L₀ ⊕ f', o.R1, '#e8b452')}
+ </svg>`;
+}
+lv({
+ id: 'feistel', realm: 'des', name: 'Feistel 一轮（玩具版）', tags: ['加密', '解密'], blurb: '8 位小块，亲手走一轮再倒回去',
+ story: '两座塔各守着半块数据。右塔的一半原样跨到左边，左塔的一半和 f 的火焰熔在一起。',
+ brief: `<p>DES 的一轮缩小成 8 位：左右各 4 位。<code>L₁ = R₀</code>，<code>R₁ = L₀ ⊕ f(R₀, k)</code>。这里的玩具 f：<code>f(R, k) = S(R ⊕ k)</code>，S 是下面的 4 位表（故意<b>不可逆</b>，有重复输出）。</p>`,
+ gen(v) { const r4 = () => bin(ri(0, 15), 4); return v ? { L0: r4(), R0: r4(), k: r4() } : { L0: '1011', R0: '0110', k: '1100' } },
+ steps: p => {
+  const x = xor(p.R0, p.k), f = toyF(p.R0, p.k), R1 = xor(p.L0, f);
+  p.x = x; p.f = f; p.R1 = R1;
+  return [
+   { k: 'bin', n: 4, q: `L₀ = <code>${p.L0}</code>，R₀ = <code>${p.R0}</code>，k = <code>${p.k}</code>。先填 L₁。`, a: p.R0, w: `L₁ = R₀ = <b>${p.R0}</b>（右半直接复制过去，不加密）。`, h: '看图：R₀ 的箭头直接连到 L₁。' },
+   { k: 'bin', n: 4, q: '算 f 的第一步：R₀ ⊕ k = ？', a: x, w: `${p.R0} ⊕ ${p.k} = <b>${x}</b>`, h: '逐位 XOR：相同为 0，不同为 1。' },
+   { k: 'bin', n: 4, q: `查玩具 S 表：S(${x}) = ？这就是 f(R₀, k)。`, a: f, w: `f = S(${x}) = <b>${f}</b>`, h: `在表的第一行找 ${x}（第 ${parseInt(x, 2)} 列），读它下面那格。` },
+   { k: 'bin', n: 4, q: '最后 R₁ = L₀ ⊕ f = ？', a: R1, w: `R₁ = ${p.L0} ⊕ ${f} = <b>${R1}</b>。一轮输出 (L₁, R₁) = (${p.R0}, ${R1})。`, h: `${p.L0} ⊕ ${f}，逐位比较。` },
+   { k: 'bin', n: 4, tag: '解密', q: `现在倒回去：只知道 (L₁, R₁) = (${p.R0}, ${R1}) 和 k。R₀ = ？`, a: p.R0, w: `R₀ = L₁ = <b>${p.R0}</b>，直接拿回来。`, h: '加密时 L₁ 就是 R₀ 的复制品。' },
+   { k: 'bin', n: 4, tag: '解密', q: '再求 L₀：用同一个 f 和同一个 k 算 f(R₀, k)，再与 R₁ 异或。L₀ = ？', a: p.L0, w: `L₀ = R₁ ⊕ f(R₀, k) = ${R1} ⊕ ${f} = <b>${p.L0}</b>。XOR 两次同一个值等于没做。`, h: `f(R₀, k) 刚才已经算过 = ${f}。R₁ ⊕ ${f} = ？` },
+   { k: 'ch', q: '玩具 S 表里 S(0000) = S(0100) = 0110，f 根本不可逆。为什么还能解密？', o: ['因为解密从不需要“反求” f，只要用同样的输入再算一次 f，再 XOR 一次就抵消了', '因为 S 表其实可逆', '因为解密时用另一张逆 S 表'], a: 0, w: 'Feistel 的妙处：f 的输出只拿来做 XOR。所以 DES 的 S 盒可以是 6→4 的压缩（本身不可逆），加密和解密还能用<b>同一套结构</b>，只是轮密钥倒序。' }
+  ]
+ },
+ vis(p, i) {
+  if (i >= 4) return feistelSVG({ L0: i >= 6 ? p.L0 : '', R0: p.R0, k: p.k, f: i >= 5 ? p.f : '', L1: p.R0, R1: p.R1, top: ['L₀ = ?', 'R₀ = ?'] }) + toyTable(parseInt(p.x, 2)) + `<div class="cap">解密：已知下面一行，往上推</div>`;
+  return feistelSVG({ L0: p.L0, R0: p.R0, k: p.k, f: i >= 3 ? p.f : '', L1: i >= 1 ? p.R0 : '', R1: i >= 4 ? p.R1 : '' }) + toyTable(i >= 2 ? parseInt(p.x, 2) : -1) + `<div class="cap">玩具 S 表（4 位 → 4 位）${i >= 2 ? ` · R₀ ⊕ k = ${p.x}` : ''}</div>`;
+ },
+ after: p => `<p>每轮只加密<b>一半</b>，下一轮再加密另一半，所以轮数取偶数（DES 16 轮）。所有“智能”都在 f 里，其余只是 XOR 和交换。</p>`
+});
+
+const sboxTab = (S, name, hr = -1, hc = -1, tap = false, hit = null) => `<div class="scroll"><table class="tb wide"><tr><th>${name}</th>${S[0].map((_, c) => `<th class="${c === hc ? '' : ''}" style="${c === hc ? 'color:#5fdcc2' : ''}">${c}</th>`).join('')}</tr>${S.map((row, r) => `<tr><th style="${r === hr ? 'color:#5fdcc2' : ''}">${r}</th>${row.map((v, c) => `<td class="${hit && hit[0] === r && hit[1] === c ? 'hl' : (r === hr || c === hc) ? 'rw' : ''}">${tap ? `<button data-v="${r}-${c}" aria-label="第 ${r} 行第 ${c} 列">${v}</button>` : `<div style="padding:5px 2px">${v}</div>`}</td>`).join('')}</tr>`).join('')}</table></div>`;
+lv({
+ id: 'sbox', realm: 'des', name: 'S 盒查表', tags: ['加密'], blurb: '6 位进、4 位出：首尾定行，中间定列',
+ story: '塔里挂着八张旧表，泛黄得看不清来历。没人知道它们怎么来的，只知道它们恰好挡住了差分攻击。',
+ brief: `<p>DES 的 S 盒是 4 行 × 16 列的表。输入 6 位 b₁…b₆：<b>首尾两位 b₁b₆</b> 组成行号（0–3），<b>中间四位 b₂…b₅</b> 组成列号（0–15），表里那格的数（0–15）写成 4 位就是输出。</p>`,
+ gen(v) { if (!v) return { box: 1, x: '100101' }; return { box: pick([1, 2]), x: bin(ri(0, 63), 6) } },
+ steps: p => {
+  const S = p.box === 1 ? S1 : S2, r = parseInt(p.x[0] + p.x[5], 2), c = parseInt(p.x.slice(1, 5), 2), o = S[r][c];
+  p.r = r; p.c = c;
+  return [
+   { k: 'num', q: `S${p.box} 的输入是 <code>${p.x}</code>${p.x === '100101' ? '（= 37，课堂例题）' : ''}。行号是多少？`, a: r, w: `首尾两位 ${p.x[0]}${p.x[5]}₂ = <b>${r}</b>`, h: `取第 1 位和第 6 位：${p.x[0]} 和 ${p.x[5]}，拼成两位二进制再换成十进制。` },
+   { k: 'num', q: '列号是多少？', a: c, w: `中间四位 ${p.x.slice(1, 5)}₂ = <b>${c}</b>`, h: `取第 2 到第 5 位：${p.x.slice(1, 5)}，换成十进制（8·b₂ + 4·b₃ + 2·b₄ + b₅）。` },
+   { k: 'tap', q: `在 S${p.box} 表里点第 ${r} 行、第 ${c} 列那一格。`, a: `${r}-${c}`, tapShow: () => `S${p.box}[${r}][${c}] = ${o}`, w: `查到 <b>${o}</b>。`, h: '行号在左边，列号在顶上，两条高亮线的交点就是。' },
+   { k: 'bin', n: 4, q: `把 ${o} 写成 4 位二进制，就是 S 盒输出。`, a: bin(o, 4), w: `S${p.box}(${p.x}) = <b>${bin(o, 4)}</b>`, h: '8 = 1000，4 = 0100，2 = 0010，1 = 0001，加起来。' },
+   { k: 'ch', q: 'DES 一共 8 个 S 盒。f 函数里 48 位怎样变回 32 位？', o: ['48 位分成 8 组 × 6 位，每组进一个 S 盒出 4 位，共 8 × 4 = 32 位', '直接丢掉最后 16 位', '两两 XOR 压缩'], a: 0, w: 'S 盒是 f 里唯一的非线性部件，主要作用是<b>混淆</b>。翻转 1 个输入位，输出至少改变 2 位。' }
+  ]
+ },
+ vis(p, i) {
+  const S = p.box === 1 ? S1 : S2;
+  const bits = p.x.split('').map((b, j) => `<span class="cell ${j === 0 || j === 5 ? (i >= 0 ? 'hl' : '') : (i >= 1 ? 'h2' : '')}" style="display:inline-grid;width:34px;margin:2px">${b}</span>`).join('');
+  return `<div style="text-align:center">${bits}</div><div class="cap">金色 = 行（首尾）· 青色 = 列（中间四位）</div>` + sboxTab(S, 'S' + p.box, i >= 1 ? p.r : -1, i >= 2 ? p.c : -1, i === 2, i >= 3 ? [p.r, p.c] : null);
+ },
+ after: p => `<p>考试常考：给 6 位输入，写出行、列、输出。差分密码分析公开以后人们才发现，DES 的 S 盒正好让这种攻击很难，随机 S 盒则不安全。</p>`
+});
+
+const SH = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1];
+lv({
+ id: 'keysched', realm: 'des', name: '密钥编排的转轮', tags: ['加密', '解密'], blurb: '左移 1 或 2 位，转满 28 位一圈',
+ story: '塔底有两只 28 齿的齿轮 C 和 D，每过一轮就咔哒转一两格。转满 16 轮，恰好回到原位。',
+ brief: `<p>PC-1 去掉 8 个校验位并打乱，得到 56 位，分成 C₀、D₀ 各 28 位。每轮两半各自<b>循环左移</b>，再用 PC-2 选出 48 位作为轮密钥 kᵢ。</p>`,
+ gen(v) { return { r: v ? ri(3, 15) : 3 } },
+ steps: p => {
+  const cum = SH.slice(0, p.r).reduce((a, b) => a + b, 0);
+  return [
+   { k: 'num', q: 'DES 密钥写出来是 64 位，真正有效的是几位？', a: 56, w: '8 位是奇偶校验位，只用来检查传输错误，PC-1 会把它们丢掉。<b>有效 56 位</b>。', h: '64 − 8 个校验位。' },
+   { k: 'ch', q: '哪几轮只左移 1 位？', o: ['第 1、2、9、16 轮', '第 1、8、9、16 轮', '奇数轮', '第 1–4 轮'], a: 0, w: '第 1、2、9、16 轮移 1 位，其余 12 轮移 2 位。为什么是这几轮？官方从未解释，老师说别自己改。', h: '记一个口诀：“1、2、9、16 走一步”。' },
+   { k: 'num', q: '16 轮下来，C 一共循环左移了几位？', a: 28, w: '4 × 1 + 12 × 2 = <b>28</b>，正好是 C 的长度，转了一整圈：<b>C₁₆ = C₀，D₁₆ = D₀</b>。', h: '4 轮移 1 位，12 轮移 2 位，加起来。' },
+   { k: 'num', q: `第 ${p.r} 轮的轮密钥生成时，C 相对 C₀ 一共左移了几位？`, a: cum, w: `前 ${p.r} 轮：${SH.slice(0, p.r).join(' + ')} = <b>${cum}</b>`, h: '把下面条形图前几根的数字加起来。' },
+   { k: 'ch', tag: '解密', q: '解密第 1 轮要用 k₁₆。怎样最快拿到它？', o: ['C₁₆ = C₀，所以直接对初始的 C₀、D₀ 做 PC-2 就得到 k₁₆，不用先算 16 轮', '必须先把 16 轮全部左移一遍', '解密用另一个密钥'], a: 0, w: '这就是“总共移 28 位”的设计目的。之后每轮改为<b>循环右移</b>，依次得到 k₁₅、k₁₄……', h: '想想上一题：转满 28 位之后 C₁₆ 等于什么？' },
+   { k: 'num', tag: '解密', q: '解密时第 1 轮不移位。那么解密第 2 轮要右移几位？', a: 1, w: '解密的右移量：第 1 轮 0，第 2、9、16 轮 1，其余 2。第 2 轮右移 1 位，正好撤销加密第 16 轮的左移 1 位，得到 k₁₅。', h: '解密第 2 轮要从 k₁₆ 走到 k₁₅，也就是撤销加密第 16 轮的那次左移。加密第 16 轮移了几位？' }
+  ]
+ },
+ vis(p, i) {
+  const showS = i >= 2, cum = SH.slice(0, p.r).reduce((a, b) => a + b, 0);
+  const W = 340, bw = 18;
+  const bars = SH.map((s, j) => `<rect x="${14 + j * 20}" y="${60 - s * 22}" width="${bw}" height="${s * 22}" rx="3" fill="${showS ? (s === 1 ? '#5fdcc2' : '#e8b452') : '#4a3a2e'}" opacity="${i >= 3 && j < p.r ? 1 : .75}" stroke="${i >= 3 && j === p.r - 1 ? '#fff' : 'none'}"/><text x="${14 + j * 20 + 9}" y="76" font-size="10" text-anchor="middle" fill="#b9a585">${j + 1}</text>${showS ? `<text x="${14 + j * 20 + 9}" y="${54 - s * 22}" font-size="10" text-anchor="middle" fill="#f2e6cc">${s}</text>` : ''}`).join('');
+  const ring = Array.from({ length: 28 }, (_, j) => { const a = (j / 28) * Math.PI * 2 - Math.PI / 2; const on = i >= 3 && i < 5 && j === cum % 28; return `<circle cx="${170 + 52 * Math.cos(a)}" cy="${150 + 52 * Math.sin(a)}" r="${j === 0 ? 5 : on ? 6 : 3}" fill="${j === 0 ? '#e8b452' : on ? '#5fdcc2' : '#6a5a48'}"/>` }).join('');
+  return `<svg viewBox="0 0 ${W} 215" width="${W}" role="img" aria-label="每轮左移位数条形图和 28 齿转轮"><text x="10" y="12" font-size="12" fill="#b9a585">每轮左移位数（轮 1–16）</text>${bars}${ring}<text x="170" y="146" text-anchor="middle" font-size="12" fill="#b9a585">C（28 位）</text><text x="170" y="164" text-anchor="middle" font-size="15" fill="#ffd98a" font-family="Menlo,monospace">${i >= 3 && i < 5 ? '已移 ' + cum : i >= 5 ? 'C₁₆ = C₀' : '金点 = 起点'}</text></svg>`;
+ },
+ after: p => `<p>加密左移、解密右移；第 1、2、9、16 轮移 1 位，总共 28 位 ⇒ C₁₆ = C₀，解密时可以“现场”逆序生成轮密钥，同一套硬件能加密也能解密。</p>`
+});
+
+const PS = [12, 5, 6, 11, 9, 0, 10, 13, 3, 14, 15, 8, 4, 7, 1, 2], PSi = PS.map((_, j) => PS.indexOf(j));
+const tE = (k, x) => PS[x ^ k], tD = (k, y) => PSi[y] ^ k;
+lv({
+ id: 'mitm', realm: 'des', name: '中间相遇', tags: ['攻击'], blurb: '从两头往中间算，2DES 只值 2⁵⁷',
+ story: '两道门各上一把锁。蠢贼会试遍所有钥匙组合；聪明的贼从门外往里试第一把，从门里往外试第二把，在中间碰头。',
+ brief: `<p>2DES：<code>C = E(k₂, E(k₁, M))</code>。等价于 <code>E(k₁, M) = D(k₂, C)</code>：两边各只有一个密钥，可以<b>分开</b>搜索，再找相同的中间值。</p><p>这里用一个玩具密码：4 位块、3 位密钥，<code>E_k(x) = S(x ⊕ k)</code>，<code>D_k(y) = S⁻¹(y) ⊕ k</code>。</p>`,
+ gen(v) {
+  for (let t = 0; t < 500; t++) {
+   const k1 = v ? ri(0, 7) : 5, k2 = v ? ri(0, 7) : 2, M = v ? ri(0, 15) : 9, C = tE(k2, tE(k1, M));
+   const cand = []; for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) if (tE(a, M) === tD(b, C)) cand.push([a, b]);
+   const M2 = (M + 7) % 16, C2 = tE(k2, tE(k1, M2));
+   const surv = cand.filter(([a, b]) => tE(b, tE(a, M2)) === C2);
+   if (cand.length >= 2 && cand.length <= 4 && surv.length === 1) return { k1, k2, M, C, cand, M2, C2 };
+   if (!v) { v = 1 }
+  }
+ },
+ steps: p => {
+  const opts = p.cand.map(([a, b]) => `(k₁, k₂) = (${a}, ${b})`);
+  const ti = p.cand.findIndex(([a, b]) => a === p.k1 && b === p.k2);
+  return [
+   { k: 'num', q: '真实 2DES 两个 56 位密钥。如果直接暴力穷举所有 (k₁, k₂) 组合，要试 2 的多少次方次？', a: 112, w: '2⁵⁶ × 2⁵⁶ = <b>2¹¹²</b>，看上去很安全……', h: '指数相加：56 + 56。' },
+   { k: 'num', q: `玩具版：已知一对 (M, C) = (${bin(p.M, 4)}, ${bin(p.C, 4)})。下面两张表分别是所有 k₁ 的 E(k₁, M) 和所有 k₂ 的 D(k₂, C)。两表之间有几对相同的中间值？`, a: p.cand.length, w: `找到 <b>${p.cand.length}</b> 对候选：${opts.join('，')}。`, h: '左表每个值，看右表里有没有一样的。相同的已经可以用颜色对照着找。' },
+   { k: 'ch', q: `候选不止一个，用第二对 (M′, C′) = (${bin(p.M2, 4)}, ${bin(p.C2, 4)}) 检验：哪个候选满足 E(k₂, E(k₁, M′)) = C′？`, o: opts, a: ti, w: `只有 (${p.k1}, ${p.k2}) 通过。真实 2DES 也一样：多用几对明密文就能排除误报。`, h: `对每个候选算 E(k₁, M′) = S(M′ ⊕ k₁)，再算 E(k₂, ·)。S 表在最下面。M′ = ${bin(p.M2, 4)}。` },
+   { k: 'num', q: '玩具版里，中间相遇一共做了多少次 E 或 D 运算（两张表）？', a: 16, w: '8 + 8 = <b>16</b> 次，而穷举所有组合要 8 × 8 = 64 次。', h: '左表 8 行，右表 8 行。' },
+   { k: 'num', q: '换成真实 2DES：两张表各 2⁵⁶ 次，总共约 2 的多少次方？', a: 57, w: '2 × 2⁵⁶ = <b>2⁵⁷</b>，只比单 DES 多一倍。代价是要存 2⁵⁶ 个中间值。所以 2DES 没有意义。', h: '2⁵⁶ + 2⁵⁶ = 2 × 2⁵⁶。' },
+   { k: 'ch', q: '3DES 是 E(k₁) → D(k₂) → E(k₃)。中间为什么用“解密”？', o: ['令 k₁ = k₂ = k₃ 时它退化成普通 DES，旧设备还能互通', '解密比加密更安全', '为了抵抗中间相遇，D 不可逆'], a: 0, w: 'EDE 的向后兼容。2-key 3DES 取 k₁ = k₃。3DES 至今仍用于金融支付、电子身份证。' }
+  ]
+ },
+ vis(p, i) {
+  const L = Array.from({ length: 8 }, (_, a) => tE(a, p.M)), R = Array.from({ length: 8 }, (_, b) => tD(b, p.C));
+  const common = new Set(L.filter(x => R.includes(x)));
+  const col = x => i >= 2 && common.has(x) ? 'hl' : '';
+  return `<div class="two"><div><div class="cap">E(k₁, M) · M = ${bin(p.M, 4)}</div><table class="tb">${L.map((x, a) => `<tr><th>k₁=${a}</th><td class="${col(x)}">${bin(x, 4)}</td></tr>`).join('')}</table></div><div><div class="cap">D(k₂, C) · C = ${bin(p.C, 4)}</div><table class="tb">${R.map((x, b) => `<tr><th>k₂=${b}</th><td class="${col(x)}">${bin(x, 4)}</td></tr>`).join('')}</table></div></div>
+  ${i === 2 ? mapGrid(PS) + `<div class="cap">玩具 S 表（可逆的 4 位置换）</div>` : ''}`;
+ },
+ after: p => `<p>中间相遇是已知明文攻击：只要一两对明密文，2DES 的安全性就从 2¹¹² 掉到约 2⁵⁷。这就是为什么直接跳到 3DES。</p>`
+});
+
+lv({
+ id: 'desquiz', realm: 'des', name: '双塔试炼', tags: ['概念'], blurb: '七道快问快答，考前过一遍',
+ story: '塔顶的石像会提问。答错不会死，只会被嘲笑。',
+ brief: '<p>DES 的结构、设计理由和历史，课上强调过的考点。</p>',
+ steps: p => [
+  { k: 'seq', q: '按顺序排出 f 函数的四步。', o: ['扩展 E', '⊕ 轮密钥', 'S 盒', '置换 P'], a: [0, 1, 2, 3], w: '扩展 E（32→48，扩散）→ ⊕ 48 位轮密钥 → S 盒（48→32，混淆）→ 置换 P（扩散）。', h: '先要把 32 位扩到 48 位，才能和 48 位轮密钥对齐。' },
+  { k: 'ch', q: '哪一步主要提供<b>混淆</b>（confusion）？', o: ['S 盒', '扩展 E', '置换 P', '初始置换 IP'], a: 0, w: '混淆靠替换（S 盒），扩散靠置换和扩展。' },
+  { k: 'ch', q: '初始置换 IP 和末置换 IP⁻¹ 增加了多少安全性？', o: ['完全没有，只是交叉接线（推测是为了 70 年代 8 位总线）', '让密钥长度翻倍', '提供了全部的扩散'], a: 0, w: 'IP 与 IP⁻¹ 互逆，攻击者自己也能做，不增加任何安全性。' },
+  { k: 'ch', q: '为什么 Feistel 的轮数取偶数？', o: ['每轮只加密一半，偶数轮才让两半受到同等处理', '因为密钥是 56 位', '因为 S 盒有 8 个'], a: 0 },
+  { k: 'num', q: '大约经过几轮后，每个输出位都依赖所有明文位和所有密钥位？', a: 5, w: '<b>5 轮</b>：E 让 1 位影响 1–2 位，S 盒让 1 位变化至少影响 2 位，P 再把它们分散到下一轮的不同 S 盒。' },
+  { k: 'ch', q: 'DES 加密和解密的区别是？', o: ['结构完全相同，只是轮密钥倒序（k₁₆ … k₁）', '解密要用逆 S 盒和逆 f', '解密要多做一次 IP'], a: 0, w: '最后一轮之后还有一次额外交换（final swap），正是为了让解密不需要额外步骤。' },
+  { k: 'ch', q: '1999 年 EFF 的 Deep Crack 加约 10 万台电脑破解 DES 用了多久？', o: ['22 小时 15 分钟', '7 天', '3 个月', '10 分钟'], a: 0, w: '2006 年 COPACOBANA 用约 1 万欧元硬件不到 7 天。除了暴力破解，没有实用攻击；问题只在密钥太短。' }
+ ],
+ vis: (p, i) => `<div style="display:flex;justify-content:center">${ART.em.des.replace('<svg ', '<svg width="120" height="120" ')}</div>`
+});
+
+/* ===== Realm 3: AES & GF(2^n) ===== */
+CODEX.aes = `<ul>
+<li>块长 128 位 = 16 字节，按<b>列</b>填进 4×4 状态矩阵。密钥 128/192/256 位 → <b>10/12/14 轮</b>。开始先做一次轮密钥加，<b>最后一轮没有 MixColumns</b>。</li>
+<li>一轮：SubBytes（混淆）→ ShiftRows（扩散）→ MixColumns（扩散）→ AddRoundKey（引入密钥）。</li>
+<li>GF(2ⁿ)：元素是 0/1 系数的多项式；加法 = 减法 = XOR；乘法后 mod 不可约多项式。AES 用 <code>P(x) = x⁸ + x⁴ + x³ + x + 1</code>（0x11B）。</li>
+<li>xtime：<code>02·b</code> = 左移一位，原最高位是 1 就再 ⊕ <code>1B</code>；<code>03·b = 02·b ⊕ b</code>。</li>
+<li>S 盒：GF(2⁸) 里求逆元 + 仿射变换；高 4 位查行、低 4 位查列，<code>S(00) = 63</code>。解密用逆 S 盒（反查）。</li>
+<li>ShiftRows：第 r 行左移 r 位（解密右移 r 位）。MixColumns 第一行 <code>02 03 01 01</code>，每行右移一位。</li>
+</ul>`;
+const xt = b => ((b << 1) & 0xff) ^ (b & 0x80 ? 0x1b : 0);
+const gm = (a, b) => { let r = 0; while (b) { if (b & 1) r ^= a; a = xt(a); b >>= 1 } return r };
+const SBOX = (() => { const s = []; for (let x = 0; x < 256; x++) { let y = 0; if (x) for (let t = 1; t < 256; t++) if (gm(x, t) === 1) { y = t; break } let r = 0x63; for (let i = 0; i < 8; i++) { const bit = ((y >> i) ^ (y >> ((i + 4) % 8)) ^ (y >> ((i + 5) % 8)) ^ (y >> ((i + 6) % 8)) ^ (y >> ((i + 7) % 8))) & 1; r ^= bit << i } s.push(r & 0xff) } return s })();
+const clmul = (a, b) => { let r = 0; for (let i = 0; b >> i; i++) if ((b >> i) & 1) r ^= a << i; return r };
+const polyStr = (v, n) => { const t = []; for (let i = n - 1; i >= 0; i--) if ((v >> i) & 1) t.push(i === 0 ? '1' : i === 1 ? 'x' : 'x' + sup(i)); return t.length ? t.join(' + ') : '0' };
+const pmod = (v, P, deg) => { for (let i = 15; i >= deg; i--) if ((v >> i) & 1) v ^= P << (i - deg); return v };
+
+lv({
+ id: 'gf', realm: 'aes', name: '伽罗瓦的小熔炉 GF(2³)', tags: ['运算'], blurb: '多项式加法就是 XOR，乘法要取余',
+ story: '熔炉里只有八种金属：系数只能是 0 或 1 的二次多项式。熔出来的东西一旦超过二次，就要用 x³ + x + 1 削掉。',
+ brief: `<p>GF(2³) 的元素是次数 &lt; 3 的多项式，系数 ∈ {0,1}，写成 3 位：<code>110 = x² + x</code>。</p><p><b>加法</b>：系数相加 mod 2 = 按位 XOR（减法也一样）。<b>乘法</b>：普通多项式乘法（系数 mod 2），次数 ≥ 3 时对 <code>P(x) = x³ + x + 1</code> 取余；等价于用 <code>x³ = x + 1</code> 代换。</p>`,
+ gen(v) { if (!v) return { A: 0b111, B: 0b101 }; return { A: ri(2, 7), B: ri(2, 7) } },
+ steps: p => {
+  const s = p.A ^ p.B, m = clmul(p.A, p.B), r = pmod(m, 0b1011, 3);
+  return [
+   { k: 'bin', n: 3, q: `A = <code>${bin(p.A, 3)}</code> = ${polyStr(p.A, 3)}，B = <code>${bin(p.B, 3)}</code> = ${polyStr(p.B, 3)}。A + B = ？`, a: bin(s, 3), w: `${bin(p.A, 3)} ⊕ ${bin(p.B, 3)} = <b>${bin(s, 3)}</b> = ${polyStr(s, 3)}（系数 1 + 1 = 2 ≡ 0）`, h: '对应系数相加再 mod 2，就是逐位 XOR。' },
+   { k: 'bin', n: 5, grp: 5, q: 'A · B 先做普通多项式乘法（系数 mod 2），<b>先不取余</b>，写成 5 位（x⁴ x³ x² x 1）。', a: bin(m, 5), w: `A·B = <b>${polyStr(m, 5)}</b> = ${bin(m, 5)}`, h: 'B 的每个 1 位，把 A 左移相应位数写一行，然后把这些行 XOR 起来（不进位！）。下面画出了竖式。' },
+   { k: 'bin', n: 3, q: '次数超了。对 P(x) = x³ + x + 1 取余，结果是？', a: bin(r, 3), w: `${polyStr(m, 5)} mod P(x) = <b>${polyStr(r, 3)}</b> = ${bin(r, 3)}`, h: `用 x³ = x + 1、x⁴ = x² + x 代换，再合并同类项（mod 2）。或者把 P = 1011 对齐最高位不断 XOR 掉。` },
+   { k: 'ch', q: '为什么 AES 不直接用“整数 mod 256”构造 256 个元素的域？', o: ['256 不是素数：mod 256 时 2 没有乘法逆元（2·128 ≡ 0）', '因为 256 太大了算不动', '因为 mod 256 的加法不是 XOR，但这没关系'], a: 0, w: '有限域元素个数必须是 pⁿ；256 = 2⁸ 可以，但只能用扩域 GF(2⁸)（多项式）实现，不能用 ℤ₂₅₆。' },
+   { k: 'ch', q: 'AES 规定的不可约多项式是？', o: ['x⁸ + x⁴ + x³ + x + 1', 'x⁸ + 1', 'x³ + x + 1', 'x⁸ + x⁷ + 1'], a: 0, w: '写成 9 位是 1 0001 1011 = 0x11B，这就是 xtime 里那个 1B 的来历。<b>不可约</b>保证每个非零元素都有逆元。' }
+  ]
+ },
+ vis(p, i) {
+  const m = clmul(p.A, p.B);
+  const cells = (v, n, cls) => bin(v, n).split('').map(b => `<span class="cell ${b === '1' ? cls : 'dim'}" style="display:inline-grid;width:30px;margin:1px">${b}</span>`).join('');
+  let h = `<div class="eq">A = <span class="g">${polyStr(p.A, 3)}</span> &nbsp; B = <span class="s">${polyStr(p.B, 3)}</span></div>`;
+  if (i >= 1) {
+   const rows = []; for (let j = 0; j < 3; j++) if ((p.B >> j) & 1) rows.push(p.A << j);
+   h += `<div style="display:grid;justify-content:center;gap:2px;margin-top:6px;text-align:right">${rows.map(r => `<div>${cells(r, 5, 'hl')}</div>`).join('')}<div style="border-top:2px solid var(--gold);padding-top:2px">${i >= 2 ? cells(m, 5, 'h2') : '<span style="color:var(--mute)">⊕ 不进位 = ?</span>'}</div></div><div class="cap">竖式：B 的每个 1 位对应 A 左移一行，各行 XOR</div>`;
+  }
+  if (i >= 2) h += `<div class="eq" style="margin-top:6px">x³ ≡ x + 1 &nbsp;·&nbsp; x⁴ ≡ x² + x<br>${polyStr(m, 5)} → ${i >= 3 ? `<span class="s">${polyStr(pmod(m, 11, 3), 3)}</span>` : '?'}</div>`;
+  return h;
+ },
+ after: p => `<p>课堂例子：A = x² + x + 1，B = x² + 1，A + B = x，A·B = x⁴ + x³ + x + 1 ≡ x² + x。GF(2⁸) 完全一样，只是多项式长到 8 位、模数换成 0x11B。</p>`
+});
+
+lv({
+ id: 'xtime', realm: 'aes', name: 'xtime：乘 02 和 03', tags: ['运算'], blurb: '左移一位，溢出就 ⊕ 1B',
+ story: '铁砧上刻着一条规矩：把字节往左敲一格；若掉出去的那一位是 1，就再淬一次 1B 的火。',
+ brief: `<p>在 GF(2⁸) 里：<code>02·b</code>（乘 x）= 把 b 左移一位；如果 b 原来的最高位是 1，左移会溢出到 x⁸，就再 <b>⊕ 1B</b>（因为 x⁸ ≡ x⁴ + x³ + x + 1）。<code>03·b = 02·b ⊕ b</code>。</p>`,
+ gen(v) { if (!v) return { b: 0x52, b2: 0xD4, b3: 0x63 }; return { b: ri(1, 127), b2: ri(128, 255), b3: ri(1, 255) } },
+ steps: p => [
+  { k: 'bin', n: 8, q: `把 b = <code>${hx(p.b)}</code> 写成 8 位二进制。`, a: bin(p.b, 8), w: `${hx(p.b)} = <b>${bin(p.b, 8)}</b>`, h: '每个十六进制位对应 4 位：0=0000, 1=0001, …, 8=1000, A=1010, C=1100, F=1111。' },
+  { k: 'bin', n: 8, q: '左移一位（最左边那位掉出去，最右边补 0）。', a: bin((p.b << 1) & 255, 8), w: `<b>${bin((p.b << 1) & 255, 8)}</b>，掉出去的那位是 ${p.b >> 7}。`, h: '整排往左挪一格，第一位丢掉，末尾补 0。' },
+  { k: 'hex', q: `原来最高位是 ${p.b >> 7}，${p.b >> 7 ? '要' : '不用'} ⊕ 1B。02·${hx(p.b)} = ？`, a: xt(p.b), w: `02·${hx(p.b)} = <b>${hx(xt(p.b))}</b>`, h: '把上一步的 8 位换成十六进制。' },
+  { k: 'hex', q: `再来一个最高位是 1 的：02·${hx(p.b2)} = ？`, a: xt(p.b2), w: `${bin(p.b2, 8)} → 左移 ${bin((p.b2 << 1) & 255, 8)} → ⊕ 00011011 → <b>${hx(xt(p.b2))}</b>`, h: `${hx(p.b2)} = ${bin(p.b2, 8)}，最高位是 1。左移得 ${bin((p.b2 << 1) & 255, 8)} = ${hx((p.b2 << 1) & 255)}，再 ⊕ 1B（00011011）。` },
+  { k: 'hex', q: `03·${hx(p.b3)} = 02·${hx(p.b3)} ⊕ ${hx(p.b3)} = ？`, a: gm(3, p.b3), w: `02·${hx(p.b3)} = ${hx(xt(p.b3))}，⊕ ${hx(p.b3)} = <b>${hx(gm(3, p.b3))}</b>`, h: `先算 02·${hx(p.b3)} = ${hx(xt(p.b3))}（${p.b3 >> 7 ? '记得 ⊕ 1B' : '最高位是 0，直接左移'}），再和 ${hx(p.b3)} 逐位 XOR。` }
+ ],
+ vis(p, i) {
+  const b = i <= 2 ? p.b : i === 3 ? p.b2 : p.b3;
+  const cells = (v, cls) => bin(v & 255, 8).split('').map(x => `<span class="cell ${x === '1' ? cls : 'dim'}" style="display:inline-grid;width:30px;margin:1px">${x}</span>`).join('');
+  return `<div style="display:grid;justify-content:center;gap:4px;text-align:right">
+  <div><span class="pill" style="margin-right:6px">b</span>${cells(b, 'hl')}</div>
+  <div><span class="pill" style="margin-right:6px">≪1</span>${cells((b << 1) & 255, 'h2')}</div>
+  ${b & 128 ? `<div><span class="pill" style="margin-right:6px">⊕1B</span>${cells(0x1b, 'h3')}</div>` : ''}
+  <div style="border-top:2px solid var(--gold);padding-top:3px"><span class="pill" style="margin-right:6px">02·b</span>${cells(xt(b), 'hl')}</div></div><div class="cap">${hx(b)} 的最高位 = ${b >> 7}${b >> 7 ? '，溢出 ⇒ ⊕ 1B' : '，不溢出'}</div>`;
+ },
+ after: p => `<p>MixColumns 只需要 01、02、03 三种乘法：01 不变，02 是 xtime，03 是 xtime 再 ⊕ 自己。练习课的 C₀ 就是这样算的。</p>`
+});
+
+const sboxFull = (hiR, hiC, tap, hit) => `<div class="scroll"><table class="tb wide"><tr><th></th>${Array.from({ length: 16 }, (_, c) => `<th style="${c === hiC ? 'color:#5fdcc2' : ''}">${c.toString(16).toUpperCase()}</th>`).join('')}</tr>${Array.from({ length: 16 }, (_, r) => `<tr><th style="${r === hiR ? 'color:#5fdcc2' : ''}">${r.toString(16).toUpperCase()}</th>${Array.from({ length: 16 }, (_, c) => { const v = SBOX[r * 16 + c], cls = hit != null && hit === r * 16 + c ? 'hl' : (r === hiR || c === hiC) ? 'rw' : ''; return `<td class="${cls}">${tap ? `<button data-v="${r}-${c}" aria-label="${hx(v)}">${hx(v)}</button>` : `<div style="padding:5px 1px">${hx(v)}</div>`}</td>` }).join('')}</tr>`).join('')}</table></div>`;
+const stateGrid = (bytes, hi = -1, tap = false, lab = hx) => `<div class="grid" style="grid-template-columns:repeat(4,52px)">${Array.from({ length: 16 }, (_, j) => { const r = Math.floor(j / 4), c = j % 4, idx = c * 4 + r; const v = bytes ? lab(bytes[idx]) : ''; return tap ? `<button class="cell" data-v="${r}-${c}" style="height:44px">${v}</button>` : `<div class="cell ${idx === hi ? 'hl' : ''}" style="height:44px">${v}</div>` }).join('')}</div>`;
+lv({
+ id: 'aessbox', realm: 'aes', name: '状态矩阵与 S 盒', tags: ['加密', '解密'], blurb: 'HELLO 变成字节，按列填格，再查 S 盒',
+ story: '十六个字节排成 4×4 的方阵走进熔炉。第一道火：每个字节都在同一张 16×16 的符文表里换成另一个字节。',
+ brief: `<p>明文按字节 B₀…B₁₅ <b>按列</b>填进状态矩阵：第 0 列是 B₀–B₃，第 1 列是 B₄–B₇……</p><p>SubBytes：字节的<b>高 4 位</b>查行，<b>低 4 位</b>查列。解密用逆 S 盒：在表里<b>反查</b>。</p>`,
+ gen(v) {
+  const w = v ? pick(['CRYPT', 'GHOST', 'EMBER', 'RAVEN', 'TOWER', 'FLAME', 'NIGHT']) : 'HELLO';
+  const by = w.split('').map(c => c.charCodeAt(0)).concat(Array(11).fill(0));
+  const tgt = v ? ri(1, 4) : 4; const sb = v ? ri(0, 4) : 0; const inv = v ? pick(by.slice(0, 5).filter((x, j) => j !== sb)) : 0x4C;
+  return { w, by, tgt, sb, inv };
+ },
+ steps: p => {
+  const b = p.by[p.sb], tr = p.tgt % 4, tc = Math.floor(p.tgt / 4), so = SBOX[p.inv];
+  return [
+   { k: 'tap', q: `明文 <b>${p.w}</b> 的 ASCII：${p.by.slice(0, 5).map(hx).join(' ')}，后面补 00 到 16 字节。字节 B<sub>${p.tgt}</sub>（从 0 数的第 ${p.tgt} 个，= ${hx(p.by[p.tgt])}）放在状态矩阵的哪一格？点它。`, a: `${tr}-${tc}`, tapShow: () => `第 ${tr} 行第 ${tc} 列`, w: `按列填：B${p.tgt} 在第 ${tc} 列第 ${tr} 行。`, h: '先填满第 0 列（B₀ B₁ B₂ B₃ 从上到下），再填第 1 列（B₄…B₇）。' },
+   { k: 'tap', q: `SubBytes：在 S 盒里点 S(${hx(b)}) 那一格。`, a: `${b >> 4}-${b & 15}`, tapShow: () => `行 ${(b >> 4).toString(16).toUpperCase()}，列 ${(b & 15).toString(16).toUpperCase()}`, w: `高 4 位 ${(b >> 4).toString(16).toUpperCase()} → 行，低 4 位 ${(b & 15).toString(16).toUpperCase()} → 列。`, h: `${hx(b)}：第一个十六进制数字是行号，第二个是列号。` },
+   { k: 'hex', q: `S(${hx(b)}) = ？`, a: SBOX[b], w: `S(${hx(b)}) = <b>${hx(SBOX[b])}</b>`, h: '读你刚点的那一格。' },
+   { k: 'hex', q: '填充的 00 字节经过 S 盒变成什么？', a: 0x63, w: 'S(00) = <b>63</b>：0 没有逆元，按定义取 0，仿射变换加上常数 63。', h: '行 0、列 0。' },
+   { k: 'tap', tag: '解密', q: `解密时用逆 S 盒：已知 S(x) = <b>${hx(so)}</b>，在表里找到 ${hx(so)} 并点它。`, a: `${p.inv >> 4}-${p.inv & 15}`, tapShow: () => `x = ${hx(p.inv)}`, w: `${hx(so)} 在第 ${(p.inv >> 4).toString(16).toUpperCase()} 行第 ${(p.inv & 15).toString(16).toUpperCase()} 列，所以 x = <b>${hx(p.inv)}</b>（S⁻¹(${hx(so)}) = ${hx(p.inv)}）。`, h: `逆 S 盒就是反查：在 256 格里找 ${hx(so)}，它的行号拼列号就是 x。提示：它在第 ${(p.inv >> 4).toString(16).toUpperCase()} 行。` },
+   { k: 'ch', q: 'AES 的 S 盒比 DES 的好在哪里？', o: ['有公开、确定的构造（GF(2⁸) 求逆 + 仿射变换），设计者没法偷偷塞后门', '看起来更随机', '它把 8 位压缩成 6 位，更省空间'], a: 0, w: '两张表看起来都随机。关键是 AES 的 S 盒每一格都能按公式算出来；DES 只给表不解释来历，长期被怀疑。仿射变换是为了破坏单纯求逆留下的代数结构。' }
+  ]
+ },
+ vis(p, i, G) {
+  const b = p.by[p.sb];
+  if (i === 0) return stateGrid(null, -1, true) + `<div class="cap">空的状态矩阵（4 行 × 4 列）· 字节：${p.by.slice(0, 5).map(hx).join(' ')} 00 …</div>`;
+  const sub = i >= 4 ? p.by.map(x => SBOX[x]) : p.by;
+  const grid = stateGrid(i >= 4 ? sub : p.by, i <= 3 ? p.sb : -1);
+  return `${grid}<div class="cap">${i >= 4 ? 'SubBytes 之后的状态' : `明文 ${p.w} 的状态矩阵（金色 = ${hx(b)}）`}</div>` + (i >= 1 ? `<div style="margin-top:10px">${sboxFull(i === 2 || (i === 1 && G.showHint) ? b >> 4 : -1, i === 2 || (i === 1 && G.showHint) ? b & 15 : -1, i === 1 || i === 4, i === 2 || i === 3 ? b : i === 5 ? p.inv : null)}</div><div class="cap">AES S 盒：行 = 高 4 位，列 = 低 4 位</div>` : '');
+ },
+ after: p => `<p>练习课的 HELLO：48→52，45→6E，4C→29，4F→84，00→63。全部 16 个字节用<b>同一个</b> S 盒（DES 有 8 个不同的）。</p>`
+});
+
+lv({
+ id: 'shiftrows', realm: 'aes', name: '行移位的转盘', tags: ['加密', '解密'], blurb: '第 r 行左移 r 位，亲手转一遍',
+ story: '方阵的四行像四条转动的锁链。第一行不动，第二行挪一格，第三行两格，第四行三格。',
+ brief: `<p>ShiftRows：第 0、1、2、3 行分别<b>循环左移</b> 0、1、2、3 个字节。解密（InvShiftRows）：第 r 行<b>右移</b> r 个字节。</p><p>点行左边的 ⟲ 让这一行左移一格，右边的 ⟳ 右移一格。</p>`,
+ gen(v) { return { st: [0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => c * 4 + r)), act: {} } },
+ steps: p => {
+  p.act.l = r => { const a = p.st[+r]; a.push(a.shift()) };
+  p.act.r = r => { const a = p.st[+r]; a.unshift(a.pop()) };
+  p.val = () => JSON.stringify(p.st);
+  const tgt = JSON.stringify([0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => ((c + r) % 4) * 4 + r)));
+  const orig = JSON.stringify([0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => c * 4 + r)));
+  return [
+   { k: 'act', note: '用 ⟲ / ⟳ 把每一行移到 ShiftRows 之后的位置，然后确认', q: '做一次 ShiftRows（加密方向）。', a: () => p.val() === tgt, w: '第 1 行 B₅ B₉ B₁₃ B₁；第 2 行 B₁₀ B₁₄ B₂ B₆；第 3 行 B₁₅ B₃ B₇ B₁₁。', h: '第 0 行不动；第 1 行按 ⟲ 一次；第 2 行两次；第 3 行三次（或者 ⟳ 一次，效果相同）。', bad: () => '还没对。数一数每行要左移几格：第 r 行左移 r 格。' },
+   { k: 'ch', q: '移位之后，第一列从上到下是？', o: ['B₀ B₅ B₁₀ B₁₅', 'B₀ B₁ B₂ B₃', 'B₀ B₄ B₈ B₁₂', 'B₁₅ B₁₀ B₅ B₀'], a: 0, w: '这是 MixColumns 要处理的第一列：一列里的 4 个字节来自原来<b>4 个不同的列</b>，这就是扩散。' },
+   { k: 'act', tag: '解密', note: '把每一行移回原位（InvShiftRows），然后确认', q: '现在做 InvShiftRows，把状态还原。', a: () => p.val() === orig, w: '第 r 行右移 r 格就回到 B₀…B₁₅ 按列排列的样子。', h: '每一行按 ⟳（右移）r 次：第 1 行一次、第 2 行两次、第 3 行三次。', bad: () => '还没回到原位。第 r 行要右移 r 格。' },
+   { k: 'ch', q: '为什么 ShiftRows 的主要作用是扩散而不是混淆？', o: ['它只搬动字节的位置，不改变字节的值；让每列混入别列的字节', '因为它用了 S 盒', '因为它和密钥 XOR'], a: 0, w: 'ShiftRows + MixColumns 两轮之后，每个输出位都依赖每个输入位。' }
+  ]
+ },
+ vis(p, i) {
+  const rowH = (r) => `<button class="btn" data-act="l:${r}" aria-label="第 ${r} 行左移" style="min-width:44px;padding:0">⟲</button>${p.st[r].map(x => `<div class="cell ${x % 4 === r && Math.floor(x / 4) === p.st[r].indexOf(x) ? '' : 'hl'}" style="height:44px;font-size:.95rem">B${x}</div>`).join('')}<button class="btn" data-act="r:${r}" aria-label="第 ${r} 行右移" style="min-width:44px;padding:0">⟳</button>`;
+  return `<div class="grid" style="grid-template-columns:44px repeat(4,minmax(0,52px)) 44px;align-items:center">${[0, 1, 2, 3].map(rowH).join('')}</div><div class="cap">行 0–3 · 金色 = 已离开原位的字节</div>`;
+ },
+ after: p => `<p>记法：按列写 B₀…B₁₅，第 r 行左移 r 位。移位后第一列 B₀ B₅ B₁₀ B₁₅，正好是“对角线”。</p>`
+});
+
+lv({
+ id: 'mixcol', realm: 'aes', name: '列混合：算出 C₀', tags: ['加密'], blurb: '02 03 01 01 乘一列，加法是 XOR',
+ story: '熔炉的最后一道锤：每一列被同一个矩阵敲一遍，四个字节互相渗透。',
+ brief: `<p>MixColumns 对每列做 GF(2⁸) 矩阵乘法，矩阵第一行是 <code>02 03 01 01</code>，之后每行右移一位：</p><p><code>C₀ = 02·b₀ ⊕ 03·b₁ ⊕ 01·b₂ ⊕ 01·b₃</code>。乘 02 用 xtime，乘 03 = 乘 02 再 ⊕ 自己，“+” 是 XOR。</p>`,
+ gen(v) { if (!v) return { c: [0x52, 0x63, 0x63, 0x63] }; return { c: [ri(0, 255), ri(0, 255), ri(0, 255), ri(0, 255)] } },
+ steps: p => {
+  const [a, b, c, d] = p.c, t0 = xt(a), t1 = gm(3, b), C0 = t0 ^ t1 ^ c ^ d, C1 = a ^ xt(b) ^ gm(3, c) ^ d;
+  return [
+   { k: 'hex', q: `这一列是 (${p.c.map(hx).join(', ')})${p.c[0] === 0x52 && p.c[1] === 0x63 ? '（练习课 HELLO 那一列）' : ''}。先算 02·${hx(a)}。`, a: t0, w: `02·${hx(a)} = <b>${hx(t0)}</b>${a & 128 ? '（溢出，⊕ 1B）' : '（最高位 0，直接左移）'}`, h: `${hx(a)} = ${bin(a, 8)}，左移一位${a & 128 ? '，再 ⊕ 1B' : ''}。` },
+   { k: 'hex', q: `再算 03·${hx(b)}。`, a: t1, w: `02·${hx(b)} = ${hx(xt(b))}，⊕ ${hx(b)} = <b>${hx(t1)}</b>`, h: `03·b = 02·b ⊕ b。02·${hx(b)} = ${hx(xt(b))}。` },
+   { k: 'hex', q: `C₀ = ${hx(t0)} ⊕ ${hx(t1)} ⊕ ${hx(c)} ⊕ ${hx(d)} = ？`, a: C0, w: `C₀ = <b>${hx(C0)}</b>${c === d ? `（${hx(c)} ⊕ ${hx(d)} = 00，两项抵消）` : ''}`, h: `一项一项 XOR，可以写成二进制再逐位比较。${c === d ? `提示：${hx(c)} ⊕ ${hx(d)} = 00。` : ''}` },
+   { k: 'hex', q: `第二行是 <code>01 02 03 01</code>。C₁ = ${hx(a)} ⊕ 02·${hx(b)} ⊕ 03·${hx(c)} ⊕ ${hx(d)} = ？`, a: C1, w: `C₁ = ${hx(a)} ⊕ ${hx(xt(b))} ⊕ ${hx(gm(3, c))} ⊕ ${hx(d)} = <b>${hx(C1)}</b>`, h: `02·${hx(b)} = ${hx(xt(b))}，03·${hx(c)} = ${hx(gm(3, c))}。然后四项 XOR。` },
+   { k: 'ch', tag: '解密', q: '解密时怎样撤销 MixColumns？', o: ['乘以逆矩阵（第一行 0E 0B 0D 09），同样在 GF(2⁸) 里算', '再做一次同样的 MixColumns', '不用撤销，XOR 自己会抵消'], a: 0, w: 'InvMixColumns 的系数更大（0E、0B、0D、09），所以 AES 解密比加密稍慢。' }
+  ]
+ },
+ vis(p, i) {
+  const M = [[2, 3, 1, 1], [1, 2, 3, 1], [1, 1, 2, 3], [3, 1, 1, 2]];
+  const [a, b, c, d] = p.c, C0 = xt(a) ^ gm(3, b) ^ c ^ d, C1 = a ^ xt(b) ^ gm(3, c) ^ d;
+  return `<div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap"><table class="tb">${M.map((r, j) => `<tr>${r.map(x => `<td class="${(i <= 2 && j === 0) || (i === 3 && j === 1) ? 'hl' : ''}">0${x}</td>`).join('')}</tr>`).join('')}</table><span style="color:var(--gold);font-size:1.3rem">·</span><table class="tb">${p.c.map(x => `<tr><td class="h2">${hx(x)}</td></tr>`).join('')}</table><span style="color:var(--gold);font-size:1.3rem">=</span><table class="tb"><tr><td>${i >= 3 ? hx(C0) : 'C₀'}</td></tr><tr><td>${i >= 4 ? hx(C1) : 'C₁'}</td></tr><tr><td>C₂</td></tr><tr><td>C₃</td></tr></table></div><div class="cap">矩阵每行是上一行右移一位，只需记住 02 03 01 01</div>`;
+ },
+ after: p => `<p>练习课结果：C₀ = 02·52 ⊕ 03·63 ⊕ 63 ⊕ 63 = A4 ⊕ A5 = <b>01</b>。最后一轮没有 MixColumns。</p>`
+});
+
+lv({
+ id: 'aesround', realm: 'aes', name: '熔炉的轮回', tags: ['加密', '解密', '概念'], blurb: '轮密钥加、轮数、各层顺序',
+ story: '熔炉要烧十轮。每一轮四道工序，最后一轮少一道。',
+ brief: '<p>把各层串成完整的 AES。练习课的密钥第一个字节是 6D。</p>',
+ gen(v) { return v ? { s: ri(0, 255), k: ri(0, 255) } : { s: 0x01, k: 0x6D } },
+ steps: p => [
+  { k: 'hex', q: `AddRoundKey：状态字节 ${hx(p.s)} 与轮密钥字节 ${hx(p.k)} 逐位 XOR = ？`, a: p.s ^ p.k, w: `${bin(p.s, 8)} ⊕ ${bin(p.k, 8)} = <b>${hx(p.s ^ p.k)}</b>`, h: '先写成二进制：每个十六进制位 4 位，再逐位 XOR。' },
+  { k: 'seq', q: '按顺序排出一个普通轮的四层。', o: ['SubBytes 字节代换', 'ShiftRows 行移位', 'MixColumns 列混合', 'AddRoundKey 轮密钥加'], a: [0, 1, 2, 3], w: '字节代换（混淆）→ 行移位（扩散）→ 列混合（扩散）→ 轮密钥加（引入密钥）。' },
+  { k: 'ch', q: 'AES-128 / 192 / 256 各几轮？', o: ['10 / 12 / 14', '10 / 10 / 10', '16 / 16 / 16', '8 / 12 / 16'], a: 0, w: '轮数由密钥长度决定。开始前还有一次轮密钥加。' },
+  { k: 'ch', q: '最后一轮少了哪一层？', o: ['MixColumns', 'SubBytes', 'ShiftRows', 'AddRoundKey'], a: 0, w: '最后一轮没有 MixColumns，好让解密结构对称。' },
+  { k: 'ch', q: '问“S 盒的作用是什么”时应该怎么答？', o: ['主要目的是混淆（它也有一点局部扩散，但只在一个字节内）', '扩散', '引入密钥'], a: 0, w: '老师强调：答<b>主要目的</b>。S 盒翻转 1 位平均改变 4 位输出，但只在本字节内。' },
+  { k: 'ch', tag: '解密', q: 'AES 解密怎么做？', o: ['每层换成它的逆（逆 S 盒、右移、逆列混合；轮密钥加是自己的逆），顺序倒过来，轮密钥倒序', '和 DES 一样，同一结构、轮密钥倒序即可', '只把 S 盒换成逆 S 盒'], a: 0, w: 'AES 不是 Feistel，所以每一层都必须可逆，解密要用逆运算。这一点和 DES 不同。' },
+  { k: 'ch', q: '2009 年的相关密钥攻击把 AES-256 降到 2¹¹⁹。这意味着？', o: ['仍然安全：现实中没人这样造密钥，它是压力测试；完整轮数的 AES-128 没有比暴力更好的攻击', 'AES-256 已被攻破，应该改用 DES', 'AES-128 也不安全了'], a: 0 }
+ ],
+ vis: () => `<div style="display:flex;justify-content:center">${ART.em.aes.replace('<svg ', '<svg width="120" height="120" ')}</div>`
+});
+
+/* ===== Realm 4: modular arithmetic ===== */
+CODEX.mod = `<ul>
+<li><code>a mod n</code> 取 0 … n−1；负数加 n 的倍数：−14 mod 17 = 3。</li>
+<li>有限域里没有“除法”：<code>a ÷ b</code> 写成 <code>a · b⁻¹ mod n</code>。b⁻¹ 存在 ⇔ <code>gcd(b, n) = 1</code>。</li>
+<li>欧几里得：<code>gcd(k, m) = gcd(k mod m, m)</code>，一直除到余数 0，最后一个非零余数就是 gcd。例：gcd(595, 408) = 17。</li>
+<li>扩展欧几里得：<code>s·a + t·n = gcd(a, n)</code>；gcd = 1 时 s 就是 a⁻¹ mod n。例：15⁻¹ mod 26 = 7。</li>
+<li>快速幂（square-and-multiply）：指数写成二进制，从最高位往右扫，下一位是 1 → 平方再乘，是 0 → 只平方，每步 mod n。</li>
+<li><code>φ(pq) = (p−1)(q−1)</code>；欧拉定理：gcd(a, n) = 1 ⇒ <code>a^φ(n) ≡ 1 (mod n)</code>。</li>
+</ul>`;
+function clock(n, hi = [], marks = {}) {
+ const C = 150, R = 118;
+ const pts = Array.from({ length: n }, (_, j) => { const a = j / n * Math.PI * 2 - Math.PI / 2, x = C + R * Math.cos(a), y = C + R * Math.sin(a), h = hi.includes(j), m = marks[j]; return `<circle cx="${x}" cy="${y}" r="${h ? 15 : 12}" fill="${h ? '#5a3a16' : m ? '#173a33' : '#241a2c'}" stroke="${h ? '#e8b452' : m ? '#5fdcc2' : '#5b4a6e'}" stroke-width="1.8"/><text x="${x}" y="${y + 5}" font-size="${n > 20 ? 11 : 13}" text-anchor="middle" fill="${h ? '#fff1cf' : '#e6dcf2'}" font-family="Menlo,monospace">${j}</text>` }).join('');
+ const hand = hi.length ? (() => { const a = hi[hi.length - 1] / n * Math.PI * 2 - Math.PI / 2; return `<path d="M${C} ${C} L${C + 86 * Math.cos(a)} ${C + 86 * Math.sin(a)}" stroke="#e8b452" stroke-width="4" stroke-linecap="round"/>` })() : '';
+ return `<svg viewBox="0 0 300 300" width="300" role="img" aria-label="模 ${n} 的时钟"><circle cx="${C}" cy="${C}" r="146" fill="#130d18" stroke="#000" stroke-width="3"/><circle cx="${C}" cy="${C}" r="100" fill="none" stroke="#3a2e48" stroke-dasharray="3 6"/>${hand}<circle cx="${C}" cy="${C}" r="7" fill="#e8b452" stroke="#000"/>${pts}<text x="${C}" y="${C + 34}" text-anchor="middle" font-size="16" fill="#b39ae0" font-family="Georgia,serif" font-style="italic">mod ${n}</text></svg>`;
+}
+lv({
+ id: 'clock', realm: 'mod', name: '余数之钟', tags: ['运算'], blurb: '取模、负数、把除法变成乘逆元',
+ story: '深渊里的钟只有 n 个刻度。不管走多远，指针最后都落在 0 到 n−1 之间。',
+ brief: `<p><code>a mod n</code> = a 除以 n 的余数，取值 0…n−1。负数：不停加 n 直到落在范围内。</p><p>有限域里不能做普通除法（会得到分数）。<code>b⁻¹</code> 是满足 <code>b · b⁻¹ ≡ 1</code> 的数，“除以 b”就是“乘 b⁻¹”。</p>`,
+ gen(v) { if (!v) return { n: 17, a: 137, neg: -14, b: 2, c: 21, d: 5 }; const n = pick(primes(11, 29)); return { n, a: ri(n * 3, n * 9), neg: -ri(2, n - 2), b: ri(2, n - 2), c: ri(n + 1, 3 * n), d: ri(2, n - 2) } },
+ steps: p => {
+  const bi = inv(p.b, p.n), di = inv(p.d, p.n);
+  return [
+   { k: 'num', q: `${p.a} mod ${p.n} = ？`, a: md(p.a, p.n), w: `${p.a} = ${Math.floor(p.a / p.n)}·${p.n} + <b>${md(p.a, p.n)}</b>`, h: `${p.a} ÷ ${p.n} = ${Math.floor(p.a / p.n)} 余多少？算 ${p.a} − ${Math.floor(p.a / p.n)}×${p.n}。` },
+   { k: 'num', q: `${p.neg} mod ${p.n} = ？（结果要在 0 到 ${p.n - 1} 之间）`, a: md(p.neg, p.n), w: `${p.neg} + ${p.n} = <b>${md(p.neg, p.n)}</b>${p.neg === -14 ? '（ECC 例题里的 y₃ 就是这样来的）' : ''}`, h: `在钟上从 0 往回走 ${-p.neg} 格；或者直接加 ${p.n}。`, bad: v => v === -p.neg ? '符号丢了。负数要加 n，不是去掉负号。' : '' },
+   { k: 'num', q: `在 ℤ${sub_(p.n)} 里，${p.b}⁻¹ = ？（找 x 使 ${p.b}·x mod ${p.n} = 1）`, a: bi, w: `${p.b}·${bi} = ${p.b * bi} = ${Math.floor(p.b * bi / p.n)}·${p.n} + 1，所以 ${p.b}⁻¹ = <b>${bi}</b>`, h: `一个个试：${p.b}·1, ${p.b}·2, ${p.b}·3 … 在钟上看哪一个落在 1。下面金色的刻度是 ${p.b} 的倍数依次落下的位置。` },
+   { k: 'num', q: `“${p.c} ÷ ${p.d}” 在 ℤ${sub_(p.n)} 里是多少？（提示：先求 ${p.d}⁻¹）`, a: md(p.c * di, p.n), w: `${p.d}⁻¹ = ${di}，${p.c}·${di} = ${p.c * di} ≡ <b>${md(p.c * di, p.n)}</b>。验算：${p.d}·${md(p.c * di, p.n)} = ${p.d * md(p.c * di, p.n)} ≡ ${md(p.c, p.n)} ≡ ${p.c}。`, h: `${p.d}⁻¹ mod ${p.n} = ${di}（${p.d}·${di} = ${p.d * di} ≡ 1）。再算 ${p.c}·${di} mod ${p.n}。` },
+   { k: 'ch', q: '为什么 ECC 的斜率公式、ElGamal 的解密都写成“乘逆元”？', o: ['普通除法会得到分数（实数），不在有限域里；乘逆元结果仍是 0…p−1 的整数', '因为乘法比除法快', '因为逆元总是等于 1/b'], a: 0, w: '比如 21 ÷ 5 = 4.2 没法处理。逆元用扩展欧几里得求。' }
+  ]
+ },
+ vis(p, i, G) {
+  if (i === 0) return clock(p.n);
+  if (i === 1) return clock(p.n, [md(p.a, p.n)]) + `<div class="cap">${p.a} mod ${p.n} = ${md(p.a, p.n)}</div>`;
+  if (i === 2) { const m = {}; if (G.showHint) for (let t = 1; t <= inv(p.b, p.n); t++) m[md(p.b * t, p.n)] = 1; return clock(p.n, [md(p.neg, p.n)], m) + `<div class="cap">${G.showHint ? `青色 = ${p.b}·1, ${p.b}·2, … 依次落下的刻度` : `${p.neg} mod ${p.n} = ${md(p.neg, p.n)}`}</div>` }
+  return clock(p.n, [1]) + `<div class="cap">${p.b}·${inv(p.b, p.n)} ≡ 1 (mod ${p.n})</div>`;
+ },
+ after: p => `<p>三个记忆点：结果落在 0…n−1；负数加 n；除法 = 乘逆元。</p>`
+});
+function sub_(n) { return String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[+c]).join('') }
+
+lv({
+ id: 'euclid', realm: 'mod', name: '欧几里得的阶梯', tags: ['运算'], blurb: '大数除小数，余数一路往下走',
+ story: '阶梯每往下一级，就把“大数除以小数”的余数带下去。走到余数为 0 的那一级，上一级刻着的就是最大公约数。',
+ brief: `<p><b>欧几里得算法</b>：<code>gcd(k, m) = gcd(k mod m, m)</code>。用大数除以小数取余，再用（小数, 余数）继续，直到余数为 0；最后一个非零余数就是 gcd。</p><p>在密码学里只关心 gcd 是否为 1：决定逆元存不存在。</p>`,
+ gen(v) {
+  if (!v) return { a: 595, b: 408 };
+  for (; ;) { const g = pick([1, 1, 1, 2, 3, 7, 11, 13]); const a = ri(40, 900) * g, b = ri(20, Math.floor(a / g) - 1) * g; if (b < 10 || a > 999 * g) continue; let x = a, y = b, n = 0; while (y) { [x, y] = [y, x % y]; n++ } if (n >= 3 && n <= 6) return { a, b } }
+ },
+ steps: p => {
+  const rows = []; let x = p.a, y = p.b; while (y) { rows.push([x, Math.floor(x / y), y, x % y]);[x, y] = [y, x % y] }
+  p.rows = rows; const g = x;
+  const s = rows.map(([k, q, m, r], j) => ({ k: 'num', q: `${k} = ${q} × ${m} + ？（余数）`, a: r, w: `${k} = ${q}·${m} + <b>${r}</b>`, h: `${k} − ${q}×${m} = ？`, row: j }));
+  s.push({ k: 'num', q: `余数到 0 了。gcd(${p.a}, ${p.b}) = ？`, a: g, w: `最后一个非零余数：gcd = <b>${g}</b>`, h: '看倒数第二行的余数（也就是最后一个不是 0 的余数）。' });
+  s.push({ k: 'ch', q: `${p.b} 模 ${p.a} 有乘法逆元吗？`, o: ['有', '没有'], two: true, a: g === 1 ? 0 : 1, w: g === 1 ? 'gcd = 1，逆元存在，下一步用扩展欧几里得把它求出来。' : `gcd = ${g} ≠ 1，没有逆元（课堂例子 gcd(595, 408) = 17 就是这样）。` });
+  return s;
+ },
+ vis(p, i) {
+  const rows = p.rows || [];
+  return `<div class="scroll"><table class="tb"><tr><th>被除数</th><th>=</th><th>商 ×</th><th>除数</th><th>+ 余数</th></tr>${rows.map(([k, q, m, r], j) => `<tr><td class="${j === i ? 'hl' : ''}">${k}</td><td>=</td><td>${q} ×</td><td>${m}</td><td class="${j < i ? 'h2' : ''}">${j < i ? r : '?'}</td></tr>`).join('')}</table></div><div class="cap">每一行的除数和余数，变成下一行的被除数和除数</div>`;
+ },
+ after: p => `<p>依据：两对数的公因数完全相同（d | k 且 d | m ⇔ d | k−m 且 d | m），反复减去 m 就是取余。余数严格递减，一定会停。</p>`
+});
+
+lv({
+ id: 'exteuclid', realm: 'mod', name: '扩展欧几里得：求逆元', tags: ['运算', '解密'], blurb: '一边除一边记 t，最后 t 就是逆元',
+ story: '阶梯旁还有一列暗格。每下一级，就用上两格的数算出新的一格。走到余数为 1 时，暗格里就是钥匙。',
+ brief: `<p>求 a⁻¹ mod n。表格从 <code>r₀ = n, r₁ = a, t₀ = 0, t₁ = 1</code> 开始，每一步：</p><p><code>q = ⌊rᵢ₋₁ / rᵢ⌋</code>，<code>rᵢ₊₁ = rᵢ₋₁ − q·rᵢ</code>，<code>tᵢ₊₁ = tᵢ₋₁ − q·tᵢ</code>。</p><p>余数变成 1 时，那一行的 t 就满足 <code>t·a ≡ 1 (mod n)</code>；t 是负数就加 n。</p>`,
+ gen(v) { if (!v) return { a: 15, n: 26 }; for (; ;) { const n = ri(26, 120), a = ri(3, n - 2); if (gcd(a, n) !== 1) continue; let x = n, y = a, c = 0; while (y > 1) { [x, y] = [y, x % y]; c++ } if (c >= 3 && c <= 5) return { a, n } } },
+ steps: p => {
+  const rows = [[p.n, null, 0], [p.a, null, 1]];
+  while (rows[rows.length - 1][0] > 1) { const [r0, , t0] = rows[rows.length - 2], [r1, , t1] = rows[rows.length - 1]; const q = Math.floor(r0 / r1); rows[rows.length - 1][1] = q; rows.push([r0 - q * r1, null, t0 - q * t1]) }
+  p.rows = rows; const t = rows[rows.length - 1][2], I = md(t, p.n);
+  const s = [];
+  for (let j = 2; j < rows.length; j++) {
+   const [r0, , t0] = rows[j - 2], [r1, q, t1] = rows[j - 1];
+   s.push({ k: 'num', q: `${r0} = ${q}·${r1} + ${rows[j][0]}。新的 t = t₍上上₎ − q·t₍上₎ = ${t0} − ${q}·(${t1}) = ？`, a: rows[j][2], w: `t = <b>${rows[j][2]}</b>（余数 ${rows[j][0]} = ${rows[j][2]}·${p.a} + (…)·${p.n}）`, h: `${t0} − ${q}×${t1 < 0 ? '(' + t1 + ')' : t1} = ${t0} ${q * t1 < 0 ? '+ ' + (-q * t1) : '− ' + q * t1}。注意负号！`, row: j });
+  }
+  s.push({ k: 'num', q: `余数到 1 了，t = ${t}。${p.a}⁻¹ mod ${p.n} = ？（要在 0…${p.n - 1}）`, a: I, w: `${t}${t < 0 ? ' + ' + p.n : ''} = <b>${I}</b>。验算：${p.a}·${I} = ${p.a * I} = ${Math.floor(p.a * I / p.n)}·${p.n} + 1 ✓`, h: t < 0 ? `t 是负数，加 ${p.n}。` : 't 已经在范围内。' });
+  return s;
+ },
+ vis(p, i) {
+  const rows = p.rows || [];
+  return `<div class="scroll"><table class="tb"><tr><th>i</th><th>余数 r</th><th>商 q</th><th>t</th></tr>${rows.map(([r, q, t], j) => `<tr><th>${j}</th><td class="${j === i + 2 ? 'hl' : ''}">${j <= i + 2 ? r : '·'}</td><td>${q != null && j <= i + 1 ? q : ''}</td><td class="${j >= 2 && j < i + 2 ? 'h2' : j < 2 ? '' : ''}">${j < 2 || j < i + 2 ? t : j === i + 2 ? '?' : '·'}</td></tr>`).join('')}</table></div><div class="cap">t₀ = 0，t₁ = 1 开始；每行 t = 上上行 t − q × 上一行 t</div>`;
+ },
+ after: p => `<p>为什么对：每个余数都能写成 <code>s·a + t·n</code>（开头 a = 1·a + 0·n，n = 0·a + 1·n，两个这种形式相减仍是这种形式）。最后余数 1 = t·a + s·n，两边 mod n 得 t·a ≡ 1。AES 的 S 盒、RSA 的 d、ElGamal 的 K⁻¹ 全靠它。</p>`
+});
+
+lv({
+ id: 'sqm', realm: 'mod', name: '快速幂：平方与乘', tags: ['运算'], blurb: '指数写成二进制，1 就平方再乘，0 只平方',
+ story: '深渊里的数字长得飞快。要把 3 的上千次方塞进一个小钟里，只能一边平方一边取模。',
+ brief: `<p><b>Square-and-multiply</b>（从左到右）：指数写成二进制，从最高位的 1 开始，结果先是 x。往右看<b>下一位</b>：是 <b>1</b> → 平方再乘 x（SQ + MUL）；是 <b>0</b> → 只平方（SQ）。每一步都 mod n。</p><p>平方让指数“左移一位补 0”，再乘 x 把末位变成 1，所以每步把指数的下一位接到后面。</p>`,
+ gen(v) { if (!v) return { x: 3, e: 13, n: 17 }; const n = pick(primes(13, 61)); return { x: ri(2, n - 2), e: ri(9, 60), n } },
+ steps: p => {
+  const b = p.e.toString(2); let val = p.x % p.n, pre = 1; const s = [];
+  s.push({ k: 'bin', n: b.length, grp: 8, q: `计算 ${p.x}${sup(p.e)} mod ${p.n}。先把指数 ${p.e} 写成二进制（${b.length} 位）。`, a: b, w: `${p.e} = <b>${b}</b>₂`, h: `从大到小减 2 的幂：${b.split('').map((c, j) => c === '1' ? 2 ** (b.length - 1 - j) : null).filter(x => x).join(' + ')}。` });
+  for (let j = 1; j < b.length; j++) {
+   const bit = b[j], sq = val * val % p.n, nv = bit === '1' ? sq * p.x % p.n : sq, npre = pre * 2 + (+bit);
+   s.push({ k: 'ch', two: true, q: `当前结果 = ${p.x}${sup(pre)} ≡ ${val}。下一位是 <b>${bit}</b>，做什么？`, o: ['只平方 SQ', '平方再乘 SQ + MUL'], a: bit === '1' ? 1 : 0, w: bit === '1' ? `SQ + MUL：指数 ${pre} → ${pre * 2} → ${npre}` : `SQ：指数 ${pre} → ${npre}`, h: '下一位 1 → 平方再乘；0 → 只平方。', j });
+   s.push({ k: 'num', q: bit === '1' ? `${val}² = ${val * val} ≡ ${sq}，再 × ${p.x} = ${sq * p.x}。mod ${p.n} = ？` : `${val}² = ${val * val}。mod ${p.n} = ？`, a: nv, w: `${p.x}${sup(npre)} ≡ <b>${nv}</b> (mod ${p.n})`, h: `${bit === '1' ? sq * p.x : val * val} − ${Math.floor((bit === '1' ? sq * p.x : val * val) / p.n)}×${p.n}。`, j });
+   val = nv; pre = npre;
+  }
+  const ones = b.split('').filter(c => c === '1').length;
+  s.push({ k: 'num', q: `一共做了几次运算（平方 + 乘法）？朴素方法要 ${p.e - 1} 次。`, a: b.length - 1 + ones - 1, w: `${b.length - 1} 次平方 + ${ones - 1} 次乘法 = <b>${b.length - 1 + ones - 1}</b> 次。指数有 t 位时约 1.5·t 次，e = 65537 只要 16 次平方 + 1 次乘法。`, h: '平方次数 = 二进制位数 − 1；乘法次数 = 1 的个数 − 1（第一个 1 不用乘）。' });
+  return s;
+ },
+ vis(p, i, G) {
+  const b = p.e.toString(2);
+  let val = p.x % p.n, pre = 1; const rows = [[1, val]];
+  for (let j = 1; j < b.length; j++) { const sq = val * val % p.n; val = b[j] === '1' ? sq * p.x % p.n : sq; pre = pre * 2 + (+b[j]); rows.push([pre, val]) }
+  const doneRows = Math.max(0, Math.floor((i - 1) / 2) + 1);
+  const cur = i >= 1 ? Math.floor((i - 1) / 2) + 1 : -1;
+  return `<div style="text-align:center">${b.split('').map((c, j) => `<span class="cell ${j === cur ? 'hl' : j < cur ? 'h2' : ''}" style="display:inline-grid;width:32px;margin:1px">${i >= 1 ? c : '?'}</span>`).join('')}</div><div class="cap">指数 ${p.e} 的二进制（金色 = 当前要处理的下一位）</div>
+  <div class="scroll"><table class="tb" style="margin-top:6px"><tr><th>指数前缀</th>${rows.map(([e], j) => `<td>${i >= 1 ? b.slice(0, j + 1) : ''}</td>`).join('')}</tr><tr><th>指数</th>${rows.map(([e], j) => `<td>${j < doneRows || j === 0 ? e : ''}</td>`).join('')}</tr><tr><th>${p.x}^e mod ${p.n}</th>${rows.map(([, v], j) => `<td class="${j < doneRows && j > 0 && (i - 1) / 2 >= j ? 'h2' : ''}">${j === 0 || (i - 1) / 2 >= j ? v : '?'}</td>`).join('')}</tr></table></div>`;
+ },
+ after: p => `<p>课堂例子 x²⁶：26 = 11010₂ → x³ → x⁶ → x¹³ → x²⁶，共 6 次运算（朴素 25 次）。RSA、DH、ElGamal 的每一次“求幂取模”都是这样算的；ECC 里换成 double-and-add。</p>`
+});
+
+lv({
+ id: 'phi', realm: 'mod', name: 'φ 的筛子', tags: ['运算'], blurb: '数一数与 pq 互素的数',
+ story: '筛子上有 pq 个格子。把 p 的倍数和 q 的倍数都筛掉，剩下的数量就是 φ。',
+ brief: `<p>欧拉函数 φ(n) = 1…n 中与 n 互素的数的个数。素数 p：φ(p) = p − 1。</p><p>n = pq：去掉 p 的倍数（q 个）和 q 的倍数（p 个），pq 本身被减了两次要加回来：<code>φ(pq) = pq − q − p + 1 = (p−1)(q−1)</code>。</p>`,
+ gen(v) { if (!v) return { p: 3, q: 5 }; const [a, b] = shuf(primes(2, 13)); return a * b <= 70 ? { p: Math.min(a, b), q: Math.max(a, b) } : { p: 3, q: 7 } },
+ steps: p => {
+  const n = p.p * p.q;
+  return [
+   { k: 'num', q: `n = ${p.p}·${p.q} = ${n}。1…${n} 里有几个 ${p.p} 的倍数？`, a: p.q, w: `${p.p}, ${2 * p.p}, …, ${n}：共 <b>${p.q}</b> 个（n / p = q）。`, h: `${n} ÷ ${p.p}。` },
+   { k: 'num', q: `有几个 ${p.q} 的倍数？`, a: p.p, w: `共 <b>${p.p}</b> 个。`, h: `${n} ÷ ${p.q}。` },
+   { k: 'num', q: `其中同时是 ${p.p} 和 ${p.q} 的倍数的有几个？`, a: 1, w: `只有 ${n} 本身：<b>1</b> 个（被减了两次，要加回来）。`, h: '小于等于 pq 的公倍数只有 pq 一个。' },
+   { k: 'num', q: `φ(${n}) = ${n} − ${p.q} − ${p.p} + 1 = ？`, a: (p.p - 1) * (p.q - 1), w: `φ(${n}) = <b>${(p.p - 1) * (p.q - 1)}</b> = (${p.p} − 1)(${p.q} − 1)`, h: '直接算，或者数一数筛子上没被划掉的格子。' },
+   { k: 'ch', q: 'RSA 里为什么 φ(n) 必须保密？', o: ['知道 φ(n) 就能用扩展欧几里得从 e 算出私钥 d', 'φ(n) 是公钥的一部分', 'φ(n) 只是中间量，公开也无所谓'], a: 0, w: '而且知道 n 和 φ(n) 就能解出 p、q。所以 p、q、φ(n) 用完都要丢掉。' }
+  ]
+ },
+ vis(p, i) {
+  const n = p.p * p.q, cols = Math.min(n, p.q <= 7 ? p.q : 10);
+  return `<div class="grid" style="grid-template-columns:repeat(${cols},minmax(0,40px))">${Array.from({ length: n }, (_, j) => { const x = j + 1, a = x % p.p === 0 && i >= 1, b = x % p.q === 0 && i >= 2; return `<div class="cell ${a && b ? 'h3' : a ? 'hl' : b ? 'h2' : ''}" style="${(a || b) && i >= 4 ? 'opacity:.3;text-decoration:line-through' : ''}">${x}</div>` }).join('')}</div><div class="cap">金色 = ${p.p} 的倍数 · 青色 = ${p.q} 的倍数 · 红色 = 两者都是</div>`;
+ },
+ after: p => `<p>欧拉定理：gcd(a, n) = 1 ⇒ a^φ(n) ≡ 1 (mod n)。RSA 的正确性就是 m^(ed) = m^(1 + kφ(n)) = m·(m^φ(n))ᵏ ≡ m。</p>`
+});
+
+lv({
+ id: 'euler', realm: 'mod', name: '欧拉的回环', tags: ['运算'], blurb: '用 a^φ(n) ≡ 1 把大指数砍短',
+ story: '在模 n 的钟上，任何与 n 互素的数走 φ(n) 步都会回到 1。知道这一点，再大的指数也能先砍掉整圈。',
+ brief: `<p>欧拉定理：若 gcd(a, n) = 1，则 <code>a^φ(n) ≡ 1 (mod n)</code>。所以 <code>aᵏ ≡ a^(k mod φ(n))</code>。</p>`,
+ gen(v) { if (!v) return { a: 2, p: 3, q: 5, k: 19 }; for (; ;) { const [p, q] = shuf([3, 5, 7, 11]).slice(0, 2); const n = p * q, a = ri(2, n - 2); if (gcd(a, n) === 1) return { a, p: Math.min(p, q), q: Math.max(p, q), k: ri(20, 90) } } },
+ steps: p => {
+  const n = p.p * p.q, f = (p.p - 1) * (p.q - 1);
+  return [
+   { k: 'num', q: `n = ${n} = ${p.p}·${p.q}。φ(${n}) = ？`, a: f, w: `(${p.p}−1)(${p.q}−1) = <b>${f}</b>`, h: 'φ(pq) = (p−1)(q−1)。' },
+   { k: 'num', q: `验证欧拉定理：${p.a}${sup(f)} mod ${n} = ？`, a: pw(p.a, f, n), w: `= <b>${pw(p.a, f, n)}</b>，果然是 1。`, h: `gcd(${p.a}, ${n}) = 1，按定理不用算就知道。也可以用快速幂验证。` },
+   { k: 'num', q: `${p.k} mod ${f} = ？（${p.a}${sup(p.k)} 里能砍掉几整圈）`, a: p.k % f, w: `${p.k} = ${Math.floor(p.k / f)}·${f} + <b>${p.k % f}</b>`, h: `${p.k} 除以 ${f} 的余数。` },
+   { k: 'num', q: `所以 ${p.a}${sup(p.k)} mod ${n} = ${p.a}${sup(p.k % f)} mod ${n} = ？`, a: pw(p.a, p.k, n), w: `= <b>${pw(p.a, p.k, n)}</b>`, h: `${p.a}${sup(p.k % f)} = ${p.a ** (p.k % f)}，再 mod ${n}。` },
+   { k: 'ch', q: '欧拉定理需要什么前提？', o: ['gcd(a, n) = 1', 'n 必须是素数', 'a 必须小于 φ(n)'], a: 0, w: 'RSA 的 m 恰好是 p 或 q 的倍数时，结论仍成立，要用中国剩余定理分别看 mod p 和 mod q（复习网页 4.6）。' }
+  ]
+ },
+ vis(p, i) {
+  const n = p.p * p.q, f = (p.p - 1) * (p.q - 1); const seq = []; let x = 1; for (let t = 0; t <= f; t++) { seq.push(x); x = x * p.a % n }
+  return `<div class="scroll"><table class="tb"><tr><th>k</th>${seq.map((_, t) => `<td>${t}</td>`).join('')}</tr><tr><th>${p.a}^k</th>${seq.map((v, t) => `<td class="${i >= 1 && t === f ? 'hl' : v === 1 && i >= 1 ? 'h2' : ''}">${i >= 1 ? v : t < 3 ? v : '·'}</td>`).join('')}</tr></table></div><div class="cap">${p.a} 的幂 mod ${n}：走 φ(n) = ${i >= 1 ? f : '?'} 步回到 1</div>`;
+ },
+ after: p => `<p>这就是 RSA 解密能成功的原因，也是“e·d ≡ 1 (mod φ(n))”的由来。</p>`
+});
+
+/* ===== Realm 5: RSA ===== */
+CODEX.rsa = `<ul>
+<li>密钥生成：选素数 p、q，<code>n = pq</code>，<code>φ(n) = (p−1)(q−1)</code>；选 e 使 <code>gcd(e, φ(n)) = 1</code>；<code>d = e⁻¹ mod φ(n)</code>（扩展欧几里得）。</li>
+<li>公钥 <code>(n, e)</code>，私钥 <code>d</code>；p、q、φ(n) 用完丢掉，绝不能公开。</li>
+<li>加密 <code>c = mᵉ mod n</code>，解密 <code>m = cᵈ mod n</code>，要求 <code>0 ≤ m &lt; n</code>。</li>
+<li>正确性：<code>ed = 1 + kφ(n)</code> ⇒ <code>c^d = m·(m^φ(n))ᵏ ≡ m</code>（欧拉定理）。</li>
+<li>课堂例子：p = 3, q = 5, n = 15, φ = 8, e = 3, d = 3；m = 7 → c = 13 → m = 7。</li>
+<li>实际：e = 65537 = 2¹⁶ + 1（素数，二进制只有两个 1，加密快），d 很大；安全性基于大数分解。</li>
+</ul>`;
+function sqTable(x, e, n) { const b = e.toString(2); let v = x % n, pre = 1; const r = [[b[0], 1, v, '起点 x']]; for (let j = 1; j < b.length; j++) { const sq = v * v % n; v = b[j] === '1' ? sq * x % n : sq; pre = pre * 2 + (+b[j]); r.push([b[j], pre, v, b[j] === '1' ? 'SQ + MUL' : 'SQ']) } return r }
+const sqHTML = (x, e, n, upto = 99, label = '') => { const r = sqTable(x, e, n); return `<div class="scroll"><table class="tb"><tr><th>位</th><th>运算</th><th>指数</th><th>${label || x + '^k'} mod ${n}</th></tr>${r.map(([b, pre, v, op], j) => `<tr><td>${b}</td><td>${op}</td><td>${pre}</td><td class="${j === r.length - 1 && upto >= r.length ? 'hl' : j < upto ? 'h2' : ''}">${j < upto ? v : '?'}</td></tr>`).join('')}</table></div>` };
+const sqSteps = (x, e, n, tag) => { const r = sqTable(x, e, n); return r.slice(1).map(([b, pre, v, op], j) => { const prev = r[j][2]; const sq = prev * prev % n; return { k: 'num', tag, q: `下一位 ${b}：${op}。${prev}² = ${prev * prev} ≡ ${sq}${b === '1' ? `，再 × ${x} = ${sq * x}` : ''}。mod ${n} = ？`, a: v, w: `${x}${sup(pre)} ≡ <b>${v}</b>`, h: `${b === '1' ? sq * x : prev * prev} − ${Math.floor((b === '1' ? sq * x : prev * prev) / n)}×${n}。`, sq: j + 2 } }) };
+
+function gate(p, i, show) {
+ const kv = Object.entries(show).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+ return `<div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap"><div style="width:110px">${ART.em.rsa}</div><dl class="kv">${kv}</dl></div>`;
+}
+const eCands = f => [3, 5, 7, 11, 13, 17, 19, 23].filter(e => gcd(e, f) === 1);
+lv({
+ id: 'rsakey', realm: 'rsa', name: '铸造钥匙对', tags: ['密钥生成'], blurb: 'n、φ(n)、e、d 一步步算出来',
+ story: '门上两个锁孔，一个刻着 p，一个刻着 q。把它们相乘，门才认你；但真正的钥匙 d，藏在 φ(n) 里。',
+ brief: `<p>① 选素数 p、q，<code>n = p·q</code>；② <code>φ(n) = (p−1)(q−1)</code>；③ 选 e 使 <code>gcd(e, φ(n)) = 1</code>；④ <code>d ≡ e⁻¹ (mod φ(n))</code>。公钥 (n, e)，私钥 d。</p>`,
+ gen(v) { if (!v) return { p: 3, q: 5 }; const [p, q] = shuf(primes(5, 29)); return { p: Math.min(p, q), q: Math.max(p, q) } },
+ steps: p => {
+  const n = p.p * p.q, f = (p.p - 1) * (p.q - 1), e = eCands(f)[0], d = inv(e, f);
+  p.n = n; p.f = f; p.e = e; p.d = d;
+  const bad = [2, 4, 6, 8, 9, 10, 12, 14, 15].filter(x => gcd(x, f) > 1 && x < f).slice(0, 2);
+  const o = shuf([e, ...bad]).map(x => `e = ${x}`);
+  return [
+   { k: 'num', q: `p = ${p.p}，q = ${p.q}。n = ？`, a: n, w: `n = <b>${n}</b>（公开）`, h: 'p × q。' },
+   { k: 'num', q: 'φ(n) = ？', a: f, w: `φ(n) = ${p.p - 1}·${p.q - 1} = <b>${f}</b>（保密！）`, h: '(p − 1)(q − 1)。' },
+   { k: 'ch', q: `下面哪个 e 可以用（gcd(e, ${f}) = 1）？`, o, a: o.indexOf(`e = ${e}`), w: `gcd(${e}, ${f}) = 1，e = <b>${e}</b> 可逆。其他选项和 ${f} 有公因数。`, h: `${f} = ${factor(f)}。e 不能含这些素因子。` },
+   { k: 'num', q: `d = ${e}⁻¹ mod ${f} = ？`, a: d, w: `${e}·${d} = ${e * d} = ${Math.floor(e * d / f)}·${f} + 1，d = <b>${d}</b>${d === e ? '（d 恰好等于 e，只是因为数太小）' : ''}`, h: `用扩展欧几里得，或者试：找 d 使 ${e}·d − 1 是 ${f} 的倍数。${e}·d = 1, ${f + 1}, ${2 * f + 1}, ${3 * f + 1} … 哪个能被 ${e} 整除？` },
+   { k: 'ch', q: '哪一组是公钥 / 私钥？', o: [`公钥 (n, e) = (${n}, ${e})，私钥 d = ${d}`, `公钥 (p, q)，私钥 n`, `公钥 d，私钥 (n, e)`, `公钥 φ(n)，私钥 e`], a: 0, w: '求出 d 后，p、q、φ(n) 就可以丢掉，但绝不能公开。数学上 e 和 d 地位对称，实际 e 取小（65537）、d 很大。' }
+  ]
+ },
+ vis(p, i) { return gate(p, i, { 'p, q': `${p.p}, ${p.q}`, n: i >= 1 ? p.n : '?', 'φ(n)': i >= 2 ? p.f : '?', e: i >= 3 ? p.e : '?', d: i >= 4 ? p.d : '?' }) },
+ after: p => `<p>e·d ≡ 1 (mod φ(n))，也就是 e·d = 1 + k·φ(n)。这正是解密成立的关键。</p>`
+});
+function factor(n) { const f = []; for (let d = 2; d * d <= n; d++) while (n % d === 0) { f.push(d); n /= d } if (n > 1) f.push(n); return f.join(' × ') }
+
+lv({
+ id: 'rsaenc', realm: 'rsa', name: '封印：RSA 加密', tags: ['加密'], blurb: 'c = mᵉ mod n',
+ story: '把消息变成小于 n 的数，用公钥的 e 次方封印。任何人都能封，只有持 d 的人能拆。',
+ brief: '<p>加密只用公钥：<code>c = mᵉ mod n</code>，明文必须满足 <code>0 ≤ m &lt; n</code>。用快速幂，每步 mod n。</p>',
+ gen(v) { if (!v) return { p: 3, q: 5, m: 7 }; const [p, q] = shuf(primes(5, 23)); return { p: Math.min(p, q), q: Math.max(p, q), m: ri(2, p * q - 2) } },
+ steps: p => {
+  const n = p.p * p.q, f = (p.p - 1) * (p.q - 1), e = eCands(f)[0]; p.n = n; p.e = e; const c = pw(p.m, e, n); p.c = c;
+  return [
+   { k: 'ch', q: `公钥 (n, e) = (${n}, ${e})。下面哪个数<b>不能</b>直接当明文加密？`, o: [`${n + 3}`, `${p.m}`, '0', `${n - 1}`], a: 0, w: `明文空间是 0 … ${n - 1}。${n + 3} ≥ n，解密只能得到 ${n + 3} mod ${n} = 3，信息丢了。`, h: 'm 必须小于 n。' },
+   { k: 'bin', n: e.toString(2).length, q: `加密 m = ${p.m}。先把 e = ${e} 写成二进制。`, a: e.toString(2), w: `${e} = <b>${e.toString(2)}</b>₂`, h: '2 的幂相加。' },
+   ...sqSteps(p.m, e, n, '加密'),
+   { k: 'num', q: `所以密文 c = ${p.m}${sup(e)} mod ${n} = ？`, a: c, w: `c = <b>${c}</b>${p.m === 7 && n === 15 ? '（课堂例子：343 mod 15 = 13）' : ''}`, h: '就是上面最后一行的结果。' }
+  ]
+ },
+ vis(p, i, G) { const st = G.steps[i]; const up = i <= 1 ? 0 : st && st.sq ? st.sq - 1 : 99; return gate(p, i, { n: p.n, e: p.e, m: p.m, c: i >= G.steps.length ? p.c : '?' }) + (i >= 1 ? sqHTML(p.m, p.e, p.n, up, 'mᵏ') : '') },
+ after: p => `<p>e 小 ⇒ 加密快。实际都用 e = 65537：16 次平方 + 1 次乘法。</p>`
+});
+
+lv({
+ id: 'rsadec', realm: 'rsa', name: '拆封：RSA 解密', tags: ['解密'], blurb: 'm = cᵈ mod n，d 往往很大',
+ story: '只有握着私钥 d 的人，才能把封印一层层平方回去。',
+ brief: '<p>解密：<code>m = cᵈ mod n</code>。d 通常很大，必须用快速幂。为什么能还原：<code>c^d = m^(ed) = m^(1 + kφ(n)) ≡ m</code>。</p>',
+ gen(v) { if (!v) return { p: 5, q: 11, m: 8 }; const [p, q] = shuf(primes(5, 19)); return { p: Math.min(p, q), q: Math.max(p, q), m: ri(2, p * q - 2) } },
+ steps: p => {
+  const n = p.p * p.q, f = (p.p - 1) * (p.q - 1), e = eCands(f)[0], d = inv(e, f), c = pw(p.m, e, n);
+  Object.assign(p, { n, f, e, d, c });
+  return [
+   { k: 'num', q: `公钥 (n, e) = (${n}, ${e})，你知道 p = ${p.p}、q = ${p.q}。先求私钥 d = ${e}⁻¹ mod φ(n)。`, a: d, w: `φ(n) = ${f}，d = <b>${d}</b>（${e}·${d} = ${e * d} ≡ 1）`, h: `φ(n) = ${p.p - 1}·${p.q - 1} = ${f}。然后找 d 使 ${e}·d ≡ 1 (mod ${f})。` },
+   { k: 'bin', n: d.toString(2).length, tag: '解密', q: `收到密文 c = ${c}。把 d = ${d} 写成二进制。`, a: d.toString(2), w: `${d} = <b>${d.toString(2)}</b>₂`, h: `${d} = ${d.toString(2).split('').map((x, j, a) => x === '1' ? 2 ** (a.length - 1 - j) : null).filter(x => x).join(' + ')}` },
+   ...sqSteps(c, d, n, '解密'),
+   { k: 'num', tag: '解密', q: `所以 m = ${c}${sup(d)} mod ${n} = ？`, a: p.m, w: `m = <b>${p.m}</b>。验算：${p.m}${sup(e)} mod ${n} = ${c} ✓`, h: '上面最后一行。' }
+  ]
+ },
+ vis(p, i, G) { const st = G.steps[i]; const up = i <= 1 ? 0 : st && st.sq ? st.sq - 1 : 99; return gate(p, i, { n: p.n, 'e (公)': p.e, 'd (私)': i >= 1 ? p.d : '?', c: p.c, m: i >= G.steps.length ? p.m : '?' }) + (i >= 1 ? sqHTML(p.c, p.d, p.n, up, 'cᵏ') : '') },
+ after: p => `<p>“平方再乘”只出现在 d 的二进制里是 1 的位置。课堂的 n = 15 例子里 d 恰好等于 e = 3，真实的 d 和 n 一样长（2048 位）。</p>`
+});
+
+lv({
+ id: 'rsatrap', realm: 'rsa', name: '门上的陷阱', tags: ['概念'], blurb: 'e 选错、m 太大、65537 的秘密',
+ story: '很多人倒在这扇门前，不是因为不会算，而是因为踩了陷阱。',
+ brief: '<p>RSA 课上和讲义里强调过的易错点。</p>',
+ steps: p => [
+  { k: 'num', q: 'p = 7，q = 13。φ(n) = ？', a: 72, w: 'φ = 6 × 12 = <b>72</b>', h: '(p−1)(q−1)。' },
+  { k: 'ch', q: '这时选 e = 3（素数）可以吗？', o: ['不行：3 整除 72，gcd(3, 72) = 3 ≠ 1，没有 d', '可以，素数一定行', '可以，只要 e < n'], a: 0, w: '课上说“选素数一定行”不严格，还要求 e 不整除 φ(n)。65537 这么大的素数几乎不会整除 φ(n)。' },
+  { k: 'num', q: 'e = 65537 = 2¹⁶ + 1。用 square-and-multiply 要做几次平方？', a: 16, w: '二进制 1 0000 0000 0000 0001，17 位 ⇒ <b>16</b> 次平方，1 次乘法。', h: '平方次数 = 二进制位数 − 1。' },
+  { k: 'ch', q: '为什么实际中公开小的 e、保密大的 d，而不是反过来？', o: ['e 小加密和验签快；d 若很小，可以被穷举或被攻击（必须保密的值要大）', '因为 e 必须小于 d', '因为 65537 是唯一可用的 e'], a: 0 },
+  { k: 'ch', q: '课堂例子 n = 15 能加密多少种不同的明文？', o: ['0 到 14，共 15 种（课上说“14 个”是不算 0）', '15 种以上', '只有 1 和 14'], a: 0, w: '明文空间受 n 限制，真实 n 有 2000 多位，空间足够大。' },
+  { k: 'ch', q: '为什么 RSA 很少直接加密长消息？', o: ['慢：通常只加密对称密钥、认证挑战或做签名（混合加密）', '因为 RSA 不安全', '因为密文比明文短'], a: 0, w: '明文块不超过密钥长度，密文块总和密钥一样长。实际用 PKCS#1 / OAEP 填充（讲义有提到）。' },
+  { k: 'ch', q: 'RSA 的安全性基于什么？', o: ['大整数分解：由 n 求 p、q 没有已知的高效算法', '离散对数问题', 'S 盒的非线性'], a: 0, w: '知道 p、q ⇒ φ(n) ⇒ d。DH / ElGamal 基于离散对数，ECC 基于 ECDLP。' }
+ ],
+ vis: () => `<div style="display:flex;justify-content:center"><div style="width:120px">${ART.em.rsa}</div></div>`
+});
+
+lv({
+ id: 'rsabreak', realm: 'rsa', name: '撬门：分解小 n', tags: ['攻击', '解密'], blurb: '站在攻击者那边：分解 n 就拿到 d',
+ story: '有个粗心的守门人只用了三位数的 n。墨羽歪着头：把 n 拆成两个素数，门就开了。',
+ brief: '<p>攻击者只知道公钥 (n, e) 和密文 c。如果 n 小到能分解，就能算 φ(n)、d，然后解密。这就是 n 必须是 2048 位的原因。</p>',
+ gen(v) { if (!v) return { p: 17, q: 19, m: 42 }; const [p, q] = shuf(primes(11, 31)); return { p: Math.min(p, q), q: Math.max(p, q), m: ri(2, p * q - 2) } },
+ steps: p => {
+  const n = p.p * p.q, f = (p.p - 1) * (p.q - 1), e = eCands(f)[0], d = inv(e, f), c = pw(p.m, e, n);
+  Object.assign(p, { n, f, e, d, c });
+  return [
+   { k: 'num', tag: '攻击', q: `截获公钥 (n, e) = (${n}, ${e})，密文 c = ${c}。n 的较小素因子 p 是多少？`, a: p.p, w: `${n} = <b>${p.p}</b> × ${p.q}`, h: `从小素数开始试除：2, 3, 5, 7, 11, 13, 17, … 只需试到 √${n} ≈ ${Math.floor(Math.sqrt(n))}。` },
+   { k: 'num', tag: '攻击', q: 'φ(n) = ？', a: f, w: `φ(n) = ${p.p - 1}·${p.q - 1} = <b>${f}</b>`, h: '(p−1)(q−1)。' },
+   { k: 'num', tag: '攻击', q: `d = ${e}⁻¹ mod ${f} = ？`, a: d, w: `d = <b>${d}</b>`, h: `扩展欧几里得：从 r₀ = ${f}, r₁ = ${e}, t₀ = 0, t₁ = 1 开始。或者找 k 使 k·${f} + 1 能被 ${e} 整除：${[1, 2, 3, 4].map(k => `${k * f + 1}`).join('、')}……` },
+   { k: 'num', tag: '解密', q: `用快速幂解密：m = ${c}${sup(d)} mod ${n}。下面的魔法算盘已经按 d 的二进制替你算好了每一步，读出 m。`, a: p.m, w: `m = <b>${p.m}</b>。门开了。`, h: '看表格最后一行。' },
+   { k: 'ch', q: '为什么真实 RSA 不怕这一招？', o: ['n 有 2048 位以上，没有已知的高效分解算法（但量子计算机的 Shor 算法可以）', '因为 e 太大', '因为 d 是随机选的'], a: 0, w: '密钥长度 1024 / 2048 / 4096 位。量子计算机威胁 RSA、DH、ECC，所以有后量子密码（PQC）。' }
+  ]
+ },
+ vis(p, i) { return gate(p, i, { n: p.n, e: p.e, c: p.c, 'p × q': i >= 1 ? `${p.p} × ${p.q}` : '?', 'φ(n)': i >= 2 ? p.f : '?', d: i >= 3 ? p.d : '?' }) + (i >= 3 ? `<div class="cap">魔法算盘：${p.c}^${p.d} mod ${p.n}</div>` + sqHTML(p.c, p.d, p.n, i >= 4 ? 99 : 98, 'cᵏ') : '') },
+ after: p => `<p>攻击链：分解 n → φ(n) → d → 解密。RSA 的全部安全性都押在“分解 n 很难”上。</p>`
+});
+
+/* ===== Realm 6: Diffie–Hellman & ElGamal ===== */
+CODEX.dh = `<ul>
+<li>DH：公开素数 p、生成元 g。Alice 秘密 a，发 <code>A = gᵃ mod p</code>；Bob 秘密 b，发 <code>B = gᵇ mod p</code>；共同密钥 <code>K = Bᵃ = Aᵇ = g^(ab) mod p</code>。</li>
+<li>课堂例子：p = 17, g = 3, a = 7, b = 4 ⇒ A = 11, B = 13, K = 4。</li>
+<li>生成元：g¹, g², … 取遍 1…p−1。安全性：DLP（由 gᵃ 求 a 很难）；严格说依赖 DDH。DLP ⇒ CDH ⇒ DDH。</li>
+<li>DH 防窃听、有前向保密，但<b>防不了中间人</b>：值没有认证，要靠签名 / 证书。</li>
+<li>ElGamal：私钥 x，公钥 <code>y = gˣ</code>；加密选新的随机 r，发 <code>(a, c) = (gʳ, m·yʳ)</code>；解密 <code>K = aˣ</code>，<code>m = c·K⁻¹</code>。</li>
+<li>同一个 K 用两次：<code>m₂ = c₁⁻¹·c₂·m₁ (mod p)</code>。所以每块都要新的 r。</li>
+</ul>`;
+const pickGen = p => { for (let g = 2; g < p; g++) if (isGen(g, p)) return g };
+function duo(L, R, mid) {
+ const fig = (c, name) => `<svg viewBox="0 0 70 86" width="70" aria-hidden="true"><ellipse cx="35" cy="82" rx="22" ry="3.5" fill="#000" opacity=".5"/><path d="M35 8c4 10 18 16 18 34 0 16-8 30-18 30S17 58 17 42C17 24 31 18 35 8z" fill="${c}" stroke="#000" stroke-width="2"/><path d="M35 34c3 7 9 10 9 18 0 8-4 14-9 14s-9-6-9-14c0-8 6-11 9-18z" fill="#fff3c4" opacity=".8"/><circle cx="30" cy="50" r="2" fill="#000"/><circle cx="40" cy="50" r="2" fill="#000"/><text x="35" y="84" text-anchor="middle" font-size="0">${name}</text></svg>`;
+ const box = (who, c, rows) => `<div style="text-align:center;min-width:0">${fig(c, who)}<div style="font-family:var(--f-brush);font-size:1.2rem;color:${c}">${who}</div><dl class="kv" style="justify-content:center;font-size:.88rem">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
+ return `<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:6px;align-items:start">${box(L[0], '#ff7a6b', L[1])}<div style="text-align:center;padding-top:16px"><div class="cap" style="margin:0">公开信道</div>${mid.map(([k, v]) => `<div style="margin:6px 0"><span class="pill">${k} = ${v}</span></div>`).join('')}</div>${box(R[0], '#5fdcc2', R[1])}</div>`;
+}
+
+lv({
+ id: 'paint', realm: 'dh', name: '颜料契约', tags: ['概念'], blurb: '课上的调色比喻：顺序无所谓',
+ story: '两团火焰隔着深渊。它们想要同一种颜色的火，却只能把颜料罐公开地扔过去。',
+ brief: '<p>DH 的颜料比喻：公开一种共同颜色；各自秘密选一种颜色混进去，<b>公开交换</b>混合罐；再各自加入自己的秘密色。两边得到同样的颜色，旁观者只见过混合色。</p>',
+ gen(v) { return { pub: [240, 200, 60], A: v ? [ri(150, 255), ri(20, 90), ri(20, 90)] : [220, 50, 60], B: v ? [ri(20, 90), ri(60, 160), ri(150, 255)] : [40, 110, 230] } },
+ steps: p => [
+  { k: 'ch', q: '第一步之后，偷听的 Eve 能看到哪些颜色？', o: ['公共色、公共+Alice 色、公共+Bob 色', 'Alice 和 Bob 的秘密色', '最终的共同颜色'], a: 0, w: '公开交换的只有混合罐。要从混合色里分离出秘密色，只能一个个试（颜色无穷多时不可行）。' },
+  { k: 'ch', q: 'Alice 收到 Bob 的罐子（公共+Bob）后，往里加什么？', o: ['她自己的秘密色', '公共色', 'Bob 的秘密色'], a: 0 },
+  { k: 'ch', q: '为什么两边最后的颜色相同？', o: ['都是“公共 + Alice 色 + Bob 色”，加颜色的顺序无所谓', '因为 Eve 帮忙调了', '因为两人选了同一种秘密色'], a: 0, w: '数学版：(gᵇ)ᵃ = gᵇᵃ = gᵃᵇ = (gᵃ)ᵇ，指数乘法可交换。' },
+  { k: 'ch', q: '数学版里，“把颜色混进去”对应什么运算？“很难分离颜色”对应什么问题？', o: ['求幂取模 gᵃ mod p；离散对数问题（DLP）', '乘法；大数分解', 'XOR；碰撞'], a: 0, w: 'RSA 靠大数分解，DH 靠离散对数。' }
+ ],
+ vis(p, i) {
+  const mix = (...cs) => { const r = [0, 1, 2].map(k => Math.round(cs.reduce((s, c) => s + c[k], 0) / cs.length)); return `rgb(${r})` };
+  const pot = (col, lab, secret) => `<div style="text-align:center"><svg viewBox="0 0 60 64" width="56" aria-hidden="true"><path d="M8 18h44l-4 40H12z" fill="#2a1e18" stroke="#000" stroke-width="2"/><ellipse cx="30" cy="18" rx="22" ry="6" fill="${col}" stroke="#000" stroke-width="2"/><path d="M12 30h36" stroke="${col}" stroke-width="10" opacity=".55"/>${secret ? '<path d="M44 6l6-4M48 12l7-1" stroke="#cf3d4a" stroke-width="2"/>' : ''}</svg><div style="font-size:.8rem;color:var(--dim)">${lab}</div></div>`;
+  const row = (a, b, c) => `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end">${a}${b}${c}</div>`;
+  return row(pot(mix(p.pub, p.A), 'Alice', false), pot(mix(p.pub), '公共色', false), pot(mix(p.pub, p.B), 'Bob', false)) +
+   `<div class="cap">Alice 秘密色 <span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:rgb(${p.A});vertical-align:middle"></span> · Bob 秘密色 <span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:rgb(${p.B});vertical-align:middle"></span>（不公开）</div>` +
+   (i >= 2 ? row(pot(mix(p.pub, p.B, p.A), 'Alice 最终', true), '<div class="cap" style="align-self:center">＝</div>', pot(mix(p.pub, p.A, p.B), 'Bob 最终', true)) : '');
+ },
+ after: p => `<p>DH 是<b>密钥协商</b>，不是加密。它的好处是前向保密：每次会话的密钥单独生成，长期私钥日后泄露也算不出过去的会话密钥。</p>`
+});
+
+lv({
+ id: 'dh', realm: 'dh', name: '双焰交换 DH', tags: ['密钥交换'], blurb: '各自求幂、交换、再求幂',
+ story: '两团火在深渊两岸。它们各自藏一个指数，只把 g 的幂扔过深渊。',
+ brief: '<p>公开 p、g。Alice：<code>A = gᵃ mod p</code>；Bob：<code>B = gᵇ mod p</code>。交换 A、B。Alice 算 <code>Bᵃ mod p</code>，Bob 算 <code>Aᵇ mod p</code>，两者相等。</p>',
+ gen(v) { if (!v) return { p: 17, g: 3, a: 7, b: 4 }; const p = pick(primes(19, 47)); return { p, g: pickGen(p), a: ri(3, p - 3), b: ri(3, p - 3) } },
+ steps: p => {
+  const A = pw(p.g, p.a, p.p), B = pw(p.g, p.b, p.p), K = pw(B, p.a, p.p); Object.assign(p, { A, B, K });
+  return [
+   { k: 'num', q: `Alice 的秘密 a = ${p.a}。A = ${p.g}${sup(p.a)} mod ${p.p} = ？`, a: A, w: `A = <b>${A}</b>，公开发给 Bob。`, h: `用快速幂：${p.a} = ${p.a.toString(2)}₂。${sqTable(p.g, p.a, p.p).map(r => r[2]).join(' → ')}` },
+   { k: 'num', q: `Bob 的秘密 b = ${p.b}。B = ${p.g}${sup(p.b)} mod ${p.p} = ？`, a: B, w: `B = <b>${B}</b>，公开发给 Alice。`, h: `${p.b} = ${p.b.toString(2)}₂。中间值：${sqTable(p.g, p.b, p.p).map(r => r[2]).join(' → ')}` },
+   { k: 'num', q: `Alice 收到 B = ${B}，算 K = ${B}${sup(p.a)} mod ${p.p} = ？`, a: K, w: `K = <b>${K}</b>`, h: `${p.a} = ${p.a.toString(2)}₂。中间值：${sqTable(B, p.a, p.p).map(r => r[2]).join(' → ')}` },
+   { k: 'num', q: `Bob 收到 A = ${A}，算 K = ${A}${sup(p.b)} mod ${p.p} = ？`, a: K, w: `K = <b>${K}</b>，和 Alice 的一样：都是 g^(ab) = ${p.g}${sup(p.a * p.b)} mod ${p.p}。`, h: `${p.b} = ${p.b.toString(2)}₂。中间值：${sqTable(A, p.b, p.p).map(r => r[2]).join(' → ')}` },
+   { k: 'ch', q: '偷听者 Eve 知道 p、g、A、B。她想要 K，需要解决什么？', o: ['从 A 求 a（离散对数）或直接由 A、B 算 g^(ab)（CDH）', '分解 p', '求 A 的逆元'], a: 0, w: `她得找出满足 ${p.g}ᵃ ≡ ${A} 的 a。p 有 2048 位时没有高效算法。` }
+  ]
+ },
+ vis(p, i) { return duo(['Alice', [['a', p.a], ['K', i >= 3 ? p.K : '?']]], ['Bob', [['b', p.b], ['K', i >= 4 ? p.K : '?']]], [['p', p.p], ['g', p.g], ['A', i >= 1 ? p.A : '?'], ['B', i >= 2 ? p.B : '?']]) },
+ after: p => `<p>课堂例子：3⁷ mod 17 = 11，3⁴ mod 17 = 13，13⁷ mod 17 = 11⁴ mod 17 = 4。讲义里 a、b 从 {1, …, p−2} 中选。</p>`
+});
+
+function ring(p, g, steps) {
+ const C = 150, R = 118, n = p - 1;
+ const pos = v => { const a = (v - 1) / n * Math.PI * 2 - Math.PI / 2; return [C + R * Math.cos(a), C + R * Math.sin(a)] };
+ const seq = []; let x = 1; for (let t = 0; t < steps; t++) { x = x * g % p; seq.push(x) }
+ const vis = new Set(seq);
+ const path = seq.map((v, t) => { const [x2, y2] = pos(v); if (!t) return ''; const [x1, y1] = pos(seq[t - 1]); return `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#e8b452" stroke-width="1.6" opacity=".7"/>` }).join('');
+ const dots = Array.from({ length: n }, (_, j) => { const v = j + 1, [x2, y2] = pos(v), h = vis.has(v), last = seq[seq.length - 1] === v; return `<circle cx="${x2}" cy="${y2}" r="${last ? 15 : 12}" fill="${last ? '#5a3a16' : h ? '#173a33' : '#1a1418'}" stroke="${last ? '#e8b452' : h ? '#5fdcc2' : '#4a3a3a'}" stroke-width="1.8"/><text x="${x2}" y="${y2 + 4}" text-anchor="middle" font-size="11" fill="#f2e6cc" font-family="Menlo,monospace">${v}</text>` }).join('');
+ return `<svg viewBox="0 0 300 300" width="300" role="img" aria-label="ℤ*${p} 中 ${g} 的幂"><circle cx="${C}" cy="${C}" r="146" fill="#0f1513" stroke="#000" stroke-width="3"/>${path}${dots}<text x="${C}" y="${C - 6}" text-anchor="middle" font-size="22" fill="#ffd98a" font-family="Georgia,serif" font-style="italic">g = ${g}</text><text x="${C}" y="${C + 18}" text-anchor="middle" font-size="13" fill="#b9a585">已到达 ${vis.size} / ${n}</text></svg>`;
+}
+lv({
+ id: 'gen', realm: 'dh', name: '生成元之环', tags: ['概念'], blurb: 'g 的幂能不能走遍整个环？',
+ story: '环上刻着 1 到 p−1。真正的生成元会一步步踩遍每一个刻度；冒牌货走着走着就绕回原点。',
+ brief: '<p>g 是 ℤ*ₚ 的<b>生成元</b>：g¹, g², …, g^(p−1) mod p 恰好取遍 1…p−1。点“再乘一次 g”在环上走一步。</p>',
+ gen(v) { const p = v ? pick([11, 13, 19, 23]) : 17; let bad = 2; while (isGen(bad, p)) bad++; return { p, bad, good: pickGen(p), g: bad, n: 1, act: {} } },
+ steps: p => {
+  p.act.go = () => { if (p.n < p.p - 1) p.n++ }; p.act.reset = () => { p.n = 1 };
+  let ord = 1, x = p.bad; while (x !== 1) { x = x * p.bad % p.p; ord++ }
+  p.ord = ord;
+  return [
+   { k: 'num', q: `在 ℤ*${sub_(p.p)} 里，从 g = ${p.bad} 开始一直点“再乘一次 g”。第几次幂第一次回到 1？`, a: ord, w: `${p.bad}${sup(ord)} ≡ 1 (mod ${p.p})，${p.bad} 的阶是 <b>${ord}</b>。`, h: `一直点，看哪一步落在 1 上。` },
+   { k: 'ch', q: `${p.bad} 是生成元吗？`, two: true, o: ['是', '不是'], a: 1, w: `不是：它只能到达 ${ord} 个元素，${p.p - 1 - ord} 个永远到不了。` },
+   { k: 'num', q: `现在换成 g = ${p.good}，点到底。它要走几步才回到 1？`, a: p.p - 1, w: `${p.p - 1} 步，走遍了 1…${p.p - 1}：${p.good} 是<b>生成元</b>。`, h: `一直点“再乘一次 g”，直到回到 1。` },
+   { k: 'ch', q: '为什么 DH 要用生成元？', o: ['g 只能到达一部分元素时，可能的密钥变少，暴力搜索范围大大缩小', '因为生成元计算更快', '因为生成元一定是素数'], a: 0, w: 'ECC 同理：群的阶是素数时，除 𝒪 以外每个点都是生成元。' }
+  ]
+ },
+ vis(p, i) { if (i >= 2 && p.g !== p.good) { p.g = p.good; p.n = 1 } return ring(p.p, p.g, p.n) + `<div class="ctl"><button class="btn" data-act="reset">重来</button><button class="btn go" data-act="go">再乘一次 g</button><span class="pill">${p.g}${sup(p.n)} ≡ ${pw(p.g, p.n, p.p)}</span></div>` },
+ after: p => `<p>不同循环群的基本运算不同：DH 里是“乘 g”（求幂），椭圆曲线里是“加 P”（点加法）。</p>`
+});
+
+lv({
+ id: 'mitmdh', realm: 'dh', name: '冒名者：中间人', tags: ['攻击'], blurb: 'Eve 和两边各做一次 DH',
+ story: '深渊中间站着一个影子。它对 Alice 说“我是 Bob”，又对 Bob 说“我是 Alice”。',
+ brief: '<p>DH 的值没有认证。Eve 截住 A 和 B，自己选 a*、b*：把 <code>g^(b*)</code> 冒充 B 发给 Alice，把 <code>g^(a*)</code> 冒充 A 发给 Bob。结果有两把不同的密钥，Eve 都知道。</p>',
+ gen(v) { if (!v) return { p: 17, g: 3, a: 7, b: 4, ea: 5, eb: 6 }; const p = pick(primes(19, 41)); return { p, g: pickGen(p), a: ri(3, p - 3), b: ri(3, p - 3), ea: ri(3, p - 3), eb: ri(3, p - 3) } },
+ steps: p => {
+  const A = pw(p.g, p.a, p.p), B = pw(p.g, p.b, p.p), Eb = pw(p.g, p.eb, p.p), Ea = pw(p.g, p.ea, p.p), K1 = pw(Eb, p.a, p.p), K2 = pw(Ea, p.b, p.p);
+  Object.assign(p, { A, B, Eb, Ea, K1, K2 });
+  return [
+   { k: 'num', tag: '攻击', q: `Eve 选 b* = ${p.eb}，把 g^(b*) 冒充 Bob 的值发给 Alice。这个值是多少？`, a: Eb, w: `${p.g}${sup(p.eb)} mod ${p.p} = <b>${Eb}</b>`, h: `${p.g}${sup(p.eb)} mod ${p.p}，用快速幂。` },
+   { k: 'num', tag: '攻击', q: `Alice 以为收到的是 Bob 的 B，算 K₁ = ${Eb}${sup(p.a)} mod ${p.p} = ？`, a: K1, w: `K₁ = <b>${K1}</b>。Eve 用截获的 A 和自己的 b* 也能算出：${A}${sup(p.eb)} ≡ ${pw(A, p.eb, p.p)}。`, h: `${Eb}${sup(p.a)} mod ${p.p}。` },
+   { k: 'num', tag: '攻击', q: `Eve 选 a* = ${p.ea}，把 ${Ea} 冒充 A 发给 Bob。Bob 算 K₂ = ${Ea}${sup(p.b)} mod ${p.p} = ？`, a: K2, w: `K₂ = <b>${K2}</b>。Eve 同样知道。`, h: `${Ea}${sup(p.b)} mod ${p.p}。` },
+   { k: 'ch', q: '现在的局面是？', o: ['两段通信都加密了，但 Eve 两把钥匙都有，能看到并修改所有明文', 'Eve 什么都看不到', 'Alice 和 Bob 会发现密钥不一样，立刻报警'], a: 0, w: 'Alice 和 Bob 无法证明对方的公开值是真的。DH 只防被动窃听。' },
+   { k: 'ch', q: '怎样让 Bob 确认 A 真的来自 Alice？', o: ['Alice 对 A 签名（证书），Eve 换值后签名验证不过', '把 p 换大一点', '多做几次 DH'], a: 0, w: '课上学生答“签名”，老师说对。讲义说解决办法在后面的<b>证书</b>一讲。' }
+  ]
+ },
+ vis(p, i) { return duo(['Alice', [['a', p.a], ['收到', i >= 1 ? p.Eb : '?'], ['K₁', i >= 2 ? p.K1 : '?']]], ['Bob', [['b', p.b], ['收到', i >= 3 ? p.Ea : '?'], ['K₂', i >= 3 ? p.K2 : '?']]], [['Eve a*', p.ea], ['Eve b*', p.eb], ['p', p.p], ['g', p.g]]) },
+ after: p => `<p>中间人攻击成立的根本原因：交换的值没有完整性和来源认证。</p>`
+});
+
+lv({
+ id: 'elgamal', realm: 'dh', name: 'ElGamal 信封', tags: ['加密', '解密'], blurb: '把 DH 的共同密钥当成一次性乘数',
+ story: '一只火漆信封：发信人自己完成 DH 的另一半，把一次性的火焰钥匙乘进信里，连同半把钥匙一起寄出。',
+ brief: '<p>密钥：私钥 x，公钥 <code>y = gˣ mod p</code>。<br>加密：选<b>新的</b>随机 r，<code>a = gʳ</code>，<code>K = yʳ</code>，<code>c = m·K mod p</code>，发送 (a, c)。<br>解密：<code>K = aˣ</code>，<code>m = c·K⁻¹ mod p</code>（K⁻¹ 用扩展欧几里得，不是 1/K）。</p>',
+ gen(v) { if (!v) return { p: 17, g: 3, x: 7, m: 5, r: 4 }; const p = pick(primes(23, 61)); return { p, g: pickGen(p), x: ri(3, p - 3), m: ri(2, p - 2), r: ri(3, p - 3) } },
+ steps: p => {
+  const y = pw(p.g, p.x, p.p), a = pw(p.g, p.r, p.p), K = pw(y, p.r, p.p), c = p.m * K % p.p, Ki = inv(K, p.p);
+  Object.assign(p, { y, a, K, c, Ki });
+  return [
+   { k: 'num', tag: '密钥', q: `接收方私钥 x = ${p.x}。公钥 y = ${p.g}${sup(p.x)} mod ${p.p} = ？`, a: y, w: `y = <b>${y}</b>，公钥 (p, g, y) = (${p.p}, ${p.g}, ${y})。`, h: `快速幂中间值：${sqTable(p.g, p.x, p.p).map(r => r[2]).join(' → ')}` },
+   { k: 'num', tag: '加密', q: `发送方加密 m = ${p.m}，随机数 r = ${p.r}。a = ${p.g}${sup(p.r)} mod ${p.p} = ？`, a, w: `a = <b>${a}</b>（相当于 DH 里 Bob 的那一半）`, h: `中间值：${sqTable(p.g, p.r, p.p).map(r => r[2]).join(' → ')}` },
+   { k: 'num', tag: '加密', q: `一次性密钥 K = yʳ = ${y}${sup(p.r)} mod ${p.p} = ？`, a: K, w: `K = <b>${K}</b> = g^(xr)`, h: `中间值：${sqTable(y, p.r, p.p).map(r => r[2]).join(' → ')}` },
+   { k: 'num', tag: '加密', q: `c = m·K mod p = ${p.m}·${K} mod ${p.p} = ？`, a: c, w: `c = <b>${c}</b>。发送 (a, c) = (${a}, ${c})。`, h: `${p.m * K} − ${Math.floor(p.m * K / p.p)}×${p.p}。` },
+   { k: 'num', tag: '解密', q: `接收方算 K = aˣ = ${a}${sup(p.x)} mod ${p.p} = ？`, a: K, w: `K = <b>${K}</b>，和发送方的一样（g^(rx)）。`, h: `中间值：${sqTable(a, p.x, p.p).map(r => r[2]).join(' → ')}` },
+   { k: 'num', tag: '解密', q: `K⁻¹ = ${K}⁻¹ mod ${p.p} = ？`, a: Ki, w: `${K}·${Ki} = ${K * Ki} = ${Math.floor(K * Ki / p.p)}·${p.p} + 1，K⁻¹ = <b>${Ki}</b>`, h: `扩展欧几里得，或试：${K}·x mod ${p.p} = 1 的 x。` },
+   { k: 'num', tag: '解密', q: `m = c·K⁻¹ = ${c}·${Ki} mod ${p.p} = ？`, a: p.m, w: `m = <b>${p.m}</b>`, h: `${c * Ki} − ${Math.floor(c * Ki / p.p)}×${p.p}。` }
+  ]
+ },
+ vis(p, i) { return duo(['发送方', [['m', p.m], ['r', p.r], ['a', i >= 2 ? p.a : '?'], ['K', i >= 3 ? p.K : '?']]], ['接收方', [['x', p.x], ['K', i >= 5 ? p.K : '?'], ['K⁻¹', i >= 6 ? p.Ki : '?'], ['m', i >= 7 ? p.m : '?']]], [['p', p.p], ['g', p.g], ['y', i >= 1 ? p.y : '?'], ['(a, c)', i >= 4 ? `(${p.a}, ${p.c})` : '?']]) },
+ after: p => `<p>课堂补充例子：p = 17, g = 3, x = 7, y = 11；m = 5, r = 4 ⇒ (13, 3)；解密 K = 4，K⁻¹ = 13，m = 3·13 mod 17 = 5。ElGamal 不需要交互，比 RSA 慢，基于 DLP/DDH。</p>`
+});
+
+lv({
+ id: 'reuse', realm: 'dh', name: '重复的火漆', tags: ['攻击'], blurb: '同一个 K 用两次，一块明文泄露另一块',
+ story: '懒惰的信使给两封信盖了同一个火漆。墨羽只读懂了第一封，却顺手拆开了第二封。',
+ brief: '<p>若两块都用同一个 K：<code>c₁ = m₁·K</code>，<code>c₂ = m₂·K</code>。两式相除 K 就消掉：<code>c₁·c₂⁻¹ ≡ m₁·m₂⁻¹</code>，所以 <code>m₂ ≡ c₁⁻¹·c₂·m₁ (mod p)</code>。</p>',
+ gen(v) { if (!v) return { p: 17, K: 4, m1: 5, m2: 9 }; const p = pick(primes(23, 61)); let m1, m2; do { m1 = ri(2, p - 2); m2 = ri(2, p - 2) } while (m1 === m2); return { p, K: ri(2, p - 2), m1, m2 } },
+ steps: p => {
+  const c1 = p.m1 * p.K % p.p, c2 = p.m2 * p.K % p.p, ci = inv(c1, p.p); Object.assign(p, { c1, c2, ci });
+  return [
+   { k: 'num', tag: '攻击', q: `截获 c₁ = ${c1}、c₂ = ${c2}（同一个 K，p = ${p.p}），并且知道第一块明文 m₁ = ${p.m1}（比如固定的报头）。先求 c₁⁻¹ mod ${p.p}。`, a: ci, w: `${c1}·${ci} ≡ 1，c₁⁻¹ = <b>${ci}</b>`, h: `找 x 使 ${c1}·x mod ${p.p} = 1。` },
+   { k: 'num', tag: '攻击', q: `m₂ = c₁⁻¹·c₂·m₁ = ${ci}·${c2}·${p.m1} mod ${p.p} = ？`, a: p.m2, w: `m₂ = <b>${p.m2}</b>，没用到私钥就解出了第二块。`, h: `${ci}·${c2} = ${ci * c2} ≡ ${ci * c2 % p.p}，再 × ${p.m1} = ${(ci * c2 % p.p) * p.m1}，mod ${p.p}。` },
+   { k: 'ch', q: '这个攻击说明了什么？', o: ['ElGamal 每块都必须用新的随机 r（新的 K），和一次一密不能重用密钥同理', 'ElGamal 不安全，不能用', '只要 p 足够大就没问题'], a: 0, w: '现代加密方案绝不允许“知道一块就能解另一块”。' }
+  ]
+ },
+ vis(p, i) { return `<div class="eq">c₁ = m₁·K = <span class="g">${p.c1}</span> &nbsp; c₂ = m₂·K = <span class="g">${p.c2}</span><br>m₁ = <span class="s">${p.m1}</span> &nbsp; K = <span class="r">？</span><br>m₂ = c₁⁻¹ · c₂ · m₁ = ${i >= 1 ? `<span class="s">${p.ci}</span>` : 'c₁⁻¹'} · ${p.c2} · ${p.m1} = ${i >= 2 ? `<span class="g">${p.m2}</span>` : '?'}</div>` },
+ after: p => `<p>K 在比值里消失了。OTP 重用、ElGamal 重用 r、流密码重用 IV，都是同一个错误。</p>`
+});
+
+lv({
+ id: 'dhquiz', realm: 'dh', name: '三道难题之碑', tags: ['概念'], blurb: 'DLP、CDH、DDH 分清楚',
+ story: '石碑上刻着三道题，一道比一道“容易”。',
+ brief: '<p>已知 g、p 和一些值，分清三个问题。</p>',
+ steps: p => [
+  { k: 'ch', q: '已知 gᵃ mod p，求 a。这是？', o: ['DLP 离散对数问题', 'CDH', 'DDH'], a: 0 },
+  { k: 'ch', q: '已知 gᵃ、gᵇ，算出 g^(ab)。这是？', o: ['CDH 计算 DH 问题', 'DLP', 'DDH'], a: 0, w: '这才是 Eve 真正想要的密钥。也许有办法不求 a、b 就直接算出来。' },
+  { k: 'ch', q: '已知 gᵃ、gᵇ 和一个候选值，判断它是不是 g^(ab)。这是？', o: ['DDH 判定 DH 问题', 'CDH', 'DLP'], a: 0 },
+  { k: 'ch', q: '三者的关系是？', o: ['会解 DLP ⇒ 会解 CDH ⇒ 会解 DDH，所以 DDH 不比 CDH 难，CDH 不比 DLP 难', 'DDH 最难', '三者完全等价'], a: 0, w: 'DLP ⇒ CDH：求出 a 再算 (gᵇ)ᵃ。CDH ⇒ DDH：算出 g^(ab) 直接比较。严格说 DH 的安全性依赖 DDH 假设。' },
+  { k: 'ch', q: 'DH 相比“生成会话密钥、用对方 RSA 公钥加密后发送”的优点？', o: ['前向保密：长期私钥日后泄露，也解不出以前的会话密钥', '更快', '能防中间人'], a: 0 },
+  { k: 'ch', q: 'ElGamal 和普通 DH 的区别？', o: ['不需要交互：发送方自己生成第二半 gʳ，和密文一起发出', 'ElGamal 基于大数分解', 'ElGamal 不需要随机数'], a: 0 }
+ ],
+ vis: () => `<div style="display:flex;justify-content:center"><div style="width:120px">${ART.em.dh}</div></div>`
+});
+
+/* ===== Realm 7: elliptic curves ===== */
+CODEX.ecc = `<ul>
+<li>曲线 <code>y² ≡ x³ + ax + b (mod p)</code> 上所有点再加无穷远点 𝒪；要求 <code>4a³ + 27b² ≢ 0</code>。课堂例子：<code>y² ≡ x³ + 2x + 2 (mod 17)</code>，P = (5, 1)。</li>
+<li>P + Q：过两点画线，找第三个交点，关于 x 轴镜像。P + P：用切线。P + (−P) = 𝒪（竖直线）。</li>
+<li><code>s = (y₂ − y₁)·(x₂ − x₁)⁻¹</code>（P ≠ Q）；<code>s = (3x₁² + a)·(2y₁)⁻¹</code>（P = Q）。</li>
+<li><code>x₃ = s² − x₁ − x₂</code>，<code>y₃ = s·(x₁ − x₃) − y₁</code>，全部 mod p；除法 = 乘逆元。</li>
+<li>−P = (x, −y) = (x, p − y)。课堂例子 2P = (6, 3)，3P = (10, 6)，18P = (5, 16) = −P，19P = 𝒪，#E = 19（素数 ⇒ 每个非 𝒪 点都是生成元）。</li>
+<li>ECDLP：已知 P 和 T = ℓP，求 ℓ。T 是公钥，ℓ 是私钥。知道 ℓ 的人用 double-and-add 约 2·log₂ℓ 步；攻击者只能一步步加。</li>
+</ul>`;
+const EC = { a: 2, b: 2, p: 17 };
+const onC = (x, y, c = EC) => md(y * y, c.p) === md(x ** 3 + c.a * x + c.b, c.p);
+const ecAdd = (P, Q, c = EC) => { if (!P) return Q; if (!Q) return P; const { a, p } = c; if (P[0] === Q[0] && md(P[1] + Q[1], p) === 0) return null; const s = P[0] === Q[0] && P[1] === Q[1] ? md((3 * P[0] * P[0] + a) * inv(2 * P[1], p), p) : md((Q[1] - P[1]) * inv(Q[0] - P[0], p), p); const x = md(s * s - P[0] - Q[0], p); return [x, md(s * (P[0] - x) - P[1], p)] };
+const ecMul = (k, P) => { let R = null; for (let i = 0; i < k; i++) R = ecAdd(R, P); return R };
+const EPTS = (() => { const r = []; for (let x = 0; x < 17; x++) for (let y = 0; y < 17; y++) if (onC(x, y)) r.push([x, y]); return r })();
+const PB = [5, 1];
+const MULT = Array.from({ length: 20 }, (_, k) => ecMul(k, PB)); // MULT[k] = kP, MULT[0]=null
+const kOf = Q => MULT.findIndex(M => M && Q && M[0] === Q[0] && M[1] === Q[1]);
+const ps = P => P ? `(${P[0]}, ${P[1]})` : '𝒪';
+
+function starmap(opt = {}) {
+ const S = 320, m = 26, st = (S - 2 * m) / 16; const X = x => m + x * st, Y = y => S - m - y * st;
+ const grid = Array.from({ length: 17 }, (_, j) => `<path d="M${X(j)} ${Y(0)}V${Y(16)}M${X(0)} ${Y(j)}H${X(16)}" stroke="#7fb4ff" stroke-opacity=".08"/>${j % 4 === 0 || j === 16 ? `<text x="${X(j)}" y="${S - 8}" font-size="10" text-anchor="middle" fill="#8a96b8">${j}</text><text x="10" y="${Y(j) + 4}" font-size="10" text-anchor="middle" fill="#8a96b8">${j}</text>` : ''}`).join('');
+ const hl = opt.hl || {}; const trail = opt.trail || [];
+ const tr = trail.length > 1 ? `<path d="${trail.map((P, j) => `${j ? 'L' : 'M'}${X(P[0])} ${Y(P[1])}`).join('')}" fill="none" stroke="#e8b452" stroke-width="1.4" stroke-opacity=".55" stroke-dasharray="3 3"/>` : '';
+ const pts = EPTS.map(P => { const key = P.join(','), h = hl[key]; const k = kOf(P); return `<circle cx="${X(P[0])}" cy="${Y(P[1])}" r="${h ? 8 : 4.5}" fill="${h ? h : '#cfe0ff'}" stroke="#000" stroke-width="1"/>${h || opt.labels ? `<text x="${X(P[0]) + 9}" y="${Y(P[1]) - 7}" font-size="11" fill="${h || '#8a96b8'}">${opt.labels ? k + 'P' : opt.names && opt.names[key] || ''}</text>` : ''}` }).join('');
+ return `<svg viewBox="0 0 ${S} ${S}" width="${S}" role="img" aria-label="y² = x³ + 2x + 2 mod 17 的点阵"><rect width="${S}" height="${S}" rx="14" fill="#0b0d1a"/><path d="M${X(0)} ${(Y(8) + Y(9)) / 2}H${X(16)}" stroke="#e8b452" stroke-opacity=".35" stroke-dasharray="5 4"/>${grid}${tr}${pts}</svg>`;
+}
+
+lv({
+ id: 'oncurve', realm: 'ecc', name: '星在不在轨上', tags: ['运算'], blurb: '代入方程，两边 mod p 比一比',
+ story: '星图上有许多亮点，只有满足 y² ≡ x³ + 2x + 2 的那些，才属于这条星轨。',
+ brief: '<p>点 (x, y) 在曲线 <code>y² ≡ x³ + 2x + 2 (mod 17)</code> 上 ⇔ 左边 y² mod 17 等于右边 x³ + 2x + 2 mod 17。每算出一个新点，都可以这样代回去检验。</p>',
+ gen(v) { const on = v ? pick(EPTS) : [5, 1]; let off; do { off = [ri(0, 16), ri(0, 16)] } while (onC(...off)); return { on, off: v ? off : [2, 4] } },
+ steps: p => {
+  const L = (P) => md(P[1] ** 2, 17), R = P => md(P[0] ** 3 + 2 * P[0] + 2, 17);
+  return [
+   { k: 'num', q: `检验 P = ${ps(p.on)}。左边 y² = ${p.on[1]}² mod 17 = ？`, a: L(p.on), w: `${p.on[1] ** 2} mod 17 = <b>${L(p.on)}</b>`, h: `${p.on[1]}² = ${p.on[1] ** 2}，减去 17 的倍数。` },
+   { k: 'num', q: `右边 x³ + 2x + 2 = ${p.on[0]}³ + 2·${p.on[0]} + 2 mod 17 = ？`, a: R(p.on), w: `${p.on[0] ** 3 + 2 * p.on[0] + 2} mod 17 = <b>${R(p.on)}</b>。两边相等，P 在曲线上 ✓`, h: `${p.on[0]}³ = ${p.on[0] ** 3}，加 ${2 * p.on[0]}，加 2，得 ${p.on[0] ** 3 + 2 * p.on[0] + 2}，再 mod 17。` },
+   { k: 'num', q: `再检验 Q = ${ps(p.off)}。左边 ${p.off[1]}² mod 17 = ？`, a: L(p.off), w: `<b>${L(p.off)}</b>`, h: `${p.off[1] ** 2} mod 17。` },
+   { k: 'num', q: `右边 ${p.off[0]}³ + 2·${p.off[0]} + 2 mod 17 = ？`, a: R(p.off), w: `<b>${R(p.off)}</b> ≠ ${L(p.off)}，Q 不在曲线上。`, h: `${p.off[0] ** 3 + 2 * p.off[0] + 2} mod 17。` },
+   { k: 'ch', q: '有同学提议把 (0, 0) 当作单位元（就像加法里的 0）。行吗？', o: ['不行：(0, 0) 不在曲线上（0 ≠ 2），单位元是人为加入的无穷远点 𝒪', '行，(0, 0) 就是单位元', '行，只要 p 是素数'], a: 0, w: '椭圆曲线 = 满足方程的点<b>再加上</b> 𝒪。𝒪 按定义就在曲线上。' }
+  ]
+ },
+ vis(p, i) { const hl = {}; hl[p.on.join(',')] = '#e8b452'; return starmap({ hl, names: { [p.on.join(',')]: 'P' } }) + `<div class="cap">y² ≡ x³ + 2x + 2 (mod 17) 的 18 个点（+ 𝒪）。${i >= 2 ? `Q = ${ps(p.off)} 处没有星。` : ''}虚线 y = 8.5：P 和 −P 关于它对称</div>` }
+});
+
+/* real-number picture */
+function realCurve(i) {
+ const f = x => x ** 3 - 3 * x + 3, X = x => 170 + x * 58, Y = y => 160 - y * 34;
+ const x0 = -2.1038;
+ // build lower branch properly
+ const xs = []; for (let x = x0; x <= 2.75; x += 0.02) xs.push(x); const low = '';
+ const up = xs.slice().reverse().map((x, j) => `${j ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(Math.sqrt(Math.max(0, f(x)))).toFixed(1)}`).join('') + xs.map(x => `L${X(x).toFixed(1)} ${Y(-Math.sqrt(Math.max(0, f(x)))).toFixed(1)}`).join('');
+ const dot = (x, y, col, lab, dx = 8) => `<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="${col}" stroke="#000" stroke-width="1.4"/><text x="${X(x) + dx}" y="${Y(y) - 8}" font-size="14" fill="${col}" font-family="Georgia,serif" font-style="italic">${lab}</text>`;
+ const P = [-1.5, Math.sqrt(f(-1.5))], Q = [0.5, Math.sqrt(f(0.5))], s = (Q[1] - P[1]) / (Q[0] - P[0]), x3 = s * s - P[0] - Q[0], y3p = P[1] + s * (x3 - P[0]);
+ const line = (x1, y1, sl, xa, xb, col, dash = '') => `<path d="M${X(xa)} ${Y(y1 + sl * (xa - x1))}L${X(xb)} ${Y(y1 + sl * (xb - x1))}" stroke="${col}" stroke-width="1.8" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+ const T = [0.8, Math.sqrt(f(0.8))], st = (3 * T[0] ** 2 - 3) / (2 * T[1]), tx = st * st - 2 * T[0], ty = T[1] + st * (tx - T[0]);
+ let h = `<svg viewBox="0 0 340 320" width="340" role="img" aria-label="实数域上的椭圆曲线与点加法"><rect width="340" height="320" rx="14" fill="#0b0d1a"/><path d="M10 ${Y(0)}H330M${X(0)} 8V312" stroke="#8a96b8" stroke-opacity=".3"/><path d="${up}" fill="none" stroke="#7fb4ff" stroke-width="2.4"/><text x="326" y="22" font-size="12" text-anchor="end" fill="#8a96b8">y² = x³ − 3x + 3（实数，示意）</text>`;
+ if (i <= 1) { h += dot(...P, '#e8b452', 'P') + dot(...Q, '#e8b452', 'Q', 10); if (i >= 1) h += line(P[0], P[1], s, -2.4, 2.4, '#e8b452') + dot(x3, y3p, '#cf3d4a', '第三个交点') + `<path d="M${X(x3)} ${Y(y3p)}V${Y(-y3p)}" stroke="#5fdcc2" stroke-dasharray="4 3"/>` + dot(x3, -y3p, '#5fdcc2', 'P + Q') }
+ else if (i === 2) { h += dot(...T, '#e8b452', 'P') + line(T[0], T[1], st, -2.2, 1.6, '#e8b452') + dot(tx, ty, '#cf3d4a', '交点', -60) + `<path d="M${X(tx)} ${Y(ty)}V${Y(-ty)}" stroke="#5fdcc2" stroke-dasharray="4 3"/>` + dot(tx, -ty, '#5fdcc2', '2P', -30) }
+ else { h += dot(...Q, '#e8b452', 'P') + dot(Q[0], -Q[1], '#5fdcc2', '−P') + `<path d="M${X(Q[0])} 312V8" stroke="#e8b452" stroke-width="1.8"/><text x="${X(Q[0]) + 6}" y="20" font-size="13" fill="#ffd98a">↑ 𝒪 在无穷远处</text>` }
+ return h + '</svg>';
+}
+lv({
+ id: 'geom', realm: 'ecc', name: '弦与切线', tags: ['概念'], blurb: '点加法的几何画法',
+ story: '在连续的夜空里先看清规则：画一条线，找第三颗星，再照一下镜子。',
+ brief: '<p>先在实数曲线上看几何意义（示意图）。点加法是为了做离散对数而<b>人为约定</b>的运算：结果一定还在曲线上，而且能凑出群需要的单位元和逆元。</p>',
+ steps: p => [
+  { k: 'seq', q: '按顺序排出 P + Q（P ≠ Q）的三步。', o: ['过 P、Q 画直线', '找直线与曲线的第三个交点', '关于 x 轴镜像'], a: [0, 1, 2], w: '画线 → 第三个交点 → 镜像。', h: '直线和三次曲线一般有 3 个交点：已知两个，求第三个，再翻到 x 轴另一边。' },
+  { k: 'ch', q: 'P + P（点倍乘）用哪条线？', o: ['P 点处的切线', '过 P 和原点的直线', '竖直线'], a: 0, w: '切线在 P 处与曲线“相切”，P 算二重根。斜率 s = (3x₁² + a)/(2y₁)，来自对 y² = x³ + ax + b 求导：2y·y′ = 3x² + a。' },
+  { k: 'ch', q: 'P + (−P) 是什么？', o: ['𝒪：两点连线是竖直线，第三个交点在无穷远', '(0, 0)', '2P'], a: 0, w: '−P = (x, −y)。P + 𝒪 = P：连 P 和无穷远点的竖直线，交点是 −P，再镜像回到 P。' },
+  { k: 'ch', q: 'x₃ = s² − x₁ − x₂ 是怎么来的？', o: ['把 y = sx + m 代入曲线，得 x³ − s²x² + … = 0；韦达定理：三根之和 = s²', '把两点坐标直接相加', '对 x 求导'], a: 0, w: '镜像不改变 x，所以 x₃ 就是第三个根。y₃ = s(x₁ − x₃) − y₁：先求第三个交点的 y，再变号。' },
+  { k: 'ch', q: '(5, 1) + (5, 1) 等于 (10, 2) 吗？', o: ['不等于！坐标不能直接相加，要用切线公式：结果是 (6, 3)', '等于', '等于 (10, 2) mod 17'], a: 0, w: '这是老师特别提醒的易错点。' }
+ ],
+ vis: (p, i) => realCurve(i)
+});
+
+lv({
+ id: 'double', realm: 'ecc', name: '点倍乘 2P', tags: ['运算'], blurb: '切线斜率、逆元、x₃、y₃',
+ story: '一颗星沿着自己的切线飞出去，撞上星轨上的另一点，再翻到镜像的位置。',
+ brief: '<p>P = Q 时：<code>s = (3x₁² + a)·(2y₁)⁻¹ mod p</code>，<code>x₃ = s² − 2x₁</code>，<code>y₃ = s(x₁ − x₃) − y₁</code>，全部 mod 17，a = 2。</p>',
+ gen(v) { if (!v) return { P: [5, 1] }; return { P: pick(EPTS.filter(P => P[1] !== 0)) } },
+ steps: p => {
+  const [x, y] = p.P, num = md(3 * x * x + 2, 17), di = inv(2 * y, 17), s = md(num * di, 17), x3 = md(s * s - 2 * x, 17), y3 = md(s * (x - x3) - y, 17);
+  Object.assign(p, { num, di, s, x3, y3 });
+  return [
+   { k: 'num', q: `P = ${ps(p.P)}。分子 3x₁² + a = 3·${x}² + 2 mod 17 = ？`, a: num, w: `${3 * x * x + 2} mod 17 = <b>${num}</b>`, h: `3·${x * x} + 2 = ${3 * x * x + 2}，再 mod 17。` },
+   { k: 'num', q: `分母 2y₁ = ${2 * y}。不能直接除，求 (${2 * y})⁻¹ mod 17。`, a: di, w: `${md(2 * y, 17)}·${di} = ${md(2 * y, 17) * di} ≡ 1，(2y₁)⁻¹ = <b>${di}</b>`, h: `找 t 使 ${md(2 * y, 17)}·t mod 17 = 1。${y === 1 ? '课堂：2·9 = 18 ≡ 1。' : ''}` },
+   { k: 'num', q: `s = ${num}·${di} mod 17 = ？`, a: s, w: `${num * di} mod 17 = <b>${s}</b>`, h: `${num}×${di} = ${num * di}，减 17 的倍数。` },
+   { k: 'num', q: `x₃ = s² − x₁ − x₁ = ${s}² − ${x} − ${x} mod 17 = ？`, a: x3, w: `${s * s - 2 * x} mod 17 = <b>${x3}</b>`, h: `${s * s} − ${2 * x} = ${s * s - 2 * x}，mod 17${s * s - 2 * x < 0 ? '（负数加 17）' : ''}。` },
+   { k: 'num', q: `y₃ = s·(x₁ − x₃) − y₁ = ${s}·(${x} − ${x3}) − ${y} mod 17 = ？`, a: y3, w: `${s * (x - x3) - y} mod 17 = <b>${y3}</b>。2P = <b>(${x3}, ${y3})</b>`, h: `${s}·${x - x3} − ${y} = ${s * (x - x3) - y}。负数要加 17 的倍数（加到落在 0…16）。`, bad: v => v === -md(-(s * (x - x3) - y), 17) || v < 0 ? '结果要在 0…16 之间：负数加 17。' : '' },
+   { k: 'ch', q: `检验 (${x3}, ${y3}) 在曲线上吗？${y3}² mod 17 = ${md(y3 * y3, 17)}，${x3}³ + 2·${x3} + 2 mod 17 = ${md(x3 ** 3 + 2 * x3 + 2, 17)}。`, o: ['在，两边相等 ✓', '不在'], two: true, a: 0, w: '每算出一个点都可以代回去检验，这是考试时的自检方法。' }
+  ]
+ },
+ vis(p, i) { const hl = {}; hl[p.P.join(',')] = '#e8b452'; const names = { [p.P.join(',')]: 'P' }; if (i >= 5) { hl[[p.x3, p.y3].join(',')] = '#5fdcc2'; names[[p.x3, p.y3].join(',')] = '2P' } return `<div class="eq">s = (3·${p.P[0]}² + 2) · (2·${p.P[1]})⁻¹ = ${i >= 1 ? p.num : '?'} · ${i >= 2 ? p.di : '?'} = ${i >= 3 ? `<span class="g">${p.s}</span>` : '?'}<br>2P = (${i >= 4 ? p.x3 : 'x₃'}, ${i >= 5 ? p.y3 : 'y₃'})</div>` + starmap({ hl, names }) },
+ after: p => `<p>课堂例子：P = (5, 1)，s = 77·2⁻¹ ≡ 9·9 = 81 ≡ 13，x₃ = 169 − 10 ≡ 6，y₃ = 13·(5 − 6) − 1 = −14 ≡ 3，2P = (6, 3)。</p>`
+});
+
+lv({
+ id: 'add', realm: 'ecc', name: '点加法 P + Q', tags: ['运算'], blurb: '两点连线的斜率',
+ story: '两颗不同的星连成一条线，线穿过星轨的第三处，镜子里就是它们的和。',
+ brief: '<p>P ≠ Q 时：<code>s = (y₂ − y₁)·(x₂ − x₁)⁻¹ mod p</code>，<code>x₃ = s² − x₁ − x₂</code>，<code>y₃ = s(x₁ − x₃) − y₁</code>。</p>',
+ gen(v) { if (!v) return { P: [5, 1], Q: [6, 3] }; for (; ;) { const P = pick(EPTS), Q = pick(EPTS); if (P[0] !== Q[0]) return { P, Q } } },
+ steps: p => {
+  const [x1, y1] = p.P, [x2, y2] = p.Q, dy = md(y2 - y1, 17), dx = md(x2 - x1, 17), di = inv(dx, 17), s = md(dy * di, 17), x3 = md(s * s - x1 - x2, 17), y3 = md(s * (x1 - x3) - y1, 17);
+  Object.assign(p, { dy, dx, di, s, x3, y3 });
+  return [
+   { k: 'num', q: `P = ${ps(p.P)}，Q = ${ps(p.Q)}。y₂ − y₁ mod 17 = ？`, a: dy, w: `${y2 - y1} → <b>${dy}</b>`, h: `${y2} − ${y1} = ${y2 - y1}${y2 - y1 < 0 ? '，加 17' : ''}。` },
+   { k: 'num', q: `x₂ − x₁ = ${x2 - x1}${x2 - x1 < 0 ? ` ≡ ${dx}` : ''}。它的逆元 (${dx})⁻¹ mod 17 = ？`, a: di, w: `${dx}·${di} = ${dx * di} ≡ 1，逆元 = <b>${di}</b>`, h: `找 t 使 ${dx}·t mod 17 = 1。` },
+   { k: 'num', q: `s = ${dy}·${di} mod 17 = ？`, a: s, w: `s = <b>${s}</b>`, h: `${dy * di} mod 17。` },
+   { k: 'num', q: `x₃ = ${s}² − ${x1} − ${x2} mod 17 = ？`, a: x3, w: `${s * s - x1 - x2} → <b>${x3}</b>`, h: `${s * s} − ${x1 + x2} = ${s * s - x1 - x2}，mod 17。` },
+   { k: 'num', q: `y₃ = ${s}·(${x1} − ${x3}) − ${y1} mod 17 = ？`, a: y3, w: `${s * (x1 - x3) - y1} → <b>${y3}</b>。P + Q = <b>(${x3}, ${y3})</b>${kOf([x3, y3]) > 0 && kOf(p.P) > 0 && kOf(p.Q) > 0 ? `（= ${kOf(p.P)}P + ${kOf(p.Q)}P = ${md(kOf(p.P) + kOf(p.Q), 19)}P）` : ''}`, h: `${s}·${x1 - x3} − ${y1} = ${s * (x1 - x3) - y1}，mod 17（负数加 17 的倍数）。` }
+  ]
+ },
+ vis(p, i) { const hl = {}, names = {}; hl[p.P.join(',')] = '#e8b452'; names[p.P.join(',')] = 'P'; hl[p.Q.join(',')] = '#ff9aa3'; names[p.Q.join(',')] = 'Q'; if (i >= 5) { hl[[p.x3, p.y3].join(',')] = '#5fdcc2'; names[[p.x3, p.y3].join(',')] = 'P+Q' } return `<div class="eq">s = (${p.Q[1]} − ${p.P[1]}) · (${p.Q[0]} − ${p.P[0]})⁻¹ = ${i >= 1 ? p.dy : '?'} · ${i >= 2 ? p.di : '?'} = ${i >= 3 ? `<span class="g">${p.s}</span>` : '?'}</div>` + starmap({ hl, names }) },
+ after: p => `<p>课堂延伸：P + 2P = (5, 1) + (6, 3)：s = 2·1⁻¹ = 2，x₃ = 4 − 11 ≡ 10，y₃ = 2·(5 − 10) − 1 = −11 ≡ 6，得 3P = (10, 6)，和老师给的一致。</p>`
+});
+
+lv({
+ id: 'identity', realm: 'ecc', name: '镜像与无穷远', tags: ['概念'], blurb: '−P、𝒪、18P、19P、20P',
+ story: '星轨上的每颗星都有一个镜像。和镜像相加，就坠入无穷远处那颗看不见的星。',
+ brief: '<p><code>−P = (x, −y) = (x, p − y)</code>，<code>P + (−P) = 𝒪</code>，<code>P + 𝒪 = P</code>。下面的星图标出了每个点是 P = (5, 1) 的几倍。</p>',
+ steps: p => [
+  { k: 'num', q: 'P = (5, 1)。−P 的 y 坐标是多少（mod 17）？', a: 16, w: '−1 ≡ <b>16</b>，−P = (5, 16)。', h: '−y 写成 17 − y。' },
+  { k: 'ch', q: '表里 18P = (5, 16)。这是哪个点？', o: ['−P', '2P', '𝒪', '不在曲线上'], a: 0, w: 'x 和 P 一样，16 ≡ −1：18P = −P。' },
+  { k: 'ch', q: '那么 19P = 18P + P = ？', o: ['𝒪', 'P', '(5, 17)', '(10, 2)'], a: 0, w: '−P + P = 𝒪（竖直线）。' },
+  { k: 'ch', q: '20P = ？', o: ['P', '𝒪', '2P', '−P'], a: 0, w: '19P + P = 𝒪 + P = P，然后 21P = 2P，从头循环。' },
+  { k: 'num', q: '这个群一共有多少个元素（包括 𝒪）？', a: 19, w: '18 个点 + 𝒪 = <b>19</b>。', h: '数星图上的点，再加上 𝒪。' },
+  { k: 'ch', q: '19 是素数，这意味着？', o: ['除 𝒪 外每个点都是生成元（拉格朗日：子群阶整除 19）', '这个群不安全', '只有 P 是生成元'], a: 0, w: 'ord(P) | #E，#E 素数 ⇒ ord(P) = 1 或 19，P ≠ 𝒪 ⇒ 19。Hasse 定理：#E 在 p + 1 ± 2√p 之间（9.8 到 26.2）。' },
+  { k: 'ch', q: '定义里 4a³ + 27b² ≢ 0 (mod p) 这个条件是做什么的？', o: ['排除奇异曲线（有尖点或自交），那些曲线性质弱、容易被攻破', '保证 p 是素数', '保证 𝒪 在曲线上'], a: 0 }
+ ],
+ vis: (p, i) => starmap({ labels: true, hl: i >= 1 ? { '5,1': '#e8b452', '5,16': '#5fdcc2' } : { '5,1': '#e8b452' } }) + `<div class="cap">每个点标出它是 P 的几倍。kP 与 (19 − k)P 关于 y = 8.5 对称</div>`
+});
+
+lv({
+ id: 'ecdlp', realm: 'ecc', name: 'ECDLP：数步数', tags: ['攻击'], blurb: '只给你 P 和 T，求 ℓ',
+ story: '有人从 P 出发走了 ℓ 步，停在 T。攻击者只能一步一步跟着走，数到 T 为止。',
+ brief: '<p>ECDLP：给定基点 P 和 <code>T = ℓ·P = P + P + … + P</code>，求 ℓ。<b>T 的坐标是公钥，步数 ℓ 是私钥</b>。下面的星图没有标倍数：点“+P”一步步走。</p>',
+ gen(v) { const l = v ? ri(5, 17) : 9; return { l, T: MULT[l], k: 1, act: {} } },
+ steps: p => {
+  p.act.go = () => { if (p.k < 19) p.k++ }; p.act.reset = () => { p.k = 1 };
+  return [
+   { k: 'num', tag: '暴力', q: `公钥 T = ${ps(p.T)}。从 P = (5, 1) 开始点“+P”，走到 T 为止。ℓ = ？`, a: p.l, w: `${p.l}P = ${ps(p.T)}，ℓ = <b>${p.l}</b>。攻击者只能这样一步步加，每步检查是不是 T。`, h: '一直点“+P”，直到金色的星和红色的 T 重合，看计数器。' },
+   { k: 'ch', q: '在 ECC 里，什么是公钥、什么是私钥？', o: ['公钥：点 T 的坐标；私钥：步数 ℓ', '公钥：ℓ；私钥：T', '公钥：群的阶 19；私钥：P'], a: 0, w: '课上学生先答“群的元素个数”“P”，老师说都不对：秘密是<b>步数</b>。讲义写作 Q = kP。' },
+   { k: 'ch', q: '为什么知道 ℓ 的人算 ℓP 很快，攻击者却很慢？', o: ['知道 ℓ 可以 double-and-add 大步跳（约 2·log₂ℓ 次点运算）；攻击者只能一步步加（约 ℓ 次）', '因为攻击者不知道曲线方程', '因为 ℓP 要用 RSA 才能算'], a: 0, w: '有了 1 000 000·P，倍乘一次就是 2 000 000·P，攻击者却要把中间一百万个点都算一遍。' },
+   { k: 'ch', q: '为什么同样 128 位安全，ECC 只要 256 位密钥，RSA/DH 要约 3000 位？', o: ['ECDLP 没有像因数分解 / ℤ*ₚ 离散对数那样的亚指数攻击，同样难度需要的数小得多', '因为椭圆曲线是二维的', '因为 ECC 不用取模'], a: 0, w: '数越小算得越快、带宽越省。' }
+  ]
+ },
+ vis(p, i) { const cur = MULT[p.k], hl = {}, names = {}; hl[p.T.join(',')] = '#cf3d4a'; names[p.T.join(',')] = 'T'; if (cur) { hl[cur.join(',')] = '#e8b452'; names[cur.join(',')] = cur[0] === p.T[0] && cur[1] === p.T[1] ? 'T = ' + p.k + 'P' : p.k + 'P' } const trail = MULT.slice(1, p.k + 1).filter(Boolean); return starmap({ hl, names, trail }) + `<div class="ctl"><button class="btn" data-act="reset">回到 P</button><button class="btn go" data-act="go">+P</button><span class="pill">当前 ${p.k}P = ${ps(cur)}</span></div>` },
+ after: p => `<p>ECDH：双方公开曲线和 P，交换 aP、bP，都算出 abP，取 x 坐标作共享密钥（讲义后面的内容）。</p>`
+});
+
+lv({
+ id: 'dadd', realm: 'ecc', name: 'Double-and-add 大步跳', tags: ['运算'], blurb: '和 square-and-multiply 一模一样',
+ story: '持钥人不需要一步步走。他把 ℓ 写成二进制，每一位要么倍乘，要么倍乘再加一步。',
+ brief: '<p>计算 ℓP：ℓ 写成二进制，从最高位的 1 开始（当前 = P）。下一位是 1 → <b>倍乘再加 P</b>（D + A）；是 0 → 只<b>倍乘</b>（D）。和快速幂的“平方 ↔ 倍乘，乘 x ↔ 加 P”完全对应。</p>',
+ gen(v) { return { l: v ? ri(9, 18) : 13 } },
+ steps: p => {
+  const b = p.l.toString(2); let k = 1; const s = [{ k: 'bin', n: b.length, q: `ℓ = ${p.l}。写成二进制。`, a: b, w: `${p.l} = <b>${b}</b>₂`, h: '2 的幂相加。' }];
+  for (let j = 1; j < b.length; j++) { const bit = b[j], nk = k * 2 + (+bit); s.push({ k: 'ch', two: true, q: `当前是 ${k}P，下一位是 <b>${bit}</b>。做什么？`, o: ['倍乘 D', '倍乘再加 D + A'], a: bit === '1' ? 1 : 0, w: bit === '1' ? `D + A：${k}P → ${2 * k}P → ${nk}P` : `D：${k}P → ${nk}P` }); k = nk }
+  const ones = b.split('').filter(c => c === '1').length;
+  s.push({ k: 'num', q: `一共几次点运算（倍乘 + 加法）？一步步加要 ${p.l - 1} 次。`, a: b.length - 1 + ones - 1, w: `${b.length - 1} 次倍乘 + ${ones - 1} 次加法 = <b>${b.length - 1 + ones - 1}</b>`, h: '倍乘次数 = 位数 − 1，加法次数 = 1 的个数 − 1。' });
+  const right = ps(MULT[p.l]), o = shuf([...new Set([right, ps(MULT[md(p.l + 1, 19)]), ps(MULT[md(p.l + 3, 19)]), ps(MULT[md(19 - p.l, 19)])])]).slice(0, 3);
+  if (!o.includes(right)) o[0] = right;
+  s.push({ k: 'ch', q: `${p.l}P 是哪个点？（星图上已标出每个点是 P 的几倍）`, o, a: o.indexOf(right), w: `${p.l}P = <b>${right}</b>` });
+  return s;
+ },
+ vis(p, i) {
+  const b = p.l.toString(2); let k = 1; const ks = [1]; for (let j = 1; j < b.length; j++) { k = k * 2 + (+b[j]); ks.push(k) }
+  const done = Math.max(0, i - 1);
+  const hl = {}, names = {}; ks.slice(0, done + 1).forEach((kk, j) => { const P = MULT[md(kk, 19)]; if (P) { hl[P.join(',')] = j === done ? '#e8b452' : '#5fdcc2'; names[P.join(',')] = kk + 'P' } });
+  return `<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">${ks.map((kk, j) => `<span class="pill" style="${j <= done && i >= 1 ? '' : 'opacity:.3'}">${i >= 1 ? kk + 'P' : '?'}</span>${j < ks.length - 1 ? '<span style="color:var(--gold)">→</span>' : ''}`).join('')}</div>` + starmap({ hl, names, labels: i >= b.length + 1 });
+ },
+ after: p => `<p>ℓ = 13 = 1101₂：P → 3P → 6P → 13P，只要 5 次点运算。真实 ℓ 有 256 位：约 256 次倍乘 + 128 次加法，而攻击者要约 2²⁵⁶ 步（用更聪明的算法也要约 2¹²⁸）。</p>`
+});
+
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
