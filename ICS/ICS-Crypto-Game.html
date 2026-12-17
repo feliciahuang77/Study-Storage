@@ -311,6 +311,44 @@ svg.off{opacity:.25;filter:grayscale(1)}
 .clue.on{background:#2c2418;border:1.5px solid var(--gold)}
 .clue b{color:var(--gold2)}.clue p{margin:4px 0 0;font-size:.9rem;color:var(--dim)}
 .clue.on p{color:var(--ink)}
+/* glossary terms */
+.term{color:var(--gold2);background:linear-gradient(transparent 62%,rgba(232,180,82,.28) 62%);border-radius:3px;cursor:pointer;text-shadow:0 0 8px rgba(255,200,110,.55);animation:tglow 2.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent;padding:0 1px}
+.term[data-x]::after{content:attr(data-x);font-size:.72em;margin-left:.25em;color:var(--dim);font-style:italic;text-shadow:none;font-weight:400;letter-spacing:0}
+.term.got{animation:none;text-shadow:none;background:linear-gradient(transparent 70%,rgba(232,180,82,.16) 70%);color:inherit;border-bottom:1px dotted var(--gold)}
+.term:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@keyframes tglow{50%{text-shadow:0 0 14px rgba(255,210,120,.95),0 0 3px rgba(255,230,170,.8)}}
+.tdemo{color:var(--gold2);text-shadow:0 0 10px rgba(255,200,110,.8);background:linear-gradient(transparent 62%,rgba(232,180,82,.28) 62%)}
+.tpop{position:fixed;z-index:120;background:linear-gradient(#3a2a20,#2a1d17);border:1.5px solid var(--c,var(--gold));border-radius:16px;padding:12px 14px 12px;box-shadow:0 12px 34px rgba(0,0,0,.65),0 0 0 4px rgba(0,0,0,.25);color:var(--ink);animation:tpin .22s ease-out}
+.tpop.fresh{box-shadow:0 12px 34px rgba(0,0,0,.65),0 0 26px rgba(255,200,110,.45)}
+.tpop small{color:var(--mute);font-size:.75rem;display:block;padding-right:30px}
+.tpop .tw{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:6px}
+.tpop .tw b{font-size:1.15rem;color:var(--gold2);line-height:1.25}
+.tpop .tw.en b{font-size:1.02rem;color:var(--soul);font-style:italic;font-weight:600}
+.tpop p{margin:8px 0 10px;font-size:.88rem;line-height:1.55;color:var(--dim)}
+.tpop .tx{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:var(--dim);font-size:1rem;cursor:pointer}
+.say{flex:none;min-width:44px;min-height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--pan2);color:var(--ink);font-size:.82rem;cursor:pointer;padding:2px 8px}
+.say:active{transform:scale(.94)}
+.tpop .tgo{width:100%;min-height:40px;font-size:.88rem}
+@keyframes tpin{from{opacity:0;transform:translateY(6px) scale(.97)}}
+.tabs{display:flex;gap:6px;margin:2px 0 10px}
+.tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--pan);color:var(--dim);font:inherit;font-size:.92rem;cursor:pointer}
+.tabs button.on{border-color:var(--gold);color:var(--gold2);background:#2c2418}
+.clue{position:relative}.clue.on{padding-right:58px}.clue .say{position:absolute;top:8px;right:8px}
+.gctl{margin:4px 0 8px}
+.sect small{font-size:.75rem;color:var(--mute);font-weight:400}
+.gl{display:grid;gap:8px}
+.ge{position:relative;border-radius:14px;padding:8px 58px 8px 12px;background:var(--pan);border:1.5px dashed var(--line)}
+.ge.on{background:#2c2418;border:1.5px solid color-mix(in srgb,var(--c) 70%,var(--line))}
+.ge .gw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.ge .gz{color:var(--gold2);font-size:1.02rem}.ge .gn{color:var(--soul);font-style:italic}
+.ge p{margin:4px 0 0;font-size:.86rem;color:var(--dim);line-height:1.5}
+.ge .say{position:absolute;top:8px;right:8px}
+.ge.miss{padding-right:12px}.gq{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.gq span{font-size:.78rem;color:var(--mute);border:1px dashed var(--line2);border-radius:8px;padding:2px 7px;letter-spacing:.5px}
+.gloss.cover .ge.on{cursor:pointer}
+html:not([lang=en]) .gloss.cover .ge.on:not(.show) .gn,html[lang=en] .gloss.cover .ge.on:not(.show) .gz{color:transparent;background:repeating-linear-gradient(45deg,var(--line) 0 6px,var(--pan2) 6px 12px);border-radius:6px;min-width:7em;display:inline-block}
+html:not([lang=en]) .gloss.cover .ge.on:not(.show) p,html[lang=en] .gloss.cover .ge.on:not(.show) p{opacity:.25}
+.ctl .btn small{font-size:.72rem;color:var(--dim);margin-left:4px}
+@media (prefers-reduced-motion:reduce){.term{animation:none}.tpop{animation:none}}
 .achs{display:grid;gap:8px}
 .ach{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:14px;background:var(--pan);border:1.5px solid var(--line);opacity:.6}
 .ach.on{opacity:1;border-color:var(--gold)}
@@ -968,7 +1006,7 @@ function submit(raw) {
 function route() {
  const h = location.hash.slice(1);
  closeModal();
- if (h === 'relics') relicsPage(); else if (h === 'clues') cluesPage(); else if (h === 'ach') achPage();
+ if (h === 'relics') relicsPage(); else if (h === 'clues') cluesPage(); else if (h === 'terms') termsPage(); else if (h === 'ach') achPage();
  else if (h.startsWith('r-')) realm(h.slice(2));
  else if (h.startsWith('l-')) play(h.slice(2));
  else home();
@@ -1113,6 +1151,8 @@ const ACH = [
  { id: 'diary', ic: 'scroll', n: ['影子的日记', 'The Shadow’s Diary'], d: ['打开每间房的密码箱，读完蚀影的日记', 'Open every chamber’s chest and read the Blot’s diary'] },
  { id: 'trial3', ic: 'mask', n: ['与影对视', 'Staring Down the Dark'], d: ['闯过 3 次蚀影的门前考验', 'Pass the Blot’s door trial 3 times'] },
  { id: 'banish5', ic: 'candle', n: ['驱影人', 'Shadow Chaser'], d: ['把偷看的蚀影赶走 5 次', 'Chase off the peeking Blot 5 times'] },
+ { id: 'terms20', ic: 'feather', n: ['双语学徒', 'Bilingual Apprentice'], d: ['收集 20 个专有名词', 'Collect 20 technical terms'] },
+ { id: 'termsall', ic: 'tablet', n: ['冥府辞典', 'Lexicon of the Crypta'], d: ['收集全部专有名词', 'Collect every technical term'] },
  { id: 'relics', ic: 'chalice', n: ['收藏家', 'Collector'], d: ['集齐全部遗物', 'Collect every relic'] },
  { id: 'master', ic: 'crown', n: ['冥府之主', 'Master of the Crypta'], d: ['每一关都拿满 3 簇魂火', '3 flames on every level'] }
 ].concat(REALMS.map(r => r.id).map(r => ({ id: 'room_' + r, ic: 'door', room: r, n: null, d: null })));
@@ -1137,7 +1177,7 @@ function achCheck() {
   first: () => relicsN() >= 1, perfect: () => LV.some(l => S.stars[l.id] === 3), streak3: () => (st.streak || 0) >= 3,
   nohint10: () => Object.keys(st.nohint || {}).length >= 10, random5: () => (st.random || 0) >= 5, lens3: () => Object.keys(S.lens || {}).length >= 3,
   decrypt10: () => has('解密').filter(l => S.stars[l.id]).length >= 10, attacker: () => has('攻击').every(l => S.stars[l.id]),
-  keys3: () => keysN() >= 3, keys7: () => keysN() >= REALMS.length, letters10: () => Object.keys(S.letters || {}).length >= 10, letters: () => LV.every(l => (S.letters || {})[l.id]), relics: () => relicsN() >= LV.length, diary: () => REALMS.every(r => (S.chest || {})[r.id]), trial3: () => Object.keys(S.trial || {}).length >= 3, banish5: () => (st.banish || 0) >= 5, master: () => LV.every(l => S.stars[l.id] === 3)
+  keys3: () => keysN() >= 3, keys7: () => keysN() >= REALMS.length, letters10: () => Object.keys(S.letters || {}).length >= 10, letters: () => LV.every(l => (S.letters || {})[l.id]), relics: () => relicsN() >= LV.length, diary: () => REALMS.every(r => (S.chest || {})[r.id]), trial3: () => Object.keys(S.trial || {}).length >= 3, banish5: () => (st.banish || 0) >= 5, terms20: () => termsN() >= 20, termsall: () => termsN() >= TERMS.length, master: () => LV.every(l => S.stars[l.id] === 3)
  };
  ACH.forEach(a => { if (got[a.id]) return; const ok = a.room ? lvIn(a.room).every(l => S.stars[l.id]) : test[a.id](); if (ok) { got[a.id] = Date.now(); fresh.push(a) } });
  if (fresh.length) persist();
@@ -1387,9 +1427,9 @@ function home() {
  const achN = Object.keys(SAVE.ach || {}).length;
  view.innerHTML = `<section class="hero">${ART.scene()}<h1>${tt('密码冥府', 'The Crypta')}</h1><div class="en">${tt('Crypta · a descent through ciphers', 'a descent through ciphers · 密码冥府')}</div></section>
  <details class="brief prolog" ${relicsN() ? '' : 'open'}><summary>${tt('序章：坠入档案馆', 'Prologue: the fall')}</summary><div class="who">${ART.crow(54)}<div class="story">${pickL(PROLOGUE)}</div></div>
- <p class="rule">${tt('每间密室有四面墙，左右滑动或点箭头转身。<b>架子</b>上的物件是谜题，解开得到遗物；在场景里找<b>火柴</b>点亮蜡烛，烛光会照出藏起来的<b>铜钥匙</b>；钥匙开抽屉、<b>放大镜</b>照铭文、翻开<b>画框</b>，能找到 3 条<b>线索</b>；箱子上的<b>密码锁</b>藏着一页日记。过一半谜题、找齐 3 条线索就拿到房间<b>钥匙</b>，但开门前还得闯过<b>蚀影</b>的限时考验。', 'Each chamber has four walls: swipe or tap the arrows to turn. Objects on the <b>shelves</b> are puzzles that win relics. Find <b>matches</b> to light the candle, and its light shows where the <b>brass key</b> hides; the key opens the drawer, the <b>lens</b> reads the inscription, the <b>painting</b> tilts, giving 3 <b>clues</b>; the chest’s <b>combination lock</b> guards a diary page. Solve half the puzzles and find the 3 clues to earn the room’s <b>key</b>, then get past the <b>Blot</b>’s timed trial at the door.')}</p></details>
+ <p class="rule">${tt('每间密室有四面墙，左右滑动或点箭头转身。<b>架子</b>上的物件是谜题，解开得到遗物；在场景里找<b>火柴</b>点亮蜡烛，烛光会照出藏起来的<b>铜钥匙</b>；钥匙开抽屉、<b>放大镜</b>照铭文、翻开<b>画框</b>，能找到 3 条<b>线索</b>；箱子上的<b>密码锁</b>藏着一页日记。过一半谜题、找齐 3 条线索就拿到房间<b>钥匙</b>，但开门前还得闯过<b>蚀影</b>的限时考验。文字里<span class="tdemo">发金光</span>的是专有名词：点一下听英文读音，并收进线索簿的“术语”页。', 'Each chamber has four walls: swipe or tap the arrows to turn. Objects on the <b>shelves</b> are puzzles that win relics. Find <b>matches</b> to light the candle, and its light shows where the <b>brass key</b> hides; the key opens the drawer, the <b>lens</b> reads the inscription, the <b>painting</b> tilts, giving 3 <b>clues</b>; the chest’s <b>combination lock</b> guards a diary page. Solve half the puzzles and find the 3 clues to earn the room’s <b>key</b>, then get past the <b>Blot</b>’s timed trial at the door. Words that <span class="tdemo">glow gold</span> are technical terms: tap one to hear it read aloud and keep it in the clue book’s Terms page.')}</p></details>
  <div class="stats"><div><b>${keysN()}/${REALMS.length}</b><span>${tt('房间钥匙', 'keys')}</span></div><div><b>${done}/${LV.length}</b><span>${tt('遗物', 'relics')}</span></div><div><b>${cluesN()}/${REALMS.length * 3}</b><span>${tt('线索', 'clues')}</span></div><div><b>${got}/${tot}</b><span>${tt('魂火', 'flames')}</span></div></div>
- <div class="ctl"><button class="btn" data-go="#relics">${ART.relic('chalice', 22)}${tt('遗物柜', 'Relics')}</button><button class="btn" data-go="#clues">${ART.relic('scroll', 22)}${tt('线索簿', 'Clue book')}</button><button class="btn" data-go="#ach">${ART.relic('crest', 22)}${tt('成就', 'Achievements')} ${achN}/${ACH.length}</button></div>
+ <div class="ctl"><button class="btn" data-go="#relics">${ART.relic('chalice', 22)}${tt('遗物柜', 'Relics')}</button><button class="btn" data-go="#clues">${ART.relic('scroll', 22)}${tt('线索簿', 'Clue book')} <small>${tt('术语', 'terms')} ${termsN()}/${TERMS.length}</small></button><button class="btn" data-go="#ach">${ART.relic('crest', 22)}${tt('成就', 'Achievements')} ${achN}/${ACH.length}</button></div>
  <h2 class="sect">${tt('冥府地图', 'Map of the Crypta')}</h2>
  <div class="path" id="mpath"><div class="wtok" id="wtok">${walkerSVG()}</div>${REALMS.map((r, j) => { const ls = lvIn(r.id), n = ls.filter(l => SAVE.stars[l.id]).length, open = roomOpen(r.id), key = keyOf(r.id), esc = lvIn(r.id).every(l => SAVE.stars[l.id]); return `<button class="room ${open ? '' : 'locked'} ${key ? 'haskey' : ''}" style="--c:${r.c}" data-room="${r.id}"><div class="dr">${ART.relic('door', 58)}${open ? '' : `<span class="pl">${ART.padlock()}</span>`}</div><div class="tx"><div class="no">${tt('第 ' + (j + 1) + ' 间', 'Chamber ' + (j + 1))}</div><h3>${rName(r)}</h3><div class="s">${rSub(r)}</div><div class="badges"><span>${ART.relic('star', 16)} ${n}/${ls.length}</span><span>${ART.relic('scroll', 16)} ${cluesOf(r.id).length}/3</span><span class="${key ? 'k on' : 'k'}">${ART.relic('key', 16)} ${key ? tt('钥匙到手', 'key won') : tt('未得钥匙', 'no key yet')}</span>${esc ? `<span class="k on">${tt('全通', 'cleared')}</span>` : ''}</div></div></button>${j < REALMS.length - 1 ? '<div class="step" aria-hidden="true"></div>' : ''}` }).join('')}</div>
  <div class="ctl" style="margin-top:18px"><button class="btn" id="rnd">${tt('随机挑一关', 'Random level')}</button>${bgmBtn()}<button class="btn" id="snd" aria-pressed="${sndOn()}">${sndOn() ? tt('🔔 音效：开', '🔔 Sound: on') : tt('🔕 音效：关', '🔕 Sound: off')}</button>${langBtn()}</div>
@@ -1424,6 +1464,7 @@ function crowLine(rid) {
  if (!f.includes(2)) tips.push(tt('铭文墙上的字太淡了。拿着放大镜去照！', 'The writing on the inscription wall is too faint. Hold the lens up to it!'));
  if (!(SAVE.chest || {})[rid]) tips.push(tt('铭文墙下的箱子有三位密码锁，箱盖上刻着谜语。', 'The chest under the inscription has a 3-digit lock and a riddle on its lid.'));
  if (need) tips.push(tt(`再解开 ${need} 个谜题，门就会认你。架子上的东西都能点。`, `Solve ${need} more puzzle${need > 1 ? 's' : ''} and the door will know you. Everything on the shelves can be tapped.`));
+ if (termsIn(rid).some(t => !termsGot()[t.id])) tips.push(tt('谜题和信里有些词在发金光，那是专有名词。点一下能听英文读音，还会收进线索簿。', 'Some words in the puzzles and letters glow gold: technical terms. Tap one to hear it and keep it in the clue book.'));
  if (keyOf(rid)) tips.push(tt('钥匙在你手里了，点门！', 'You have the key. Tap the door!'));
  const facts = solved.filter(l => META[l.id].real).map(l => pickL(META[l.id].real)).concat(f.map(k => pickL(CLUES[rid][k][1])));
  const all = tips.concat(facts.length ? [tt('嘎——听好了：', 'Caw! Listen:') + ' ' + pick(facts)] : []);
@@ -1508,7 +1549,9 @@ function knowCard(l, p, withPlay) {
 }
 function cluesPage() {
  dock.classList.remove('on'); setTop('#home', tt('线索簿', 'Clue book'), `${cluesN()}/${REALMS.length * 3}`);
- view.innerHTML = `<p class="cap">${tt('每间房 3 条：画框背后、抽屉里、铭文上（要用放大镜）。', 'Three per chamber: behind the painting, in the drawer, and on the inscription (lens needed).')}</p>${REALMS.map(r => `<h2 class="sect" style="color:${r.c}">${rName(r)}</h2><div class="clues">${CLUES[r.id].map(([t, x], k) => cluesOf(r.id).includes(k) ? `<div class="clue on"><b>${pickL(t)}</b><p>${pickL(x)}</p></div>` : `<div class="clue"><b>${tt('？？？', '???')}</b><p>${[tt('画框背后', 'behind the painting'), tt('上锁的抽屉里（要铜钥匙）', 'in the locked drawer (brass key)'), tt('铭文上，用放大镜', 'on the inscription, with the lens')][k]}</p></div>`).join('')}</div>`).join('')}`;
+ view.innerHTML = `${bookTabs('clues')}<p class="cap">${tt('每间房 3 条：画框背后、抽屉里、铭文上（要用放大镜）。', 'Three per chamber: behind the painting, in the drawer, and on the inscription (lens needed).')}</p>${REALMS.map(r => `<h2 class="sect" style="color:${r.c}">${rName(r)}</h2><div class="clues">${CLUES[r.id].map(([t, x], k) => cluesOf(r.id).includes(k) ? `<div class="clue on"><button class="say" data-cs="${r.id}:${k}" aria-label="${tt('朗读', 'Read aloud')}">🔊</button><b>${pickL(t)}</b><p>${pickL(x)}</p></div>` : `<div class="clue"><b>${tt('？？？', '???')}</b><p>${[tt('画框背后', 'behind the painting'), tt('上锁的抽屉里（要铜钥匙）', 'in the locked drawer (brass key)'), tt('铭文上，用放大镜', 'on the inscription, with the lens')][k]}</p></div>`).join('')}</div>`).join('')}`;
+ bindTabs();
+ view.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { const [rid, k] = b.dataset.cs.split(':'), [t, x] = CLUES[rid][+k]; speak([[(pickL(t) + '。' + pickL(x)).replace(/<[^>]+>/g, ''), isEN() ? 'en-US' : 'zh-CN']]) });
 }
 function achPage() {
  dock.classList.remove('on'); const got = SAVE.ach || {}; setTop('#home', tt('成就', 'Achievements'), `${Object.keys(got).length}/${ACH.length}`);
@@ -1998,6 +2041,271 @@ function bgmRoute(h) { bgmMood(h.startsWith('r-') ? h.slice(2) : h.startsWith('l
 /* browsers only allow sound after a tap: start the music on the first one */
 ['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, function st() { if (!BGM.started && bgmOn()) { BGM.started = true; const m = BGM.mood || 'map'; BGM.mood = null; bgmMood(m) } }, { once: false, passive: true }));
 document.addEventListener('visibilitychange', () => { const c = SND.ctx; if (!c) return; if (document.hidden) c.suspend && c.suspend(); else if (bgmOn() || sndOn()) c.resume && c.resume() });
+
+/* ---- glossary: technical terms carry their English, glow in the text, read aloud when tapped, and collect into the clue book ---- */
+/* [id, room, zh, en, def zh, def en, zh aliases, en aliases, {xe: English shown in zh text, xz: Chinese shown in English text, say: what to read aloud}] */
+const TERMS = [
+ ['conf', 'classic', '机密性', 'Confidentiality', '只有被授权的人能读到信息。加密主要保护的就是它。', 'Only authorised parties can read the information. This is what encryption mainly protects.'],
+ ['integ', 'classic', '完整性', 'Integrity', '信息没有被篡改。哈希和 MAC 用来检查它。', 'The data has not been altered. Hashes and MACs check it.'],
+ ['avail', 'classic', '可用性', 'Availability', '需要的时候系统和数据都能用。拒绝服务（DoS）攻击破坏的就是它。', 'Systems and data work when they are needed. Denial-of-service attacks go after this.'],
+ ['authn', 'classic', '真实性', 'Authenticity', '确认消息真的来自声称的发送者（认证）。', 'Confirms a message really comes from who it claims (authentication).', ['真实性', '认证'], ['authenticity', 'authentication']],
+ ['nonrep', 'classic', '不可否认性', 'Non-repudiation', '发送者事后不能否认发过这条消息。要靠数字签名，MAC 做不到，因为双方共用一把钥匙。', 'The sender cannot later deny sending it. Digital signatures give this; a MAC cannot, because both sides share the key.', ['不可否认性', '不可否认'], ['non-repudiation']],
+ ['did', 'classic', '纵深防御', 'Defence in depth', '多层防护叠在一起，一层失守还有下一层。', 'Several layers of protection, so one failure does not open everything.', null, ['defence in depth', 'defense in depth']],
+ ['plain', 'classic', '明文', 'Plaintext', '加密之前、人能读懂的原始消息。', 'The readable message before encryption.', null, ['plaintext', 'plaintexts']],
+ ['cipher', 'classic', '密文', 'Ciphertext', '加密之后的消息，没有密钥就看不懂。', 'The encrypted message; unreadable without the key.', null, ['ciphertext', 'ciphertexts']],
+ ['key', 'classic', '密钥', 'Key', '控制加密和解密的秘密参数。算法可以公开，密钥必须保密。', 'The secret parameter that drives encryption and decryption. The algorithm may be public; the key must not be.', null, ['secret key', 'key']],
+ ['symm', 'aes', '对称加密', 'Symmetric encryption', '加密和解密用同一把密钥，比如 DES、AES。', 'Encryption and decryption use the same key, as in DES and AES.', ['对称加密', '对称密码', '对称密钥', '对称'], ['symmetric encryption', 'symmetric']],
+ ['xor', 'des', '异或', 'Exclusive or (XOR)', '相同得 0，不同得 1。A ⊕ K ⊕ K = A，所以加密和解密用同一个运算。', 'Equal bits give 0, different bits give 1. A ⊕ K ⊕ K = A, so the same operation encrypts and decrypts.', ['异或'], ['exclusive or', 'XOR'], { xe: 'XOR' }],
+ ['caesar', 'classic', '凯撒密码', 'Caesar cipher', '每个字母向后移固定的 k 位（模 26），只有 25 个有用的密钥。', 'Every letter shifts by the same k (mod 26); only 25 useful keys.', ['凯撒密码', '凯撒'], ['Caesar cipher', 'Caesar']],
+ ['subst', 'classic', '单表替换', 'Monoalphabetic substitution', '整篇用同一张字母对照表。密钥空间 26! 很大，但频率分析一下就破。', 'One fixed letter table for the whole text. The key space 26! is huge, yet frequency analysis breaks it.', ['单表替换', '替换密码'], ['monoalphabetic substitution', 'substitution cipher']],
+ ['affine', 'classic', '仿射密码', 'Affine cipher', 'E(x) = (a·x + b) mod 26。a 必须和 26 互素，否则没法解密。', 'E(x) = (a·x + b) mod 26. a must be coprime to 26 or it cannot be decrypted.', ['仿射密码', '仿射'], ['affine cipher', 'affine']],
+ ['vig', 'classic', '维吉尼亚密码', 'Vigenère cipher', '用一个关键词循环给出多个移位，是多表替换。先用 Kasiski 或重合指数求出密钥长度，再逐列做频率分析。', 'A keyword gives a repeating series of shifts (polyalphabetic). Find the key length (Kasiski, index of coincidence), then attack each column.', ['维吉尼亚密码', '维吉尼亚'], ['Vigenère cipher', 'Vigenère', 'Vigenere']],
+ ['transp', 'classic', '列置换', 'Columnar transposition', '字母本身不变，只换位置：按行写进表格，再按密钥顺序一列列读出。', 'Letters stay the same and only move: write in rows, read out column by column in key order.', ['列置换', '换位密码'], ['columnar transposition', 'transposition']],
+ ['perm', 'classic', '置换', 'Permutation', '只改变位置、不改变内容的重排。DES 和 SPN 用它来扩散。', 'A reordering that moves bits without changing them. DES and SPNs use it for diffusion.', null, ['permutation', 'permutations']],
+ ['freq', 'classic', '频率分析', 'Frequency analysis', '统计密文里各字母出现的次数，对照英语里 E、T、A 最常见，来破解替换密码。', 'Count letters in the ciphertext and match them to English, where E, T, A are commonest, to break substitution ciphers.', null, ['frequency analysis']],
+ ['brute', 'classic', '暴力破解', 'Brute force', '把所有可能的密钥挨个试一遍。所以密钥空间必须大到试不完。', 'Try every possible key. So the key space must be too big to try.', ['暴力破解', '暴力搜索', '穷举', '暴力'], ['brute force', 'brute-force', 'exhaustive search']],
+ ['keysp', 'classic', '密钥空间', 'Key space', '所有可能密钥的集合，它的大小决定暴力破解要试多少次。', 'The set of all possible keys; its size is how many tries brute force needs.', null, ['key space', 'keyspace']],
+ ['otp', 'classic', '一次一密', 'One-time pad', '密钥真随机、和明文一样长、只用一次：C = M ⊕ K。能做到完美保密。', 'A truly random key as long as the message, used once: C = M ⊕ K. It achieves perfect secrecy.', null, ['one-time pad', 'OTP']],
+ ['perfect', 'classic', '完美保密', 'Perfect secrecy', '看到密文以后，猜明文的概率一点都没变（Shannon）。代价是密钥至少要和明文一样多。', 'Seeing the ciphertext does not change the odds of any plaintext (Shannon). The price: at least as much key as message.', null, ['perfect secrecy']],
+ ['confus', 'classic', '混淆', 'Confusion', '让密钥和密文之间的关系尽量复杂，靠 S 盒这类非线性部件（Shannon 提出）。', 'Make the link between key and ciphertext as tangled as possible, using non-linear parts such as S-boxes (Shannon).', null, ['confusion']],
+ ['diffus', 'classic', '扩散', 'Diffusion', '让明文的一位影响到密文的很多位，靠置换、列混合等（Shannon 提出）。', 'Spread each plaintext bit over many ciphertext bits, using permutations, MixColumns and so on (Shannon).', null, ['diffusion']],
+ ['kerck', 'classic', 'Kerckhoffs 原则', 'Kerckhoffs’s principle', '假设敌人知道算法的全部细节，安全只能靠密钥保密。', 'Assume the enemy knows the whole algorithm; security must rest on the key alone.', ['Kerckhoffs 原则', 'Kerckhoffs'], ['Kerckhoffs’s principle', 'Kerckhoffs\'s principle', 'Kerckhoffs'], { xe: 'Kerckhoffs’s principle', say: 'Kerckhoffs principle' }],
+
+ ['des_', 'des', '数据加密标准 DES', 'Data Encryption Standard (DES)', '1977 年的美国标准：64 位分组、56 位有效密钥、16 轮 Feistel。密钥太短，现在能被暴力破解。', 'The 1977 US standard: 64-bit blocks, 56-bit key, 16 Feistel rounds. The key is now short enough to brute-force.', ['DES'], ['DES'], { xe: 'Data Encryption Standard', xz: '数据加密标准' }],
+ ['block', 'des', '分组密码', 'Block cipher', '每次加密固定长度的一组比特：DES 64 位，AES 128 位。', 'Encrypts a fixed-size block at a time: 64 bits for DES, 128 for AES.', null, ['block cipher', 'block ciphers']],
+ ['feistel', 'des', 'Feistel 结构', 'Feistel network', '每轮 L′ = R，R′ = L ⊕ F(R, k)。解密用同一个结构，把轮密钥倒过来用，所以 F 不需要可逆。', 'Each round: L′ = R, R′ = L ⊕ F(R, k). Decryption runs the same structure with the round keys reversed, so F need not be invertible.', ['Feistel 结构', 'Feistel 网络', 'Feistel'], ['Feistel network', 'Feistel structure', 'Feistel'], { xe: 'Feistel network', xz: 'Feistel 结构' }],
+ ['rkey', 'des', '轮密钥', 'Round key', '由主密钥派生出来、每一轮各用一把的子密钥。', 'A subkey derived from the main key, one per round.', ['轮密钥', '子密钥'], ['round key', 'round keys', 'subkey', 'subkeys']],
+ ['sbox', 'des', 'S 盒', 'S-box', '查表式的非线性代换，提供混淆，是分组密码里唯一的非线性部分。', 'A lookup-table substitution that gives confusion; the only non-linear part of the cipher.', ['S 盒'], ['S-boxes', 'S-box']],
+ ['ksched', 'des', '密钥编排', 'Key schedule', '从主密钥生成每一轮轮密钥的算法。', 'The algorithm that turns the main key into the round keys.', ['密钥编排', '密钥扩展'], ['key schedule', 'key expansion']],
+ ['aval', 'classic', '雪崩效应', 'Avalanche effect', '明文或密钥只改 1 位，密文大约一半的位都会跟着变。', 'Flip one bit of plaintext or key and about half the ciphertext bits change.', ['雪崩效应', '雪崩'], ['avalanche effect', 'avalanche']],
+ ['mitm', 'des', '中间相遇攻击', 'Meet-in-the-middle attack', '对双重加密从两头各算一半再对表：2DES 只要约 2⁵⁷ 次而不是 2¹¹²。所以要用 3DES。', 'Attack double encryption from both ends and match in the middle: 2DES falls in about 2⁵⁷ work, not 2¹¹². Hence 3DES.', ['中间相遇攻击', '中间相遇'], ['meet-in-the-middle']],
+ ['tdes', 'des', '三重 DES', 'Triple DES (3DES)', 'E–D–E 连做三次 DES，挡住中间相遇攻击，有效强度约 112 位。', 'DES three times (E–D–E); it resists meet-in-the-middle with about 112-bit strength.', ['三重 DES', '3DES'], ['Triple DES', '3DES'], { xe: 'Triple DES' }],
+ ['mode', 'des', '工作模式', 'Mode of operation', '规定分组密码怎样处理一长串明文：ECB、CBC、CFB、OFB、CTR。', 'How a block cipher handles a long message: ECB, CBC, CFB, OFB, CTR.', ['工作模式', '加密模式'], ['mode of operation', 'modes of operation']],
+ ['iv', 'des', '初始向量', 'Initialization vector (IV)', '让同一条明文每次加密结果都不一样的起始值。可以公开，但不能重复（CBC 里还要不可预测）。', 'A starting value that makes the same message encrypt differently each time. It can be public but must not repeat (and in CBC must be unpredictable).', ['初始向量', 'IV'], ['initialization vector', 'IV'], { xe: 'initialization vector', xz: '初始向量' }],
+ ['ecb', 'des', '电子密码本 ECB', 'Electronic Codebook (ECB)', '每块独立加密。相同明文块得到相同密文块，会把图样漏出来。', 'Each block is encrypted on its own; equal blocks give equal ciphertext, so patterns leak.', ['电子密码本', 'ECB'], ['Electronic Codebook', 'ECB'], { xe: 'Electronic Codebook', xz: '电子密码本' }],
+ ['cbc', 'des', '密文分组链接 CBC', 'Cipher Block Chaining (CBC)', '先和上一块密文异或再加密：Cᵢ = E(Pᵢ ⊕ Cᵢ₋₁)，第一块用 IV。解密时一块出错只影响两块。', 'XOR with the previous ciphertext block, then encrypt: Cᵢ = E(Pᵢ ⊕ Cᵢ₋₁), with the IV first. An error spoils only two blocks.', ['密文分组链接', 'CBC'], ['Cipher Block Chaining', 'CBC'], { xe: 'Cipher Block Chaining', xz: '密文分组链接' }],
+ ['cfb', 'des', '密文反馈 CFB', 'Cipher Feedback (CFB)', '加密上一块密文得到密钥流，再和明文异或。只用到加密函数。', 'Encrypt the previous ciphertext block to get keystream, then XOR. Only the encryption function is used.', ['密文反馈', 'CFB'], ['Cipher Feedback', 'CFB'], { xe: 'Cipher Feedback', xz: '密文反馈' }],
+ ['ofb', 'des', '输出反馈 OFB', 'Output Feedback (OFB)', '反复加密 IV 得到密钥流，和明文异或。密钥流和明文无关，可以提前算好。', 'Encrypt the IV again and again for keystream, then XOR. The keystream does not depend on the message, so it can be precomputed.', ['输出反馈', 'OFB'], ['Output Feedback', 'OFB'], { xe: 'Output Feedback', xz: '输出反馈' }],
+ ['ctr', 'des', '计数器模式 CTR', 'Counter mode (CTR)', '加密 IV‖计数器 得到密钥流。各块可以并行，也能直接跳到任意一块。', 'Encrypt IV‖counter for keystream. Blocks run in parallel and any block can be reached directly.', ['计数器模式', 'CTR'], ['Counter mode', 'CTR'], { xe: 'Counter mode', xz: '计数器模式' }],
+ ['stream', 'des', '流密码', 'Stream cipher', '生成一串密钥流，和明文逐位异或。OFB、CTR 就是把分组密码变成流密码。', 'Generates a keystream and XORs it with the message bit by bit. OFB and CTR turn a block cipher into one.', null, ['stream cipher', 'stream ciphers']],
+ ['kstream', 'des', '密钥流', 'Keystream', '流密码产生的伪随机比特序列。绝不能重复使用，否则 C₁ ⊕ C₂ = M₁ ⊕ M₂。', 'The pseudo-random bits a stream cipher produces. Never reuse it, or C₁ ⊕ C₂ = M₁ ⊕ M₂.', null, ['keystream']],
+
+ ['aes_', 'aes', '高级加密标准 AES', 'Advanced Encryption Standard (AES)', '2001 年起的标准（原名 Rijndael）：128 位分组，密钥 128/192/256 位，10/12/14 轮 SPN。', 'The standard since 2001 (Rijndael): 128-bit blocks, 128/192/256-bit keys, 10/12/14 SPN rounds.', ['AES'], ['AES'], { xe: 'Advanced Encryption Standard', xz: '高级加密标准' }],
+ ['spn', 'classic', '代换–置换网络', 'Substitution–permutation network (SPN)', '轮流做 S 盒代换、置换和加轮密钥。AES 就属于这一类。', 'Rounds of S-box substitution, permutation and round-key mixing. AES is one.', ['代换–置换网络', '代换-置换网络', 'SPN'], ['substitution–permutation network', 'substitution-permutation network', 'SPN'], { xe: 'substitution–permutation network', xz: '代换–置换网络' }],
+ ['field', 'aes', '有限域', 'Finite field', '元素个数有限、加减乘除（除以 0 以外）都封闭的代数结构，记作 GF(pⁿ)，也叫伽罗瓦域。', 'A finite set where you can add, subtract, multiply and divide (except by 0); written GF(pⁿ), a Galois field.', ['有限域', '伽罗瓦域'], ['finite field', 'Galois field']],
+ ['zdiv', 'aes', '零因子', 'Zero divisor', '两个非零数相乘得 0，比如 ℤ₆ 里 2·3 = 0。有零因子就不是域。', 'Two non-zero numbers whose product is 0, like 2·3 in ℤ₆. A ring with them is not a field.', null, ['zero divisor', 'zero divisors']],
+ ['poly', 'aes', '多项式', 'Polynomial', 'GF(2⁸) 里把一个字节看成系数是 0 或 1 的多项式，加法就是异或。', 'In GF(2⁸) a byte is a polynomial with 0/1 coefficients, and addition is XOR.', null, ['polynomial', 'polynomials']],
+ ['irred', 'aes', '不可约多项式', 'Irreducible polynomial', '不能拆成更低次多项式乘积的多项式，作用像素数。AES 用 x⁸ + x⁴ + x³ + x + 1。', 'A polynomial with no lower-degree factors, the analogue of a prime. AES uses x⁸ + x⁴ + x³ + x + 1.', ['不可约多项式', '不可约'], ['irreducible polynomial', 'irreducible']],
+ ['subbytes', 'aes', '字节代换 SubBytes', 'SubBytes', '每个字节查 AES 的 S 盒（在 GF(2⁸) 里求逆，再做仿射变换），是 AES 唯一的非线性步骤。', 'Each byte goes through the AES S-box (inverse in GF(2⁸), then an affine map); the only non-linear step.', ['字节代换', 'SubBytes'], ['SubBytes'], { xe: 'SubBytes', xz: '字节代换' }],
+ ['shiftrows', 'aes', '行移位 ShiftRows', 'ShiftRows', '状态矩阵的第 r 行循环左移 r 个字节，把每一列打散到四列。', 'Row r of the state rotates left by r bytes, spreading each column across all four.', ['行移位', 'ShiftRows'], ['ShiftRows'], { xe: 'ShiftRows', xz: '行移位' }],
+ ['mixcol', 'aes', '列混合 MixColumns', 'MixColumns', '每一列乘一个固定矩阵（GF(2⁸) 运算），一个字节变化会影响整列。最后一轮没有这一步。', 'Each column is multiplied by a fixed matrix over GF(2⁸), so one byte affects the whole column. The last round skips it.', ['列混合', 'MixColumns'], ['MixColumns'], { xe: 'MixColumns', xz: '列混合' }],
+ ['ark', 'aes', '轮密钥加 AddRoundKey', 'AddRoundKey', '状态和轮密钥逐位异或，是 AES 唯一用到密钥的步骤。', 'XOR the state with the round key; the only step that uses the key.', ['轮密钥加', 'AddRoundKey'], ['AddRoundKey'], { xe: 'AddRoundKey', xz: '轮密钥加' }],
+
+ ['hashf', 'hash', '哈希函数', 'Hash function', '把任意长的消息压成固定长度的摘要，算起来快，却反推不回去。', 'Squeezes a message of any length into a fixed-size digest: fast to compute, infeasible to reverse.', ['哈希函数', '哈希值', '哈希', '散列'], ['hash function', 'hash functions', 'hash']],
+ ['oneway', 'dh', '单向函数', 'One-way function', '正着算容易，反过来几乎不可能。', 'Easy to compute forwards, practically impossible to invert.', ['单向函数', '单向'], ['one-way function', 'one-way']],
+ ['preimg', 'hash', '抗原像', 'Preimage resistance', '给出 h，找不到 m 使 H(m) = h（单向性）。', 'Given h, nobody can find m with H(m) = h (one-wayness).', ['抗原像性', '抗原像', '原像'], ['preimage resistance', 'preimage']],
+ ['second', 'hash', '抗第二原像', 'Second-preimage resistance', '给出 m，找不到另一个 m′ ≠ m 使 H(m′) = H(m)。', 'Given m, nobody can find another m′ ≠ m with H(m′) = H(m).', ['抗第二原像', '第二原像'], ['second-preimage resistance', 'second preimage', 'second-preimage']],
+ ['coll', 'hash', '抗碰撞', 'Collision resistance', '找不到任何一对 m ≠ m′ 使 H(m) = H(m′)。三条要求里最强的一条。', 'Nobody can find any pair m ≠ m′ with H(m) = H(m′). The strongest of the three requirements.', ['抗碰撞性', '抗碰撞', '碰撞'], ['collision resistance', 'collisions', 'collision']],
+ ['bday', 'hash', '生日攻击', 'Birthday attack', 'n 位的哈希大约试 2^(n/2) 次就能撞出碰撞。所以要 128 位安全，输出就得 256 位。', 'An n-bit hash collides after about 2^(n/2) tries, so 128-bit security needs a 256-bit output.', ['生日攻击', '生日悖论', '生日'], ['birthday attack', 'birthday paradox', 'birthday']],
+ ['mac', 'hash', '消息认证码 MAC', 'Message authentication code (MAC)', '用共享密钥给消息算一个标签，同时保证完整性和来源。', 'A tag computed with a shared key that proves both integrity and origin.', ['消息认证码', 'MAC'], ['message authentication code', 'MAC', 'MACs'], { xe: 'message authentication code', xz: '消息认证码' }],
+ ['hmac', 'hash', '哈希消息认证码 HMAC', 'HMAC (hash-based MAC)', 'H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m))：套两层哈希，挡住长度扩展攻击。', 'H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m)): two nested hashes, which stop length extension.', ['HMAC'], ['HMAC'], { xe: 'hash-based MAC', xz: '哈希消息认证码', say: 'H MAC, hash-based message authentication code' }],
+ ['md', 'hash', 'Merkle–Damgård 结构', 'Merkle–Damgård construction', '先填充再分块，用压缩函数一块块迭代链值。MD5、SHA-1、SHA-2 都是这种结构。', 'Pad, split into blocks, and iterate a compression function over the chaining value. MD5, SHA-1 and SHA-2 are built this way.', ['Merkle–Damgård 结构', 'Merkle–Damgård', 'Merkle-Damgård'], ['Merkle–Damgård construction', 'Merkle–Damgård', 'Merkle-Damgård'], { xe: '', xz: 'MD 结构', say: 'Merkle Damgard construction' }],
+ ['compress', 'hash', '压缩函数', 'Compression function', '输入链值和一个消息块，输出新链值的定长函数。', 'A fixed-size function: chaining value plus one block in, new chaining value out.', null, ['compression function']],
+ ['pad', 'hash', '填充', 'Padding', '在消息后面补一个 1、若干个 0 和消息长度，让总长是块长的整数倍。', 'Append a 1, some 0s and the message length so the total is a whole number of blocks.', null, ['padding']],
+ ['chain', 'hash', '链值', 'Chaining value', '迭代哈希里从上一块传给下一块的中间状态，最后一个就是输出。', 'The state passed from block to block in an iterated hash; the last one is the output.', null, ['chaining value', 'chaining values']],
+ ['lenext', 'hash', '长度扩展攻击', 'Length-extension attack', '知道 H(K‖m) 和长度，不知道 K 也能算出 H(K‖m‖pad‖x)。Merkle–Damgård 结构的通病。', 'From H(K‖m) and the length, compute H(K‖m‖pad‖x) without knowing K. A flaw of Merkle–Damgård hashes.', ['长度扩展攻击', '长度扩展'], ['length-extension attack', 'length-extension', 'length extension']],
+ ['sponge', 'hash', '海绵结构', 'Sponge construction', 'SHA-3 的结构：状态分成速率 r 和容量 c，先吸收再挤出。c 从不直接输出，所以没有长度扩展。', 'The SHA-3 design: state = rate r + capacity c; absorb, then squeeze. c is never output, so there is no length extension.', ['海绵结构', '海绵'], ['sponge construction', 'sponge']],
+ ['rate', 'hash', '速率', 'Rate (r)', '海绵状态里和消息异或、也拿来输出的那部分。越大越快。', 'The part of the sponge state that meets the message and the output. Bigger is faster.', null, ['rate']],
+ ['cap', 'hash', '容量', 'Capacity (c)', '海绵状态里从不直接碰输入输出的那部分，安全强度约 c/2。', 'The part of the sponge state that never touches input or output directly; security is about c/2.', null, ['capacity']],
+ ['ro', 'hash', '随机预言机', 'Random oracle', '理想化的哈希：每个新输入都给出真随机的输出。', 'An idealised hash: every new input gets a truly random output.', null, ['random oracle']],
+
+ ['modar', 'aes', '模运算', 'Modular arithmetic', '只看除以 n 的余数：a ≡ b (mod n) 表示 a、b 除以 n 余数相同（同余）。', 'Work only with remainders mod n: a ≡ b (mod n) means equal remainders (congruence).', ['模运算', '同余'], ['modular arithmetic', 'congruence', 'congruent']],
+ ['prime', 'mod', '素数', 'Prime', '大于 1、只能被 1 和自己整除的整数。', 'An integer above 1 divisible only by 1 and itself.', ['素数', '质数'], ['primes', 'prime']],
+ ['coprime', 'mod', '互素', 'Coprime', 'gcd(a, b) = 1，两个数没有公共因子。', 'gcd(a, b) = 1: no common factor.', ['互素', '互质'], ['coprime', 'relatively prime']],
+ ['gcd', 'mod', '最大公约数', 'Greatest common divisor (gcd)', '能同时整除 a 和 b 的最大整数。gcd = 1 就是互素。', 'The largest integer dividing both a and b. gcd = 1 means coprime.', ['最大公约数', 'gcd'], ['greatest common divisor', 'gcd'], { xe: 'greatest common divisor', xz: '最大公约数', say: 'greatest common divisor, G C D' }],
+ ['euclid', 'mod', '欧几里得算法', 'Euclidean algorithm', 'gcd(a, b) = gcd(b, a mod b)，反复取余直到余数是 0（辗转相除）。', 'gcd(a, b) = gcd(b, a mod b); keep taking remainders until 0.', ['欧几里得算法', '辗转相除', '欧几里得'], ['Euclidean algorithm', 'Euclid']],
+ ['eea', 'mod', '扩展欧几里得算法', 'Extended Euclidean algorithm', '顺便求出 x、y 使 ax + by = gcd(a, b)，于是得到模逆。', 'Also finds x, y with ax + by = gcd(a, b), which gives the modular inverse.', ['扩展欧几里得算法', '扩展欧几里得'], ['extended Euclidean algorithm', 'extended Euclid']],
+ ['inv', 'mod', '逆元', 'Modular inverse', 'a 的乘法逆元 a⁻¹ 满足 a·a⁻¹ ≡ 1 (mod n)。只有 a 和 n 互素时才存在。', 'a⁻¹ with a·a⁻¹ ≡ 1 (mod n). It exists only when a and n are coprime.', ['乘法逆元', '模逆', '逆元'], ['modular inverse', 'multiplicative inverse', 'inverse']],
+ ['sqm', 'mod', '快速幂', 'Square-and-multiply', '按指数的二进制从高到低：每位平方一次，遇到 1 再乘一次。约 2·log₂e 次乘法。', 'Go through the exponent’s bits: square each time, multiply on a 1. About 2·log₂e multiplications.', ['快速幂', '平方-乘', '平方乘'], ['square-and-multiply', 'fast exponentiation']],
+ ['phi', 'mod', '欧拉函数', 'Euler’s totient φ(n)', '1 到 n 中和 n 互素的数的个数。φ(pq) = (p − 1)(q − 1)。', 'How many of 1…n are coprime to n. φ(pq) = (p − 1)(q − 1).', ['欧拉函数', 'φ(n)'], ['Euler’s totient', 'Euler\'s totient', 'totient', 'φ(n)'], { say: 'Euler’s totient function, phi of n' }],
+ ['euler', 'mod', '欧拉定理', 'Euler’s theorem', 'gcd(a, n) = 1 时，a^φ(n) ≡ 1 (mod n)。这就是 RSA 能解密的原因。', 'If gcd(a, n) = 1 then a^φ(n) ≡ 1 (mod n). It is why RSA decryption works.', null, ['Euler’s theorem', 'Euler\'s theorem']],
+ ['fermat', 'mod', '费马小定理', 'Fermat’s little theorem', 'p 是素数且 p 不整除 a 时，a^(p−1) ≡ 1 (mod p)。是欧拉定理的特例。', 'For prime p not dividing a, a^(p−1) ≡ 1 (mod p). A special case of Euler’s theorem.', ['费马小定理', '费马'], ['Fermat’s little theorem', 'Fermat\'s little theorem', 'Fermat']],
+ ['crt', 'mod', '中国剩余定理', 'Chinese remainder theorem (CRT)', '模数两两互素时，各个余数唯一确定对乘积取模的值。RSA 用它把解密提速约 4 倍。', 'With pairwise coprime moduli, the remainders fix the value mod their product. RSA uses it to decrypt about 4× faster.', ['中国剩余定理', 'CRT'], ['Chinese remainder theorem', 'CRT'], { xe: 'Chinese remainder theorem', xz: '中国剩余定理' }],
+
+ ['rsa_', 'rsa', 'RSA 算法', 'RSA (Rivest–Shamir–Adleman)', '1977 年的公钥算法：n = pq，ed ≡ 1 (mod φ(n))，c = mᵉ mod n，m = cᵈ mod n。', 'The 1977 public-key scheme: n = pq, ed ≡ 1 (mod φ(n)), c = mᵉ mod n, m = cᵈ mod n.', ['RSA'], ['RSA'], { xe: 'Rivest–Shamir–Adleman', xz: '', say: 'R S A, Rivest Shamir Adleman' }],
+ ['pkc', 'rsa', '公钥密码', 'Public-key cryptography', '加密的钥匙公开、解密的钥匙保密，也叫非对称加密。', 'The encryption key is public and the decryption key secret; also called asymmetric encryption.', ['公钥密码', '公钥加密', '非对称加密', '非对称'], ['public-key cryptography', 'public-key encryption', 'asymmetric']],
+ ['pk', 'rsa', '公钥', 'Public key', '可以公开给所有人的那把钥匙，用来加密或验证签名。', 'The key anyone may have; it encrypts or verifies signatures.', null, ['public keys', 'public key']],
+ ['sk', 'rsa', '私钥', 'Private key', '只有主人知道的钥匙，用来解密或签名。', 'The key only its owner knows; it decrypts or signs.', null, ['private keys', 'private key']],
+ ['modulus', 'rsa', '模数', 'Modulus', 'RSA 里 n = p·q，公开。安全就靠没人能把它分解开。', 'In RSA, n = p·q, public. Security rests on nobody being able to factor it.', null, ['modulus']],
+ ['factor', 'rsa', '大数分解', 'Integer factorisation', '从 n 求出 p 和 q。这是 RSA 的安全基础。', 'Recovering p and q from n; the hard problem under RSA.', ['大数分解', '因数分解', '分解'], ['factorisation', 'factorization', 'factoring', 'factor']],
+ ['sig', 'rsa', '数字签名', 'Digital signature', '用私钥对消息（的哈希）签名，任何人用公钥验证。提供真实性和不可否认性。', 'Sign (the hash of) a message with the private key; anyone verifies with the public key. Gives authenticity and non-repudiation.', ['数字签名', '签名'], ['digital signature', 'signatures', 'signature']],
+ ['malle', 'rsa', '可延展性', 'Malleability', '不用解密就能把密文改成另一个有意义的密文，比如教科书 RSA 里乘上 2ᵉ。', 'Changing a ciphertext into another meaningful one without decrypting, like multiplying textbook RSA by 2ᵉ.', ['可延展性', '可延展'], ['malleability', 'malleable']],
+ ['textbook', 'rsa', '教科书 RSA', 'Textbook RSA', '不加随机填充直接算 mᵉ mod n。它是确定性的、可延展的，实际要用 OAEP 填充。', 'Plain mᵉ mod n with no random padding: deterministic and malleable. Real systems use OAEP.', ['教科书 RSA', '教科书'], ['textbook RSA']],
+ ['hybrid', 'rsa', '混合加密', 'Hybrid encryption', '用公钥算法传一把对称密钥，再用对称算法加密数据本身。', 'Use public-key crypto to send a symmetric key, then encrypt the data symmetrically.', null, ['hybrid encryption']],
+
+ ['dh_', 'dh', 'Diffie–Hellman 密钥交换', 'Diffie–Hellman key exchange', '双方各选私钥 a、b，交换 gᵃ、gᵇ，各自算出同一个 gᵃᵇ。窃听者只看到 gᵃ、gᵇ。', 'Each side picks a or b, they swap gᵃ and gᵇ, and both compute gᵃᵇ. An eavesdropper only sees gᵃ, gᵇ.', ['Diffie–Hellman', 'Diffie-Hellman', 'DH'], ['Diffie–Hellman', 'Diffie-Hellman', 'DH'], { xe: 'Diffie–Hellman', xz: 'DH 密钥交换', say: 'Diffie Hellman key exchange' }],
+ ['kex', 'dh', '密钥交换', 'Key exchange', '双方在公开信道上商定一个只有彼此知道的共享密钥。', 'Two parties agree on a shared secret over a public channel.', ['密钥交换', '密钥协商', '共享密钥'], ['key exchange', 'key agreement', 'shared key', 'shared secret']],
+ ['group', 'dh', '循环群', 'Cyclic group', '一个生成元的各次幂就能得到全部元素的群。DH 在 ℤp* 的子群里运算。', 'A group made of the powers of one generator. DH works in a subgroup of ℤp*.', ['循环群', '子群'], ['cyclic group', 'subgroup', 'subgroups']],
+ ['gen', 'dh', '生成元', 'Generator', '它的各次幂能走遍整个群的元素 g（模 p 时也叫原根）。', 'An element g whose powers cover the whole group (a primitive root mod p).', ['生成元', '本原根', '原根'], ['generator', 'primitive root']],
+ ['dlog', 'dh', '离散对数', 'Discrete logarithm', '已知 g、p 和 gˣ mod p，求 x。被认为很难（DLP），是 DH 和 ElGamal 的基础。', 'Given g, p and gˣ mod p, find x. Believed hard (DLP); DH and ElGamal rest on it.', ['离散对数', 'DLP'], ['discrete logarithm', 'discrete log', 'DLP'], { xz: '离散对数' }],
+ ['order', 'dh', '群的阶', 'Group order', '群里元素的个数；元素 g 的阶是使 gⁿ = 1 的最小 n。', 'The number of elements; the order of g is the least n with gⁿ = 1.', ['群的阶', '点的阶', '阶数'], ['group order', 'order of the group']],
+ ['elgamal', 'dh', 'ElGamal 加密', 'ElGamal encryption', '基于 DH 的公钥加密：c₁ = gᵏ，c₂ = m·yᵏ。每次都要用新的随机数 k。', 'Public-key encryption built on DH: c₁ = gᵏ, c₂ = m·yᵏ, with a fresh random k every time.', ['ElGamal'], ['ElGamal'], { xe: '', xz: 'ElGamal 加密', say: 'El Gamal encryption' }],
+ ['mitm2', 'dh', '中间人攻击', 'Man-in-the-middle attack', '攻击者冒充双方，各跟一边做一次交换。没认证的 DH 挡不住，要靠签名或证书。', 'The attacker poses as each side to the other. Unauthenticated DH cannot stop it; signatures or certificates can.', ['中间人攻击', '中间人'], ['man-in-the-middle']],
+ ['cert', 'dh', '证书', 'Certificate', '由 CA 签过名的“公钥 + 身份”，用来防中间人。', 'A public key bound to an identity and signed by a CA; it stops man-in-the-middle.', null, ['certificates', 'certificate']],
+ ['fs', 'dh', '前向保密', 'Forward secrecy', '每次会话用临时密钥，长期私钥以后泄露了，过去的会话也解不开。', 'Fresh session keys mean a later leak of the long-term key cannot open past sessions.', ['前向保密', '前向安全'], ['forward secrecy']],
+ ['eph', 'dh', '临时密钥', 'Ephemeral key', '只用于一次会话、用完就删的密钥（DHE、ECDHE 里的 E）。', 'A key used for one session and then deleted (the E in DHE and ECDHE).', ['临时密钥', '临时'], ['ephemeral key', 'ephemeral']],
+ ['kdf', 'dh', '密钥派生函数', 'Key derivation function (KDF)', '把共享秘密（比如 gᵃᵇ）变成均匀的对称密钥。', 'Turns a shared secret such as gᵃᵇ into a uniform symmetric key.', ['密钥派生函数', '密钥派生', 'KDF'], ['key derivation function', 'KDF'], { xe: 'key derivation function', xz: '密钥派生函数' }],
+
+ ['ec', 'ecc', '椭圆曲线', 'Elliptic curve', 'y² = x³ + ax + b 上的点，加上无穷远点，组成一个群。', 'The points on y² = x³ + ax + b, plus the point at infinity, form a group.', null, ['elliptic curves', 'elliptic curve']],
+ ['inf', 'ecc', '无穷远点', 'Point at infinity', '椭圆曲线群的单位元 𝒪：P + 𝒪 = P，P + (−P) = 𝒪。', 'The identity 𝒪 of the curve group: P + 𝒪 = P and P + (−P) = 𝒪.', null, ['point at infinity']],
+ ['padd', 'ecc', '点加', 'Point addition', '过 P、Q 的直线交曲线于第三点，再沿 x 轴翻折，得到 P + Q。', 'The line through P and Q meets the curve again; reflect that point in the x-axis to get P + Q.', ['点加法', '点加'], ['point addition']],
+ ['pdbl', 'ecc', '倍点', 'Point doubling', '用 P 处的切线求 2P：斜率 λ = (3x² + a) / (2y)。', 'Use the tangent at P to get 2P: slope λ = (3x² + a) / (2y).', ['倍点', '倍乘'], ['point doubling', 'doubling']],
+ ['smul', 'ecc', '标量乘法', 'Scalar multiplication', 'ℓ·P 就是 P 自己加 ℓ 次。用 double-and-add 只要约 log₂ℓ 步。', 'ℓ·P is P added to itself ℓ times; double-and-add needs only about log₂ℓ steps.', ['标量乘法', '标量乘', 'double-and-add'], ['scalar multiplication', 'double-and-add']],
+ ['ecdlp', 'ecc', '椭圆曲线离散对数', 'Elliptic-curve discrete log problem (ECDLP)', '已知 P 和 ℓ·P，求 ℓ。比 ℤp* 上的离散对数更难，所以 256 位 ECC ≈ 3072 位 RSA。', 'Given P and ℓ·P, find ℓ. Harder than DLP in ℤp*, so 256-bit ECC ≈ 3072-bit RSA.', ['椭圆曲线离散对数', 'ECDLP'], ['ECDLP'], { xe: 'elliptic-curve discrete log', xz: '椭圆曲线离散对数' }],
+ ['ecdh', 'ecc', '椭圆曲线 DH', 'Elliptic-curve Diffie–Hellman (ECDH)', '在椭圆曲线上做 Diffie–Hellman：双方得到同一个点 abG。', 'Diffie–Hellman on a curve: both sides reach the same point abG.', ['ECDH'], ['ECDH'], { xe: 'elliptic-curve Diffie–Hellman', xz: '椭圆曲线 DH' }],
+ ['ecdsa', 'dh', '椭圆曲线数字签名 ECDSA', 'ECDSA', '用椭圆曲线做的数字签名，TLS 和比特币都在用。', 'Digital signatures on elliptic curves, used in TLS and Bitcoin.', ['ECDSA'], ['ECDSA'], { xe: 'Elliptic Curve Digital Signature Algorithm', xz: '椭圆曲线数字签名', say: 'E C D S A, elliptic curve digital signature algorithm' }],
+ ['nonce', 'ecc', '一次性随机数 nonce', 'Nonce', '只用一次的数。ECDSA 每次签名的 k 绝不能重复，也不能被猜到。', 'A number used once. The ECDSA k must never repeat or be guessable.', ['一次性随机数', '随机数', 'nonce'], ['nonce', 'nonces'], { xe: 'nonce', xz: '一次性随机数' }],
+ ['shor', 'ecc', 'Shor 算法', 'Shor’s algorithm', '量子算法，能在多项式时间里分解大数、解离散对数。', 'A quantum algorithm that factors and solves discrete logs in polynomial time.', ['Shor 算法', 'Shor'], ['Shor’s algorithm', 'Shor\'s algorithm', 'Shor'], { xe: 'Shor’s algorithm', xz: 'Shor 算法' }],
+ ['pq', 'ecc', '后量子密码', 'Post-quantum cryptography', '量子计算机也破不了的算法，比如格密码 ML-KEM、ML-DSA，用来替换 RSA 和 ECC。', 'Algorithms that survive quantum computers, such as lattice-based ML-KEM and ML-DSA, replacing RSA and ECC.', ['后量子密码', '后量子'], ['post-quantum cryptography', 'post-quantum']]
+].map(([id, r, zh, en, dz, de, za, ea, o]) => Object.assign({ id, r, zh, en, d: [dz, de], za: za || [zh], ea: ea || [en] }, o || {}));
+TERMS.sort((a, b) => REALMS.findIndex(r => r.id === a.r) - REALMS.findIndex(r => r.id === b.r));
+const TERM = Object.fromEntries(TERMS.map(t => [t.id, t]));
+const termsGot = () => SAVE.terms = SAVE.terms || {};
+const termsN = () => TERMS.filter(t => termsGot()[t.id]).length;
+const termsIn = rid => TERMS.filter(t => t.r === rid);
+
+/* one regex per language, longest alias first; spaces in an alias may be missing or non-breaking in the text */
+const tNorm = s => s.toLowerCase().replace(/[\s\u00a0'’-]/g, '');
+const TRE = {};
+function termRE(en) {
+ if (TRE[en]) return TRE[en];
+ const map = {}, al = [];
+ TERMS.forEach(t => (en ? t.ea : t.za).forEach(a => { al.push(a); map[tNorm(a)] = t.id }));
+ al.sort((a, b) => b.length - a.length);
+ const pat = al.map(a => {
+  let p = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '[\\s\\u00a0]?').replace(/['’]/g, '[\'’]');
+  if (/^[a-z]/.test(a)) p = `[${a[0]}${a[0].toUpperCase()}]` + p.slice(1);
+  return (/^\w/.test(a) ? '\\b' : '') + p + (/\w$/.test(a) ? '\\b' : '');
+ });
+ return TRE[en] = { re: new RegExp(pat.join('|'), 'g'), map };
+}
+
+/* where terms may glow: running text, never controls, puzzles or timed screens */
+const TERM_IN = '.story,.rule,.qq,.hint,.lg,.kc,.paper,.why,.cluecard,.diary,.cap,.clue.on p,.clue.on b,.sum';
+const TERM_OUT = '.prolog,.ct small,button,a,svg,code,input,select,textarea,summary,.kp,.ch,.bits,.tumb,.seqv,[data-drag],[data-drop],[data-v],[data-act],.lensbox,.trial,.toast,.bubble,.term,#tpop,.gloss,.msg';
+function annotate(roots) {
+ roots = roots.filter(Boolean); if (!roots.length) return;
+ const en = isEN(), { re, map } = termRE(en), got = termsGot();
+ const used = new Set(); roots.forEach(r => r.querySelectorAll('.term').forEach(e => used.add(e.dataset.t)));
+ const nodes = [];
+ roots.forEach(root => {
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => { const p = n.parentElement; return p && n.nodeValue.trim() && !p.closest(TERM_OUT) && p.closest(TERM_IN) ? 1 : 3 } });
+  while (tw.nextNode()) nodes.push(tw.currentNode);
+ });
+ nodes.forEach(n => {
+  const s = n.nodeValue; let m, last = 0, frag = null; re.lastIndex = 0;
+  while ((m = re.exec(s))) {
+   const id = map[tNorm(m[0])]; if (!id || used.has(id)) continue;
+   used.add(id); const t = TERM[id];
+   frag = frag || document.createDocumentFragment();
+   frag.append(s.slice(last, m.index));
+   const sp = document.createElement('span'); sp.className = 'term' + (got[id] ? ' got' : ''); sp.dataset.t = id; sp.textContent = m[0];
+   sp.setAttribute('role', 'button'); sp.tabIndex = 0;
+   const x = en ? (t.xz != null ? t.xz : t.zh) : (t.xe != null ? t.xe : t.en);
+   const after = s.slice(m.index + m[0].length, m.index + m[0].length + x.length + 14);
+   if (x && tNorm(x) !== tNorm(m[0]) && !tNorm(after).includes(tNorm(x))) sp.dataset.x = x;
+   frag.append(sp); last = m.index + m[0].length;
+  }
+  if (frag) { frag.append(s.slice(last)); n.replaceWith(frag) }
+ });
+}
+
+/* reading aloud: the browser's own voices; nothing is sent anywhere */
+function speak(parts) {
+ const S = window.speechSynthesis;
+ if (!S || !window.SpeechSynthesisUtterance) { toast(tt('这个浏览器不能朗读。', 'This browser cannot read aloud.'), 'feather'); return false }
+ try {
+  S.cancel();
+  const vs = S.getVoices() || [];
+  parts.forEach(([txt, lang]) => {
+   if (!txt) return;
+   const u = new SpeechSynthesisUtterance(txt); u.lang = lang; u.rate = lang === 'en-US' ? .88 : .95;
+   const v = vs.find(v => v.lang && v.lang.replace('_', '-') === lang) || vs.find(v => v.lang && v.lang.slice(0, 2) === lang.slice(0, 2));
+   if (v) u.voice = v;
+   S.speak(u);
+  });
+  return true;
+ } catch (e) { return false }
+}
+const sayEN = t => [t.say || t.en.replace(/\s*\([^)]*\)\s*$/, m => /\((?:r|c)\)/.test(m) ? '' : ', ' + m.replace(/[()\s]/g, '').split('').join(' ')), 'en-US'];
+const sayZH = t => [t.zh.replace(/\s+[A-Za-z]+$/, ''), 'zh-CN'];
+function speakTerm(t, only) { return speak(only === 'zh' ? [sayZH(t)] : only === 'en' ? [sayEN(t)] : [sayEN(t), sayZH(t)]) }
+
+/* tapping a glowing term: read it, collect it, show its card */
+function collectTerm(id) {
+ const g = termsGot(); if (g[id]) return false;
+ g[id] = Date.now(); persist();
+ document.querySelectorAll(`.term[data-t="${id}"]`).forEach(e => e.classList.add('got'));
+ chime(true); toast(`<b>${tt('新术语 +1', 'New term +1')}</b>${TERM[id].zh} · ${TERM[id].en} <small>${termsN()}/${TERMS.length}</small>`, 'scroll');
+ announce(achCheck());
+ return true;
+}
+function closeTermPop() { const p = $('#tpop'); if (p) p.remove() }
+function termPop(id, el) {
+ closeTermPop();
+ const t = TERM[id], r = realmOf(t.r), fresh = collectTerm(id);
+ const p = document.createElement('div'); p.id = 'tpop'; p.className = 'tpop' + (fresh ? ' fresh' : ''); p.style.setProperty('--c', r.c);
+ p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', t.zh + ' ' + t.en);
+ p.innerHTML = `<button class="tx" aria-label="${tt('关闭', 'Close')}">✕</button><small>${rName(r)} · ${tt('术语', 'Term')} ${termsN()}/${TERMS.length}</small>
+ <div class="tw"><b>${t.zh}</b><button class="say" data-say="zh" aria-label="${tt('朗读中文', 'Read the Chinese')}">🔊 中</button></div>
+ <div class="tw en"><b>${t.en}</b><button class="say" data-say="en" aria-label="${tt('朗读英文', 'Read the English')}">🔊 EN</button></div>
+ <p>${pickL(t.d)}</p><button class="btn tgo" data-go="#terms">${tt('打开术语簿', 'Open the term book')}</button>`;
+ document.body.appendChild(p);
+ const b = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, w = Math.min(320, W - 24);
+ p.style.width = w + 'px'; p.style.left = Math.max(12, Math.min(W - w - 12, b.left + b.width / 2 - w / 2)) + 'px';
+ const h = p.offsetHeight, below = b.bottom + 10;
+ p.style.top = (below + h < H - 8 ? below : Math.max(8, b.top - h - 10)) + 'px';
+ p.querySelector('.tx').onclick = closeTermPop;
+ p.querySelectorAll('[data-say]').forEach(x => x.onclick = () => speakTerm(t, x.dataset.say));
+ p.querySelector('[data-go]').onclick = () => { closeTermPop(); closeModal(); location.hash = '#terms' };
+ if (sndOn()) speakTerm(t);
+}
+document.addEventListener('click', e => {
+ const t = e.target.closest && e.target.closest('.term[data-t]');
+ if (t) { e.stopPropagation(); e.preventDefault(); termPop(t.dataset.t, t); return }
+ if (!e.target.closest || !e.target.closest('#tpop')) closeTermPop();
+}, true);
+document.addEventListener('keydown', e => { const t = e.target.closest && e.target.closest('.term[data-t]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); termPop(t.dataset.t, t) } else if (e.key === 'Escape') closeTermPop() });
+addEventListener('hashchange', closeTermPop);
+(document.querySelector('main') || window).addEventListener('scroll', closeTermPop, { passive: true });
+
+/* re-annotate whenever the page draws something new */
+let TPEND = 0;
+const TOBS = new MutationObserver(() => { if (!TPEND) TPEND = requestAnimationFrame(runTerms) });
+function runTerms() {
+ TPEND = 0;
+ try { annotate([view, dockin]); const m = $('#modal'); if (m) annotate([m]) } catch (e) { console.error(e) }
+ TOBS.takeRecords();
+}
+TOBS.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+/* the term book: a second tab of the clue book */
+function bookTabs(on) {
+ return `<div class="tabs" role="tablist"><button role="tab" aria-selected="${on === 'clues'}" class="${on === 'clues' ? 'on' : ''}" data-go="#clues">${ART.relic('scroll', 20)}${tt('线索', 'Clues')} ${cluesN()}/${REALMS.length * 3}</button><button role="tab" aria-selected="${on === 'terms'}" class="${on === 'terms' ? 'on' : ''}" data-go="#terms">${ART.relic('feather', 20)}${tt('术语', 'Terms')} ${termsN()}/${TERMS.length}</button></div>`;
+}
+function bindTabs() { view.querySelectorAll('.tabs [data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go) }
+function termsPage() {
+ dock.classList.remove('on'); setTop('#home', tt('线索簿 · 术语', 'Clue book · terms'), `${termsN()}/${TERMS.length}`);
+ const g = termsGot(), cover = !!SAVE.tcover;
+ view.innerHTML = `${bookTabs('terms')}<p class="cap">${tt('谜题和信里<span class="tdemo">发光的词</span>是专有名词。点一下：听读音、看解释，它就收进这里。', 'Words that <span class="tdemo">glow</span> in puzzles and letters are technical terms. Tap one to hear it, read it, and keep it here.')}</p>
+ <div class="ctl gctl"><button class="btn" id="tcover" aria-pressed="${cover}">${cover ? tt('🙈 英文已遮住：点词条看答案', '🙈 Chinese hidden: tap an entry to check') : tt('🙈 遮住英文自测', '🙈 Hide the Chinese to self-test')}</button><button class="btn" id="tall">${tt('🔊 连读本页已收集的', '🔊 Read all collected')}</button></div>
+ <div class="gloss ${cover ? 'cover' : ''}" id="gloss">${REALMS.map(r => { const ts = termsIn(r.id), n = ts.filter(t => g[t.id]).length; return `<h2 class="sect" style="color:${r.c}">${rName(r)} <small>${n}/${ts.length}</small></h2><div class="gl">${ts.filter(t => g[t.id]).map(t => `<div class="ge on" data-ge="${t.id}" style="--c:${r.c}"><div class="gw"><b class="gz">${t.zh}</b><span class="gn">${t.en}</span></div><button class="say" data-say="${t.id}" aria-label="${tt('朗读', 'Read aloud')} ${t.en}">🔊</button><p>${pickL(t.d)}</p></div>`).join('')}${n < ts.length ? `<div class="ge miss"><p>${tt(`还有 ${ts.length - n} 个藏在${rName(r)}的谜题、信或线索里：`, `${ts.length - n} more hide in the puzzles, letters or clues of the ${rName(r)}:`)}</p><div class="gq">${ts.filter(t => !g[t.id]).map(t => `<span title="${tt('未收集', 'not yet found')}">${isEN() ? t.en[0] + '…' : '□'.repeat(Math.min(6, [...t.zh.replace(/\s+[A-Za-z]+$/, '')].length)) + ' · ' + t.en[0] + '…'}</span>`).join('')}</div></div>` : ''}</div>` }).join('')}</div>`;
+ bindTabs();
+ $('#tcover').onclick = () => { SAVE.tcover = !cover; persist(); termsPage() };
+ $('#tall').onclick = () => { const ts = TERMS.filter(t => g[t.id]); if (!ts.length) { toast(tt('还没收集到术语。', 'No terms collected yet.'), 'feather'); return } speak(ts.slice(0, 40).flatMap(t => [sayEN(t), sayZH(t)])) };
+ view.querySelectorAll('[data-say]').forEach(b => b.onclick = e => { e.stopPropagation(); speakTerm(TERM[b.dataset.say]) });
+ view.querySelectorAll('[data-ge]').forEach(b => b.onclick = () => { if (!SAVE.tcover) return; b.classList.toggle('show'); if (b.classList.contains('show') && sndOn()) speakTerm(TERM[b.dataset.ge], isEN() ? 'zh' : 'en') });
+}
 
 /* ===== Letters from the chamber keepers: why encryption and decryption are designed this way =====
    WHY[id] = [zh, en]. Shown as a sealed letter on the end card and inside the relic's knowledge card. */
