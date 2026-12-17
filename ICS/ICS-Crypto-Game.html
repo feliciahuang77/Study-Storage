@@ -155,6 +155,7 @@ html[lang=en] .codex summary::after{content:"open"}html[lang=en] .codex[open] su
 .bits button{width:clamp(30px,10vw,44px);font-family:var(--f-mono);font-size:1.3rem;padding:0}
 .bits button.on{background:linear-gradient(180deg,#e8b452,#a8701e);color:#1a0f08;border-color:#ffe0a0}
 .bits .gap{width:8px}
+.bits.many{flex-wrap:nowrap;gap:3px}.bits.many button{width:auto;flex:1 1 0;min-width:0;max-width:36px;font-size:1.05rem;border-radius:9px}.bits.many .gap{width:6px;flex:0 0 6px}
 .seqv{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;align-items:center;margin-bottom:8px;padding:6px;border-radius:12px;background:#0b0706;border:2px solid var(--line2)}
 .seqv span{padding:4px 10px;border-radius:10px;background:#3a2a20;border:1px solid var(--gold);font-size:.9rem}
 .tapnote{text-align:center;color:var(--soul);padding:10px;font-size:.95rem}
@@ -416,6 +417,151 @@ svg.crow.hopin{animation:hopin .6s ease-out}
 @keyframes swing{to{transform:rotateY(-78deg)}}
 @keyframes dglow{to{opacity:.9}}
 @media (prefers-reduced-motion:reduce){.crowg .chead,.letter:not(.open) .env{animation:none}}
+
+/* ===== 3.0: the 3D chamber ===== */
+.room3d{position:relative;overflow:visible;border:0;box-shadow:none;margin:0}
+.stage3{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:360/420;overflow:hidden;border-radius:var(--rr);border:2px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.6);background:#0b0706;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+@supports not (aspect-ratio:1){.stage3{height:0;padding-bottom:116.7%}}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .65s cubic-bezier(.45,.1,.25,1)}
+.wall{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.wall .roomsvg{width:100%;height:100%}
+.wall:not(.front) .roomsvg{pointer-events:none}
+.dark{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;--mx:50%;--my:55%;background:radial-gradient(circle at var(--mx) var(--my),rgba(0,0,0,0) 0,rgba(0,0,0,.15) 46px,rgba(2,1,4,.88) 120px)}
+.dark.on{opacity:1}
+.wname{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid var(--line2);font-family:var(--f-brush);color:var(--c,var(--gold));font-size:1rem;pointer-events:none}
+.turn{position:absolute;top:50%;width:44px;height:64px;margin-top:-32px;border-radius:12px;background:rgba(10,6,4,.55);border:1px solid var(--line2);color:var(--gold2);font-size:2rem;line-height:1;z-index:2}
+.turn.l{left:4px}.turn.r{right:4px}
+.compass{display:flex;justify-content:center;gap:4px;margin:8px auto 0;max-width:460px}
+.compass button{flex:1;min-height:34px;border-radius:10px;font-size:.82rem;color:var(--dim);background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.compass button.on{color:#1a0f08;background:var(--c,var(--gold));border-color:var(--c,var(--gold))}
+.bag{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:460px;margin:8px auto 0;padding:6px 8px;border-radius:14px;background:linear-gradient(180deg,#2b1d16,#150d0a);border:2px solid var(--line2)}
+.bag .bl{font-family:var(--f-brush);color:var(--gold);font-size:1rem;margin-right:2px}
+.bag em{color:var(--mute);font-size:.85rem}
+.bag .it{display:flex;align-items:center;gap:4px;min-height:44px;padding:2px 8px 2px 4px;border-radius:12px;background:#0b0706;border:1.5px solid var(--line2);font-size:.82rem;color:var(--ink)}
+.bag .it svg{width:34px;height:34px}
+.bag .it.sel{border-color:var(--gold2);box-shadow:0 0 12px rgba(255,217,138,.6);background:#3a2614;transform:translateY(-2px)}
+.bag .it.new{animation:popin .6s ease-out}
+.hand{max-width:460px;margin:4px auto 0;text-align:center;font-size:.8rem;color:var(--dim);min-height:1.2em}
+.roomsvg .glint{mix-blend-mode:screen}
+.roomsvg [data-spot].jig{animation:jig .4s}
+[data-spot],[data-chest],.chest{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes jig{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.roomsvg .sock.on{filter:drop-shadow(0 0 5px var(--c,#ffd98a))}
+.candle.out{cursor:pointer}
+.sweep{position:absolute;top:18%;left:-60%;width:70%;z-index:2;pointer-events:none;animation:sweep 1.5s ease-in-out forwards;filter:drop-shadow(0 0 20px #000)}
+.sweep svg{width:100%;height:auto}
+@keyframes sweep{0%{left:-70%;transform:scale(.8) rotate(-6deg)}50%{transform:scale(1.15) rotate(4deg)}100%{left:110%;transform:scale(.8)}}
+.peek{position:absolute;width:92px;height:84px;padding:0;background:none;border:0;z-index:2;transition:transform .5s ease-out,opacity .4s}
+.peek svg{width:100%;height:100%}
+.peek.l{left:-30px;animation:peekl 4.2s ease-in-out}
+.peek.r{right:-30px;animation:peekr 4.2s ease-in-out}
+@keyframes peekl{0%{transform:translateX(-80px)}20%,80%{transform:translateX(0)}100%{transform:translateX(-80px)}}
+@keyframes peekr{0%{transform:translateX(80px)}20%,80%{transform:translateX(0)}100%{transform:translateX(80px)}}
+.peek.out{opacity:0}.peek.hit{opacity:0;transform:scale(1.6) rotate(20deg);transition:transform .4s,opacity .4s}
+.blot .beyes{animation:blink2 4s infinite}
+@keyframes blink2{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+.blot .beyes{transform-box:fill-box;transform-origin:50% 50%}
+.trialm .mbox{background:radial-gradient(120% 90% at 50% 0%,#2a1430,#120a12);border-color:#cf3d4a;text-align:center}
+.tblot{width:120px;margin:0 auto;transition:transform .5s,opacity .5s}
+.tblot svg{width:100%;height:auto}
+.tblot.grow{transform:scale(1.35)}.tblot.shrink{transform:scale(.75)}.tblot.gone{transform:scale(.3) translateY(40px);opacity:.2}
+.tbar{height:8px;border-radius:6px;background:#0b0706;border:1px solid #5a2a3a;overflow:hidden;margin:8px 0}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#cf3d4a,#ffb347)}
+.tq{font-size:1.02rem;margin:6px 0 10px;color:var(--ink)}
+.trial .ch button.right{border-color:#5fdcc2;background:#16352e}
+.trial .ch button.wrong{border-color:#cf3d4a;background:#3a1418}
+.tpips{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.tpips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2)}
+.tpips i.ok{background:#5fdcc2;border-color:#5fdcc2}.tpips i.no{background:#cf3d4a;border-color:#cf3d4a}
+.mbox.shake{animation:shake .4s}
+.chestm .riddle{font-style:italic;color:#e9d6b0;text-align:center}
+.diary p{font-style:italic;color:#e9d6b0;margin:8px 0}.diary p.miss{color:var(--mute);font-style:normal}.diary small{color:var(--dim)}.diary i{display:block;text-align:right;color:var(--dim)}
+/* the apprentice */
+.walker{display:block;width:60px;height:92px}
+.walker .leg{transform-box:fill-box;transform-origin:50% 0}
+.wtok.walking .walker .leg.l,.corr .walker .leg.l{animation:legl .4s ease-in-out infinite alternate}
+.wtok.walking .walker .leg.r,.corr .walker .leg.r{animation:legl .4s ease-in-out infinite alternate-reverse}
+.wtok.walking .walker .wbody,.corr .walker .wbody{animation:bob .4s ease-in-out infinite alternate}
+.walker .lant{transform-box:fill-box;transform-origin:0 0;animation:swing 1.6s ease-in-out infinite alternate}
+@keyframes legl{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes bob{to{transform:translateY(-2px)}}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+.path{position:relative;padding-left:44px}
+.wtok{position:absolute;left:-4px;top:0;width:44px;height:68px;z-index:2;pointer-events:none}
+.wtok .walker{width:44px;height:68px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.path .step{margin-left:41px}
+/* corridor between rooms */
+.corr{position:fixed;inset:0;z-index:60;background:#050304;overflow:hidden;animation:pop .25s ease-out;cursor:pointer}
+.corr.out{opacity:0;transition:opacity .4s}
+.tun{position:absolute;inset:0;perspective:260px;-webkit-perspective:260px}
+.tfl{position:absolute;left:-60%;right:-60%;bottom:-10%;height:70%;transform-origin:50% 100%;transform:rotateX(76deg);background:repeating-linear-gradient(0deg,#2a1d16 0 46px,#0e0806 46px 52px),#1a110d;background-size:100% 52px;animation:tflow .45s linear infinite}
+.twl{position:absolute;top:-20%;bottom:-20%;width:62%;background:repeating-linear-gradient(90deg,#24170f 0 60px,#0d0806 60px 64px);background-size:64px 100%;animation:twflow .45s linear infinite}
+.twl.l{left:0;transform-origin:0 50%;transform:rotateY(78deg)}
+.twl.r{right:0;transform-origin:100% 50%;transform:rotateY(-78deg);animation-direction:reverse}
+@keyframes tflow{to{background-position:0 52px}}
+@keyframes twflow{to{background-position:64px 0}}
+.tend{position:absolute;left:50%;top:44%;width:90px;height:120px;margin:-60px 0 0 -45px;border-radius:45px 45px 4px 4px;background:radial-gradient(circle at 50% 60%,#ffd98a55,#2a1810 60%,#050304);box-shadow:0 0 60px 20px #000}
+.torch{position:absolute;top:40%;width:10px;height:16px;border-radius:50% 50% 40% 40%;background:#ffb347;box-shadow:0 0 30px 12px #ff8a3d88;animation:torchl 2s linear infinite}
+.torch.l{left:50%}.torch.r{left:50%}
+.torch.l{animation-name:torchl}.torch.r{animation-name:torchr}
+@keyframes torchl{0%{transform:translate(-10px,0) scale(.2);opacity:0}15%{opacity:1}100%{transform:translate(-60vw,-6vh) scale(2.4);opacity:0}}
+@keyframes torchr{0%{transform:translate(10px,0) scale(.2);opacity:0}15%{opacity:1}100%{transform:translate(60vw,-6vh) scale(2.4);opacity:0}}
+.corr .walker.away{position:absolute;left:50%;bottom:8%;width:120px;height:184px;margin-left:-60px;transform-origin:50% 100%;animation:away 2.1s ease-in forwards}
+.corr .walker.away .weyes{display:none}
+@keyframes away{from{transform:scale(1)}to{transform:translateY(-26vh) scale(.32)}}
+.cfly{position:absolute;left:30%;top:30%;width:70px;animation:cfly 2.1s ease-in forwards}
+.cfly svg{width:70px;height:68px}
+@keyframes cfly{from{transform:translate(-30vw,10vh) scale(1.3)}to{transform:translate(20vw,2vh) scale(.3)}}
+.ctext{position:absolute;left:0;right:0;top:12%;text-align:center;font-family:var(--f-brush);font-size:1.6rem;color:var(--gold2);text-shadow:0 2px 10px #000}
+/* new level pieces */
+.vis{animation:visin .45s ease-out;transform-origin:50% 0}
+@keyframes visin{from{transform:perspective(700px) rotateX(10deg);opacity:.4}to{transform:none;opacity:1}}
+.xcard{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#f3e7c9;color:#2a1a10;border:2px solid var(--c)}
+.xcard small{color:#7a5a3a}.xcard p{margin:2px 0 0}
+.xgoals{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.xgoals span{font-size:.78rem;padding:2px 8px;border-radius:10px;border:1px solid var(--c);color:var(--c)}
+.xsort .xpool{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:44px;padding:6px;border-radius:12px;border:1px dashed var(--line2)}
+.xsort .xpool em{color:var(--mute);font-size:.85rem;align-self:center}
+.xbins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.xbin{min-height:120px;padding:8px;border-radius:12px;border:2px solid var(--c);background:rgba(0,0,0,.3);display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.xbin b{color:var(--c);font-size:.9rem;text-align:center}
+.xbin.over{background:rgba(255,217,138,.1)}
+.xchip{min-height:40px;padding:4px 10px;border-radius:10px;background:#2a1e18;border:1.5px solid var(--line2);font-size:.85rem;color:var(--ink);touch-action:none}
+.xchip.picked,.xchip.lifted{border-color:var(--gold2);box-shadow:0 0 10px rgba(255,217,138,.5)}
+.xchip.ok{border-color:#5fdcc2}.xchip.no{border-color:#cf3d4a}
+.spn{display:grid;gap:6px;justify-content:center}
+.xrow{display:flex;align-items:center;gap:8px}.xrow small{width:76px;text-align:right;color:var(--dim);font-size:.75rem}
+.xrow .xb{display:inline-flex;align-items:baseline;justify-content:center;width:26px;height:34px;margin:0 1px;border-radius:6px;background:#0b0706;border:1px solid var(--line2);font-family:var(--f-mono);font-size:1.1rem;padding-top:3px}
+.xrow .xb sub{font-size:.62rem;color:var(--dim);margin-left:1px}
+.xrow .xb.diff{border-color:#ff6b78;background:#3a1418;color:#ffb3ba}
+.xrow .sp{display:inline-block;width:8px}
+.ektab{overflow-x:auto;margin-top:8px}.ektab table{margin:0 auto}
+.clockn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.clockn span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#0b0706;border:1.5px solid var(--line2);font-family:var(--f-mono)}
+.clockn span.hl{border-color:#ff6b78;color:#ffb3ba}
+.kws{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kw{padding:4px;border-radius:8px;background:#0b0706;border:1px solid var(--line2);text-align:center}
+.kw small{display:block;color:var(--dim);font-size:.72rem}.kw b{font-family:var(--f-mono);font-size:.82rem;color:var(--gold2)}
+.kw.hl{border-color:var(--gold2);box-shadow:0 0 8px rgba(255,217,138,.4)}
+.gbox{margin:10px auto 0;max-width:300px;padding:8px;border-radius:12px;border:2px solid #5fdcc2;background:#0f1a18;text-align:center}
+.gbox .gt{color:#5fdcc2;font-family:var(--f-mono);margin-bottom:4px}
+.gbox i{display:block;color:var(--dim);font-style:normal;line-height:1}
+.gst{padding:4px;border-radius:8px;border:1px solid var(--line2)}.gst.on{border-color:var(--gold2)}
+.gst small{display:block;color:var(--dim);font-size:.72rem}.gst b{font-family:var(--f-mono);font-size:.9rem}
+.bday .room{position:relative;height:110px;border-radius:12px;background:radial-gradient(circle at 50% 30%,#3a2440,#120a14);border:1px solid var(--line2);overflow:hidden}
+.bday .room i{position:absolute;width:10px;height:10px;border-radius:50%;background:#d98bd0;box-shadow:0 0 6px #d98bd0;animation:pop .3s}
+.bday .sl{display:flex;align-items:center;gap:10px;margin:10px 0 6px}.bday .sl span{white-space:nowrap}
+.bday input[type=range]{flex:1;accent-color:#d98bd0;min-height:32px}
+.bday .bar{position:relative;height:14px;border-radius:8px;background:#0b0706;border:1px solid var(--line2);overflow:visible}
+.bday .bar div{height:100%;border-radius:8px;background:linear-gradient(90deg,#5a3a6a,#d98bd0);transition:width .15s}
+.bday .bar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--gold2)}
+.sponge .st{display:flex;margin:0 auto;width:300px;height:54px;border-radius:10px;overflow:hidden;border:2px solid #d98bd0}
+.sponge .r{background:#5a3a6a;display:grid;place-items:center;font-family:var(--f-mono);font-size:.85rem}
+.sponge .c{flex:1;background:repeating-linear-gradient(45deg,#1a1020 0 6px,#120a16 6px 12px);display:grid;place-items:center;font-family:var(--f-mono);font-size:.85rem;color:var(--dim)}
+.sponge .blocks{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.sponge .blocks i{font-style:normal;font-family:var(--f-mono);font-size:.75rem;padding:3px 6px;border-radius:6px;background:#2a1e18;border:1px solid #e0a94a;animation:absorb 2.8s ease-in-out infinite}
+@keyframes absorb{0%,60%,100%{transform:none}30%{transform:translateY(-14px);background:#5a3a6a}}
+@media (prefers-reduced-motion:reduce){.cube{transition:none}.sweep,.peek,.corr .walker.away,.cfly,.tfl,.twl,.torch,.vis{animation:none}}
 </style>
 </head>
 <body>
@@ -577,6 +723,7 @@ const REALMS = [
  { id: 'classic', name: '羊皮卷回廊', en: 'Hall of Scrolls', sub: '古典密码：凯撒、频率分析、维吉尼亚、列置换、Playfair、Hill、一次一密', c: '#e0a94a' },
  { id: 'des', name: '费斯特尔双塔', en: 'Twin Towers of Feistel', sub: 'DES：Feistel 一轮、S 盒查表、密钥编排、中间相遇、3DES', c: '#ff8a5c' },
  { id: 'aes', name: '伽罗瓦熔炉', en: 'Forge of Galois', sub: 'AES：GF(2ⁿ) 运算、xtime、S 盒、行移位、列混合、轮结构', c: '#ffb347' },
+ { id: 'hash', name: '回声井', en: 'Well of Echoes', sub: '哈希：原像 / 第二原像 / 碰撞、生日攻击、MAC 与 HMAC、Merkle–Damgård、长度扩展、SHA-3 海绵', c: '#d98bd0' },
  { id: 'mod', name: '余数深渊', en: 'Abyss of Remainders', sub: '模运算、欧几里得、扩展欧几里得求逆、快速幂、φ(n)', c: '#b39ae0' },
  { id: 'rsa', name: '双素之门', en: 'Gate of Two Primes', sub: 'RSA：密钥生成、加密、解密、陷阱、攻破小模数', c: '#ff6b78' },
  { id: 'dh', name: '双焰契约', en: 'Pact of Two Flames', sub: 'Diffie–Hellman、生成元、中间人、ElGamal 与重用密钥攻击', c: '#5fdcc2' },
@@ -584,6 +731,9 @@ const REALMS = [
 ];
 const LV = [];
 const lv = o => { LV.push(o); return o };
+const SOLVE = {}; const p_solve = (id, f) => { SOLVE[id] = f }; // test helpers for act steps
+/* new levels say where they belong (before: id); keep rooms in map order */
+function orderLV() { LV.filter(l => l.before).forEach(l => { LV.splice(LV.indexOf(l), 1); const j = LV.findIndex(x => x.id === l.before); LV.splice(j < 0 ? LV.length : j, 0, l) }); const ri_ = id => REALMS.findIndex(r => r.id === id); LV.sort((a, b) => ri_(a.realm) - ri_(b.realm)) }
 const CODEX = {};
 
 /* ===== save ===== */
@@ -703,7 +853,7 @@ function renderDock(st) {
  } else if (k === 'bin') {
   if (G.bits.length !== st.n) G.bits = '0'.repeat(st.n);
   const grp = st.grp || 4;
-  h = `<div class="bits">${G.bits.split('').map((b, j) => `${j && j % grp === 0 ? '<span class="gap"></span>' : ''}<button class="${b === '1' ? 'on' : ''}" data-b="${j}" aria-label="${tt('第 ' + (j + 1) + ' 位', 'bit ' + (j + 1))}">${b}</button>`).join('')}</div><div class="dockrow"><button class="btn" data-k="clr">${tt('清零', 'Clear')}</button><button class="btn go" data-k="ok">${tt('确认', 'Check')}</button></div>`;
+  h = `<div class="bits ${st.n > 9 ? 'many' : ''}">${G.bits.split('').map((b, j) => `${j && j % grp === 0 ? '<span class="gap"></span>' : ''}<button class="${b === '1' ? 'on' : ''}" data-b="${j}" aria-label="${tt('第 ' + (j + 1) + ' 位', 'bit ' + (j + 1))}">${b}</button>`).join('')}</div><div class="dockrow"><button class="btn" data-k="clr">${tt('清零', 'Clear')}</button><button class="btn go" data-k="ok">${tt('确认', 'Check')}</button></div>`;
  } else if (k === 'ch') {
   const o = typeof st.o === 'function' ? st.o(G.p) : st.o;
   h = `<div class="ch ${st.two ? 'two' : ''}">${(st._perm || o.map((_, j) => j)).map(j => `<button data-c="${j}">${o[j]}</button>`).join('')}</div>`;
@@ -823,6 +973,7 @@ function route() {
  else if (h.startsWith('l-')) play(h.slice(2));
  else home();
  if (!h.startsWith('l-')) mainEl.scrollTop = 0;
+ bgmRoute(h);
 }
 
 /* ===== language, story, relics, achievements ===== */
@@ -839,6 +990,7 @@ const REALM_EN = {
  classic: ['Hall of Scrolls', 'Classical ciphers: Caesar, frequency analysis, Vigenère, columnar transposition, Playfair, Hill, one-time pad'],
  des: ['Twin Towers of Feistel', 'DES: one Feistel round, S-box lookup, key schedule, meet-in-the-middle, 3DES'],
  aes: ['Forge of Galois', 'AES: GF(2ⁿ) arithmetic, xtime, S-box, ShiftRows, MixColumns, round structure'],
+ hash: ['Well of Echoes', 'Hashes: preimages, second preimages and collisions, the birthday attack, MAC and HMAC, Merkle–Damgård, length extension, the SHA-3 sponge'],
  mod: ['Abyss of Remainders', 'Modular arithmetic, Euclid, extended Euclid inverses, fast exponentiation, φ(n)'],
  rsa: ['Gate of Two Primes', 'RSA: key generation, encryption, decryption, pitfalls, breaking a small modulus'],
  dh: ['Pact of Two Flames', 'Diffie–Hellman, generators, man-in-the-middle, ElGamal and key-reuse attacks'],
@@ -849,8 +1001,8 @@ const rSub = r => isEN() ? REALM_EN[r.id][1] : r.sub;
 
 /* ---- story: you are an apprentice archivist dragged below by a scroll that unrolls itself ---- */
 const PROLOGUE = [
- `<p>守夜的第三个晚上，档案馆最深处那卷没有标签的羊皮卷自己展开了。墨迹爬上你的手腕，地板塌陷，你跌进了一座地下档案馆：<b>密码冥府</b>。</p><p>一只叫<b>墨羽</b>的乌鸦落在你肩上：“七位守秘人把七间密室封死了。每间房都要用它自己的数学开锁。拿到七把钥匙，你就能回到地面。”</p>`,
- `<p>On your third night watch, the unlabelled scroll in the deepest stack of the archive unrolled by itself. The ink crawled up your wrist, the floor gave way, and you fell into an underground archive: <b>the Crypta</b>.</p><p>A crow called <b>Inkfeather</b> landed on your shoulder: “Seven secret-keepers sealed seven chambers. Each one only opens to its own mathematics. Win seven keys and you can climb back to the surface.”</p>`
+ `<p>守夜的第三个晚上，档案馆最深处那卷没有标签的羊皮卷自己展开了。墨迹爬上你的手腕，地板塌陷，你跌进了一座地下档案馆：<b>密码冥府</b>。</p><p>一只叫<b>墨羽</b>的乌鸦落在你肩上：“八位守秘人把八间密室封死了。每间房都要用它自己的数学开锁。拿到八把钥匙，你就能回到地面。”</p>`,
+ `<p>On your third night watch, the unlabelled scroll in the deepest stack of the archive unrolled by itself. The ink crawled up your wrist, the floor gave way, and you fell into an underground archive: <b>the Crypta</b>.</p><p>A crow called <b>Inkfeather</b> landed on your shoulder: “Eight secret-keepers sealed eight chambers. Each one only opens to its own mathematics. Win eight keys and you can climb back to the surface.”</p>`
 ];
 const ROOMS = {
  classic: {
@@ -866,7 +1018,12 @@ const ROOMS = {
  aes: {
   keeper: ['熔炉匠·伽尔', 'Gal the Forgesmith'],
   intro: ['熔炉里每个字节都是一个多项式。伽尔用 S 盒混淆、用行移位和列混合扩散，再把轮密钥一锤一锤敲进去。', 'In the forge every byte is a polynomial. Gal confuses them with the S-box, spreads them with ShiftRows and MixColumns, and hammers a round key into each one.'],
-  outro: ['熔炉冷却下来，炉底露出一道向下的阶梯。“对称密码要先共享钥匙，”伽尔说，“可两个从没见过面的人，怎么共享？答案在余数里。”', 'The forge cools and a stair appears beneath it. “Symmetric ciphers need a shared key first,” says Gal. “But how do two strangers share one? The answer lies in remainders.”']
+  outro: ['熔炉冷却下来，炉底露出一口深井。“加密只管别人看不见，”伽尔说，“可你怎么知道消息没被改过？井里的回声会教你给消息按指纹。”', 'The forge cools and a deep well opens beneath it. “Encryption only stops others from seeing,” says Gal. “But how do you know a message wasn’t changed? The echoes in the well will teach you to fingerprint it.”']
+ },
+ hash: {
+  keeper: ['回声', 'the Echo'],
+  intro: ['井里住着回声：你喊什么，它都只回一个固定长度的指纹。长短不同的话，回声一样长；改一个字，回声面目全非。可井壁上已经有人刻下了两句回声一模一样的话……', 'An echo lives in the well: whatever you call, it answers with a fingerprint of fixed length. Long or short, the echo is the same size; change one letter and it is unrecognisable. Yet someone has carved two calls with identical echoes into the wall…'],
+  outro: ['回声安静下来，井底露出一条螺旋阶梯。“指纹能证明没被改过，”回声说，“可还是要先共享一把钥匙。两个陌生人怎么共享？答案在余数里。”', 'The echo falls silent and a spiral stair appears at the bottom. “A fingerprint proves nothing was changed,” it says, “but you still need a shared key first. How do two strangers share one? The answer lies in remainders.”']
  },
  mod: {
   keeper: ['数钟人', 'the Clock-Counter'],
@@ -886,7 +1043,7 @@ const ROOMS = {
  ecc: {
   keeper: ['观星者', 'the Stargazer'],
   intro: ['最后一间房的天花板是一张星图：只有满足 y² ≡ x³ + 2x + 2 (mod 17) 的点才是星。观星者从 P 出发走了 ℓ 步，把步数藏了起来。', 'The ceiling of the last chamber is a star map: only points with y² ≡ x³ + 2x + 2 (mod 17) are stars. The Stargazer walked ℓ steps from P and hid the count.'],
-  outro: ['第七把钥匙转动，头顶的星图裂开一道口子，透进黎明的光。墨羽叼起你的羊皮卷：“你已经把整门课走了一遍。考试那天，记得这些房间。”', 'The seventh key turns, the star map splits open and dawn light pours in. Inkfeather picks up your scroll: “You have walked the whole course. On exam day, remember these rooms.”']
+  outro: ['最后一把钥匙转动，头顶的星图裂开一道口子，透进黎明的光。墨羽叼起你的羊皮卷：“你已经把整门课走了一遍。考试那天，记得这些房间。”', 'The last key turns, the star map splits open and dawn light pours in. Inkfeather picks up your scroll: “You have walked the whole course. On exam day, remember these rooms.”']
  }
 };
 
@@ -950,20 +1107,24 @@ const ACH = [
  { id: 'decrypt10', ic: 'blade', n: ['拆封者', 'Unsealer'], d: ['完成 10 个带“解密”标签的关卡', 'Finish 10 levels tagged decrypt'] },
  { id: 'attacker', ic: 'mask', n: ['攻击者视角', 'Attacker’s Eye'], d: ['完成全部带“攻击”标签的关卡', 'Finish every level tagged attack'] },
  { id: 'keys3', ic: 'key', n: ['半程', 'Halfway Down'], d: ['拿到 3 把房间钥匙', 'Earn 3 chamber keys'] },
- { id: 'keys7', ic: 'key', n: ['七把钥匙', 'Seven Keys'], d: ['拿到全部 7 把房间钥匙，逃出冥府', 'Earn all 7 keys and escape the Crypta'] },
+ { id: 'keys7', ic: 'key', n: ['八把钥匙', 'Eight Keys'], d: ['拿到全部 8 把房间钥匙，逃出冥府', 'Earn all 8 keys and escape the Crypta'] },
  { id: 'letters10', ic: 'envelope', n: ['拆信人', 'Letter Opener'], d: ['读完 10 封守门人的信', 'Read 10 of the keepers’ letters'] },
- { id: 'letters', ic: 'feather', n: ['冥府档案员', 'Archivist of the Crypta'], d: ['读完全部 45 封信，弄懂每种设计的理由', 'Read all 45 letters and learn why every design is the way it is'] },
- { id: 'relics', ic: 'chalice', n: ['收藏家', 'Collector'], d: ['集齐 45 件遗物', 'Collect all 45 relics'] },
+ { id: 'letters', ic: 'feather', n: ['冥府档案员', 'Archivist of the Crypta'], d: ['读完全部守门人的信，弄懂每种设计的理由', 'Read every keeper’s letter and learn why every design is the way it is'] },
+ { id: 'diary', ic: 'scroll', n: ['影子的日记', 'The Shadow’s Diary'], d: ['打开每间房的密码箱，读完蚀影的日记', 'Open every chamber’s chest and read the Blot’s diary'] },
+ { id: 'trial3', ic: 'mask', n: ['与影对视', 'Staring Down the Dark'], d: ['闯过 3 次蚀影的门前考验', 'Pass the Blot’s door trial 3 times'] },
+ { id: 'banish5', ic: 'candle', n: ['驱影人', 'Shadow Chaser'], d: ['把偷看的蚀影赶走 5 次', 'Chase off the peeking Blot 5 times'] },
+ { id: 'relics', ic: 'chalice', n: ['收藏家', 'Collector'], d: ['集齐全部遗物', 'Collect every relic'] },
  { id: 'master', ic: 'crown', n: ['冥府之主', 'Master of the Crypta'], d: ['每一关都拿满 3 簇魂火', '3 flames on every level'] }
-].concat(['classic', 'des', 'aes', 'mod', 'rsa', 'dh', 'ecc'].map(r => ({ id: 'room_' + r, ic: 'door', room: r, n: null, d: null })));
+].concat(REALMS.map(r => r.id).map(r => ({ id: 'room_' + r, ic: 'door', room: r, n: null, d: null })));
 
-const keyOf = rid => { const ls = lvIn(rid); return ls.filter(l => SAVE.stars[l.id]).length >= Math.ceil(ls.length / 2) && cluesOf(rid).length >= 3 };
+/* a key, once won, stays won (new levels must not lock a door that was already open) */
+const keyOf = rid => { const K = SAVE.keys = SAVE.keys || {}; if (K[rid]) return true; const ls = lvIn(rid), ok = ls.filter(l => SAVE.stars[l.id]).length >= Math.ceil(ls.length / 2) && cluesOf(rid).length >= 3; if (ok) { K[rid] = 1; persist() } return ok };
 /* level text in the current language */
 const ENof = l => isEN() && EN[l.id] || {};
 const lvName = l => ENof(l).name || l.name, lvBlurb = l => ENof(l).blurb || l.blurb || '', lvStory = l => ENof(l).story || l.story || '', lvBrief = l => ENof(l).brief || l.brief || '';
 const lvTags = l => l.tags || [];
 const lvAfter = (l, p) => { const f = ENof(l).after || l.after; return f ? f(p || (l.gen ? l.gen(0) : {})) : '' };
-const roomOpen = rid => { const j = REALMS.findIndex(r => r.id === rid); return j === 0 || keyOf(REALMS[j - 1].id) || (SAVE.forced || {})[rid] };
+const roomOpen = rid => { const j = REALMS.findIndex(r => r.id === rid); return j === 0 || keyOf(REALMS[j - 1].id) || (SAVE.forced || {})[rid] || lvIn(rid).some(l => SAVE.stars[l.id]) };
 const keysN = () => REALMS.filter(r => keyOf(r.id)).length;
 const relicsN = () => LV.filter(l => SAVE.stars[l.id]).length;
 const achName = a => a.room ? tt(`逃出${realmOf(a.room).name}`, `Out of the ${REALM_EN[a.room][0]}`) : pickL(a.n);
@@ -976,7 +1137,7 @@ function achCheck() {
   first: () => relicsN() >= 1, perfect: () => LV.some(l => S.stars[l.id] === 3), streak3: () => (st.streak || 0) >= 3,
   nohint10: () => Object.keys(st.nohint || {}).length >= 10, random5: () => (st.random || 0) >= 5, lens3: () => Object.keys(S.lens || {}).length >= 3,
   decrypt10: () => has('解密').filter(l => S.stars[l.id]).length >= 10, attacker: () => has('攻击').every(l => S.stars[l.id]),
-  keys3: () => keysN() >= 3, keys7: () => keysN() >= 7, letters10: () => Object.keys(S.letters || {}).length >= 10, letters: () => LV.every(l => (S.letters || {})[l.id]), relics: () => relicsN() >= LV.length, master: () => LV.every(l => S.stars[l.id] === 3)
+  keys3: () => keysN() >= 3, keys7: () => keysN() >= REALMS.length, letters10: () => Object.keys(S.letters || {}).length >= 10, letters: () => LV.every(l => (S.letters || {})[l.id]), relics: () => relicsN() >= LV.length, diary: () => REALMS.every(r => (S.chest || {})[r.id]), trial3: () => Object.keys(S.trial || {}).length >= 3, banish5: () => (st.banish || 0) >= 5, master: () => LV.every(l => S.stars[l.id] === 3)
  };
  ACH.forEach(a => { if (got[a.id]) return; const ok = a.room ? lvIn(a.room).every(l => S.stars[l.id]) : test[a.id](); if (ok) { got[a.id] = Date.now(); fresh.push(a) } });
  if (fresh.length) persist();
@@ -1160,6 +1321,11 @@ const CLUES = {
   [['ECB 的企鹅', 'The ECB penguin'], ['同一把钥匙下，ECB 模式里相同的明文块得到相同的密文块，图片轮廓会原样露出来。要用 CBC、CTR 或 GCM（GCM 还附带完整性校验）。', 'Under one key, ECB maps equal plaintext blocks to equal ciphertext blocks, so an image’s outline shows through. Use CBC, CTR or GCM (GCM also checks integrity).']],
   [['Rijndael 的来历', 'Where AES came from'], ['1997 年 NIST 公开征集，比利时的 Rijndael 在 2000 年胜出，2001 年成为 FIPS-197。块长固定 128 位，密钥 128 / 192 / 256 位。', 'NIST held an open contest in 1997; the Belgian Rijndael won in 2000 and became FIPS-197 in 2001. Block 128 bits, keys 128 / 192 / 256 bits.']]
  ],
+ hash: [
+  [['哈希不是加密', 'A hash is not encryption'], ['哈希没有钥匙、不可逆，谈不上“解密”。网站存密码要用<b>加盐的慢哈希</b>（bcrypt、scrypt、Argon2），让每次猜测都很贵。', 'A hash has no key and can’t be reversed, so there is no “decryption”. Websites store passwords with a <b>salted, slow hash</b> (bcrypt, scrypt, Argon2) so every guess is expensive.']],
+  [['MAC 还是签名', 'MAC or signature'], ['MAC 用<b>共享</b>密钥：双方都能生成，所以做不到不可否认。数字签名用<b>私钥</b>生成、公钥验证，第三方也能验，才有不可否认。', 'A MAC uses a <b>shared</b> key: both sides can create it, so it gives no non-repudiation. A signature is made with a <b>private</b> key and checked with the public key, so third parties can verify it: non-repudiation.']],
+  [['SHA 家族', 'The SHA family'], ['SHA-1（1995，160 位，2017 年被实际碰撞）→ SHA-2（2001，224–512 位，仍然安全，MD 结构）→ SHA-3（2015，Keccak 海绵，结构完全不同）。', 'SHA-1 (1995, 160 bits, a real collision in 2017) → SHA-2 (2001, 224–512 bits, still secure, Merkle–Damgård) → SHA-3 (2015, the Keccak sponge, a completely different design).']]
+ ],
  mod: [
   [['逆元的条件', 'When an inverse exists'], ['a⁻¹ mod n 存在 ⇔ <b>gcd(a, n) = 1</b>。所以 RSA 要求 gcd(e, φ(n)) = 1，仿射密码要求 gcd(a, 26) = 1。', 'a⁻¹ mod n exists ⇔ <b>gcd(a, n) = 1</b>. That is why RSA needs gcd(e, φ(n)) = 1 and the affine cipher needs gcd(a, 26) = 1.']],
   [['费马小定理', 'Fermat’s little theorem'], ['p 是素数、p ∤ a 时 a^(p−1) ≡ 1 (mod p)。它是欧拉定理 n = p 时的特例：φ(p) = p − 1。', 'For prime p with p ∤ a, a^(p−1) ≡ 1 (mod p): Euler’s theorem with n = p, since φ(p) = p − 1.']],
@@ -1221,16 +1387,16 @@ function home() {
  const achN = Object.keys(SAVE.ach || {}).length;
  view.innerHTML = `<section class="hero">${ART.scene()}<h1>${tt('密码冥府', 'The Crypta')}</h1><div class="en">${tt('Crypta · a descent through ciphers', 'a descent through ciphers · 密码冥府')}</div></section>
  <details class="brief prolog" ${relicsN() ? '' : 'open'}><summary>${tt('序章：坠入档案馆', 'Prologue: the fall')}</summary><div class="who">${ART.crow(54)}<div class="story">${pickL(PROLOGUE)}</div></div>
- <p class="rule">${tt('每间密室里：点架子上的<b>物件</b>进入谜题，解开得到遗物；翻动<b>画框</b>、拉开<b>抽屉</b>、用<b>放大镜</b>照墙上的铭文，能找到藏着知识点的<b>线索</b>。过一半谜题、找齐 3 条线索，就拿到这间房的<b>钥匙</b>，门会打开。', 'In each chamber: tap an <b>object</b> on the shelves to enter its puzzle and win a relic; tilt the <b>painting</b>, pull the <b>drawer</b> and sweep the <b>lens</b> over the wall to find <b>clues</b> that hold key facts. Solve half the puzzles and find all 3 clues to earn the chamber’s <b>key</b>; then the door opens.')}</p></details>
- <div class="stats"><div><b>${keysN()}/7</b><span>${tt('房间钥匙', 'keys')}</span></div><div><b>${done}/${LV.length}</b><span>${tt('遗物', 'relics')}</span></div><div><b>${cluesN()}/21</b><span>${tt('线索', 'clues')}</span></div><div><b>${got}/${tot}</b><span>${tt('魂火', 'flames')}</span></div></div>
+ <p class="rule">${tt('每间密室有四面墙，左右滑动或点箭头转身。<b>架子</b>上的物件是谜题，解开得到遗物；在场景里找<b>火柴</b>点亮蜡烛，烛光会照出藏起来的<b>铜钥匙</b>；钥匙开抽屉、<b>放大镜</b>照铭文、翻开<b>画框</b>，能找到 3 条<b>线索</b>；箱子上的<b>密码锁</b>藏着一页日记。过一半谜题、找齐 3 条线索就拿到房间<b>钥匙</b>，但开门前还得闯过<b>蚀影</b>的限时考验。', 'Each chamber has four walls: swipe or tap the arrows to turn. Objects on the <b>shelves</b> are puzzles that win relics. Find <b>matches</b> to light the candle, and its light shows where the <b>brass key</b> hides; the key opens the drawer, the <b>lens</b> reads the inscription, the <b>painting</b> tilts, giving 3 <b>clues</b>; the chest’s <b>combination lock</b> guards a diary page. Solve half the puzzles and find the 3 clues to earn the room’s <b>key</b>, then get past the <b>Blot</b>’s timed trial at the door.')}</p></details>
+ <div class="stats"><div><b>${keysN()}/${REALMS.length}</b><span>${tt('房间钥匙', 'keys')}</span></div><div><b>${done}/${LV.length}</b><span>${tt('遗物', 'relics')}</span></div><div><b>${cluesN()}/${REALMS.length * 3}</b><span>${tt('线索', 'clues')}</span></div><div><b>${got}/${tot}</b><span>${tt('魂火', 'flames')}</span></div></div>
  <div class="ctl"><button class="btn" data-go="#relics">${ART.relic('chalice', 22)}${tt('遗物柜', 'Relics')}</button><button class="btn" data-go="#clues">${ART.relic('scroll', 22)}${tt('线索簿', 'Clue book')}</button><button class="btn" data-go="#ach">${ART.relic('crest', 22)}${tt('成就', 'Achievements')} ${achN}/${ACH.length}</button></div>
  <h2 class="sect">${tt('冥府地图', 'Map of the Crypta')}</h2>
- <div class="path">${REALMS.map((r, j) => { const ls = lvIn(r.id), n = ls.filter(l => SAVE.stars[l.id]).length, open = roomOpen(r.id), key = keyOf(r.id), esc = lvIn(r.id).every(l => SAVE.stars[l.id]); return `<button class="room ${open ? '' : 'locked'} ${key ? 'haskey' : ''}" style="--c:${r.c}" data-room="${r.id}"><div class="dr">${ART.relic('door', 58)}${open ? '' : `<span class="pl">${ART.padlock()}</span>`}</div><div class="tx"><div class="no">${tt('第 ' + (j + 1) + ' 间', 'Chamber ' + (j + 1))}</div><h3>${rName(r)}</h3><div class="s">${rSub(r)}</div><div class="badges"><span>${ART.relic('star', 16)} ${n}/${ls.length}</span><span>${ART.relic('scroll', 16)} ${cluesOf(r.id).length}/3</span><span class="${key ? 'k on' : 'k'}">${ART.relic('key', 16)} ${key ? tt('钥匙到手', 'key won') : tt('未得钥匙', 'no key yet')}</span>${esc ? `<span class="k on">${tt('全通', 'cleared')}</span>` : ''}</div></div></button>${j < 6 ? '<div class="step" aria-hidden="true"></div>' : ''}` }).join('')}</div>
- <div class="ctl" style="margin-top:18px"><button class="btn" id="rnd">${tt('随机挑一关', 'Random level')}</button><button class="btn" id="snd" aria-pressed="${sndOn()}">${sndOn() ? tt('🔔 音效：开', '🔔 Sound: on') : tt('🔕 音效：关', '🔕 Sound: off')}</button>${langBtn()}</div>
- <p class="foot">${tt('内容依据 ICS 课程讲义与第 1–9 周笔记。进度只保存在这台设备的浏览器里。', 'Based on the ICS lecture slides and week 1–9 notes. Progress is saved only in this browser.')}</p>`;
+ <div class="path" id="mpath"><div class="wtok" id="wtok">${walkerSVG()}</div>${REALMS.map((r, j) => { const ls = lvIn(r.id), n = ls.filter(l => SAVE.stars[l.id]).length, open = roomOpen(r.id), key = keyOf(r.id), esc = lvIn(r.id).every(l => SAVE.stars[l.id]); return `<button class="room ${open ? '' : 'locked'} ${key ? 'haskey' : ''}" style="--c:${r.c}" data-room="${r.id}"><div class="dr">${ART.relic('door', 58)}${open ? '' : `<span class="pl">${ART.padlock()}</span>`}</div><div class="tx"><div class="no">${tt('第 ' + (j + 1) + ' 间', 'Chamber ' + (j + 1))}</div><h3>${rName(r)}</h3><div class="s">${rSub(r)}</div><div class="badges"><span>${ART.relic('star', 16)} ${n}/${ls.length}</span><span>${ART.relic('scroll', 16)} ${cluesOf(r.id).length}/3</span><span class="${key ? 'k on' : 'k'}">${ART.relic('key', 16)} ${key ? tt('钥匙到手', 'key won') : tt('未得钥匙', 'no key yet')}</span>${esc ? `<span class="k on">${tt('全通', 'cleared')}</span>` : ''}</div></div></button>${j < REALMS.length - 1 ? '<div class="step" aria-hidden="true"></div>' : ''}` }).join('')}</div>
+ <div class="ctl" style="margin-top:18px"><button class="btn" id="rnd">${tt('随机挑一关', 'Random level')}</button>${bgmBtn()}<button class="btn" id="snd" aria-pressed="${sndOn()}">${sndOn() ? tt('🔔 音效：开', '🔔 Sound: on') : tt('🔕 音效：关', '🔕 Sound: off')}</button>${langBtn()}</div>
+ <p class="foot">${tt('内容依据 ICS 课程讲义、第 1–9 周笔记和练习课 Ex1–Ex6。进度只保存在这台设备的浏览器里。', 'Based on the ICS lecture slides, week 1–9 notes and Exercises 1–6. Progress is saved only in this browser.')}</p>`;
  view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
  view.querySelectorAll('[data-room]').forEach(b => b.onclick = () => {
-  const rid = b.dataset.room; if (roomOpen(rid)) { location.hash = '#r-' + rid; return }
+  const rid = b.dataset.room; if (roomOpen(rid)) { walkMap(rid, () => location.hash = '#r-' + rid); return }
   const j = REALMS.findIndex(r => r.id === rid), prev = REALMS[j - 1];
   clunk(); modal(`<div class="mlock">${ART.padlock('big')}</div><h3>${tt('门锁着', 'The door is locked')}</h3><p>${tt(`要先拿到<b>${prev.name}</b>的钥匙：那间房过一半谜题，并找齐 3 条线索。`, `You need the key of the <b>${REALM_EN[prev.id][0]}</b>: solve half its puzzles and find its 3 clues.`)}</p><div class="acts"><button class="btn go" id="mgo">${tt('去上一间房', 'Go to that chamber')}</button><button class="btn" id="mforce">${tt('从门缝挤进去（复习用）', 'Squeeze through (study mode)')}</button></div>`);
   $('#mgo').onclick = () => { closeModal(); location.hash = '#r-' + prev.id };
@@ -1238,74 +1404,10 @@ function home() {
  });
  $('#rnd').onclick = () => { const l = pick(LV); location.hash = '#l-' + l.id };
  $('#snd').onclick = () => { SAVE.snd = !sndOn(); persist(); if (sndOn()) chime(true); home() };
- bindLang();
+ bindLang(); bindBgm(); placeWalker(SAVE.at || 'classic', false);
 }
 
-/* ---- a chamber ---- */
-const RS = {}; // transient: painting tilted / drawer open per room
-function roomSVG(rid) {
- const r = realmOf(rid), ls = lvIn(rid), found = cluesOf(rid), key = keyOf(rid), st = RS[rid] || {};
- const slots = [[44, 290], [112, 290], [180, 290], [248, 290], [316, 290], [44, 378], [112, 378], [180, 378], [248, 378]];
- const objs = ls.map((l, j) => { const [x, y] = slots[j], s = SAVE.stars[l.id] || 0; return `<g class="obj ${s ? 'got' : ''}" data-lv="${l.id}" role="button" tabindex="0" aria-label="${j + 1}. ${lvName(l)}"><ellipse cx="${x}" cy="${y + 2}" rx="26" ry="5" fill="#000" opacity=".45"/>${s ? `<circle cx="${x}" cy="${y - 22}" r="26" fill="${r.c}" opacity=".18"/>` : ''}<g transform="translate(${x - 22} ${y - 46})"><svg width="44" height="44" viewBox="0 0 48 48" class="${s ? '' : 'dim'}">${ART.relicRaw(META[l.id].ic)}</svg></g><circle cx="${x + 20}" cy="${y - 44}" r="9" fill="#120b0a" stroke="${r.c}" stroke-width="1.5"/><text x="${x + 20}" y="${y - 40}" text-anchor="middle" font-size="11" fill="${r.c}" font-family="Georgia,serif">${j + 1}</text>${[0, 1, 2].map(k => `<circle cx="${x - 8 + k * 8}" cy="${y + 12}" r="2.6" fill="${k < s ? '#ffb347' : '#3a2a20'}"/>`).join('')}<rect x="${x - 30}" y="${y - 58}" width="60" height="76" fill="#000" fill-opacity=".01"/></g>` }).join('');
- const scrap = (x, y, k) => found.includes(k) ? '' : `<g class="scrap" data-clue="${k}" role="button" aria-label="${tt('线索纸条', 'clue scrap')}"><rect x="${x - 15}" y="${y - 10}" width="30" height="20" rx="2" fill="#e9dcb8" stroke="#6a4a2a" transform="rotate(-8 ${x} ${y})"/><path d="M${x - 9} ${y - 3}h16M${x - 9} ${y + 3}h12" stroke="#6a4a2a" stroke-width="1.2" transform="rotate(-8 ${x} ${y})"/><circle cx="${x}" cy="${y}" r="24" fill="#ffd98a" opacity=".12"><animate attributeName="opacity" values=".05;.25;.05" dur="1.8s" repeatCount="indefinite"/></circle></g>`;
- return `<svg viewBox="0 0 360 460" class="roomsvg" role="img" aria-label="${rName(r)}">
- <defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1310"/><stop offset="1" stop-color="#2e1f19"/></linearGradient><radialGradient id="lt" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="${r.c}" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
- <rect width="360" height="460" fill="url(#wl)"/>${Array.from({ length: 9 }, (_, j) => `<path d="M0 ${24 + j * 28}H360" stroke="#000" stroke-opacity=".35"/>${Array.from({ length: 6 }, (_, k) => `<path d="M${(k * 64 + (j % 2) * 32) % 360} ${24 + j * 28}v28" stroke="#000" stroke-opacity=".3"/>`).join('')}`).join('')}
- <path d="M0 262H360V460H0z" fill="#1a110d"/><path d="M0 262H360" stroke="#000" stroke-width="3"/>
- <rect width="360" height="460" fill="url(#lt)"/>
- <!-- door -->
- <g class="door ${key ? 'open' : ''}" role="button" data-door="1" aria-label="${tt('门', 'door')}"><path d="M136 256V110a44 44 0 0188 0v146z" fill="#0b0706" stroke="#000" stroke-width="3"/>${key ? `<path d="M140 256V112a40 40 0 0180 0v144z" fill="${r.c}" opacity=".35"><animate attributeName="opacity" values=".2;.45;.2" dur="2.4s" repeatCount="indefinite"/></path><path d="M140 256V112a40 40 0 0116-32v176z" fill="#3a2a20" stroke="#000" stroke-width="2"/>` : `<path d="M140 256V112a40 40 0 0180 0v144z" fill="#3a2a20" stroke="#000" stroke-width="2"/><path d="M180 72v184" stroke="#000" stroke-width="2"/>${[120, 160, 200, 240].map(y => `<path d="M142 ${y}h76" stroke="#000" stroke-opacity=".5"/>`).join('')}<g transform="translate(162 150) scale(.6)"><path d="M14 40V22C14 10 21 4 30 4s16 6 16 18v18" fill="none" stroke="#c9a15a" stroke-width="7"/><rect x="4" y="34" width="52" height="40" rx="8" fill="#5a3a16" stroke="#000" stroke-width="3"/><circle cx="30" cy="50" r="5" fill="#120b0a"/></g>`}</g>
- <!-- painting (clue 0 behind it) -->
- <g><rect x="26" y="60" width="78" height="70" fill="#0b0706" stroke="#000"/><path d="M30 64h70v62H30z" fill="none" stroke="#2a1d16" stroke-dasharray="3 4"/>
- <g class="paint" data-paint="1" role="button" aria-label="${tt('画框', 'painting')}" transform="${st.paint ? 'rotate(72 26 60)' : ''}"><rect x="22" y="56" width="86" height="78" rx="3" fill="#4a3020" stroke="#000" stroke-width="2.5"/><rect x="30" y="64" width="70" height="62" fill="#1d2a28"/><circle cx="54" cy="88" r="10" fill="${r.c}" opacity=".5"/><path d="M30 122l22-20 14 12 12-8 22 16z" fill="#0f1513"/><path d="M65 56l0-12" stroke="#000" stroke-width="2"/></g>${st.paint ? scrap(64, 96, 0) : ''}</g>
- <!-- inscription (clue 2, needs the lens) -->
- <g class="insc" data-lens="1" role="button" aria-label="${tt('墙上的铭文（用放大镜看）', 'wall inscription (use the lens)')}"><rect x="250" y="58" width="92" height="88" rx="6" fill="#2a221c" stroke="#000" stroke-width="2.5"/>${Array.from({ length: 6 }, (_, j) => `<path d="M260 ${74 + j * 12}h${60 + (j * 13) % 16}" stroke="#6a5a48" stroke-width="2" opacity=".35" stroke-dasharray="${3 + j % 3} 3"/>`).join('')}<g transform="translate(316 120)"><circle r="12" fill="#120b0a" stroke="#e8b452" stroke-width="2"/><circle cx="-2" cy="-2" r="5" fill="none" stroke="#5fdcc2" stroke-width="2"/><path d="M2 2l5 5" stroke="#5fdcc2" stroke-width="2.5"/></g>${found.includes(2) ? `<text x="296" y="140" text-anchor="middle" font-size="9" fill="#5fdcc2">✓</text>` : ''}</g>
- <!-- the keeper (a ghost with a lantern) and Inkfeather on the door arch -->
- <g transform="translate(64 196)"><g class="keeperg" data-keeper="1" role="button" aria-label="${tt('守门人', 'the keeper')}: ${pickL(ROOMS[rid].keeper)}">${ART.keeperRaw(r.c)}<rect x="-26" y="-40" width="60" height="90" fill="#000" fill-opacity=".01"/></g></g>
- <g transform="translate(155 19) scale(.76)"><g class="crowg" data-crow="1" role="button" aria-label="${tt('墨羽（乌鸦）', 'Inkfeather the crow')}">${ART.crowRaw()}<rect x="0" y="6" width="66" height="58" fill="#000" fill-opacity=".01"/></g></g>
- <!-- candle -->
- <g transform="translate(232 214)" class="candle" data-candle="1" role="button" aria-label="${tt('蜡烛', 'candle')}"><rect x="-5" y="0" width="10" height="38" fill="#e8dcc0" stroke="#000"/><path d="M0 -14c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z" fill="#ffb347"><animateTransform attributeName="transform" type="scale" values="1 1;0.92 1.08;1 1" dur="1.2s" repeatCount="indefinite"/></path><circle class="halo" r="30" cy="-6" fill="#ffb347" opacity=".08"/><rect x="-16" y="-24" width="32" height="64" fill="#000" fill-opacity=".01"/></g>
- <!-- shelves -->
- <rect x="8" y="292" width="344" height="9" fill="#3a2418" stroke="#000" stroke-width="2"/><rect x="8" y="380" width="272" height="9" fill="#3a2418" stroke="#000" stroke-width="2"/>
- <!-- cabinet with drawer (clue 1) -->
- <rect x="288" y="330" width="64" height="120" rx="4" fill="#2f1e15" stroke="#000" stroke-width="2.5"/>${st.drawer ? scrap(320, 400, 1) : ''}
- <g class="drawer" data-drawer="1" role="button" aria-label="${tt('抽屉', 'drawer')}" transform="${st.drawer ? 'translate(0 26)' : ''}"><rect x="292" y="386" width="56" height="28" rx="3" fill="#4a3020" stroke="#000" stroke-width="2"/><circle cx="320" cy="400" r="3.5" fill="#e8b452" stroke="#000"/></g>
- <rect x="292" y="420" width="56" height="26" rx="3" fill="#3a2418" stroke="#000" stroke-width="2"/>
- ${objs}
- </svg>`;
-}
-function realm(rid) {
- const r = realmOf(rid); if (!r) return home();
- if (!roomOpen(rid)) { location.hash = '#home'; return }
- dock.classList.remove('on');
- setTop('#home', rName(r), tt(r.en, r.name));
- const R = ROOMS[rid], found = cluesOf(rid), ls = lvIn(rid), n = ls.filter(l => SAVE.stars[l.id]).length, need = Math.ceil(ls.length / 2);
- view.innerHTML = `<div class="brief roomstory"><div class="who">${ART.crow(46)}<div><div class="story">${pickL(R.intro)}</div></div></div></div>
- <div class="roomwrap">${roomSVG(rid)}</div>
- <div class="roomhud"><span>${ART.relic('star', 18)} ${tt('谜题', 'puzzles')} ${n}/${ls.length}${tt(`（开门要 ${need}）`, ` (need ${need})`)}</span><span>${ART.relic('scroll', 18)} ${tt('线索', 'clues')} ${found.length}/3</span><span class="${keyOf(rid) ? 'on' : ''}">${ART.relic('key', 18)} ${keyOf(rid) ? tt('钥匙到手', 'key won') : tt('还没有钥匙', 'no key yet')}</span></div>
- <p class="cap">${tt('点物件进入谜题 · 画框、抽屉、墙上的铭文里藏着线索', 'Tap objects to play · clues hide behind the painting, in the drawer, and on the wall')}</p>
- ${CODEX[rid] ? `<details class="codex"><summary>${tt('密卷 · 本房间要背的公式', 'Codex · formulas to remember')}</summary>${isEN() && ENX[rid] ? ENX[rid] : CODEX[rid]}</details>` : ''}
- <div class="lvls">${ls.map((l, i) => `<button class="lv" style="--c:${r.c}" data-go="#l-${l.id}"><div class="no">${i + 1}</div><div class="tx"><b>${lvName(l)}</b><span>${lvTags(l).map(t => `<i class="tag ${t === '加密' ? 'e' : t === '解密' ? 'd' : t === '攻击' ? 'x' : ''}">${tagT(t)}</i>`).join('')}${lvBlurb(l)}</span></div><div class="st">${flames(SAVE.stars[l.id] || 0, 3, 'l' + i)}</div></button>`).join('')}</div>`;
- view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
- wireRoom(rid);
-}
-function wireRoom(rid) {
- const svg = view.querySelector('.roomsvg'); if (!svg) return;
- const redraw = () => { view.querySelector('.roomwrap').innerHTML = roomSVG(rid); wireRoom(rid) };
- svg.querySelectorAll('[data-lv]').forEach(o => { o.onclick = () => { tick(); o.classList.add('poke'); setTimeout(() => location.hash = '#l-' + o.dataset.lv, 260) }; o.onkeydown = e => { if (e.key === 'Enter') o.onclick() } });
- const pt = svg.querySelector('[data-paint]'); if (pt) pt.onclick = () => { RS[rid] = Object.assign(RS[rid] || {}, { paint: !(RS[rid] || {}).paint }); clunk(); redraw() };
- const dr = svg.querySelector('[data-drawer]'); if (dr) dr.onclick = () => { RS[rid] = Object.assign(RS[rid] || {}, { drawer: !(RS[rid] || {}).drawer }); tone(220, .2, 'triangle', .06); redraw() };
- svg.querySelectorAll('.scrap').forEach(s => s.onclick = e => { e.stopPropagation(); takeClue(rid, +s.dataset.clue, redraw) });
- const cr = svg.querySelector('[data-crow]'); if (cr) cr.onclick = () => { hop(cr); caw(); say(rid, 'crow', crowLine(rid)) };
- const kp = svg.querySelector('[data-keeper]'); if (kp) kp.onclick = () => { tone(330, .5, 'sine', .05); say(rid, 'keeper', keeperLine(rid)) };
- const cd = svg.querySelector('[data-candle]'); if (cd) cd.onclick = () => { cd.classList.remove('flare'); void cd.getBBox(); cd.classList.add('flare'); tone(660, .25, 'sine', .04); svg.classList.toggle('lit') };
- const ins = svg.querySelector('[data-lens]'); if (ins) ins.onclick = () => lensView(rid, redraw);
- const door = svg.querySelector('[data-door]'); if (door) door.onclick = () => {
-  const j = REALMS.findIndex(r => r.id === rid), nx = REALMS[j + 1];
-  if (!keyOf(rid)) { clunk(); const ls = lvIn(rid); toast(tt(`门锁着：还差 ${Math.max(0, Math.ceil(ls.length / 2) - ls.filter(l => SAVE.stars[l.id]).length)} 个谜题、${3 - cluesOf(rid).length} 条线索`, `Locked: ${Math.max(0, Math.ceil(ls.length / 2) - ls.filter(l => SAVE.stars[l.id]).length)} puzzles and ${3 - cluesOf(rid).length} clues to go`), 'lock'); return }
-  fanfare(); storyModal(rid, nx);
- };
-}
+/* the chamber itself (3D walls, inventory, events) lives in world.js */
 /* little characters: hop, caw, speech bubbles */
 function hop(g) { g.classList.remove('hop'); void g.getBBox(); g.classList.add('hop') }
 function caw() { if (!sndOn()) return; tone(520, .09, 'sawtooth', .035); setTimeout(() => tone(430, .12, 'sawtooth', .03), 110) }
@@ -1313,9 +1415,14 @@ const CROW_N = {};
 function crowLine(rid) {
  const f = cluesOf(rid), ls = lvIn(rid), solved = ls.filter(l => SAVE.stars[l.id]), need = Math.max(0, Math.ceil(ls.length / 2) - solved.length);
  const tips = [];
- if (!f.includes(0)) tips.push(tt('那幅画挂歪了……推一下试试？', 'That painting hangs crooked… give it a push?'));
- if (!f.includes(1)) tips.push(tt('右下角的抽屉没关严，我闻到了纸的味道。', 'The drawer in the corner isn’t shut. I smell paper.'));
- if (!f.includes(2)) tips.push(tt('墙上的字太淡了，我的眼睛看不清。用放大镜！', 'The writing on the wall is too faint for my eye. Use the lens!'));
+ const inv = SAVE.inv || {}, lit = (SAVE.lit || {})[rid], rk = (SAVE.rk || {})[rid] || 0;
+ if (!lit) tips.push(inv.match ? tt('蜡烛灭了。先在下面的背包里点“火柴”，再点门边的蜡烛。', 'The candle is out. Tap “Matches” in your bag below, then the candle by the door.') : tt('太黑了……门边的壁龛里好像有东西在发光。', 'Too dark… something glows in the niche beside the door.'));
+ if (lit && !rk) tips.push(tt(`烛光一照，有个地方在闪。去${pickL(SPOTN[KEYSPOT[rid]])}那儿找找。`, `In the candlelight something glints. Look at the ${pickL(SPOTN[KEYSPOT[rid]])}.`));
+ if (lit && !inv.lens) tips.push(tt('地毯的一角翘起来了，下面压着什么？', 'A corner of the rug is lifted. Something underneath?'));
+ if (!f.includes(0)) tips.push(tt('画与柜那面墙上的画挂歪了……推一下试试？', 'The painting on the cabinet wall hangs crooked… give it a push?'));
+ if (!f.includes(1)) tips.push(rk === 1 ? tt('你有铜钥匙了！点背包里的钥匙，再点抽屉。', 'You have the brass key! Tap it in your bag, then the drawer.') : tt('柜子的抽屉锁着，钥匙孔是铜的。', 'The cabinet drawer is locked; the keyhole is brass.'));
+ if (!f.includes(2)) tips.push(tt('铭文墙上的字太淡了。拿着放大镜去照！', 'The writing on the inscription wall is too faint. Hold the lens up to it!'));
+ if (!(SAVE.chest || {})[rid]) tips.push(tt('铭文墙下的箱子有三位密码锁，箱盖上刻着谜语。', 'The chest under the inscription has a 3-digit lock and a riddle on its lid.'));
  if (need) tips.push(tt(`再解开 ${need} 个谜题，门就会认你。架子上的东西都能点。`, `Solve ${need} more puzzle${need > 1 ? 's' : ''} and the door will know you. Everything on the shelves can be tapped.`));
  if (keyOf(rid)) tips.push(tt('钥匙在你手里了，点门！', 'You have the key. Tap the door!'));
  const facts = solved.filter(l => META[l.id].real).map(l => pickL(META[l.id].real)).concat(f.map(k => pickL(CLUES[rid][k][1])));
@@ -1330,7 +1437,7 @@ function keeperLine(rid) {
  return `<b>${pickL(ROOMS[rid].keeper)}</b>${tt('：还记得我在“', ': Remember my letter in “')}${lvName(l)}${tt('”里写的吗？', '”?')} ${(w.match(/^[\s\S]*?(?:[。！？!?]|\.(?=\s|$))/) || [w])[0]}`;
 }
 function say(rid, who, html) {
- const w = view.querySelector('.roomwrap'); if (!w) return;
+ const w = view.querySelector('#stage') || view.querySelector('.roomwrap'); if (!w) return;
  w.querySelectorAll('.bubble').forEach(b => b.remove());
  const b = document.createElement('div'); b.className = 'bubble ' + who; b.innerHTML = html; b.setAttribute('role', 'status');
  w.appendChild(b); setTimeout(() => b.classList.add('out'), 6500); setTimeout(() => b.remove(), 7000);
@@ -1339,7 +1446,7 @@ function say(rid, who, html) {
 function storyModal(rid, nx) {
  const R = ROOMS[rid];
  modal(`<div class="mlock">${ART.doorSwing(realmOf(rid).c)}</div><h3>${tt('钥匙转动了', 'The key turns')}</h3><div class="story">${pickL(R.outro)}</div><div class="acts">${nx ? `<button class="btn go" id="mnext">${tt('走进下一间：', 'Enter: ')}${rName(nx)}</button>` : `<button class="btn go" id="mnext">${tt('回到地面（地图）', 'Back to the surface (map)')}</button>`}</div>`, 'story');
- $('#mnext').onclick = () => { closeModal(); location.hash = nx ? '#r-' + nx.id : '#home' };
+ $('#mnext').onclick = () => { closeModal(); corridor(() => { location.hash = nx ? '#r-' + nx.id : '#home' }, nx ? rName(nx) : tt('回到地面', 'Back to the surface')) };
 }
 function takeClue(rid, k, redraw) {
  const f = cluesOf(rid), before = keyOf(rid);
@@ -1400,8 +1507,8 @@ function knowCard(l, p, withPlay) {
  ${withPlay ? `<div class="acts"><button class="btn" id="mplay">${tt('再玩一次', 'Play again')}</button></div>` : ''}</div>`;
 }
 function cluesPage() {
- dock.classList.remove('on'); setTop('#home', tt('线索簿', 'Clue book'), `${cluesN()}/21`);
- view.innerHTML = `<p class="cap">${tt('每间房 3 条：画框背后、抽屉里、铭文上（要用放大镜）。', 'Three per chamber: behind the painting, in the drawer, and on the inscription (lens needed).')}</p>${REALMS.map(r => `<h2 class="sect" style="color:${r.c}">${rName(r)}</h2><div class="clues">${CLUES[r.id].map(([t, x], k) => cluesOf(r.id).includes(k) ? `<div class="clue on"><b>${pickL(t)}</b><p>${pickL(x)}</p></div>` : `<div class="clue"><b>${tt('？？？', '???')}</b><p>${[tt('画框背后', 'behind the painting'), tt('抽屉里', 'in the drawer'), tt('铭文上，用放大镜', 'on the inscription, with the lens')][k]}</p></div>`).join('')}</div>`).join('')}`;
+ dock.classList.remove('on'); setTop('#home', tt('线索簿', 'Clue book'), `${cluesN()}/${REALMS.length * 3}`);
+ view.innerHTML = `<p class="cap">${tt('每间房 3 条：画框背后、抽屉里、铭文上（要用放大镜）。', 'Three per chamber: behind the painting, in the drawer, and on the inscription (lens needed).')}</p>${REALMS.map(r => `<h2 class="sect" style="color:${r.c}">${rName(r)}</h2><div class="clues">${CLUES[r.id].map(([t, x], k) => cluesOf(r.id).includes(k) ? `<div class="clue on"><b>${pickL(t)}</b><p>${pickL(x)}</p></div>` : `<div class="clue"><b>${tt('？？？', '???')}</b><p>${[tt('画框背后', 'behind the painting'), tt('上锁的抽屉里（要铜钥匙）', 'in the locked drawer (brass key)'), tt('铭文上，用放大镜', 'on the inscription, with the lens')][k]}</p></div>`).join('')}</div>`).join('')}`;
 }
 function achPage() {
  dock.classList.remove('on'); const got = SAVE.ach || {}; setTop('#home', tt('成就', 'Achievements'), `${Object.keys(got).length}/${ACH.length}`);
@@ -1409,6 +1516,488 @@ function achPage() {
 }
 
 if (isEN()) { document.documentElement.lang = 'en'; document.title = 'ICS Crypta' }
+
+/* the apprentice token on the map walks to the chamber you pick */
+function placeWalker(rid, anim) {
+ const t = $('#wtok'), b = view.querySelector(`[data-room="${rid}"]`), p = $('#mpath'); if (!t || !b || !p) return;
+ const y = b.offsetTop + b.offsetHeight / 2 - 30;
+ t.style.transition = anim ? 'transform .75s cubic-bezier(.45,.05,.4,1)' : 'none'; t.style.transform = `translateY(${y}px)`;
+}
+function walkMap(rid, go) {
+ const t = $('#wtok'); if (!t || (SAVE.at || 'classic') === rid) { go(); return }
+ t.classList.add('walking'); placeWalker(rid, true);
+ if (sndOn()) [0, .2, .4, .6].forEach(d => tone(110, .06, 'triangle', .05, d));
+ setTimeout(() => { t.classList.remove('walking'); go() }, 800);
+}
+
+/* ===== 3.0 · per-room data for the explorable chambers: hiding places, chest riddles, diary pages, shadow trials ===== */
+/* where each room hides its little brass drawer key (glints only once the candle is lit) */
+const KEYSPOT = { classic: 'vase', des: 'brick', aes: 'book', hash: 'brick', mod: 'vase', rsa: 'book', dh: 'brick', ecc: 'vase' };
+/* the chest on the inscription wall: a 3-digit combination, its riddle scratched on the lid */
+const RIDDLE = {
+ classic: ['312', ['仿射密码 E(x) = ax + b 一共有几把钥匙？', 'How many keys does the affine cipher E(x) = ax + b have?'], ['a 有 12 种（与 26 互素），b 有 26 种。', 'a has 12 choices (coprime to 26), b has 26.']],
+ des: ['056', ['DES 的有效密钥是几位？', 'How many bits is DES’s effective key?'], ['64 位里有 8 位是校验位。', '8 of the 64 bits are parity bits.']],
+ aes: ['128', ['AES 的块长是几位？', 'How many bits is an AES block?'], ['不管钥匙多长，块长都一样：16 字节。', 'Whatever the key length, the block is 16 bytes.']],
+ hash: ['023', ['一年 365 天，几个人就有一半机会撞生日？', 'With 365 days, how many people give an even chance of a shared birthday?'], ['生日攻击那一关的答案。', 'The answer from the birthday-attack level.']],
+ mod: ['040', ['φ(100) = ？', 'φ(100) = ?'], ['100 = 2² · 5²，φ = 100 · (1 − 1/2)(1 − 1/5)。', '100 = 2² · 5², φ = 100 · (1 − 1/2)(1 − 1/5).']],
+ rsa: ['007', ['p = 3，q = 11，e = 3。私钥 d = ？', 'p = 3, q = 11, e = 3. Private key d = ?'], ['φ(n) = 2 · 10 = 20，求 3d ≡ 1 (mod 20)。', 'φ(n) = 2 · 10 = 20; solve 3d ≡ 1 (mod 20).']],
+ dh: ['013', ['p = 17，g = 3，a = 4。A = gᵃ mod p = ？', 'p = 17, g = 3, a = 4. A = gᵃ mod p = ?'], ['3⁴ = 81，81 mod 17 = ？', '3⁴ = 81; 81 mod 17 = ?']],
+ ecc: ['019', ['y² ≡ x³ + 2x + 2 (mod 17) 一共有几个点（含 𝒪）？', 'How many points does y² ≡ x³ + 2x + 2 (mod 17) have (with 𝒪)?'], ['星图那几关里数过。', 'You counted them in the star-map levels.']]
+};
+/* the chest holds a page of the Blot's diary: the side story of who the shadow is */
+const DIARY = {
+ classic: ['<b>第一页。</b>我也是被羊皮卷拖下来的学徒。老维让我数字母，我嫌慢，干脆把 26 种位移全试了一遍。门开了。我想：原来不用懂，也能过。', '<b>Page one.</b> I was an apprentice too, dragged down by the scroll. Vey told me to count letters; too slow, I thought, so I tried all 26 shifts. The door opened. So you don’t need to understand to get through, I thought.'],
+ des: ['<b>第二页。</b>双塔的钥匙有 2⁵⁶ 把。我开始一把一把地试。手指磨破了，墨从伤口里渗出来。守卫说我已经试了三年。', '<b>Page two.</b> The towers had 2⁵⁶ keys. I began to try them one by one. My fingers wore through and ink seeped from the cuts. The wardens say I have been trying for three years.'],
+ aes: ['<b>第三页。</b>熔炉的钥匙是 2¹²⁸ 把。伽尔笑我：就算把整个宇宙的沙子都变成你，也试不完。我第一次觉得冷。', '<b>Page three.</b> The forge had 2¹²⁸ keys. Gal laughed: even if every grain of sand in the universe became you, you would never finish. For the first time I felt cold.'],
+ hash: ['<b>第四页。</b>在井边我学会了一个窍门：不找指定的那句，只要随便两句撞上就行。我高兴坏了。可回声把钥匙藏在原像里，碰撞打不开它。', '<b>Page four.</b> By the well I learned a trick: don’t hunt one given call, just let any two collide. I was overjoyed. But the echo hid its key in a preimage, and collisions don’t open that.'],
+ mod: ['<b>第五页。</b>我已经没有影子了，因为我自己就是影子。我开始吃掉别人留下的线索，好让后来的人也只能像我一样硬试。', '<b>Page five.</b> I no longer have a shadow, because I am one. I started eating the clues others left, so those who come after must grind through like me.'],
+ rsa: ['<b>第六页。</b>门房说：分解 n 不是不可能，只是要比你活得久。我试了 p = 2、3、5、7……然后忘了自己的名字。', '<b>Page six.</b> The porter said factoring n isn’t impossible, it just takes longer than you will live. I tried p = 2, 3, 5, 7… and forgot my own name.'],
+ dh: ['<b>第七页。</b>我看着两团火交换颜色，一切都摊在我面前，我却拼不出那个秘密。原来公开的东西，也能锁住东西。', '<b>Page seven.</b> I watched the two flames trade colours, everything laid out before me, and still could not assemble the secret. So even what is public can lock things away.'],
+ ecc: ['<b>最后一页。</b>如果你读到这里，学徒，你是靠“懂”走下来的，不是靠“试”。替我把这页带到地面上吧。也许那样，我也能想起自己的名字。', '<b>Last page.</b> If you are reading this, apprentice, you came down by understanding, not by trying. Carry this page to the surface for me. Maybe then I will remember my name too.']
+};
+/* the shadow trial at the door: [question, [right, wrong, wrong]] (shuffled when shown) */
+const TRIAL = {
+ classic: [
+  [['凯撒密码一共有几种有意义的位移？', 'How many meaningful shifts does Caesar have?'], [['25', '25'], ['26!', '26!'], ['52', '52']]],
+  [['频率分析能秒破哪一种？', 'Which one does frequency analysis break instantly?'], [['单表替换', 'Monoalphabetic substitution'], ['一次一密', 'One-time pad'], ['AES', 'AES']]],
+  [['一次一密完美保密的条件是？', 'The condition for the one-time pad’s perfect secrecy?'], [['密钥真随机、和消息一样长、只用一次', 'Key truly random, as long as the message, used once'], ['密钥足够长就行', 'A long enough key'], ['算法保密', 'A secret algorithm']]],
+  [['勒索软件锁住数据库，破坏的是？', 'Ransomware locks the database. Which goal is broken?'], [['可用性', 'Availability'], ['机密性', 'Confidentiality'], ['不可否认', 'Non-repudiation']]]
+ ],
+ des: [
+  [['Feistel 结构的 f 函数需要可逆吗？', 'Must the Feistel f-function be invertible?'], [['不需要', 'No'], ['需要', 'Yes'], ['只在最后一轮需要', 'Only in the last round']]],
+  [['DES 一共几轮？', 'How many rounds does DES have?'], [['16', '16'], ['10', '10'], ['64', '64']]],
+  [['2DES 为什么只比 DES 强一点点？', 'Why is 2DES barely stronger than DES?'], [['中间相遇攻击约 2⁵⁷', 'Meet-in-the-middle, about 2⁵⁷'], ['因为密钥会抵消', 'The keys cancel out'], ['因为 DES 是群', 'Because DES is a group']]],
+  [['哪种模式会让“相同明文块 → 相同密文块”？', 'Which mode maps equal plaintext blocks to equal ciphertext blocks?'], [['ECB', 'ECB'], ['CBC', 'CBC'], ['CTR', 'CTR']]]
+ ],
+ aes: [
+  [['AES-128 有几轮？', 'How many rounds does AES-128 have?'], [['10', '10'], ['14', '14'], ['16', '16']]],
+  [['AES 的哪一步提供非线性？', 'Which AES step is non-linear?'], [['SubBytes（S 盒）', 'SubBytes (the S-box)'], ['ShiftRows', 'ShiftRows'], ['AddRoundKey', 'AddRoundKey']]],
+  [['GF(2⁸) 里的加法就是？', 'Addition in GF(2⁸) is…?'], [['XOR', 'XOR'], ['普通加法 mod 256', 'Ordinary addition mod 256'], ['AND', 'AND']]],
+  [['AES 最后一轮少了哪一步？', 'Which step is missing in AES’s last round?'], [['MixColumns', 'MixColumns'], ['SubBytes', 'SubBytes'], ['AddRoundKey', 'AddRoundKey']]]
+ ],
+ hash: [
+  [['n 位哈希找碰撞大约要？', 'Finding a collision in an n-bit hash takes about…?'], [['2^(n/2)', '2^(n/2)'], ['2ⁿ', '2ⁿ'], ['n²', 'n²']]],
+  [['哪个推得出另一个？', 'Which implication holds?'], [['CR ⇒ 2PR', 'CR ⇒ 2PR'], ['PR ⇒ CR', 'PR ⇒ CR'], ['2PR ⇒ CR', '2PR ⇒ CR']]],
+  [['SHA-256(k ‖ m) 当 MAC 有什么问题？', 'What’s wrong with SHA-256(k ‖ m) as a MAC?'], [['长度扩展攻击', 'Length extension'], ['太慢', 'Too slow'], ['输出太短', 'Output too short']]],
+  [['SHA3-256 的容量 c 是？', 'The capacity c of SHA3-256 is…?'], [['512', '512'], ['256', '256'], ['1088', '1088']]]
+ ],
+ mod: [
+  [['a⁻¹ mod n 存在的条件？', 'When does a⁻¹ mod n exist?'], [['gcd(a, n) = 1', 'gcd(a, n) = 1'], ['n 是偶数', 'n is even'], ['a < n', 'a < n']]],
+  [['φ(p)（p 为素数）= ？', 'φ(p) for prime p = ?'], [['p − 1', 'p − 1'], ['p', 'p'], ['p / 2', 'p / 2']]],
+  [['快速幂算 k 位指数大约要几次乘法？', 'Square-and-multiply on a k-bit exponent costs about…?'], [['约 1.5k 次', 'about 1.5k'], ['约 2ᵏ 次', 'about 2ᵏ'], ['约 k² 次', 'about k²']]],
+  [['欧拉定理：gcd(a, n) = 1 时 a^φ(n) ≡ ？', 'Euler: if gcd(a, n) = 1 then a^φ(n) ≡ ?'], [['1 (mod n)', '1 (mod n)'], ['0 (mod n)', '0 (mod n)'], ['a (mod n)', 'a (mod n)']]]
+ ],
+ rsa: [
+  [['RSA 的私钥 d 满足？', 'RSA’s private key d satisfies…?'], [['e·d ≡ 1 (mod φ(n))', 'e·d ≡ 1 (mod φ(n))'], ['e·d ≡ 1 (mod n)', 'e·d ≡ 1 (mod n)'], ['d = e⁻¹', 'd = e⁻¹ over the reals']]],
+  [['RSA 的安全依赖于？', 'RSA’s security rests on…?'], [['分解 n 很难', 'Factoring n is hard'], ['离散对数很难', 'Discrete logs are hard'], ['哈希抗碰撞', 'Hash collision resistance']]],
+  [['教科书 RSA 为什么要填充（OAEP）？', 'Why must textbook RSA be padded (OAEP)?'], [['它是确定性且可延展的', 'It is deterministic and malleable'], ['为了更快', 'To be faster'], ['为了缩短密文', 'To shorten ciphertexts']]],
+  [['最常用的公钥指数 e 是？', 'The most common public exponent e is…?'], [['65537', '65537'], ['3', '3'], ['2', '2']]]
+ ],
+ dh: [
+  [['DH 防不住哪种攻击？', 'Which attack does plain DH not stop?'], [['中间人（没有认证时）', 'Man-in-the-middle (without authentication)'], ['被动窃听', 'Passive eavesdropping'], ['暴力破解 AES', 'Brute-forcing AES']]],
+  [['ElGamal 重用同一个随机数 k 会怎样？', 'What if ElGamal reuses its random k?'], [['知道一条明文就能解出另一条', 'One known plaintext reveals the other'], ['什么也不会发生', 'Nothing happens'], ['密文变长', 'Ciphertexts grow']]],
+  [['g 是生成元意味着？', 'g being a generator means…?'], [['g 的幂能取遍 1…p−1', 'Powers of g reach every value 1…p−1'], ['g 是素数', 'g is prime'], ['g = 2', 'g = 2']]],
+  [['前向保密靠的是？', 'Forward secrecy comes from…?'], [['每次会话用新的临时 DH 并删掉', 'Fresh ephemeral DH per session, then deleted'], ['更长的 RSA 密钥', 'Longer RSA keys'], ['把密钥写进证书', 'Putting the key in the certificate']]]
+ ],
+ ecc: [
+  [['P + (−P) = ？', 'P + (−P) = ?'], [['𝒪（无穷远点）', '𝒪 (the point at infinity)'], ['2P', '2P'], ['(0, 0)', '(0, 0)']]],
+  [['ECC 的公钥是？', 'An ECC public key is…?'], [['一个点 Q = ℓP', 'A point Q = ℓP'], ['一个素数', 'A prime'], ['曲线的方程', 'The curve’s equation']]],
+  [['约 128 位安全，ECC 要多长的钥匙？', 'For ~128-bit security, ECC keys are about…?'], [['256 位', '256 bits'], ['3072 位', '3072 bits'], ['128 位', '128 bits']]],
+  [['ECDSA 重用随机数 k 会？', 'Reusing the ECDSA nonce k…?'], [['直接泄露私钥', 'Leaks the private key outright'], ['只让签名变长', 'Only lengthens signatures'], ['没有影响', 'Has no effect']]]
+ ]
+};
+const WALLS = [['门', 'Door'], ['架子', 'Shelves'], ['画与柜', 'Painting'], ['铭文', 'Inscription']];
+const ITEMS = { match: ['火柴', 'Matches'], lens: ['放大镜', 'Lens'], bkey: ['铜钥匙', 'Brass key'] };
+
+/* ===== 3.0 · the explorable chamber ===== */
+/* Four walls hang in CSS 3D around the camera; swipe or tap the arrows to turn. A bag holds the tools you find.
+   Matches light the candle, candlelight shows where the brass key glints, the key opens the drawer, the lens reads
+   the inscription, a riddle opens the chest. A shadow (the Blot) blows out candles, peeks from the corners and guards
+   the door with a timed trial. Walls are SVG so they stay sharp on a phone. */
+const SPOTN = { niche: ['壁龛', 'niche'], book: ['书堆', 'books'], vase: ['花瓶', 'vase'], rug: ['地毯', 'rug'], brick: ['松动的砖', 'loose brick'] };
+const SPOTW = { niche: 0, book: 1, vase: 2, rug: 2, brick: 3 };
+const VIEW = {};           // rid -> current wall (0..3), transient
+const RS = {};             // rid -> painting tilted / drawer pulled, transient
+let SEL = null;            // the tool in your hand
+let WT = 0;                // timer token for this room visit
+const sv = k => SAVE[k] = SAVE[k] || {};
+const isLit = rid => !!sv('lit')[rid];
+function spotItem(rid, s) {
+ const inv = sv('inv');
+ if (s === 'niche' && !inv.match) return 'match';
+ if (s === 'rug' && !inv.lens) return 'lens';
+ if (KEYSPOT[rid] === s && !sv('rk')[rid]) return 'bkey';
+ return null;
+}
+const ICON = {
+ match: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="20" width="32" height="18" rx="3" fill="#7a2a1a" stroke="#000" stroke-width="2"/><rect x="8" y="20" width="32" height="6" fill="#c9a15a" stroke="#000" stroke-width="2"/>${[14, 20, 26].map((x, j) => `<path d="M${x} 20L${x + 6} ${6 + j * 2}" stroke="#e9dcb8" stroke-width="2.5"/><circle cx="${x + 6}" cy="${6 + j * 2}" r="2.6" fill="#cf3d4a"/>`).join('')}</svg>`,
+ lens: `<svg viewBox="0 0 48 48" aria-hidden="true">${ART.relicRaw('lens')}</svg>`,
+ bkey: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="24" r="8" fill="none" stroke="#d9a441" stroke-width="4"/><path d="M23 24h19M36 24v7M41 24v5" stroke="#d9a441" stroke-width="4" stroke-linecap="round"/></svg>`
+};
+const itemName = k => pickL(ITEMS[k]);
+
+/* ---- the apprentice: a small hooded figure with a lantern (map token, corridor) ---- */
+const walkerSVG = (cls = '') => `<svg class="walker ${cls}" viewBox="0 0 60 92" aria-hidden="true"><g class="wbody"><path class="leg l" d="M24 76v12h5V76z" fill="#140e18"/><path class="leg r" d="M31 76v12h5V76z" fill="#140e18"/><path d="M30 10C17 10 13 28 13 42L8 82h44l-5-40C47 28 43 10 30 10z" fill="#2b2238" stroke="#000" stroke-width="2.5"/><path d="M30 10c-6 0-10 4-11 10l11-3 11 3c-1-6-5-10-11-10z" fill="#3a2f4a"/><ellipse cx="30" cy="30" rx="9" ry="10" fill="#0b0810"/><g class="weyes"><circle cx="26.5" cy="30" r="1.8" fill="#ffd98a"/><circle cx="33.5" cy="30" r="1.8" fill="#ffd98a"/></g><path d="M18 56h24" stroke="#000" stroke-opacity=".4"/></g><g class="lant"><path d="M46 46l6 10" stroke="#5a4a3a" stroke-width="2"/><circle cx="53" cy="62" r="11" fill="#ffb347" opacity=".18"><animate attributeName="opacity" values=".12;.3;.12" dur="1.6s" repeatCount="indefinite"/></circle><rect x="48" y="56" width="10" height="12" rx="2" fill="#ffd98a" stroke="#000" stroke-width="2"/></g></svg>`;
+const blotSVG = (cls = '') => `<svg class="blot ${cls}" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 6c22 0 30 16 40 22s16 20 8 34 4 30-14 38-30 4-40 6-26-2-36-14S4 70 10 54 8 26 26 16 44 6 60 6z" fill="#07040a" stroke="#2a1d33" stroke-width="2"><animate attributeName="d" dur="3s" repeatCount="indefinite" values="M60 6c22 0 30 16 40 22s16 20 8 34 4 30-14 38-30 4-40 6-26-2-36-14S4 70 10 54 8 26 26 16 44 6 60 6z;M60 9c20-2 34 12 42 22s12 22 6 34 2 28-16 34-28 6-38 6-28 0-38-12S2 68 8 52 10 24 28 16 42 11 60 9z;M60 6c22 0 30 16 40 22s16 20 8 34 4 30-14 38-30 4-40 6-26-2-36-14S4 70 10 54 8 26 26 16 44 6 60 6z"/></path><g class="beyes"><ellipse cx="44" cy="48" rx="7" ry="9" fill="#cf3d4a"/><ellipse cx="76" cy="48" rx="7" ry="9" fill="#cf3d4a"/><circle cx="45" cy="50" r="2.5" fill="#fff"/><circle cx="77" cy="50" r="2.5" fill="#fff"/></g><path d="M34 74l6 7 6-7 6 7 6-7 6 7 6-7 6 7 6-7 6 7" fill="none" stroke="#cf3d4a" stroke-width="3" stroke-linejoin="round"/></svg>`;
+
+/* ---- wall pieces ---- */
+const BRICKS = Array.from({ length: 12 }, (_, j) => `<path d="M0 ${j * 28}H360" stroke="#000" stroke-opacity=".35"/>${Array.from({ length: 6 }, (_, k) => `<path d="M${(k * 64 + (j % 2) * 32) % 360} ${j * 28}v28" stroke="#000" stroke-opacity=".3"/>`).join('')}`).join('');
+const FLOOR = `<path d="M0 330H360V420H0z" fill="#150e0a"/>${Array.from({ length: 10 }, (_, j) => { const x = j * 40; return `<path d="M${x} 330L${180 + (x - 180) * 1.9} 420" stroke="#000" stroke-opacity=".45"/>` }).join('')}${[352, 380, 410].map(y => `<path d="M0 ${y}H360" stroke="#000" stroke-opacity=".25"/>`).join('')}<path d="M0 330H360" stroke="#000" stroke-width="3"/>`;
+function wallBG(rid, w) {
+ const r = realmOf(rid);
+ return `<defs><linearGradient id="wg${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1310"/><stop offset="1" stop-color="#2e1f19"/></linearGradient><radialGradient id="wl${w}" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="${r.c}" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="we${w}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".88" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs><rect width="360" height="420" fill="url(#wg${w})"/>${BRICKS}${FLOOR}<rect width="360" height="420" fill="url(#wl${w})"/>`;
+}
+const wallEdge = w => `<rect width="360" height="420" fill="url(#we${w})" pointer-events="none"/>`;
+const glint = (x, y) => `<g class="glint" pointer-events="none"><circle cx="${x}" cy="${y}" r="16" fill="#ffd98a" opacity=".18"><animate attributeName="r" values="10;20;10" dur="1.6s" repeatCount="indefinite"/></circle><path d="M${x} ${y - 9}v18M${x - 9} ${y}h18" stroke="#fff6d8" stroke-width="2"><animateTransform attributeName="transform" type="rotate" values="0 ${x} ${y};90 ${x} ${y}" dur="1.6s" repeatCount="indefinite"/></path></g>`;
+const scrap = (x, y, k, rid) => cluesOf(rid).includes(k) ? '' : `<g class="scrap" data-clue="${k}" role="button" aria-label="${tt('线索纸条', 'clue scrap')}"><circle cx="${x}" cy="${y}" r="24" fill="#ffd98a" opacity=".12"><animate attributeName="opacity" values=".05;.25;.05" dur="1.8s" repeatCount="indefinite"/></circle><g transform="rotate(-8 ${x} ${y})"><rect x="${x - 15}" y="${y - 10}" width="30" height="20" rx="2" fill="#e9dcb8" stroke="#6a4a2a"/><path d="M${x - 9} ${y - 3}h16M${x - 9} ${y + 3}h12" stroke="#6a4a2a" stroke-width="1.2"/></g></g>`;
+const hit = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000" fill-opacity=".01"/>`;
+
+/* wall 0: the door, the crow above it, the keeper, the candle, a niche */
+function wall0(rid) {
+ const r = realmOf(rid), key = keyOf(rid), found = cluesOf(rid), ls = lvIn(rid), n = ls.filter(l => SAVE.stars[l.id]).length, need = Math.ceil(ls.length / 2), lit = isLit(rid), mItem = spotItem(rid, 'niche');
+ return `${wallBG(rid, 0)}
+ <g class="door ${key ? 'open' : ''}" role="button" data-door="1" aria-label="${tt('门', 'door')}"><path d="M122 332V168a58 58 0 01116 0v164z" fill="#0b0706" stroke="#000" stroke-width="3"/>${key ? `<path d="M127 332V170a53 53 0 01106 0v162z" fill="${r.c}" opacity=".35"><animate attributeName="opacity" values=".2;.5;.2" dur="2.4s" repeatCount="indefinite"/></path><path d="M127 332V170a53 53 0 0122-43v205z" fill="#3a2a20" stroke="#000" stroke-width="2"/>` : `<path d="M127 332V170a53 53 0 01106 0v162z" fill="#3a2a20" stroke="#000" stroke-width="2"/><path d="M180 117v215" stroke="#000" stroke-width="2"/>${[170, 210, 250, 290].map(y => `<path d="M129 ${y}h102" stroke="#000" stroke-opacity=".5"/>`).join('')}<g transform="translate(160 214) scale(.66)"><path d="M14 40V22C14 10 21 4 30 4s16 6 16 18v18" fill="none" stroke="#c9a15a" stroke-width="7"/><rect x="4" y="34" width="52" height="40" rx="8" fill="#5a3a16" stroke="#000" stroke-width="3"/><circle cx="30" cy="50" r="5" fill="#120b0a"/></g>`}
+ <rect x="150" y="290" width="60" height="22" rx="4" fill="#120b0a" stroke="${r.c}"/><text x="180" y="305" text-anchor="middle" font-size="11" fill="${r.c}" font-family="Georgia,serif">★ ${n}/${need}</text>${hit(122, 110, 116, 222)}</g>
+ ${[[146, 100], [180, 90], [214, 100]].map(([x, y], k) => `<circle class="sock ${found.includes(k) ? 'on' : ''}" cx="${x}" cy="${y}" r="7" fill="${found.includes(k) ? r.c : '#120b0a'}" stroke="${r.c}" stroke-width="1.5"/>`).join('')}
+ <g transform="translate(155 22) scale(.74)"><g class="crowg" data-crow="1" role="button" aria-label="${tt('墨羽（乌鸦）', 'Inkfeather the crow')}">${ART.crowRaw()}${hit(0, 6, 66, 58)}</g></g>
+ <g transform="translate(58 262)"><g class="keeperg" data-keeper="1" role="button" aria-label="${tt('守门人', 'the keeper')}: ${pickL(ROOMS[rid].keeper)}">${ART.keeperRaw(r.c)}${hit(-26, -40, 60, 90)}</g></g>
+ <g transform="translate(300 150)" data-spot="niche" role="button" aria-label="${tt('壁龛', 'niche')}"><path d="M-24 34V0a24 24 0 0148 0v34z" fill="#0b0706" stroke="#000" stroke-width="2.5"/>${mItem ? `<circle cx="0" cy="18" r="20" fill="#ffb347" opacity=".2"><animate attributeName="opacity" values=".1;.35;.1" dur="1.4s" repeatCount="indefinite"/></circle><g transform="translate(-13 4) scale(.55)">${ICON.match.replace(/<\/?svg[^>]*>/g, '')}</g>` : ''}${hit(-26, -26, 52, 62)}</g>
+ <g transform="translate(298 262)" class="candle ${lit ? 'lit' : 'out'}" data-candle="1" role="button" aria-label="${lit ? tt('蜡烛（亮着）', 'candle (lit)') : tt('熄灭的蜡烛', 'snuffed candle')}"><path d="M-18 62h36l-6-14h-24z" fill="#3a2418" stroke="#000" stroke-width="2"/><rect x="-6" y="10" width="12" height="38" fill="#e8dcc0" stroke="#000"/>${lit ? `<path d="M0 -6c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z" fill="#ffb347"><animateTransform attributeName="transform" type="scale" values="1 1;0.92 1.08;1 1" dur="1.2s" repeatCount="indefinite"/></path><circle class="halo" r="34" cy="2" fill="#ffb347" opacity=".1"/>` : `<path d="M0 8c-3-6 4-9 0-16s3-10 1-15" fill="none" stroke="#8a8a8a" stroke-opacity=".5" stroke-width="1.5"><animate attributeName="stroke-opacity" values=".1;.5;.1" dur="2.6s" repeatCount="indefinite"/></path>`}${hit(-20, -26, 40, 90)}</g>
+ ${wallEdge(0)}`;
+}
+/* wall 1: the bookcase with every puzzle of the room */
+function wall1(rid) {
+ const r = realmOf(rid), ls = lvIn(rid), lit = isLit(rid), bItem = spotItem(rid, 'book');
+ const xs = [60, 133, 206, 279], ys = [124, 218, 312];
+ const objs = ls.slice(0, 12).map((l, j) => { const x = xs[j % 4], y = ys[Math.floor(j / 4)], s = SAVE.stars[l.id] || 0; return `<g class="obj ${s ? 'got' : ''}" data-lv="${l.id}" role="button" tabindex="0" aria-label="${j + 1}. ${lvName(l)}"><ellipse cx="${x}" cy="${y + 2}" rx="26" ry="5" fill="#000" opacity=".45"/>${s ? `<circle cx="${x}" cy="${y - 24}" r="26" fill="${r.c}" opacity=".18"/>` : ''}<g transform="translate(${x - 22} ${y - 48})"><svg width="44" height="44" viewBox="0 0 48 48" class="${s ? '' : 'dim'}">${ART.relicRaw(META[l.id].ic)}</svg></g><circle cx="${x + 22}" cy="${y - 50}" r="9" fill="#120b0a" stroke="${r.c}" stroke-width="1.5"/><text x="${x + 22}" y="${y - 46}" text-anchor="middle" font-size="11" fill="${r.c}" font-family="Georgia,serif">${j + 1}</text>${[0, 1, 2].map(k => `<circle cx="${x - 8 + k * 8}" cy="${y + 12}" r="2.6" fill="${k < s ? '#ffb347' : '#3a2a20'}"/>`).join('')}${hit(x - 33, y - 62, 66, 80)}</g>` }).join('');
+ const books = [[24, 14, '#5a2a2a'], [36, 18, '#2a3a5a'], [50, 12, '#3a4a2a'], [64, 16, '#5a4a2a'], [246, 15, '#2a3a5a'], [260, 13, '#4a2a4a'], [272, 18, '#5a2a2a']].map(([x, w, c]) => `<rect x="${x}" y="${36 - 24}" width="${w}" height="24" fill="${c}" stroke="#000" stroke-width="1.5"/>`).join('');
+ return `${wallBG(rid, 1)}<rect x="14" y="36" width="332" height="294" rx="6" fill="#2a1a12" stroke="#000" stroke-width="3"/><rect x="24" y="46" width="312" height="276" fill="#140c09"/>${ys.map(y => `<rect x="20" y="${y + 4}" width="320" height="10" fill="#3a2418" stroke="#000" stroke-width="2"/>`).join('')}${books}
+ <g data-spot="book" role="button" aria-label="${tt('书堆', 'books')}"><g transform="rotate(14 300 36)"><rect x="292" y="6" width="16" height="30" fill="#7a2a1a" stroke="#000" stroke-width="1.5"/><path d="M295 12h10" stroke="#d9a441"/></g>${bItem && lit ? glint(300, 20) : ''}${hit(284, 0, 40, 40)}</g>
+ ${objs}${ls.length > 12 ? `<text x="180" y="342" text-anchor="middle" font-size="11" fill="#b9a585">+${ls.length - 12}</text>` : ''}${wallEdge(1)}`;
+}
+/* wall 2: the painting (clue 0), the cabinet with a locked drawer (clue 1), a vase and a rug */
+function wall2(rid) {
+ const r = realmOf(rid), st = RS[rid] || {}, rk = sv('rk')[rid] || 0, lit = isLit(rid), open = rk === 2 && st.drawer !== false, vItem = spotItem(rid, 'vase'), gItem = spotItem(rid, 'rug');
+ return `${wallBG(rid, 2)}
+ <rect x="40" y="62" width="110" height="92" fill="#0b0706" stroke="#000"/><path d="M45 67h100v82H45z" fill="none" stroke="#2a1d16" stroke-dasharray="3 4"/>${st.paint ? scrap(95, 108, 0, rid) : ''}
+ <g class="paint" data-paint="1" role="button" aria-label="${tt('画框', 'painting')}" transform="${st.paint ? 'rotate(70 36 58)' : ''}"><rect x="36" y="58" width="118" height="100" rx="3" fill="#4a3020" stroke="#000" stroke-width="2.5"/><rect x="46" y="68" width="98" height="80" fill="#1d2a28"/><circle cx="76" cy="96" r="12" fill="${r.c}" opacity=".55"/><path d="M46 144l30-26 18 14 16-10 34 22z" fill="#0f1513"/><path d="M95 58l0-14" stroke="#000" stroke-width="2"/></g>
+ <rect x="208" y="196" width="128" height="136" rx="4" fill="#2f1e15" stroke="#000" stroke-width="2.5"/><rect x="204" y="190" width="136" height="10" fill="#3a2418" stroke="#000" stroke-width="2"/>
+  <rect x="220" y="272" width="104" height="52" rx="3" fill="#3a2418" stroke="#000" stroke-width="2"/><path d="M272 272v52" stroke="#000" stroke-width="1.5"/>
+ ${open ? `<rect x="220" y="222" width="104" height="26" fill="#0b0706"/>${scrap(272, 234, 1, rid)}` : ''}
+ <g class="drawer" data-drawer="1" role="button" aria-label="${rk === 2 ? tt('抽屉', 'drawer') : tt('锁着的抽屉', 'locked drawer')}" transform="${open ? 'translate(0 24)' : ''}"><rect x="220" y="222" width="104" height="36" rx="3" fill="#4a3020" stroke="#000" stroke-width="2"/>${rk === 2 ? `<circle cx="272" cy="240" r="4" fill="#e8b452" stroke="#000"/>` : `<circle cx="272" cy="237" r="5" fill="#d9a441" stroke="#000"/><path d="M272 239v8" stroke="#120b0a" stroke-width="3"/>`}${hit(216, 218, 112, 44)}</g>
+ <g data-spot="vase" role="button" aria-label="${tt('花瓶', 'vase')}" transform="translate(160 262)"><path d="M-14 0c-4 10-12 18-12 34 0 18 10 34 26 34s26-16 26-34c0-16-8-24-12-34z" fill="#4a5a6a" stroke="#000" stroke-width="2.5"/><path d="M-14 0h28" stroke="#000" stroke-width="3"/><path d="M-20 36c8 6 32 6 40 0" stroke="#d9a441" stroke-width="2" fill="none"/>${vItem && lit ? glint(0, 34) : ''}${hit(-28, -4, 56, 74)}</g>
+ <g data-spot="rug" role="button" aria-label="${tt('地毯', 'rug')}"><path d="M70 360H290L322 410H38z" fill="#4a1f22" stroke="#000" stroke-width="2"/><path d="M84 366H276L300 404H60z" fill="none" stroke="#d9a441" stroke-opacity=".5" stroke-dasharray="6 4"/>${gItem && lit ? `<path d="M290 360L322 410L300 392z" fill="#2a1012" stroke="#000"/>${glint(304, 388)}` : ''}${hit(38, 356, 284, 56)}</g>
+ ${wallEdge(2)}`;
+}
+/* wall 3: the inscription (clue 2, needs the lens), a loose brick, a riddle chest, an arrow slit */
+function wall3(rid) {
+ const r = realmOf(rid), found = cluesOf(rid), lit = isLit(rid), kItem = spotItem(rid, 'brick'), chest = sv('chest')[rid];
+ return `${wallBG(rid, 3)}
+ <g class="insc" data-lens="1" role="button" aria-label="${tt('墙上的铭文（用放大镜看）', 'wall inscription (use the lens)')}"><rect x="54" y="44" width="252" height="156" rx="8" fill="#2a221c" stroke="#000" stroke-width="3"/>${Array.from({ length: 9 }, (_, j) => `<path d="M70 ${66 + j * 14}h${150 + (j * 37) % 60}" stroke="#6a5a48" stroke-width="2.4" opacity=".32" stroke-dasharray="${3 + j % 3} 3"/>`).join('')}<g transform="translate(286 178)"><circle r="13" fill="#120b0a" stroke="#e8b452" stroke-width="2"/><circle cx="-2" cy="-2" r="5.5" fill="none" stroke="#5fdcc2" stroke-width="2"/><path d="M2 2l5 5" stroke="#5fdcc2" stroke-width="2.5"/></g>${found.includes(2) ? `<text x="266" y="186" text-anchor="middle" font-size="12" fill="#5fdcc2">✓</text>` : ''}</g>
+ <g data-spot="brick" role="button" aria-label="${tt('松动的砖', 'loose brick')}"><rect x="26" y="230" width="60" height="26" fill="#3a2a20" stroke="#000" stroke-width="2"/><rect x="30" y="234" width="60" height="26" fill="#4a3426" stroke="#000" stroke-width="2"/>${kItem && lit ? glint(60, 246) : ''}${hit(22, 224, 72, 40)}</g>
+ <g transform="translate(306 214)"><path d="M-8 60V8a8 8 0 0116 0v52z" fill="#06070c" stroke="#000" stroke-width="2"/><path d="M-6 14L-40 118H40L6 14z" fill="#8ab8ff" opacity=".05"/></g>
+ <g class="chest ${chest ? 'open' : ''}" data-chest="1" role="button" aria-label="${tt('带密码锁的箱子', 'chest with a combination lock')}" transform="translate(180 300)"><rect x="-58" y="-6" width="116" height="40" rx="4" fill="#4a3020" stroke="#000" stroke-width="2.5"/>${chest ? `<path d="M-58 -6l8-34h100l8 34z" fill="#2a1a12" stroke="#000" stroke-width="2"/><rect x="-46" y="-4" width="92" height="10" fill="#e9dcb8" opacity=".6"/>` : `<path d="M-58 -6c0-22 116-22 116 0z" fill="#5a3a26" stroke="#000" stroke-width="2.5"/><rect x="-20" y="-2" width="40" height="22" rx="3" fill="#120b0a" stroke="${r.c}"/><text x="0" y="14" text-anchor="middle" font-size="12" fill="${r.c}" font-family="Menlo,monospace">? ? ?</text>`}${[-50, 50].map(x => `<path d="M${x} -6v40" stroke="#d9a441" stroke-width="3"/>`).join('')}${hit(-60, -30, 120, 66)}</g>
+ ${wallEdge(3)}`;
+}
+const WALLF = [wall0, wall1, wall2, wall3];
+const wallSVG = (rid, w) => `<svg viewBox="0 0 360 420" class="roomsvg w${w}" role="img" aria-label="${rName(realmOf(rid))} · ${pickL(WALLS[w])}">${WALLF[w](rid)}</svg>`;
+
+/* ---- bag ---- */
+function bagH(rid) {
+ const inv = sv('inv'), rk = sv('rk')[rid] || 0;
+ const have = ['match', 'lens'].filter(k => inv[k]).concat(rk === 1 ? ['bkey'] : []);
+ if (SEL && !have.includes(SEL)) SEL = null;
+ const pages = Object.keys(sv('chest')).length;
+ return `<div class="bag" id="bag"><span class="bl">${tt('背包', 'Bag')}</span>${have.length ? have.map(k => `<button class="it ${SEL === k ? 'sel' : ''}" data-it="${k}" aria-pressed="${SEL === k}">${ICON[k]}<span>${itemName(k)}</span></button>`).join('') : `<em>${tt('空的。四处找找。', 'Empty. Look around.')}</em>`}${pages ? `<button class="it pg" id="diaryb">${ART.relic('scroll', 26)}<span>${tt('日记', 'Diary')} ${pages}/${REALMS.length}</span></button>` : ''}</div><div class="hand" id="hand">${SEL ? tt(`手里拿着<b>${itemName(SEL)}</b>，点场景里要用的地方`, `Holding the <b>${itemName(SEL)}</b>: tap where to use it`) : tt('点一件道具拿在手里，再点场景', 'Tap a tool to hold it, then tap the scene')}</div>`;
+}
+
+/* ---- the chamber page ---- */
+function realm(rid) {
+ const r = realmOf(rid); if (!r) return home();
+ if (!roomOpen(rid)) { location.hash = '#home'; return }
+ dock.classList.remove('on'); SAVE.at = rid; persist(); SEL = null;
+ setTop('#home', rName(r), tt(r.en, r.name));
+ const R = ROOMS[rid], ls = lvIn(rid), v = VIEW[rid] || 0;
+ const seen = sv('seen')[rid];
+ view.innerHTML = `<details class="brief roomstory" ${seen ? '' : 'open'}><summary>${tt('这间房', 'This chamber')} · ${pickL(R.keeper)}</summary><div class="who">${ART.crow(46)}<div><div class="story">${pickL(R.intro)}</div></div></div></details>
+ <div class="roomwrap room3d" style="--c:${r.c}"><div class="stage3" id="stage"><div class="cube" id="cube">${[0, 1, 2, 3].map(w => `<div class="wall" data-w="${w}">${wallSVG(rid, w)}</div>`).join('')}</div><div class="dark ${isLit(rid) ? '' : 'on'}" id="dark"></div><div class="wname" id="wname">${pickL(WALLS[v])}</div><button class="turn l" id="tl" aria-label="${tt('向左转', 'Turn left')}">‹</button><button class="turn r" id="tr" aria-label="${tt('向右转', 'Turn right')}">›</button></div>
+ <div class="compass" id="compass">${WALLS.map((n, j) => `<button data-face="${j}" class="${j === v ? 'on' : ''}">${pickL(n)}</button>`).join('')}</div><div id="bagw">${bagH(rid)}</div></div>
+ <div class="roomhud" id="roomhud">${hudH(rid)}</div>
+ <div class="ctl" style="margin:6px 0 10px">${bgmBtn()}</div>
+ ${CODEX[rid] ? `<details class="codex"><summary>${tt('密卷 · 本房间要背的公式', 'Codex · formulas to remember')}</summary>${isEN() && ENX[rid] ? ENX[rid] : CODEX[rid]}</details>` : ''}
+ <div class="lvls">${ls.map((l, i) => `<button class="lv" style="--c:${r.c}" data-go="#l-${l.id}"><div class="no">${i + 1}</div><div class="tx"><b>${lvName(l)}</b><span>${lvTags(l).map(t => `<i class="tag ${t === '加密' ? 'e' : t === '解密' ? 'd' : t === '攻击' ? 'x' : ''}">${tagT(t)}</i>`).join('')}${lvBlurb(l)}</span></div><div class="st">${flames(SAVE.stars[l.id] || 0, 3, 'l' + i)}</div></button>`).join('')}</div>`;
+ view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+ bindBgm();
+ wireStage(rid);
+ wireRoom(rid);
+ const tok = ++WT;
+ if (!seen) setTimeout(() => { if (tok === WT) entryEvent(rid) }, 500);
+ schedulePeek(rid, tok);
+}
+function hudH(rid) {
+ const ls = lvIn(rid), n = ls.filter(l => SAVE.stars[l.id]).length, need = Math.ceil(ls.length / 2), found = cluesOf(rid);
+ return `<span>${ART.relic('star', 18)} ${tt('谜题', 'puzzles')} ${n}/${ls.length}${tt(`（开门要 ${need}）`, ` (need ${need})`)}</span><span>${ART.relic('scroll', 18)} ${tt('线索', 'clues')} ${found.length}/3</span><span class="${keyOf(rid) ? 'on' : ''}">${ART.relic('key', 18)} ${keyOf(rid) ? tt('钥匙到手', 'key won') : tt('还没有钥匙', 'no key yet')}</span>`;
+}
+/* turning: the cube sits with its centre on the camera; rotateY(A) brings wall A/90 in front */
+const ANG = {};
+function wireStage(rid) {
+ const stage = $('#stage'), cube = $('#cube'); if (!stage) return;
+ let A = ANG[rid] != null ? ANG[rid] : (VIEW[rid] || 0) * 90;
+ const size = () => { const W = stage.clientWidth || 360; stage.style.perspective = (W / 2) + 'px'; stage.style.webkitPerspective = (W / 2) + 'px'; cube.querySelectorAll('.wall').forEach(el => { const w = +el.dataset.w; el.style.transform = `rotateY(${-w * 90}deg) translateZ(${-W / 2}px)` }); return W };
+ let W = size();
+ const paint = (a, z = 0) => { cube.style.transform = `translateZ(${W / 2 + z}px) rotateY(${a}deg)` };
+ cube.style.transition = 'none'; paint(A); void cube.offsetWidth; cube.style.transition = '';
+ const face = () => md(Math.round(A / 90), 4);
+ const settle = () => { const v = face(); VIEW[rid] = v; ANG[rid] = A; $('#wname').textContent = pickL(WALLS[v]); $('#compass').querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === v)); cube.querySelectorAll('.wall').forEach(el => el.classList.toggle('front', +el.dataset.w === v)) };
+ const turn = d => { A += 90 * d; paint(A); tone(240 + 40 * md(A / 90, 4), .18, 'sine', .03); settle() };
+ settle();
+ $('#tl').onclick = () => turn(-1); $('#tr').onclick = () => turn(1);
+ $('#compass').querySelectorAll('button').forEach(b => b.onclick = () => { const to = +b.dataset.face, d = angDiff(to * 90, md(A, 360)) / 90; if (d) turn(Math.round(d)) });
+ /* swipe to turn; a short drag is still a tap */
+ let drag = null;
+ stage.addEventListener('pointerdown', e => { if (e.button > 0 || e.target.closest('.turn,.peek')) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false }; light(e) });
+ stage.addEventListener('pointermove', e => {
+  light(e); if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.on) { if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy)) return; drag.on = true; DRAGGING = true; cube.style.transition = 'none'; try { stage.setPointerCapture(e.pointerId) } catch (er) { } }
+  paint(A - dx / W * 110);
+ });
+ const up = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (!d.on) return; DRAGGING = false; NOCLICK = Date.now() + 150; cube.style.transition = ''; const dx = e.clientX - d.x, live = A - dx / W * 110; A = Math.round(live / 90) * 90; paint(A); if (Math.round(live / 90) * 90 !== ANG[rid]) tone(300, .15, 'sine', .03); settle() };
+ stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+ /* the dark: a pool of lantern light follows your finger */
+ const dark = $('#dark');
+ function light(e) { if (!dark || !dark.classList.contains('on')) return; const b = stage.getBoundingClientRect(); dark.style.setProperty('--mx', (e.clientX - b.left) + 'px'); dark.style.setProperty('--my', (e.clientY - b.top) + 'px') }
+ if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!document.body.contains(stage)) { ro.disconnect(); return } const nw = stage.clientWidth; if (nw && nw !== W) { W = size(); cube.style.transition = 'none'; paint(A); void cube.offsetWidth; cube.style.transition = '' } }); ro.observe(stage) }
+ stage._dolly = cb => { paint(A, W * .32); setTimeout(cb, 300) };
+}
+function redrawWalls(rid) {
+ const cube = $('#cube'); if (!cube) return;
+ cube.querySelectorAll('.wall').forEach(el => { el.innerHTML = wallSVG(rid, +el.dataset.w) });
+ $('#bagw').innerHTML = bagH(rid); $('#roomhud').innerHTML = hudH(rid);
+ const d = $('#dark'); if (d) d.classList.toggle('on', !isLit(rid));
+ wireRoom(rid);
+}
+function wireRoom(rid) {
+ const stage = $('#stage'); if (!stage) return;
+ const redraw = () => redrawWalls(rid);
+ const q = s => stage.querySelectorAll(s), q1 = s => stage.querySelector(s);
+ q('[data-lv]').forEach(o => { o.onclick = () => { tick(); o.classList.add('poke'); const go = () => location.hash = '#l-' + o.dataset.lv; stage._dolly ? stage._dolly(go) : go() }; o.onkeydown = e => { if (e.key === 'Enter') o.onclick() } });
+ const pt = q1('[data-paint]'); if (pt) pt.onclick = () => { RS[rid] = Object.assign(RS[rid] || {}, { paint: !(RS[rid] || {}).paint }); clunk(); redraw() };
+ const dr = q1('[data-drawer]'); if (dr) dr.onclick = () => {
+  const rk = sv('rk')[rid] || 0;
+  if (rk === 2) { RS[rid] = Object.assign(RS[rid] || {}, { drawer: (RS[rid] || {}).drawer === false }); tone(220, .2, 'triangle', .06); redraw(); return }
+  if (SEL === 'bkey') { sv('rk')[rid] = 2; persist(); SEL = null; clunk(); setTimeout(() => tone(520, .2, 'triangle', .06), 120); toast(tt('咔哒。抽屉开了', 'Click. The drawer opens'), 'key'); RS[rid] = Object.assign(RS[rid] || {}, { drawer: true }); redraw(); return }
+  clunk(); say(rid, 'crow', rk === 1 ? tt('你有铜钥匙！先在背包里点它，再点抽屉。', 'You have the brass key! Tap it in the bag first, then the drawer.') : tt('锁着。钥匙孔是铜的……这屋里一定藏着一把小铜钥匙。', 'Locked. A brass keyhole… a little brass key must be hidden in this room.'));
+ };
+ q('.scrap').forEach(s => s.onclick = e => { e.stopPropagation(); takeClue(rid, +s.dataset.clue, redraw) });
+ const cr = q1('[data-crow]'); if (cr) cr.onclick = () => { hop(cr); caw(); say(rid, 'crow', crowLine(rid)) };
+ const kp = q1('[data-keeper]'); if (kp) kp.onclick = () => { tone(330, .5, 'sine', .05); say(rid, 'keeper', keeperLine(rid)) };
+ const cd = q1('[data-candle]'); if (cd) cd.onclick = () => {
+  if (isLit(rid)) { cd.classList.remove('flare'); void cd.getBBox(); cd.classList.add('flare'); tone(660, .25, 'sine', .04); return }
+  if (SEL === 'match') { sv('lit')[rid] = 1; persist(); SEL = null; strike(); setTimeout(() => { redraw(); toast(tt('烛光亮了。有东西在闪……', 'The candle burns. Something glints…'), 'candle'); announce(achCheck()) }, 380); return }
+  say(rid, 'crow', sv('inv').match ? tt('先在背包里点“火柴”，再点蜡烛。', 'Tap “Matches” in the bag, then the candle.') : tt('蜡烛灭了。得先找到火柴。门边的壁龛……', 'The candle is out. Find matches first. The niche by the door…'));
+ };
+ const ins = q1('[data-lens]'); if (ins) ins.onclick = () => {
+  if (SEL === 'lens') { SEL = null; $('#bagw').innerHTML = bagH(rid); bindBag(rid); lensView(rid, redraw); return }
+  tone(200, .15, 'triangle', .04); say(rid, 'crow', sv('inv').lens ? tt('拿起背包里的放大镜，再点铭文。', 'Hold the lens from your bag, then tap the inscription.') : tt('字太淡了，我看不清。得有一面放大镜……', 'Too faint for my eye. We need a lens…'));
+ };
+ q('[data-spot]').forEach(s => s.onclick = () => searchSpot(rid, s.dataset.spot, s));
+ const ch = q1('[data-chest]'); if (ch) ch.onclick = () => chestLock(rid, redraw);
+ const door = q1('[data-door]'); if (door) door.onclick = () => {
+  const j = REALMS.findIndex(r => r.id === rid), nx = REALMS[j + 1];
+  if (!keyOf(rid)) { clunk(); const ls = lvIn(rid); toast(tt(`门锁着：还差 ${Math.max(0, Math.ceil(ls.length / 2) - ls.filter(l => SAVE.stars[l.id]).length)} 个谜题、${3 - cluesOf(rid).length} 条线索`, `Locked: ${Math.max(0, Math.ceil(ls.length / 2) - ls.filter(l => SAVE.stars[l.id]).length)} puzzles and ${3 - cluesOf(rid).length} clues to go`), 'lock'); return }
+  if (!sv('trial')[rid]) { shadowTrial(rid, () => { fanfare(); storyModal(rid, nx) }); return }
+  fanfare(); storyModal(rid, nx);
+ };
+ bindBag(rid);
+}
+function bindBag(rid) {
+ const b = $('#bagw'); if (!b) return;
+ b.querySelectorAll('[data-it]').forEach(x => x.onclick = () => { SEL = SEL === x.dataset.it ? null : x.dataset.it; tick(); b.innerHTML = bagH(rid); bindBag(rid) });
+ const d = $('#diaryb'); if (d) d.onclick = diaryModal;
+}
+function strike() { if (!sndOn()) return; const c = actx(); if (!c) return; const t = c.currentTime, n = c.createBufferSource(), b = c.createBuffer(1, c.sampleRate * .35, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * .08)); n.buffer = b; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2400; const g = c.createGain(); g.gain.value = .25; n.connect(f); f.connect(g); g.connect(c.destination); n.start(t); tone(180, .6, 'sine', .04, .1) }
+function searchSpot(rid, s, el) {
+ const item = spotItem(rid, s);
+ if (!isLit(rid) && s !== 'niche') { tone(160, .2, 'triangle', .04); say(rid, 'crow', tt('太黑了，什么也看不清。先把蜡烛点上。', 'Too dark to see anything. Light the candle first.')); return }
+ el.classList.remove('jig'); void el.getBBox(); el.classList.add('jig');
+ if (!item) { tone(200, .12, 'triangle', .04); say(rid, 'crow', pick([tt('只有灰尘。', 'Only dust.'), tt('什么也没有……', 'Nothing here…'), tt('嘎，一只蜘蛛。', 'Caw, a spider.')])); return }
+ if (item === 'bkey') sv('rk')[rid] = 1; else sv('inv')[item] = 1;
+ persist(); chime(true); setTimeout(() => tone(880, .3, 'triangle', .05), 160);
+ toast(`<b>${tt('找到', 'Found')}</b>${itemName(item)}`, item === 'lens' ? 'lens' : item === 'bkey' ? 'key' : 'candle');
+ redrawWalls(rid);
+ const it = $('#bagw [data-it="' + item + '"]'); if (it) it.classList.add('new');
+}
+/* the chest: a 3-digit combination with a riddle from the room's lessons */
+function chestLock(rid, redraw) {
+ const [code, rq, rh] = RIDDLE[rid];
+ if (sv('chest')[rid]) { diaryPage(rid); return }
+ if (!isLit(rid)) { say(rid, 'crow', tt('箱盖上刻着字，可太黑了。先点蜡烛。', 'Words are carved on the lid, but it’s too dark. Light the candle.')); return }
+ let val = '000';
+ const m = modal(`<h3>${tt('带密码锁的箱子', 'A chest with a combination lock')}</h3><p class="riddle">“${pickL(rq)}”</p><div class="lockw">${ART.padlock('dock')}<div class="tumb" id="ctumb"></div></div><p class="cap" id="chint"></p><div class="acts"><button class="btn" id="chh">${tt('墨羽，给点提示', 'Inkfeather, a hint')}</button><button class="btn go" id="cgo">${tt('开锁', 'Open')}</button></div>`, 'chestm');
+ const draw = () => { m.querySelector('#ctumb').innerHTML = val.split('').map((c, j) => `<div class="tb1"><button data-cu="${j}:1" aria-label="+1">▲</button><div class="win"><i>${(+c + 9) % 10}</i><b>${c}</b><i>${(+c + 1) % 10}</i></div><button data-cu="${j}:-1" aria-label="−1">▼</button></div>`).join(''); m.querySelectorAll('[data-cu]').forEach(b => b.onclick = () => { const [j, s] = b.dataset.cu.split(':').map(Number), a = val.split(''); a[j] = String(md(+a[j] + s, 10)); val = a.join(''); tick(); draw() }) };
+ draw();
+ m.querySelector('#chh').onclick = () => { m.querySelector('#chint').innerHTML = pickL(rh) };
+ m.querySelector('#cgo').onclick = () => {
+  if (val !== code) { clunk(); const b = m.querySelector('.mbox'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return }
+  const pl = m.querySelector('.padl'); pl && pl.classList.add('open'); clunk(); sv('chest')[rid] = 1; persist();
+  setTimeout(() => { closeModal(); fanfare(); redraw(); diaryPage(rid); announce(achCheck()) }, 520);
+ };
+}
+function diaryPage(rid) { modal(`<div class="diary"><small>${tt('箱子里压着一页日记', 'A diary page lies in the chest')} · ${rName(realmOf(rid))}</small><p>${pickL(DIARY[rid])}</p><i>— ${tt('蚀影', 'the Blot')}</i></div>`, 'diarym') }
+function diaryModal() { const got = sv('chest'); modal(`<h3>${tt('蚀影的日记', 'The Blot’s diary')}</h3><div class="diary">${REALMS.map(r => got[r.id] ? `<p>${pickL(DIARY[r.id])}</p>` : `<p class="miss">${tt('（缺页：在', '(missing: in the chest of the ')}${rName(r)}${tt('的箱子里）', ')')}</p>`).join('')}</div>`, 'diarym') }
+
+/* ---- the shadow ---- */
+function entryEvent(rid) {
+ const stage = $('#stage'); if (!stage) return;
+ sv('seen')[rid] = 1; persist();
+ const b = document.createElement('div'); b.className = 'sweep'; b.innerHTML = blotSVG(); stage.appendChild(b);
+ if (sndOn()) { tone(70, 1.2, 'sawtooth', .05); tone(55, 1.4, 'sine', .08, .2) }
+ setTimeout(() => { b.remove(); caw(); say(rid, 'crow', isLit(rid) ? tt('嘎！刚才那是……蚀影？它在找什么。', 'Caw! Was that… the Blot? It is looking for something.') : tt('嘎！蚀影！它把蜡烛吹灭了。找火柴，快！', 'Caw! The Blot! It snuffed the candle. Find matches, quick!')) }, 1500);
+}
+function schedulePeek(rid, tok) {
+ setTimeout(() => {
+  if (tok !== WT || location.hash !== '#r-' + rid) return;
+  const stage = $('#stage'); if (stage && !$('#modal') && !document.hidden) peek(rid, stage);
+  schedulePeek(rid, tok);
+ }, (16 + Math.random() * 22) * 1000);
+}
+function peek(rid, stage) {
+ const p = document.createElement('button'); p.className = 'peek ' + (Math.random() < .5 ? 'l' : 'r'); p.style.top = (20 + Math.random() * 45) + '%';
+ p.setAttribute('aria-label', tt('蚀影！点它把它赶走', 'The Blot! Tap to chase it off')); p.innerHTML = blotSVG();
+ stage.appendChild(p); if (sndOn()) tone(90, .8, 'sawtooth', .025);
+ const gone = setTimeout(() => { p.classList.add('out'); setTimeout(() => p.remove(), 400) }, 4200);
+ p.onclick = e => { e.stopPropagation(); clearTimeout(gone); p.classList.add('hit'); tone(900, .1, 'square', .03); tone(300, .3, 'sawtooth', .03, .05); const S = SAVE.stats = SAVE.stats || {}; S.banish = (S.banish || 0) + 1; persist(); toast(tt(`赶走了蚀影（${S.banish} 次）`, `Chased off the Blot (${S.banish}×)`), 'mask'); setTimeout(() => p.remove(), 450); announce(achCheck()) };
+}
+/* the door trial: three quick questions while the shadow closes in */
+function shadowTrial(rid, done) {
+ const qs = shuf(TRIAL[rid]).slice(0, 3); let k = 0, good = 0, timer = null, fails = (SAVE.stats || {})['tf_' + rid] || 0;
+ const T = 15;
+ bgmMood('trial');
+ const m = modal(`<div class="trial" id="trial"><div class="tblot" id="tblot">${blotSVG()}</div><h3>${tt('蚀影堵住了门', 'The Blot blocks the door')}</h3><p class="cap">${tt('答对 3 题里的 2 题，它就得让路。每题 15 秒。', 'Answer 2 of 3 and it must step aside. 15 seconds each.')}</p><div class="tbar"><i id="tfill"></i></div><div class="tq" id="tq"></div><div class="ch" id="topts"></div><div class="tpips" id="tpips"></div></div>`, 'trialm');
+ const pips = () => { m.querySelector('#tpips').innerHTML = qs.map((_, j) => `<i class="${j < k ? (qs[j].ok ? 'ok' : 'no') : ''}"></i>`).join('') };
+ const ask = () => {
+  if (!$('#trial')) return;
+  const [qq, os] = qs[k], ord = shuf([0, 1, 2]);
+  m.querySelector('#tq').innerHTML = `${k + 1}/3 · ${pickL(qq)}`;
+  m.querySelector('#topts').innerHTML = ord.map(j => `<button data-o="${j}">${pickL(os[j])}</button>`).join('');
+  const f = m.querySelector('#tfill'); f.style.transition = 'none'; f.style.width = '100%'; void f.offsetWidth; f.style.transition = `width ${T}s linear`; f.style.width = '0%';
+  m.querySelectorAll('[data-o]').forEach(b => b.onclick = () => answer(+b.dataset.o, b));
+  timer = setTimeout(() => answer(-1, null), T * 1000);
+  pips();
+ };
+ const answer = (j, btn) => {
+  clearTimeout(timer); if (!$('#trial')) return;
+  const ok = j === 0; qs[k].ok = ok; m.querySelectorAll('[data-o]').forEach(b => { b.disabled = true; if (b.dataset.o === '0') b.classList.add('right') });
+  if (btn && !ok) btn.classList.add('wrong');
+  const bl = m.querySelector('#tblot'); bl.className = 'tblot ' + (ok ? 'shrink' : 'grow');
+  if (ok) { good++; chime(true) } else { chime(false); bgmBeat(bctx() || SND.ctx); const b = m.querySelector('.mbox'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake') }
+  k++; pips();
+  setTimeout(() => k < 3 ? ask() : finish(), 900);
+ };
+ const finish = () => {
+  if (!$('#trial')) return;
+  const win = good >= 2;
+  if (win) { sv('trial')[rid] = 1; persist(); announce(achCheck()) } else { const S = SAVE.stats = SAVE.stats || {}; S['tf_' + rid] = ++fails; persist() }
+  m.querySelector('#trial').innerHTML = win ? `<div class="tblot gone">${blotSVG()}</div><h3>${tt('蚀影退回了墙缝', 'The Blot slinks back into the cracks')}</h3><p>${tt(`答对 ${good}/3。它嘶嘶地说：“你是靠懂过来的……”`, `${good}/3 right. It hisses: “You got here by understanding…”`)}</p><div class="acts"><button class="btn go" id="tok">${tt('推开门', 'Push the door')}</button></div>`
+   : `<div class="tblot grow">${blotSVG()}</div><h3>${tt('蚀影把你推回了房间', 'The Blot shoves you back')}</h3><p>${tt(`只答对 ${good}/3。看看线索簿和密卷，再来。`, `Only ${good}/3. Check the clue book and codex, then try again.`)}</p><div class="acts"><button class="btn go" id="tre">${tt('再试一次', 'Try again')}</button>${fails >= 2 ? `<button class="btn" id="tskip">${tt('让墨羽引开它', 'Let Inkfeather lure it away')}</button>` : ''}</div>`;
+  const ok = $('#tok'); if (ok) ok.onclick = () => { closeModal(); bgmMood(rid); done() };
+  const re = $('#tre'); if (re) re.onclick = () => { closeModal(); shadowTrial(rid, done) };
+  const sk = $('#tskip'); if (sk) sk.onclick = () => { sv('trial')[rid] = 1; persist(); closeModal(); bgmMood(rid); caw(); done() };
+  if (!win) { const x = m.querySelector('.mx'); if (x) x.addEventListener('click', () => bgmMood(rid)) }
+ };
+ const x = m.querySelector('.mx'); if (x) x.addEventListener('click', () => { clearTimeout(timer); bgmMood(rid) });
+ m.addEventListener('click', e => { if (e.target === m) { clearTimeout(timer); bgmMood(rid) } });
+ ask();
+}
+/* walking between rooms: a corridor in perspective, the apprentice walking away into the dark */
+function corridor(cb, label) {
+ const d = document.createElement('div'); d.className = 'corr'; d.setAttribute('role', 'status');
+ d.innerHTML = `<div class="tun"><div class="tfl"></div><div class="twl l"></div><div class="twl r"></div><div class="tend"></div>${[0, 1, 2].map(j => `<i class="torch l" style="animation-delay:${-j * .66}s"></i><i class="torch r" style="animation-delay:${-j * .66 - .33}s"></i>`).join('')}</div>${walkerSVG('away')}<div class="cfly">${ART.crow('fly')}</div><div class="ctext">${label || tt('穿过走廊……', 'Down the corridor…')}</div>`;
+ document.body.appendChild(d);
+ const steps = sndOn() ? [0, .45, .9, 1.35].map(t => setTimeout(() => tone(90, .08, 'triangle', .06), t * 1000)) : [];
+ let done = false; const end = () => { if (done) return; done = true; steps.forEach(clearTimeout); d.classList.add('out'); cb(); setTimeout(() => d.remove(), 450) };
+ setTimeout(end, 2100); d.onclick = end;
+}
+
+/* ===== 3.0 · background music: generated live with WebAudio (no recordings), one mood per chamber ===== */
+/* A low drone, a slow pad, and a music box wandering over the room's scale through a soft echo.
+   The shadow trial swaps in a heartbeat. Everything is original and made from oscillators. */
+const BGM = { gain: null, echo: null, mood: null, tok: 0, drone: null, started: false };
+const bgmOn = () => SAVE.bgm !== false;
+const MOODS = {
+ map: { root: 110.0, sc: [0, 3, 5, 7, 10], gap: 1.1, cut: 520 },
+ classic: { root: 130.81, sc: [0, 2, 3, 5, 7, 8, 10], gap: .9, cut: 600 },
+ des: { root: 146.83, sc: [0, 1, 3, 5, 7, 8, 10], gap: .8, cut: 560 },
+ aes: { root: 123.47, sc: [0, 2, 3, 5, 7, 8, 11], gap: .85, cut: 700 },
+ hash: { root: 138.59, sc: [0, 2, 3, 5, 7, 9, 10], gap: .95, cut: 640 },
+ mod: { root: 116.54, sc: [0, 2, 3, 6, 7, 8, 11], gap: 1.0, cut: 480 },
+ rsa: { root: 110.0, sc: [0, 2, 3, 5, 7, 8, 10], gap: .8, cut: 560 },
+ dh: { root: 155.56, sc: [0, 3, 5, 7, 10], gap: .9, cut: 660 },
+ ecc: { root: 164.81, sc: [0, 2, 4, 6, 7, 9, 11], gap: 1.0, cut: 820 },
+ trial: { root: 98.0, sc: [0, 1, 4, 5, 7, 8, 11], gap: .32, cut: 900, beat: 1 }
+};
+function bctx() {
+ try { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; SND.ctx = SND.ctx || new C(); if (SND.ctx.state === 'suspended') SND.ctx.resume(); return SND.ctx } catch (e) { return null }
+}
+function bgmBus(c) {
+ if (BGM.gain) return;
+ BGM.gain = c.createGain(); BGM.gain.gain.value = .0001; BGM.gain.connect(c.destination);
+ const d = c.createDelay(1), fb = c.createGain(), lp = c.createBiquadFilter();
+ d.delayTime.value = .36; fb.gain.value = .38; lp.type = 'lowpass'; lp.frequency.value = 2200;
+ d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(BGM.gain); BGM.echo = d;
+}
+function bgmDrone(c, M) {
+ const t = c.currentTime, out = c.createGain(), f = c.createBiquadFilter(), lfo = c.createOscillator(), lg = c.createGain();
+ f.type = 'lowpass'; f.frequency.value = M.cut; f.Q.value = 4; lfo.frequency.value = .06; lg.gain.value = M.cut * .45; lfo.connect(lg); lg.connect(f.frequency);
+ out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(.05, t + 3);
+ const os = [M.root / 2, M.root / 2 * 1.003, M.root * .75].map((fr, j) => { const o = c.createOscillator(); o.type = j < 2 ? 'sawtooth' : 'triangle'; o.frequency.value = fr; o.connect(f); o.start(t); return o });
+ f.connect(out); out.connect(BGM.gain); lfo.start(t);
+ return { stop() { const n = c.currentTime; out.gain.cancelScheduledValues(n); out.gain.setValueAtTime(out.gain.value || .05, n); out.gain.exponentialRampToValueAtTime(.0001, n + 2.2); os.concat([lfo]).forEach(o => { try { o.stop(n + 2.4) } catch (e) { } }) } };
+}
+function bgmNote(c, fr, at, dur, vol, type = 'triangle', echo = true) {
+ const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = fr;
+ g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + .015); g.gain.exponentialRampToValueAtTime(.0001, at + dur);
+ o.connect(g); g.connect(BGM.gain); if (echo) g.connect(BGM.echo); o.start(at); o.stop(at + dur + .05);
+}
+function bgmPad(c, M, deg) {
+ const t = c.currentTime, sc = M.sc, n = sc.length;
+ [0, 2, 4].forEach(k => { const s = sc[(deg + k) % n] + 12 * Math.floor((deg + k) / n), fr = M.root * 2 * 2 ** (s / 12), o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = fr; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.014, t + 2.2); g.gain.exponentialRampToValueAtTime(.0001, t + 7); o.connect(g); g.connect(BGM.gain); o.start(t); o.stop(t + 7.1) });
+}
+function bgmBeat(c) { const t = c.currentTime;[0, .24].forEach((d, j) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(62, t + d); o.frequency.exponentialRampToValueAtTime(38, t + d + .16); g.gain.setValueAtTime(j ? .14 : .22, t + d); g.gain.exponentialRampToValueAtTime(.0001, t + d + .2); o.connect(g); g.connect(BGM.gain); o.start(t + d); o.stop(t + d + .25) }) }
+function bgmMood(mood) {
+ if (!MOODS[mood]) mood = 'map';
+ if (BGM.mood === mood && BGM.drone) return;
+ BGM.mood = mood;
+ if (!bgmOn() || !BGM.started) return;
+ const c = bctx(); if (!c) return; bgmBus(c);
+ BGM.gain.gain.cancelScheduledValues(c.currentTime); BGM.gain.gain.setTargetAtTime(.9, c.currentTime, .8);
+ if (BGM.drone) BGM.drone.stop();
+ const M = MOODS[mood], tok = ++BGM.tok; BGM.drone = bgmDrone(c, M);
+ let deg = 0, step = 0;
+ const box = () => {
+  if (tok !== BGM.tok) return;
+  if (!document.hidden) {
+   const t = c.currentTime + .05; deg = Math.max(-2, Math.min(9, deg + pick([-2, -1, -1, 1, 1, 2, 0, 3]) * (Math.random() < .2 ? 2 : 1)));
+   const n = M.sc.length, s = M.sc[md(deg, n)] + 12 * Math.floor(deg / n);
+   if (Math.random() < .8) bgmNote(c, M.root * 4 * 2 ** (s / 12), t, 1.6, M.beat ? .03 : .045);
+   if (Math.random() < .12) bgmNote(c, M.root * 8 * 2 ** (s / 12), t + M.gap / 2, 1.2, .02);
+   if (step % Math.round(6.4 / M.gap) === 0) bgmPad(c, M, pick([0, 3, 4, 5]));
+   if (M.beat && step % 2 === 0) bgmBeat(c);
+   step++;
+  }
+  setTimeout(box, M.gap * 1000 * (M.beat ? 1 : .8 + Math.random() * .5));
+ };
+ setTimeout(box, 600);
+}
+function bgmStop() { BGM.tok++; if (BGM.drone) { BGM.drone.stop(); BGM.drone = null } const c = SND.ctx; if (c && BGM.gain) { BGM.gain.gain.cancelScheduledValues(c.currentTime); BGM.gain.gain.setTargetAtTime(.0001, c.currentTime, .3) } }
+function bgmToggle() { SAVE.bgm = !bgmOn(); persist(); if (bgmOn()) { BGM.started = true; const m = BGM.mood || 'map'; BGM.mood = null; bgmMood(m) } else bgmStop(); return bgmOn() }
+const bgmBtn = () => `<button class="btn" id="bgmb" aria-pressed="${bgmOn()}">${bgmOn() ? tt('🎵 音乐：开', '🎵 Music: on') : tt('🎵 音乐：关', '🎵 Music: off')}</button>`;
+const bindBgm = () => { const b = $('#bgmb'); if (b) b.onclick = () => { bgmToggle(); b.outerHTML = bgmBtn(); bindBgm() } };
+function bgmRoute(h) { bgmMood(h.startsWith('r-') ? h.slice(2) : h.startsWith('l-') && lvOf(h.slice(2)) ? lvOf(h.slice(2)).realm : 'map') }
+/* browsers only allow sound after a tap: start the music on the first one */
+['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, function st() { if (!BGM.started && bgmOn()) { BGM.started = true; const m = BGM.mood || 'map'; BGM.mood = null; bgmMood(m) } }, { once: false, passive: true }));
+document.addEventListener('visibilitychange', () => { const c = SND.ctx; if (!c) return; if (document.hidden) c.suspend && c.suspend(); else if (bgmOn() || sndOn()) c.resume && c.resume() });
 
 /* ===== Letters from the chamber keepers: why encryption and decryption are designed this way =====
    WHY[id] = [zh, en]. Shown as a sealed letter on the end card and inside the relic's knowledge card. */
@@ -2904,6 +3493,417 @@ lv({
  after: p => `<p>ℓ = 13 = 1101₂：P → 3P → 6P → 13P，只要 5 次点运算。真实 ℓ 有 256 位：约 256 次倍乘 + 128 次加法，而攻击者要约 2²⁵⁶ 步（用更聪明的算法也要约 2¹²⁸）。</p>`
 });
 
+/* ===== 3.0 · new classic-room levels from Exercise 1–2: security goals, prevent vs react, confusion vs diffusion ===== */
+/* New levels write both languages inline with tt(), so they need no separate step overlay (EN[id].bi = 1). */
+const CIA_POOL = [
+ [['病人的诊断被一个没有权限的实习生翻看了。', 'An intern without permission reads a patient’s diagnosis.'], 0],
+ [['有人偷偷把病历里的过敏史从“青霉素”改成了“无”。', 'Someone quietly changes a record’s allergy from “penicillin” to “none”.'], 1],
+ [['勒索软件把病历库锁住了，急诊医生查不到任何记录。', 'Ransomware locks the record database; the ER doctor can see nothing.'], 2],
+ [['医院的 Wi-Fi 没加密，楼下咖啡馆的人能抓包看到检查结果。', 'The hospital Wi-Fi is unencrypted; someone in the café downstairs sniffs test results.'], 0],
+ [['服务器被 DDoS 打瘫，挂号系统整天打不开。', 'A DDoS takes the server down; appointments are offline all day.'], 2],
+ [['传输中的化验单被篡改，数值多了一个 0。', 'A lab report is altered in transit; a value gains an extra zero.'], 1],
+ [['一封“院长”发来的邮件其实是冒充的，要求转账。', 'An email “from the director” asking for a transfer is forged.'], 3],
+ [['医生事后否认自己开过那张处方，系统得能证明就是他签的。', 'A doctor later denies writing a prescription; the system must prove he signed it.'], 4]
+];
+const CIA_O = () => [tt('机密性 Confidentiality', 'Confidentiality'), tt('完整性 Integrity', 'Integrity'), tt('可用性 Availability', 'Availability'), tt('真实性 Authenticity', 'Authenticity'), tt('不可否认 Non-repudiation', 'Non-repudiation')];
+const CIA_C = ['#8ab8ff', '#ffb347', '#5fdcc2', '#e0a94a', '#ff6b78'];
+const MEAS = [
+ ['enc', ['加密', 'Encryption'], 'P'], ['fw', ['防火墙', 'Firewall'], 'P'], ['acl', ['访问控制', 'Access control'], 'P'], ['train', ['员工培训', 'Staff training'], 'P'],
+ ['ids', ['入侵检测 / 日志监控', 'IDS / log monitoring'], 'R'], ['bak', ['备份与恢复', 'Backups & restore'], 'R'], ['ir', ['应急响应预案', 'Incident response plan'], 'R']
+];
+function ciaCard(s, k, col) {
+ return `<div class="xcard" style="--c:${col || '#e0a94a'}"><svg viewBox="0 0 60 60" width="46" height="46" aria-hidden="true"><rect x="10" y="6" width="40" height="50" rx="4" fill="#e9dcb8" stroke="#6a4a2a" stroke-width="2"/><path d="M27 12h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#cf3d4a"/><path d="M17 38h26M17 44h20M17 50h24" stroke="#6a4a2a" stroke-width="2"/></svg><div><small>${tt('病历 #', 'Record #')}${k + 1}</small><p>${pickL(s)}</p></div></div>`;
+}
+lv({
+ id: 'cia', realm: 'classic', before: 'caesar', name: '安全法庭：CIA 与防御', tags: ['概念'], blurb: '五种安全目标，预防还是响应',
+ story: '回廊入口坐着一座小法庭。法官是一只戴眼镜的猫头鹰，桌上堆着一家医院的案卷：每一宗都是一次“安全事故”。',
+ brief: `<p>安全目标 <b>CIA</b>：<b>机密性</b>（不该看的人看不到）、<b>完整性</b>（不被偷偷改）、<b>可用性</b>（该用的时候用得上）。完整性常再细分出<b>真实性</b>（确实是声称的人发的）和<b>不可否认</b>（发了就赖不掉）。</p><p>防御措施按<b>作用</b>分：<b>预防</b>（让事故不发生）和<b>响应</b>（发现、止损、恢复）。同一个工具放在哪一类，看它在做什么。</p>`,
+ gen(v) { const pool = v ? shuf(CIA_POOL.map((_, j) => j)) : [0, 1, 2, 6]; const four = v ? [pool.find(j => CIA_POOL[j][1] === 0), pool.find(j => CIA_POOL[j][1] === 1), pool.find(j => CIA_POOL[j][1] === 2), pool.find(j => CIA_POOL[j][1] > 2)] : pool; return { val: () => 1, cs: v ? shuf(four) : four, bin: {}, ans: Object.fromEntries(MEAS.map(m => [m[0], m[2]])) } },
+ steps: p => [
+  ...p.cs.map((j, n) => ({ k: 'ch', two: true, keep: 1, tag: tt('案卷 ', 'case ') + (n + 1), q: tt(`案卷 ${n + 1}：${pickL(CIA_POOL[j][0])} 主要破坏了哪个安全目标？`, `Case ${n + 1}: ${pickL(CIA_POOL[j][0])} Which goal is mainly broken?`), o: CIA_O(), a: CIA_POOL[j][1], w: tt(`→ <b>${CIA_O()[CIA_POOL[j][1]]}</b>`, `→ <b>${CIA_O()[CIA_POOL[j][1]]}</b>`), h: tt('问自己：是“被看到了”（机密）、“被改了”（完整）、“用不了”（可用），还是“是谁发的 / 能不能赖账”（真实 / 不可否认）？', 'Ask: was it “seen” (confidentiality), “changed” (integrity), “unusable” (availability), or “who sent it / can they deny it” (authenticity / non-repudiation)?') })),
+  { k: 'act', tag: tt('防御', 'defence'), q: tt('把 7 张防御卡拖到“预防”或“响应”里（也可以先点卡、再点格子）。', 'Drag the 7 defence cards into “prevent” or “react” (or tap a card, then a box).'), a: (p) => MEAS.every(m => p.bin[m[0]] === m[2]), note: tt('全部放好后点确认', 'Place all of them, then check'), w: tt('预防：加密、防火墙、访问控制、培训。响应：入侵检测与日志（发现）、备份（恢复）、应急预案（止损）。', 'Prevent: encryption, firewall, access control, training. React: IDS and logs (detect), backups (recover), incident plan (contain).'), h: tt('“事故发生前挡住它”是预防；“发生后发现它、恢复它”是响应。', 'Stopping it before it happens is prevention; noticing it and recovering afterwards is reaction.'), show: () => tt('7 张卡都放对了', 'all 7 cards placed') },
+  { k: 'ch', q: tt('加密都做了、防火墙也开了，还需要响应措施吗？', 'With encryption and a firewall in place, do we still need reactive measures?'), o: [tt('需要：总有残余风险和零日漏洞，所以要“纵深防御”，检测和恢复兜底', 'Yes: there is always residual risk and zero-days, so defence in depth needs detection and recovery as a backstop'), tt('不需要：预防做足了就不会出事', 'No: enough prevention means nothing happens'), tt('只有小医院才需要', 'Only small hospitals need them')], a: 0, w: tt('没有百分之百的预防。纵深防御 = 预防 + 检测 + 响应 + 恢复。', 'No prevention is perfect. Defence in depth = prevent + detect + respond + recover.'), h: tt('想想没人知道的漏洞（零日）。', 'Think of the holes nobody knows about yet (zero-days).') }
+ ],
+ vis(p, i) {
+  const n = p.cs.length;
+  if (i < n) return `${ciaCard(CIA_POOL[p.cs[i]][0], i)}<div class="xgoals">${CIA_O().map((o, j) => `<span style="--c:${CIA_C[j]}">${o}</span>`).join('')}</div><div class="cap">${tt('猫头鹰法官：判它破坏了什么。', 'Judge Owl: rule on what was broken.')}</div>`;
+  const cards = MEAS.filter(m => !p.bin[m[0]]).map(m => `<button class="xchip" data-drag="${m[0]}">${pickL(m[1])}</button>`).join('');
+  const box = (b, lab, c) => `<div class="xbin" data-drop="${b}" style="--c:${c}"><b>${lab}</b>${MEAS.filter(m => p.bin[m[0]] === b).map(m => `<button class="xchip in ${i > n ? (m[2] === b ? 'ok' : 'no') : ''}" data-drag="${m[0]}">${pickL(m[1])}</button>`).join('')}</div>`;
+  return `<div class="xsort"><div class="xpool">${cards || `<em>${tt('都放好了', 'all placed')}</em>`}</div><div class="xbins">${box('P', tt('🛡 预防（事前）', '🛡 Prevent (before)'), '#5fdcc2')}${box('R', tt('🚨 响应（事后）', '🚨 React (after)'), '#ff8a5c')}</div></div><div class="cap">${tt('一个工具放哪类，看它的作用：挡住，还是发现与恢复。', 'Sort by what a tool does: block, or detect and recover.')}</div>`;
+ },
+ wire(p, G, v) { const s = v.querySelector('.xsort'); if (s && G.i === p.cs.length) dnd(s, (id, b) => { p.bin[id] = b; tick(); rerender() }) },
+ after: () => tt(`<p><b>CIA</b> = 机密性、完整性、可用性；完整性再细分出真实性与不可否认。加密管机密，哈希 / MAC 管完整，签名管真实与不可否认，备份和冗余管可用。</p><p>预防与响应要一起做：没有一种预防是完美的。</p>`, `<p><b>CIA</b> = confidentiality, integrity, availability; integrity is refined into authenticity and non-repudiation. Encryption protects confidentiality, hashes / MACs integrity, signatures authenticity and non-repudiation, backups and redundancy availability.</p><p>Prevention and reaction go together: no prevention is perfect.</p>`)
+});
+p_solve('cia', (p, G) => { if (G.steps[G.i].k === 'act') p.bin = Object.assign({}, p.ans) });
+
+/* ---- confusion vs diffusion: a toy 8-bit SPN you can watch ---- */
+const PSB = [0xC, 5, 6, 0xB, 9, 0, 0xA, 0xD, 3, 0xE, 0xF, 8, 4, 7, 1, 2]; // the PRESENT cipher's 4-bit S-box
+const PPERM = [0, 4, 1, 5, 2, 6, 3, 7];                                 // bit j of the input goes to position PPERM[j]
+const sLayer = x => (PSB[x >> 4] << 4) | PSB[x & 15];
+const pLayer = x => { let y = 0; for (let j = 0; j < 8; j++) if ((x >> (7 - j)) & 1) y |= 1 << (7 - PPERM[j]); return y };
+const spn = x => { const a = sLayer(x), b = pLayer(a), c = sLayer(b); return [x, a, b, c] };
+const pop = x => { let n = 0; while (x) { n += x & 1; x >>= 1 } return n };
+lv({
+ id: 'confdiff', realm: 'classic', before: 'otp', name: '混淆与扩散', tags: ['概念'], blurb: '翻动一位，看它能传多远',
+ story: '回廊尽头有一台小小的铜机器：先换（S 盒），再搬（置换），再换一次。老维说：Shannon 管这两件事叫混淆和扩散。',
+ brief: `<p><b>混淆</b>（confusion）：让密钥和密文的关系尽量复杂，主要靠<b>替换</b>（S 盒）。<b>扩散</b>（diffusion）：让一位明文影响很多位密文，主要靠<b>置换 / 线性混合</b>。</p><p>下面是一台 8 位玩具 SPN：S 层（两个 4 位 S 盒）→ P 层（位置换）→ S 层。翻动一位输入，看看差异传到多远。</p>`,
+ gen(v) { const x = v ? ri(0, 255) : 0b01101001, j = v ? ri(0, 7) : 2; return { x, j, x2: x ^ (1 << (7 - j)) } },
+ steps: p => {
+  const A = spn(p.x), B = spn(p.x2), d1 = pop(A[1] ^ B[1]), d3 = pop(A[3] ^ B[3]);
+  p.d1 = d1; p.d3 = d3;
+  return [
+   { k: 'ch', two: true, q: tt('先分类：S 盒（替换）主要提供哪一种？', 'First, sort: what does an S-box (substitution) mainly provide?'), o: [tt('混淆', 'Confusion'), tt('扩散', 'Diffusion')], a: 0, w: tt('S 盒 = 非线性替换 = <b>混淆</b>。', 'S-box = non-linear substitution = <b>confusion</b>.'), h: tt('替换把“值”变得面目全非；置换只是挪“位置”。', 'Substitution scrambles values; permutation only moves positions.') },
+   { k: 'ch', two: true, q: tt('位置换、AES 的行移位和列混合，主要提供哪一种？', 'Bit permutation, AES ShiftRows and MixColumns mainly provide…?'), o: [tt('混淆', 'Confusion'), tt('扩散', 'Diffusion')], a: 1, w: tt('它们把一个位置的影响搬到很多位置：<b>扩散</b>。', 'They carry one position’s influence to many: <b>diffusion</b>.'), h: tt('它们改变的是“谁影响谁”。', 'They change who influences whom.') },
+   { k: 'num', q: tt(`翻动输入的第 ${p.j + 1} 位。只过第一层 S 盒后，有几位不同？（数图里发光的位）`, `Flip input bit ${p.j + 1}. After the first S layer only, how many bits differ? (count the glowing bits)`), a: d1, w: tt(`差异只在一个 4 位 S 盒里：<b>${d1}</b> 位。替换本身不会把差异传到另一半。`, `The difference stays inside one 4-bit S-box: <b>${d1}</b> bits. Substitution alone never reaches the other half.`), h: tt('看第二行，数红色的位。', 'Look at the second row and count the red bits.') },
+   { k: 'num', q: tt('再经过 P 层和第二层 S 盒，最后输出有几位不同？', 'After the P layer and the second S layer, how many output bits differ?'), a: d3, w: tt(`最后有 <b>${d3}</b> 位不同。P 层把差异分给了两个 S 盒，第二层再放大：这就是雪崩的开端。`, `<b>${d3}</b> bits differ at the end. The P layer handed the difference to both S-boxes and the second layer amplified it: the start of an avalanche.`), h: tt('看最下面一行。', 'Look at the bottom row.') },
+   { k: 'ch', q: tt('列置换（只换位置）为什么挡不住频率分析？', 'Why can’t columnar transposition (positions only) resist frequency analysis?'), o: [tt('字母本身没变，频率完全保留；它只有扩散、没有混淆', 'The letters are unchanged, so frequencies survive; it has diffusion but no confusion'), tt('因为它的密钥太长', 'Because its key is too long'), tt('因为它其实是替换密码', 'Because it is really a substitution cipher')], a: 0, w: tt('只有扩散 → 频率不变；只有替换（凯撒）→ 位置不变。现代密码把两者叠很多轮。', 'Diffusion only → frequencies stay; substitution only (Caesar) → positions stay. Modern ciphers stack both over many rounds.'), h: tt('E 还是 E，只是挪了地方。', 'E is still E, just somewhere else.') }
+  ];
+ },
+ vis(p, i) {
+  const A = spn(p.x), B = spn(p.x2), lab = [tt('输入', 'input'), tt('S 层', 'S layer'), tt('P 层', 'P layer'), tt('S 层（输出）', 'S layer (out)')];
+  const show = i < 2 ? 0 : i === 2 ? 1 : 3;
+  const row = (k) => { const a = A[k], b = B[k], d = a ^ b; return `<div class="xrow"><small>${lab[k]}</small><div>${[7, 6, 5, 4, 3, 2, 1, 0].map((s, q) => `${q === 4 ? '<i class="sp"></i>' : ''}<span class="xb ${(d >> s) & 1 ? 'diff' : ''}">${(a >> s) & 1}<sub>${(b >> s) & 1}</sub></span>`).join('')}</div></div>` };
+  return `<div class="spn">${[0, 1, 2, 3].filter(k => k <= show).map(row).join('')}</div><div class="cap">${tt('大字 = 原输入的路径，小字 = 翻动一位后的路径；发红 = 两条路径不同的位', 'Big digits = original path, small = path after flipping one bit; red = bits that differ')}</div>`;
+ },
+ after: p => tt(`<p><b>混淆</b>靠替换（S 盒），<b>扩散</b>靠置换和线性混合。单独哪一个都不够：凯撒只有替换，列置换只有扩散。DES 和 AES 把两者交替叠十几轮。</p>`, `<p><b>Confusion</b> comes from substitution (S-boxes), <b>diffusion</b> from permutation and linear mixing. Neither alone is enough: Caesar only substitutes, columnar transposition only diffuses. DES and AES alternate both for a dozen rounds or more.</p>`)
+});
+EN.cia = { bi: 1, name: 'Security court: CIA and defences', blurb: 'Five security goals; prevent or react', story: 'At the entrance of the hall sits a tiny court. The judge is an owl in spectacles, and on the bench lie a hospital’s case files: each one a security incident.', brief: `<p>The <b>CIA</b> goals: <b>confidentiality</b> (the wrong people can’t see it), <b>integrity</b> (nobody changes it unnoticed), <b>availability</b> (it works when needed). Integrity is often refined into <b>authenticity</b> (it really came from the claimed sender) and <b>non-repudiation</b> (the sender can’t deny it later).</p><p>Defences are sorted by what they <b>do</b>: <b>prevent</b> (stop the incident) or <b>react</b> (detect, contain, recover). Where a tool belongs depends on its job.</p>` };
+EN.confdiff = { bi: 1, name: 'Confusion and diffusion', blurb: 'Flip one bit and watch how far it travels', story: 'At the end of the hall stands a small brass machine: swap (S-box), shuffle (permutation), swap again. Vey says Shannon called these two jobs confusion and diffusion.', brief: `<p><b>Confusion</b>: make the key–ciphertext relation as complex as possible, mainly through <b>substitution</b> (S-boxes). <b>Diffusion</b>: let one plaintext bit affect many ciphertext bits, mainly through <b>permutation / linear mixing</b>.</p><p>Below is a toy 8-bit SPN: S layer (two 4-bit S-boxes) → P layer (bit permutation) → S layer. Flip one input bit and see how far the difference spreads.</p>` };
+META.cia = { relic: ['猫头鹰法槌', 'Owl’s Gavel'], ic: 'crest', real: ['真实的安全评估（如 ISO 27001）就是这样逐项问：哪些资产，破坏了 C、I 还是 A，用什么预防、怎么发现、怎么恢复。', 'Real security assessments (e.g. ISO 27001) ask exactly this, asset by asset: is C, I or A at stake, how is it prevented, detected and recovered?'], link: ['机密性是密码学的第一课：先从最古老的凯撒开始。', 'Confidentiality is cryptography’s first lesson: start with the oldest, Caesar.'] };
+META.confdiff = { relic: ['铜齿小机', 'Little Brass Engine'], ic: 'gear', real: ['玩具机只有 8 位、2 层；AES 每轮对 128 位做 S 盒 + 行移位 + 列混合，2 轮后每一位输出都依赖每一位输入（完全扩散）。', 'The toy has 8 bits and 2 layers; AES applies S-box + ShiftRows + MixColumns to 128 bits per round, and after 2 rounds every output bit depends on every input bit (full diffusion).'], link: ['一次一密走到另一个极端：不需要扩散，因为密钥和消息一样长。', 'The one-time pad goes to the other extreme: no diffusion needed, because the key is as long as the message.'] };
+WHY.cia = ['学徒，先别急着学怎么加密。先问清楚：你到底要保护什么？是不让人看（机密），不让人改（完整），还是不让人停（可用）？不同的目标用不同的工具，加密管不了 DDoS，备份也挡不住偷看。而且没有一种预防是完美的，所以我在每扇门后都留了警报和备用钥匙。', 'Apprentice, before you learn to encrypt, ask what you are protecting: from being seen (confidentiality), changed (integrity), or stopped (availability)? Each goal needs its own tool; encryption does nothing against a DDoS and backups don’t stop a peeping eye. And no prevention is perfect, so behind every door I also keep an alarm and a spare key.'];
+WHY.confdiff = ['我把两件事分开交给两种零件，是因为它们各管一半。替换让每个值都面目全非，但只在原地；置换把影响搬到远处，但值本身不变。只用一种，敌人总能抓住剩下的规律。一层换、一层搬，叠上十几层，一位的改变就会像雪崩一样冲遍整块。', 'I gave the two jobs to two kinds of parts because each does half. Substitution scrambles every value but stays in place; permutation carries influence far away but leaves the values alone. Use only one and the enemy grabs the pattern that is left. Swap, shuffle, repeat a dozen times, and one flipped bit avalanches across the whole block.'];
+
+/* ===== 3.0 · block modes (Exercise 3, Task 3) with the 3-bit toy permutation E_k ===== */
+const MEK = [1, 3, 2, 7, 5, 0, 4, 6], MDK = MEK.map((_, j) => MEK.indexOf(j)); // E_k(000)=001 … ; D_k is its inverse
+const b3 = v => bin(v, 3), j3 = a => a.map(b3).join(' '), cat3 = a => a.map(b3).join('');
+const r4x3 = () => Array.from({ length: 4 }, () => ri(0, 7));
+function ekTable(hiE = -1, hiD = -1) {
+ return `<div class="ektab"><table class="tb"><tr><th>x</th>${[0, 1, 2, 3, 4, 5, 6, 7].map(j => `<th>${b3(j)}</th>`).join('')}</tr><tr><th>E<sub>k</sub></th>${MEK.map((v, j) => `<td class="${hiE === j ? 'hl' : ''}">${b3(v)}</td>`).join('')}</tr><tr><th>D<sub>k</sub></th>${MDK.map((v, j) => `<td class="${hiD === j ? 'hl' : ''}">${b3(v)}</td>`).join('')}</tr></table></div>`;
+}
+/* chain picture: rows of boxes for the blocks, with labels for each mode */
+function chainSVG(o) {
+ const W = 340, bx = j => 18 + j * 80;
+ const t = (x, y, s, c = '#f2e6cc', fs = 12) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="${fs}" fill="${c}">${s}</text>`;
+ let s = `<svg viewBox="0 0 ${W} 190" width="${W}" role="img" aria-label="${o.mode}"><defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9a585"/></marker></defs>`;
+ s += t(W / 2, 14, o.mode, '#ffd98a', 13);
+ for (let j = 0; j < 4; j++) {
+  const x = bx(j);
+  s += `<rect x="${x}" y="24" width="64" height="30" rx="6" fill="#2a1e18" stroke="#e8b452"/>${t(x + 32, 36, o.tl ? o.tl[j] : o.top[0] + (j + 1), '#b9a585', 9)}${t(x + 32, 50, o.tv[j] ?? '???', o.tv[j] != null ? '#ffd98a' : '#6a5a48', 12)}`;
+  s += `<rect x="${x + 12}" y="78" width="40" height="28" rx="6" fill="#1b2422" stroke="#5fdcc2"/>${t(x + 32, 96, o.box, '#9fe8d8', 11)}`;
+  s += `<rect x="${x}" y="136" width="64" height="30" rx="6" fill="#2a1e18" stroke="#ff8a5c"/>${t(x + 32, 148, o.bot[0] + (j + 1), '#b9a585', 9)}${t(x + 32, 162, o.bv[j] ?? '???', o.bv[j] != null ? '#ffd98a' : '#6a5a48', 12)}`;
+  s += `<path d="M${x + 32} 54V76" stroke="#b9a585" marker-end="url(#am)"/><path d="M${x + 32} 106V134" stroke="#b9a585" marker-end="url(#am)"/>`;
+  if (o.xor) s += `<circle cx="${x + 32}" cy="120" r="7" fill="#1a110d" stroke="#cf3d4a" stroke-width="2"/><path d="M${x + 27} 120h10M${x + 32} 115v10" stroke="#cf3d4a" stroke-width="2"/>`;
+  if (o.chain && j < 3) s += `<path d="${o.chain(x)}" stroke="#8ab8ff" fill="none" stroke-dasharray="4 3" marker-end="url(#am)"/>`;
+ }
+ if (o.iv != null) s += t(8, 120, 'IV', '#8ab8ff', 10) + t(8, 132, o.iv, '#8ab8ff', 10);
+ return s + `</svg>`;
+}
+lv({
+ id: 'modes1', realm: 'des', before: 'mitm', name: '分组模式·上：ECB 与 CBC', tags: ['加密', '解密'], blurb: '同一把 3 位钥匙，两种走法',
+ story: '塔里有一条传送带，每次只能送 3 位。守卫给你一张 E<sub>k</sub> 表：长消息该怎么一块一块送过去？',
+ brief: `<p>分组密码只会加密<b>一块</b>。长消息要切块，再选一种<b>工作模式</b>：</p><ul><li><b>ECB</b>：<code>cᵢ = E(mᵢ)</code>，每块各自加密。</li><li><b>CBC</b>：<code>cᵢ = E(mᵢ ⊕ cᵢ₋₁)</code>，<code>c₀ = IV</code>；解密 <code>mᵢ = D(cᵢ) ⊕ cᵢ₋₁</code>。</li></ul><p>这里的块只有 3 位，E<sub>k</sub> 是下面这张置换表（练习课 Ex3 的那张）。</p>`,
+ gen(v) { if (!v) return { m: [2, 7, 1, 7], c: [4, 2, 6, 4], iv: 7 }; const m = r4x3(); m[3] = m[1]; return { m, c: r4x3(), iv: ri(0, 7) } },
+ steps: p => {
+  const ecb = p.m.map(x => MEK[x]), dm = p.c.map((x, j) => MDK[x] ^ (j ? p.c[j - 1] : p.iv));
+  p.ecb = ecb; p.dm = dm;
+  return [
+   { k: 'bin', n: 12, grp: 3, tag: 'ECB', q: tt(`ECB 加密 m = <code>${j3(p.m)}</code>：c = ？（12 位）`, `ECB-encrypt m = <code>${j3(p.m)}</code>: c = ? (12 bits)`), a: cat3(ecb), w: tt(`每块单独查表：c = <b>${j3(ecb)}</b>`, `Each block on its own: c = <b>${j3(ecb)}</b>`), h: tt(`在 E<sub>k</sub> 那一行找：E(${b3(p.m[0])}) = ${b3(ecb[0])}，后面同理。`, `Read the E<sub>k</sub> row: E(${b3(p.m[0])}) = ${b3(ecb[0])}, and so on.`), show: () => j3(ecb) },
+   { k: 'ch', q: tt(`c₂ = c₄ = ${b3(ecb[1])}。攻击者没有钥匙，能看出什么？`, `c₂ = c₄ = ${b3(ecb[1])}. Without the key, what can an attacker tell?`), o: [tt('m₂ = m₄：ECB 是确定性的，相同明文块 → 相同密文块（ECB 企鹅）', 'm₂ = m₄: ECB is deterministic, equal plaintext blocks → equal ciphertext blocks (the ECB penguin)'), tt('钥匙 k 本身', 'The key k itself'), tt('什么也看不出', 'Nothing at all')], a: 0, w: tt('ECB 泄露“哪些块相同”，还能被重排、重放。', 'ECB leaks which blocks are equal, and blocks can be reordered or replayed.'), h: tt('同一张表，同样的输入……', 'Same table, same input…') },
+   { k: 'bin', n: 3, tag: tt('CBC 解密', 'CBC decrypt'), q: tt(`CBC 解密：c = <code>${j3(p.c)}</code>，IV = <code>${b3(p.iv)}</code>。先求 m₁ = D(c₁) ⊕ IV。`, `CBC decryption: c = <code>${j3(p.c)}</code>, IV = <code>${b3(p.iv)}</code>. First m₁ = D(c₁) ⊕ IV.`), a: b3(dm[0]), w: tt(`D(${b3(p.c[0])}) = ${b3(MDK[p.c[0]])}，⊕ ${b3(p.iv)} = <b>${b3(dm[0])}</b>`, `D(${b3(p.c[0])}) = ${b3(MDK[p.c[0]])}, ⊕ ${b3(p.iv)} = <b>${b3(dm[0])}</b>`), h: tt(`D<sub>k</sub> 那一行：D(${b3(p.c[0])}) = ${b3(MDK[p.c[0]])}。再和 IV 逐位异或。`, `D<sub>k</sub> row: D(${b3(p.c[0])}) = ${b3(MDK[p.c[0]])}. Then XOR with the IV.`) },
+   { k: 'bin', n: 9, grp: 3, tag: tt('CBC 解密', 'CBC decrypt'), q: tt('接着求 m₂ m₃ m₄（每块和<b>前一块密文</b>异或）。', 'Now m₂ m₃ m₄ (XOR each with the <b>previous ciphertext block</b>).'), a: cat3(dm.slice(1)), w: tt(`m = <b>${j3(dm)}</b>`, `m = <b>${j3(dm)}</b>`), h: tt(`m₂ = D(${b3(p.c[1])}) ⊕ c₁ = ${b3(MDK[p.c[1]])} ⊕ ${b3(p.c[0])} = ${b3(dm[1])}。`, `m₂ = D(${b3(p.c[1])}) ⊕ c₁ = ${b3(MDK[p.c[1]])} ⊕ ${b3(p.c[0])} = ${b3(dm[1])}.`), show: () => j3(dm.slice(1)) },
+   { k: 'ch', q: tt('CBC 能并行吗？', 'Can CBC run in parallel?'), o: [tt('加密不能（要等前一块密文），解密能（所有 cᵢ 都已知）', 'Encryption no (it waits for the previous block), decryption yes (all cᵢ are known)'), tt('加密、解密都能', 'Both can'), tt('都不能', 'Neither can'), tt('加密能，解密不能', 'Encryption yes, decryption no')], a: 0, w: tt('解密时每块只要 D(cᵢ) 和 cᵢ₋₁，全部现成。', 'Each decrypted block needs only D(cᵢ) and cᵢ₋₁, all available at once.'), h: tt('解密公式里用到的 cᵢ₋₁ 是密文，一开始就全有了。', 'The cᵢ₋₁ in the decryption formula is ciphertext, all known from the start.') },
+   { k: 'ch', q: tt('有人用“上一条消息的最后一块密文”当下一条的 IV。这样行吗？', 'Someone uses the last ciphertext block of the previous message as the next IV. OK?'), o: [tt('不行：IV 可预测，攻击者能选明文去试探（TLS 1.0 的 BEAST 攻击）', 'No: the IV is predictable, so an attacker can choose plaintexts to probe (the BEAST attack on TLS 1.0)'), tt('行：IV 只要不重复就安全', 'Yes: an IV only needs to be unique'), tt('行：IV 根本不影响安全', 'Yes: the IV has no effect on security')], a: 0, w: tt('CBC 的 IV 必须<b>不可预测</b>（随机），不只是不重复。', 'A CBC IV must be <b>unpredictable</b> (random), not just unique.'), h: tt('如果你提前知道 IV，你就能控制第一块进 E 的值。', 'If you know the IV in advance, you control what the first block feeds into E.') }
+  ];
+ },
+ vis(p, i) {
+  if (i < 2) return chainSVG({ mode: 'ECB', top: ['m', 0], tv: p.m.map(b3), box: 'E', bot: ['c', 0], bv: i >= 1 ? p.ecb.map(b3) : [] }) + ekTable(i < 1 ? p.m[0] : -1) + (i >= 1 ? `<div class="cap">${tt('c₂ 和 c₄ 一样：明文的重复被原样带了出来', 'c₂ equals c₄: the repetition in the plaintext shows straight through')}</div>` : '');
+  const known = i >= 4 ? 4 : i === 3 ? 1 : 0;
+  return chainSVG({ mode: tt('CBC 解密', 'CBC decryption'), top: ['c', 0], tv: p.c.map(b3), box: 'D', bot: ['m', 0], bv: p.dm.map((x, j) => j < known ? b3(x) : null), xor: 1, iv: b3(p.iv), chain: x => `M${x + 64} 39 Q${x + 74} 90 ${x + 106} 117` }) + ekTable(-1, i === 2 ? p.c[0] : i === 3 ? p.c[1] : -1) + `<div class="cap">${tt('虚线：前一块密文去和下一块的 D 输出异或', 'Dashed: each ciphertext block is XORed into the next block’s D output')}</div>`;
+ },
+ after: p => tt(`<p><b>ECB</b> 确定性、泄露相等块，不要用。<b>CBC</b> 把前一块密文混进来，相同明文块得到不同密文；IV 必须随机不可预测。加密串行，解密可并行。</p>`, `<p><b>ECB</b> is deterministic and leaks equal blocks: don’t use it. <b>CBC</b> mixes in the previous ciphertext so equal plaintext blocks encrypt differently; the IV must be random and unpredictable. Encryption is serial, decryption parallel.</p>`)
+});
+lv({
+ id: 'modes2', realm: 'des', before: 'mitm', name: '分组模式·下：CFB、OFB 与 CTR', tags: ['加密', '解密'], blurb: '只用 E 就能做流密码',
+ story: '传送带旁边还有一台风车：它从不解密，只会一遍遍加密，吹出一条看不见的密钥流。',
+ brief: `<ul><li><b>CFB</b>：<code>cᵢ = E(cᵢ₋₁) ⊕ mᵢ</code>，<code>c₀ = IV</code>。</li><li><b>OFB</b>：<code>oᵢ = E(oᵢ₋₁)</code>，<code>o₀ = IV</code>，<code>cᵢ = mᵢ ⊕ oᵢ</code>（解密同样异或）。</li><li><b>CTR</b>：<code>cᵢ = mᵢ ⊕ E(nonce ‖ i)</code>。</li></ul><p>它们都把分组密码变成<b>流密码</b>：只用到 E，从不用 D。</p>`,
+ gen(v) { return v ? { m: r4x3(), iv: ri(0, 7), c: r4x3(), iv2: ri(0, 7) } : { m: [2, 7, 1, 7], iv: 1, c: [4, 2, 6, 4], iv2: 4 } },
+ steps: p => {
+  const cf = []; let prev = p.iv; p.m.forEach(x => { prev = MEK[prev] ^ x; cf.push(prev) });
+  const o = []; let s = p.iv2; for (let j = 0; j < 4; j++) { s = MEK[s]; o.push(s) }
+  const om = p.c.map((x, j) => x ^ o[j]);
+  p.cf = cf; p.o = o; p.om = om;
+  return [
+   { k: 'bin', n: 3, tag: tt('CFB 加密', 'CFB encrypt'), q: tt(`CFB 加密 m = <code>${j3(p.m)}</code>，IV = <code>${b3(p.iv)}</code>。c₁ = E(IV) ⊕ m₁ = ？`, `CFB-encrypt m = <code>${j3(p.m)}</code>, IV = <code>${b3(p.iv)}</code>. c₁ = E(IV) ⊕ m₁ = ?`), a: b3(cf[0]), w: tt(`E(${b3(p.iv)}) = ${b3(MEK[p.iv])}，⊕ ${b3(p.m[0])} = <b>${b3(cf[0])}</b>`, `E(${b3(p.iv)}) = ${b3(MEK[p.iv])}, ⊕ ${b3(p.m[0])} = <b>${b3(cf[0])}</b>`), h: tt('先查 E(IV)，再和 m₁ 异或。', 'Look up E(IV), then XOR with m₁.') },
+   { k: 'bin', n: 9, grp: 3, tag: tt('CFB 加密', 'CFB encrypt'), q: tt('继续：c₂ c₃ c₄（每次加密<b>上一块密文</b>）。', 'Go on: c₂ c₃ c₄ (encrypt the <b>previous ciphertext block</b> each time).'), a: cat3(cf.slice(1)), w: tt(`c = <b>${j3(cf)}</b>`, `c = <b>${j3(cf)}</b>`), h: tt(`c₂ = E(c₁) ⊕ m₂ = E(${b3(cf[0])}) ⊕ ${b3(p.m[1])} = ${b3(MEK[cf[0]])} ⊕ ${b3(p.m[1])}。`, `c₂ = E(c₁) ⊕ m₂ = E(${b3(cf[0])}) ⊕ ${b3(p.m[1])} = ${b3(MEK[cf[0]])} ⊕ ${b3(p.m[1])}.`), show: () => j3(cf.slice(1)) },
+   { k: 'bin', n: 12, grp: 3, tag: tt('OFB 解密', 'OFB decrypt'), q: tt(`OFB 解密 c = <code>${j3(p.c)}</code>，IV = <code>${b3(p.iv2)}</code>。先吹出密钥流 o₁…o₄（oᵢ = E(oᵢ₋₁)）。`, `OFB-decrypt c = <code>${j3(p.c)}</code>, IV = <code>${b3(p.iv2)}</code>. First blow the keystream o₁…o₄ (oᵢ = E(oᵢ₋₁)).`), a: cat3(o), w: tt(`o = <b>${j3(o)}</b>，和密文无关，可以提前算好。`, `o = <b>${j3(o)}</b>, independent of the ciphertext, so it can be precomputed.`), h: tt(`o₁ = E(${b3(p.iv2)}) = ${b3(o[0])}，o₂ = E(o₁)……一直查 E 表。`, `o₁ = E(${b3(p.iv2)}) = ${b3(o[0])}, o₂ = E(o₁)… keep reading the E row.`), show: () => j3(o) },
+   { k: 'bin', n: 12, grp: 3, tag: tt('OFB 解密', 'OFB decrypt'), q: tt('m = c ⊕ o = ？', 'm = c ⊕ o = ?'), a: cat3(om), w: tt(`m = <b>${j3(om)}</b>`, `m = <b>${j3(om)}</b>`), h: tt('每块逐位异或。', 'XOR block by block.'), show: () => j3(om) },
+   { k: 'ch', q: tt('哪几种模式从头到尾<b>不需要 D<sub>k</sub></b>？', 'Which modes <b>never need D<sub>k</sub></b>?'), o: [tt('CFB、OFB、CTR', 'CFB, OFB, CTR'), tt('ECB、CBC', 'ECB, CBC'), tt('全都需要 D<sub>k</sub>', 'All of them need D<sub>k</sub>')], a: 0, w: tt('流式模式只用 E 生成密钥流，解密也是异或。所以连不可逆的函数（如哈希）都能拿来做 CTR。', 'Stream modes only use E to make a keystream; decryption is another XOR. That is why even a non-invertible function can drive CTR.'), h: tt('你刚才 OFB 解密时查过 D 表吗？', 'Did you use the D row while decrypting OFB?') },
+   { k: 'ch', q: tt('CTR / OFB 如果两条消息用了<b>同一个 nonce / IV</b>，会怎样？', 'What happens if CTR / OFB reuse the <b>same nonce / IV</b> for two messages?'), o: [tt('密钥流相同：c ⊕ c′ = m ⊕ m′，和一次一密重复用一样致命', 'Same keystream: c ⊕ c′ = m ⊕ m′, as fatal as reusing a one-time pad'), tt('没关系，钥匙 k 还是保密的', 'Fine, the key k is still secret'), tt('只会让加密变慢', 'It only slows encryption down')], a: 0, w: tt('nonce 绝不能重复。CTR 的好处：可并行、可随机访问任意块，但前提是 nonce 唯一。', 'Never reuse a nonce. CTR is parallel and random-access, but only with unique nonces.'), h: tt('同一个 IV → 同一串 o。', 'Same IV → same o.') }
+  ];
+ },
+ vis(p, i) {
+  if (i < 2) return chainSVG({ mode: tt('CFB 加密', 'CFB encryption'), top: ['', 0], tl: ['IV', 'c1', 'c2', 'c3'], tv: [b3(p.iv), i >= 1 ? b3(p.cf[0]) : null, null, null], box: 'E', bot: ['c', 0], bv: p.cf.map((x, j) => j < (i >= 1 ? 1 : 0) ? b3(x) : null), xor: 1, chain: x => `M${x + 50} 166 Q${x + 74} 100 ${x + 94} 30` }) + `<div class="cap">m = ${j3(p.m)} · ${tt('⊕ 处加入 mᵢ；虚线把密文送回去当下一块的输入', 'mᵢ joins at ⊕; the dashed line feeds ciphertext back as the next input')}</div>` + ekTable(i === 0 ? p.iv : -1);
+  return chainSVG({ mode: tt('OFB 解密', 'OFB decryption'), top: ['', 0], tl: ['IV', 'o1', 'o2', 'o3'], tv: [b3(p.iv2), ...p.o.slice(0, 3).map((x, j) => i >= 3 ? b3(x) : null)], box: 'E', bot: ['o', 0], bv: p.o.map(x => i >= 3 ? b3(x) : null), chain: x => `M${x + 50} 166 Q${x + 74} 100 ${x + 94} 30` }) + `<div class="cap">c = ${j3(p.c)}${i >= 4 ? ` · m = c ⊕ o = <b>${j3(p.om)}</b>` : ''}</div>` + ekTable(i === 2 ? p.iv2 : -1);
+ },
+ after: p => tt(`<p>CFB、OFB、CTR 把分组密码变成流密码，只用 E。CFB 有密文反馈（一位错影响后面一块），OFB 和 CTR 的密钥流与密文无关，可以预先计算；CTR 还可以并行、随机访问。IV / nonce 永远不能重复。</p>`, `<p>CFB, OFB and CTR turn a block cipher into a stream cipher using E only. CFB feeds back ciphertext (one bad bit spoils the next block); OFB and CTR keystreams are independent of the ciphertext and can be precomputed, and CTR is parallel and random-access. Never reuse an IV / nonce.</p>`)
+});
+p_solve('modes1', () => { }); p_solve('modes2', () => { });
+EN.modes1 = { bi: 1, name: 'Block modes I: ECB and CBC', blurb: 'One 3-bit key, two ways to walk', story: 'A conveyor belt runs through the tower, carrying 3 bits at a time. The wardens hand you an E<sub>k</sub> table: how do you send a long message block by block?', brief: `<p>A block cipher only encrypts <b>one block</b>. A long message is split into blocks and run through a <b>mode of operation</b>:</p><ul><li><b>ECB</b>: <code>cᵢ = E(mᵢ)</code>, each block on its own.</li><li><b>CBC</b>: <code>cᵢ = E(mᵢ ⊕ cᵢ₋₁)</code>, <code>c₀ = IV</code>; decrypt with <code>mᵢ = D(cᵢ) ⊕ cᵢ₋₁</code>.</li></ul><p>Blocks here are 3 bits and E<sub>k</sub> is the permutation table below (the one from Exercise 3).</p>` };
+EN.modes2 = { bi: 1, name: 'Block modes II: CFB, OFB and CTR', blurb: 'A stream cipher from E alone', story: 'Beside the belt stands a windmill. It never decrypts; it only encrypts again and again, blowing out an invisible keystream.', brief: `<ul><li><b>CFB</b>: <code>cᵢ = E(cᵢ₋₁) ⊕ mᵢ</code>, <code>c₀ = IV</code>.</li><li><b>OFB</b>: <code>oᵢ = E(oᵢ₋₁)</code>, <code>o₀ = IV</code>, <code>cᵢ = mᵢ ⊕ oᵢ</code> (decrypt with the same XOR).</li><li><b>CTR</b>: <code>cᵢ = mᵢ ⊕ E(nonce ‖ i)</code>.</li></ul><p>All three turn a block cipher into a <b>stream cipher</b>: they use E only, never D.</p>` };
+META.modes1 = { relic: ['三位传送带', 'Three-bit Conveyor'], ic: 'chain', real: ['玩具块 3 位；DES 块 64 位、AES 块 128 位。今天推荐 AES-GCM（CTR + 认证标签），TLS 1.3 已经不再用 CBC。', 'Toy blocks are 3 bits; DES uses 64, AES 128. Today AES-GCM (CTR plus an authentication tag) is recommended, and TLS 1.3 dropped CBC.'], link: ['不想用 D？流式模式只用 E。', 'Don’t want D at all? Stream modes use E only.'] };
+META.modes2 = { relic: ['风车叶', 'Windmill Vane'], ic: 'wheel', real: ['CTR 是 GCM、ChaCha20 风格流密码的基础；WEP 就是因为 24 位 IV 太短、很快重复而被攻破的。', 'CTR underlies GCM and stream-cipher designs; WEP fell because its 24-bit IV was so short it repeated quickly.'], link: ['单 DES 的钥匙太短，那加密两次呢？中间相遇。', 'Single DES keys are too short; what about encrypting twice? Meet-in-the-middle.'] };
+WHY.modes1 = ['一块一块分别锁（ECB）最省事，可我在塔上看过太多次：相同的块锁出来一模一样，敌人不用钥匙就能看出图案。所以我让每一块都带上前一块的影子（CBC），而第一块的影子是一个谁也猜不到的 IV。', 'Locking block by block (ECB) is easiest, but from the tower I have seen it too often: equal blocks lock up identically and the enemy sees the picture without a key. So each block carries the shadow of the one before (CBC), and the first block’s shadow is an IV nobody can guess.'];
+WHY.modes2 = ['有时候我们只想要一条密钥流，像一次一密那样异或上去。分组密码正好能当“随机数风车”：把上一口风再吹一次（OFB），或者吹一个计数器（CTR）。这样连解密都不需要 D，块也能拆开并行。代价只有一条：同一个起点绝不能吹两次。', 'Sometimes we only want a keystream to XOR on, like a one-time pad. A block cipher makes a fine “random windmill”: blow the last gust again (OFB) or blow a counter (CTR). Then decryption needs no D and blocks can run in parallel. The one price: never blow from the same starting point twice.'];
+
+/* ===== 3.0 · AES room: groups/rings/fields and the AES-128 key schedule (Exercise 4) ===== */
+const h8 = v => (v >>> 0).toString(16).toUpperCase().padStart(8, '0');
+const wB = w => [w >>> 24 & 255, w >>> 16 & 255, w >>> 8 & 255, w & 255];
+const Bw = b => ((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]) >>> 0;
+const rotW = w => ((w << 8) | (w >>> 24)) >>> 0;
+const subW = w => Bw(wB(w).map(x => SBOX[x]));
+const AES_RC = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1B, 0x36];
+const sp8 = w => h8(w).replace(/(..)(?=.)/g, '$1 ');
+lv({
+ id: 'field', realm: 'aes', before: 'gf', name: '群、环、域', tags: ['概念', '运算'], blurb: '为什么 AES 偏偏要一个“域”',
+ story: '熔炉门口摆着三只坩埚：一只只会加，一只会加会乘，最后一只连除法都会。伽尔说，只有第三只铸得出 S 盒。',
+ brief: `<p><b>群</b>：一种运算，封闭、结合、有单位元、每个元素有逆。<b>环</b>：加法是交换群，乘法封闭、结合、有分配律。<b>域</b>：环里每个<b>非零</b>元素都有乘法逆元。</p><p>GF(2) = {0, 1}：加法是 XOR，乘法是 AND。GF(2⁸) 的元素是 8 位字节 = 次数 ≤ 7 的多项式，乘法要模 <code>x⁸ + x⁴ + x³ + x + 1</code>（11B）。</p>`,
+ gen(v) { if (!v) return { a: 0x83, b: 0x25, n: 6, u: 2, w: 3 }; const n = pick([4, 6, 8, 9, 10, 12, 15]); let u, w; do { u = ri(2, n - 1); w = ri(2, n - 1) } while (u * w % n !== 0 || u === n / 1); return { a: ri(0x81, 0xFF), b: ri(0x11, 0x7F), n, u, w } },
+ steps: p => {
+  const pr = p.u * p.w % p.n, s = p.a ^ p.b, m = gm(p.a, p.b);
+  p.s = s; p.m = m;
+  const ch = []; let x = p.a; for (let j = 0; j < 8; j++) { ch.push(x); x = xt(x) } p.chain = ch;
+  return [
+   { k: 'num', q: tt(`在 ℤ${p.n} 里：${p.u} · ${p.w} mod ${p.n} = ？`, `In ℤ${p.n}: ${p.u} · ${p.w} mod ${p.n} = ?`), a: pr, w: tt(`${p.u} · ${p.w} = ${p.u * p.w} ≡ <b>${pr}</b> (mod ${p.n})。两个非零数相乘得 0：<b>零因子</b>。`, `${p.u} · ${p.w} = ${p.u * p.w} ≡ <b>${pr}</b> (mod ${p.n}). Two non-zero numbers multiply to 0: <b>zero divisors</b>.`), h: tt('先乘，再除以 n 取余。', 'Multiply, then take the remainder mod n.') },
+   { k: 'ch', q: tt(`那 ${p.u} 在 ℤ${p.n} 里有乘法逆元吗？`, `Does ${p.u} have a multiplicative inverse in ℤ${p.n}?`), o: [tt(`没有：gcd(${p.u}, ${p.n}) = ${gcd(p.u, p.n)} ≠ 1。若 ${p.u}x ≡ 1，两边乘 ${p.w} 得 0 ≡ ${p.w}，矛盾`, `No: gcd(${p.u}, ${p.n}) = ${gcd(p.u, p.n)} ≠ 1. If ${p.u}x ≡ 1, multiplying by ${p.w} gives 0 ≡ ${p.w}, a contradiction`), tt('有，总能找到', 'Yes, there always is one'), tt('要看 x 是奇数还是偶数', 'It depends on whether x is odd')], a: 0, w: tt(`所以 ℤ${p.n} 是<b>环</b>，不是<b>域</b>。ℤₚ（p 为素数）才是域。`, `So ℤ${p.n} is a <b>ring</b>, not a <b>field</b>. ℤₚ with p prime is a field.`), h: tt('逆元存在 ⇔ gcd = 1。', 'An inverse exists ⇔ gcd = 1.') },
+   { k: 'bin', n: 4, grp: 4, tag: 'GF(2)', q: tt('填 GF(2) 的<b>加法表</b>：0+0, 0+1, 1+0, 1+1（按顺序 4 位）。', 'Fill GF(2)’s <b>addition table</b>: 0+0, 0+1, 1+0, 1+1 (4 bits in order).'), a: '0110', w: tt('加法 = <b>XOR</b>：1 + 1 = 0（没有进位）。', 'Addition = <b>XOR</b>: 1 + 1 = 0 (no carry).'), h: tt('模 2：1 + 1 = 2 ≡ 0。', 'Mod 2: 1 + 1 = 2 ≡ 0.') },
+   { k: 'bin', n: 4, grp: 4, tag: 'GF(2)', q: tt('再填<b>乘法表</b>：0·0, 0·1, 1·0, 1·1。', 'Now the <b>multiplication table</b>: 0·0, 0·1, 1·0, 1·1.'), a: '0001', w: tt('乘法 = <b>AND</b>。唯一的非零元 1 的逆是它自己，所以 GF(2) 是域。', 'Multiplication = <b>AND</b>. The only non-zero element, 1, is its own inverse, so GF(2) is a field.'), h: tt('只有 1·1 = 1。', 'Only 1·1 = 1.') },
+   { k: 'hex', q: tt(`GF(2⁸)：A = ${hx(p.a)}（${polyStr(p.a, 8)}），B = ${hx(p.b)}（${polyStr(p.b, 8)}）。A + B = ？`, `GF(2⁸): A = ${hx(p.a)} (${polyStr(p.a, 8)}), B = ${hx(p.b)} (${polyStr(p.b, 8)}). A + B = ?`), a: s, w: tt(`系数逐位模 2 相加 = 按位 XOR：${hx(p.a)} ⊕ ${hx(p.b)} = <b>${hx(s)}</b>`, `Add coefficients mod 2 = bitwise XOR: ${hx(p.a)} ⊕ ${hx(p.b)} = <b>${hx(s)}</b>`), h: tt(`${bin(p.a, 8)} ⊕ ${bin(p.b, 8)}`, `${bin(p.a, 8)} ⊕ ${bin(p.b, 8)}`) },
+   { k: 'hex', q: tt('A · B mod (x⁸ + x⁴ + x³ + x + 1) = ？用上面的 xtime 梯子：把 B 里为 1 的位对应的 A·xⁱ 异或起来。', 'A · B mod (x⁸ + x⁴ + x³ + x + 1) = ? Use the xtime ladder above: XOR the A·xⁱ for each 1-bit of B.'), a: m, w: tt(`A · B = ${[0, 1, 2, 3, 4, 5, 6, 7].filter(j => (p.b >> j) & 1).map(j => hx(p.chain[j])).join(' ⊕ ')} = <b>${hx(m)}</b>`, `A · B = ${[0, 1, 2, 3, 4, 5, 6, 7].filter(j => (p.b >> j) & 1).map(j => hx(p.chain[j])).join(' ⊕ ')} = <b>${hx(m)}</b>`), h: tt(`B = ${bin(p.b, 8)}，为 1 的位：${[0, 1, 2, 3, 4, 5, 6, 7].filter(j => (p.b >> j) & 1).map(j => 'x' + sup(j)).join('、')}。把梯子上这些行异或。`, `B = ${bin(p.b, 8)}, 1-bits at ${[0, 1, 2, 3, 4, 5, 6, 7].filter(j => (p.b >> j) & 1).map(j => 'x' + sup(j)).join(', ')}. XOR those rungs of the ladder.`) },
+   { k: 'ch', q: tt('AES 为什么用 GF(2⁸)，不用 ℤ₂₅₆？', 'Why does AES use GF(2⁸) rather than ℤ₂₅₆?'), o: [tt('GF(2⁸) 是域：每个非零字节都有逆（S 盒要求逆），而且加法就是 XOR，硬件便宜', 'GF(2⁸) is a field: every non-zero byte has an inverse (the S-box needs it), and addition is just XOR, cheap in hardware'), tt('ℤ₂₅₆ 的元素不够 256 个', 'ℤ₂₅₆ has fewer than 256 elements'), tt('只是历史习惯，没有数学原因', 'Pure habit, no mathematical reason')], a: 0, w: tt('ℤ₂₅₆ 里 2 · 128 = 0，偶数都没有逆。', 'In ℤ₂₅₆, 2 · 128 = 0 and no even number has an inverse.'), h: tt('256 不是素数。', '256 is not prime.') }
+  ];
+ },
+ vis(p, i) {
+  if (i < 2) return `<div class="clockn">${Array.from({ length: p.n }, (_, j) => `<span class="${j === 0 && i >= 1 ? 'hl' : ''}">${j}</span>`).join('')}</div><div class="cap">ℤ${p.n} = {0, …, ${p.n - 1}} · ${tt('乘法表的一行', 'one row of the times table')}: ${p.u} · x = ${Array.from({ length: p.n }, (_, x) => p.u * x % p.n).join(', ')}</div>`;
+  if (i < 4) { const add = i >= 3, tb = (op, f, show) => `<table class="tb"><tr><th>${op}</th><th>0</th><th>1</th></tr>${[0, 1].map(a => `<tr><th>${a}</th>${[0, 1].map(b => `<td>${show ? f(a, b) : '?'}</td>`).join('')}</tr>`).join('')}</table>`; return `<div style="display:flex;gap:18px;justify-content:center">${tb('+', (a, b) => a ^ b, add)}${tb('·', (a, b) => a & b, false)}</div><div class="cap">GF(2) = {0, 1}</div>` }
+  const lad = `<table class="tb"><tr><th>i</th><th>A·xⁱ</th><th>${tt('B 的位', 'bit of B')}</th></tr>${p.chain.map((v, j) => `<tr class="${(p.b >> j) & 1 && i >= 5 ? 'hl' : ''}"><th>x${sup(j)}</th><td>${hx(v)}</td><td>${(p.b >> j) & 1}</td></tr>`).join('')}</table>`;
+  return `${lad}<div class="cap">${tt('xtime：左移一位，若溢出就 ⊕ 1B', 'xtime: shift left, and ⊕ 1B on overflow')}</div>`;
+ },
+ after: p => tt(`<p>群 ⊂ 环 ⊂ 域：域里加减乘除都能做（除以非零）。ℤₙ 只有 n 是素数才是域；GF(2⁸) 虽然有 256 个元素，靠多项式模不可约多项式也成了域。AES 的 S 盒 = GF(2⁸) 里求逆 + 仿射变换。</p>`, `<p>Group ⊂ ring ⊂ field: in a field you can add, subtract, multiply and divide (by non-zero). ℤₙ is a field only for prime n; GF(2⁸) has 256 elements yet becomes a field through polynomials modulo an irreducible one. The AES S-box = inversion in GF(2⁸) + an affine map.</p>`)
+});
+lv({
+ id: 'aesks', realm: 'aes', before: 'aesround', name: 'AES 密钥扩展', tags: ['密钥'], blurb: '4 个字变成 44 个：RotWord、SubWord、RC',
+ story: '伽尔的铁砧上挂着一条长链：前四节是你的钥匙，后面四十节要一节一节锻出来。每第四节，链子都要先扭一下、烧一下、再盖个印。',
+ brief: `<p>AES-128 把 16 字节钥匙看成 4 个字 W₀…W₃，再扩展到 W₄₃（11 把轮密钥 × 4 字）。</p><ul><li>i mod 4 ≠ 0：<code>W[i] = W[i−4] ⊕ W[i−1]</code></li><li>i mod 4 = 0：<code>W[i] = W[i−4] ⊕ g(W[i−1])</code></li><li><code>g</code> = <b>RotWord</b>（字节左转一格）→ <b>SubWord</b>（每字节过 S 盒）→ ⊕ <b>RC</b>（第 1 次 01 00 00 00）</li></ul><p>答案都用 8 位十六进制输入。</p>`,
+ gen(v) { if (!v) return { W: [0x6D2100F4, 0, 0, 0] }; const r = () => ri(0, 0xFFFF) * 0x10000 + ri(0, 0xFFFF); return { W: [r(), r(), r(), r()] } },
+ steps: p => {
+  const W = p.W, r = rotW(W[3]), s = subW(r), g = (s ^ (AES_RC[0] << 24)) >>> 0, w4 = (W[0] ^ g) >>> 0, w5 = (W[1] ^ w4) >>> 0;
+  Object.assign(p, { r, s, g, w4, w5 });
+  const H = (q, a, w, h) => ({ k: 'hex', max: 8, ph: tt('8 位十六进制', '8 hex digits'), q, a, w, h, show: () => sp8(a) });
+  return [
+   H(tt(`W₃ = ${sp8(W[3])}。RotWord(W₃) = ？`, `W₃ = ${sp8(W[3])}. RotWord(W₃) = ?`), r, tt(`第一个字节挪到最后：<b>${sp8(r)}</b>`, `The first byte moves to the end: <b>${sp8(r)}</b>`), tt('[a₀ a₁ a₂ a₃] → [a₁ a₂ a₃ a₀]', '[a₀ a₁ a₂ a₃] → [a₁ a₂ a₃ a₀]')),
+   H(tt('SubWord：每个字节过 AES 的 S 盒。= ？', 'SubWord: each byte through the AES S-box. = ?'), s, tt(`<b>${sp8(s)}</b>${W[3] === 0 ? '（S(00) = 63）' : ''}`, `<b>${sp8(s)}</b>${W[3] === 0 ? ' (S(00) = 63)' : ''}`), tt(`下面的 S 盒小抄里查：${wB(r).map(b => `S(${hx(b)}) = ${hx(SBOX[b])}`).join('，')}`, `From the S-box crib below: ${wB(r).map(b => `S(${hx(b)}) = ${hx(SBOX[b])}`).join(', ')}`)),
+   H(tt('⊕ RC₁ = 01 00 00 00。g(W₃) = ？', '⊕ RC₁ = 01 00 00 00. g(W₃) = ?'), g, tt(`只改第一个字节：<b>${sp8(g)}</b>`, `Only the first byte changes: <b>${sp8(g)}</b>`), tt(`${hx(s >>> 24)} ⊕ 01 = ${hx(g >>> 24)}，其余不变。`, `${hx(s >>> 24)} ⊕ 01 = ${hx(g >>> 24)}, the rest unchanged.`)),
+   H(tt(`W₄ = W₀ ⊕ g(W₃)，W₀ = ${sp8(W[0])}。= ？`, `W₄ = W₀ ⊕ g(W₃), W₀ = ${sp8(W[0])}. = ?`), w4, tt(`${sp8(W[0])} ⊕ ${sp8(g)} = <b>${sp8(w4)}</b>`, `${sp8(W[0])} ⊕ ${sp8(g)} = <b>${sp8(w4)}</b>`), tt('逐字节异或（每个十六进制位分别异或也行）。', 'XOR byte by byte (or hex digit by hex digit).')),
+   H(tt(`W₅ = W₁ ⊕ W₄，W₁ = ${sp8(W[1])}。= ？`, `W₅ = W₁ ⊕ W₄, W₁ = ${sp8(W[1])}. = ?`), w5, tt(`5 mod 4 ≠ 0，不过 g：<b>${sp8(w5)}</b>`, `5 mod 4 ≠ 0, no g: <b>${sp8(w5)}</b>`), tt('这一步没有 g，只是两个字异或。', 'No g here, just XOR two words.')),
+   { k: 'ch', q: tt('AES-256（Nk = 8）有几轮、一共要扩展出多少个字？', 'AES-256 (Nk = 8): how many rounds, and how many words in total?'), o: [tt('14 轮，60 个字', '14 rounds, 60 words'), tt('10 轮，44 个字', '10 rounds, 44 words'), tt('12 轮，52 个字', '12 rounds, 52 words'), tt('14 轮，56 个字', '14 rounds, 56 words')], a: 0, w: tt('轮数 = Nk + 6；字数 = 4 ×（轮数 + 1）= 4 × 15 = 60。', 'Rounds = Nk + 6; words = 4 × (rounds + 1) = 4 × 15 = 60.'), h: tt('每轮一把 4 字的轮密钥，开头还多一把。', 'One 4-word round key per round, plus one at the start.') },
+   { k: 'ch', q: tt('为什么 AES 偏偏提供 128 / 192 / 256 位，而不是 112 位？', 'Why does AES offer 128 / 192 / 256 bits rather than 112?'), o: [tt('128 位抵挡经典暴力；Grover 量子搜索会把有效长度减半，256 位在量子时代仍剩 128 位强度', '128 bits resists classical brute force; Grover’s quantum search halves the effective length, so 256 bits still leaves 128 bits of strength'), tt('因为 112 不是 8 的倍数', 'Because 112 is not a multiple of 8'), tt('越长越快', 'Longer keys are faster')], a: 0, w: tt('192 位给中间档，256 位给长期 / 后量子需求。', '192 is the middle tier; 256 covers long-term / post-quantum needs.'), h: tt('想想 2ⁿ 次暴力被平方根加速会怎样。', 'Think what a square-root speed-up does to 2ⁿ guesses.') }
+  ];
+ },
+ vis(p, i) {
+  const W = p.W, cell = (lab, v, hl) => `<div class="kw ${hl ? 'hl' : ''}"><small>${lab}</small><b>${v == null ? '?? ?? ?? ??' : sp8(v)}</b></div>`;
+  const words = `<div class="kws">${cell('W₀', W[0], i === 3)}${cell('W₁', W[1], i === 4)}${cell('W₂', W[2])}${cell('W₃', W[3], i === 0)}${cell('W₄', i > 3 ? p.w4 : null, i >= 3 && i <= 4)}${cell('W₅', i > 4 ? p.w5 : null)}</div>`;
+  const stage = (lab, v, on) => `<div class="gst ${on ? 'on' : ''}"><small>${lab}</small><b>${v == null ? '…' : sp8(v)}</b></div>`;
+  const gbox = `<div class="gbox"><div class="gt">g(W₃)</div>${stage('RotWord', i > 0 ? p.r : null, i === 0)}<i>↓</i>${stage('SubWord', i > 1 ? p.s : null, i === 1)}<i>↓</i>${stage('⊕ RC₁ = 01000000', i > 2 ? p.g : null, i === 2)}</div>`;
+  const crib = i === 1 ? `<div class="cap">${tt('S 盒小抄', 'S-box crib')}: ${[...new Set(wB(p.r))].map(b => `S(${hx(b)}) = ${hx(SBOX[b])}`).join(' · ')}</div>` : '';
+  return words + gbox + crib + `<div class="cap">${tt('每第 4 个字要先过 g；其余只和左边相邻的字异或', 'Every 4th word goes through g first; the others just XOR with their left neighbour')}</div>`;
+ },
+ after: p => tt(`<p>g 里的 RotWord 和 SubWord 给密钥编排加入<b>非线性</b>，RC 让每一轮不同（防止滑动攻击和对称性）。AES-128 / 192 / 256：Nk = 4 / 6 / 8，10 / 12 / 14 轮，44 / 52 / 60 个字。解密用同样的轮密钥，倒序使用。</p>`, `<p>RotWord and SubWord inside g add <b>non-linearity</b> to the key schedule, and RC makes every round different (stopping slide attacks and symmetries). AES-128 / 192 / 256: Nk = 4 / 6 / 8, 10 / 12 / 14 rounds, 44 / 52 / 60 words. Decryption uses the same round keys in reverse order.</p>`)
+});
+EN.field = { bi: 1, name: 'Groups, rings, fields', blurb: 'Why AES insists on a “field”', story: 'Three crucibles stand at the forge door: one can only add, one adds and multiplies, the last can even divide. Gal says only the third can cast an S-box.', brief: `<p>A <b>group</b>: one operation, closed, associative, with an identity and inverses. A <b>ring</b>: addition is a commutative group, multiplication is closed and associative, and it distributes. A <b>field</b>: a ring where every <b>non-zero</b> element has a multiplicative inverse.</p><p>GF(2) = {0, 1}: addition is XOR, multiplication is AND. GF(2⁸) elements are bytes = polynomials of degree ≤ 7, multiplied modulo <code>x⁸ + x⁴ + x³ + x + 1</code> (11B).</p>` };
+EN.aesks = { bi: 1, name: 'AES key expansion', blurb: '4 words become 44: RotWord, SubWord, RC', story: 'A long chain hangs from Gal’s anvil. The first four links are your key; the other forty must be forged one by one. Every fourth link is twisted, burned and stamped first.', brief: `<p>AES-128 treats the 16-byte key as 4 words W₀…W₃ and expands it to W₄₃ (11 round keys × 4 words).</p><ul><li>i mod 4 ≠ 0: <code>W[i] = W[i−4] ⊕ W[i−1]</code></li><li>i mod 4 = 0: <code>W[i] = W[i−4] ⊕ g(W[i−1])</code></li><li><code>g</code> = <b>RotWord</b> (rotate bytes left by one) → <b>SubWord</b> (each byte through the S-box) → ⊕ <b>RC</b> (01 00 00 00 the first time)</li></ul><p>Enter every answer as 8 hex digits.</p>` };
+META.field = { relic: ['第三只坩埚', 'The Third Crucible'], ic: 'chalice', real: ['密码学里到处是有限域：AES 用 GF(2⁸)，RSA / DH 用 ℤₚ 和 ℤₙ，椭圆曲线建在 GF(p) 上，GCM 的认证用 GF(2¹²⁸)。', 'Finite fields are everywhere in cryptography: AES uses GF(2⁸), RSA / DH use ℤₚ and ℤₙ, elliptic curves live over GF(p), and GCM authenticates in GF(2¹²⁸).'], link: ['先在小一点的 GF(2³) 里练乘法。', 'Practise multiplication first in the smaller GF(2³).'] };
+META.aesks = { relic: ['四十四节锁链', 'Chain of Forty-four'], ic: 'chain', real: ['这里只算到 W₅；完整的 AES-128 要算 40 个新字，其中 10 次过 g（RC 依次 01 02 04 08 10 20 40 80 1B 36）。', 'Here you stop at W₅; full AES-128 forges 40 new words, 10 of them through g (RC = 01 02 04 08 10 20 40 80 1B 36).'], link: ['有了 11 把轮密钥，就能把一整轮 AES 串起来。', 'With 11 round keys you can chain a whole AES round together.'] };
+WHY.field = ['我只用会“除法”的坩埚。S 盒要把每个字节换成它的倒数，ℤ₂₅₆ 里一半的数根本没有倒数。GF(2⁸) 恰好每个非零字节都有，而它的加法只是 XOR，连最便宜的芯片都做得动。', 'I only use the crucible that can divide. The S-box replaces each byte with its inverse, and half the numbers in ℤ₂₅₆ have none. In GF(2⁸) every non-zero byte does, and addition is plain XOR that even the cheapest chip can do.'];
+WHY.aesks = ['如果每一轮都用同一把钥匙，敌人就能把一轮当成一块砖、滑来滑去比对。所以我把钥匙锻成长链：每第四节扭一下（RotWord）、烧一下（SubWord，非线性）、盖一个轮次的印（RC），让每一轮的钥匙都不同，又都由你那一把决定。', 'If every round used the same key, the enemy could slide one round over the next like a brick and compare. So I forge the key into a chain: every fourth link is twisted (RotWord), burned (SubWord, non-linear) and stamped with its round (RC), so every round key differs yet all come from your one key.'];
+
+/* ===== 3.0 · Realm: the Well of Echoes (hash functions, Exercises 5–6) ===== */
+CODEX.hash = `<ul>
+<li>哈希 h：任意长 → 固定 n 位，好算。<b>PR</b> 抗原像：给 y 找不到 x 使 h(x) = y（通用 2ⁿ）。<b>2PR</b> 抗第二原像：给 x 找不到 x′ ≠ x 同哈希（2ⁿ）。<b>CR</b> 抗碰撞：找不到任意一对（生日攻击 2^(n/2)）。</li>
+<li>CR ⇒ 2PR（逆否：能找第二原像就有碰撞）。PR ⇏ 2PR，2PR ⇏ PR，CR ⇏ PR（都有反例构造）。</li>
+<li>生日悖论：d 种取值，约 1.18√d 个就有一半概率撞；365 天 → 23 人。</li>
+<li>Merkle–Damgård：填充 1、若干 0、64 位长度（MD 加强）到 512 的倍数；<code>Hᵢ = g(Hᵢ₋₁ ‖ mᵢ)</code>。g 抗碰撞 ⇒ h 抗碰撞。MD5：512 位块、128 位输出、4 轮 × 16 步。</li>
+<li>长度扩展：输出 = 最后的链值，所以 H(k‖m) 能被续写成 H(k‖m‖pad‖x)。用 HMAC、SHA-3 或截断 SHA-2。</li>
+<li>海绵（SHA-3）：b = r + c = 1600；SHA3-256：c = 512、r = 1088；吸收（XOR 进 r，再 Keccak-f，24 轮）→ 挤出。安全上界 2^(c/2)，没有长度扩展，SHAKE 可变长输出。</li>
+</ul>`;
+ENX.hash = `<ul>
+<li>A hash h maps any length → n bits and is easy to compute. <b>PR</b> preimage resistance: given y, no x with h(x) = y (generic 2ⁿ). <b>2PR</b> second-preimage: given x, no x′ ≠ x with the same hash (2ⁿ). <b>CR</b> collision resistance: no pair at all (birthday attack 2^(n/2)).</li>
+<li>CR ⇒ 2PR (contrapositive: a second preimage is a collision). PR ⇏ 2PR, 2PR ⇏ PR, CR ⇏ PR (counter-examples exist).</li>
+<li>Birthday paradox: with d values, about 1.18√d draws give a 50% collision; 365 days → 23 people.</li>
+<li>Merkle–Damgård: pad with a 1, zeros and the 64-bit length (MD strengthening) to a multiple of 512; <code>Hᵢ = g(Hᵢ₋₁ ‖ mᵢ)</code>. g collision-resistant ⇒ h collision-resistant. MD5: 512-bit blocks, 128-bit output, 4 rounds × 16 steps.</li>
+<li>Length extension: the output is the last chaining value, so H(k‖m) extends to H(k‖m‖pad‖x). Use HMAC, SHA-3 or truncated SHA-2.</li>
+<li>Sponge (SHA-3): b = r + c = 1600; SHA3-256: c = 512, r = 1088; absorb (XOR into r, then Keccak-f, 24 rounds) → squeeze. Security bound 2^(c/2), no length extension, SHAKE gives variable-length output.</li>
+</ul>`;
+
+/* ---- 1. is "mod n" a hash? ---- */
+function wellSVG(n, drops, hi) {
+ const R = 92, cx = 170, cy = 112;
+ return `<svg viewBox="0 0 340 230" width="340" role="img" aria-label="${tt('回声井的 ' + n + ' 个格子', 'the well’s ' + n + ' slots')}"><circle cx="${cx}" cy="${cy}" r="${R + 22}" fill="#1a1220" stroke="#000" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${R - 30}" fill="#09060c" stroke="#3a2a40" stroke-width="2"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="13" fill="#d98bd0" font-family="Georgia,serif">x mod ${n}</text>
+ ${Array.from({ length: n }, (_, j) => { const a = -Math.PI / 2 + j * 2 * Math.PI / n, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), inn = drops.filter(d => d % n === j); return `<g><circle cx="${x}" cy="${y}" r="15" fill="${j === hi ? '#4a2350' : '#231a28'}" stroke="${inn.length > 1 ? '#ff6b78' : '#d98bd0'}" stroke-width="${inn.length > 1 ? 3 : 1.5}"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" fill="#f2e6cc" font-family="Menlo,monospace">${j}</text>${inn.map((d, k) => `<text x="${cx + (R + 34 + k * 0) * Math.cos(a)}" y="${cy + (R + 34) * Math.sin(a) + 4 + k * 12}" text-anchor="middle" font-size="10" fill="#ffd98a" font-family="Menlo,monospace">${d}</text>`).join('')}</g>` }).join('')}</svg>`;
+}
+lv({
+ id: 'modhash', realm: 'hash', name: '取模能当哈希吗？', tags: ['攻击', '概念'], blurb: 'h(x) = x mod n：好算，却什么都挡不住',
+ story: '回声井的井壁上有 n 个格子。你往井里喊一个数，回声只告诉你它落进第几格。',
+ brief: `<p>哈希 h 把任意长的输入压成固定长的输出，而且要好算。安全的哈希还要：</p><ul><li><b>PR 抗原像</b>：给 y，找不到 x 使 h(x) = y；</li><li><b>2PR 抗第二原像</b>：给 x，找不到 x′ ≠ x 使 h(x′) = h(x)；</li><li><b>CR 抗碰撞</b>：找不到任何 x ≠ x′ 使 h(x) = h(x′)。</li></ul><p>试试 h(x) = x mod n。</p>`,
+ gen(v) { if (!v) return { n: 10, t: 4, m: 1234, drops: [] }; const n = ri(7, 13); return { n, t: ri(0, n - 1), m: ri(100, 999), drops: [] } },
+ steps: p => [
+  { k: 'num', tag: 'PR', q: tt(`h(x) = x mod ${p.n}。找一个<b>原像</b>：任意 x ≥ 0 使 h(x) = ${p.t}。`, `h(x) = x mod ${p.n}. Find a <b>preimage</b>: any x ≥ 0 with h(x) = ${p.t}.`), a: p.t, chk: v => v >= 0 && v % p.n === p.t, after: (p, v) => p.drops.push(v), w: tt(`例如 x = ${p.t}，一步就找到了：<b>不抗原像</b>。`, `x = ${p.t} works at once: <b>not preimage-resistant</b>.`), h: tt(`${p.t} 本身就行，${p.t + p.n} 也行。`, `${p.t} itself works, and so does ${p.t + p.n}.`) },
+  { k: 'num', tag: '2PR', q: tt(`已知 x = ${p.m}，h(x) = ${p.m % p.n}。找一个<b>第二原像</b> x′ ≠ ${p.m}。`, `Given x = ${p.m} with h(x) = ${p.m % p.n}, find a <b>second preimage</b> x′ ≠ ${p.m}.`), a: p.m + p.n, chk: v => v >= 0 && v !== p.m && v % p.n === p.m % p.n, after: (p, v) => p.drops.push(p.m, v), w: tt(`例如 ${p.m} + ${p.n} = ${p.m + p.n}：<b>不抗第二原像</b>。`, `e.g. ${p.m} + ${p.n} = ${p.m + p.n}: <b>not second-preimage-resistant</b>.`), h: tt(`加上一个 ${p.n}，余数不变。`, `Add ${p.n}; the remainder stays.`), bad: v => v === p.m ? tt('要和原来的 x 不同。', 'It must differ from x.') : '' },
+  { k: 'num', tag: 'CR', q: tt('找一个<b>碰撞</b>：输入 x ≠ 0，使 h(x) = h(0)。', 'Find a <b>collision</b>: enter x ≠ 0 with h(x) = h(0).'), a: p.n, chk: v => v > 0 && v % p.n === 0, after: (p, v) => p.drops.push(0, v), w: tt(`(0, ${p.n}) 就是一对碰撞：<b>不抗碰撞</b>。`, `(0, ${p.n}) is a collision: <b>not collision-resistant</b>.`), h: tt(`${p.n} 的任何倍数。`, `Any multiple of ${p.n}.`) },
+  { k: 'ch', q: tt('结论：h(x) = x mod n 满足哪些？', 'Verdict: which properties does h(x) = x mod n have?'), o: [tt('只有“压缩”和“好算”；PR、2PR、CR 全都不满足', 'Only compression and easy computation; PR, 2PR and CR all fail'), tt('满足 PR，不满足 CR', 'PR holds, CR fails'), tt('三个都满足，因为 n 可以取很大', 'All three hold, since n can be huge')], a: 0, w: tt('它算得上“哈希函数”，但毫无密码学安全性。', 'It is a hash function, but has no cryptographic security at all.'), h: tt('你刚才三步都秒破了。', 'You just broke all three instantly.') },
+  { k: 'ch', tag: 'MAC', q: tt('有人设计 MAC = h(k) ‖ m（k 是密钥）。Eve 截获一条 (m, h(k)‖m)，她能做什么？', 'Someone designs MAC = h(k) ‖ m (k secret). Eve intercepts one (m, h(k)‖m). What can she do?'), o: [tt('去掉 m，换成任意 x：h(k)‖x 就是 x 的合法 MAC，伪造任意消息', 'Strip m and attach any x: h(k)‖x is a valid MAC for x, so she forges anything'), tt('什么也做不了，h(k) 不可逆', 'Nothing, h(k) can’t be inverted'), tt('只能重放原来那条', 'She can only replay the original')], a: 0, w: tt('标签根本不依赖消息！MAC 必须把 k 和 m 一起搅进去：HMAC。', 'The tag doesn’t depend on the message at all! A MAC must mix k and m together: HMAC.'), h: tt('h(k) 对每条消息都一样。', 'h(k) is the same for every message.') },
+  { k: 'ch', tag: 'HMAC', q: tt('正确的 HMAC 长什么样？', 'What does the correct HMAC look like?'), o: ['h((k ⊕ opad) ‖ h((k ⊕ ipad) ‖ m))', 'h(k) ‖ m', 'h(m) ⊕ k'], a: 0, w: tt('两层哈希、两个不同的填充常数：外层把内层的链值“封”起来，长度扩展也没用。', 'Two hash layers with two different pad constants: the outer layer seals the inner chaining value, so length extension fails.'), h: tt('有两层 h。', 'It has two layers of h.') }
+ ],
+ vis(p, i) { return wellSVG(p.n, p.drops, i === 0 ? p.t : i === 1 ? p.m % p.n : i === 2 ? 0 : -1) + `<div class="cap">${tt('喊进井里的数会落到对应格子；红圈 = 碰撞', 'Numbers you call fall into their slot; a red ring = a collision')}</div>` },
+ after: p => tt(`<p>“压缩 + 好算”只是哈希的门槛。密码学哈希还要 PR、2PR、CR。MAC 必须让标签同时依赖 k 和 m：用 HMAC，而不是 h(k)‖m 或 h(k‖m)。</p>`, `<p>Compression and easy computation are only the entry ticket. A cryptographic hash also needs PR, 2PR and CR. A MAC tag must depend on both k and m: use HMAC, not h(k)‖m or h(k‖m).</p>`)
+});
+
+/* ---- 2. birthdays ---- */
+const bdP = (k, d) => { let q = 1; for (let i = 0; i < k; i++) q *= (d - i) / d; return 1 - q };
+const bdK = d => { let k = 1; while (bdP(k, d) < .5) k++; return k };
+lv({
+ id: 'birthday', realm: 'hash', name: '生日攻击', tags: ['攻击', '暴力'], blurb: '为什么碰撞只要 2^(n/2)',
+ story: '井边的回声在开派对。每来一个客人，它就报出客人的生日。要来多少人，才有一半机会撞上同一天？',
+ brief: `<p>有 d 种可能的值，随机取 k 个，至少两个相同的概率 = <code>1 − d(d−1)…(d−k+1)/dᵏ</code>。k ≈ 1.18√d 时就过一半。</p><p>换成 n 位哈希：d = 2ⁿ，所以找碰撞只要约 <b>2^(n/2)</b> 次，而找原像要 2ⁿ 次。</p><p>拖动下面的滑块数客人。</p>`,
+ gen(v) { return v ? { d: pick([50, 100, 200, 500, 1000]), nb: pick([128, 160, 224, 384, 512]), k: 10 } : { d: 365, nb: 256, k: 10 } },
+ steps: p => {
+  const K = bdK(p.d); p.K = K;
+  return [
+   { k: 'num', q: tt(`一年有 ${p.d} 天。至少要多少人，碰撞（有人同一天生日）的概率才 ≥ 50%？`, `A year has ${p.d} days. How many people until a shared birthday has probability ≥ 50%?`), a: K, w: tt(`<b>${K}</b> 人（≈ 1.18 × √${p.d} ≈ ${(1.1774 * Math.sqrt(p.d)).toFixed(1)}）。`, `<b>${K}</b> people (≈ 1.18 × √${p.d} ≈ ${(1.1774 * Math.sqrt(p.d)).toFixed(1)}).`), h: tt('拖滑块，看概率什么时候过 50%。', 'Drag the slider and watch when it crosses 50%.') },
+   { k: 'ch', tag: 'PR', q: tt(`一个 ${p.nb} 位的理想哈希。通用的<b>原像</b>攻击大约要试多少次？`, `An ideal ${p.nb}-bit hash. About how many tries for a generic <b>preimage</b> attack?`), o: [`2${sup(p.nb)}`, `2${sup(p.nb / 2)}`, `${p.nb}²`], a: 0, w: tt('要撞上一个<b>指定</b>的值，只能一个个试：2ⁿ。', 'Hitting one <b>given</b> value means trying one by one: 2ⁿ.'), h: tt('目标是固定的一个值。', 'The target is one fixed value.') },
+   { k: 'ch', tag: '2PR', q: tt('<b>第二原像</b>呢？', 'And a <b>second preimage</b>?'), o: [`2${sup(p.nb)}`, `2${sup(p.nb / 2)}`, `2${sup(p.nb * 2)}`], a: 0, w: tt('还是要撞上一个指定的值 h(x)：2ⁿ。', 'Still a fixed target h(x): 2ⁿ.'), h: tt('和原像一样，目标固定。', 'Like a preimage, the target is fixed.') },
+   { k: 'num', tag: 'CR', q: tt(`<b>碰撞</b>：大约 2 的几次方次？（只填指数）`, `A <b>collision</b>: about 2 to the what? (exponent only)`), a: p.nb / 2, w: tt(`2${sup(p.nb / 2)}：任意两个撞上就行，这就是生日攻击。所以 ${p.nb} 位哈希只有 ${p.nb / 2} 位抗碰撞强度。`, `2${sup(p.nb / 2)}: any two may collide, the birthday attack. So a ${p.nb}-bit hash has only ${p.nb / 2} bits of collision strength.`), h: tt('d = 2ⁿ，√d = ？', 'd = 2ⁿ, √d = ?') },
+   { k: 'ch', q: tt('下面哪句是对的？', 'Which statement is true?'), o: [tt('CR ⇒ 2PR', 'CR ⇒ 2PR'), tt('PR ⇒ CR', 'PR ⇒ CR'), tt('2PR ⇒ PR 总是成立', '2PR ⇒ PR always holds')], a: 0, w: tt('抗碰撞最强，能推出抗第二原像；其余方向都有反例。', 'Collision resistance is strongest and implies second-preimage resistance; the other directions have counter-examples.'), h: tt('碰撞是“随便哪一对”，第二原像是“指定一个再找一个”。', 'A collision is any pair; a second preimage fixes one side.') },
+   { k: 'ch', q: tt('怎么证明 CR ⇒ 2PR？', 'How do you prove CR ⇒ 2PR?'), o: [tt('逆否：若能对某个 x 找到第二原像 x′，那 (x, x′) 本身就是碰撞', 'Contrapositive: if you can find a second preimage x′ for some x, then (x, x′) is itself a collision'), tt('数学归纳法', 'Induction'), tt('假设 h 是随机预言机', 'Assume h is a random oracle')], a: 0, w: tt('“找第二原像的算法”直接就是“找碰撞的算法”。', 'An algorithm for second preimages is directly an algorithm for collisions.'), h: tt('把 2PR 攻击当成 CR 攻击来用。', 'Use the 2PR attack as a CR attack.') },
+   { k: 'ch', q: tt('h 抗原像。令 h′(x) = h(x 去掉最后一位)。h′ 为什么不抗第二原像？', 'h is preimage-resistant. Let h′(x) = h(x without its last bit). Why is h′ not second-preimage-resistant?'), o: [tt('把 x 的最后一位翻一下，得到 x′ ≠ x 而 h′(x′) = h′(x)', 'Flip the last bit of x: x′ ≠ x and h′(x′) = h′(x)'), tt('因为 h′ 更短', 'Because h′ is shorter'), tt('h′ 其实抗第二原像', 'h′ actually is second-preimage-resistant')], a: 0, w: tt('h′ 仍然抗原像（原像问题和 h 一样难），却轻易有第二原像：所以 PR ⇏ 2PR。', 'h′ is still preimage-resistant (as hard as for h) yet second preimages are trivial: so PR ⇏ 2PR.'), h: tt('h′ 根本不看最后一位。', 'h′ ignores the last bit.') }
+  ];
+ },
+ vis(p, i, G) {
+  const k = p.k, pr = bdP(k, p.d), W = 300;
+  const dots = Array.from({ length: Math.min(k, 60) }, (_, j) => `<i style="left:${(j * 37 % 97) + 1.5}%;top:${(j * 53 % 89) + 5}%"></i>`).join('');
+  return `<div class="bday"><div class="room">${dots}</div><label class="sl"><span>${tt('客人', 'guests')} <b id="bdk">${k}</b></span><input type="range" min="2" max="${Math.max(60, Math.ceil(bdK(p.d) * 2.5))}" value="${k}" id="bsl" aria-label="${tt('客人数', 'number of guests')}"></label><div class="bar"><div id="bbar" style="width:${(pr * 100).toFixed(1)}%"></div><em style="left:50%"></em></div><div class="cap" id="bcap">${tt('撞生日的概率', 'chance of a shared birthday')} = <b>${(pr * 100).toFixed(1)}%</b>${pr >= .5 ? ' ✓' : ''}</div></div>`;
+ },
+ wire(p, G, v) {
+  const s = v.querySelector('#bsl'); if (!s) return;
+  s.addEventListener('input', () => { p.k = +s.value; const pr = bdP(p.k, p.d); v.querySelector('#bdk').textContent = p.k; v.querySelector('#bbar').style.width = (pr * 100).toFixed(1) + '%'; v.querySelector('#bcap').innerHTML = `${tt('撞生日的概率', 'chance of a shared birthday')} = <b>${(pr * 100).toFixed(1)}%</b>${pr >= .5 ? ' ✓' : ''}`; v.querySelector('.room').innerHTML = Array.from({ length: Math.min(p.k, 60) }, (_, j) => `<i style="left:${(j * 37 % 97) + 1.5}%;top:${(j * 53 % 89) + 5}%"></i>`).join(''); if (pr >= .5 && !p.bell) { p.bell = 1; chime(true) } });
+  s.addEventListener('change', () => { setIn(p.k) });
+ },
+ after: p => tt(`<p>生日悖论：碰撞只要约 √d 次。n 位哈希的抗碰撞强度只有 n/2 位，所以 MD5（128 位）只剩 64 位，SHA-256 有 128 位。PR、2PR 仍是 2ⁿ。</p>`, `<p>Birthday paradox: collisions need only about √d tries. An n-bit hash has n/2 bits of collision strength, so MD5 (128 bits) keeps only 64 and SHA-256 has 128. PR and 2PR stay at 2ⁿ.</p>`)
+});
+
+/* ---- 3. Merkle–Damgård padding ---- */
+lv({
+ id: 'mdpad', realm: 'hash', name: 'Merkle–Damgård 与填充', tags: ['运算'], blurb: '1、一串 0、64 位长度，凑满 512',
+ story: '井底有一条传送链：每节车厢正好装 512 位。最后一节车厢装不满，回声会塞进一个 1、一串 0，再在车尾写下整条消息的长度。',
+ brief: `<p>MD5 和 SHA-256 都是 <b>Merkle–Damgård</b> 结构：消息切成 512 位块 m₁…m_t，<code>H₀ = IV</code>，<code>Hᵢ = g(Hᵢ₋₁ ‖ mᵢ)</code>，输出 H_t。</p><p><b>填充</b>：先加一个 <code>1</code>，再加 k 个 <code>0</code>，使 <code>L + 1 + k ≡ 448 (mod 512)</code>，最后 64 位写原长度 L（<b>MD 加强</b>）。</p>`,
+ gen(v) { return v ? { ml: ri(1, 1500), alg: pick(['MD5', 'SHA-256']) } : { ml: 512, alg: 'MD5' } },
+ steps: p => {
+  const k = md(447 - p.ml, 512), B = (p.ml + 1 + k + 64) / 512, R = p.alg === 'MD5' ? 4 : 64;
+  Object.assign(p, { k, B, R });
+  return [
+   { k: 'num', q: tt(`消息长 L = ${p.ml} 位。加了那个 1 之后，还要补多少个 0？`, `The message is L = ${p.ml} bits. After the 1, how many 0s are added?`), a: k, w: tt(`${p.ml} + 1 + k ≡ 448 (mod 512) ⇒ k = <b>${k}</b>${p.ml % 512 >= 448 ? '（剩下的位不够写长度，只好多开一块）' : ''}`, `${p.ml} + 1 + k ≡ 448 (mod 512) ⇒ k = <b>${k}</b>${p.ml % 512 >= 448 ? ' (no room left for the length, so a whole new block starts)' : ''}`), h: tt(`k = (447 − L) mod 512 = (447 − ${p.ml}) mod 512。`, `k = (447 − L) mod 512 = (447 − ${p.ml}) mod 512.`) },
+   { k: 'num', q: tt('填完一共几个 512 位块？', 'How many 512-bit blocks after padding?'), a: B, w: tt(`(${p.ml} + 1 + ${k} + 64) / 512 = <b>${B}</b>`, `(${p.ml} + 1 + ${k} + 64) / 512 = <b>${B}</b>`), h: tt('把消息、1、0 和 64 位长度全加起来，除以 512。', 'Add message, the 1, the zeros and the 64-bit length; divide by 512.') },
+   { k: 'num', q: tt(`${p.alg} 每块的压缩函数做 ${R} 轮。整条消息一共几轮？`, `${p.alg} runs ${R} rounds per block. How many rounds for the whole message?`), a: B * R, w: tt(`${B} 块 × ${R} = <b>${B * R}</b> 轮${p.alg === 'MD5' ? '（每轮 16 步，F/G/H/I 各一轮）' : ''}`, `${B} blocks × ${R} = <b>${B * R}</b> rounds${p.alg === 'MD5' ? ' (16 steps each, one round per F/G/H/I)' : ''}`), h: tt('块数 × 每块轮数。', 'Blocks × rounds per block.') },
+   { k: 'ch', q: tt('MD5 的块长和输出长度？', 'MD5’s block size and output length?'), o: [tt('512 位块，128 位输出', '512-bit blocks, 128-bit output'), tt('512 位块，160 位输出', '512-bit blocks, 160-bit output'), tt('1024 位块，256 位输出', '1024-bit blocks, 256-bit output')], a: 0, w: tt('SHA-1 输出 160 位，SHA-512 用 1024 位块。', 'SHA-1 outputs 160 bits; SHA-512 uses 1024-bit blocks.'), h: tt('MD5 的链值是 4 个 32 位字。', 'MD5’s chaining value is four 32-bit words.') },
+   { k: 'ch', q: tt('Merkle–Damgård 定理说的是？', 'What does the Merkle–Damgård theorem say?'), o: [tt('压缩函数 g 抗碰撞 ⇒ 整个 h 抗碰撞（h 的碰撞往回追，总能在某一步找到 g 的碰撞）', 'If the compression function g is collision-resistant, so is h (trace an h collision back and some step gives a g collision)'), tt('h 抗碰撞 ⇒ g 抗碰撞', 'h collision-resistant ⇒ g collision-resistant'), tt('只要块够多，h 就抗原像', 'With enough blocks, h is preimage-resistant')], a: 0, w: tt('所以设计者只要把精力放在一个定长的 g 上。', 'So designers only need to get one fixed-size g right.'), h: tt('从最后一块往前比较链值。', 'Compare chaining values backwards from the last block.') },
+   { k: 'ch', q: tt('为什么填充里一定要写<b>长度</b>？', 'Why must the padding contain the <b>length</b>?'), o: [tt('否则不同长度的消息可能填成一样的块序列，证明里“h 碰撞 ⇒ g 碰撞”会断掉', 'Otherwise messages of different lengths could pad to the same blocks, and the proof “h collision ⇒ g collision” breaks'), tt('为了让哈希值更长', 'To make the hash longer'), tt('为了加密消息长度', 'To encrypt the length')], a: 0, w: tt('这就是 MD 加强（MD strengthening）。', 'This is MD strengthening.'), h: tt('想想 m 和 m‖0 填充以后。', 'Think of m and m‖0 after padding.') },
+   { k: 'ch', q: tt('今天的 MD5 是什么状况？', 'Where does MD5 stand today?'), o: [tt('抗碰撞已被攻破（2004 王小云，后来伪造 CA 证书、Flame 病毒），抗原像在实践中仍成立', 'Collision resistance is broken (Wang 2004, later rogue CA certificates and the Flame malware); preimage resistance still holds in practice'), tt('完全安全，可以用来签名', 'Fully secure, fine for signatures'), tt('连原像都能秒算', 'Even preimages are instant')], a: 0, w: tt('签名、证书绝不能再用 MD5；校验下载完整性勉强可以但不推荐。', 'Never use MD5 for signatures or certificates; checksums are tolerable but discouraged.'), h: tt('碰撞攻击 2004 年就公开了。', 'Collision attacks were published in 2004.') }
+  ];
+ },
+ vis(p, i) {
+  const tot = p.B * 512, sc = 320 / tot, x0 = 10;
+  let s = `<svg viewBox="0 0 340 150" width="340" role="img" aria-label="${tt('填充示意', 'padding diagram')}">`;
+  s += `<rect x="${x0}" y="20" width="${p.ml * sc}" height="34" fill="#e0a94a" opacity=".75"/>`;
+  s += `<rect x="${x0 + p.ml * sc}" y="20" width="${Math.max(2, sc)}" height="34" fill="#ff6b78"/>`;
+  if (i >= 1) s += `<rect x="${x0 + (p.ml + 1) * sc}" y="20" width="${p.k * sc}" height="34" fill="#5a4a5a"/><rect x="${x0 + (tot - 64) * sc}" y="20" width="${64 * sc}" height="34" fill="#5fdcc2"/>`;
+  else s += `<rect x="${x0 + (p.ml + 1) * sc}" y="20" width="${(tot - p.ml - 1) * sc}" height="34" fill="none" stroke="#6a5a48" stroke-dasharray="4 3"/>`;
+  if (i >= 2) for (let b = 0; b <= p.B; b++) s += `<path d="M${x0 + b * 512 * sc} 14V60" stroke="#f2e6cc" stroke-width="2"/>`;
+  s += `<text x="${x0}" y="76" font-size="10" fill="#e0a94a">m (${p.ml})</text><text x="${x0 + 110}" y="76" font-size="10" fill="#ff6b78">1</text><text x="${x0 + 140}" y="76" font-size="10" fill="#b9a5b9">0 × ${i >= 1 ? p.k : '?'}</text><text x="${x0 + 260}" y="76" font-size="10" fill="#5fdcc2">${tt('长度', 'length')} (64)</text>`;
+  if (i >= 2) { const n = Math.min(p.B, 4), gap = 300 / (n + 1); for (let b = 0; b <= n; b++) { const x = x0 + 8 + b * gap; s += `<rect x="${x}" y="98" width="34" height="24" rx="5" fill="#231a28" stroke="#d98bd0"/><text x="${x + 17}" y="114" text-anchor="middle" font-size="10" fill="#f2e6cc">H${sbn(b)}</text>${b < n ? `<path d="M${x + 34} 110H${x + gap - 2}" stroke="#b9a585"/><text x="${x + 34 + (gap - 34) / 2}" y="104" text-anchor="middle" font-size="9" fill="#9fe8d8">g(·‖m${sbn(b + 1)})</text>` : ''}` } if (p.B > 4) s += `<text x="330" y="140" text-anchor="end" font-size="9" fill="#b9a585">… ${p.B} ${tt('块', 'blocks')}</text>` }
+  return s + '</svg>' + `<div class="cap">${tt('金 = 消息，红 = 1，灰 = 0，青 = 64 位长度；白线 = 512 位块边界', 'gold = message, red = the 1, grey = zeros, teal = 64-bit length; white lines = 512-bit block borders')}</div>`;
+ },
+ after: p => tt(`<p>填充：1 + k 个 0 + 64 位长度，凑成 512 的倍数。压缩函数一块一块地链下去，最后的链值就是哈希。正因为“输出 = 最后的链值”，才有下一关的长度扩展攻击。</p>`, `<p>Padding: a 1, k zeros and the 64-bit length, up to a multiple of 512. The compression function chains block by block, and the final chaining value is the hash. Because the output is that final chaining value, the next level’s length-extension attack exists.</p>`)
+});
+const sbn = n => String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+
+/* ---- 4. length extension ---- */
+const tg = (h, x) => (h * 17 + x * 29 + 7) % 101;
+lv({
+ id: 'lenext', realm: 'hash', name: '长度扩展攻击', tags: ['攻击'], blurb: '不知道密钥，也能接着算 H(k‖m‖x)',
+ story: '有人在井口用 H(密钥 ‖ 消息) 给命令盖章。回声笑了：它的回答就是它最后的心跳，谁都能从那里接着跳下去。',
+ brief: `<p>玩具 MD 哈希：块是 0–99 的数，<code>H₀ = 13</code>，<code>g(h, x) = (17h + 29x + 7) mod 101</code>，输出 = 最后的链值（这里省略填充）。</p><p>服务器用 <code>MAC = H(k ‖ m)</code>，k 是秘密的一块。你是 Eve：只看到 m 和它的标签。</p>`,
+ gen(v) { return v ? { k: ri(0, 99), m: ri(0, 99), x: ri(0, 99), a: ri(0, 99), b: ri(0, 99) } : { k: 42, m: 5, x: 9, a: 3, b: 8 } },
+ steps: p => {
+  const w1 = tg(tg(13, p.a), p.b), t = tg(tg(13, p.k), p.m), f = tg(t, p.x);
+  Object.assign(p, { w1, t, f });
+  return [
+   { k: 'num', q: tt(`先熟悉 g。H(${p.a} ‖ ${p.b}) = g(g(13, ${p.a}), ${p.b}) = ？`, `Get to know g. H(${p.a} ‖ ${p.b}) = g(g(13, ${p.a}), ${p.b}) = ?`), a: w1, w: tt(`g(13, ${p.a}) = ${tg(13, p.a)}，g(${tg(13, p.a)}, ${p.b}) = <b>${w1}</b>`, `g(13, ${p.a}) = ${tg(13, p.a)}, g(${tg(13, p.a)}, ${p.b}) = <b>${w1}</b>`), h: tt(`g(13, ${p.a}) = (17·13 + 29·${p.a} + 7) mod 101 = ${tg(13, p.a)}。再算一次。`, `g(13, ${p.a}) = (17·13 + 29·${p.a} + 7) mod 101 = ${tg(13, p.a)}. Once more.`) },
+   { k: 'num', q: tt(`你截获了 m = ${p.m} 和标签 t = H(k ‖ ${p.m}) = ${t}。不知道 k，算出 H(k ‖ ${p.m} ‖ ${p.x}) = ？`, `You intercepted m = ${p.m} and its tag t = H(k ‖ ${p.m}) = ${t}. Without k, compute H(k ‖ ${p.m} ‖ ${p.x}) = ?`), a: f, w: tt(`t 就是链值 H₂，接着算：g(${t}, ${p.x}) = <b>${f}</b>。服务器验证 m‖${p.x} 时会算出同一个值。`, `t is the chaining value H₂, so continue: g(${t}, ${p.x}) = <b>${f}</b>. The server will compute the same value for m‖${p.x}.`), h: tt(`H(k‖m‖x) = g(H(k‖m), x) = g(${t}, ${p.x})。`, `H(k‖m‖x) = g(H(k‖m), x) = g(${t}, ${p.x}).`) },
+   { k: 'ch', q: tt('为什么能成功？', 'Why does it work?'), o: [tt('MD 哈希的输出就是完整的内部状态（最后的链值），攻击者可以从那里继续压缩', 'An MD hash outputs its full internal state (the last chaining value), so the attacker can keep compressing from there'), tt('因为 g 太简单，可以求逆', 'Because g is simple enough to invert'), tt('因为 k 太短，被暴力猜出', 'Because k is short and was brute-forced')], a: 0, w: tt('攻击者根本没碰 k。真实攻击还要补上原消息的填充（glue padding），所以伪造的是 m‖pad‖x。', 'The attacker never touched k. A real attack also inserts the original padding (glue padding), so the forgery is m‖pad‖x.'), h: tt('你刚才用到 k 了吗？', 'Did you use k at all?') },
+   { k: 'ch', q: tt('下面哪些<b>不怕</b>长度扩展？', 'Which ones are <b>immune</b> to length extension?'), o: [tt('HMAC、SHA-3、截断的 SHA-2（如 SHA-512/256）', 'HMAC, SHA-3, truncated SHA-2 (e.g. SHA-512/256)'), tt('SHA-256(k ‖ m)', 'SHA-256(k ‖ m)'), tt('MD5(k ‖ m)', 'MD5(k ‖ m)')], a: 0, w: tt('HMAC 外面再包一层；SHA-3 不输出容量部分；截断后攻击者拿不到完整状态。', 'HMAC wraps another layer; SHA-3 never outputs its capacity; truncation hides part of the state.'), h: tt('关键是攻击者能不能拿到完整的内部状态。', 'The key is whether the attacker sees the full internal state.') },
+   { k: 'ch', q: tt('SHA-256 抗原像、抗第二原像、抗碰撞，却有长度扩展。这说明？', 'SHA-256 has PR, 2PR and CR, yet allows length extension. What does that show?'), o: [tt('它不是“随机预言机”：PR/2PR/CR 并不覆盖所有我们想要的性质', 'It is not a “random oracle”: PR/2PR/CR don’t cover every property we want'), tt('SHA-256 已经被攻破', 'SHA-256 is broken'), tt('长度扩展其实不是问题', 'Length extension is not really a problem')], a: 0, w: tt('2009 年 Flickr 的 API 签名 MD5(secret ‖ 参数) 就这样被续写伪造了。', 'In 2009, Flickr’s API signature MD5(secret ‖ params) was forged exactly this way.'), h: tt('随机预言机的输出和“前缀”毫无关系。', 'A random oracle’s output has no relation to its prefixes.') }
+  ];
+ },
+ vis(p, i) {
+  const box = (x, lab, val, c, lock) => `<g><rect x="${x}" y="46" width="52" height="40" rx="7" fill="${lock ? '#2a1420' : '#231a28'}" stroke="${c}" stroke-width="2"/><text x="${x + 26}" y="62" text-anchor="middle" font-size="10" fill="#b9a585">${lab}</text><text x="${x + 26}" y="79" text-anchor="middle" font-size="13" fill="#ffd98a" font-family="Menlo,monospace">${val}</text></g>`;
+  const ar = (x) => `<path d="M${x} 66h14" stroke="#b9a585" stroke-width="2"/>`;
+  if (i < 1) return `<svg viewBox="0 0 340 120" width="340">${box(8, 'H₀', 13, '#d98bd0')}${ar(60)}${box(76, 'a', p.a, '#e0a94a')}${ar(128)}${box(144, 'b', p.b, '#e0a94a')}${ar(196)}${box(212, 'H', '?', '#5fdcc2')}</svg><div class="cap">g(h, x) = (17h + 29x + 7) mod 101</div>`;
+  return `<svg viewBox="0 0 340 130" width="340" role="img" aria-label="${tt('长度扩展', 'length extension')}"><text x="10" y="24" font-size="11" fill="#b9a585">${tt('服务器', 'server')}</text>${box(4, 'H₀', 13, '#d98bd0')}${ar(56)}${box(70, 'k', '🔒', '#ff6b78', 1)}${ar(122)}${box(136, 'm', p.m, '#e0a94a')}${ar(188)}${box(202, 't', p.t, '#5fdcc2')}<text x="246" y="112" font-size="11" fill="#ff8a5c">Eve →</text>${ar(254)}${box(268, 'x', p.x, '#ff8a5c')}<text x="294" y="114" text-anchor="middle" font-size="12" fill="#ffd98a">${i >= 2 ? 't′ = ' + p.f : 't′ = ?'}</text></svg><div class="cap">${tt('t 是公开的标签，也正好是最后的链值', 't is the public tag and also the final chaining value')}</div>`;
+ },
+ after: p => tt(`<p>Merkle–Damgård 哈希把内部状态整个交了出去，所以 H(k‖m) 不是安全的 MAC。用 HMAC（两层哈希），或者换成没有这个问题的 SHA-3 / 截断 SHA-2。</p>`, `<p>A Merkle–Damgård hash hands out its entire internal state, so H(k‖m) is not a safe MAC. Use HMAC (two hash layers), or SHA-3 / truncated SHA-2, which don’t have this problem.</p>`)
+});
+
+/* ---- 5. the sponge ---- */
+lv({
+ id: 'sponge', realm: 'hash', name: '海绵结构：SHA-3', tags: ['运算', '概念'], blurb: '吸进 r，藏住 c，再挤出来',
+ story: '井底泡着一块 1600 位的海绵。上面 r 位会沾到你的消息，下面 c 位永远不见光。',
+ brief: `<p>SHA-3（Keccak）的状态 <b>b = 1600</b> 位 = <b>r</b>（速率）+ <b>c</b>（容量）。SHA3-d 取 <code>c = 2d</code>。</p><ul><li>填充：先加 2 位域分隔符 <code>01</code>，再 pad10*1（至少 2 位），凑成 r 的倍数；所以总长至少比 L 多 4 位。</li><li><b>吸收</b>：每块 r 位 XOR 进状态的前 r 位，然后整个状态过一次 Keccak-f。</li><li><b>挤出</b>：从前 r 位读出 d 位输出。</li></ul>`,
+ gen(v) { return v ? { d: pick([224, 256, 384, 512]), ml: ri(100, 5000) } : { d: 256, ml: 2000 } },
+ steps: p => {
+  const c = 2 * p.d, r = 1600 - c, n = Math.ceil((p.ml + 4) / r);
+  Object.assign(p, { c, r, n });
+  return [
+   { k: 'num', q: tt(`SHA3-${p.d}：c = 2 × ${p.d} = ${c}。速率 r = ？`, `SHA3-${p.d}: c = 2 × ${p.d} = ${c}. Rate r = ?`), a: r, w: tt(`r = 1600 − ${c} = <b>${r}</b>`, `r = 1600 − ${c} = <b>${r}</b>`), h: 'r + c = 1600.' },
+   { k: 'num', q: tt(`消息 L = ${p.ml} 位。吸收阶段要调用几次 Keccak-f？`, `The message is L = ${p.ml} bits. How many Keccak-f calls while absorbing?`), a: n, w: tt(`⌈(${p.ml} + 4) / ${r}⌉ = <b>${n}</b>`, `⌈(${p.ml} + 4) / ${r}⌉ = <b>${n}</b>`), h: tt(`填充后长度是 ${r} 的倍数，至少多 4 位：⌈(L + 4) / r⌉。`, `Padded length is a multiple of ${r}, at least 4 bits more: ⌈(L + 4) / r⌉.`) },
+   { k: 'num', q: tt('Keccak-f[1600] 每次调用做几轮？', 'How many rounds does each Keccak-f[1600] call run?'), a: 24, w: tt('<b>24</b> 轮（θ、ρ、π、χ、ι 五步）。', '<b>24</b> rounds (θ, ρ, π, χ, ι).'), h: tt('12 + 2ℓ，ℓ = 6。', '12 + 2ℓ with ℓ = 6.') },
+   { k: 'ch', q: tt('容量 c 决定的通用安全上界是？', 'The generic security bound set by the capacity c is…?'), o: ['2^(c/2)', '2^c', '2^r'], a: 0, w: tt(`c = ${c} ⇒ 2${sup(c / 2)}。（输出的碰撞还受 2^(d/2) 限制，所以 c = 2d 刚好匹配。）`, `c = ${c} ⇒ 2${sup(c / 2)}. (Output collisions are also capped at 2^(d/2), which is why c = 2d matches.)`), h: tt('又是生日界，但作用在隐藏的 c 位上。', 'A birthday bound again, on the hidden c bits.') },
+   { k: 'ch', q: tt('为什么 SHA-3 没有长度扩展？', 'Why does SHA-3 have no length extension?'), o: [tt('只输出 r 部分里的位，c 部分从不公开，攻击者恢复不出完整状态', 'Only bits from the r part are output; the c part is never revealed, so the full state can’t be recovered'), tt('因为它比 SHA-2 更长', 'Because it is longer than SHA-2'), tt('因为它用了密钥', 'Because it uses a key')], a: 0, w: tt('所以 SHA-3 / KMAC 直接做 H(k‖m) 也安全。', 'So H(k‖m) with SHA-3 / KMAC is safe.'), h: tt('对比 MD：MD 把整个链值都交出去了。', 'Compare MD, which hands out the whole chaining value.') },
+   { k: 'ch', q: tt('SHAKE128 / SHAKE256 和 SHA3-256 最大的不同？', 'The big difference between SHAKE128 / SHAKE256 and SHA3-256?'), o: [tt('输出长度可变（XOF）：想挤多少位就挤多少位', 'Variable-length output (an XOF): squeeze as many bits as you like'), tt('不用 Keccak-f', 'They don’t use Keccak-f'), tt('只能处理短消息', 'They only take short messages')], a: 0, w: tt('海绵可以一直挤：适合做密钥派生、随机数生成，ML-KEM 里也用 SHAKE。', 'A sponge can keep squeezing: handy for key derivation and randomness; ML-KEM uses SHAKE too.'), h: tt('挤出阶段可以重复多少次？', 'How many times can the squeeze phase repeat?') }
+  ];
+ },
+ vis(p, i) {
+  const rw = Math.round(300 * p.r / 1600);
+  return `<div class="sponge"><div class="st"><div class="r" style="width:${rw}px">r = ${i >= 1 ? p.r : '?'}</div><div class="c">c = ${p.c}</div></div><div class="blocks">${Array.from({ length: Math.min(i >= 2 ? p.n : 3, 12) }, (_, j) => `<i style="animation-delay:${j * .35}s">m${sbn(j + 1)}</i>`).join('')}${i >= 2 && p.n > 12 ? '<b>…</b>' : ''}</div><div class="cap">${tt('每块 XOR 进 r 部分 → Keccak-f → 下一块；c 部分永不输出', 'Each block XORs into r → Keccak-f → next block; c is never output')}</div></div>`;
+ },
+ after: p => tt(`<p>海绵 = 吸收 + 挤出。r 越大越快，c 越大越安全（2^(c/2)）。SHA-3 和 SHA-2 设计完全不同，万一 SHA-2 出问题还有备份；没有长度扩展，SHAKE 还能输出任意长度。</p>`, `<p>Sponge = absorb + squeeze. Larger r is faster, larger c is safer (2^(c/2)). SHA-3 is built completely differently from SHA-2, a backup if SHA-2 ever fails; it has no length extension, and SHAKE gives any output length.</p>`)
+});
+
+EN.modhash = { bi: 1, name: 'Can “mod n” be a hash?', blurb: 'h(x) = x mod n: easy to compute, stops nothing', story: 'The Well of Echoes has n slots around its rim. Call a number into the well and the echo only tells you which slot it fell into.', brief: `<p>A hash h compresses input of any length to a fixed-length output, and is easy to compute. A secure hash also needs:</p><ul><li><b>PR, preimage resistance</b>: given y, no one finds x with h(x) = y;</li><li><b>2PR, second-preimage resistance</b>: given x, no one finds x′ ≠ x with h(x′) = h(x);</li><li><b>CR, collision resistance</b>: no one finds any x ≠ x′ with h(x) = h(x′).</li></ul><p>Try h(x) = x mod n.</p>` };
+EN.birthday = { bi: 1, name: 'The birthday attack', blurb: 'Why collisions take only 2^(n/2)', story: 'The echoes are throwing a party by the well. For each guest the echo calls out a birthday. How many guests until two share a day, half the time?', brief: `<p>With d possible values and k random draws, the chance that two match = <code>1 − d(d−1)…(d−k+1)/dᵏ</code>. It passes one half at k ≈ 1.18√d.</p><p>For an n-bit hash, d = 2ⁿ, so a collision takes about <b>2^(n/2)</b> tries, while a preimage takes 2ⁿ.</p><p>Drag the slider below to count guests.</p>` };
+EN.mdpad = { bi: 1, name: 'Merkle–Damgård and padding', blurb: 'A 1, some 0s, a 64-bit length, up to 512', story: 'A chain of wagons runs at the bottom of the well; each holds exactly 512 bits. The last wagon is never full, so the echo stuffs in a 1, a row of 0s, and writes the message length at the tail.', brief: `<p>MD5 and SHA-256 are <b>Merkle–Damgård</b> hashes: split the message into 512-bit blocks m₁…m_t, <code>H₀ = IV</code>, <code>Hᵢ = g(Hᵢ₋₁ ‖ mᵢ)</code>, output H_t.</p><p><b>Padding</b>: append a <code>1</code>, then k <code>0</code>s so that <code>L + 1 + k ≡ 448 (mod 512)</code>, then the original length L in 64 bits (<b>MD strengthening</b>).</p>` };
+EN.lenext = { bi: 1, name: 'Length-extension attack', blurb: 'No key, yet you can continue H(k‖m‖x)', story: 'Someone at the well stamps commands with H(key ‖ message). The echo laughs: its answer is its last heartbeat, and anyone can keep beating from there.', brief: `<p>A toy MD hash: blocks are numbers 0–99, <code>H₀ = 13</code>, <code>g(h, x) = (17h + 29x + 7) mod 101</code>, output = the last chaining value (padding omitted here).</p><p>The server uses <code>MAC = H(k ‖ m)</code> with a secret block k. You are Eve: you see only m and its tag.</p>` };
+EN.sponge = { bi: 1, name: 'The sponge: SHA-3', blurb: 'Soak up r, hide c, squeeze it out', story: 'A 1600-bit sponge soaks at the bottom of the well. Its top r bits touch your message; its bottom c bits never see the light.', brief: `<p>The SHA-3 (Keccak) state is <b>b = 1600</b> bits = <b>r</b> (rate) + <b>c</b> (capacity). SHA3-d uses <code>c = 2d</code>.</p><ul><li>Padding: append the 2-bit domain suffix <code>01</code>, then pad10*1 (at least 2 bits) up to a multiple of r, so at least 4 bits are added.</li><li><b>Absorb</b>: XOR each r-bit block into the first r bits of the state, then run Keccak-f on the whole state.</li><li><b>Squeeze</b>: read d output bits from the first r bits.</li></ul>` };
+META.modhash = { relic: ['回声骰', 'Echo Die'], ic: 'shell', real: ['真实哈希输出 256 位以上，而且没有任何代数结构可钻：改一位输入，大约一半输出位翻转。', 'Real hashes output 256 bits or more with no algebraic structure to exploit: flip one input bit and about half the output bits change.'], link: ['就算没有结构，碰撞也比原像容易得多：生日攻击。', 'Even without structure, collisions are far easier than preimages: the birthday attack.'] };
+META.birthday = { relic: ['派对蜡烛', 'Party Candle'], ic: 'candle', real: ['SHA-1 的 160 位输出只剩 80 位抗碰撞，2017 年 Google 的 SHAttered 真的造出了碰撞（约 2⁶³ 次计算）。', 'SHA-1’s 160 bits leave only 80 of collision strength; in 2017 Google’s SHAttered produced a real collision (about 2⁶³ work).'], link: ['那真实的哈希内部长什么样？Merkle–Damgård。', 'What does a real hash look like inside? Merkle–Damgård.'] };
+META.mdpad = { relic: ['长度铭牌', 'Length Plate'], ic: 'tablet', real: ['SHA-512 用 1024 位块和 128 位长度字段；MD5、SHA-1、SHA-2 全是 MD 结构。', 'SHA-512 uses 1024-bit blocks and a 128-bit length field; MD5, SHA-1 and SHA-2 are all Merkle–Damgård.'], link: ['输出 = 最后的链值，这正是长度扩展的入口。', 'Output = last chaining value: exactly the opening for length extension.'] };
+META.lenext = { relic: ['续写之笔', 'Pen of Continuation'], ic: 'feather', real: ['真实攻击工具（如 hashpump）几秒内就能对 MD5 / SHA-1 / SHA-256 的 H(k‖m) 做长度扩展。', 'Real tools (e.g. hashpump) extend H(k‖m) for MD5 / SHA-1 / SHA-256 in seconds.'], link: ['换一种结构，从根上避免它：海绵。', 'A different construction avoids it at the root: the sponge.'] };
+META.sponge = { relic: ['冥井海绵', 'Well Sponge'], ic: 'pot', real: ['SHA-3 是 2015 年的 FIPS 202；以太坊用的 Keccak-256 是填充略有不同的早期版本。', 'SHA-3 is FIPS 202 (2015); Ethereum’s Keccak-256 is an earlier variant with slightly different padding.'], link: ['下一个房间：余数深渊，公钥密码的数学。', 'Next room: the Abyss of Remainders, the maths of public-key crypto.'] };
+WHY.modhash = ['我只回一个格子号，因为我得把无穷多的声音装进有限的井里，碰撞一定存在。真正的问题是：能不能<b>找到</b>它们。取模的结构太规整了，加一个 n 就撞上。好的哈希必须让人只能瞎猜。至于 MAC，标签必须同时听见钥匙和消息，否则就像只盖章不看信。', 'I answer with only a slot number because I must fit infinitely many voices into a finite well, so collisions must exist. The real question is whether anyone can <b>find</b> them. Mod is far too regular: add n and you collide. A good hash leaves only blind guessing. And a MAC tag must hear both the key and the message, or it is a stamp on a letter nobody read.'];
+WHY.birthday = ['我的输出位数要是你想要强度的两倍，因为碰撞不需要瞄准：任意两个撞上就行，房间里的“对”增长得比人数快得多。想要 128 位抗碰撞，就得输出 256 位。', 'My output must be twice the strength you want, because a collision needs no aim: any two will do, and the number of pairs in a room grows much faster than the number of guests. For 128-bit collision resistance, output 256 bits.'];
+WHY.mdpad = ['我只会压一块定长的东西，所以把消息切块、一节一节链起来。最后一节塞一个 1 再补 0，是为了分得清消息在哪儿结束；车尾写上长度，是为了让不同长度的消息永远填不成同一列车，这样只要我的压缩函数不撞，整条链就不撞。', 'I can only compress one fixed-size block, so I cut the message into blocks and chain them. The 1 and the zeros mark where the message ends; the length at the tail keeps messages of different lengths from ever padding into the same train, so if my compression function never collides, neither does the chain.'];
+WHY.lenext = ['我把最后的心跳直接当答案交了出去，因为这样最快。可这也意味着：谁拿到答案，谁就能从那一拍接着跳。所以要盖章时，请用 HMAC 把我包两层，或者去找那块从不露出底层的海绵。', 'I hand out my last heartbeat as the answer because it is fastest. But whoever holds the answer can keep beating from there. So when you stamp something, wrap me twice with HMAC, or go to the sponge that never shows its lower half.'];
+WHY.sponge = ['我故意藏起 c 位：吸收时它们被搅进去，挤出时它们从不露面。你看到的只是表面，永远拼不回整个状态，所以没有长度扩展；c 越大，想撞我就越难。想要多长的输出，我就挤多久。', 'I hide c bits on purpose: they are stirred in while absorbing and never shown while squeezing. You only see the surface and can never rebuild the whole state, so there is no length extension; the larger c, the harder I am to collide. Need a longer output? I just keep squeezing.'];
+
 /* ===== English overlay · Realm 1 ===== */
 ENX.classic = `<ul>
 <li>Caesar: <code>E(x) = x + k mod 26</code>, <code>D(y) = y − k mod 26</code> (A = 0). Only 25 useful keys, so brute force works; frequency analysis works too (E is the most common English letter).</li>
@@ -3790,6 +4790,7 @@ function visEN(h) { if (!h) return h; for (const [a, b] of VEN) h = typeof a ===
 /* live captions are updated while dragging, outside render(): translate them too */
 LV.forEach(L => { if (L.live) { const f = L.live; L.live = function (...a) { const h = f.apply(this, a); return isEN() ? visEN(h) : h } } ['cap'].forEach(k => { if (typeof L[k] === 'function') { const f = L[k]; L[k] = function (...a) { const h = f.apply(this, a); return isEN() ? visEN(h) : h } } }) });
 
+orderLV();
 window.addEventListener('hashchange', route);
 route();
 </script>
