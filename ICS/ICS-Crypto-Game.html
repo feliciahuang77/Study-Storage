@@ -43,6 +43,8 @@ sub,sup{line-height:0}
 #top .tt b{display:block;font-family:var(--f-brush);font-weight:400;font-size:1.35rem;line-height:1.1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #top .tt span{display:block;font-size:.8rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #top .fl{display:flex;gap:1px;flex:0 0 auto}
+#top .mute{width:40px;height:40px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1.5px solid var(--line2);font-size:1.05rem;cursor:pointer;padding:0}
+#top .mute.off{border-color:var(--blood);opacity:.85}
 #top .fl svg{width:22px;height:28px}
 #top .fl .off{opacity:.2;filter:grayscale(1)}
 #main{position:relative;z-index:1;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px 24px}
@@ -311,6 +313,57 @@ svg.off{opacity:.25;filter:grayscale(1)}
 .clue.on{background:#2c2418;border:1.5px solid var(--gold)}
 .clue b{color:var(--gold2)}.clue p{margin:4px 0 0;font-size:.9rem;color:var(--dim)}
 .clue.on p{color:var(--ink)}
+.vtab td[data-act]{cursor:pointer}.vtab td.vsel{outline:2px solid var(--soul);outline-offset:-2px;background:rgba(95,220,194,.14)}
+.vslide{overflow-x:auto;margin:10px 0 4px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.vrow{display:flex;align-items:center;gap:6px;width:max-content}
+.vl{position:sticky;left:0;z-index:1;width:26px;text-align:center;background:var(--bg2);color:var(--gold);font-family:Menlo,monospace}
+.vtrk{display:flex}
+.vc{width:28px;height:34px;display:grid;place-items:center;font-family:Menlo,Consolas,monospace;font-size:.98rem;border:1px solid var(--line);margin:1px;border-radius:6px;background:var(--pan);color:var(--ink);transition:transform .12s}
+.vtop .vc{background:#2c2418;color:var(--dim)}
+.vsb{touch-action:pan-y;cursor:grab}.vsb .vc{background:#16201d;color:#9fe8d8;border-color:#2f6a5f}
+.vsb.sliding .vc{transition:none}
+.vc.k0{box-shadow:inset 0 -3px 0 var(--gold)}
+.vc.hl{background:#5a3a16;color:#fff1cf;border-color:var(--gold)}.vc.h2{background:#173a33;color:#fff;border-color:var(--soul);font-weight:700}
+.vcap .warn{color:var(--ember)}
+.otpx{margin:6px 0;font-family:Menlo,Consolas,monospace}
+.orow{display:flex;align-items:center;gap:4px;justify-content:center;margin:4px 0;flex-wrap:nowrap}
+.olab{width:46px;text-align:right;color:var(--gold2);font-size:.86rem}.oeq,.oop{color:var(--dim);font-size:.9rem}
+.og{display:flex;gap:1px}.ob{width:15px;height:24px;display:grid;place-items:center;font-size:.86rem;border-radius:4px;background:var(--pan);border:1px solid var(--line)}
+.ob.m1{color:#ffd98a}.ob.m2{color:#f2a8c8}.ob.mm{color:#fff1cf;background:#3a2a20}
+.ob.kk{background:#173a33;border-color:#2f6a5f;color:#9fe8d8;transition:all .5s}
+.ob.kz{background:#173a33;border-color:#2f6a5f;color:#9fe8d8}
+.oline{height:2px;background:var(--line2);margin:6px 30px}
+.otpx.on .ok1 .ob{transform:translateY(26px);opacity:.35;text-decoration:line-through}
+.otpx.on .ok2 .ob{opacity:.35;text-decoration:line-through}
+.otpx.on .og.kz .ob{background:#12241f;color:#5fdcc2;animation:zpop .5s both}
+.otpx.on .og.kz .ob:nth-child(2){animation-delay:.05s}.otpx.on .og.kz .ob:nth-child(3){animation-delay:.1s}.otpx.on .og.kz .ob:nth-child(4){animation-delay:.15s}.otpx.on .og.kz .ob:nth-child(5){animation-delay:.2s}.otpx.on .og.kz .ob:nth-child(6){animation-delay:.25s}.otpx.on .og.kz .ob:nth-child(7){animation-delay:.3s}.otpx.on .og.kz .ob:nth-child(8){animation-delay:.35s}
+@keyframes zpop{from{transform:scale(1.8);opacity:0}}
+.ores{text-align:center;font-family:var(--f-body,inherit);font-size:.9rem;color:var(--ink);margin:8px 0 4px;line-height:1.5}
+.chacha .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:340px;margin:4px auto}
+.cc{font-family:Menlo,monospace;font-size:.72rem;text-align:center;padding:7px 2px;border-radius:6px;border:1px solid var(--line)}
+.cc.cst{background:#3a2a14;color:#ffd98a}.cc.ckey{background:#173a33;color:#9fe8d8}.cc.cctr{background:#3a1a1c;color:#ff9aa4}.cc.cnon{background:#2a1f3a;color:#d6b8ff}
+.cflow{text-align:center;font-size:.86rem;color:var(--dim);margin:8px 0;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.ob.kk{transition:none}.otpx.on .og.kz .ob{animation:none}}
+.fwhy{display:grid;gap:8px}
+.fcol{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--pan)}
+.fcol h4{margin:0 0 4px;font-size:.85rem;color:var(--gold)}
+.fl1,.fl2{font-family:Menlo,Consolas,monospace;font-size:.86rem;line-height:1.9}
+.fz{border-radius:6px;padding:1px 5px;white-space:nowrap}.fz.ff{background:#173a33;color:#9fe8d8;border:1px solid var(--soul)}.fz.fl,.fz.fr{background:#3a2a14;color:#ffd98a}
+.fnote{font-size:.88rem;line-height:1.6;color:var(--ink);background:#1e1612;border-left:3px solid var(--soul);padding:6px 10px;border-radius:0 10px 10px 0}
+.fbad{font-size:.88rem;line-height:1.6;color:var(--ink);background:#2a1416;border-left:3px solid var(--blood);padding:6px 10px;border-radius:0 10px 10px 0}
+.dpan{display:grid;gap:3px;justify-content:center;margin:4px 0;font-family:Menlo,Consolas,monospace}
+.drow{display:flex;align-items:center;gap:3px}.dlab{width:52px;text-align:right;color:var(--gold2);font-size:.84rem;padding-right:4px}
+.db{width:34px;height:34px;display:grid;place-items:center;border-radius:7px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font:inherit;font-size:.95rem;padding:0}
+button.db{cursor:pointer;border-color:var(--line2);background:#2c2418}button.db.flip{background:#5a3a16;border-color:var(--gold);color:#fff1cf;box-shadow:0 0 10px rgba(232,180,82,.5)}
+.db.d2{color:#f2a8c8}.db.dd{color:var(--mute)}.db.dd.one{background:#173a33;color:#5fdcc2;border-color:var(--soul);font-weight:700}
+.dsep{height:6px}
+.kcen{font-size:12px;line-height:1.45;text-align:center;color:#f2e6cc;display:flex;align-items:center;justify-content:center;height:100%}
+.ktab td,.ktab th{font-size:.78rem;padding:3px 4px}
+.ktab th{white-space:nowrap}
+.desmap summary{cursor:pointer;color:var(--gold);min-height:32px}
+.dmw{text-align:center;margin-top:6px}.dmw svg{max-width:100%;height:auto}
+.dmb{cursor:pointer}.dmb.on rect{filter:drop-shadow(0 0 6px rgba(232,180,82,.55))}
+.dhere{animation:tglow 2.4s ease-in-out infinite}
 /* glossary terms */
 .term{color:var(--gold2);background:linear-gradient(transparent 62%,rgba(232,180,82,.28) 62%);border-radius:3px;cursor:pointer;text-shadow:0 0 8px rgba(255,200,110,.55);animation:tglow 2.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent;padding:0 1px}
 .term[data-x]::after{content:attr(data-x);font-size:.72em;margin-left:.25em;color:var(--dim);font-style:italic;text-shadow:none;font-weight:400;letter-spacing:0}
@@ -793,8 +846,9 @@ const lvOf = id => LV.find(l => l.id === id);
 const lvIn = rid => LV.filter(l => l.realm === rid);
 
 function setTop(back, title, sub, fl) {
- top_.innerHTML = `${back ? `<button class="bk" id="bk" aria-label="${tt('返回', 'Back')}">←</button>` : ''}<div class="tt"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</div>${fl != null ? `<div class="fl" aria-label="${tt('剩余魂火', 'flames left')} ${fl}">${flames(fl, 3, 't')}</div>` : ''}`;
+ top_.innerHTML = `${back ? `<button class="bk" id="bk" aria-label="${tt('返回', 'Back')}">←</button>` : ''}<div class="tt"><b>${title}</b>${sub ? `<span>${sub}</span>` : ''}</div>${muteBtn()}${fl != null ? `<div class="fl" aria-label="${tt('剩余魂火', 'flames left')} ${fl}">${flames(fl, 3, 't')}</div>` : ''}`;
  if (back) $('#bk').onclick = () => { location.hash = back };
+ bindMute();
 }
 
 /* ===== level play ===== */
@@ -841,7 +895,7 @@ function render() {
  }
  const fresh = i === 0 && !G.done && !G.log.length;
  view.innerHTML = `${G.done ? endH : ''}${fresh ? `<div class="brief"><div class="who">${ART.crow(54)}<div>${lvStory(L) ? `<div class="story">${lvStory(L)}</div>` : ''}<div class="rule">${lvBrief(L)}</div></div></div></div>` : `<details class="brief"><summary style="cursor:pointer;color:var(--gold);min-height:32px">${tt('规则卷轴（点开重看）', 'Rule scroll (tap to reread)')}</summary><div class="rule">${lvBrief(L)}</div></details>`}
- <div class="vis" id="vis">${isEN() ? visEN(vis) : vis}</div>${hintH}${logH}<div style="height:8px"></div>`;
+ ${L.realm === 'des' && typeof desMap === 'function' ? desMap(L.id, fresh || G.done) : ''}<div class="vis" id="vis">${isEN() ? visEN(vis) : vis}</div>${hintH}${logH}<div style="height:8px"></div>`;
  bindVis();
  if (G.done) {
   dock.classList.remove('on');
@@ -1549,9 +1603,9 @@ function knowCard(l, p, withPlay) {
 }
 function cluesPage() {
  dock.classList.remove('on'); setTop('#home', tt('线索簿', 'Clue book'), `${cluesN()}/${REALMS.length * 3}`);
- view.innerHTML = `${bookTabs('clues')}<p class="cap">${tt('每间房 3 条：画框背后、抽屉里、铭文上（要用放大镜）。', 'Three per chamber: behind the painting, in the drawer, and on the inscription (lens needed).')}</p>${REALMS.map(r => `<h2 class="sect" style="color:${r.c}">${rName(r)}</h2><div class="clues">${CLUES[r.id].map(([t, x], k) => cluesOf(r.id).includes(k) ? `<div class="clue on"><button class="say" data-cs="${r.id}:${k}" aria-label="${tt('朗读', 'Read aloud')}">🔊</button><b>${pickL(t)}</b><p>${pickL(x)}</p></div>` : `<div class="clue"><b>${tt('？？？', '???')}</b><p>${[tt('画框背后', 'behind the painting'), tt('上锁的抽屉里（要铜钥匙）', 'in the locked drawer (brass key)'), tt('铭文上，用放大镜', 'on the inscription, with the lens')][k]}</p></div>`).join('')}</div>`).join('')}`;
+ view.innerHTML = `${bookTabs('clues')}<p class="cap">${tt('每间房 3 条：画框背后、抽屉里、铭文上（要用放大镜）。', 'Three per chamber: behind the painting, in the drawer, and on the inscription (lens needed).')}</p>${REALMS.map(r => `<h2 class="sect" style="color:${r.c}">${rName(r)}</h2><div class="clues">${CLUES[r.id].map(([t, x], k) => cluesOf(r.id).includes(k) ? `<div class="clue on"><button class="say" data-cs="${r.id}:${k}" aria-label="${tt('朗读英文', 'Read aloud')}">🔊 EN</button><b>${pickL(t)}</b><p>${pickL(x)}</p></div>` : `<div class="clue"><b>${tt('？？？', '???')}</b><p>${[tt('画框背后', 'behind the painting'), tt('上锁的抽屉里（要铜钥匙）', 'in the locked drawer (brass key)'), tt('铭文上，用放大镜', 'on the inscription, with the lens')][k]}</p></div>`).join('')}</div>`).join('')}`;
  bindTabs();
- view.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { const [rid, k] = b.dataset.cs.split(':'), [t, x] = CLUES[rid][+k]; speak([[(pickL(t) + '。' + pickL(x)).replace(/<[^>]+>/g, ''), isEN() ? 'en-US' : 'zh-CN']]) });
+ view.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { const [rid, k] = b.dataset.cs.split(':'), [t, x] = CLUES[rid][+k]; speak([[(t[1] + '. ' + x[1]).replace(/<[^>]+>/g, ''), 'en-US']]) });
 }
 function achPage() {
  dock.classList.remove('on'); const got = SAVE.ach || {}; setTop('#home', tt('成就', 'Achievements'), `${Object.keys(got).length}/${ACH.length}`);
@@ -2036,7 +2090,11 @@ function bgmMood(mood) {
 function bgmStop() { BGM.tok++; if (BGM.drone) { BGM.drone.stop(); BGM.drone = null } const c = SND.ctx; if (c && BGM.gain) { BGM.gain.gain.cancelScheduledValues(c.currentTime); BGM.gain.gain.setTargetAtTime(.0001, c.currentTime, .3) } }
 function bgmToggle() { SAVE.bgm = !bgmOn(); persist(); if (bgmOn()) { BGM.started = true; const m = BGM.mood || 'map'; BGM.mood = null; bgmMood(m) } else bgmStop(); return bgmOn() }
 const bgmBtn = () => `<button class="btn" id="bgmb" aria-pressed="${bgmOn()}">${bgmOn() ? tt('🎵 音乐：开', '🎵 Music: on') : tt('🎵 音乐：关', '🎵 Music: off')}</button>`;
-const bindBgm = () => { const b = $('#bgmb'); if (b) b.onclick = () => { bgmToggle(); b.outerHTML = bgmBtn(); bindBgm() } };
+const bindBgm = () => { const b = $('#bgmb'); if (b) b.onclick = () => { bgmToggle(); b.outerHTML = bgmBtn(); bindBgm(); syncMute() } };
+/* a mute switch for the background music in the top bar of every screen */
+const muteBtn = () => `<button class="mute ${bgmOn() ? '' : 'off'}" id="mute" aria-pressed="${!bgmOn()}" aria-label="${bgmOn() ? tt('关掉背景音乐', 'Mute the music') : tt('打开背景音乐', 'Turn the music on')}">${bgmOn() ? '🎵' : '🔇'}</button>`;
+function syncMute() { const m = $('#mute'); if (m) { m.outerHTML = muteBtn(); bindMute() } const b = $('#bgmb'); if (b) { b.outerHTML = bgmBtn(); bindBgm() } }
+function bindMute() { const m = $('#mute'); if (m) m.onclick = e => { e.stopPropagation(); const on = bgmToggle(); toast(on ? tt('背景音乐：开', 'Music on') : tt('背景音乐：关（音效和朗读不受影响）', 'Music off (sound effects and reading aloud still work)'), 'feather'); syncMute() } }
 function bgmRoute(h) { bgmMood(h.startsWith('r-') ? h.slice(2) : h.startsWith('l-') && lvOf(h.slice(2)) ? lvOf(h.slice(2)).realm : 'map') }
 /* browsers only allow sound after a tap: start the music on the first one */
 ['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, function st() { if (!BGM.started && bgmOn()) { BGM.started = true; const m = BGM.mood || 'map'; BGM.mood = null; bgmMood(m) } }, { once: false, passive: true }));
@@ -2071,6 +2129,9 @@ const TERMS = [
  ['diffus', 'classic', '扩散', 'Diffusion', '让明文的一位影响到密文的很多位，靠置换、列混合等（Shannon 提出）。', 'Spread each plaintext bit over many ciphertext bits, using permutations, MixColumns and so on (Shannon).', null, ['diffusion']],
  ['kerck', 'classic', 'Kerckhoffs 原则', 'Kerckhoffs’s principle', '假设敌人知道算法的全部细节，安全只能靠密钥保密。', 'Assume the enemy knows the whole algorithm; security must rest on the key alone.', ['Kerckhoffs 原则', 'Kerckhoffs'], ['Kerckhoffs’s principle', 'Kerckhoffs\'s principle', 'Kerckhoffs'], { xe: 'Kerckhoffs’s principle', say: 'Kerckhoffs principle' }],
 
+ ['chacha', 'classic', 'ChaCha20', 'ChaCha20', '现代流密码（Bernstein 2008）：256 位密钥 + nonce + 计数器，经 20 轮“加–移–异或”（ARX）生成密钥流，再和明文 XOR。TLS 1.3 和 WireGuard 都在用。', 'A modern stream cipher (Bernstein 2008): a 256-bit key, a nonce and a counter go through 20 rounds of add–rotate–XOR to make keystream, which is XORed with the message. Used in TLS 1.3 and WireGuard.', ['ChaCha20'], ['ChaCha20'], { xe: '', xz: '流密码', say: 'Cha Cha twenty' }],
+ ['diffcrypt', 'des', '差分密码分析', 'Differential cryptanalysis', '挑很多对差值固定的明文，统计输出差值的分布，借此筛出轮密钥。密钥在差值里会被消掉。DES 的 S 盒专门设计来抵抗它。', 'Encrypt many plaintext pairs with a fixed difference and count the output differences to filter round-key bits. The key cancels in the difference. The DES S-boxes were designed to resist it.', ['差分密码分析', '差分攻击', '差分分析'], ['differential cryptanalysis', 'differential attack', 'differential attacks']],
+ ['expand', 'des', '扩展置换 E', 'Expansion permutation (E)', 'DES 的 f 里把 32 位扩成 48 位：每 4 位左右各借邻居一位，变成 6 位，正好喂进 S 盒。', 'Inside DES’s f it stretches 32 bits to 48: each 4-bit group borrows one neighbour bit on each side, making the 6 bits an S-box takes.', ['扩展置换', '扩展 E'], ['expansion permutation', 'expansion E'], { xe: 'expansion E', xz: '扩展置换' }],
  ['des_', 'des', '数据加密标准 DES', 'Data Encryption Standard (DES)', '1977 年的美国标准：64 位分组、56 位有效密钥、16 轮 Feistel。密钥太短，现在能被暴力破解。', 'The 1977 US standard: 64-bit blocks, 56-bit key, 16 Feistel rounds. The key is now short enough to brute-force.', ['DES'], ['DES'], { xe: 'Data Encryption Standard', xz: '数据加密标准' }],
  ['block', 'des', '分组密码', 'Block cipher', '每次加密固定长度的一组比特：DES 64 位，AES 128 位。', 'Encrypts a fixed-size block at a time: 64 bits for DES, 128 for AES.', null, ['block cipher', 'block ciphers']],
  ['feistel', 'des', 'Feistel 结构', 'Feistel network', '每轮 L′ = R，R′ = L ⊕ F(R, k)。解密用同一个结构，把轮密钥倒过来用，所以 F 不需要可逆。', 'Each round: L′ = R, R′ = L ⊕ F(R, k). Decryption runs the same structure with the round keys reversed, so F need not be invertible.', ['Feistel 结构', 'Feistel 网络', 'Feistel'], ['Feistel network', 'Feistel structure', 'Feistel'], { xe: 'Feistel network', xz: 'Feistel 结构' }],
@@ -2238,8 +2299,7 @@ function speak(parts) {
  } catch (e) { return false }
 }
 const sayEN = t => [t.say || t.en.replace(/\s*\([^)]*\)\s*$/, m => /\((?:r|c)\)/.test(m) ? '' : ', ' + m.replace(/[()\s]/g, '').split('').join(' ')), 'en-US'];
-const sayZH = t => [t.zh.replace(/\s+[A-Za-z]+$/, ''), 'zh-CN'];
-function speakTerm(t, only) { return speak(only === 'zh' ? [sayZH(t)] : only === 'en' ? [sayEN(t)] : [sayEN(t), sayZH(t)]) }
+function speakTerm(t) { return speak([sayEN(t)]) }
 
 /* tapping a glowing term: read it, collect it, show its card */
 function collectTerm(id) {
@@ -2257,7 +2317,7 @@ function termPop(id, el) {
  const p = document.createElement('div'); p.id = 'tpop'; p.className = 'tpop' + (fresh ? ' fresh' : ''); p.style.setProperty('--c', r.c);
  p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', t.zh + ' ' + t.en);
  p.innerHTML = `<button class="tx" aria-label="${tt('关闭', 'Close')}">✕</button><small>${rName(r)} · ${tt('术语', 'Term')} ${termsN()}/${TERMS.length}</small>
- <div class="tw"><b>${t.zh}</b><button class="say" data-say="zh" aria-label="${tt('朗读中文', 'Read the Chinese')}">🔊 中</button></div>
+ <div class="tw"><b>${t.zh}</b></div>
  <div class="tw en"><b>${t.en}</b><button class="say" data-say="en" aria-label="${tt('朗读英文', 'Read the English')}">🔊 EN</button></div>
  <p>${pickL(t.d)}</p><button class="btn tgo" data-go="#terms">${tt('打开术语簿', 'Open the term book')}</button>`;
  document.body.appendChild(p);
@@ -2266,7 +2326,7 @@ function termPop(id, el) {
  const h = p.offsetHeight, below = b.bottom + 10;
  p.style.top = (below + h < H - 8 ? below : Math.max(8, b.top - h - 10)) + 'px';
  p.querySelector('.tx').onclick = closeTermPop;
- p.querySelectorAll('[data-say]').forEach(x => x.onclick = () => speakTerm(t, x.dataset.say));
+ p.querySelectorAll('[data-say]').forEach(x => x.onclick = () => speakTerm(t));
  p.querySelector('[data-go]').onclick = () => { closeTermPop(); closeModal(); location.hash = '#terms' };
  if (sndOn()) speakTerm(t);
 }
@@ -2297,14 +2357,14 @@ function bindTabs() { view.querySelectorAll('.tabs [data-go]').forEach(b => b.on
 function termsPage() {
  dock.classList.remove('on'); setTop('#home', tt('线索簿 · 术语', 'Clue book · terms'), `${termsN()}/${TERMS.length}`);
  const g = termsGot(), cover = !!SAVE.tcover;
- view.innerHTML = `${bookTabs('terms')}<p class="cap">${tt('谜题和信里<span class="tdemo">发光的词</span>是专有名词。点一下：听读音、看解释，它就收进这里。', 'Words that <span class="tdemo">glow</span> in puzzles and letters are technical terms. Tap one to hear it, read it, and keep it here.')}</p>
- <div class="ctl gctl"><button class="btn" id="tcover" aria-pressed="${cover}">${cover ? tt('🙈 英文已遮住：点词条看答案', '🙈 Chinese hidden: tap an entry to check') : tt('🙈 遮住英文自测', '🙈 Hide the Chinese to self-test')}</button><button class="btn" id="tall">${tt('🔊 连读本页已收集的', '🔊 Read all collected')}</button></div>
+ view.innerHTML = `${bookTabs('terms')}<p class="cap">${tt('谜题和信里<span class="tdemo">发光的词</span>是专有名词。点一下：听英文读音、看解释，它就收进这里。', 'Words that <span class="tdemo">glow</span> in puzzles and letters are technical terms. Tap one to hear it, read it, and keep it here.')}</p>
+ <div class="ctl gctl"><button class="btn" id="tcover" aria-pressed="${cover}">${cover ? tt('🙈 英文已遮住：点词条看答案', '🙈 Chinese hidden: tap an entry to check') : tt('🙈 遮住英文自测', '🙈 Hide the Chinese to self-test')}</button><button class="btn" id="tall">${tt('🔊 连读已收集的英文', '🔊 Read all collected')}</button></div>
  <div class="gloss ${cover ? 'cover' : ''}" id="gloss">${REALMS.map(r => { const ts = termsIn(r.id), n = ts.filter(t => g[t.id]).length; return `<h2 class="sect" style="color:${r.c}">${rName(r)} <small>${n}/${ts.length}</small></h2><div class="gl">${ts.filter(t => g[t.id]).map(t => `<div class="ge on" data-ge="${t.id}" style="--c:${r.c}"><div class="gw"><b class="gz">${t.zh}</b><span class="gn">${t.en}</span></div><button class="say" data-say="${t.id}" aria-label="${tt('朗读', 'Read aloud')} ${t.en}">🔊</button><p>${pickL(t.d)}</p></div>`).join('')}${n < ts.length ? `<div class="ge miss"><p>${tt(`还有 ${ts.length - n} 个藏在${rName(r)}的谜题、信或线索里：`, `${ts.length - n} more hide in the puzzles, letters or clues of the ${rName(r)}:`)}</p><div class="gq">${ts.filter(t => !g[t.id]).map(t => `<span title="${tt('未收集', 'not yet found')}">${isEN() ? t.en[0] + '…' : '□'.repeat(Math.min(6, [...t.zh.replace(/\s+[A-Za-z]+$/, '')].length)) + ' · ' + t.en[0] + '…'}</span>`).join('')}</div></div>` : ''}</div>` }).join('')}</div>`;
  bindTabs();
  $('#tcover').onclick = () => { SAVE.tcover = !cover; persist(); termsPage() };
- $('#tall').onclick = () => { const ts = TERMS.filter(t => g[t.id]); if (!ts.length) { toast(tt('还没收集到术语。', 'No terms collected yet.'), 'feather'); return } speak(ts.slice(0, 40).flatMap(t => [sayEN(t), sayZH(t)])) };
+ $('#tall').onclick = () => { const ts = TERMS.filter(t => g[t.id]); if (!ts.length) { toast(tt('还没收集到术语。', 'No terms collected yet.'), 'feather'); return } speak(ts.slice(0, 60).map(sayEN)) };
  view.querySelectorAll('[data-say]').forEach(b => b.onclick = e => { e.stopPropagation(); speakTerm(TERM[b.dataset.say]) });
- view.querySelectorAll('[data-ge]').forEach(b => b.onclick = () => { if (!SAVE.tcover) return; b.classList.toggle('show'); if (b.classList.contains('show') && sndOn()) speakTerm(TERM[b.dataset.ge], isEN() ? 'zh' : 'en') });
+ view.querySelectorAll('[data-ge]').forEach(b => b.onclick = () => { if (!SAVE.tcover) return; b.classList.toggle('show'); if (b.classList.contains('show') && sndOn()) speakTerm(TERM[b.dataset.ge]) });
 }
 
 /* ===== Letters from the chamber keepers: why encryption and decryption are designed this way =====
@@ -2525,21 +2585,51 @@ lv({
   const ks = p.pt.split('').map((_, i) => p.key[i % p.key.length]).join(''), c = vig(p.pt, p.key);
   return [
    { k: 'abc', q: `明文 <b>${p.pt}</b>，关键词 <b>${p.key}</b>。先把关键词重复写到和明文一样长（${p.pt.length} 个字母）。`, a: ks, w: `密钥流：<b>${ks}</b>`, h: `${p.key}${p.key}${p.key}… 截到 ${p.pt.length} 个字母。` },
-   { k: 'abc', q: `第 2 个字母 ${p.pt[1]}（${L2N(p.pt[1])}）用密钥字母 ${ks[1]}（${L2N(ks[1])}）加密，得到哪个字母？`, a: c[1], w: `${L2N(p.pt[1])} + ${L2N(ks[1])} = ${L2N(p.pt[1]) + L2N(ks[1])} → mod 26 = ${md(L2N(p.pt[1]) + L2N(ks[1]), 26)} → <b>${c[1]}</b>`, h: `看下面的“滑尺”：上排是明文字母表，下排从 ${ks[1]} 开始。上排 ${p.pt[1]} 正下方就是密文。`, max: 1 },
-   { k: 'abc', q: '写出全部密文。', a: c, w: `${p.pt} + ${ks} → <b>${c}</b>`, h: `逐列相加：每一列“明文编号 + 密钥编号”再 mod 26。上面的表已经帮你对齐了。` },
-   { k: 'abc', tag: '解密', q: `收到密文 <b>${vig(p.dpt, p.dkey)}</b>，关键词 <b>${p.dkey}</b>。解出明文。`, a: p.dpt, w: `逐个减去密钥字母：<b>${p.dpt}</b>`, h: `把 ${p.dkey} 重复写在密文下面，每列做“密文编号 − 密钥编号”，负数加 26。`, bad: v => v === vig(vig(p.dpt, p.dkey), p.dkey) ? '你把密钥又加了一次，解密要<b>减</b>。' : '' },
+   { k: 'abc', q: `第 2 个字母 ${p.pt[1]}（${L2N(p.pt[1])}）用密钥字母 ${ks[1]}（${L2N(ks[1])}）加密，得到哪个字母？`, a: c[1], w: `${L2N(p.pt[1])} + ${L2N(ks[1])} = ${L2N(p.pt[1]) + L2N(ks[1])} → mod 26 = ${md(L2N(p.pt[1]) + L2N(ks[1]), 26)} → <b>${c[1]}</b>`, h: `看下面的“滑尺”：上排是明文字母表，下排从 ${ks[1]} 开始（A 对 ${ks[1]}）。上排 ${p.pt[1]} 正下方就是密文。`, max: 1 },
+   { k: 'abc', q: '写出全部密文。', a: c, w: `${p.pt} + ${ks} → <b>${c}</b>`, h: `点表格里的一列，下面的滑尺就自动对准那一列的密钥字母：上排明文字母正下方就是密文。一列一列点过去，就不用手算了。` },
+   { k: 'abc', tag: '解密', q: `收到密文 <b>${vig(p.dpt, p.dkey)}</b>，关键词 <b>${p.dkey}</b>。解出明文。`, a: p.dpt, w: `逐个减去密钥字母：<b>${p.dpt}</b>`, h: `点表格里的一列，滑尺对准那列的密钥字母；在<b>下排</b>找到密文字母，它正上方的上排字母就是明文。`, bad: v => v === vig(vig(p.dpt, p.dkey), p.dkey) ? '你把密钥又加了一次，解密要<b>减</b>。' : '' },
    { k: 'ch', tag: '攻击', q: '假如攻击者已经猜出关键词长度 m = ' + p.key.length + '，下一步怎么破？', o: [`每隔 ${p.key.length} 个字母取一组，每组都是一个凯撒密码，分别做频率分析`, '对整段密文做一次频率分析，最多的字母就是 E', '没办法，维吉尼亚是完美保密的'], a: 0, w: '关键词会重复，这是维吉尼亚的致命弱点。位置 i、i+m、i+2m… 用的是同一个移位。' }
   ]
  },
  vis(p, i) {
   const ks = p.pt.split('').map((_, j) => p.key[j % p.key.length]).join(''), c = vig(p.pt, p.key);
-  if (i >= 3) {
-   const cc = vig(p.dpt, p.dkey), dk = p.dpt.split('').map((_, j) => p.dkey[j % p.dkey.length]).join('');
-   return `<div class="scroll"><table class="tb"><tr><th>密文</th>${cc.split('').map(x => `<td>${x}</td>`).join('')}</tr><tr><th>密钥</th>${dk.split('').map(x => `<td class="h2">${x}</td>`).join('')}</tr><tr><th>明文</th>${p.dpt.split('').map(x => `<td>${i >= 4 ? x : '·'}</td>`).join('')}</tr></table></div><div class="cap">解密：每列 密文 − 密钥（mod 26）</div>`;
-  }
-  const kl = ks[Math.min(i, 1) ? 1 : 1];
-  const slide = `<div class="scroll" style="margin-top:10px"><table class="tb"><tr><th>明</th>${AZ.split('').map(x => `<td class="${x === p.pt[1] ? 'hl' : ''}">${x}</td>`).join('')}</tr><tr><th>${kl}</th>${AZ.split('').map((x, j) => `<td class="${x === p.pt[1] ? 'h2' : ''}">${N2L(j + L2N(kl))}</td>`).join('')}</tr></table></div><div class="cap">滑尺：密钥字母 ${kl} 那一行（tabula recta 的一行）</div>`;
-  return `<div class="scroll"><table class="tb"><tr><th>明文</th>${p.pt.split('').map((x, j) => `<td class="${j === 1 && i === 1 ? 'hl' : ''}">${x}</td>`).join('')}</tr><tr><th>密钥</th>${ks.split('').map((x, j) => `<td class="h2">${i >= 1 ? x : '·'}</td>`).join('')}</tr><tr><th>密文</th>${c.split('').map((x, j) => `<td>${i >= 3 || (i >= 2 && j === 1) ? x : '·'}</td>`).join('')}</tr></table></div>${i <= 1 ? slide : ''}`;
+  const dec = i >= 3, cc = vig(p.dpt, p.dkey), dk = p.dpt.split('').map((_, j) => p.dkey[j % p.dkey.length]).join('');
+  const live = i >= 1 && i <= 3, S = live ? this.vs(p, i) : { col: -1 }, col = S.col;
+  const td = (x, j, cls = '') => `<td class="${cls} ${live && j === col ? 'vsel' : ''}" ${live ? `data-act="vcol:${j}"` : ''}>${x}</td>`;
+  let tab;
+  if (dec) tab = `<div class="scroll"><table class="tb vtab"><tr><th>密文</th>${cc.split('').map((x, j) => td(x, j)).join('')}</tr><tr><th>密钥</th>${dk.split('').map((x, j) => td(x, j, 'h2')).join('')}</tr><tr><th>明文</th>${p.dpt.split('').map((x, j) => td(i >= 4 ? x : '·', j)).join('')}</tr></table></div><div class="cap">解密：每列 密文 − 密钥（mod 26）</div>`;
+  else tab = `<div class="scroll"><table class="tb vtab"><tr><th>明文</th>${p.pt.split('').map((x, j) => td(x, j, j === 1 && i === 1 ? 'hl' : '')).join('')}</tr><tr><th>密钥</th>${ks.split('').map((x, j) => td(i >= 1 ? x : '·', j, 'h2')).join('')}</tr><tr><th>密文</th>${c.split('').map((x, j) => td(i >= 3 || (i >= 2 && j === 1) ? x : '·', j)).join('')}</tr></table></div>`;
+  return live ? tab + this.slide(p, i, S) : tab;
+ },
+ /* the slide rule: tap a column above and the lower strip slides to that key letter, or drag the strip yourself */
+ vs(p, i) {
+  p.act = p.act || {};
+  const kw = i >= 3 ? p.dkey : p.key;
+  if (!p.vs || p.vs.i !== i) { const col = i === 1 ? 1 : 0; p.vs = { i, col, sk: L2N(kw[col % kw.length]) } }
+  p.act.vcol = j => { p.vs.col = +j; p.vs.sk = L2N(kw[(+j) % kw.length]); tick() };
+  p.act.vsk = d => { p.vs.sk = md(p.vs.sk + (+d), 26) };
+  return p.vs;
+ },
+ slide(p, i, S) {
+  const dec = i >= 3, kw = dec ? p.dkey : p.key, col = S.col, k = S.sk, kl = kw[col % kw.length];
+  const hj = dec ? md(L2N(vig(p.dpt, p.dkey)[col]) - k, 26) : L2N(p.pt[col]);
+  const row1 = AZ.split('').map((x, j) => `<span class="vc ${j === hj ? 'hl' : ''}">${x}</span>`).join('');
+  const row2 = AZ.split('').map((x, j) => `<span class="vc ${j === hj ? 'h2' : ''} ${j === 0 ? 'k0' : ''}">${N2L(j + k)}</span>`).join('');
+  const x = hj, y = md(hj + k, 26), ok = k === L2N(kl);
+  const eq = dec ? `${N2L(y)}(${y}) − ${N2L(k)}(${k}) = ${y - k}${y - k < 0 ? ' + 26 = ' + x : ''} → <b>${N2L(x)}</b>` : `${N2L(x)}(${x}) + ${N2L(k)}(${k}) = ${x + k}${x + k >= 26 ? ' − 26 = ' + y : ''} → <b>${N2L(y)}</b>`;
+  return `<div class="vslide"><div class="vrow vtop"><b class="vl">${tt('明', 'P')}</b><div class="vtrk">${row1}</div></div><div class="vrow"><b class="vl">${N2L(k)}</b><div class="vtrk vsb" aria-label="${tt('可左右拖动的密钥滑条', 'key strip, drag sideways')}">${row2}</div></div></div>
+  <div class="ctl"><button class="btn" data-act="vsk:-1" aria-label="${tt('密钥字母往前', 'previous key letter')}">◀</button><span class="pill">${tt(`滑条：A → ${N2L(k)}（k = ${k}）`, `strip: A → ${N2L(k)} (k = ${k})`)}</span><button class="btn" data-act="vsk:1" aria-label="${tt('密钥字母往后', 'next key letter')}">▶</button></div>
+  <div class="cap vcap">${tt(`第 ${col + 1} 列`, `Column ${col + 1}`)} · ${dec ? tt('在下排找密文，读正上方的明文', 'find the ciphertext letter below, read the plaintext above it') : tt('上排明文正下方就是密文', 'the ciphertext is right under the plaintext')}${tt('：', ': ')}${eq}${ok ? '' : `<br><span class="warn">${tt(`这一列的密钥字母是 ${kl}，把滑条拖到 A 对着 ${kl}`, `this column’s key letter is ${kl}: slide until A sits over ${kl}`)}</span>`}</div>
+  <div class="grab">${tt('点表格的任意一列，滑条自动对准；也可以按住下排左右拖', 'Tap any column in the table and the strip lines up; or drag the lower strip sideways')}</div>`;
+ },
+ wire(p, G, v) {
+  if (G.done) return;
+  const r = v.querySelector('.vsb'); if (!r) return;
+  slideRow(r, { unit: () => r.querySelector('.vc').offsetWidth, cells: '.vc', end: n => { p.vs.sk = md(p.vs.sk - n, 26); rerender() } });
+  const t = v.querySelector('.vtop .hl'), sc = v.querySelector('.vslide');
+  if (t && sc) sc.scrollLeft = Math.max(0, t.offsetLeft - sc.clientWidth / 2 + t.offsetWidth / 2);
+  const sel = v.querySelector('.vtab .vsel'), ts = v.querySelector('.vtab') && v.querySelector('.vtab').parentElement;
+  if (sel && ts) ts.scrollLeft = Math.max(0, sel.offsetLeft - ts.clientWidth / 2);
  },
  after: p => `<p>维吉尼亚是<b>多表替换</b>：同一个明文字母在不同位置变成不同密文字母，单纯的频率分析失效；但关键词周期重复，猜出长度后就拆成了 m 个凯撒。</p>`
 });
@@ -2714,22 +2804,47 @@ lv({
  },
  steps: p => {
   const C = xor(p.M, p.K), C2 = xor(p.M2, p.K), ch = b => String.fromCharCode(parseInt(b, 2));
+  p.act = p.act || {}; p.act.cx = () => { p.cx = !p.cx; if (p.cx) chime(true) };
   return [
    { k: 'bin', n: 8, q: `明文 M = <code>${p.M}</code>（字母 ${ch(p.M)}），密钥 K = <code>${p.K}</code>。算出 C = M ⊕ K（点下面的位来翻转）。`, a: C, w: `C = <b>${C}</b>`, h: '逐位比较：上下两位相同 → 0，不同 → 1。上面的表已经把两行对齐了。' },
    { k: 'bin', n: 8, tag: '解密', q: `接收方拿到 C = <code>${C}</code>，用同一个 K 解密：C ⊕ K = ？`, a: p.M, w: `得回 M = <b>${p.M}</b>。因为 (M ⊕ K) ⊕ K = M ⊕ (K ⊕ K) = M ⊕ 0 = M。`, h: '还是逐位 XOR。XOR 两次同一个 K 等于没做。' },
    { k: 'bin', n: 8, tag: '攻击', q: `偷懒的发送方用<b>同一个 K</b> 又加密了一条 M₂，得到 C₂ = <code>${C2}</code>。攻击者只看到 C 和 C₂，算 C ⊕ C₂ = ？`, a: xor(C, C2), w: `C ⊕ C₂ = <b>${xor(C, C2)}</b>`, h: `把 ${C} 和 ${C2} 逐位 XOR。` },
-   { k: 'ch', tag: '攻击', q: `对比一下 M ⊕ M₂ = <code>${xor(p.M, p.M2)}</code>。发现了什么？`, o: ['C ⊕ C₂ = M ⊕ M₂：密钥被消掉了，泄露了两段明文的关系', '两者不同，所以重用密钥没问题', 'C ⊕ C₂ 就是密钥 K'], a: 0, w: '(M₁ ⊕ K) ⊕ (M₂ ⊕ K) = M₁ ⊕ M₂。知道其中一段明文就能得到另一段。所以叫“一次”一密。' },
+   { k: 'ch', tag: '攻击', q: `对比一下 M ⊕ M₂ = <code>${xor(p.M, p.M2)}</code>。发现了什么？`, o: ['C ⊕ C₂ = M ⊕ M₂：密钥被消掉了，泄露了两段明文的关系', '两者不同，所以重用密钥没问题', 'C ⊕ C₂ 就是密钥 K'], a: 0, w: '(M₁ ⊕ K) ⊕ (M₂ ⊕ K) = M₁ ⊕ M₂ ⊕ (K ⊕ K) = M₁ ⊕ M₂ ⊕ 0。XOR 可以随便换顺序，两份 K 碰在一起就变成 0。知道其中一段明文就能得到另一段。所以叫“一次”一密。', h: '先按上面的按钮，把 C 和 C₂ 里的两份 K 叠在一起，看它们变成了什么。' },
    { k: 'bin', n: 8, tag: '完美保密', q: `回到 C = <code>${C}</code>。有人猜明文是 <code>${p.alt}</code>（${ch(p.alt)}）。哪把密钥 K′ 能把它加密成 C？`, a: xor(p.alt, C), w: `K′ = M′ ⊕ C = <b>${xor(p.alt, C)}</b>。任何一个候选明文都<b>恰好</b>对应一把密钥。`, h: 'M′ ⊕ K′ = C ⇒ K′ = M′ ⊕ C。' },
-   { k: 'ch', q: '所以为什么说一次一密是完美保密（perfect secrecy）？', o: ['看到密文后，每个明文都同样可能：每个都有恰好一把等概率的密钥与之对应', '因为 XOR 很难计算', '因为密钥比明文短'], a: 0, w: 'Shannon 1949：密钥数 ≥ 明文数且等概率、只用一次 ⇒ 密文不透露任何信息，和攻击者算力无关。代价：密钥和明文一样长；而且不保证完整性（可以翻转比特）。' }
+   { k: 'ch', q: '所以为什么说一次一密是完美保密（perfect secrecy）？', o: ['看到密文后，每个明文都同样可能：每个都有恰好一把等概率的密钥与之对应', '因为 XOR 很难计算', '因为密钥比明文短'], a: 0, w: 'Shannon 1949：密钥数 ≥ 明文数且等概率、只用一次 ⇒ 密文不透露任何信息，和攻击者算力无关。代价：密钥和明文一样长；而且不保证完整性（可以翻转比特）。' },
+   { k: 'ch', tag: tt('现代流密码', 'modern stream cipher'), q: tt('一次一密的密钥要和明文一样长，太不方便。现代流密码 ChaCha20 是怎么解决的？', 'A one-time pad key must be as long as the message, which is impractical. How does the modern stream cipher ChaCha20 get around this?'), o: [tt('用 256 位密钥 + 每条消息不同的 nonce + 计数器，算出任意长的伪随机密钥流，再和明文 XOR', 'From a 256-bit key, a per-message nonce and a counter it computes an arbitrarily long pseudo-random keystream, then XORs it with the message'), tt('把明文压缩到和 256 位密钥一样短再 XOR', 'It compresses the message down to 256 bits and XORs it with the key'), tt('同一段密钥流反复使用，只是每次换一个算法', 'It reuses one keystream but switches algorithm each time')], a: 0, w: tt('ChaCha20（Bernstein，2008）每块把 256 位密钥、96 位 nonce 和 32 位计数器放进一个 4×4 的 32 位字矩阵，做 20 轮“加法–循环移位–异或”（ARX），输出 64 字节密钥流，再和明文 XOR，跟本关一模一样。它只是把“真随机长密钥”换成了“短密钥伸展出来的伪随机密钥流”，所以不再是完美保密，而是计算安全。<b>同一把密钥下 nonce 绝不能重复</b>，否则密钥流相同，就回到第 4 步的 C ⊕ C₂ = M ⊕ M₂。TLS 1.3、WireGuard 和没有 AES 硬件加速的手机都在用它，通常和 Poly1305 组成 ChaCha20-Poly1305，顺便补上完整性。', 'ChaCha20 (Bernstein, 2008) puts the 256-bit key, a 96-bit nonce and a 32-bit counter into a 4×4 matrix of 32-bit words, runs 20 rounds of add–rotate–XOR (ARX), outputs 64 bytes of keystream and XORs it with the message, exactly as in this level. It swaps the truly random long key for a pseudo-random keystream stretched from a short key, so it is computationally secure rather than perfectly secret. <b>Never repeat a nonce under the same key</b>: the keystream would repeat and you are back at step 4, C ⊕ C₂ = M ⊕ M₂. TLS 1.3, WireGuard and phones without AES hardware use it, usually as ChaCha20-Poly1305, which also adds integrity.') }
   ]
  },
  vis(p, i) {
   const C = xor(p.M, p.K), C2 = xor(p.M2, p.K);
   const row = (lab, b, cls = '') => `<tr><th>${lab}</th>${b.split('').map(x => `<td class="${cls}">${x}</td>`).join('')}</tr>`;
+  if (i === 3) return this.cancel(p);
+  if (i === 6) return this.chacha(p);
   const rows = i <= 1 ? [row('M', p.M), row('K', p.K, 'h2'), i >= 1 ? row('C', C, 'hl') : ''] : i <= 3 ? [row('C', C, 'hl'), row('C₂', C2, 'hl'), i >= 3 ? row('C⊕C₂', xor(C, C2), 'h2') : '', i >= 3 ? row('M⊕M₂', xor(p.M, p.M2)) : ''] : [row('M′', p.alt), row('C', C, 'hl'), i >= 5 ? row('K′', xor(p.alt, C), 'h2') : ''];
   return `<div class="scroll"><table class="tb">${rows.join('')}</table></div><div class="cap">⊕：相同为 0，不同为 1</div>`;
  },
- after: p => `<p>OTP 的优点：理论上最安全、XOR 极便宜。缺点：密钥与明文一样长且要真随机、要安全地送到对方、不能重用、不提供完整性。它是<b>流密码</b>的原型。</p>`
+ /* C ⊕ C₂ written out: the two copies of K line up and cancel, column by column */
+ cancel(p) {
+  const C = xor(p.M, p.K), C2 = xor(p.M2, p.K), on = !!p.cx, D = xor(C, C2), MM = xor(p.M, p.M2);
+  const bits = (b, cls) => b.split('').map(x => `<span class="ob ${cls}">${x}</span>`).join('');
+  const zero = '00000000';
+  return `<div class="otpx ${on ? 'on' : ''}">
+  <div class="orow"><span class="olab">C</span><span class="oeq">=</span><span class="og">${bits(p.M, 'm1')}</span><span class="oop">⊕</span><span class="og ok1">${bits(p.K, 'kk')}</span></div>
+  <div class="orow"><span class="olab">C₂</span><span class="oeq">=</span><span class="og">${bits(p.M2, 'm2')}</span><span class="oop">⊕</span><span class="og ok2">${bits(p.K, 'kk')}</span></div>
+  <div class="oline"></div>
+  <div class="orow"><span class="olab">C⊕C₂</span><span class="oeq">=</span><span class="og">${bits(MM, 'mm')}</span><span class="oop">⊕</span><span class="og kz">${bits(on ? zero : xor(p.K, p.K), 'kz')}</span></div>
+  <div class="ores">${on ? tt(`K ⊕ K = 00000000，两份密钥互相抵消了！<br>C ⊕ C₂ = <b>${D}</b> = M ⊕ M₂ = <b>${MM}</b>`, `K ⊕ K = 00000000: the two keys cancel!<br>C ⊕ C₂ = <b>${D}</b> = M ⊕ M₂ = <b>${MM}</b>`) : tt('C 和 C₂ 里各藏着一份<b>同样的</b> K（青色）。按下面的按钮，把两份 K 叠在一起。', 'C and C₂ each hide the <b>same</b> K (teal). Press the button to stack the two copies of K.')}</div>
+  <div class="ctl"><button class="btn ${on ? '' : 'go'}" data-act="cx:1">${on ? tt('↺ 再看一次', '↺ Again') : tt('把两份 K 叠起来', 'Stack the two Ks')}</button></div>
+  ${on ? `<div class="cap">${tt(`攻击者如果知道 M 是 “${String.fromCharCode(parseInt(p.M, 2))}”，马上得到 M₂ = (C ⊕ C₂) ⊕ M = ${xor(D, p.M)}（“${String.fromCharCode(parseInt(xor(D, p.M), 2))}”）。密钥一个比特都不用猜。`, `If the attacker knows M is “${String.fromCharCode(parseInt(p.M, 2))}”, then M₂ = (C ⊕ C₂) ⊕ M = ${xor(D, p.M)} (“${String.fromCharCode(parseInt(xor(D, p.M), 2))}”) at once, without guessing a single key bit.`)}</div>` : ''}</div>`;
+ },
+ chacha(p) {
+  const w = ['"expa"', '"nd 3"', '"2-by"', '"te k"'];
+  const cell = (t, c) => `<div class="cc ${c}">${t}</div>`;
+  return `<div class="chacha"><div class="cgrid">${w.map(x => cell(x, 'cst')).join('')}${Array.from({ length: 8 }, (_, j) => cell('key' + j, 'ckey')).join('')}${cell(tt('计数', 'ctr'), 'cctr')}${cell('nonce0', 'cnon')}${cell('nonce1', 'cnon')}${cell('nonce2', 'cnon')}</div>
+  <div class="cflow">${tt('20 轮 ARX：a += b; d ^= a; d <<<= 16 …', '20 rounds of ARX: a += b; d ^= a; d <<<= 16 …')}<br>↓<br>${tt('64 字节密钥流', '64 bytes of keystream')} ⊕ ${tt('明文', 'plaintext')} = ${tt('密文', 'ciphertext')}<br><small>${tt('计数器 +1，再来一块……', 'counter + 1, next block…')}</small></div>
+  <div class="cap">${tt('ChaCha20 的初始状态：4×4 个 32 位字。金 = 常数，青 = 256 位密钥，红 = 计数器，紫 = 96 位 nonce', 'ChaCha20’s starting state: 4×4 words of 32 bits. Gold = constants, teal = 256-bit key, red = counter, purple = 96-bit nonce')}</div></div>`;
+ },
+ after: p => `<p>OTP 的优点：理论上最安全、XOR 极便宜。缺点：密钥与明文一样长且要真随机、要安全地送到对方、不能重用、不提供完整性。它是<b>流密码</b>的原型。现代流密码（如 <b>ChaCha20</b>）用短密钥 + nonce 伸展出长密钥流，再做同样的 XOR。</p>`
 });
 
 /* Affine (extension) */
@@ -2798,16 +2913,49 @@ lv({
    { k: 'bin', n: 4, q: '最后 R₁ = L₀ ⊕ f = ？', a: R1, w: `R₁ = ${p.L0} ⊕ ${f} = <b>${R1}</b>。一轮输出 (L₁, R₁) = (${p.R0}, ${R1})。`, h: `${p.L0} ⊕ ${f}，逐位比较。` },
    { k: 'bin', n: 4, tag: '解密', q: `现在倒回去：只知道 (L₁, R₁) = (${p.R0}, ${R1}) 和 k。R₀ = ？`, a: p.R0, w: `R₀ = L₁ = <b>${p.R0}</b>，直接拿回来。`, h: '加密时 L₁ 就是 R₀ 的复制品。' },
    { k: 'bin', n: 4, tag: '解密', q: '再求 L₀：用同一个 f 和同一个 k 算 f(R₀, k)，再与 R₁ 异或。L₀ = ？', a: p.L0, w: `L₀ = R₁ ⊕ f(R₀, k) = ${R1} ⊕ ${f} = <b>${p.L0}</b>。XOR 两次同一个值等于没做。`, h: `f(R₀, k) 刚才已经算过 = ${f}。R₁ ⊕ ${f} = ？` },
-   { k: 'ch', q: '玩具 S 表里 S(0000) = S(0100) = 0110，f 根本不可逆。为什么还能解密？', o: ['因为解密从不需要“反求” f，只要用同样的输入再算一次 f，再 XOR 一次就抵消了', '因为 S 表其实可逆', '因为解密时用另一张逆 S 表'], a: 0, w: 'Feistel 的妙处：f 的输出只拿来做 XOR。所以 DES 的 S 盒可以是 6→4 的压缩（本身不可逆），加密和解密还能用<b>同一套结构</b>，只是轮密钥倒序。' }
+   { k: 'ch', q: '玩具 S 表里 S(0000) = S(0100) = 0110，f 根本不可逆。为什么还能解密？', o: ['因为解密从不需要“反求” f，只要用同样的输入再算一次 f，再 XOR 一次就抵消了', '因为 S 表其实可逆', '因为解密时用另一张逆 S 表'], a: 0, h: '看上面加密和解密两行：两边的 f 输入一样吗？那输出呢？', w: 'Feistel 的妙处：f 的输出只拿来做 XOR。所以 DES 的 S 盒可以是 6→4 的压缩（本身不可逆），加密和解密还能用<b>同一套结构</b>，只是轮密钥倒序。' }
   ]
  },
  vis(p, i) {
+  if (i === 6) return this.why(p);
   if (i >= 4) return feistelSVG({ L0: i >= 6 ? p.L0 : '', R0: p.R0, k: p.k, f: i >= 5 ? p.f : '', L1: p.R0, R1: p.R1, top: ['L₀ = ?', 'R₀ = ?'] }) + toyTable(parseInt(p.x, 2)) + `<div class="cap">解密：已知下面一行，往上推</div>`;
   return feistelSVG({ L0: p.L0, R0: p.R0, k: p.k, f: i >= 3 ? p.f : '', L1: i >= 1 ? p.R0 : '', R1: i >= 4 ? p.R1 : '' }) + toyTable(i >= 2 ? parseInt(p.x, 2) : -1) + `<div class="cap">玩具 S 表（4 位 → 4 位）${i >= 2 ? ` · R₀ ⊕ k = ${p.x}` : ''}</div>`;
+ },
+ /* why f never has to run backwards: both directions feed f the very same input */
+ why(p) {
+  const c = (t, cls) => `<span class="fz ${cls}">${t}</span>`, F = c(`f(R₀, k) = ${p.f}`, 'ff');
+  const pair = [[0, 6], [4, 6]];
+  return `<div class="fwhy">
+  <div class="fcol"><h4>${tt('加密', 'Encrypt')}</h4><div class="fl1">R₁ = ${c('L₀ = ' + p.L0, 'fl')} ⊕ ${F}</div><div class="fl2">= <b>${p.R1}</b></div></div>
+  <div class="fcol"><h4>${tt('解密', 'Decrypt')}</h4><div class="fl1">L₀ = ${c('R₁ = ' + p.R1, 'fr')} ⊕ ${F}</div><div class="fl2">= <b>${p.L0}</b></div></div>
+  <div class="fnote">${tt(`两边的 f 拿到的是<b>同一个输入</b>：R₀ = ${p.R0}（解密时它就躺在 L₁ 里）和同一个 k = ${p.k}，所以算出<b>同一个</b> ${p.f}。<br>解密时只要把 f <b>往前再算一遍</b>，再 XOR 一次：${p.f} ⊕ ${p.f} = 0000，L₀ 就露出来了。`, `Both f boxes get <b>the same input</b>: R₀ = ${p.R0} (on decryption it sits right there in L₁) and the same k = ${p.k}, so they output <b>the same</b> ${p.f}.<br>Decryption just runs f <b>forwards again</b> and XORs once more: ${p.f} ⊕ ${p.f} = 0000, and L₀ appears.`)}</div>
+  <div class="fbad"><b>${tt('如果要“倒推” f 呢？', 'What if we had to run f backwards?')}</b><br>${tt(`玩具表里 S(${bin(pair[0][0], 4)}) = S(${bin(pair[1][0], 4)}) = ${bin(pair[0][1], 4)}。只看输出 ${bin(pair[0][1], 4)}，你根本分不清输入是 ${bin(pair[0][0], 4)} 还是 ${bin(pair[1][0], 4)}，所以 f 没法倒推。可是 Feistel 解密从来不问这个问题。`, `In the toy table S(${bin(pair[0][0], 4)}) = S(${bin(pair[1][0], 4)}) = ${bin(pair[0][1], 4)}. From the output ${bin(pair[0][1], 4)} alone you cannot tell which input it was, so f cannot be inverted. But Feistel decryption never asks that question.`)}</div>
+  ${mapGrid(TOYS, -1).replace(/(<div class="cell )(" style[^>]*><span[^>]*>0[01]00<\/span>)/g, '$1hl$2')}
+  <div class="fnote">${tt('打个比方：f 是一台“噪声机”。加密时往左半边撒一把噪声（XOR）；解密时用同样的原料（R₀ 和 k）再造一把一模一样的噪声，再撒一次，噪声就抵消了。噪声机内部有多乱、能不能倒着运行，都无所谓。<br>对比 AES（代换–置换网络）：解密要用 InvSubBytes 把每个字节<b>倒查</b>回去，所以 AES 的 S 盒必须可逆；DES 的 S 盒是 6 进 4 出，本来就不可逆，靠 Feistel 结构才能解密。', 'Think of f as a noise machine. Encryption sprinkles noise onto the left half (XOR); decryption rebuilds the identical noise from the same ingredients (R₀ and k) and sprinkles it again, so the noise cancels. How messy the machine is inside, or whether it can run backwards, does not matter.<br>Compare AES (a substitution–permutation network): decryption must look every byte <b>back up</b> with InvSubBytes, so the AES S-box has to be invertible. DES S-boxes take 6 bits to 4, which can never be inverted; the Feistel structure is what makes decryption possible.')}</div></div>`;
  },
  after: p => `<p>每轮只加密<b>一半</b>，下一轮再加密另一半，所以轮数取偶数（DES 16 轮）。所有“智能”都在 f 里，其余只是 XOR 和交换。</p>`
 });
 
+const sbx = (p, x) => { const S = p.box === 1 ? S1 : S2; return S[((x >> 5) << 1) | (x & 1)][(x >> 1) & 15] };
+const flipX = p => parseInt(p.x, 2) ^ (1 << (5 - (p.fb || 0)));
+const popc = v => v.toString(2).split('1').length - 1;
+/* the whole f function, top to bottom, with bit counts */
+function fflow() {
+ const b = (y, h, t, sub, c) => `<rect x="40" y="${y}" width="260" height="${h}" rx="8" fill="#2a1e18" stroke="${c}" stroke-width="1.8"/><text x="170" y="${y + 17}" text-anchor="middle" font-size="13" fill="#f2e6cc">${t}</text>${sub ? `<text x="170" y="${y + 32}" text-anchor="middle" font-size="10.5" fill="#b9a585">${sub}</text>` : ''}`;
+ const ar = (y, lab) => `<path d="M170 ${y} v14" stroke="#b9a585" stroke-width="2" marker-end="url(#far)"/><text x="182" y="${y + 11}" font-size="11" fill="#e8b452">${lab}</text>`;
+ const sb = Array.from({ length: 8 }, (_, j) => `<rect x="${42 + j * 32.5}" y="226" width="28" height="30" rx="5" fill="#173a33" stroke="#5fdcc2"/><text x="${56 + j * 32.5}" y="245" text-anchor="middle" font-size="10" fill="#9fe8d8">S${j + 1}</text>`).join('');
+ const six = Array.from({ length: 8 }, (_, j) => `<text x="${56 + j * 32.5}" y="220" text-anchor="middle" font-size="9" fill="#b9a585">6</text><text x="${56 + j * 32.5}" y="268" text-anchor="middle" font-size="9" fill="#b9a585">4</text>`).join('');
+ return `<svg viewBox="0 0 340 330" width="340" role="img" aria-label="${tt('DES f 函数流程图', 'DES f function flow chart')}"><defs><marker id="far" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9a585"/></marker></defs>
+ ${b(4, 26, tt('右半 R（32 位）', 'right half R (32 bits)'), '', '#e8b452')}${ar(30, '32')}
+ ${b(46, 40, tt('扩展 E：32 → 48', 'expansion E: 32 → 48'), tt('每 4 位左右各借邻居 1 位 → 6 位', 'each 4 bits borrow a neighbour bit on each side → 6'), '#e8b452')}${ar(86, '48')}
+ ${b(102, 40, tt('⊕ 轮密钥 kᵢ（48 位）', '⊕ round key kᵢ (48 bits)'), tt('来自密钥编排', 'from the key schedule'), '#cf3d4a')}${ar(142, '48')}
+ ${b(158, 40, tt('切成 8 段 × 6 位', 'cut into 8 pieces × 6 bits'), '8 × 6 = 48', '#e8b452')}
+ <path d="M170 198 v12" stroke="#b9a585" stroke-width="2"/>${six}${sb}
+ <text x="320" y="246" text-anchor="end" font-size="0"></text>
+ <path d="M170 272 v12" stroke="#b9a585" stroke-width="2" marker-end="url(#far)"/><text x="182" y="282" font-size="11" fill="#e8b452">8 × 4 = 32</text>
+ ${b(288, 36, tt('置换 P：32 位重新排位置 → f 的输出', 'permutation P: shuffle 32 bits → output of f'), '', '#e8b452')}
+ </svg><div class="cap">${tt('f(R, kᵢ) 全流程：S 盒（青色）负责混淆，E 和 P 负责扩散', 'The whole of f(R, kᵢ): the S-boxes (teal) give confusion, E and P give diffusion')}</div>`;
+}
 const sboxTab = (S, name, hr = -1, hc = -1, tap = false, hit = null) => `<div class="scroll"><table class="tb wide"><tr><th>${name}</th>${S[0].map((_, c) => `<th class="${c === hc ? '' : ''}" style="${c === hc ? 'color:#5fdcc2' : ''}">${c}</th>`).join('')}</tr>${S.map((row, r) => `<tr><th style="${r === hr ? 'color:#5fdcc2' : ''}">${r}</th>${row.map((v, c) => `<td class="${hit && hit[0] === r && hit[1] === c ? 'hl' : (r === hr || c === hc) ? 'rw' : ''}">${tap ? `<button data-v="${r}-${c}" aria-label="第 ${r} 行第 ${c} 列">${v}</button>` : `<div style="padding:5px 2px">${v}</div>`}</td>`).join('')}</tr>`).join('')}</table></div>`;
 lv({
  id: 'sbox', realm: 'des', name: 'S 盒查表', tags: ['加密'], blurb: '6 位进、4 位出：首尾定行，中间定列',
@@ -2822,13 +2970,30 @@ lv({
    { k: 'num', q: '列号是多少？', a: c, w: `中间四位 ${p.x.slice(1, 5)}₂ = <b>${c}</b>`, h: `取第 2 到第 5 位：${p.x.slice(1, 5)}，换成十进制（8·b₂ + 4·b₃ + 2·b₄ + b₅）。` },
    { k: 'tap', q: `在 S${p.box} 表里点第 ${r} 行、第 ${c} 列那一格。`, a: `${r}-${c}`, tapShow: () => `S${p.box}[${r}][${c}] = ${o}`, w: `查到 <b>${o}</b>。`, h: '行号在左边，列号在顶上，两条高亮线的交点就是。' },
    { k: 'bin', n: 4, q: `把 ${o} 写成 4 位二进制，就是 S 盒输出。`, a: bin(o, 4), w: `S${p.box}(${p.x}) = <b>${bin(o, 4)}</b>`, h: '8 = 1000，4 = 0100，2 = 0010，1 = 0001，加起来。' },
-   { k: 'ch', q: 'DES 一共 8 个 S 盒。f 函数里 48 位怎样变回 32 位？', o: ['48 位分成 8 组 × 6 位，每组进一个 S 盒出 4 位，共 8 × 4 = 32 位', '直接丢掉最后 16 位', '两两 XOR 压缩'], a: 0, w: 'S 盒是 f 里唯一的非线性部件，主要作用是<b>混淆</b>。翻转 1 个输入位，输出至少改变 2 位。' }
+   { k: 'ch', q: 'DES 一共 8 个 S 盒。f 函数里 48 位怎样变回 32 位？（上面是 f 函数的全流程图）', o: ['48 位分成 8 组 × 6 位，每组进一个 S 盒出 4 位，共 8 × 4 = 32 位', '直接丢掉最后 16 位', '两两 XOR 压缩'], a: 0, h: '顺着图从上往下走：32 位的 R 先被扩展 E 撑到 48 位（每组 4 位左右各借一位邻居，变成 6 位），和 48 位轮密钥 XOR 后，切成 8 段，每段 6 位正好喂一个 S 盒。', w: '一步步数位数：R 32 位 →（扩展 E，每 4 位借左右邻居各 1 位）→ 48 位 → ⊕ 48 位轮密钥 → 切成 8 × 6 位 → S1…S8 各吐出 4 位 → 8 × 4 = <b>32 位</b> → 置换 P 打乱位置 → f 的输出 32 位，正好和 L 一样长，可以 XOR。S 盒是 f 里唯一的非线性部件，主要作用是<b>混淆</b>；E 和 P 负责<b>扩散</b>。' },
+   { k: 'num', tag: tt('差分', 'differential'), q: tt('什么是“差分”？点上面输入的任意一位把它翻转（只差这一位，就叫输入差分 ΔX）。你翻转的这一位，让 S 盒输出变了几位（ΔY 里有几个 1）？', 'What is a “difference”? Tap any input bit above to flip it (the inputs then differ in just that bit: the input difference ΔX). How many output bits changed (how many 1s in ΔY)?'), a: p => popc(sbx(p, parseInt(p.x, 2)) ^ sbx(p, flipX(p))), chk: (v, p) => v === popc(sbx(p, parseInt(p.x, 2)) ^ sbx(p, flipX(p))), show: p => String(popc(sbx(p, parseInt(p.x, 2)) ^ sbx(p, flipX(p)))), h: tt('看 ΔY 那一行，数里面有几个 1。', 'Look at the ΔY row and count its 1s.'), w: p => tt(`ΔY = ${bin(sbx(p, parseInt(p.x, 2)) ^ sbx(p, flipX(p)), 4)}，变了 <b>${popc(sbx(p, parseInt(p.x, 2)) ^ sbx(p, flipX(p)))}</b> 位。DES 设计时定下一条规矩：<b>输入只翻 1 位，输出至少变 2 位</b>。你可以把每一位都翻一遍试试，永远不会只变 1 位。`, `ΔY = ${bin(sbx(p, parseInt(p.x, 2)) ^ sbx(p, flipX(p)), 4)}: <b>${popc(sbx(p, parseInt(p.x, 2)) ^ sbx(p, flipX(p)))}</b> bits changed. A DES design rule: <b>flip one input bit and at least two output bits change</b>. Try every bit; it never changes just one.`) },
+   { k: 'ch', tag: tt('差分密码分析', 'differential cryptanalysis'), q: tt('那“差分密码分析”在做什么？', 'So what does differential cryptanalysis do?'), o: [tt('挑很多对“差值 ΔX 固定”的明文去加密，统计输出差值 ΔY 的分布；某个 ΔY 出现得特别多，就能借此反推轮密钥的一部分', 'Encrypt many pairs of plaintexts with a fixed difference ΔX and count the output differences ΔY; if some ΔY turns up far too often, it reveals part of the round key'), tt('比较同一明文用两把不同密钥加密的结果', 'Compare one plaintext encrypted under two different keys'), tt('把密文减去明文，直接得到密钥', 'Subtract the plaintext from the ciphertext to get the key')], a: 0, h: tt('看下面的柱状图：对固定的 ΔX，把 64 种输入全试一遍，统计每种 ΔY 出现了几次。', 'Look at the bar chart: for a fixed ΔX, all 64 inputs are tried and each ΔY is counted.'), w: tt('关键一步：S 盒前面要先 ⊕ 轮密钥 k，可是 (x ⊕ k) ⊕ (x′ ⊕ k) = x ⊕ x′，<b>密钥在差值里被消掉了</b>（和一次一密重用密钥是同一个道理）。所以攻击者不知道 k 也能控制 S 盒的输入差分。如果某个 ΔX → ΔY 出现的次数特别多（柱子特别高），就能用大量明文对筛出 k 的候选位。Biham 和 Shamir 1990 年公开了这种攻击；IBM 后来承认 1974 年设计 DES 时就已经知道它，所以特意挑选 S 盒，让每根柱子都不太高（最高 16/64），破完整 16 轮 DES 要约 2⁴⁷ 对选择明文，比暴力还不划算。随机挑的 S 盒往往有很高的柱子，就不安全。', 'The key step: the round key k is XORed in before the S-box, yet (x ⊕ k) ⊕ (x′ ⊕ k) = x ⊕ x′: <b>the key cancels in the difference</b> (the same trick as a reused one-time pad). So an attacker controls the S-box input difference without knowing k. If some ΔX → ΔY happens far more often than others (a tall bar), many plaintext pairs can filter out candidate key bits. Biham and Shamir published the attack in 1990; IBM later said it knew it in 1974 when designing DES, and chose the S-boxes so that no bar is very tall (at most 16/64). Breaking full 16-round DES this way needs about 2⁴⁷ chosen plaintext pairs, worse than brute force in practice. Randomly chosen S-boxes often have tall bars and are insecure.') }
   ]
  },
  vis(p, i) {
   const S = p.box === 1 ? S1 : S2;
+  if (i === 4) return fflow();
+  if (i === 5 || i === 6) return this.diff(p, i);
   const bits = p.x.split('').map((b, j) => `<span class="cell ${j === 0 || j === 5 ? (i >= 0 ? 'hl' : '') : (i >= 1 ? 'h2' : '')}" style="display:inline-grid;width:34px;margin:2px">${b}</span>`).join('');
   return `<div style="text-align:center">${bits}</div><div class="cap">金色 = 行（首尾）· 青色 = 列（中间四位）</div>` + sboxTab(S, 'S' + p.box, i >= 1 ? p.r : -1, i >= 2 ? p.c : -1, i === 2, i >= 3 ? [p.r, p.c] : null);
+ },
+ /* flip one input bit, compare the two outputs, and see the ΔY spread over all 64 inputs */
+ diff(p, i) {
+  p.act = p.act || {}; p.act.fb = j => { p.fb = +j; tick() };
+  if (p.fb == null) p.fb = 0;
+  const x = parseInt(p.x, 2), x2 = flipX(p), y = sbx(p, x), y2 = sbx(p, x2), dy = y ^ y2, dx = x ^ x2;
+  const row = (lab, v, n, cls = '', act = false) => `<div class="drow"><span class="dlab">${lab}</span>${bin(v, n).split('').map((b, j) => act ? `<button class="db ${j === p.fb ? 'flip' : ''}" data-act="fb:${j}" aria-label="${tt('翻转第 ' + (j + 1) + ' 位', 'flip bit ' + (j + 1))}">${b}</button>` : `<span class="db ${cls} ${cls === 'dd' && b === '1' ? 'one' : ''}">${b}</span>`).join('')}</div>`;
+  const cnt = new Array(16).fill(0); for (let a = 0; a < 64; a++) cnt[sbx(p, a) ^ sbx(p, a ^ dx)]++;
+  const mx = Math.max(...cnt);
+  const bars = cnt.map((c, j) => `<g><rect x="${8 + j * 20}" y="${86 - c * 4.5}" width="16" height="${c * 4.5}" rx="2" fill="${j === dy ? '#5fdcc2' : c === mx ? '#cf3d4a' : '#e8b452'}" opacity="${c ? 1 : .2}"/><text x="${16 + j * 20}" y="${82 - c * 4.5}" font-size="9" text-anchor="middle" fill="#f2e6cc">${c || ''}</text><text x="${16 + j * 20}" y="98" font-size="8" text-anchor="middle" fill="#b9a585">${j.toString(16).toUpperCase()}</text></g>`).join('');
+  return `<div class="dpan">${row('x', x, 6, '', true)}${row('x′', x2, 6, 'd2')}${row('ΔX', dx, 6, 'dd')}<div class="dsep"></div>${row('S(x)', y, 4)}${row('S(x′)', y2, 4, 'd2')}${row('ΔY', dy, 4, 'dd')}</div>
+  <div class="cap">${tt('点第一行任意一位翻转它。ΔX = x ⊕ x′，ΔY = S(x) ⊕ S(x′)', 'Tap any bit of the first row to flip it. ΔX = x ⊕ x′, ΔY = S(x) ⊕ S(x′)')}</div>
+  ${i === 6 ? `<svg viewBox="0 0 336 104" width="336" role="img" aria-label="${tt('ΔY 分布', 'ΔY distribution')}">${bars}</svg><div class="cap">${tt(`ΔX = ${bin(dx, 6)} 固定，把 64 种输入 x 全试一遍：每种 ΔY（0–F）出现几次。青 = 你刚才那一对，红 = 最高的柱子（${mx}/64）。均匀的话每根约 4。`, `With ΔX = ${bin(dx, 6)} fixed, all 64 inputs x are tried: how often each ΔY (0–F) appears. Teal = your pair, red = the tallest bar (${mx}/64). Uniform would be about 4 each.`)}</div>` : ''}`;
  },
  after: p => `<p>考试常考：给 6 位输入，写出行、列、输出。差分密码分析公开以后人们才发现，DES 的 S 盒正好让这种攻击很难，随机 S 盒则不安全。</p>`
 });
@@ -2846,11 +3011,12 @@ lv({
    { k: 'ch', q: '哪几轮只左移 1 位？', o: ['第 1、2、9、16 轮', '第 1、8、9、16 轮', '奇数轮', '第 1–4 轮'], a: 0, w: '第 1、2、9、16 轮移 1 位，其余 12 轮移 2 位。为什么是这几轮？官方从未解释，老师说别自己改。', h: '记一个口诀：“1、2、9、16 走一步”。' },
    { k: 'num', q: '16 轮下来，C 一共循环左移了几位？拖动下面的齿轮，看条形图一轮轮亮起来，走完 16 轮就确认。', a: 28, w: '4 × 1 + 12 × 2 = <b>28</b>，正好是 C 的长度，转了一整圈：<b>C₁₆ = C₀，D₁₆ = D₀</b>。', h: '4 轮移 1 位，12 轮移 2 位，加起来。' },
    { k: 'num', q: `第 ${p.r} 轮的轮密钥生成时，C 相对 C₀ 一共左移了几位？把齿轮从 0 开始转，转到第 ${p.r} 轮那根柱子刚好亮起。`, a: cum, w: `前 ${p.r} 轮：${SH.slice(0, p.r).join(' + ')} = <b>${cum}</b>`, h: '把下面条形图前几根的数字加起来。' },
-   { k: 'ch', tag: '解密', q: '解密第 1 轮要用 k₁₆。怎样最快拿到它？', o: ['C₁₆ = C₀，所以直接对初始的 C₀、D₀ 做 PC-2 就得到 k₁₆，不用先算 16 轮', '必须先把 16 轮全部左移一遍', '解密用另一个密钥'], a: 0, w: '这就是“总共移 28 位”的设计目的。之后每轮改为<b>循环右移</b>，依次得到 k₁₅、k₁₄……', h: '想想上一题：转满 28 位之后 C₁₆ 等于什么？' },
-   { k: 'num', tag: '解密', q: '解密时第 1 轮不移位。那么解密第 2 轮要右移几位？', a: 1, w: '解密的右移量：第 1 轮 0，第 2、9、16 轮 1，其余 2。第 2 轮右移 1 位，正好撤销加密第 16 轮的左移 1 位，得到 k₁₅。', h: '解密第 2 轮要从 k₁₆ 走到 k₁₅，也就是撤销加密第 16 轮的那次左移。加密第 16 轮移了几位？' }
+   { k: 'ch', tag: '解密', q: '解密第 1 轮要用 k₁₆。怎样最快拿到它？（看上面的圆：k16 落在哪？）', o: ['C₁₆ = C₀，所以直接对初始的 C₀、D₀ 做 PC-2 就得到 k₁₆，不用先算 16 轮', '必须先把 16 轮全部左移一遍', '解密用另一个密钥'], a: 0, w: '这就是“总共移 28 位”的设计目的。之后每轮改为<b>循环右移</b>，依次得到 k₁₅、k₁₄……', h: '想想上一题：转满 28 位之后 C₁₆ 等于什么？上面圆上的 k16 和 C₀ 是不是同一个位置？' },
+   { k: 'num', tag: '解密', q: '解密时第 1 轮不移位。那么解密第 2 轮要右移几位？（按 ▶ 走到解密第 2 轮看看）', a: 1, w: '解密的右移量：第 1 轮 0，第 2、9、16 轮 1，其余 2。第 2 轮右移 1 位，正好撤销加密第 16 轮的左移 1 位，得到 k₁₅。', h: '解密第 2 轮要从 k₁₆ 走到 k₁₅，也就是撤销加密第 16 轮的那次左移。加密第 16 轮移了几位？' }
   ]
  },
  vis(p, i) {
+  if (i === 4 || i === 5) return this.ring(p, i);
   const showS = i >= 2, cum = SH.slice(0, p.r).reduce((a, b) => a + b, 0);
   p.gv = p.gv || {}; const live = i === 2 || i === 3, v = live ? (p.gv[i] || 0) : i >= 4 ? 28 : 0;
   const top = `<svg viewBox="0 0 340 84" width="340" role="img" aria-label="每轮左移位数条形图"><text x="10" y="12" font-size="12" fill="#b9a585">每轮左移位数（轮 1–16）</text><g class="bars">${this.bars(p, i, v)}</g></svg>`;
@@ -2864,6 +3030,30 @@ lv({
   const C = 150, th = 360 / 28;
   const teeth = Array.from({ length: 28 }, (_, j) => { const a = (j * th - 90) * Math.PI / 180, x = C + 104 * Math.cos(a), y = C + 104 * Math.sin(a); return `<path d="M${C + 96 * Math.cos(a - .07)} ${C + 96 * Math.sin(a - .07)}L${C + 122 * Math.cos(a - .05)} ${C + 122 * Math.sin(a - .05)}L${C + 122 * Math.cos(a + .05)} ${C + 122 * Math.sin(a + .05)}L${C + 96 * Math.cos(a + .07)} ${C + 96 * Math.sin(a + .07)}z" fill="${j === 0 ? '#e8b452' : '#4a3426'}" stroke="#000" stroke-width="1.5"/><text x="${x}" y="${y + 4}" font-size="9" text-anchor="middle" fill="${j === 0 ? '#1a0f08' : '#b9a585'}" transform="rotate(${j * th} ${x} ${y})" pointer-events="none">${j}</text>` }).join('');
   return `<div class="dialw" style="max-width:250px;margin-top:4px" role="slider" aria-label="28 齿转轮 C" aria-valuenow="${v}"><svg viewBox="0 0 300 300" role="img" aria-label="28 齿转轮 C"><circle cx="${C}" cy="${C}" r="100" fill="#2a1d16" stroke="#000" stroke-width="3"/><g class="rot" transform="rotate(${-v * th} ${C} ${C})">${teeth}<circle cx="${C}" cy="${C}" r="84" fill="#1c130f" stroke="#7a5d45" stroke-width="2"/>${[0, 60, 120, 180, 240, 300].map(a => `<circle cx="${C + 60 * Math.cos(a * Math.PI / 180)}" cy="${C + 60 * Math.sin(a * Math.PI / 180)}" r="9" fill="#0b0706" stroke="#5c4636"/>`).join('')}</g><circle cx="${C}" cy="${C}" r="38" fill="#120b0a" stroke="#e8b452" stroke-width="2"/><text x="${C}" y="${C - 6}" text-anchor="middle" font-size="11" fill="#b9a585">C 已左移</text><text class="kv" x="${C}" y="${C + 16}" text-anchor="middle" font-size="22" fill="#ffd98a" font-family="Menlo,monospace">${v}</text><path d="M${C} 22 l-9 -16 h18z" fill="#e8b452" stroke="#000" stroke-width="1.5"/></svg></div>${live ? '<div class="grab">拖着齿轮逆时针转，一齿 = 左移 1 位</div>' : ''}`;
+ },
+ /* where C sits after each round: 28 positions round a ring, k₁…k₁₆ marked; decryption walks it backwards */
+ ring(p, i) {
+  p.act = p.act || {}; if (!p.dj) p.dj = 1;
+  p.act.dj = d => { p.dj = Math.max(1, Math.min(16, p.dj + (+d))); tick() };
+  const cum = []; SH.reduce((a, s, j) => (cum[j] = a + s, a + s), 0);
+  const pos = r => r === 0 ? 0 : cum[r - 1] % 28;           // C_r position
+  const C = 150, R = 112, at = (q, r = R) => { const a = (q * 360 / 28 - 90) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)] };
+  const dec = i === 5, j = p.dj, ur = 17 - j, cur = pos(ur), prev = j > 1 ? pos(18 - j) : null, rs = j === 1 ? 0 : SH[17 - j];
+  const ticks = Array.from({ length: 28 }, (_, q) => { const [x1, y1] = at(q, R - 6), [x2, y2] = at(q, R + 6); return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#5c4636" stroke-width="2"/>` }).join('');
+  const marks = Array.from({ length: 16 }, (_, r) => { const q = pos(r + 1), [x, y] = at(q, R), [lx, ly] = at(q, R - 26), on = dec ? r + 1 === ur : r === 15; return `<circle cx="${x}" cy="${y}" r="${on ? 9 : 6}" fill="${on ? (dec ? '#5fdcc2' : '#ffd98a') : SH[r] === 1 ? '#5fdcc2' : '#e8b452'}" stroke="#000" stroke-width="1.5" opacity="${dec && r + 1 > ur ? .35 : 1}"/><text x="${lx}" y="${ly + 4}" font-size="${r === 15 ? 11 : 9.5}" text-anchor="middle" fill="${on ? '#fff' : '#b9a585'}">k${r + 1}</text>` }).join('');
+  const [zx, zy] = at(0, R + 22);
+  let arc = '';
+  if (dec && prev != null) { const [ax, ay] = at(prev, R + 16), [bx, by] = at(cur, R + 16); arc = `<path d="M${ax} ${ay} A ${R + 16} ${R + 16} 0 0 0 ${bx} ${by}" stroke="#5fdcc2" stroke-width="3" fill="none" marker-end="url(#kar)"/>` }
+  const center = dec ? tt(`解密第 ${j} 轮<br>用 k${ur}<br>${j === 1 ? '不移位' : '右移 ' + rs + ' 位'}`, `decrypt round ${j}<br>uses k${ur}<br>${j === 1 ? 'no shift' : 'right ' + rs}`) : tt('16 轮共左移 28 位<br>k16 回到起点<br>C₁₆ = C₀', '16 rounds, 28 left shifts<br>k16 is back at the start<br>C₁₆ = C₀');
+  const svg = `<svg viewBox="0 0 300 300" width="300" role="img" aria-label="${tt('C 的 28 个位置和每轮轮密钥', 'the 28 positions of C and each round key')}"><defs><marker id="kar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5fdcc2"/></marker></defs>
+  <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#3a2a20" stroke-width="10"/>${ticks}${marks}${arc}
+  <text x="${zx}" y="${zy - 2}" font-size="11" text-anchor="middle" fill="#ffd98a">C₀</text>
+  <foreignObject x="${C - 70}" y="${C - 40}" width="140" height="84"><div xmlns="http://www.w3.org/1999/xhtml" class="kcen">${center}</div></foreignObject></svg>`;
+  const dsh = [0].concat(SH.slice(1).reverse());
+  const tab = `<div class="scroll"><table class="tb ktab"><tr><th>${tt('加密轮', 'enc round')}</th>${SH.map((_, r) => `<td>${r + 1}</td>`).join('')}</tr><tr><th>${tt('左移', 'left')}</th>${SH.map(x => `<td class="${x === 1 ? 'h2' : ''}">${x}</td>`).join('')}</tr>${dec ? `<tr><th>${tt('解密轮', 'dec round')}</th>${dsh.map((_, r) => `<td class="${r + 1 === j ? 'hl' : ''}">${r + 1}</td>`).join('')}</tr><tr><th>${tt('用', 'uses')}</th>${dsh.map((_, r) => `<td class="${r + 1 === j ? 'hl' : ''}">k${16 - r}</td>`).join('')}</tr><tr><th>${tt('右移', 'right')}</th>${dsh.map((x, r) => `<td class="${r + 1 === j ? 'hl' : x === 1 ? 'h2' : ''}">${x}</td>`).join('')}</tr>` : ''}</table></div>`;
+  const ctl = dec ? `<div class="ctl"><button class="btn" data-act="dj:-1" aria-label="${tt('上一轮', 'previous round')}">◀</button><span class="pill">${tt(`解密第 ${j} 轮`, `decrypt round ${j}`)}</span><button class="btn" data-act="dj:1" aria-label="${tt('下一轮', 'next round')}">▶</button></div>` : '';
+  const cap = dec ? tt(`加密是顺时针一路左移；解密就沿着圆<b>逆时针</b>往回走（右移）。第 ${j} 轮要从 k${ur + 1 > 16 ? 16 : ur + 1} 的位置走到 k${ur}，${j === 1 ? '第 1 轮直接用起点的 k16，不用动' : `也就是撤销加密第 ${ur + 1} 轮的左移 ${rs} 位，所以右移 ${rs} 位`}。`, `Encryption walks clockwise (left shifts); decryption walks the ring <b>anticlockwise</b> (right shifts). Round ${j} goes from k${ur + 1 > 16 ? 16 : ur + 1} to k${ur}: ${j === 1 ? 'round 1 uses k16 right at the start, no move' : `it undoes encryption round ${ur + 1}’s left shift of ${rs}, so shift right by ${rs}`}.`) : tt('圆上一圈 28 格是 C 的 28 个位置。每个点是第 i 轮生成 kᵢ 时 C 转到的位置：青点那轮移 1 位，金点移 2 位。16 轮一共走了 28 格，k16 正好落回起点 C₀，所以解密的第一把钥匙 k16 可以直接从 C₀、D₀ 拿，不用先转 16 轮。', 'The ring’s 28 marks are the 28 positions of C. Each dot is where C stands when kᵢ is made: teal rounds shift by 1, gold rounds by 2. After 16 rounds C has moved 28 marks, so k16 lands right back on C₀: the first decryption key k16 comes straight from C₀, D₀ without running 16 rounds first.');
+  return `<div style="text-align:center">${svg}</div>${ctl}<div class="cap">${cap}</div>${tab}`;
  },
  cap(p, i, v) {
   if (i === 2 || i === 3) { let acc = 0, r = 0; SH.forEach((s, j) => { acc += s; if (acc <= v) r = j + 1 }); return `已左移 <b>${v}</b> 位 · 走完了前 <b>${r}</b> 轮${v === 28 ? ' · 金齿回到箭头下：转满一圈！' : ''}` }
@@ -3964,6 +4154,45 @@ META.modes2 = { relic: ['风车叶', 'Windmill Vane'], ic: 'wheel', real: ['CTR 
 WHY.modes1 = ['一块一块分别锁（ECB）最省事，可我在塔上看过太多次：相同的块锁出来一模一样，敌人不用钥匙就能看出图案。所以我让每一块都带上前一块的影子（CBC），而第一块的影子是一个谁也猜不到的 IV。', 'Locking block by block (ECB) is easiest, but from the tower I have seen it too often: equal blocks lock up identically and the enemy sees the picture without a key. So each block carries the shadow of the one before (CBC), and the first block’s shadow is an IV nobody can guess.'];
 WHY.modes2 = ['有时候我们只想要一条密钥流，像一次一密那样异或上去。分组密码正好能当“随机数风车”：把上一口风再吹一次（OFB），或者吹一个计数器（CTR）。这样连解密都不需要 D，块也能拆开并行。代价只有一条：同一个起点绝不能吹两次。', 'Sometimes we only want a keystream to XOR on, like a one-time pad. A block cipher makes a fine “random windmill”: blow the last gust again (OFB) or blow a counter (CTR). Then decryption needs no D and blocks can run in parallel. The one price: never blow from the same starting point twice.'];
 
+/* ---- the whole of DES on one page: where each level of this room sits ---- */
+const DESPART = { feistel: 'round', sbox: 'sbox', keysched: 'key', modes1: 'modes', modes2: 'modes', mitm: 'multi', desquiz: 'all' };
+function desMap(id, open) {
+ const on = DESPART[id], hi = k => on === 'all' || on === k;
+ const C = { g: '#e8b452', t: '#5fdcc2', r: '#cf3d4a', d: '#5c4636' };
+ const box = (x, y, w, h, t, sub, k, lv) => `<g ${lv ? `data-lvgo="${lv}" role="button" tabindex="0" aria-label="${tt('去这一关', 'go to this level')}" class="dmb ${k && hi(k) ? 'on' : ''}"` : ''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${k && hi(k) ? '#3a2a14' : '#241915'}" stroke="${k && hi(k) ? C.g : C.d}" stroke-width="${k && hi(k) ? 2.4 : 1.4}"/><text x="${x + w / 2}" y="${y + (sub ? 16 : h / 2 + 4)}" text-anchor="middle" font-size="11.5" fill="#f2e6cc">${t}</text>${sub ? `<text x="${x + w / 2}" y="${y + 30}" text-anchor="middle" font-size="9.5" fill="#b9a585">${sub}</text>` : ''}</g>`;
+ const ar = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#b9a585" stroke-width="1.6" fill="none" marker-end="url(#dma)"/>`;
+ const here = (x, y) => `<g class="dhere"><rect x="${x}" y="${y}" width="58" height="16" rx="8" fill="#5fdcc2"/><text x="${x + 29}" y="${y + 12}" text-anchor="middle" font-size="9.5" fill="#0d1a17">${tt('你在这里', 'you are here')}</text></g>`;
+ const tag = { modes: [272, 2], round: [146, 135], sbox: [146, 203], key: [218, 98], multi: [272, 340] }[on];
+ const svg = `<svg viewBox="0 0 340 430" width="340" role="img" aria-label="${tt('DES 全流程图', 'DES overview')}"><defs><marker id="dma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9a585"/></marker></defs>
+ ${box(6, 6, 328, 34, tt('工作模式：长消息切成 64 位一块，每块过一次 DES', 'Modes: a long message → 64-bit blocks, each through DES'), 'ECB · CBC · CFB · OFB · CTR', 'modes', 'modes1')}
+ ${ar(100, 40, 100, 52)}
+ ${box(20, 54, 160, 24, tt('明文块 64 位 → IP', '64-bit block → IP'), '', '', '')}
+ ${ar(100, 78, 100, 90)}
+ ${box(20, 92, 160, 24, tt('L₀ | R₀（各 32 位）', 'L₀ | R₀ (32 bits each)'), '', '', '')}
+ ${ar(100, 116, 100, 128)}
+ <rect x="12" y="130" width="196" height="148" rx="10" fill="none" stroke="${hi('round') ? C.g : C.d}" stroke-dasharray="5 4" stroke-width="1.6"/>
+ <text x="20" y="146" font-size="10.5" fill="${hi('round') ? '#ffd98a' : '#b9a585'}">${tt('× 16 轮 Feistel', '× 16 Feistel rounds')}</text>
+ ${box(20, 152, 180, 40, 'Lᵢ = Rᵢ₋₁', 'Rᵢ = Lᵢ₋₁ ⊕ f(Rᵢ₋₁, kᵢ)', 'round', 'feistel')}
+ ${box(20, 200, 180, 70, tt('f 函数', 'the f function'), tt('E 扩展 32→48 · ⊕ kᵢ', 'E 32→48 · ⊕ kᵢ'), '', 'sbox')}
+ <g data-lvgo="sbox" role="button" class="dmb ${hi('sbox') ? 'on' : ''}">${Array.from({ length: 8 }, (_, j) => `<rect x="${26 + j * 21.5}" y="238" width="18" height="16" rx="3" fill="${hi('sbox') ? '#173a33' : '#1c2a26'}" stroke="${hi('sbox') ? C.t : '#2f6a5f'}"/><text x="${35 + j * 21.5}" y="250" text-anchor="middle" font-size="8" fill="#9fe8d8">S${j + 1}</text>`).join('')}<text x="110" y="265" text-anchor="middle" font-size="9" fill="#b9a585">${tt('8 个 S 盒 6→4 · P 置换', '8 S-boxes 6→4 · P')}</text></g>
+ ${ar(100, 278, 100, 292)}
+ ${box(20, 294, 160, 34, tt('交换左右 → IP⁻¹', 'swap halves → IP⁻¹'), tt('密文块 64 位', '64-bit ciphertext block'), '', '')}
+ ${box(228, 54, 106, 34, tt('密钥 64 位', '64-bit key'), tt('PC-1 → 56 位', 'PC-1 → 56 bits'), 'key', 'keysched')}
+ ${ar(281, 88, 281, 118)}
+ ${box(228, 120, 106, 34, 'C | D', tt('各 28 位', '28 bits each'), 'key', 'keysched')}
+ ${ar(281, 154, 281, 166)}
+ ${box(228, 168, 106, 34, tt('左移 1 或 2', 'rotate 1 or 2'), tt('第 1、2、9、16 轮移 1', '1 in rounds 1, 2, 9, 16'), 'key', 'keysched')}
+ ${ar(281, 202, 281, 214)}
+ ${box(228, 216, 106, 34, tt('PC-2 → kᵢ', 'PC-2 → kᵢ'), tt('48 位轮密钥', '48-bit round key'), 'key', 'keysched')}
+ <path d="M228 233 H212" stroke="${C.r}" stroke-width="2" marker-end="url(#dma)"/>
+ ${box(6, 344, 328, 34, tt('2DES / 3DES：把整个 DES 串起来用 2 到 3 次', '2DES / 3DES: run the whole of DES two or three times'), tt('中间相遇攻击让 2DES 只值约 2⁵⁷', 'meet-in-the-middle makes 2DES worth only about 2⁵⁷'), 'multi', 'mitm')}
+ <text x="170" y="396" text-anchor="middle" font-size="9.5" fill="#b9a585">${tt('点任意一块，直接去那一关', 'Tap any block to go to that level')}</text>
+ ${tag && on !== 'all' ? here(tag[0], tag[1]) : ''}
+ </svg>`;
+ return `<details class="brief desmap" ${open ? 'open' : ''}><summary>${tt('DES 全流程图：这一关在哪一步', 'DES at a glance: where this level fits')}</summary><div class="dmw">${svg}</div></details>`;
+}
+document.addEventListener('click', e => { const g = e.target.closest && e.target.closest('[data-lvgo]'); if (!g) return; const id = g.dataset.lvgo; if (G && G.L && G.L.id === id) { const d = g.closest('details'); if (d) d.open = false; return } location.hash = '#l-' + id });
+
 /* ===== 3.0 · AES room: groups/rings/fields and the AES-128 key schedule (Exercise 4) ===== */
 const h8 = v => (v >>> 0).toString(16).toUpperCase().padStart(8, '0');
 const wB = w => [w >>> 24 & 255, w >>> 16 & 255, w >>> 8 & 255, w & 255];
@@ -4263,8 +4492,8 @@ EN.vig = {
   return [
    { q: `Plaintext <b>${p.pt}</b>, keyword <b>${p.key}</b>. First repeat the keyword until it is as long as the plaintext (${p.pt.length} letters).`, w: `Key stream: <b>${ks}</b>`, h: `${p.key}${p.key}${p.key}… cut at ${p.pt.length} letters.` },
    { q: `The 2nd letter ${p.pt[1]} (${L2N(p.pt[1])}) is encrypted with key letter ${ks[1]} (${L2N(ks[1])}). Which letter do you get?`, w: `${L2N(p.pt[1])} + ${L2N(ks[1])} = ${L2N(p.pt[1]) + L2N(ks[1])} → mod 26 = ${md(L2N(p.pt[1]) + L2N(ks[1]), 26)} → <b>${c[1]}</b>`, h: `Use the "slide rule" below: the top row is the plain alphabet, the bottom row starts at ${ks[1]}. The letter right under ${p.pt[1]} is the ciphertext.` },
-   { q: 'Write the whole ciphertext.', w: `${p.pt} + ${ks} → <b>${c}</b>`, h: `Add column by column: "plaintext number + key number", then mod 26. The table above already lines them up.` },
-   { q: `You receive <b>${vig(p.dpt, p.dkey)}</b> with keyword <b>${p.dkey}</b>. Recover the plaintext.`, w: `Subtract each key letter: <b>${p.dpt}</b>`, h: `Write ${p.dkey} repeatedly under the ciphertext; in each column do "cipher number − key number", adding 26 if negative.`, bad: v => v === vig(vig(p.dpt, p.dkey), p.dkey) ? 'You added the key again; decryption <b>subtracts</b>.' : '' },
+   { q: 'Write the whole ciphertext.', w: `${p.pt} + ${ks} → <b>${c}</b>`, h: `Tap a column in the table and the slide rule below lines up with that column’s key letter: the ciphertext sits right under the plaintext letter. Go column by column, no arithmetic needed.` },
+   { q: `You receive <b>${vig(p.dpt, p.dkey)}</b> with keyword <b>${p.dkey}</b>. Recover the plaintext.`, w: `Subtract each key letter: <b>${p.dpt}</b>`, h: `Tap a column; the slide rule lines up with its key letter. Find the ciphertext letter in the <b>lower</b> row; the letter right above it is the plaintext.`, bad: v => v === vig(vig(p.dpt, p.dkey), p.dkey) ? 'You added the key again; decryption <b>subtracts</b>.' : '' },
    { q: `Suppose the attacker has guessed the keyword length m = ${p.key.length}. What next?`, o: [`Take every ${p.key.length}th letter as a group; each group is a Caesar cipher, so do frequency analysis on each`, 'Do one frequency analysis on the whole ciphertext; the most common letter is E', 'Nothing: Vigenère has perfect secrecy'], w: 'The keyword repeats, which is Vigenère\'s fatal weakness. Positions i, i+m, i+2m… all use the same shift.' }
   ];
  },
@@ -4360,12 +4589,13 @@ EN.otp = {
    { q: `Plaintext M = <code>${p.M}</code> (letter ${ch(p.M)}), key K = <code>${p.K}</code>. Compute C = M ⊕ K (tap the bits below to flip them).`, w: `C = <b>${C}</b>`, h: 'Compare bit by bit: same bits → 0, different bits → 1. The table above already lines up the two rows.' },
    { q: `The receiver gets C = <code>${C}</code> and decrypts with the same K: C ⊕ K = ?`, w: `M = <b>${p.M}</b> comes back, because (M ⊕ K) ⊕ K = M ⊕ (K ⊕ K) = M ⊕ 0 = M.`, h: 'Still bit-by-bit XOR. XOR with the same K twice cancels out.' },
    { q: `A lazy sender encrypts another message M₂ with the <b>same K</b>, giving C₂ = <code>${C2}</code>. The attacker only sees C and C₂. Compute C ⊕ C₂.`, w: `C ⊕ C₂ = <b>${xor(C, C2)}</b>`, h: `XOR ${C} and ${C2} bit by bit.` },
-   { q: `Compare with M ⊕ M₂ = <code>${xor(p.M, p.M2)}</code>. What do you notice?`, o: ['C ⊕ C₂ = M ⊕ M₂: the key cancels and the relation between the two messages leaks', 'They differ, so reusing the key is fine', 'C ⊕ C₂ is the key K'], w: '(M₁ ⊕ K) ⊕ (M₂ ⊕ K) = M₁ ⊕ M₂. Knowing one message reveals the other. That is why it is a "one-time" pad.' },
+   { q: `Compare with M ⊕ M₂ = <code>${xor(p.M, p.M2)}</code>. What do you notice?`, o: ['C ⊕ C₂ = M ⊕ M₂: the key cancels and the relation between the two messages leaks', 'They differ, so reusing the key is fine', 'C ⊕ C₂ is the key K'], w: '(M₁ ⊕ K) ⊕ (M₂ ⊕ K) = M₁ ⊕ M₂ ⊕ (K ⊕ K) = M₁ ⊕ M₂ ⊕ 0. XOR can be reordered freely, so the two copies of K meet and become 0. Knowing one message reveals the other. That is why it is a "one-time" pad.', h: 'First press the button above to stack the two copies of K inside C and C₂, and see what they turn into.' },
    { q: `Back to C = <code>${C}</code>. Someone guesses the plaintext is <code>${p.alt}</code> (${ch(p.alt)}). Which key K′ encrypts that guess to C?`, w: `K′ = M′ ⊕ C = <b>${xor(p.alt, C)}</b>. Every candidate plaintext matches <b>exactly one</b> key.`, h: 'M′ ⊕ K′ = C ⇒ K′ = M′ ⊕ C.' },
-   { q: 'So why is the one-time pad said to have perfect secrecy?', o: ['Given the ciphertext, every plaintext is equally likely: each one matches exactly one equally likely key', 'Because XOR is hard to compute', 'Because the key is shorter than the message'], w: 'Shannon 1949: at least as many keys as messages, chosen uniformly and used once ⇒ the ciphertext reveals nothing, whatever the attacker\'s computing power. The price: the key is as long as the message, and there is no integrity (bits can be flipped).' }
+   { q: 'So why is the one-time pad said to have perfect secrecy?', o: ['Given the ciphertext, every plaintext is equally likely: each one matches exactly one equally likely key', 'Because XOR is hard to compute', 'Because the key is shorter than the message'], w: 'Shannon 1949: at least as many keys as messages, chosen uniformly and used once ⇒ the ciphertext reveals nothing, whatever the attacker\'s computing power. The price: the key is as long as the message, and there is no integrity (bits can be flipped).' },
+   { q: Z[6].q, o: Z[6].o, w: Z[6].w },
   ];
  },
- after: p => `<p>OTP pros: the strongest possible in theory, and XOR is extremely cheap. Cons: the key must be as long as the message and truly random, must reach the other side safely, cannot be reused, and gives no integrity. It is the prototype of the <b>stream cipher</b>.</p>`
+ after: p => `<p>OTP pros: the strongest possible in theory, and XOR is extremely cheap. Cons: the key must be as long as the message and truly random, must reach the other side safely, cannot be reused, and gives no integrity. It is the prototype of the <b>stream cipher</b>. Modern stream ciphers such as <b>ChaCha20</b> stretch a short key plus a nonce into a long keystream and do the same XOR.</p>`
 };
 
 EN.affine = {
@@ -4406,7 +4636,7 @@ EN.feistel = {
   { q: 'Finally R₁ = L₀ ⊕ f = ?', w: `R₁ = ${p.L0} ⊕ ${p.f} = <b>${p.R1}</b>. The round outputs (L₁, R₁) = (${p.R0}, ${p.R1}).`, h: `${p.L0} ⊕ ${p.f}, bit by bit.` },
   { q: `Now go backwards: you only know (L₁, R₁) = (${p.R0}, ${p.R1}) and k. R₀ = ?`, w: `R₀ = L₁ = <b>${p.R0}</b>, just take it back.`, h: 'During encryption L₁ was a copy of R₀.' },
   { q: 'Now find L₀: compute f(R₀, k) with the same f and the same k, then XOR it with R₁. L₀ = ?', w: `L₀ = R₁ ⊕ f(R₀, k) = ${p.R1} ⊕ ${p.f} = <b>${p.L0}</b>. XOR with the same value twice cancels out.`, h: `You already computed f(R₀, k) = ${p.f}. R₁ ⊕ ${p.f} = ?` },
-  { q: 'In the toy S table S(0000) = S(0100) = 0110, so f cannot be inverted. Why can we still decrypt?', o: ['Decryption never needs to invert f: compute f again on the same input and XOR once more, and it cancels', 'Because the S table is actually invertible', 'Because decryption uses a separate inverse S table'], w: 'The beauty of Feistel: f\'s output is only ever XORed. So DES S-boxes can compress 6→4 (not invertible), and encryption and decryption use <b>the same structure</b>, just with the round keys reversed.' }
+  { q: 'In the toy S table S(0000) = S(0100) = 0110, so f cannot be inverted. Why can we still decrypt?', o: ['Decryption never needs to invert f: compute f again on the same input and XOR once more, and it cancels', 'Because the S table is actually invertible', 'Because decryption uses a separate inverse S table'], h: 'Look at the encrypt and decrypt lines above: does f get the same input on both sides? Then what about its output?', w: 'The beauty of Feistel: f\'s output is only ever XORed. So DES S-boxes can compress 6→4 (not invertible), and encryption and decryption use <b>the same structure</b>, just with the round keys reversed.' }
  ],
  after: p => `<p>Each round encrypts only <b>half</b>; the next round does the other half, so the number of rounds is even (DES has 16). All the "cleverness" is in f; the rest is just XOR and swapping.</p>`
 };
@@ -4422,7 +4652,9 @@ EN.sbox = {
    { q: 'What is the column number?', w: `Middle four bits ${p.x.slice(1, 5)}₂ = <b>${p.c}</b>`, h: `Take bits 2 to 5: ${p.x.slice(1, 5)}, convert to decimal (8·b₂ + 4·b₃ + 2·b₄ + b₅).` },
    { q: `Tap the cell at row ${p.r}, column ${p.c} of S${p.box}.`, w: `You find <b>${o}</b>.`, h: 'Row numbers are on the left, column numbers on top; the answer is where the two highlighted lines cross.' },
    { q: `Write ${o} as 4 binary bits: that is the S-box output.`, w: `S${p.box}(${p.x}) = <b>${bin(o, 4)}</b>`, h: '8 = 1000, 4 = 0100, 2 = 0010, 1 = 0001; add them up.' },
-   { q: 'DES has 8 S-boxes. How does f turn 48 bits back into 32?', o: ['Split the 48 bits into 8 groups of 6; each group goes through one S-box and gives 4 bits: 8 × 4 = 32', 'Drop the last 16 bits', 'XOR the bits in pairs'], w: 'The S-boxes are the only non-linear part of f; their main job is <b>confusion</b>. Flipping 1 input bit changes at least 2 output bits.' }
+   { q: 'DES has 8 S-boxes. How does f turn 48 bits back into 32? (Above: the whole f function.)', h: 'Follow the chart top to bottom: the 32-bit R is stretched to 48 bits by the expansion E (each 4-bit group borrows one neighbour bit on each side, making 6), XORed with the 48-bit round key, then cut into 8 pieces of 6 bits, one per S-box.', o: ['Split the 48 bits into 8 groups of 6; each group goes through one S-box and gives 4 bits: 8 × 4 = 32', 'Drop the last 16 bits', 'XOR the bits in pairs'], w: 'Count the bits step by step: R has 32 → (expansion E, each 4 bits borrow one neighbour bit on each side) → 48 → ⊕ the 48-bit round key → cut into 8 × 6 bits → S1…S8 each give 4 bits → 8 × 4 = <b>32 bits</b> → permutation P shuffles them → f outputs 32 bits, the same length as L, so they can be XORed. The S-boxes are the only non-linear part of f and give <b>confusion</b>; E and P give <b>diffusion</b>.' },
+   { q: Z[5].q, h: Z[5].h, w: Z[5].w },
+   { q: Z[6].q, o: Z[6].o, h: Z[6].h, w: Z[6].w },
   ];
  },
  after: p => `<p>Common exam question: given a 6-bit input, write the row, column and output. Only after differential cryptanalysis became public did people see that the DES S-boxes make that attack hard, while random S-boxes are insecure.</p>`
@@ -4439,8 +4671,8 @@ EN.keysched = {
    { q: 'Which rounds rotate by only 1 bit?', o: ['Rounds 1, 2, 9, 16', 'Rounds 1, 8, 9, 16', 'The odd rounds', 'Rounds 1–4'], w: 'Rounds 1, 2, 9, 16 rotate by 1, the other 12 rounds by 2. Why those rounds? It was never officially explained, and the lecturer says: don\'t change it yourself.', h: 'A little rhyme: "1, 2, 9, 16 take one step".' },
    { q: 'Over 16 rounds, how many bits does C rotate left in total? Drag the gear below, watch the bars light up round by round, and confirm after round 16.', w: '4 × 1 + 12 × 2 = <b>28</b>, exactly the length of C: a full turn, so <b>C₁₆ = C₀, D₁₆ = D₀</b>.', h: '4 rounds rotate by 1, 12 rounds by 2; add them up.' },
    { q: `When the key for round ${p.r} is made, how far has C rotated left from C₀? Turn the gear from 0 until the bar for round ${p.r} just lights up.`, w: `First ${p.r} rounds: ${SH.slice(0, p.r).join(' + ')} = <b>${cum}</b>`, h: 'Add up the numbers on the first bars of the chart below.' },
-   { q: 'The first decryption round needs k₁₆. What is the fastest way to get it?', o: ['C₁₆ = C₀, so applying PC-2 to the initial C₀, D₀ gives k₁₆ directly, no need to run 16 rounds first', 'You must rotate through all 16 rounds first', 'Decryption uses a different key'], w: 'That is the point of "28 bits in total". After that each round <b>rotates right</b> instead, giving k₁₅, k₁₄, …', h: 'Remember the last question: after a full 28-bit turn, what is C₁₆?' },
-   { q: 'Decryption round 1 does not rotate. How far does decryption round 2 rotate right?', w: 'Decryption right shifts: round 1 → 0, rounds 2, 9, 16 → 1, the rest → 2. Round 2 rotates right by 1, undoing the 1-bit left shift of encryption round 16, which gives k₁₅.', h: 'Decryption round 2 goes from k₁₆ to k₁₅, i.e. it undoes the rotation of encryption round 16. How far did encryption round 16 rotate?' }
+   { q: 'The first decryption round needs k₁₆. What is the fastest way to get it? (Look at the ring: where does k16 sit?)', o: ['C₁₆ = C₀, so applying PC-2 to the initial C₀, D₀ gives k₁₆ directly, no need to run 16 rounds first', 'You must rotate through all 16 rounds first', 'Decryption uses a different key'], w: 'That is the point of "28 bits in total". After that each round <b>rotates right</b> instead, giving k₁₅, k₁₄, …', h: 'Remember the last question: after a full 28-bit turn, what is C₁₆?' },
+   { q: 'Decryption round 1 does not rotate. How far does decryption round 2 rotate right? (Press ▶ to step to decryption round 2.)', w: 'Decryption right shifts: round 1 → 0, rounds 2, 9, 16 → 1, the rest → 2. Round 2 rotates right by 1, undoing the 1-bit left shift of encryption round 16, which gives k₁₅.', h: 'Decryption round 2 goes from k₁₆ to k₁₅, i.e. it undoes the rotation of encryption round 16. How far did encryption round 16 rotate?' }
   ];
  },
  after: p => `<p>Encryption rotates left, decryption rotates right; rounds 1, 2, 9, 16 move 1 bit, 28 bits in total ⇒ C₁₆ = C₀. Decryption can generate the round keys in reverse "on the fly", and the same hardware can encrypt and decrypt.</p>`
