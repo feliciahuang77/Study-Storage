@@ -7,57 +7,61 @@
 <style>
 :root{--ink:#2a1e2e;--paper:#fffaf0;--accent:#ff7a59;--blue:#2f4b7c;--gold:#f2c14e;--green:#2e8b57;--red:#e63946;--mark:#fff176}
 *{box-sizing:border-box}
-html,body{margin:0;background:#2b2140;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+html,body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+body{background:#1d1530 radial-gradient(ellipse at top,#3a2a5c 0,#1d1530 60%) fixed}
 button{font:inherit;cursor:pointer}
 mark{background:var(--mark);padding:0 2px;border-radius:3px;color:#222}
 a{color:#2f6fd6}
+.gl{border-bottom:2px dotted #e67e22;cursor:help;background:linear-gradient(transparent 70%,#ffe0b2 70%)}
 #app{max-width:1000px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:6px;padding:8px 10px;color:#fff;flex-wrap:wrap}
 .top .t{font-weight:800;font-size:17px;flex:1;min-width:150px;cursor:pointer}
 .chip{background:#fff2;border:2px solid #fff5;color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
 .chip:hover{background:#fff3}
-#hearts{font-size:18px;letter-spacing:1px;display:none}
+#hearts{font-size:18px;letter-spacing:1px;display:none;background:#0006;border-radius:999px;padding:2px 10px}
+@media (max-width:640px){.lg{display:none}.top .t{font-size:15px}.chip{padding:4px 9px}}
 /* stage */
-#stage{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#000;border-radius:14px;border:4px solid var(--ink);box-shadow:0 8px 0 #0004}
+#stage{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#000;border-radius:14px;border:4px solid var(--ink);box-shadow:0 0 0 3px #f2c14e55,0 10px 0 #0006}
 @media (max-width:640px){#stage{aspect-ratio:3/4;border-radius:0;border-left:0;border-right:0}}
 #bg{position:absolute;inset:0}
 #bg svg{width:100%;height:100%}
-.por{position:absolute;bottom:0;height:78%;aspect-ratio:200/240;transition:all .35s;filter:drop-shadow(0 6px 0 #0003)}
-.por svg{width:100%;height:100%}
+.por{position:absolute;bottom:0;height:78%;aspect-ratio:200/240;transition:filter .3s,transform .3s;filter:drop-shadow(0 6px 0 #0003)}
+.por svg{width:100%;height:100%;overflow:visible}
 #pL{left:2%}#pR{right:2%}
 @media (max-width:640px){.por{height:52%;bottom:30%}#pL{left:-4%}#pR{right:-4%}}
 .por.dim{filter:brightness(.78) saturate(.8);transform:scale(.94)}
 .por.talk{animation:bob .5s ease}
 @keyframes bob{50%{transform:translateY(-6px)}}
-#banner{position:absolute;top:8px;left:8px;background:var(--ink);color:#fff;border-radius:999px;padding:5px 16px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 3px 0 #0005;z-index:5}
-#dlg{position:absolute;left:2%;right:2%;bottom:2%;min-height:30%;background:rgba(255,250,240,.97);border:4px solid var(--ink);border-radius:16px;padding:16px 16px 22px;cursor:pointer;z-index:6;box-shadow:0 5px 0 #0004;max-height:66%;display:flex;flex-direction:column}
+#banner{position:absolute;top:8px;left:8px;background:var(--ink);color:#fff;border-radius:999px;padding:5px 16px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 3px 0 #0005;z-index:5;border:2px solid var(--gold)}
+#dlg{position:absolute;left:2%;right:2%;bottom:2%;min-height:30%;background:linear-gradient(#fffdf6,#fbf1dc);border:4px solid var(--ink);border-radius:16px;padding:16px 16px 22px;cursor:pointer;z-index:6;box-shadow:0 5px 0 #0004,inset 0 0 0 3px #f2c14e55;max-height:66%;display:flex;flex-direction:column}
 #dBody{overflow:auto;flex:1;min-height:0}
-#dlg .nm{position:absolute;top:-17px;left:16px;background:var(--accent);color:#fff;border:3px solid var(--ink);border-radius:10px;padding:2px 12px;font-weight:800;font-size:14px}
+#dlg .nm{position:absolute;top:-19px;left:16px;background:var(--accent);color:#fff;border:3px solid var(--ink);border-radius:10px;padding:2px 12px;font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--ink)}
 #dlg .nm small{font-weight:600;opacity:.9;margin-left:6px}
 #dlg .tx{font-size:17px;line-height:1.6}
 #dlg .sub{font-size:14px;line-height:1.5;color:#5a5070;margin-top:6px;border-top:1px dashed #ccb;padding-top:6px}
 #dlg .more{position:absolute;right:14px;bottom:6px;animation:blink 1s infinite;font-size:14px}
-#dlg.testi .tx{color:#1f7a4d;font-weight:600}
+#dlg.testi{background:linear-gradient(#f3fff6,#dff5e6)}
+#dlg.testi .tx{color:#1f7a4d;font-weight:700}
+#dlg.testi .nm{background:#2e8b57}
 #dlg.nar .tx{font-style:italic;color:#4a3d63}
 @keyframes blink{50%{opacity:0}}
 @media (max-width:640px){#dlg .tx{font-size:15.5px}#dlg{min-height:28%}}
 #spots{position:absolute;inset:0;z-index:4}
 .spot{position:absolute;transform:translate(-50%,-50%);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px 10px;font-weight:700;font-size:13px;box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;gap:5px;animation:pulse 1.6s infinite;white-space:nowrap}
-@media (max-width:640px){.spot{font-size:12px;padding:4px 7px}.spot b{font-size:18px}}
 .spot b{font-size:22px}
 .spot.done{background:#d9f7e5;animation:none;opacity:.85}
+@media (max-width:640px){.spot{font-size:12px;padding:4px 7px}.spot b{font-size:18px}}
 @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.06)}}
-/* action bar */
-#bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 6px}
+#bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 6px;min-height:62px}
 .btn{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:9px 14px;font-weight:800;box-shadow:0 4px 0 var(--ink);font-size:15px}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn.go{background:var(--gold)}.btn.red{background:#ff8a80}.btn.blue{background:#a9d6ff}.btn.green{background:#9be7b9}
 .btn:disabled{opacity:.45}
-/* panels */
+.btn.big{font-size:18px;padding:12px 22px}
 .ov{position:fixed;inset:0;background:#0009;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:14px;overflow:auto}
 .ov.on{display:flex}
 .pn{background:var(--paper);border:4px solid var(--ink);border-radius:18px;max-width:820px;width:100%;padding:16px;box-shadow:0 8px 0 #0006;position:relative}
-.pn h2{margin:0 0 8px;font-size:20px}
+.pn h2{margin:0 0 8px;font-size:20px;padding-right:30px}
 .x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:26px}
 .law{background:#fff;border:2px solid #d8cfe8;border-radius:12px;padding:10px 12px;margin:8px 0}
 .law .c{font-weight:800;font-size:16px;color:#3a2e6b}
@@ -78,50 +82,89 @@ a{color:#2f6fd6}
 .ev{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #e3d6c0;border-radius:12px;padding:8px 10px;margin:6px 0}
 .ev .ic{font-size:30px}
 .ev .act{margin-left:auto}
-/* card panel on stage */
-#card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,640px);max-height:88%;overflow:auto;background:var(--paper);border:4px solid var(--ink);border-radius:16px;padding:14px 16px;z-index:8;display:none;box-shadow:0 6px 0 #0006}
+.gcard{background:#fff;border:2px solid #f0c27a;border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.gcard .ab{font-weight:900;font-size:18px;color:#b85c00}
+.gcard.locked{opacity:.6}
+#card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,660px);max-height:88%;overflow:auto;background:var(--paper);border:4px solid var(--ink);border-radius:16px;padding:14px 16px;z-index:8;display:none;box-shadow:0 6px 0 #0006}
 #card.on{display:block}
+#card.low{top:auto;bottom:2%;transform:translateX(-50%);max-height:62%}
 #card .ph{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:2px 10px;font-weight:800;font-size:13px;margin-bottom:6px}
 #card .qq{font-size:17px;font-weight:700;line-height:1.5;margin:4px 0 10px}
-#card .opt{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:9px 12px;margin:7px 0;font-size:15px;line-height:1.45;box-shadow:0 3px 0 var(--ink)}
-#card .opt.ok{background:#c8f7d8}#card .opt.bad{background:#ffd0cc}
-#card .why{background:#fff6d6;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14.5px;line-height:1.5}
-#card .hint{background:#e8f1ff;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14.5px}
-.doc{background:#fff;border:2px solid #cbbd9e;border-radius:6px;padding:16px 18px;font-family:Georgia,"Songti SC","Noto Serif SC",serif;line-height:1.7;font-size:15.5px;box-shadow:inset 0 0 0 6px #fbf6ea}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:9px 12px;margin:7px 0;font-size:15px;line-height:1.45;box-shadow:0 3px 0 var(--ink)}
+.opt.ok{background:#c8f7d8}.opt.bad{background:#ffd0cc}
+.why{background:#fff6d6;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14.5px;line-height:1.5}
+.hint{background:#e8f1ff;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14.5px}
+.tplbar{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}
+.tplbar span{font-size:11.5px;font-weight:800;border:2px solid #b9aed6;border-radius:8px;padding:2px 6px;background:#fff;color:#7a6fa0}
+.tplbar span.on{background:var(--gold);border-color:var(--ink);color:var(--ink);transform:scale(1.08)}
+.tplbar span.done{background:#c8f7d8;border-color:#2e8b57;color:#1f5f3a}
+.tpltab{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.tpltab td{border:1px solid #e0d6c3;padding:6px 8px;vertical-align:top;background:#fff}
+.tpltab td:first-child{font-weight:800;white-space:nowrap;background:#fff7e0}
+.tpltab tr.na td{color:#aaa;background:#faf8f3}
+.doc{background:#fff;border:2px solid #cbbd9e;border-radius:6px;padding:16px 18px 40px;font-family:Georgia,"Songti SC","Noto Serif SC",serif;line-height:1.7;font-size:15.5px;box-shadow:inset 0 0 0 6px #fbf6ea;position:relative}
 .doc h3{text-align:center;margin:0 0 8px;letter-spacing:2px}
-/* objection */
-#obj{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:80;pointer-events:none}
+.stamp{position:absolute;right:16px;bottom:8px;border:4px solid #c62828;color:#c62828;font-weight:900;padding:2px 10px;transform:rotate(-12deg);border-radius:8px;font-size:18px;opacity:.85;font-family:sans-serif}
+#fx{position:absolute;inset:0;z-index:20;pointer-events:none}
+#obj{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:80;pointer-events:none;overflow:hidden}
 #obj.on{display:flex}
-#obj div{background:#fff;color:var(--red);font-weight:900;font-size:clamp(40px,10vw,96px);padding:40px 60px;transform:rotate(-8deg);clip-path:polygon(50% 0,61% 22%,85% 8%,78% 34%,100% 40%,80% 56%,96% 80%,70% 74%,62% 100%,48% 78%,30% 98%,28% 72%,2% 82%,18% 56%,0 36%,24% 32%,16% 6%,40% 22%);-webkit-text-stroke:3px var(--ink);text-align:center;line-height:1;animation:pop .25s ease-out}
+#obj::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,#fff0 0 4deg,#ffffff40 4deg 6deg);animation:spin 1.1s linear}
+#obj.blue::before{background:repeating-conic-gradient(from 0deg,#2196f300 0 4deg,#2196f330 4deg 6deg)}
+#obj.gold::before{background:repeating-conic-gradient(from 0deg,#ffc10700 0 4deg,#ffc10740 4deg 6deg)}
+@keyframes spin{to{transform:rotate(30deg)}}
+#obj div{position:relative;background:#fff;color:var(--red);font-weight:900;font-size:clamp(40px,10vw,96px);padding:40px 60px;transform:rotate(-8deg);clip-path:polygon(50% 0,61% 22%,85% 8%,78% 34%,100% 40%,80% 56%,96% 80%,70% 74%,62% 100%,48% 78%,30% 98%,28% 72%,2% 82%,18% 56%,0 36%,24% 32%,16% 6%,40% 22%);-webkit-text-stroke:3px var(--ink);text-align:center;line-height:1;animation:pop .25s ease-out}
+#obj.blue div{color:#1e88e5}
+#obj.gold div{color:#e6a700}
 #obj small{display:block;font-size:.32em;-webkit-text-stroke:1px var(--ink);margin-top:6px}
 @keyframes pop{from{transform:rotate(-8deg) scale(2.4);opacity:0}}
 .shake{animation:shake .4s}
 @keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,2px)}80%{transform:translate(5px,-2px)}}
+.flash{position:absolute;inset:0;background:#fff;animation:fl .35s forwards}
+.flash.red{background:#ff1744}
+@keyframes fl{from{opacity:.85}to{opacity:0}}
+.tmark{position:absolute;left:0;right:0;top:36%;text-align:center;color:#fff;font-weight:900;font-size:clamp(24px,5vw,44px);letter-spacing:4px;text-shadow:0 3px 0 #000;animation:tm 1.7s forwards;background:linear-gradient(90deg,#0000,#c62828 18%,#c62828 82%,#0000);padding:10px 0;border-top:4px solid #ffd54f;border-bottom:4px solid #ffd54f}
+.tmark small{display:block;font-size:.42em;letter-spacing:2px}
+@keyframes tm{0%{transform:translateX(100%)}18%,82%{transform:none}100%{transform:translateX(-100%)}}
+.get{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:var(--paper);border:4px solid var(--ink);border-radius:16px;padding:12px 18px;text-align:center;box-shadow:0 6px 0 #0006;animation:get 1.5s forwards;min-width:200px}
+.get .i{font-size:48px}
+.get b{display:block;font-size:17px}
+.get small{color:#b85c00;font-weight:800}
+@keyframes get{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-50%) scale(1.1);opacity:1}25%,80%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(120%,-180%) scale(.2);opacity:0}}
+.gavel{position:absolute;left:50%;top:45%;font-size:110px;animation:gv 1s}
+@keyframes gv{0%{transform:translate(-50%,-50%) rotate(-50deg)}40%{transform:translate(-50%,-50%) rotate(10deg)}55%{transform:translate(-50%,-50%) rotate(-6deg)}100%{transform:translate(-50%,-50%) rotate(0)}}
+.toast{background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:0 4px 0 #0005;animation:pop2 .3s}
 #toasts{position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
-.toast{background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:90;font-weight:700;box-shadow:0 4px 0 #0005;animation:pop2 .3s}
 @keyframes pop2{from{transform:translateY(-20px);opacity:0}}
-@media (max-width:640px){.lg{display:none}.top .t{font-size:15px}.chip{padding:4px 9px}}
-/* screens */
+#gpop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:95;width:min(92vw,420px);background:#fffaf0;border:4px solid var(--ink);border-radius:18px;padding:16px;box-shadow:0 8px 0 #0007;display:none}
+#gpop.on{display:block}
+#gpop .ab{font-size:24px;font-weight:900;color:#b85c00;padding-right:30px}
+#gpop .fun{background:#fff3e0;border-radius:10px;padding:6px 10px;margin-top:8px;font-size:14px}
 .scr{display:none;padding:10px}
 .scr.on{display:block}
-.hero{text-align:center;color:#fff;padding:24px 10px}
-.hero h1{font-size:clamp(28px,6vw,46px);margin:8px 0;text-shadow:0 4px 0 #0006}
-.hero p{opacity:.9;line-height:1.6}
+.hero{text-align:center;color:#fff;padding:20px 10px;position:relative;overflow:hidden;border-radius:20px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,#f2c14e00 0 8deg,#f2c14e16 8deg 16deg);animation:rot 40s linear infinite;z-index:-1}
+@keyframes rot{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(30px,7vw,54px);margin:8px 0;text-shadow:0 4px 0 #000,0 0 24px #f2c14e88;letter-spacing:2px}
+.hero p{opacity:.92;line-height:1.6}
 .hero .pors{display:flex;justify-content:center;gap:4px;margin:10px 0}
-.hero .pors div{width:90px}
+.hero .pors div{width:96px;animation:bob 2.4s ease-in-out infinite}
+.hero .pors div:nth-child(2){animation-delay:.3s}.hero .pors div:nth-child(3){animation-delay:.6s}.hero .pors div:nth-child(4){animation-delay:.9s}
+.menu{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.exambox{background:#0004;border:2px dashed #f2c14e;border-radius:14px;padding:10px 14px;max-width:660px;margin:14px auto 0;text-align:left;font-size:14px;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.cc{background:var(--paper);border:4px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 6px 0 #0006;cursor:pointer;position:relative}
-.cc:hover{transform:translateY(-2px)}
+.cc{background:var(--paper);border:4px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 6px 0 #0006;cursor:pointer;position:relative;transition:transform .15s}
+.cc:hover{transform:translateY(-3px) rotate(-.5deg)}
 .cc .ic{font-size:40px}
 .cc h3{margin:4px 0;font-size:19px}
 .cc .rl{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:2px 8px;font-size:12.5px;font-weight:700;margin:3px 0}
 .cc .sb{font-size:13px;color:#5a5070;line-height:1.45;margin-top:4px}
 .cc .st{position:absolute;right:12px;top:10px;font-size:18px}
-.res .law{margin:6px 0}
 .hb li{margin:6px 0;line-height:1.55}
 .hb h3{margin:14px 0 4px}
-.lang-en .zh-only{display:none}
-.foot{color:#fff9;text-align:center;font-size:12px;padding:14px}
+.foot{color:#fff9;text-align:center;font-size:12px;padding:14px;line-height:1.6}
+textarea{width:100%;min-height:110px;border:3px solid var(--ink);border-radius:12px;padding:10px;font:inherit;font-size:15px}
+.kp label{display:block;background:#fff;border:2px solid #ddd;border-radius:10px;padding:6px 10px;margin:5px 0;cursor:pointer}
+.sec-h{color:#fff;font-weight:800;margin:6px 4px 10px;font-size:15px}
 </style>
 </head>
 <body>
@@ -131,27 +174,29 @@ a{color:#2f6fd6}
   <span id="hearts"></span>
   <button class="chip" onclick="openBook()">📖 法典<span class="lg"> Statutes</span></button>
   <button class="chip" id="recBtn" onclick="openRecord()" style="display:none">💼 证据<span class="lg"> Evidence</span></button>
+  <button class="chip" onclick="openBook(null,'abbr')">📇 术语<span class="lg"> Glossary</span></button>
   <button class="chip" onclick="openHB()">📘 手册<span class="lg"> Handbook</span></button>
+  <button class="chip" id="sndBtn" onclick="toggleSnd()">🔊</button>
   <button class="chip" id="langBtn" onclick="cycleLang()">中文</button>
  </div>
 
- <!-- title -->
  <div class="scr on" id="sTitle">
   <div class="hero">
    <div class="pors" id="heroPors"></div>
    <h1>⚖️ ITL 律所奇案</h1>
    <div style="font-size:18px;font-weight:700">The Data Protection Court · Die Datenschutz-Akten</div>
    <p id="heroTxt"></p>
-   <button class="btn go" style="font-size:19px;padding:12px 28px" onclick="goSelect()">▶ 开始办案 Start</button>
+   <div class="menu">
+    <button class="btn go big" onclick="goSelect()">🗂️ 案例模式 Cases</button>
+    <button class="btn blue big" onclick="goBasic()">📝 基础题 Basics</button>
+    <button class="btn big" onclick="openBook(null,'abbr')">📇 术语卡 Glossary</button>
+   </div>
+   <div class="exambox" id="examBox"></div>
   </div>
  </div>
 
- <!-- case select -->
- <div class="scr" id="sSelect">
-  <div class="grid" id="caseGrid"></div>
- </div>
+ <div class="scr" id="sSelect"><div class="sec-h" id="selH"></div><div class="grid" id="caseGrid"></div></div>
 
- <!-- game -->
  <div class="scr" id="sGame" style="padding:0 4px">
   <div id="stage">
    <div id="bg"></div>
@@ -161,19 +206,21 @@ a{color:#2f6fd6}
    <div id="banner"></div>
    <div id="card"></div>
    <div id="dlg" onclick="dlgClick()"><div class="nm" id="dNm"></div><div id="dBody"><div class="tx" id="dTx"></div><div class="sub" id="dSub"></div></div><div class="more" id="dMore">▼</div></div>
+   <div id="fx"></div>
   </div>
   <div id="bar"></div>
  </div>
 
- <!-- result -->
+ <div class="scr" id="sBasic"><div class="pn" id="basicBox" style="margin:0 auto"></div></div>
  <div class="scr" id="sResult"><div class="pn res" id="resBox" style="margin:0 auto"></div></div>
 
- <div class="foot">原创角色与剧情 · 内容来自 IT Security Law（BTU, V01–V10）课件与复习笔记 · 考试可带法条：重点是「找到并运用」，不是背条文号。</div>
+ <div class="foot">原创角色与剧情 · 内容来自 IT Security Law（BTU, V01–V10）课件与复习笔记 · 考试可带法条：重点是「找到并运用」，不是背条文号。<br>对话里带虚线的词可以点开看术语卡 · Dotted words open a glossary card · 按 / 打开法典</div>
 </div>
 
-<div class="ov" id="ovBook"><div class="pn"><button class="x" onclick="closeOv('ovBook')">✕</button><h2 id="bookTitle">📖 法典 Gesetzbuch · Statute book</h2><div id="bookTask"></div><input id="q" placeholder="搜索：关键词 / 条文号 / English / Deutsch…  例：cookie、加密、72、breach" oninput="renderBook()"><div class="fl" id="bookFl"></div><div id="bookList"></div></div></div>
-<div class="ov" id="ovRec"><div class="pn"><button class="x" onclick="closeOv('ovRec')">✕</button><h2 id="recTitle">💼 证据与法条 · Court record</h2><div class="tabs" id="recTabs"></div><div id="recList"></div></div></div>
+<div class="ov" id="ovBook"><div class="pn"><button class="x" onclick="closeOv('ovBook')">✕</button><h2 id="bookTitle"></h2><div id="bookTask"></div><div class="tabs" id="bookTabs"></div><input id="q" autocomplete="off" placeholder="搜索：关键词 / 条文号 / English / Deutsch…  例：cookie、加密、72、breach、DPA" oninput="renderBook()"><div class="fl" id="bookFl"></div><div id="bookList"></div></div></div>
+<div class="ov" id="ovRec"><div class="pn"><button class="x" onclick="closeOv('ovRec')">✕</button><h2 id="recTitle">💼</h2><div class="tabs" id="recTabs"></div><div id="recList"></div></div></div>
 <div class="ov" id="ovHB"><div class="pn hb" id="hbBox"></div></div>
+<div id="gpop"></div>
 <div id="obj"><div id="objTx"></div></div>
 
 <script>
@@ -308,7 +355,7 @@ const LAW = {
 
 const CASES = [
 /* ───────────────────────── 1 Cookie ───────────────────────── */
-{id:"cookie", icon:"🍪", l:["V03","V04"], mentor:"ada", judge:"judge", opp:"frost",
+{id:"cookie", n:1, tpl:[["Art. 3 (1)：汉堡的网店；§ 25 TDDDG","Art. 3 (1): Hamburg shop; § 25 TDDDG"],["§ 25 (1) TDDDG + Art. 4 (11)、7 GDPR：同意无效","§ 25 (1) TDDDG + Art. 4 (11), 7 GDPR: invalid consent"],["§ 25 (1)：clear and comprehensive information；Art. 13","§ 25 (1): clear and comprehensive information; Art. 13"],null,null,null,null,["停止侵害；监管机构 Art. 58 / 83 (5) a)","Injunction; authority Art. 58 / 83 (5) a)"]], icon:"🍪", l:["V03","V04"], mentor:"ada", judge:"judge", opp:"frost",
  title:["预勾选的饼干","The Pre-Ticked Cookie"],
  role:["消费者保护协会的代理律师","Counsel for a consumer association"],
  sub:["网店的 Cookie Banner 合法吗？§ 25 TDDDG · 同意 · Planet49","Is the shop's cookie banner lawful? § 25 TDDDG · consent · Planet49"],
@@ -319,7 +366,8 @@ const CASES = [
   ["jana","a","一打开网站就弹出 Banner，统计 Cookie 的勾已经帮你勾好了，还写着「继续浏览即表示同意」。","As soon as you open the site a banner pops up: the analytics cookie box is already ticked, and it says ‘By continuing to browse you agree’."],
   ["me","t","我们想要法院做什么？","What do we want the court to do?"],
   ["jana","n","让他们停止这种做法（Unterlassung，停止侵害）。","Make them stop this practice (Unterlassung, injunction)."],
-  ["ada","n","好。先去收集证据（Beweise）。打开网站，用浏览器开发者工具看看 Cookie 到底什么时候被设置。","Good. First collect the evidence (Beweise). Open the website and use the browser's developer tools to see when the cookies are actually set."]]},
+  ["ada","n","好。先去收集证据（Beweise）。打开网站，用浏览器开发者工具看看 Cookie 到底什么时候被设置。","Good. First collect the evidence (Beweise). Open the website and use the browser's developer tools to see when the cookies are actually set."],
+  ["?","ada",["先想一想：Cookie 的规则在 GDPR 里，还是在德国单独的法律里？","First: is the cookie rule in the GDPR or a separate German law?"],[["德国 § 25 TDDDG（转化 ePrivacy 指令）；之后的数据处理再看 GDPR","German § 25 TDDDG (implementing the ePrivacy Directive); later processing under the GDPR"],["只在 GDPR 里","Only in the GDPR"],["没有规则","There is no rule"]],0,["所以 Cookie 题要两层检查：设备层（TDDDG）+ 数据层（GDPR）。","So cookie questions have two layers: device (TDDDG) + data (GDPR)."]]]},
  inv:{bg:"web", lines:[
   ["ada","n","点击画面上的可疑之处。收集到全部线索后才能进入下一步。","Click the suspicious spots on the screen. You need all clues before moving on."]],
   spots:[
@@ -367,17 +415,17 @@ const CASES = [
     ok:[["me","n","Art. 7 (3) GDPR：==It shall be as easy to withdraw as to give consent==。给同意一次点击，撤回却要写信，不行。","Art. 7 (3) GDPR: ==It shall be as easy to withdraw as to give consent==. One click to give, a letter to withdraw — not allowed."]]}],
   end:[["frost","w","……我方没有更多证人了。","…We have no further witnesses."],["judge","n","本庭将进行评议。律师，请你帮助本庭一步一步得出结论。","The court will deliberate. Counsel, please help the court reach a conclusion step by step."]]},
  verdict:{steps:[
-  {p:"Obersatz",q:["第一句（大前提 Obersatz）怎么写？","How do you write the opening sentence (Obersatz)?"],o:[["设置统计 Cookie 可能违反 § 25 (1) TDDDG，前提是没有有效同意且没有例外。","Setting the analytics cookie may violate § 25 (1) TDDDG if there is no valid consent and no exception."],["网店违法了。","The shop broke the law."],["根据 GDPR，Cookie 都是禁止的。","Under the GDPR, cookies are forbidden."]],a:0,why:["Obersatz = 可能的法律后果 + 法条 + 要件。不要一开始就下结论。","Obersatz = possible legal consequence + provision + requirements. Don't start with the conclusion."]},
-  {p:"Definition",q:["Cookie 写入浏览器，属于 § 25 (1) TDDDG 的什么行为？","Writing a cookie into the browser is what under § 25 (1) TDDDG?"],o:[["==storage of information in the terminal equipment==（在终端设备上存储信息）","==storage of information in the terminal equipment=="],["个人数据的传输","a transfer of personal data"],["只有含姓名的 Cookie 才算","only cookies containing names count"]],a:0,why:["§ 25 TDDDG 不要求是个人数据，存储 / 读取任何信息都算。","§ 25 TDDDG does not require personal data; storing or reading any information counts."]},
-  {p:"Subsumtion",q:["统计 Cookie 能适用 § 25 (2) No. 2 的「必需」例外吗？","Does the ‘strictly necessary’ exception of § 25 (2) No. 2 apply to the analytics cookie?"],o:[["不能：统计不是用户要求的服务所必需的","No: analytics is not necessary for the service the user requested"],["能：网店需要统计数据","Yes: the shop needs statistics"],["能：所有 Cookie 都必需","Yes: all cookies are necessary"]],a:0,why:["购物车 Cookie 可以适用例外，统计 Cookie 不行。","The cart cookie falls under the exception; the analytics cookie does not."]},
-  {p:"Subsumtion",q:["有没有有效同意？","Is there valid consent?"],o:[["没有：预先勾选（Planet49）和继续浏览都不是 Art. 4 (11) GDPR 的积极行为，而且 Cookie 在点击前就已设置","No: pre-ticked boxes (Planet49) and browsing are not an affirmative action under Art. 4 (11) GDPR, and the cookie was set before any click"],["有：用户可以取消勾选","Yes: the user could untick"],["有：Banner 写了","Yes: the banner said so"]],a:0,why:["证据 + 法条 + 判决一起用，就是完整的涵摄（Subsumtion）。","Evidence + provision + case law together make a complete subsumption."]},
-  {p:"Ergebnis",q:["结论（Ergebnis）？","Result (Ergebnis)?"],o:[["违反 § 25 (1) TDDDG i.c.w. Art. 4 (11) GDPR → 停止侵害请求成立；购物车 Cookie 不受影响","Violation of § 25 (1) TDDDG i.c.w. Art. 4 (11) GDPR → injunction granted; cart cookie unaffected"],["网店要坐牢","The shop goes to prison"],["所有 Cookie 全部禁止","All cookies are banned"]],a:0,why:["引用时永远写法律缩写（TDDDG / GDPR），否则考试扣 0.25 分。","Always cite with the law's abbreviation (TDDDG / GDPR); otherwise −0.25 in the exam."]}],
+  {t:1,p:"Obersatz",q:["第一句（大前提 Obersatz）怎么写？","How do you write the opening sentence (Obersatz)?"],o:[["设置统计 Cookie 可能违反 § 25 (1) TDDDG，前提是没有有效同意且没有例外。","Setting the analytics cookie may violate § 25 (1) TDDDG if there is no valid consent and no exception."],["网店违法了。","The shop broke the law."],["根据 GDPR，Cookie 都是禁止的。","Under the GDPR, cookies are forbidden."]],a:0,why:["Obersatz = 可能的法律后果 + 法条 + 要件。不要一开始就下结论。","Obersatz = possible legal consequence + provision + requirements. Don't start with the conclusion."]},
+  {t:1,p:"Definition",q:["Cookie 写入浏览器，属于 § 25 (1) TDDDG 的什么行为？","Writing a cookie into the browser is what under § 25 (1) TDDDG?"],o:[["==storage of information in the terminal equipment==（在终端设备上存储信息）","==storage of information in the terminal equipment=="],["个人数据的传输","a transfer of personal data"],["只有含姓名的 Cookie 才算","only cookies containing names count"]],a:0,why:["§ 25 TDDDG 不要求是个人数据，存储 / 读取任何信息都算。","§ 25 TDDDG does not require personal data; storing or reading any information counts."]},
+  {t:1,p:"Subsumtion",q:["统计 Cookie 能适用 § 25 (2) No. 2 的「必需」例外吗？","Does the ‘strictly necessary’ exception of § 25 (2) No. 2 apply to the analytics cookie?"],o:[["不能：统计不是用户要求的服务所必需的","No: analytics is not necessary for the service the user requested"],["能：网店需要统计数据","Yes: the shop needs statistics"],["能：所有 Cookie 都必需","Yes: all cookies are necessary"]],a:0,why:["购物车 Cookie 可以适用例外，统计 Cookie 不行。","The cart cookie falls under the exception; the analytics cookie does not."]},
+  {t:1,p:"Subsumtion",q:["有没有有效同意？","Is there valid consent?"],o:[["没有：预先勾选（Planet49）和继续浏览都不是 Art. 4 (11) GDPR 的积极行为，而且 Cookie 在点击前就已设置","No: pre-ticked boxes (Planet49) and browsing are not an affirmative action under Art. 4 (11) GDPR, and the cookie was set before any click"],["有：用户可以取消勾选","Yes: the user could untick"],["有：Banner 写了","Yes: the banner said so"]],a:0,why:["证据 + 法条 + 判决一起用，就是完整的涵摄（Subsumtion）。","Evidence + provision + case law together make a complete subsumption."]},
+  {t:7,p:"Ergebnis",q:["结论（Ergebnis）？","Result (Ergebnis)?"],o:[["违反 § 25 (1) TDDDG i.c.w. Art. 4 (11) GDPR → 停止侵害请求成立；购物车 Cookie 不受影响","Violation of § 25 (1) TDDDG i.c.w. Art. 4 (11) GDPR → injunction granted; cart cookie unaffected"],["网店要坐牢","The shop goes to prison"],["所有 Cookie 全部禁止","All cookies are banned"]],a:0,why:["引用时永远写法律缩写（TDDDG / GDPR），否则考试扣 0.25 分。","Always cite with the law's abbreviation (TDDDG / GDPR); otherwise −0.25 in the exam."]}],
   text:["**判决**：被告须停止在未取得有效同意的情况下设置统计 Cookie（§ 25 (1) TDDDG i.c.w. Art. 4 (11) GDPR；EuGH C-673/17 Planet49）。预先勾选和「继续浏览」不构成同意；撤回须与给出同意同样容易（Art. 7 (3) GDPR）。购物车 Cookie 属于 § 25 (2) No. 2 TDDDG 的必需例外。","**Judgment**: The defendant must stop setting analytics cookies without valid consent (§ 25 (1) TDDDG i.c.w. Art. 4 (11) GDPR; ECJ C-673/17 Planet49). Pre-ticked boxes and ‘continued browsing’ are not consent; withdrawal must be as easy as giving consent (Art. 7 (3) GDPR). The cart cookie falls under the necessity exception of § 25 (2) No. 2 TDDDG."]},
  learn:["tdddg25","gdpr4_11","planet49","gdpr7","gdpr3"],
  tips:[["考试套路：Cookie 题先 § 25 TDDDG（设备），再 GDPR（之后的个人数据处理）。","Exam pattern: for cookies, first § 25 TDDDG (device), then the GDPR (subsequent processing of personal data)."],["Vueling 因为「继续浏览即同意」被西班牙 AEPD 罚 3 万欧元。","Vueling was fined €30,000 by the Spanish AEPD for ‘continue browsing = consent’."]]},
 
 /* ───────────────────────── 2 U 盘 ───────────────────────── */
-{id:"usb", icon:"💾", l:["V07","V08"], mentor:"ada", judge:"judge", opp:"frost",
+{id:"usb", n:4, tpl:[["Art. 2 / 3：德国诊所","Art. 2 / 3: German clinic"],["Art. 9 (2) h)：健康数据","Art. 9 (2) h): health data"],null,null,["Art. 32 (1) a)：未加密","Art. 32 (1) a): unencrypted"],null,null,["Art. 33 / 34 报告通知；Art. 83 (4) a)；§ 43 (4) BDSG","Art. 33 / 34; Art. 83 (4) a); § 43 (4) BDSG"]], icon:"💾", l:["V07","V08"], mentor:"ada", judge:"judge", opp:"frost",
  title:["诊所被盗的 U 盘","The Stolen USB Stick"],
  role:["诊所的辩护律师（对罚款决定提出异议）","Defence counsel for the clinic (objection to a fine)"],
  sub:["Art. 4 (12) · 33 · 34 · 32 · 83 GDPR · § 43 (4) BDSG","Art. 4 (12) · 33 · 34 · 32 · 83 GDPR · § 43 (4) BDSG"],
@@ -386,7 +434,8 @@ const CASES = [
   ["sommer","w","上周末诊所被盗了。小偷拿走了一个 U 盘，里面有 4 万名患者的姓名和诊断。","Our clinic was burgled last weekend. The thief took a USB stick with names and diagnoses of 40,000 patients."],
   ["sommer","a","我们报告了监管机构，也公开发了通知。结果监管机构反而给我们开了一张很高的罚单（Bußgeldbescheid）！","We notified the supervisory authority and published a notice. And then the authority hit us with a huge fine (Bußgeldbescheid)!"],
   ["ada","t","好的律师不会否认已经发生的事实。我们要找的是：哪些地方监管机构做对了，哪些地方它算错了。","A good lawyer does not deny facts that happened. We look for what the authority got right — and where it got it wrong."],
-  ["me","n","我先看看所有文件和时间线。","Let me look at all the documents and the timeline first."]]},
+  ["me","n","我先看看所有文件和时间线。","Let me look at all the documents and the timeline first."],
+  ["?","ada",["72 小时从什么时候开始算？","When do the 72 hours start?"],[["从控制者「知悉」泄露时","When the controller becomes aware"],["从泄露发生时","When the breach happened"],["从报警时","When the police were called"]],0,["==after having become aware of it==。所以时间线是关键证据。","==after having become aware of it==. So the timeline is key evidence."]]]},
  inv:{bg:"clinic", lines:[["ada","n","时间线在这类案子里最重要。记下每一个时间点。","In breach cases the timeline is everything. Note every timestamp."]],
   spots:[
    {x:18,y:35,icon:"🚓",label:["警方报告","Police report"],c:"c_police",lines:[["me","n","警方报告：入室盗窃发生在**周五晚上**。诊所周末关门。","Police report: the burglary happened on **Friday night**. The clinic is closed at weekends."]]},
@@ -426,17 +475,17 @@ const CASES = [
     ok:[["me","n","档位跟着违反的条文走：Art. 32 属于 ==Articles 25 to 39== → Art. 83 (4) a)，上限 1000 万欧元或 2%。(5) a) 是给 Art. 5、6、7、9 这些基本原则的。","The tier follows the provision infringed: Art. 32 is within ==Articles 25 to 39== → Art. 83 (4) a), max. €10 million or 2 %. (5) a) is for basic principles in Art. 5, 6, 7, 9."],["judge","t","本庭注意到了这一点。","The court takes note."]]}],
   end:[["frost","w","……但是没加密总是事实吧！","…But the missing encryption is still a fact!"],["ada","n","他说得对。我们不否认 Art. 32 的违反，我们争的是正确的法律后果。来，引导法官做出判断。","He's right. We don't deny the Art. 32 violation; we argue for the correct legal consequence. Now guide the judge."]]},
  verdict:{steps:[
-  {p:"1",q:["U 盘被盗是 personal data breach 吗？","Is the stolen USB stick a personal data breach?"],o:[["是：Art. 4 (12) GDPR（loss / unauthorised access），不需要黑客","Yes: Art. 4 (12) GDPR (loss / unauthorised access); no hacker needed"],["不是：只是物品被偷","No: only an object was stolen"]],a:0,why:["==breach of security leading to the … loss … of, or access to, personal data==。","==breach of security leading to the … loss … of, or access to, personal data==."]},
-  {p:"2",q:["Art. 33 报告义务履行了吗？","Was the Art. 33 duty fulfilled?"],o:[["履行了：从周一知悉起约 49 小时","Yes: about 49 h after becoming aware on Monday"],["没有：从周五算超过 72 小时","No: more than 72 h counted from Friday"]],a:0,why:["期限从 ==having become aware== 起算。","The deadline runs from ==having become aware==."]},
-  {p:"3",q:["Art. 34 通知义务呢？","And the Art. 34 duty?"],o:[["履行了：high risk（健康数据），但适用 (3) c) 公开通知","Fulfilled: high risk (health data), but (3) c) public communication applies"],["违反了：必须逐个寄信","Violated: individual letters required"]],a:0,why:["真实案例（ULD Schleswig-Holstein）也是用公开通知。","A real case (ULD Schleswig-Holstein) also used a public notice."]},
-  {p:"4",q:["Art. 32 违反了吗？","Was Art. 32 violated?"],o:[["违反了：未加密的健康数据不符合 ==state of the art==，Art. 32 (1) a) 明确提到加密","Yes: unencrypted health data falls short of the ==state of the art==; Art. 32 (1) a) names encryption"],["没有：被盗是小偷的错","No: the theft is the thief's fault"]],a:0,why:["律师的诚实：承认无法否认的事实，才能在其他点上获得法官信任。德国医疗还要看 § 22 (2) BDSG。","Lawyer's honesty: concede what can't be denied to keep the court's trust on other points. For German health care also see § 22 (2) BDSG."]},
-  {p:"5",q:["正确的罚款依据和考量？","Correct fine basis and criteria?"],o:[["Art. 83 (4) a) i.c.w. Art. 32 GDPR；按 (2) c) 减轻损害、f) 配合监管，罚款应明显降低；且报告内容未经同意不得使用（§ 43 (4) BDSG）","Art. 83 (4) a) i.c.w. Art. 32 GDPR; reduce under (2) c) mitigation and f) cooperation; notification not usable without consent (§ 43 (4) BDSG)"],["Art. 83 (5) a)，维持原罚款","Art. 83 (5) a), fine upheld"],["完全不罚，因为报告了就豁免","No fine at all, reporting gives immunity"]],a:0,why:["§ 43 (4) BDSG ≠ 豁免：用警方报告等其他证据仍可罚。","§ 43 (4) BDSG ≠ immunity: other evidence such as the police report can still support a fine."]}],
+  {t:7,p:"1",q:["U 盘被盗是 personal data breach 吗？","Is the stolen USB stick a personal data breach?"],o:[["是：Art. 4 (12) GDPR（loss / unauthorised access），不需要黑客","Yes: Art. 4 (12) GDPR (loss / unauthorised access); no hacker needed"],["不是：只是物品被偷","No: only an object was stolen"]],a:0,why:["==breach of security leading to the … loss … of, or access to, personal data==。","==breach of security leading to the … loss … of, or access to, personal data==."]},
+  {t:7,p:"2",q:["Art. 33 报告义务履行了吗？","Was the Art. 33 duty fulfilled?"],o:[["履行了：从周一知悉起约 49 小时","Yes: about 49 h after becoming aware on Monday"],["没有：从周五算超过 72 小时","No: more than 72 h counted from Friday"]],a:0,why:["期限从 ==having become aware== 起算。","The deadline runs from ==having become aware==."]},
+  {t:7,p:"3",q:["Art. 34 通知义务呢？","And the Art. 34 duty?"],o:[["履行了：high risk（健康数据），但适用 (3) c) 公开通知","Fulfilled: high risk (health data), but (3) c) public communication applies"],["违反了：必须逐个寄信","Violated: individual letters required"]],a:0,why:["真实案例（ULD Schleswig-Holstein）也是用公开通知。","A real case (ULD Schleswig-Holstein) also used a public notice."]},
+  {t:4,p:"4",q:["Art. 32 违反了吗？","Was Art. 32 violated?"],o:[["违反了：未加密的健康数据不符合 ==state of the art==，Art. 32 (1) a) 明确提到加密","Yes: unencrypted health data falls short of the ==state of the art==; Art. 32 (1) a) names encryption"],["没有：被盗是小偷的错","No: the theft is the thief's fault"]],a:0,why:["律师的诚实：承认无法否认的事实，才能在其他点上获得法官信任。德国医疗还要看 § 22 (2) BDSG。","Lawyer's honesty: concede what can't be denied to keep the court's trust on other points. For German health care also see § 22 (2) BDSG."]},
+  {t:7,p:"5",q:["正确的罚款依据和考量？","Correct fine basis and criteria?"],o:[["Art. 83 (4) a) i.c.w. Art. 32 GDPR；按 (2) c) 减轻损害、f) 配合监管，罚款应明显降低；且报告内容未经同意不得使用（§ 43 (4) BDSG）","Art. 83 (4) a) i.c.w. Art. 32 GDPR; reduce under (2) c) mitigation and f) cooperation; notification not usable without consent (§ 43 (4) BDSG)"],["Art. 83 (5) a)，维持原罚款","Art. 83 (5) a), fine upheld"],["完全不罚，因为报告了就豁免","No fine at all, reporting gives immunity"]],a:0,why:["§ 43 (4) BDSG ≠ 豁免：用警方报告等其他证据仍可罚。","§ 43 (4) BDSG ≠ immunity: other evidence such as the police report can still support a fine."]}],
   text:["**判决**：罚款决定变更。诊所违反 Art. 32 (1) a) GDPR（健康数据未加密），但依法按时报告（Art. 33 (1) GDPR，自知悉起约 49 小时）并以公开通知履行了 Art. 34 (3) c) GDPR。罚款档位应为 Art. 83 (4) a) GDPR（非 (5) a)），并考虑 Art. 83 (2) c)、f) 的减轻因素。诊所的报告未经其同意不得作为证据（§ 43 (4) BDSG），罚款只能依据独立证据（警方报告）。","**Judgment**: The fine is amended. The clinic violated Art. 32 (1) a) GDPR (unencrypted health data) but notified on time (Art. 33 (1) GDPR, ~49 h after awareness) and fulfilled Art. 34 (3) c) GDPR by public communication. The correct tier is Art. 83 (4) a) GDPR (not (5) a)), taking into account the mitigating factors of Art. 83 (2) c), f). The clinic's notification may not be used without its consent (§ 43 (4) BDSG); the fine can rest only on independent evidence (police report)."]},
  learn:["gdpr4_12","gdpr33","gdpr34","gdpr32","bdsg43","gdpr83","gdpr9","bdsg22"],
  tips:[["老师强调：Art. 33 = risk（报告机构），Art. 34 = high risk（通知本人）。","The lecturer stressed: Art. 33 = risk (authority), Art. 34 = high risk (data subjects)."],["加密的 U 盘丢了 → 通常 unlikely to result in a risk → 不用报告，但要按 Art. 33 (5) 记录。","An encrypted stick lost → usually unlikely to result in a risk → no notification, but document under Art. 33 (5)."]]},
 
 /* ───────────────────────── 3 Google Fonts ───────────────────────── */
-{id:"fonts", icon:"🔤", l:["V03","V04","V08"], mentor:"ada", judge:"judge", opp:"frost",
+{id:"fonts", n:2, tpl:[["Art. 3 (1)：德国网站","Art. 3 (1): German website"],["Art. 6 (1)：无合法依据（可本地托管）","Art. 6 (1): no legal basis (self-hosting possible)"],["Art. 13：隐私声明没提","Art. 13: not in privacy notice"],null,null,["（传到美国 Google：Art. 44 ff.）","(transfer to Google US: Art. 44 ff.)"],null,["Art. 82 赔偿 100 €；或 Art. 77 → 58 / 83","Art. 82 €100; or Art. 77 → 58 / 83"]], icon:"🔤", l:["V03","V04","V08"], mentor:"ada", judge:"judge", opp:"frost",
  title:["Google Fonts 的 100 欧元","The €100 Font"],
  role:["原告律师（为 Max 索赔）","Claimant's lawyer (claim for Max)"],
  sub:["Art. 4 (1) · 6 (1) f) · 82 · 77 GDPR · LG München I","Art. 4 (1) · 6 (1) f) · 82 · 77 GDPR · LG München I"],
@@ -446,7 +495,8 @@ const CASES = [
   ["max","n","网站的字体是从 Google 服务器动态加载的（Google Fonts）。浏览器一加载字体，就把我的 IP 交给了 Google。","The fonts are loaded dynamically from Google's servers (Google Fonts). When my browser loads them, it hands my IP to Google."],
   ["ada","n","这里有两条路：向监管机构投诉（Art. 77，公法），或者到法院起诉要赔偿（Art. 82，民事）。Max 想要什么？","Two paths: complain to the authority (Art. 77, public law) or sue for damages (Art. 82, civil law). What does Max want?"],
   ["max","h","我要赔偿！罚款是给国家的，对我没用。","Compensation! Fines go to the state, they don't help me."],
-  ["ada","h","那我们走民事路线。记住：原告要证明 **违反 + 损害 + 因果关系**。","Then the civil route. Remember: the claimant must prove **infringement + damage + causation**."]]},
+  ["ada","h","那我们走民事路线。记住：原告要证明 **违反 + 损害 + 因果关系**。","Then the civil route. Remember: the claimant must prove **infringement + damage + causation**."],
+  ["?","ada",["Art. 82 的钱给谁？Art. 83 的钱给谁？","Who gets Art. 82 money? And Art. 83 money?"],[["82 → 受害人；83 → 国家","82 → victim; 83 → state"],["都给受害人","Both to the victim"],["都给国家","Both to the state"]],0,["民事 vs 公法，两条路可以并行（C-132/21）。","Civil vs public law; both can run in parallel (C-132/21)."]]]},
  inv:{bg:"web", lines:[["ada","n","我们来收集能证明这三点的证据。","Let's collect evidence for those three points."]],
   spots:[
    {x:24,y:34,icon:"🌐",label:["网络请求记录","Network log"],c:"c_har",lines:[["me","s","网络记录：打开首页时，浏览器向 fonts.googleapis.com 发出请求，带着 Max 的 IP。","Network log: on page load the browser requests fonts.googleapis.com, carrying Max's IP."]]},
@@ -480,17 +530,17 @@ const CASES = [
     ok:[["me","n","Art. 82 (1) GDPR 明确包括 ==non-material damage==。失去对自己数据的控制、对数据去向的不适，就是非物质损害。","Art. 82 (1) GDPR expressly covers ==non-material damage==. Losing control over one's data and the resulting unease is non-material damage."]]}],
   end:[["judge","n","本庭需要逐个要件审查。原告律师，请协助。","The court will examine each element. Claimant's counsel, please assist."]]},
  verdict:{steps:[
-  {p:"Anspruch",q:["请求权基础？","Legal basis of the claim?"],o:[["Art. 82 (1) GDPR","Art. 82 (1) GDPR"],["Art. 83 GDPR","Art. 83 GDPR"],["Art. 77 GDPR","Art. 77 GDPR"]],a:0,why:["Art. 83 = 罚款（国家）；Art. 77 = 投诉；只有 Art. 82 给受害人钱。","Art. 83 = fine (state); Art. 77 = complaint; only Art. 82 pays the victim."]},
-  {p:"1",q:["要件 1：违反 GDPR？","Element 1: infringement of the GDPR?"],o:[["有：IP = 个人数据（Art. 4 (1)），传给 Google 没有合法依据（Art. 6 (1)）","Yes: IP = personal data (Art. 4 (1)), transfer to Google without legal basis (Art. 6 (1))"],["没有：IP 不是个人数据","No: IP isn't personal data"]],a:0,why:["本地托管是更温和的手段 → 正当利益不成立。","Self-hosting is a milder means → no legitimate interest."]},
-  {p:"2",q:["要件 2：损害？","Element 2: damage?"],o:[["非物质损害：失去对数据的控制、不适感","Non-material: loss of control, unease"],["必须有金钱损失","There must be financial loss"]],a:0,why:["==material or non-material damage==。","==material or non-material damage==."]},
-  {p:"3",q:["要件 3：因果关系？","Element 3: causation?"],o:[["有：正是网站加载 Google Fonts 导致 IP 被传","Yes: the website's loading of Google Fonts caused the transfer"],["没有：是 Google 的责任","No: Google is responsible"]],a:0,why:["==as a result of an infringement==。","==as a result of an infringement==."]},
-  {p:"Höhe",q:["赔偿金额？（真实案例 LG München I, 3 O 17493/20）","Amount? (real case LG München I, 3 O 17493/20)"],o:[["100 欧元","€100"],["5,000 欧元","€5,000"],["2,000 万欧元","€20 million"]],a:0,why:["Art. 82 通常 100–500 欧元；输方承担诉讼费。","Art. 82 awards are usually €100–500; the loser pays costs."]}],
+  {t:7,p:"Anspruch",q:["请求权基础？","Legal basis of the claim?"],o:[["Art. 82 (1) GDPR","Art. 82 (1) GDPR"],["Art. 83 GDPR","Art. 83 GDPR"],["Art. 77 GDPR","Art. 77 GDPR"]],a:0,why:["Art. 83 = 罚款（国家）；Art. 77 = 投诉；只有 Art. 82 给受害人钱。","Art. 83 = fine (state); Art. 77 = complaint; only Art. 82 pays the victim."]},
+  {t:1,p:"1",q:["要件 1：违反 GDPR？","Element 1: infringement of the GDPR?"],o:[["有：IP = 个人数据（Art. 4 (1)），传给 Google 没有合法依据（Art. 6 (1)）","Yes: IP = personal data (Art. 4 (1)), transfer to Google without legal basis (Art. 6 (1))"],["没有：IP 不是个人数据","No: IP isn't personal data"]],a:0,why:["本地托管是更温和的手段 → 正当利益不成立。","Self-hosting is a milder means → no legitimate interest."]},
+  {t:7,p:"2",q:["要件 2：损害？","Element 2: damage?"],o:[["非物质损害：失去对数据的控制、不适感","Non-material: loss of control, unease"],["必须有金钱损失","There must be financial loss"]],a:0,why:["==material or non-material damage==。","==material or non-material damage==."]},
+  {t:7,p:"3",q:["要件 3：因果关系？","Element 3: causation?"],o:[["有：正是网站加载 Google Fonts 导致 IP 被传","Yes: the website's loading of Google Fonts caused the transfer"],["没有：是 Google 的责任","No: Google is responsible"]],a:0,why:["==as a result of an infringement==。","==as a result of an infringement==."]},
+  {t:7,p:"Höhe",q:["赔偿金额？（真实案例 LG München I, 3 O 17493/20）","Amount? (real case LG München I, 3 O 17493/20)"],o:[["100 欧元","€100"],["5,000 欧元","€5,000"],["2,000 万欧元","€20 million"]],a:0,why:["Art. 82 通常 100–500 欧元；输方承担诉讼费。","Art. 82 awards are usually €100–500; the loser pays costs."]}],
   text:["**判决**：被告须向原告支付 100 欧元（Art. 82 (1) GDPR）。动态加载 Google Fonts 使原告的 IP 地址（个人数据，Art. 4 (1) GDPR）在没有合法依据（Art. 6 (1) GDPR）的情况下被传给 Google；本地托管是可行的替代手段。原告失去对数据的控制构成非物质损害。另：原告也可以依 Art. 77 GDPR 向监管机构投诉，两条路可以并行（C-132/21）。","**Judgment**: The defendant shall pay the claimant €100 (Art. 82 (1) GDPR). Loading Google Fonts dynamically transmitted the claimant's IP address (personal data, Art. 4 (1) GDPR) to Google without a legal basis (Art. 6 (1) GDPR); self-hosting was a viable alternative. The loss of control constitutes non-material damage. The claimant could also complain to the authority under Art. 77 GDPR; both routes can run in parallel (C-132/21)."]},
  learn:["gdpr82","gdpr4_1","gdpr6","gdpr77","gdpr83","gdpr13"],
  tips:[["Art. 82 vs 77/83：民事（平等双方，钱给原告）vs 公法（国家 vs 公司，罚款给国家）。","Art. 82 vs 77/83: civil (equals, money to claimant) vs public law (state v company, fine to state)."],["课件案例：大学多元化宣传照片未经同意使用 → 5,000 欧元。","Slide case: university diversity photo used without consent → €5,000."]]},
 
 /* ───────────────────────── 4 DPO / 呼叫中心 ───────────────────────── */
-{id:"dpo", doc:["罚 款 决 定","FINE DECISION"], icon:"📞", l:["V07","V08","V09"], mentor:"yildiz", judge:"yildiz", opp:null,
+{id:"dpo", n:5, tpl:[["Art. 3 (1)：德国公司","Art. 3 (1): German company"],null,null,null,["Art. 32 (1)：电话验证不足","Art. 32 (1): weak phone authentication"],null,null,["Art. 83 (4) a)（Art. 32、37、38）；Art. 58 (2) d)","Art. 83 (4) a) (Art. 32, 37, 38); Art. 58 (2) d)"]], doc:["罚 款 决 定","FINE DECISION"], icon:"📞", l:["V07","V08","V09"], mentor:"yildiz", judge:"yildiz", opp:null,
  title:["CEO 自封数据保护官","The CEO Who Appointed Himself DPO"],
  role:["监管机构调查员","Investigator at the data protection authority"],
  sub:["Art. 37–39 · 32 · 83 · 58 GDPR · § 38 BDSG · C-807/21","Art. 37–39 · 32 · 83 · 58 GDPR · § 38 BDSG · C-807/21"],
@@ -499,7 +549,8 @@ const CASES = [
   ["yildiz","n","我是处长 Dr. Selin Yildiz。我们收到一个投诉：KlarSoft GmbH 的客服电话只问姓名和生日，就把客户的新手机号告诉了一个陌生人。","I'm Dr. Selin Yildiz, head of unit. We received a complaint: KlarSoft GmbH's hotline gave a customer's new phone number to a stranger after asking only for name and date of birth."],
   ["yildiz","t","而且我们多次要求他们告诉我们数据保护官（DPO）是谁，一直没有回音。","And we asked them several times who their data protection officer (DPO) is — no answer."],
   ["me","n","听起来像课件上的 1&1 和 Rapidata 两个案例的结合。","Sounds like a mix of the 1&1 and Rapidata cases from the slides."],
-  ["yildiz","h","没错。去调查吧。调查员也要讲证据：我们的决定会被法院审查。","Exactly. Go investigate. Investigators need evidence too — courts will review our decision."]]},
+  ["yildiz","h","没错。去调查吧。调查员也要讲证据：我们的决定会被法院审查。","Exactly. Go investigate. Investigators need evidence too — courts will review our decision."],
+  ["?","yildiz",["罚款档位由什么决定？","What determines the fine tier?"],[["被违反的条文：Art. 25–39 → 83 (4)；Art. 5、6、7、9 → 83 (5)","The infringed article: Art. 25–39 → 83 (4); Art. 5, 6, 7, 9 → 83 (5)"],["公司大小","Company size"],["监管机构的心情","The authority's mood"]],0,["记住这个对应关系，考试常考。","Remember this mapping; it's often tested."]]]},
  inv:{bg:"server", lines:[["yildiz","n","依 Art. 58 (1) GDPR 我们有调查权，可以要求提供信息。","Under Art. 58 (1) GDPR we have investigative powers and can demand information."]],
   spots:[
    {x:20,y:32,icon:"👥",label:["员工名单","Staff list"],c:"c_staff",lines:[["me","n","KlarSoft 有 30 名员工，几乎每个人每天都在用 CRM 处理客户数据。","KlarSoft has 30 employees; almost all of them process customer data in the CRM every day."]]},
@@ -538,16 +589,16 @@ const CASES = [
   end:[["yildiz","n","听证结束。现在请你起草罚款决定（Bußgeldbescheid）的核心部分。","Hearing closed. Now draft the core of the fine decision (Bußgeldbescheid)."]]},
  verdict:{steps:[
   {p:"1",q:["DPO 方面违反了什么？","What was violated regarding the DPO?"],o:[["Art. 37 (4) GDPR i.c.w. § 38 (1) BDSG（未任命）+ Art. 38 (6) GDPR（CEO 利益冲突）","Art. 37 (4) GDPR i.c.w. § 38 (1) BDSG (no DPO) + Art. 38 (6) GDPR (CEO conflict)"],["没有违反，CEO 已经是 DPO","Nothing, the CEO is the DPO now"]],a:0,why:["Rapidata GmbH：不任命 DPO，BfDI 罚 1 万欧元。","Rapidata GmbH: no DPO, fined €10,000 by the BfDI."]},
-  {p:"2",q:["电话验证？","Phone authentication?"],o:[["违反 Art. 32 (1) GDPR：验证不足，任何人可冒充客户","Violates Art. 32 (1) GDPR: insufficient authentication lets anyone impersonate a customer"],["合法，行业惯例","Lawful, industry standard"]],a:0,why:["行业惯例 ≠ state of the art。","Industry habit ≠ state of the art."]},
-  {p:"3",q:["罚款档位？","Fine tier?"],o:[["Art. 83 (4) a) GDPR（Art. 32、37、38 都在 25–39 之内）","Art. 83 (4) a) GDPR (Art. 32, 37, 38 are within 25–39)"],["Art. 83 (5) a) GDPR","Art. 83 (5) a) GDPR"]],a:0,why:["档位跟着违反的条文走。","The tier follows the infringed provision."]},
-  {p:"4",q:["上限和过错？","Cap and fault?"],o:[["上限 = 集团营业额 2% = 4000 万欧元；CEO 忽视 IT 主管的警告 → 过失（C-807/21）","Cap = 2 % of group turnover = €40 m; CEO ignored the IT lead's warning → negligence (C-807/21)"],["上限 1000 万；必须先指认员工","Cap €10 m; an employee must be identified first"]],a:0,why:["上限不是罚款金额；具体金额按 Art. 83 (2) a)–k) 考量（如 b) 故意或过失）。","The cap is not the fine; the amount follows Art. 83 (2) a)–k) (e.g. b) intent or negligence)."]},
-  {p:"5",q:["除了罚款还能做什么？","Besides the fine?"],o:[["Art. 58 (2) d) GDPR：命令限期任命独立 DPO、改进验证（如客户 PIN）","Art. 58 (2) d) GDPR: order appointment of an independent DPO and better authentication (e.g. customer PIN) within a deadline"],["什么都不能做","Nothing else"]],a:0,why:["监管机构有调查权和纠正权。","Authorities have investigative and corrective powers."]}],
+  {t:4,p:"2",q:["电话验证？","Phone authentication?"],o:[["违反 Art. 32 (1) GDPR：验证不足，任何人可冒充客户","Violates Art. 32 (1) GDPR: insufficient authentication lets anyone impersonate a customer"],["合法，行业惯例","Lawful, industry standard"]],a:0,why:["行业惯例 ≠ state of the art。","Industry habit ≠ state of the art."]},
+  {t:7,p:"3",q:["罚款档位？","Fine tier?"],o:[["Art. 83 (4) a) GDPR（Art. 32、37、38 都在 25–39 之内）","Art. 83 (4) a) GDPR (Art. 32, 37, 38 are within 25–39)"],["Art. 83 (5) a) GDPR","Art. 83 (5) a) GDPR"]],a:0,why:["档位跟着违反的条文走。","The tier follows the infringed provision."]},
+  {t:7,p:"4",q:["上限和过错？","Cap and fault?"],o:[["上限 = 集团营业额 2% = 4000 万欧元；CEO 忽视 IT 主管的警告 → 过失（C-807/21）","Cap = 2 % of group turnover = €40 m; CEO ignored the IT lead's warning → negligence (C-807/21)"],["上限 1000 万；必须先指认员工","Cap €10 m; an employee must be identified first"]],a:0,why:["上限不是罚款金额；具体金额按 Art. 83 (2) a)–k) 考量（如 b) 故意或过失）。","The cap is not the fine; the amount follows Art. 83 (2) a)–k) (e.g. b) intent or negligence)."]},
+  {t:7,p:"5",q:["除了罚款还能做什么？","Besides the fine?"],o:[["Art. 58 (2) d) GDPR：命令限期任命独立 DPO、改进验证（如客户 PIN）","Art. 58 (2) d) GDPR: order appointment of an independent DPO and better authentication (e.g. customer PIN) within a deadline"],["什么都不能做","Nothing else"]],a:0,why:["监管机构有调查权和纠正权。","Authorities have investigative and corrective powers."]}],
   text:["**罚款决定（要点）**：KlarSoft GmbH 违反 Art. 37 (4) GDPR i.c.w. § 38 (1) BDSG（30 名员工却未任命 DPO）、Art. 38 (6) GDPR（CEO 兼任 DPO 存在利益冲突）及 Art. 32 (1) GDPR（仅凭姓名和生日验证身份）。依 Art. 83 (4) a) GDPR 处以罚款；上限按集团全球营业额 2%（Recital 150）计算为 4000 万欧元；公司因忽视内部警告存在过失（Art. 83 (2) b) GDPR；EuGH C-807/21）。另依 Art. 58 (2) d) GDPR 命令限期整改。","**Fine decision (key points)**: KlarSoft GmbH infringed Art. 37 (4) GDPR i.c.w. § 38 (1) BDSG (no DPO despite 30 staff), Art. 38 (6) GDPR (conflict of interest: CEO as DPO) and Art. 32 (1) GDPR (authentication by name and birthday only). A fine is imposed under Art. 83 (4) a) GDPR; the cap is 2 % of group turnover (Recital 150) = €40 m; the company acted negligently by ignoring internal warnings (Art. 83 (2) b) GDPR; ECJ C-807/21). An order to remedy within a deadline is issued under Art. 58 (2) d) GDPR."]},
  learn:["bdsg38","gdpr37","gdpr38","gdpr39","gdpr32","gdpr83","c807","gdpr58"],
  tips:[["DPO 只能建议和监督（Art. 39 (1)），不能叫停处理、不能罚款。","A DPO can only advise and monitor (Art. 39 (1)); it can't stop processing or fine."],["1&1：集团营业额 36.3 亿 × 2% = 7260 万欧元上限。","1&1: group turnover €3.63 bn × 2 % = €72.6 m cap."]]},
 
 /* ───────────────────────── 5 IT 刑法 ───────────────────────── */
-{id:"recipe", doc:["起 诉 书","INDICTMENT"], icon:"🧪", l:["V10"], mentor:"ada", judge:"judge", opp:"frost",
+{id:"recipe", n:7, tpl:[null,null,null,null,null,null,null,["刑法：§ 23 GeschGehG、§ 42 BDSG（不是 GDPR 模板，但同样逐条检查）","Criminal: § 23 GeschGehG, § 42 BDSG (not the GDPR template, but checked element by element)"]], doc:["起 诉 书","INDICTMENT"], icon:"🧪", l:["V10"], mentor:"ada", judge:"judge", opp:"frost",
  title:["汽水配方失窃案","The Stolen Soda Recipe"],
  role:["检察官","Public prosecutor"],
  sub:["IT 刑法三部法律：GeschGehG · § 42 BDSG · StGB","Three laws of IT criminal law: GeschGehG · § 42 BDSG · StGB"],
@@ -556,7 +607,8 @@ const CASES = [
   ["rita","a","我是 Blitzlimo 饮料公司的总经理 Rita Vogt。我们的秘密配方出现在竞争对手的新产品里！","I'm Rita Vogt, MD of the drinks company Blitzlimo. Our secret recipe appeared in a competitor's new product!"],
   ["rita","w","还有，我们 5,000 名客户的姓名和邮箱也被卖给了一家营销公司。","And the names and e-mails of 5,000 customers were sold to a marketing firm."],
   ["ada","t","老师说过：上次将近一半学生只写了 StGB 的几个条文。IT 刑法有**三部不同的法律**，要一部一部检查。","The lecturer said: last time almost half the students only listed a few StGB sections. IT criminal law has **three different laws** — check them one by one."],
-  ["me","n","嫌疑人是实验室主管 Paul Reiter。我们去现场调查。","The suspect is lab head Paul Reiter. Let's investigate."]]},
+  ["me","n","嫌疑人是实验室主管 Paul Reiter。我们去现场调查。","The suspect is lab head Paul Reiter. Let's investigate."],
+  ["?","ada",["IT 刑法的三部法律是？","The three laws of IT criminal law?"],[["GeschGehG、§ 42 BDSG、StGB","GeschGehG, § 42 BDSG, StGB"],["StGB 的 § 202a、202b、202c","StGB §§ 202a, 202b, 202c"],["GDPR、BDSG、TDDDG","GDPR, BDSG, TDDDG"]],0,["三部不同的法律，不是一部法律里的三个条文。","Three different laws, not three sections of one law."]]]},
  inv:{bg:"lab", lines:[["ada","n","刑法要件要一个一个证明，证据要扎实。","Criminal elements must be proven one by one, with solid evidence."]],
   spots:[
    {x:20,y:30,icon:"🔐",label:["保密措施","Secrecy measures"],c:"c_measures",lines:[["me","n","配方文件加密存储；10 家供应商每家只知道一部分（知识分离）；所有员工签了保密协议（NDA）。","The recipe file is encrypted; each of 10 suppliers knows only one part (knowledge separation); all staff signed an NDA."]]},
@@ -601,7 +653,7 @@ const CASES = [
  tips:[["为什么 IT 安全人员要懂 IT 刑法？老师：发现异常时知道可以报警，帮助调查、防范和恢复数据。","Why should IT security staff know IT criminal law? Lecturer: so you know when to involve the police and help investigate, prevent and recover."],["没有保护措施 → 既不是商业秘密（§ 2 GeschGehG），也不构成 § 202a StGB。","No protection measures → neither a trade secret (§ 2 GeschGehG) nor § 202a StGB."]]},
 
 /* ───────────────────────── 6 视频会议合规 ───────────────────────── */
-{id:"meet", doc:["数据保护官意见书","DPO OPINION"], icon:"🎥", l:["V06","V09","V10"], mentor:"ada", judge:"berg", opp:null,
+{id:"meet", n:9, tpl:[["Art. 2 (1)、3 (1)：德国控制者","Art. 2 (1), 3 (1): German controller"],["Art. 6 (1) b)（+ Art. 88、§ 26 BDSG）","Art. 6 (1) b) (+ Art. 88, § 26 BDSG)"],["Art. 13：员工和求职者","Art. 13: staff and applicants"],["Art. 28：先 DPA 再签合同","Art. 28: DPA before contract"],["Art. 32：具体 TOM 附件","Art. 32: concrete TOM annex"],["Art. 44–46：SCC + TIA；Art. 49 不适合","Art. 44–46: SCC + TIA; Art. 49 unsuitable"],["Art. 35：AI 转录 + 面试 → DPIA","Art. 35: AI transcripts + interviews → DPIA"],["Art. 82 / 83 / 58","Art. 82 / 83 / 58"]], doc:["数据保护官意见书","DPO OPINION"], icon:"🎥", l:["V06","V09","V10"], mentor:"ada", judge:"berg", opp:null,
  title:["来自印度的视频会议工具","The Video Tool from India"],
  role:["公司 IT 安全官 / 数据保护官","Company IT security officer / DPO"],
  sub:["改编自课件 Zoho 案例（Slide 182）：Art. 3 · 6 · 13 · 28 · 32 · 44–49 · 35","Adapted from the Zoho slide case (Slide 182): Art. 3 · 6 · 13 · 28 · 32 · 44–49 · 35"],
@@ -610,7 +662,8 @@ const CASES = [
   ["brandl","h","我是销售总监 Brandl。我找到一个超棒的视频会议工具：印度公司 SaffronMeet，有 AI 自动转录、录音存储，价格只有一半！","I'm Brandl, sales director. I found a great video tool: SaffronMeet from India, with AI transcription and recording storage, at half the price!"],
   ["brandl","h","下周一就签合同，你点个头就行。","We sign next Monday; just give it your nod."],
   ["ada","t","（电话里）课件的 Zoho 案例就是这个问题。按老师的清单走：**Art. 2/3 → 6 → 13 → 28 → 32 → 44–46 → 35 → 82/83/58**。","(on the phone) That's the Zoho case from the slides. Follow the lecturer's checklist: **Art. 2/3 → 6 → 13 → 28 → 32 → 44–46 → 35 → 82/83/58**."],
-  ["me","n","先把所有材料拿来看看。","Let me see all the documents first."]]},
+  ["me","n","先把所有材料拿来看看。","Let me see all the documents first."],
+  ["?","ada",["向第三国传输，第一步检查什么？","Third-country transfer: what is step one?"],[["处理本身是否合法（Art. 6 / 9）","Is the processing itself lawful (Art. 6 / 9)?"],["直接签 SCC","Sign SCCs right away"],["看两国外交关系","Check diplomatic relations"]],0,["两步检查：先合法，再传输（Art. 44 subject to the other provisions）。","Two steps: lawful first, then transfer (Art. 44 ‘subject to the other provisions’)."]]]},
  inv:{bg:"meeting", lines:[["ada","n","DPO 的工作是 ==inform and advise==（Art. 39）。你的建议要有依据。","A DPO's job is to ==inform and advise== (Art. 39). Your advice must be well-founded."]],
   spots:[
    {x:22,y:30,icon:"📦",label:["产品说明","Product sheet"],c:"c_offer",lines:[["me","t","录音和 AI 转录存储在**印度**的服务器上；技术支持也在印度，可以远程访问。","Recordings and AI transcripts are stored on servers in **India**; support in India has remote access."]]},
@@ -648,11 +701,11 @@ const CASES = [
     ok:[["me","n","Art. 35 (1)：==in particular using new technologies== 且 ==likely to result in a high risk==。AI 转录 + 求职面试录音 + 第三国传输 → 必须在处理前做 DPIA。","Art. 35 (1): ==in particular using new technologies== and ==likely to result in a high risk==. AI transcription + recorded job interviews + third-country transfer → a DPIA is required before processing."]]}],
   end:[["berg","t","明白了。那数据保护官的正式建议是什么？请一步一步给董事会讲清楚。","Understood. What is the DPO's formal recommendation? Walk the board through it step by step."]]},
  verdict:{steps:[
-  {p:"Art. 2/3",q:["第 1 步：GDPR 适用吗？","Step 1: does the GDPR apply?"],o:[["适用：Art. 2 (1)、3 (1) GDPR，NordWind 是德国的控制者","Yes: Art. 2 (1), 3 (1) GDPR; NordWind is the controller in Germany"],["不适用：服务商在印度","No: provider is in India"]],a:0,why:["员工数据：Art. 88 GDPR + § 26 BDSG 也要看。","Employee data: also check Art. 88 GDPR + § 26 BDSG."]},
-  {p:"Art. 6",q:["第 2 步：公司自己处理是否合法？","Step 2: is our own processing lawful?"],o:[["Art. 6 (1) b) GDPR（劳动合同）；面试录音要单独审查必要性","Art. 6 (1) b) GDPR (employment); interview recordings need a separate necessity check"],["不需要依据","No basis needed"]],a:0,why:["两步检查第 1 步：先问「我自己能不能处理」。","Two-step test, step 1: may I process it myself?"]},
-  {p:"Art. 28",q:["第 3 步：和服务商的关系？","Step 3: relationship with the provider?"],o:[["处理者 → 签 Art. 28 DPA 之后才能签商业合同","Processor → Art. 28 DPA before signing the commercial contract"],["不需要合同","No contract needed"]],a:0,why:["TOM 附件要具体（Art. 32），不能只写「服务器很安全」。","The TOM annex must be concrete (Art. 32), not just ‘servers are secure’."]},
-  {p:"Art. 44–46",q:["第 4 步：传到印度？","Step 4: transfer to India?"],o:[["先找欧洲 / 自托管替代（如 BigBlueButton）；否则 SCC + TIA + 补充措施","First look for EU / self-hosted alternatives (e.g. BigBlueButton); otherwise SCCs + TIA + supplementary measures"],["员工同意（Art. 49）就够","Employee consent (Art. 49) is enough"]],a:0,why:["老师：BTU 用本地托管的开源 BigBlueButton 证明不必用第三国工具。","Lecturer: BTU shows with self-hosted BigBlueButton that a third-country tool isn't necessary."]},
-  {p:"Art. 35 / 13",q:["第 5 步：还要做什么？","Step 5: what else?"],o:[["处理前做 DPIA（Art. 35）；更新告知（Art. 13）；落实 Art. 32 TOM","DPIA before processing (Art. 35); update information (Art. 13); implement Art. 32 TOMs"],["什么都不用","Nothing"]],a:0,why:["不合规的风险：Art. 82 赔偿、Art. 83 罚款、Art. 58 禁止处理。","Risks if non-compliant: Art. 82 damages, Art. 83 fines, Art. 58 processing ban."]}],
+  {t:0,p:"Art. 2/3",q:["第 1 步：GDPR 适用吗？","Step 1: does the GDPR apply?"],o:[["适用：Art. 2 (1)、3 (1) GDPR，NordWind 是德国的控制者","Yes: Art. 2 (1), 3 (1) GDPR; NordWind is the controller in Germany"],["不适用：服务商在印度","No: provider is in India"]],a:0,why:["员工数据：Art. 88 GDPR + § 26 BDSG 也要看。","Employee data: also check Art. 88 GDPR + § 26 BDSG."]},
+  {t:1,p:"Art. 6",q:["第 2 步：公司自己处理是否合法？","Step 2: is our own processing lawful?"],o:[["Art. 6 (1) b) GDPR（劳动合同）；面试录音要单独审查必要性","Art. 6 (1) b) GDPR (employment); interview recordings need a separate necessity check"],["不需要依据","No basis needed"]],a:0,why:["两步检查第 1 步：先问「我自己能不能处理」。","Two-step test, step 1: may I process it myself?"]},
+  {t:3,p:"Art. 28",q:["第 3 步：和服务商的关系？","Step 3: relationship with the provider?"],o:[["处理者 → 签 Art. 28 DPA 之后才能签商业合同","Processor → Art. 28 DPA before signing the commercial contract"],["不需要合同","No contract needed"]],a:0,why:["TOM 附件要具体（Art. 32），不能只写「服务器很安全」。","The TOM annex must be concrete (Art. 32), not just ‘servers are secure’."]},
+  {t:5,p:"Art. 44–46",q:["第 4 步：传到印度？","Step 4: transfer to India?"],o:[["先找欧洲 / 自托管替代（如 BigBlueButton）；否则 SCC + TIA + 补充措施","First look for EU / self-hosted alternatives (e.g. BigBlueButton); otherwise SCCs + TIA + supplementary measures"],["员工同意（Art. 49）就够","Employee consent (Art. 49) is enough"]],a:0,why:["老师：BTU 用本地托管的开源 BigBlueButton 证明不必用第三国工具。","Lecturer: BTU shows with self-hosted BigBlueButton that a third-country tool isn't necessary."]},
+  {t:6,p:"Art. 35 / 13",q:["第 5 步：还要做什么？","Step 5: what else?"],o:[["处理前做 DPIA（Art. 35）；更新告知（Art. 13）；落实 Art. 32 TOM","DPIA before processing (Art. 35); update information (Art. 13); implement Art. 32 TOMs"],["什么都不用","Nothing"]],a:0,why:["不合规的风险：Art. 82 赔偿、Art. 83 罚款、Art. 58 禁止处理。","Risks if non-compliant: Art. 82 damages, Art. 83 fines, Art. 58 processing ban."]}],
   text:["**数据保护官意见**：目前不批准。GDPR 适用（Art. 2 (1)、3 (1) GDPR）；自身处理依据为 Art. 6 (1) b) GDPR。上线前必须：① 签订 Art. 28 (3) GDPR 数据处理协议（含具体 TOM，Art. 32 GDPR）；② 印度无充分性决定 → 优先选择欧盟内或自托管方案（如 BigBlueButton），否则签 SCC（Art. 46 (2) c) GDPR）并完成 TIA；Art. 49 GDPR 不适合作为常规依据；③ 处理前进行 DPIA（Art. 35 (1) GDPR）；④ 更新员工和求职者的告知（Art. 13 GDPR）。否则面临 Art. 82、83、58 GDPR 的风险。","**DPO opinion**: Not approved for now. The GDPR applies (Art. 2 (1), 3 (1) GDPR); our own processing rests on Art. 6 (1) b) GDPR. Before go-live: ① sign an Art. 28 (3) GDPR DPA (with concrete TOMs, Art. 32 GDPR); ② India has no adequacy decision → prefer an EU or self-hosted solution (e.g. BigBlueButton), otherwise SCCs (Art. 46 (2) c) GDPR) plus a TIA; Art. 49 GDPR is not a routine basis; ③ carry out a DPIA before processing (Art. 35 (1) GDPR); ④ update information for staff and applicants (Art. 13 GDPR). Otherwise risks under Art. 82, 83, 58 GDPR."]},
  learn:["gdpr3","gdpr6","gdpr28","gdpr32","gdpr44","gdpr45","gdpr46","gdpr49","gdpr35","gdpr13","gdpr39"],
  tips:[["考试的大案例题（分数最多）就是这种「逐条检查」结构，按清单写不会漏。","The big exam case (most points) has exactly this checklist structure; follow it and you won't miss anything."],["美国：DPF 认证企业有充分性决定 (EU) 2023/1795，要在 dataprivacyframework.gov 查名单。","US: DPF-certified companies are covered by adequacy decision (EU) 2023/1795; check the list on dataprivacyframework.gov."]]}
@@ -698,6 +751,7 @@ function charSVG(id, ex){
   if(c.coat) s+=`<path d="M70 196v44M130 196v44" stroke="#c9d3dd" stroke-width="3"/>`;
  }
  if(c.badge) s+=`<circle cx="136" cy="196" r="7" fill="#f2c14e" stroke="${O}" stroke-width="2"/><path d="M132 196h8M136 192v8" stroke="${O}" stroke-width="1.5"/>`;
+ if(ex==="p"){ s+=`<path d="M150 200Q176 176 196 150" stroke="${c.suit}" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M150 200Q176 176 196 150" stroke="${O}" stroke-width="3" fill="none" opacity=".5"/><circle cx="196" cy="148" r="11" fill="${sk}" stroke="${O}" stroke-width="3"/><path d="M200 142l14-14" stroke="${sk}" stroke-width="7" stroke-linecap="round"/><path d="M200 142l14-14" stroke="${O}" stroke-width="2" stroke-linecap="round" opacity=".6"/>`; }
  // ears + head
  s+=`<ellipse cx="54" cy="106" rx="8" ry="12" fill="${sk}" stroke="${O}" stroke-width="3"/><ellipse cx="146" cy="106" rx="8" ry="12" fill="${sk}" stroke="${O}" stroke-width="3"/>`;
  s+=`<ellipse cx="100" cy="100" rx="47" ry="54" fill="${sk}" stroke="${O}" stroke-width="3"/>`;
@@ -720,7 +774,7 @@ function charSVG(id, ex){
  // face by expression
  ex = ex||"n";
  const eyeL=78, eyeR=122, ey=104;
- const brow = {n:[0,0],h:[-2,-2],s:[-8,-8],t:[-6,2],a:[6,6],w:[-4,4]}[ex]||[0,0];
+ const brow = {n:[0,0],h:[-2,-2],s:[-8,-8],t:[-6,2],a:[6,6],w:[-4,4],p:[6,6]}[ex]||[0,0];
  s+=`<path d="M${eyeL-11} ${ey-14+brow[0]}L${eyeL+10} ${ey-14-brow[0]/2}" stroke="${O}" stroke-width="4" stroke-linecap="round"/>`;
  s+=`<path d="M${eyeR-10} ${ey-14-brow[1]/2}L${eyeR+11} ${ey-14+brow[1]}" stroke="${O}" stroke-width="4" stroke-linecap="round"/>`;
  if(ex==="h"){
@@ -735,6 +789,7 @@ function charSVG(id, ex){
  s+=`<path d="M100 110Q96 122 102 124" stroke="${O}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>`;
  if(ex==="h") s+=`<ellipse cx="66" cy="124" rx="8" ry="4" fill="#ff8fa3" opacity=".5"/><ellipse cx="134" cy="124" rx="8" ry="4" fill="#ff8fa3" opacity=".5"/>`;
  const M = {
+  p:`<path d="M84 134Q100 150 116 134Z" fill="#8a2c3b" stroke="${O}" stroke-width="3"/>`,
   n:`<path d="M88 136Q100 144 112 136" stroke="${O}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   h:`<path d="M84 132Q100 154 116 132Z" fill="#8a2c3b" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`,
   s:`<ellipse cx="100" cy="140" rx="8" ry="10" fill="#8a2c3b" stroke="${O}" stroke-width="3"/>`,
@@ -752,7 +807,7 @@ function charSVG(id, ex){
 /* 场景背景 800×450 */
 const BGS = {
  office:`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9c7"/><stop offset="1" stop-color="#f6c98f"/></linearGradient></defs><rect width="800" height="450" fill="url(#g1)"/><rect x="60" y="60" width="220" height="170" rx="8" fill="#bfe6ff" stroke="#6b4a2b" stroke-width="10"/><path d="M170 60v170M60 145h220" stroke="#6b4a2b" stroke-width="6"/><path d="M80 210l50-60 40 40 40-30 50 50" fill="#9fd29a" opacity=".7"/><rect x="520" y="50" width="230" height="250" fill="#8b5a33" stroke="#5c3a1e" stroke-width="6"/>${[0,1,2].map(r=>[0,1,2,3,4,5,6,7].map(i=>`<rect x="${532+i*27}" y="${62+r*80}" width="20" height="64" fill="${['#c0392b','#2e86de','#27ae60','#f39c12','#8e44ad','#16a085','#d35400','#34495e'][(i+r*3)%8]}" stroke="#3b2412" stroke-width="2"/>`).join('')).join('')}<rect x="0" y="330" width="800" height="120" fill="#a8743f"/><rect x="0" y="330" width="800" height="10" fill="#7a5128"/><text x="400" y="40" font-size="22" text-anchor="middle" fill="#6b4a2b" font-weight="700">Kanzlei Kranich · 律师事务所</text>`,
- court:`<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b2a"/><stop offset="1" stop-color="#4b2c17"/></linearGradient></defs><rect width="800" height="450" fill="url(#g2)"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${i*90+10}" y="0" width="70" height="300" fill="#8a5a36" opacity=".45"/>`).join('')}<circle cx="400" cy="80" r="48" fill="#f2c14e" stroke="#5c3a1e" stroke-width="5"/><path d="M400 50v58M372 64h56M372 64l-12 26h24ZM428 64l-12 26h24Z" stroke="#5c3a1e" stroke-width="4" fill="#ffe7a3"/><rect x="0" y="300" width="800" height="150" fill="#5c3a1e"/><rect x="160" y="290" width="480" height="40" rx="6" fill="#9b6436" stroke="#3b2412" stroke-width="5"/><rect x="0" y="380" width="800" height="70" fill="#3b2412"/>`,
+ court:`<defs><linearGradient id="cw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5634"/><stop offset="1" stop-color="#5a3420"/></linearGradient><radialGradient id="cl" cx=".5" cy=".25" r=".6"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs><rect width="800" height="450" fill="url(#cw)"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*100+8}" y="30" width="84" height="250" rx="4" fill="#9a6440" stroke="#4a2a16" stroke-width="3" opacity=".7"/><rect x="${i*100+20}" y="44" width="60" height="100" rx="3" fill="none" stroke="#c48a5c" stroke-width="2" opacity=".6"/><rect x="${i*100+20}" y="156" width="60" height="110" rx="3" fill="none" stroke="#c48a5c" stroke-width="2" opacity=".6"/>`).join('')}<rect width="800" height="450" fill="url(#cl)"/><rect x="0" y="0" width="800" height="26" fill="#3b2012"/>${[60,740].map(x=>`<rect x="${x-18}" y="26" width="36" height="290" fill="#c9a56b" stroke="#4a2a16" stroke-width="4"/><rect x="${x-26}" y="26" width="52" height="16" fill="#e0c088" stroke="#4a2a16" stroke-width="3"/><rect x="${x-26}" y="300" width="52" height="16" fill="#e0c088" stroke="#4a2a16" stroke-width="3"/>`).join('')}<path d="M150 26h500v24H150z" fill="#7a1f2b"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${150+i*50} 50q25 26 50 0" fill="#7a1f2b" stroke="#4d1019" stroke-width="2"/>`).join('')}<circle cx="400" cy="118" r="58" fill="#f2c14e" stroke="#4a2a16" stroke-width="6"/><circle cx="400" cy="118" r="46" fill="#ffdf7e" stroke="#c99a2e" stroke-width="3"/><path d="M400 82v66M366 98h68M366 98l-16 30h32ZM434 98l-16 30h32ZM384 150h32" stroke="#5c3a1e" stroke-width="5" fill="#fff3c4" stroke-linejoin="round"/><text x="400" y="205" text-anchor="middle" font-size="16" font-weight="800" fill="#ffe7a3" letter-spacing="4">IM NAMEN DES VOLKES</text><rect x="0" y="300" width="800" height="150" fill="#4a2a16"/><rect x="170" y="268" width="460" height="56" rx="6" fill="#a8703f" stroke="#2e1a0c" stroke-width="5"/><rect x="186" y="280" width="428" height="32" rx="4" fill="none" stroke="#d6a26e" stroke-width="3"/><rect x="0" y="372" width="800" height="78" fill="#2e1a0c"/>${[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(i=>`<rect x="${i*52}" y="372" width="4" height="78" fill="#4a2a16"/>`).join('')}`,
  clinic:`<rect width="800" height="450" fill="#e7f6f7"/><rect x="0" y="0" width="800" height="70" fill="#bfe3e6"/><rect x="80" y="110" width="160" height="200" rx="10" fill="#fff" stroke="#7fb7bd" stroke-width="5"/><path d="M160 150v60M130 180h60" stroke="#e74c3c" stroke-width="18" stroke-linecap="round"/><rect x="520" y="100" width="200" height="220" fill="#d8e9ec" stroke="#7fb7bd" stroke-width="5"/>${[0,1,2,3].map(i=>`<rect x="535" y="${115+i*50}" width="170" height="38" fill="#f4fbfc" stroke="#7fb7bd" stroke-width="3"/><circle cx="620" cy="${134+i*50}" r="4" fill="#7fb7bd"/>`).join('')}<rect x="0" y="330" width="800" height="120" fill="#cfe1e3"/><text x="400" y="45" font-size="22" text-anchor="middle" fill="#2c6e74" font-weight="700">Praxis Dr. Sommer</text>`,
  web:`<rect width="800" height="450" fill="#dfe6f3"/><rect x="40" y="30" width="720" height="390" rx="14" fill="#fff" stroke="#5a6b8c" stroke-width="5"/><rect x="40" y="30" width="720" height="44" rx="14" fill="#c9d4ea"/><circle cx="70" cy="52" r="8" fill="#ff6b6b"/><circle cx="95" cy="52" r="8" fill="#ffd166"/><circle cx="120" cy="52" r="8" fill="#06d6a0"/><rect x="150" y="40" width="460" height="24" rx="12" fill="#fff"/><text x="165" y="58" font-size="14" fill="#555">https://www.example-shop.de</text><rect x="70" y="95" width="660" height="70" rx="8" fill="#ffe0b8"/><text x="400" y="140" text-anchor="middle" font-size="28" font-weight="800" fill="#b5651d">🍪 SHOP · YOGA · STUDIO</text>${[0,1,2].map(i=>`<rect x="${90+i*215}" y="185" width="190" height="120" rx="10" fill="#f2f4f8" stroke="#ccd" stroke-width="2"/>`).join('')}<rect x="90" y="320" width="620" height="88" rx="10" fill="#2f3e5c"/><text x="400" y="352" text-anchor="middle" font-size="16" fill="#fff">Cookie-Einstellungen · Datenschutz</text><rect x="300" y="366" width="200" height="30" rx="15" fill="#06d6a0"/>`,
  server:`<rect width="800" height="450" fill="#1d2433"/>${[0,1,2,3,4,5].map(i=>`<rect x="${40+i*125}" y="60" width="100" height="280" rx="6" fill="#2c3650" stroke="#0e1320" stroke-width="4"/>${[0,1,2,3,4,5,6].map(j=>`<rect x="${50+i*125}" y="${72+j*38}" width="80" height="28" fill="#39466a"/><circle cx="${62+i*125}" cy="${86+j*38}" r="4" fill="${(i+j)%3?'#3ddc97':'#ffd166'}"/>`).join('')}`).join('')}<rect x="0" y="350" width="800" height="100" fill="#141a26"/><text x="400" y="40" text-anchor="middle" font-size="20" fill="#9fb3d9" font-weight="700">KlarSoft GmbH · CRM &amp; Hotline</text>`,
@@ -761,34 +816,432 @@ const BGS = {
  meeting:`<rect width="800" height="450" fill="#eaf4ef"/><rect x="200" y="50" width="400" height="200" rx="10" fill="#1d3b2f" stroke="#0f2219" stroke-width="6"/><text x="400" y="130" text-anchor="middle" font-size="26" fill="#bff0d6" font-weight="700">🎥 SaffronMeet</text><text x="400" y="170" text-anchor="middle" font-size="16" fill="#bff0d6">AI-Transkription · Aufzeichnung · Server: Indien</text><ellipse cx="400" cy="380" rx="360" ry="60" fill="#8b5e3c"/><ellipse cx="400" cy="370" rx="340" ry="48" fill="#a8743f"/><text x="400" y="30" text-anchor="middle" font-size="18" fill="#2d6a4f" font-weight="700">NordWind AG · Vorstand</text>`
 };
 
+/* 补充：新法条、考试模板、缩写与术语卡、基础题 */
+Object.assign(LAW, {
+ gdpr4_2: {cite:"Art. 4 (2) GDPR", de:"Verarbeitung", t:["处理（定义）","Processing (definition)"], l:"V03", s:32,
+  en:"‘processing’ means ==any operation or set of operations== which is performed on personal data … such as ==collection, recording==, organisation, structuring, ==storage==, adaptation or alteration, retrieval, consultation, ==use, disclosure by transmission==, dissemination …, ==erasure or destruction==",
+  zh:"几乎所有对个人数据的操作都是「处理」：收集、存储、查询、使用、传输、删除……", k:"处理 定义 processing 存储 传输"},
+ gdpr4_5: {cite:"Art. 4 (5) GDPR", de:"Pseudonymisierung", t:["假名化（定义）","Pseudonymisation (definition)"], l:"V03", s:32,
+  en:"‘pseudonymisation’ means the processing of personal data in such a manner that the personal data ==can no longer be attributed to a specific data subject without the use of additional information==, provided that such additional information is ==kept separately== …",
+  zh:"没有额外信息就对应不到具体的人，额外信息要分开保管。假名化数据仍是个人数据（≠ 匿名化）。", k:"假名 匿名 pseudonym 定义"},
+ gdpr4_7: {cite:"Art. 4 (7) GDPR", de:"Verantwortlicher", t:["控制者（定义）","Controller (definition)"], l:"V06", s:58,
+  en:"‘controller’ means the natural or legal person, public authority, agency or other body which, ==alone or jointly with others, determines the purposes and means== of the processing of personal data",
+  zh:"决定「为什么处理（目的）」和「怎么处理（手段）」的人。", k:"控制者 定义 controller Verantwortlicher 谁负责"},
+ gdpr4_8: {cite:"Art. 4 (8) GDPR", de:"Auftragsverarbeiter", t:["处理者（定义）","Processor (definition)"], l:"V06", s:58,
+  en:"‘processor’ means a natural or legal person … which processes personal data ==on behalf of the controller==",
+  zh:"代表控制者、按其指示处理数据的服务商（云、IT 外包、聊天机器人供应商……）。", k:"处理者 定义 processor 外包 服务商"},
+ gdpr25: {cite:"Art. 25 GDPR", de:"Datenschutz durch Technikgestaltung und datenschutzfreundliche Voreinstellungen", t:["设计与默认的数据保护","Data protection by design and by default"], l:"V06", s:59,
+  en:"(1) … implement appropriate technical and organisational measures, such as ==pseudonymisation==, which are designed to implement data-protection principles, such as ==data minimisation== … (2) … ensuring that, ==by default==, only personal data which are ==necessary for each specific purpose== … are processed.",
+  zh:"一开始设计系统时就考虑数据保护；默认设置只处理必要的数据（比如默认不录音）。也是「要求 IT 安全的条文」之一。", k:"设计 默认 privacy by design default 最小化"},
+ gdpr26: {cite:"Art. 26 GDPR", de:"Gemeinsam Verantwortliche", t:["共同控制者","Joint controllers"], l:"V06", s:58,
+  en:"(1) Where two or more controllers ==jointly determine the purposes and means== of processing, they shall be joint controllers. They shall … determine their respective responsibilities … by means of ==an arrangement between them== …",
+  zh:"两方共同决定目的和手段 → 共同控制者，要签共同控制协议（≠ Art. 28 的处理者合同）。", k:"共同 控制者 joint controller 协议"},
+ gdpr30: {cite:"Art. 30 GDPR", de:"Verzeichnis von Verarbeitungstätigkeiten", t:["处理活动记录","Records of processing activities"], l:"V06", s:58,
+  en:"(1) Each controller … shall maintain a ==record of processing activities== under its responsibility … (5) The obligations … shall not apply to an enterprise … ==employing fewer than 250 persons== unless the processing … is likely to result in a risk …, the processing is ==not occasional==, or the processing includes special categories …",
+  zh:"控制者要记录处理活动。「250 人以下」的例外在这里，而且几乎总被 (5) 的反例外排除。跟 DPO 无关！", k:"记录 250 records 处理活动 清单"},
+ bdsg26: {cite:"§ 26 BDSG", de:"Datenverarbeitung für Zwecke des Beschäftigungsverhältnisses", t:["员工数据处理（德国）","Employee data (Germany)"], l:"V03", s:34,
+  en:"(1) Personal data of employees may be processed for ==employment-related purposes== where ==necessary== for hiring decisions or, after hiring, for carrying out or terminating the employment contract …",
+  zh:"员工数据：Art. 88 GDPR 开放条款 + § 26 BDSG。注意 EuGH C-34/21 之后 § 26 (1) S. 1 的效力有争议，稳妥写法：Art. 6 (1) b) GDPR (i.c.w. Art. 88 GDPR, § 26 BDSG)。", k:"员工 雇员 劳动 HR 面试 employee"},
+ stgb303b: {cite:"§ 303b StGB", de:"Computersabotage", t:["计算机破坏罪","Computer sabotage"], l:"V10", s:161,
+  en:"(1) Whosoever ==interferes with data processing operations which are of substantial importance== to another by … 2. entering or transmitting data with the intention of causing damage …, or 3. destroying, damaging, ==rendering unusable==, removing or altering a data processing system … shall be liable to imprisonment not exceeding three years or a fine. (2) … of ==essential importance== to another's business … up to five years …",
+  zh:"勒索软件让医院系统瘫痪 → 典型的计算机破坏（还有 § 303a 数据篡改）。课上只在概览里出现。", k:"刑法 破坏 勒索 ransomware 病毒 sabotage"},
+ bsig32: {cite:"§ 32 BSIG", de:"Meldepflichten", t:["NIS2 的报告义务（德国）","Reporting obligations under NIS2 (Germany)"], l:"V09", s:123,
+  en:"Particularly important and important entities shall report ==significant security incidents== to the BSI: an ==early warning within 24 hours==, an ==incident notification within 72 hours==, and a ==final report within one month== …",
+  zh:"NIS2 转化法（预告内容，还没正式讲）：24 h 初报、72 h 报告、1 个月最终报告。一个事件可能同时触发 GDPR Art. 33 + § 32 BSIG。", k:"NIS2 BSI 报告 24 KRITIS 医院"}
+});
+
+/* 考试案例题审查模板（老师，V10 Slide 182） */
+const TPL = [
+ ["Art. 2 / 3","适用范围","Scope"],
+ ["Art. 6 (9)","合法依据","Legal basis"],
+ ["Art. 13","告知","Information"],
+ ["Art. 26 / 28","合同","Contracts"],
+ ["Art. 32","安全 TOM","Security"],
+ ["Art. 44–46 (49)","第三国","Third countries"],
+ ["Art. 35","DPIA","DPIA"],
+ ["Art. 82 / 83 / 58","后果","Consequences"]
+];
+
+/* 📇 缩写与术语卡：m = 对话中自动识别的写法；d = 解释；f = 记忆梗 */
+const GLOSS = {
+ GDPR:{m:["GDPR","DSGVO"],a:1,t:["欧盟《通用数据保护条例》","General Data Protection Regulation"],de:"Datenschutz-Grundverordnung (DSGVO)",d:["Regulation (EU) 2016/679。欧盟「条例」直接适用于所有成员国，不需要转化。","Regulation (EU) 2016/679. An EU regulation applies directly in all member states."],f:["G-D-P-R：「Give Data Proper Respect」🙂","G-D-P-R: ‘Give Data Proper Respect’ 🙂"]},
+ BDSG:{m:["BDSG"],a:1,t:["德国《联邦数据保护法》","Federal Data Protection Act"],de:"Bundesdatenschutzgesetz",d:["补充 GDPR 的开放条款（如 § 22、§ 26、§ 38、§ 42、§ 43）。第 3 部分（§§ 45 ff.）管警察 / 检察院（LED）。","Fills GDPR opening clauses (e.g. § 22, 26, 38, 42, 43). Part 3 (§§ 45 ff.) is for police / prosecutors (LED)."],f:["B = Bund（联邦）","B = Bund (federal)"]},
+ TDDDG:{m:["TDDDG","TTDSG"],a:1,t:["德国《电信数字服务数据保护法》","Telecommunications Digital Services Data Protection Act"],de:"Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (früher TTDSG)",d:["§ 25 = Cookie / 终端设备规则（转化 ePrivacy 指令 Art. 5 (3)）。2024 年由 TTDSG 改名。","§ 25 = cookie / terminal equipment rule (implements Art. 5 (3) ePrivacy Directive). Renamed from TTDSG in 2024."],f:["三个 D：Telekommunikation-**D**igitale-**D**ienste-**D**atenschutz","Three Ds: Digitale-Dienste-Datenschutz"]},
+ StGB:{m:["StGB"],a:1,t:["德国《刑法典》","German Criminal Code"],de:"Strafgesetzbuch",d:["计算机犯罪：§§ 202a–d、263a、303a/b。","Computer crime: §§ 202a–d, 263a, 303a/b."],f:["Straf = 刑罚","Straf = punishment"]},
+ GeschGehG:{m:["GeschGehG"],a:1,t:["德国《商业秘密保护法》","Trade Secrets Act"],de:"Gesetz zum Schutz von Geschäftsgeheimnissen",d:["§ 2 定义、§ 4 禁止行为、§ 23 刑法。IT 刑法三部法律之一。","§ 2 definition, § 4 prohibited acts, § 23 criminal offence. One of the three IT criminal laws."],f:["Gesch-Geh = Geschäfts-Geheimnis","Gesch-Geh = Geschäfts-Geheimnis"]},
+ BSIG:{m:["BSIG"],a:1,t:["德国《联邦信息安全局法》","BSI Act"],de:"BSI-Gesetz",d:["NIS2 在德国的转化法，规定（特别）重要机构的义务和报告（§ 32）。","German NIS2 implementation: duties and reporting (§ 32) for (particularly) important entities."],f:["",""]},
+ NIS2:{m:["NIS2"],a:1,t:["网络与信息安全指令 2","Network and Information Security Directive 2"],de:"NIS-2-Richtlinie (EU) 2022/2555",d:["欧盟「指令」，要成员国转化（德国 → BSIG）。","An EU directive that must be transposed (Germany → BSIG)."],f:["",""]},
+ LED:{m:["LED"],a:1,t:["执法指令","Law Enforcement Directive"],de:"Richtlinie (EU) 2016/680 (JI-Richtlinie)",d:["警察 / 检察院 / 法院的数据保护，德国在 BDSG 第 3 部分转化。考试陷阱！","Data protection for police / prosecutors / courts; Germany: BDSG Part 3. Exam trap!"],f:["",""]},
+ EuGH:{m:["EuGH","ECJ","CJEU"],a:1,t:["欧盟法院","Court of Justice of the EU"],de:"Europäischer Gerichtshof",d:["解释欧盟法的最高法院。案号 C-xxx/yy（如 C-673/17 Planet49）。","Highest court for interpreting EU law. Case numbers C-xxx/yy (e.g. C-673/17 Planet49)."],f:["C = Court","C = Court"]},
+ BGH:{m:["BGH"],a:1,t:["德国联邦最高法院","Federal Court of Justice"],de:"Bundesgerichtshof",d:["民事和刑事的最高审级。","Highest German court for civil and criminal matters."],f:["",""]},
+ LG:{m:["LG München","LG Bonn","Landgericht"],a:1,t:["州地方法院","Regional court"],de:"Landgericht",d:["德国第二级法院（如 Google Fonts 案 LG München I）。顺序：AG → LG → OLG → BGH。","Second-tier German court (e.g. Google Fonts, LG München I). Order: AG → LG → OLG → BGH."],f:["",""]},
+ OLG:{m:["OLG"],a:1,t:["州高等法院","Higher regional court"],de:"Oberlandesgericht",d:["如 OLG Schleswig 12 U 9/24（发票邮件需端到端加密）。","E.g. OLG Schleswig 12 U 9/24 (invoice e-mail needs end-to-end encryption)."],f:["Ober = 上级","Ober = upper"]},
+ BfDI:{m:["BfDI"],a:1,t:["联邦数据保护与信息自由专员","Federal Data Protection Commissioner"],de:"Bundesbeauftragte für den Datenschutz und die Informationsfreiheit",d:["联邦层面的监管机构（如电信公司 1&1、Rapidata）。各州另有 LfDI / LDA。","Federal supervisory authority (e.g. telecoms like 1&1, Rapidata). States have their own LfDI / LDA."],f:["",""]},
+ DSK:{m:["DSK"],a:1,t:["德国数据保护会议","German Data Protection Conference"],de:"Datenschutzkonferenz",d:["联邦和各州监管机构的联合会议，发布 Kurzpapiere、DPIA 黑名单（Muss-Liste）。","Joint body of German authorities; publishes short papers and the DPIA must-list."],f:["",""]},
+ EDPB:{m:["EDPB"],a:1,t:["欧洲数据保护委员会","European Data Protection Board"],de:"Europäischer Datenschutzausschuss (EDSA)",d:["各国监管机构的欧盟层面机构，发布指南（如 05/2021 传输定义）。","EU body of all authorities; issues guidelines (e.g. 05/2021 on transfers)."],f:["",""]},
+ BSI:{m:["BSI"],a:1,t:["德国联邦信息安全局","Federal Office for Information Security"],de:"Bundesamt für Sicherheit in der Informationstechnik",d:["IT-Grundschutz = 「state of the art 在哪找」的标准答案之一。","IT-Grundschutz = a standard answer to ‘where is the state of the art?’"],f:["",""]},
+ DPO:{m:["DPO","DSB"],a:1,t:["数据保护官","Data protection officer"],de:"Datenschutzbeauftragter (DSB)",d:["Art. 37–39 GDPR、§ 38 BDSG。只建议和监督，不能叫停处理。","Art. 37–39 GDPR, § 38 BDSG. Advises and monitors; cannot stop processing."],f:["",""]},
+ DPA:{m:["DPA","AVV"],a:1,t:["数据处理协议（⚠ 也可指监管机构）","Data processing agreement (⚠ also: data protection authority)"],de:"Auftragsverarbeitungsvertrag (AVV)",d:["Art. 28 (3) GDPR 的合同。注意：英文 DPA 有时指 Data Protection Authority（监管机构），看上下文！","The Art. 28 (3) GDPR contract. Careful: ‘DPA’ can also mean data protection authority — check the context!"],f:["一个缩写，两个意思 🤹","One acronym, two meanings 🤹"]},
+ DPIA:{m:["DPIA","DSFA","PIA"],a:1,t:["数据保护影响评估","Data protection impact assessment"],de:"Datenschutz-Folgenabschätzung (DSFA)",d:["Art. 35 GDPR：新技术 + 可能高风险 → 处理前做。","Art. 35 GDPR: new technology + likely high risk → before processing."],f:["",""]},
+ TOM:{m:["TOM"],a:1,t:["技术和组织措施","Technical and organisational measures"],de:"technische und organisatorische Maßnahmen",d:["Art. 24、25、32 GDPR。技术 = 加密、备份；组织 = 培训、权限制度。","Art. 24, 25, 32 GDPR. Technical = encryption, backups; organisational = training, access policies."],f:["TOM 不是人名 😄","TOM is not a person 😄"]},
+ SCC:{m:["SCC"],a:1,t:["标准合同条款","Standard contractual clauses"],de:"Standardvertragsklauseln",d:["Art. 46 (2) c) GDPR；2021/914（第三国传输，4 个模块）≠ 2021/915（Art. 28 范本）。","Art. 46 (2) c) GDPR; 2021/914 (third-country transfers, 4 modules) ≠ 2021/915 (Art. 28 template)."],f:["",""]},
+ TIA:{m:["TIA"],a:1,t:["传输影响评估","Transfer impact assessment"],de:"Transfer Impact Assessment",d:["Schrems II 之后：用 SCC 也要评估接收国法律（如政府访问）并补充措施。","After Schrems II: with SCCs, assess the recipient country's law (e.g. government access) and add measures."],f:["",""]},
+ DPF:{m:["DPF"],a:1,t:["欧美数据隐私框架","EU-US Data Privacy Framework"],de:"Data Privacy Framework",d:["充分性决定 (EU) 2023/1795；只适用于在名单上认证的美国公司。","Adequacy decision (EU) 2023/1795; only for certified US companies on the list."],f:["Safe Harbor → Privacy Shield → DPF","Safe Harbor → Privacy Shield → DPF"]},
+ ICW:{m:["i.c.w.","i.V.m."],a:1,t:["结合（引用写法）","in conjunction with"],de:"in Verbindung mit (i.V.m.)",d:["两个条文一起引用：Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR。","Cite two provisions together: Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR."],f:["",""]},
+ OWiG:{m:["OWiG"],a:1,t:["德国《违反秩序法》","Act on Regulatory Offences"],de:"Gesetz über Ordnungswidrigkeiten",d:["德国罚款程序的一般法；§ 30 OWiG 要求指认负责人，但 EuGH C-807/21 说 GDPR 罚款不需要。","General law on fine proceedings; § 30 OWiG requires an identified manager, but ECJ C-807/21 says GDPR fines don't."],f:["",""]},
+ controller:{m:["控制者","controller"],t:["控制者","Controller"],de:"Verantwortlicher",d:["决定处理目的和手段的人（Art. 4 (7)）。对合规负总责。","Determines purposes and means (Art. 4 (7)). Bears overall responsibility."],f:["谁拍板，谁负责","Who decides, is responsible"]},
+ processor:{m:["处理者","processor"],t:["处理者","Processor"],de:"Auftragsverarbeiter",d:["代表控制者处理（Art. 4 (8)），要签 Art. 28 合同。","Processes on behalf of the controller (Art. 4 (8)); needs an Art. 28 contract."],f:["",""]},
+ breach:{m:["personal data breach","数据泄露"],t:["个人数据泄露","Personal data breach"],de:"Verletzung des Schutzes personenbezogener Daten",d:["Art. 4 (12)：安全被破坏 → 数据被毁、丢失、篡改、泄露或被访问。可用性丧失也算。","Art. 4 (12): security breach → destruction, loss, alteration, disclosure or access. Loss of availability counts."],f:["",""]},
+ sota:{m:["state of the art"],t:["技术水平 / 现有技术","State of the art"],de:"Stand der Technik",d:["Art. 32 (1)：要考虑「现在通行的最佳技术」。在哪找？BSI IT-Grundschutz、ENISA、ISO 27001、B3S……","Art. 32 (1): consider current best practice. Where? BSI IT-Grundschutz, ENISA, ISO 27001, B3S…"],f:["老师最爱问「在哪找」","The lecturer loves asking ‘where to find it’"]},
+ household:{m:["household exemption"],t:["家庭豁免","Household exemption"],de:"Haushaltsausnahme",d:["Art. 2 (2) c)：纯个人或家庭活动不适用 GDPR。","Art. 2 (2) c): purely personal or household activities are outside the GDPR."],f:["",""]},
+ adequacy:{m:["充分性决定","adequacy decision"],t:["充分性决定","Adequacy decision"],de:"Angemessenheitsbeschluss",d:["Art. 45：欧委会认定第三国保护水平充分。","Art. 45: Commission finds a third country's protection adequate."],f:["",""]},
+ thirdc:{m:["第三国","third country"],t:["第三国","Third country"],de:"Drittland",d:["EU / EEA（+ 挪威、冰岛、列支敦士登）以外的国家。","Any country outside the EU / EEA (EEA adds Norway, Iceland, Liechtenstein)."],f:["",""]},
+ Gutachten:{m:["Gutachtenstil","鉴定式"],t:["鉴定式（德国法律写作）","Gutachtenstil (German legal writing)"],de:"Gutachtenstil",d:["Obersatz（可能……）→ Definition → Subsumtion（套事实）→ Ergebnis（结论）。考试案例题就这样写。","Obersatz (may…) → definition → subsumption → result. Write exam cases this way."],f:["先问后答，结论放最后","Question first, conclusion last"]},
+ Subsumtion:{m:["Subsumtion","涵摄"],t:["涵摄","Subsumption"],de:"Subsumtion",d:["把案件事实套进法条要件，逐一检查是否满足。","Applying the facts to each element of the provision."],f:["",""]},
+ Anspruch:{m:["Anspruchsgrundlage","请求权基础"],t:["请求权基础","Legal basis of a claim"],de:"Anspruchsgrundlage",d:["「谁能依据哪条向谁要求什么」中的那一条，如 Art. 82 (1) GDPR。","The provision that grants the claim, e.g. Art. 82 (1) GDPR."],f:["",""]},
+ Bussgeld:{m:["Bußgeldbescheid","罚款决定"],t:["罚款决定","Fine notice"],de:"Bußgeldbescheid",d:["监管机构的罚款决定；可以提出 Einspruch（异议）后由法院审查。","The authority's fine decision; an Einspruch (objection) leads to court review."],f:["",""]},
+ Einspruch:{m:["Einspruch"],t:["异议","Objection"],de:"Einspruch",d:["对罚款决定提出的法律救济；也是游戏里你喊出的那句话。","Legal remedy against a fine notice — and what you shout in this game."],f:["Einspruch! 😤","Einspruch! 😤"]},
+ Unterlassung:{m:["Unterlassung","停止侵害"],t:["停止侵害（请求）","Injunction"],de:"Unterlassung",d:["要求对方以后不再这样做（如消费者协会起诉网店）。","Demand that the other side stop doing something."],f:["",""]},
+ Strafantrag:{m:["Strafantrag","追诉申请"],t:["刑事追诉申请","Criminal complaint (request)"],de:"Strafantrag",d:["某些罪（如 § 42 BDSG、§ 202a StGB）只有被害人等申请才追诉（告诉乃论）。","Some offences (e.g. § 42 BDSG, § 202a StGB) are prosecuted only on request."],f:["",""]},
+ undertaking:{m:["undertaking"],t:["企业（集团）","Undertaking"],de:"Unternehmen",d:["Art. 83 的营业额按整个集团算（Recital 150，C-383/23）。","Art. 83 turnover is the whole group's (Recital 150, C-383/23)."],f:["子公司犯错，集团买单","Subsidiary errs, group pays"]},
+ nonmat:{m:["non-material damage","非物质损害"],t:["非物质损害","Non-material damage"],de:"immaterieller Schaden",d:["Art. 82：如失去对数据的控制、担忧、不适。不需要金钱损失。","Art. 82: e.g. loss of control, worry, distress. No financial loss needed."],f:["",""]},
+ recital:{m:["Recital"],t:["鉴于条款（序言）","Recital"],de:"Erwägungsgrund (ErwG)",d:["GDPR 前面的 173 条解释性说明，帮助解释，但不是法律依据，不能单独引。","The 173 explanatory statements before the GDPR's articles; they help interpretation but are not a legal basis."],f:["",""]}
+};
+
+/* 📝 基础题（考试第 ① 部分）：where = 找条文；what = 规定了什么；def = 定义；own = 用自己的话解释（自评） */
+const BASICQ = [
+ {ty:"where",l:"V08",q:["哪里规定了「向监管机构报告数据泄露」的义务？","Where is the duty to notify a data breach to the authority regulated?"],a:"gdpr33"},
+ {ty:"what",l:"V08",q:["Art. 33 (1) GDPR 规定了什么期限？","What deadline does Art. 33 (1) GDPR set?"],o:[["无不当延迟，可能时在知悉后 72 小时内","Without undue delay, where feasible within 72 h after becoming aware"],["泄露发生后 72 小时内","Within 72 h after the breach occurred"],["一个月内","Within one month"],["24 小时内","Within 24 hours"]],a:0,why:["==not later than 72 hours after having become aware of it==；24 h 是 § 32 BSIG（NIS2）的初报。","==not later than 72 hours after having become aware of it==; 24 h is the NIS2 early warning (§ 32 BSIG)."]},
+ {ty:"def",l:"V08",q:["「personal data breach」的定义是什么？","What is a ‘personal data breach’?"],o:[["导致个人数据被毁、丢失、篡改、未经授权披露或访问的安全破坏","A breach of security leading to destruction, loss, alteration, unauthorised disclosure of or access to personal data"],["只有黑客攻击","Only a hacker attack"],["任何违反 GDPR 的行为","Any infringement of the GDPR"],["数据被公开到网上","Data published online"]],a:0,why:["Art. 4 (12) GDPR。","Art. 4 (12) GDPR."]},
+ {ty:"own",l:"V08",q:["用自己的话解释：Art. 33 和 Art. 34 有什么区别？","In your own words: how do Art. 33 and Art. 34 differ?"],m:["Art. 33 GDPR：只要泄露「可能对个人权利和自由造成风险」（risk），控制者就要在知悉后 72 小时内向监管机构报告；无风险时只需按 (5) 记录。Art. 34 GDPR：只有「高风险」（high risk）时，还要无不当延迟地通知数据主体本人；(3) 规定例外：已加密、事后措施消除高风险、成本过高时改为公开通知。","Art. 33 GDPR: if the breach is likely to result in a risk, the controller notifies the authority within 72 h of awareness; otherwise only document under (5). Art. 34 GDPR: only for a high risk must the data subjects themselves be informed without undue delay; exceptions in (3): encryption, subsequent measures, disproportionate effort → public communication."],k:[["对象：监管机构 vs 数据主体","Addressee: authority vs data subjects"],["门槛：risk vs high risk","Threshold: risk vs high risk"],["72 小时，从知悉起","72 h from awareness"],["Art. 34 (3) 三个例外","Three exceptions in Art. 34 (3)"]]},
+ {ty:"where",l:"V07",q:["哪里规定了处理的安全（技术和组织措施）？","Where is security of processing (TOMs) regulated?"],a:"gdpr32"},
+ {ty:"what",l:"V07",q:["老师最爱考：GDPR 里哪些条文要求 IT 安全？","Lecturer's favourite: which GDPR articles require IT security?"],o:[["Art. 5 (1) f)、24、25、32","Art. 5 (1) f), 24, 25, 32"],["Art. 33、34、35","Art. 33, 34, 35"],["Art. 82、83","Art. 82, 83"],["只有 Art. 32","Only Art. 32"]],a:0,why:["33 / 34 / 35 / 82 / 83 不是「要求安全」的条文，是报告、评估、后果。","33 / 34 / 35 / 82 / 83 are about reporting, assessment and consequences."]},
+ {ty:"own",l:"V07",q:["用自己的话解释：什么是「state of the art」，在哪能找到？","In your own words: what is ‘state of the art’ and where do you find it?"],m:["state of the art（Stand der Technik）指当前实践中证明有效、普遍可用的最佳技术措施，是 Art. 32 (1) GDPR 选择 TOM 时必须考虑的因素之一（另外还有成本、处理性质和风险）。Art. 32 本身没写具体内容。可以在 BSI IT-Grundschutz、ENISA 指南、CNIL、ISO/IEC 27001 以及行业标准（如医疗 B3S）中找到。","State of the art means currently proven, generally available best-practice measures; Art. 32 (1) GDPR requires taking it into account (with costs, nature of processing and risk). Art. 32 itself gives no details; sources: BSI IT-Grundschutz, ENISA, CNIL, ISO/IEC 27001, sector standards such as B3S."],k:[["当前通行的最佳技术","Current best practice"],["Art. 32 (1) 的考量因素之一","One factor in Art. 32 (1)"],["不在 Art. 32 里找","Not found in Art. 32 itself"],["BSI / ENISA / ISO 27001 / B3S","BSI / ENISA / ISO 27001 / B3S"]]},
+ {ty:"where",l:"V03",q:["「个人数据」的定义在哪里？","Where is ‘personal data’ defined?"],a:"gdpr4_1"},
+ {ty:"def",l:"V03",q:["「个人数据」的定义？","Definition of ‘personal data’?"],o:[["与已识别或可识别的自然人有关的任何信息","Any information relating to an identified or identifiable natural person"],["只有姓名和地址","Only name and address"],["所有敏感数据","All sensitive data"],["法人和自然人的信息","Information on legal and natural persons"]],a:0,why:["Art. 4 (1) GDPR；IP 地址 = online identifier。法人数据不是个人数据。","Art. 4 (1) GDPR; IP address = online identifier. Data of legal persons is not personal data."]},
+ {ty:"where",l:"V03",q:["GDPR 的地域适用范围（如中国网店卖给德国人）在哪里规定？","Where is the territorial scope (e.g. Chinese shop selling to Germans) regulated?"],a:"gdpr3"},
+ {ty:"where",l:"V04",q:["处理个人数据的合法依据在哪里规定？","Where are the legal bases for processing regulated?"],a:"gdpr6"},
+ {ty:"what",l:"V04",q:["Art. 6 (1) GDPR 的基本结构是？","What is the basic structure of Art. 6 (1) GDPR?"],o:[["禁止原则：只有满足至少一个依据（a–f）才合法","Prohibition principle: lawful only if at least one basis (a–f) applies"],["允许原则：除非明确禁止都可以","Permission principle: allowed unless forbidden"],["只要同意才合法","Only consent makes it lawful"],["只适用于公共机构","Applies only to public bodies"]],a:0,why:["==lawful only if and to the extent that at least one of the following applies==。","==lawful only if and to the extent that at least one of the following applies==."]},
+ {ty:"own",l:"V04",q:["用自己的话解释：什么是有效的「同意」？","In your own words: what is valid consent?"],m:["依 Art. 4 (11) GDPR，同意是数据主体自愿、具体、知情、明确地通过声明或明确的积极行为表示同意。依 Art. 7 GDPR，控制者要能证明同意，数据主体可以随时撤回，撤回要和给出同意一样容易。预先勾选的框（EuGH C-673/17 Planet49）、沉默或继续浏览都不构成同意。","Under Art. 4 (11) GDPR consent is a freely given, specific, informed and unambiguous indication by a statement or clear affirmative action. Under Art. 7 GDPR the controller must prove it and it can be withdrawn at any time as easily as given. Pre-ticked boxes (ECJ C-673/17 Planet49), silence or continued browsing are not consent."],k:[["自愿、具体、知情、明确","Freely given, specific, informed, unambiguous"],["声明或积极行为","Statement or affirmative action"],["可随时撤回，同样容易","Withdrawable, equally easy"],["预先勾选无效（Planet49）","Pre-ticked invalid (Planet49)"]]},
+ {ty:"where",l:"V04",q:["Cookie（在用户设备上存储信息）的规则在哪里？","Where is the cookie rule (storing info on user devices)?"],a:"tdddg25"},
+ {ty:"where",l:"V04",q:["健康数据等特殊类别数据的处理在哪里规定？","Where is processing of health and other special category data regulated?"],a:"gdpr9"},
+ {ty:"where",l:"V06",q:["哪里规定了和处理者（外包服务商）的合同？","Where is the contract with a processor regulated?"],a:"gdpr28"},
+ {ty:"def",l:"V06",q:["「控制者」的定义？","Definition of ‘controller’?"],o:[["单独或与他人共同决定处理目的和手段的人或机构","Person or body that alone or jointly determines the purposes and means of processing"],["实际操作服务器的人","Whoever operates the servers"],["数据保护官","The data protection officer"],["监管机构","The supervisory authority"]],a:0,why:["Art. 4 (7) GDPR。处理者 = Art. 4 (8)。","Art. 4 (7) GDPR. Processor = Art. 4 (8)."]},
+ {ty:"own",l:"V06",q:["用自己的话解释：处理者和共同控制者有什么区别？","In your own words: processor vs joint controller?"],m:["处理者（Art. 4 (8)、28 GDPR）只按控制者的书面指示、为控制者处理数据，自己不决定目的和手段，需要签 Art. 28 (3) 合同。共同控制者（Art. 26 GDPR）是两方或多方共同决定目的和手段，需要签共同控制协议，明确各自责任，并告知数据主体协议要点。","A processor (Art. 4 (8), 28 GDPR) processes on the controller's documented instructions and does not decide purposes or means; an Art. 28 (3) contract is needed. Joint controllers (Art. 26 GDPR) jointly determine purposes and means and need an arrangement setting out their responsibilities, whose essence is made available to data subjects."],k:[["谁决定目的和手段","Who determines purposes and means"],["处理者 → Art. 28 合同","Processor → Art. 28 contract"],["共同控制 → Art. 26 协议","Joint control → Art. 26 arrangement"]]},
+ {ty:"where",l:"V09",q:["德国企业必须任命 DPO 的人数门槛在哪里？","Where is the headcount threshold for a mandatory DPO in Germany?"],a:"bdsg38"},
+ {ty:"what",l:"V09",q:["DPO 能做什么？","What can a DPO do?"],o:[["告知、建议、监督合规，与监管机构合作","Inform, advise, monitor compliance, cooperate with the authority"],["叫停违法处理","Stop unlawful processing"],["罚款","Impose fines"],["代替 CEO 决定","Decide instead of the CEO"]],a:0,why:["Art. 39 (1) GDPR。","Art. 39 (1) GDPR."]},
+ {ty:"where",l:"V09",q:["向第三国传输的总原则在哪里？","Where is the general principle for third-country transfers?"],a:"gdpr44"},
+ {ty:"own",l:"V09",q:["用自己的话解释：向第三国传输的「两步检查」。","In your own words: the ‘two-step test’ for third-country transfers."],m:["第一步：处理本身必须合法（Art. 6，必要时 Art. 9 GDPR），对接收方的传输也要有依据，就像在欧盟内部一样。第二步：还要满足 Chapter V（Art. 44 ff. GDPR）的条件：有充分性决定（Art. 45），或有适当保障如 SCC（Art. 46 (2) c)）+ TIA，或者例外情况适用 Art. 49。两步都满足才能传；否则传输被禁止（不是「暂停」）。","Step 1: the processing itself must be lawful (Art. 6, where relevant Art. 9 GDPR), as within the EU. Step 2: Chapter V conditions (Art. 44 ff. GDPR) must be met: adequacy decision (Art. 45), or appropriate safeguards such as SCCs (Art. 46 (2) c)) plus TIA, or a derogation under Art. 49. Only then may data be transferred; otherwise the transfer is prohibited."],k:[["第一步 Art. 6 / 9","Step 1 Art. 6 / 9"],["第二步 Art. 44 ff.","Step 2 Art. 44 ff."],["45 → 46 + TIA → 49","45 → 46 + TIA → 49"],["否则禁止","Otherwise prohibited"]]},
+ {ty:"where",l:"V10",q:["什么时候必须做数据保护影响评估？","When is a data protection impact assessment required?"],a:"gdpr35"},
+ {ty:"what",l:"V10",q:["IT 刑法由哪几部法律组成？","Which laws make up IT criminal law?"],o:[["GeschGehG、§ 42 BDSG、StGB","GeschGehG, § 42 BDSG, StGB"],["StGB §§ 202a、202b、202c","StGB §§ 202a, 202b, 202c"],["GDPR 和 BDSG","GDPR and BDSG"],["只有 StGB","Only the StGB"]],a:0,why:["三部不同的法律！","Three different laws!"]},
+ {ty:"def",l:"V10",q:["「商业秘密」的定义要件？","Elements of a ‘trade secret’?"],o:[["不为人知且有经济价值 + 合理保密措施 + 正当保密利益","Not generally known and of economic value + reasonable secrecy measures + legitimate interest in secrecy"],["任何内部文件","Any internal document"],["写在 NDA 里的东西","Whatever the NDA says"],["专利","A patent"]],a:0,why:["§ 2 No. 1 GeschGehG。","§ 2 No. 1 GeschGehG."]},
+ {ty:"where",l:"V08",q:["受害人向公司要求赔偿的依据在哪里？","Where is the victim's right to compensation?"],a:"gdpr82"},
+ {ty:"what",l:"V08",q:["违反 Art. 32 GDPR，罚款档位是？","Fine tier for infringing Art. 32 GDPR?"],o:[["Art. 83 (4) a)：1000 万欧元或 2%，取高者","Art. 83 (4) a): €10 m or 2 %, whichever is higher"],["Art. 83 (5) a)：2000 万或 4%","Art. 83 (5) a): €20 m or 4 %"],["Art. 82","Art. 82"],["没有罚款","No fine"]],a:0,why:["(4) a) = Art. 8、11、25–39、42、43；(5) a) = Art. 5、6、7、9。","(4) a) = Art. 8, 11, 25–39, 42, 43; (5) a) = Art. 5, 6, 7, 9."]},
+ {ty:"own",l:"V08",q:["用自己的话解释：Art. 82 和 Art. 83 GDPR 的区别。","In your own words: Art. 82 vs Art. 83 GDPR."],m:["Art. 82 GDPR 是民事损害赔偿请求权：受到物质或非物质损害的人可以起诉控制者或处理者，原告要证明违反、损害和因果关系，钱归受害人，平等双方在民事法院。Art. 83 GDPR 是行政罚款：由监管机构（Art. 58 (2) i)）对公司处罚，属于公法（国家 vs 公司），钱归国家；按 (4) / (5) 档位和 (2) 的因素确定金额。两条路可以并行（C-132/21），数据主体可以通过 Art. 77 投诉启动后者。","Art. 82 GDPR is a civil claim for material or non-material damage: the claimant proves infringement, damage and causation; money goes to the victim; equals in a civil court. Art. 83 GDPR is an administrative fine imposed by the authority (Art. 58 (2) i)): public law (state v company), money to the state; tiers (4) / (5), amount per (2). Both can run in parallel (C-132/21); a data subject can trigger the latter by an Art. 77 complaint."],k:[["民事 vs 公法","Civil vs public law"],["钱给受害人 vs 国家","Money to victim vs state"],["违反 + 损害 + 因果","Infringement + damage + causation"],["可并行；Art. 77 投诉","Parallel; Art. 77 complaint"]]}
+];
+
+/* 新增课件案例 + 新角色 / 场景。台词里 ["?", 角色, 问题, 选项, 正确序号, 解释] = 互动提问 */
+Object.assign(CHARS, {
+ prof:{n:["Prof. Weise","Prof. Weise"],tag:["模拟法庭主持教授","Moot court professor"],skin:"#f0c9a6",hair:"#dcdcdc",hs:"short",suit:"#4b3b2a",shirt:"#ffffff",tie:"#8b0000",glasses:1,beard:"#dcdcdc"},
+ leon:{n:["Leon","Leon"],tag:["同学 · 对方辩手","Classmate · opposing side"],skin:"#f4d1b5",hair:"#2b5aa0",hs:"spiky",suit:"#ff9f1c",shirt:"#fff3e0"},
+ huber:{n:["Herr Huber","Mr Huber"],tag:["房东","Landlord"],skin:"#eab48e",hair:"#bbbbbb",hs:"bald",suit:"#6d4c41",shirt:"#f5f5f5",beard:"#bbbbbb"},
+ mia:{n:["Mia","Mia"],tag:["网购的大学生","Student shopper"],skin:"#f7d9c4",hair:"#ff6fae",hs:"pony",suit:"#7b2cbf",shirt:"#f3e8ff"},
+ jonas:{n:["Jonas","Jonas"],tag:["戴智能眼镜的人","Smart-glasses wearer"],skin:"#c98d68",hair:"#1d1d1d",hs:"curly",suit:"#1b998b",shirt:"#e0fbfc",glasses:1},
+ kai:{n:["Kai Lorenz","Kai Lorenz"],tag:["PlauderPark 技术总监","PlauderPark CTO"],skin:"#f3cba5",hair:"#3e2723",hs:"spiky",suit:"#212121",shirt:"#00e5ff"},
+ engel:{n:["Frau Engel","Ms Engel"],tag:["PlauderPark CEO","PlauderPark CEO"],skin:"#f6d6c0",hair:"#f2d16b",hs:"bob",suit:"#c2185b",shirt:"#fff0f6"},
+ hahn:{n:["Dr. Hahn","Dr. Hahn"],tag:["医院院长","Hospital director"],skin:"#efc8a8",hair:"#7a7a7a",hs:"slick",suit:"#37474f",shirt:"#ffffff",tie:"#1976d2",glasses:1},
+ dorn:{n:["Herr Dorn","Mr Dorn"],tag:["医院 IT 主管","Hospital IT head"],skin:"#e7b991",hair:"#5d4037",hs:"short",suit:"#455a64",shirt:"#cfd8dc",beard:"#5d4037"},
+ zahn:{n:["Dr. Mira Zahn","Dr. Mira Zahn"],tag:["牙医","Dentist"],skin:"#d7a07a",hair:"#3b2416",hs:"long",suit:"#f7fbff",shirt:"#80deea",coat:1},
+ nolte:{n:["Herr Nolte","Mr Nolte"],tag:["SmileBot 销售","SmileBot sales"],skin:"#f2cfb1",hair:"#c62828",hs:"slick",suit:"#0d47a1",shirt:"#ffffff",tie:"#ffd600"}
+});
+Object.assign(BGS, {
+ moot:`<rect width="800" height="450" fill="#f2efe6"/><rect x="0" y="0" width="800" height="90" fill="#7b1e2b"/><text x="400" y="56" text-anchor="middle" font-size="26" fill="#fff" font-weight="800">BTU Moot Court · 模拟法庭</text><rect x="120" y="120" width="560" height="170" rx="8" fill="#2e4a3e" stroke="#5c3a1e" stroke-width="10"/><text x="400" y="190" text-anchor="middle" font-size="24" fill="#e8f5e9">Art. 2 · Art. 3 GDPR</text><text x="400" y="230" text-anchor="middle" font-size="18" fill="#c8e6c9">scope? household? establishment?</text><rect x="0" y="330" width="800" height="120" fill="#c9a77c"/>${[0,1,2,3,4].map(i=>`<rect x="${60+i*150}" y="345" width="120" height="30" rx="6" fill="#8d6e63"/>`).join('')}`,
+ chat:`<rect width="800" height="450" fill="#14112b"/>${[...Array(18)].map((_,i)=>`<rect x="${(i*137)%760+20}" y="${(i*71)%250+40}" width="${80+(i*13)%60}" height="26" rx="13" fill="${['#7c4dff','#00e5ff','#ff4081','#69f0ae'][i%4]}" opacity=".35"/>`).join('')}<text x="400" y="60" text-anchor="middle" font-size="28" fill="#fff" font-weight="800">💬 PlauderPark</text><rect x="250" y="150" width="300" height="120" rx="10" fill="#000" stroke="#ff1744" stroke-width="4"/><text x="400" y="200" text-anchor="middle" font-size="18" fill="#ff1744" font-family="monospace">users.csv LEAKED</text><text x="400" y="235" text-anchor="middle" font-size="14" fill="#ff8a80" font-family="monospace">nick;password;mail</text><rect x="0" y="330" width="800" height="120" fill="#221c45"/>`,
+ hospital:`<rect width="800" height="450" fill="#2b0f12"/><rect x="0" y="0" width="800" height="450" fill="#ff1744" opacity=".12"/>${[0,1,2,3,4].map(i=>`<rect x="${50+i*150}" y="90" width="120" height="90" rx="6" fill="#111" stroke="#555" stroke-width="4"/><text x="${110+i*150}" y="142" text-anchor="middle" font-size="30">🔒</text>`).join('')}<text x="400" y="55" text-anchor="middle" font-size="24" fill="#ffcdd2" font-weight="800">Klinikum · IT-Notfall 🚨</text><text x="400" y="225" text-anchor="middle" font-size="18" fill="#ff8a80" font-family="monospace">YOUR FILES ARE ENCRYPTED</text><rect x="0" y="330" width="800" height="120" fill="#3e1a1d"/>`,
+ dental:`<rect width="800" height="450" fill="#eef9fb"/><rect x="0" y="0" width="800" height="80" fill="#b2ebf2"/><text x="400" y="52" text-anchor="middle" font-size="24" fill="#006064" font-weight="800">🦷 Zahnarztpraxis Dr. Zahn</text><rect x="480" y="110" width="250" height="180" rx="14" fill="#fff" stroke="#4dd0e1" stroke-width="5"/><text x="605" y="150" text-anchor="middle" font-size="18" fill="#00838f" font-weight="700">🤖 SmileBot</text><rect x="500" y="170" width="160" height="26" rx="13" fill="#e0f7fa"/><rect x="560" y="205" width="150" height="26" rx="13" fill="#b2ebf2"/><rect x="500" y="240" width="130" height="26" rx="13" fill="#e0f7fa"/><circle cx="170" cy="200" r="70" fill="#fff" stroke="#4dd0e1" stroke-width="5"/><text x="170" y="222" text-anchor="middle" font-size="64">🦷</text><rect x="0" y="330" width="800" height="120" fill="#cfeff3"/>`
+});
+
+CASES.push(
+/* ───────────────── 0 适用范围（V03） ───────────────── */
+{id:"scope", n:0, icon:"🛎️", l:["V03"], mentor:"ada", judge:"prof", opp:"leon",
+ doc:["模 拟 法 庭 结 论","MOOT COURT RESULT"],
+ title:["门铃、网店与智能眼镜","Doorbell, Web Shop and Smart Glasses"],
+ role:["模拟法庭辩手（新手教学）","Moot court advocate (tutorial)"],
+ sub:["GDPR 到底管不管？Art. 2 · Art. 3 · Art. 4 (1)/(2)","Does the GDPR even apply? Art. 2 · Art. 3 · Art. 4 (1)/(2)"],
+ tpl:[["Art. 2 (1)/(2) c)、Art. 3 (2) a)","Art. 2 (1)/(2) c), Art. 3 (2) a)"],null,null,null,null,null,null,null],
+ intro:{bg:"moot", lines:[
+  ["nar","n","BTU 的模拟法庭（Moot Court）。上场之前，Ada 带你热身。","The BTU moot court. Before your first real case, Ada warms you up."],
+  ["ada","h","每个案例题的第一步永远是：**GDPR 适用吗？** 先看 Art. 2（实质范围），再看 Art. 3（地域范围）。","Step one of every case: **does the GDPR apply?** Art. 2 (material scope), then Art. 3 (territorial scope)."],
+  ["prof","n","今天有三个情景。Leon 认为三个都适用 GDPR。你来反驳或支持他。","Three scenarios today. Leon argues the GDPR applies to all three. You support or rebut him."],
+  ["leon","h","简单！只要有名字就是个人数据，有个人数据就适用 GDPR！","Easy! A name is personal data, and personal data means GDPR!"],
+  ["?","ada",["小测验：Leon 这句话对吗？","Quick check: is Leon right?"],[["不完整：还要看处理方式（Art. 2 (1)）、例外（Art. 2 (2)）和地域（Art. 3）","Incomplete: also processing method (Art. 2 (1)), exemptions (Art. 2 (2)) and territory (Art. 3)"],["完全正确","Completely right"],["完全错误：名字不是个人数据","Totally wrong: names aren't personal data"]],0,["个人数据（Art. 4 (1)）只是第一个要件。","Personal data (Art. 4 (1)) is only the first element."]],
+  ["me","n","我先去听听三位当事人怎么说。","Let me hear the three parties first."]]},
+ inv:{bg:"moot", lines:[["ada","n","每个情景都问：是什么数据？怎么处理？谁、在哪？","For each: what data? How processed? Who, where?"]],
+  spots:[
+   {x:22,y:35,icon:"🛎️",label:["门铃名牌","Doorbell sign"],c:"c_bell",lines:[["huber","n","我是房东 Huber。我用手写的小牌子把租客的姓氏插在门铃旁边，没有电脑，也没有名单。","I'm Huber, the landlord. I put handwritten name tags next to the doorbells. No computer, no list."]]},
+   {x:50,y:28,icon:"🛍️",label:["中国网店","Chinese web shop"],c:"c_shop",lines:[["mia","n","我在一个中国网店买东西。网站是德语的，能用欧元付款，直接寄到科特布斯。","I bought from a Chinese web shop. The site is in German, prices in euros, shipping to Cottbus."],["me","t","这家公司在欧盟没有任何机构。","The company has no establishment in the EU."]]},
+   {x:78,y:35,icon:"🕶️",label:["智能眼镜","Smart glasses"],c:"c_glass",lines:[["jonas","h","我用智能眼镜拍了朋友聚会，只给自己留念。","I filmed a party with friends on my smart glasses, just for my own memories."],["jonas","w","……不过有一段我想发给一个朋友的老板看。","…though I was thinking of sending one clip to a friend's boss."]]},
+   {x:40,y:72,icon:"📒",label:["Ada 的笔记","Ada's note"],c:"c_note",lines:[["ada","n","「处理」的定义很广（Art. 4 (2)）：收集、存储、传输……但 Art. 2 (1) 还要求**自动化**处理，或者属于**文件系统**（filing system）。","‘Processing’ is broad (Art. 4 (2)): collection, storage, disclosure… but Art. 2 (1) also requires **automated** means or a **filing system**."]]}]},
+ clues:{
+  c_bell:{icon:"🛎️",n:["手写门铃名牌","Handwritten doorbell tags"],d:["没有电脑、没有名单：既非自动化处理，也不属于文件系统。","No computer, no list: neither automated nor part of a filing system."]},
+  c_shop:{icon:"🛍️",n:["面向德国的网店","Shop targeting Germany"],d:["德语网站、欧元价格、寄往德国：offering goods to data subjects in the Union。","German site, euro prices, delivery to Germany: offering goods to data subjects in the Union."]},
+  c_glass:{icon:"🕶️",n:["私人拍摄","Private recording"],d:["只为自己留念 → 纯个人活动；发给别人的老板就不再是纯个人了。","Only for himself → purely personal; sending it to someone's employer is no longer purely personal."]},
+  c_note:{icon:"📒",n:["处理的定义","Definition of processing"],d:["Art. 4 (2) 很广，但 Art. 2 (1) 要求自动化或文件系统。","Art. 4 (2) is broad, but Art. 2 (1) requires automation or a filing system."]}},
+ research:{lines:[["ada","n","找到每个情景对应的条文。","Find the provision for each scenario."]],
+  issues:[
+   {q:["门铃名牌：GDPR 实质上管哪些处理？","Doorbell: which processing does the GDPR materially cover?"],a:"gdpr2",hint:["搜索「适用」或「scope」。","Search ‘scope’."]},
+   {q:["中国网店：欧盟外的公司什么时候也适用 GDPR？","Chinese shop: when does the GDPR apply to non-EU companies?"],a:"gdpr3",hint:["搜索「地域」或「establishment」。","Search ‘territorial’."]},
+   {q:["「处理」到底包括什么？（定义）","What does ‘processing’ include? (definition)"],a:"gdpr4_2",hint:["定义在 Art. 4。搜索「处理」。","Definitions in Art. 4. Search ‘processing’."]}]},
+ trial:{bg:"moot", witness:"leon", title:["Leon 的论点","Leon's arguments"],
+  lines:[["prof","n","模拟法庭开始。Leon，请陈述你的论点。","The moot court begins. Leon, your arguments please."],["leon","h","我一共有五个论点，每个都无懈可击！","I have five arguments, each one airtight!"]],
+  test:[
+   {t:["门铃名牌上有名字，所以房东必须遵守 GDPR。","The doorbell sign shows names, so the landlord must comply with the GDPR."],c:["gdpr2","c_bell"],press:[["leon","h","名字 = 个人数据，就这么简单。","Name = personal data, simple."]],
+    ok:[["me","n","Art. 2 (1)：GDPR 只适用于 ==wholly or partly by automated means== 的处理，或属于 filing system 的数据。手写小牌子两者都不是。","Art. 2 (1): the GDPR covers processing ==wholly or partly by automated means== or data in a filing system. Handwritten tags are neither."],["prof","h","很好。德国监管机构 DSK 对门铃名牌也是这么看的。","Good. The German authorities (DSK) see doorbell signs the same way."]]},
+   {t:["中国网店在欧盟没有公司，所以 GDPR 管不到它。","The Chinese shop has no company in the EU, so the GDPR can't reach it."],c:["gdpr3","c_shop"],press:[["leon","t","没有 establishment 就没有 Art. 3 (1) 嘛。","No establishment, no Art. 3 (1)."],["ada","t","(1) 确实不适用。但 Art. 3 还有第 (2) 款……","(1) indeed doesn't apply. But Art. 3 has a paragraph (2)…"]],
+    ok:[["me","n","Art. 3 (2) a)：向欧盟内的人 ==offering of goods or services== → 适用（市场地原则）。德语网站 + 欧元 + 寄往德国就是证据。","Art. 3 (2) a): ==offering of goods or services== to people in the Union → applies (market location principle). German site + euros + delivery to Germany prove it."]]},
+   {t:["Google Analytics 追踪欧洲用户，那只是 Art. 3 (1) 的问题。","Google Analytics tracking Europeans is merely an Art. 3 (1) question."],c:"gdpr3",press:[["leon","w","呃……追踪也算提供服务吧？","Er… tracking is a kind of service, right?"]],
+    ok:[["me","n","追踪属于 Art. 3 (2) b) ==monitoring of their behaviour==，不是 (1)，也不是 (2) a)。","Tracking falls under Art. 3 (2) b) ==monitoring of their behaviour==, not (1) or (2) a)."]]},
+   {t:["Jonas 用眼镜拍朋友聚会，只给自己看，也要遵守 GDPR。","Jonas filming a party for himself must comply with the GDPR."],c:["gdpr2","c_glass"],press:[["leon","h","摄像头 = 自动化处理！","Camera = automated processing!"]],
+    ok:[["me","n","自动化没错，但 Art. 2 (2) c)：==purely personal or household activity== 不适用（household exemption）。","Automated, yes — but Art. 2 (2) c): ==purely personal or household activity== is exempt (household exemption)."]]},
+   {t:["所以，Jonas 把视频发给朋友的老板，也还是纯私人活动。","So Jonas sending the video to a friend's boss is still purely private."],c:"c_glass",press:[["leon","t","他又不是公司。","He's not a company."]],
+    ok:[["me","n","一旦发给第三方的雇主，就离开了「纯个人」范围，household exemption 很可能不再适用。老师说这点有争议，考试里要写出理由。","Once sent to a third party's employer, it leaves the purely personal sphere; the household exemption probably no longer applies. The lecturer called this disputed — argue it in the exam."]]}],
+  end:[["leon","w","好吧，我五个论点全被驳倒了……","OK, all five of my arguments are down…"],["prof","h","总结一下吧，按考试的写法。","Let's sum up, exam-style."]]},
+ verdict:{steps:[
+  {t:0,p:"Art. 2 (1)",q:["门铃名牌：适用 GDPR 吗？","Doorbell sign: does the GDPR apply?"],o:[["通常不适用：非自动化，也不是文件系统（Art. 2 (1) GDPR）","Usually not: neither automated nor a filing system (Art. 2 (1) GDPR)"],["适用：名字是个人数据","Yes: names are personal data"]],a:0,why:["Obersatz 写法：「GDPR 适用的前提是 Art. 2 (1) GDPR 规定的处理……」","Obersatz: ‘The GDPR applies if there is processing under Art. 2 (1) GDPR…’"]},
+  {t:0,p:"Art. 3 (2)",q:["中国网店？","Chinese shop?"],o:[["适用：Art. 3 (2) a) GDPR（offering goods to data subjects in the Union）","Yes: Art. 3 (2) a) GDPR (offering goods to data subjects in the Union)"],["不适用：没有 EU 机构","No: no EU establishment"]],a:0,why:["这种公司还要依 Art. 27 指定欧盟代表。","Such a company must also designate an EU representative (Art. 27)."]},
+  {t:0,p:"Art. 2 (2) c)",q:["Jonas 只为自己留念？","Jonas filming only for himself?"],o:[["不适用：household exemption，Art. 2 (2) c) GDPR","No: household exemption, Art. 2 (2) c) GDPR"],["适用：用了摄像头","Yes: a camera was used"]],a:0,why:["发给第三方（如对方雇主）就有争议，要论证。","Sending to third parties (e.g. an employer) is disputed — argue it."]}],
+  text:["**结论**：① 手写门铃名牌通常不属于 Art. 2 (1) GDPR 的处理（非自动化、非文件系统）；② 中国网店依 Art. 3 (2) a) GDPR 适用 GDPR（市场地原则）；追踪则是 Art. 3 (2) b)；③ 纯私人拍摄适用 Art. 2 (2) c) GDPR 的家庭豁免，转发给他人雇主则可能超出豁免。","**Result**: ① Handwritten doorbell tags are usually not processing under Art. 2 (1) GDPR (not automated, no filing system); ② the Chinese shop is covered via Art. 3 (2) a) GDPR (market location principle); tracking would be Art. 3 (2) b); ③ purely private filming falls under the household exemption, Art. 2 (2) c) GDPR; forwarding to someone's employer probably leaves it."]},
+ learn:["gdpr2","gdpr3","gdpr4_1","gdpr4_2"],
+ tips:[["考试案例题第一句：「GDPR 适用的前提是……Art. 2 / 3 GDPR」。永远不要跳过。","First line of every exam case: ‘The GDPR applies if … Art. 2 / 3 GDPR.’ Never skip it."]]},
+
+/* ───────────────── Knuddels 式明文密码（V05） ───────────────── */
+{id:"chat", n:3, icon:"🔑", l:["V05","V07","V08"], mentor:"ada", judge:"engel", opp:null,
+ doc:["危 机 处 理 方 案","CRISIS RESPONSE PLAN"],
+ title:["明文密码大泄露","The Plain-Text Password Leak"],
+ role:["聊天平台的外部律师","External counsel for a chat platform"],
+ sub:["改编自 Knuddels.de（Slide 51）：Art. 4 (12) · 32 · 33 · 34 · 83 (2)","Adapted from Knuddels.de (Slide 51): Art. 4 (12) · 32 · 33 · 34 · 83 (2)"],
+ tpl:[["Art. 3 (1)：德国公司","Art. 3 (1): German company"],null,null,null,["Art. 32 (1) a)：密码未加密 / 哈希","Art. 32 (1) a): passwords not hashed"],null,null,["Art. 33 / 34 报告通知；Art. 83 (4) a)、(2) 减轻","Art. 33 / 34; Art. 83 (4) a), (2) mitigation"]],
+ intro:{bg:"chat", lines:[
+  ["nar","n","周六凌晨 2 点，你的手机响了。","Saturday, 2 a.m. Your phone rings."],
+  ["engel","w","我是聊天平台 PlauderPark 的 CEO Engel。有黑客把我们用户的昵称、密码和邮箱发到网上了！","This is Engel, CEO of the chat platform PlauderPark. Hackers posted our users' nicknames, passwords and e-mails online!"],
+  ["me","s","密码……是加密存储的吧？","The passwords… were stored encrypted, right?"],
+  ["engel","w","……是明文。","…In plain text."],
+  ["ada","t","这和课件上的 Knuddels.de 几乎一模一样：约 180 万个昵称和密码、80 万个邮箱被公开。结果罚了多少，你记得吗？","This is almost exactly Knuddels.de from the slides: ~1.8 m nicknames and passwords, 800 k e-mails published. Remember the fine?"],
+  ["?","ada",["Knuddels 最后被罚多少？","What was Knuddels fined?"],[["2 万欧元","€20,000"],["2000 万欧元","€20 million"],["955 万欧元","€9.55 million"]],0,["这么低，是因为公司主动报告、透明、积极配合（Art. 83 (2)）。","So low because the company reported promptly, was transparent and cooperated (Art. 83 (2))."]],
+  ["ada","h","所以今晚每一个决定都会影响罚款。我们开始吧。","So every decision tonight affects the fine. Let's go."]]},
+ inv:{bg:"chat", lines:[["ada","n","先弄清楚：泄露了什么、什么时候知道的、现在风险多大。","First: what leaked, when did we learn it, how big is the risk now?"]],
+  spots:[
+   {x:24,y:30,icon:"💾",label:["数据库结构","Database schema"],c:"c_plain",lines:[["kai","w","password 字段是 VARCHAR……没有哈希。我们一直想改，但没排上优先级。","The password column is VARCHAR… no hashing. We always meant to fix it."]]},
+   {x:72,y:30,icon:"🕐",label:["告警记录","Alert log"],c:"c_time",lines:[["me","n","周五 22:00 一位安全研究员发邮件提醒；Kai 周五 23:30 确认了泄露。","Friday 22:00 a security researcher e-mailed; Kai confirmed the leak Friday 23:30."]]},
+   {x:30,y:72,icon:"📧",label:["泄露的邮箱","Leaked e-mails"],c:"c_mail",lines:[["me","t","很多人在不同网站用同一个密码。邮箱 + 明文密码 = 别的账号也可能被盗（credential stuffing）。","Many people reuse passwords. E-mail + plain password = other accounts at risk (credential stuffing)."]]},
+   {x:72,y:72,icon:"🤝",label:["Engel 的计划","Engel's plan"],c:"c_coop",lines:[["engel","n","我想主动联系监管机构，全面配合，并立刻投入预算改进安全。","I want to contact the authority proactively, cooperate fully and immediately invest in security."],["ada","h","这正是 Art. 83 (2) c)、f) 看重的。","That's exactly what Art. 83 (2) c), f) values."]]}]},
+ clues:{
+  c_plain:{icon:"💾",n:["明文密码","Plain-text passwords"],d:["密码没有哈希或加密。","Passwords were neither hashed nor encrypted."]},
+  c_time:{icon:"🕐",n:["周五 23:30 知悉","Aware Friday 23:30"],d:["72 小时从周五 23:30 起算 → 周一 23:30 前报告。","72 h run from Friday 23:30 → report by Monday 23:30."]},
+  c_mail:{icon:"📧",n:["邮箱 + 密码","E-mail + password"],d:["可被用于登录其他网站 → 高风险。","Can be used on other sites → high risk."]},
+  c_coop:{icon:"🤝",n:["配合与改进计划","Cooperation and improvement plan"],d:["主动报告、透明、投入安全预算。","Proactive reporting, transparency, security investment."]}},
+ research:{lines:[["ada","n","顺序：是不是泄露 → 根本原因 → 报告 → 通知用户 → 罚款。","Order: breach? → root cause → report → inform users → fine."]],
+  issues:[
+   {q:["根本原因违反了哪条？","Which provision does the root cause violate?"],a:"gdpr32",hint:["搜索「加密」。","Search ‘encryption’."]},
+   {q:["要在什么期限内报告监管机构？","Deadline for notifying the authority?"],a:"gdpr33",hint:["搜索「72」。","Search ‘72’."]},
+   {q:["要直接通知用户吗？","Must users be told directly?"],a:"gdpr34",hint:["搜索「高风险」。","Search ‘high risk’."]},
+   {q:["罚款金额按什么因素定？","What determines the fine amount?"],a:"gdpr83",hint:["搜索「罚款」。","Search ‘fine’."]}]},
+ trial:{bg:"chat", witness:"kai", title:["危机会议：技术总监 Kai 的意见","Crisis meeting: CTO Kai's views"],
+  lines:[["engel","n","凌晨 3 点，危机会议。Kai，你的意见？","3 a.m., crisis meeting. Kai, your view?"],["kai","h","别慌，我有办法。","Don't panic, I've got this."]],
+  test:[
+   {t:["数据是被黑客偷的，我们是受害者，这不算我们的数据泄露。","Hackers stole it; we're the victims, so it's not our data breach."],c:"gdpr4_12",press:[["kai","a","要怪就怪黑客！","Blame the hackers!"]],
+    ok:[["me","n","Art. 4 (12)：==breach of security leading to … unauthorised disclosure of, or access to== personal data。谁偷的不重要，控制者仍有义务。","Art. 4 (12): ==breach of security leading to … unauthorised disclosure of, or access to== personal data. Who stole it doesn't matter; the controller still has duties."]]},
+   {t:["我们先花一个月彻底调查清楚，再决定要不要报告。","Let's investigate thoroughly for a month, then decide whether to report."],c:["gdpr33","c_time"],press:[["kai","t","报告一个不完整的东西有什么用？","Why report something incomplete?"]],
+    ok:[["me","n","Art. 33 (1)：知悉后 72 小时内。(4)：信息可以 ==in phases== 分阶段补充。所以先报，再补。","Art. 33 (1): within 72 h of awareness. (4): information may be provided ==in phases==. Report first, add later."]]},
+   {t:["只泄露了昵称和密码，又不是银行卡，风险不高，不用告诉用户。","Only nicknames and passwords leaked, not bank cards — low risk, no need to tell users."],c:["gdpr34","c_mail"],press:[["kai","h","谁会在乎一个聊天昵称？","Who cares about a chat nickname?"]],
+    ok:[["me","n","邮箱 + 明文密码可以拿去登录用户的其他账号，属于 high risk → Art. 34 (1) 要通知用户，让他们改密码。","E-mail + plain password can unlock users' other accounts: high risk → Art. 34 (1) requires telling users so they can change passwords."]]},
+   {t:["存明文密码是行业里很常见的做法，不算违规。","Storing plain passwords is common in the industry; it's not a violation."],c:["gdpr32","c_plain"],press:[["kai","w","……好吧，也不是那么常见。","…OK, maybe not that common."]],
+    ok:[["me","n","Art. 32 (1) a) 明确提到 ==pseudonymisation and encryption==；按 state of the art，密码至少要加盐哈希。","Art. 32 (1) a) names ==pseudonymisation and encryption==; by the state of the art, passwords must at least be salted and hashed."]]},
+   {t:["反正都要罚，配不配合监管机构都一样。","We'll be fined anyway; cooperating makes no difference."],c:["gdpr83","c_coop"],press:[["kai","a","监管机构就是来收钱的。","Authorities just want money."]],
+    ok:[["me","n","Art. 83 (2) c) 减轻损害、f) ==cooperation with the supervisory authority==、h) 违规如何被知悉都会影响金额。Knuddels 正因此只罚 2 万欧元。","Art. 83 (2) c) mitigation, f) ==cooperation with the supervisory authority==, h) how the infringement became known all affect the amount. That's why Knuddels paid only €20,000."]]}],
+  end:[["engel","h","好，就按律师说的办。请把方案按顺序写下来。","Right, we do it the lawyer's way. Write the plan down in order."]]},
+ verdict:{steps:[
+  {t:0,p:"Art. 2 / 3",q:["第 1 步：GDPR 适用吗？","Step 1: does the GDPR apply?"],o:[["适用：德国公司自动化处理用户数据（Art. 2 (1)、3 (1) GDPR）","Yes: German company processing user data automatically (Art. 2 (1), 3 (1) GDPR)"],["不适用：数据是被偷的","No: the data was stolen"]],a:0,why:["考试第一句永远写适用范围。","Always start with scope."]},
+  {t:4,p:"Art. 32",q:["第 2 步：安全措施？","Step 2: security measures?"],o:[["违反 Art. 32 (1) a) GDPR：密码未加盐哈希；立刻补救","Violation of Art. 32 (1) a) GDPR: unsalted plain passwords; fix immediately"],["没违反：是黑客的错","No violation: hackers' fault"]],a:0,why:["整改措施也要记录（Art. 33 (5)）。","Record the remediation too (Art. 33 (5))."]},
+  {t:7,p:"Art. 33",q:["第 3 步：报告监管机构？","Step 3: notify the authority?"],o:[["必须：周一 23:30 前（知悉后 72 h），可以分阶段补充（Art. 33 (1)、(4) GDPR）","Yes: by Monday 23:30 (72 h after awareness), details in phases (Art. 33 (1), (4) GDPR)"],["调查完一个月后再报","After a month of investigation"]],a:0,why:["§ 43 (4) BDSG：报告内容未经同意不能用来罚你。","§ 43 (4) BDSG: the notification can't be used against you without consent."]},
+  {t:7,p:"Art. 34",q:["第 4 步：通知用户？","Step 4: inform users?"],o:[["必须：high risk，Art. 34 (1) GDPR；建议立刻改密码","Yes: high risk, Art. 34 (1) GDPR; advise immediate password change"],["不用：只是昵称","No: just nicknames"]],a:0,why:["没加密，所以不能用 Art. 34 (3) a) 的例外。","Not encrypted, so the Art. 34 (3) a) exception isn't available."]},
+  {t:7,p:"Art. 83",q:["第 5 步：预期罚款？","Step 5: expected fine?"],o:[["Art. 83 (4) a) i.c.w. Art. 32 GDPR；因主动报告和配合按 (2) c)、f) 明显减轻","Art. 83 (4) a) i.c.w. Art. 32 GDPR; significantly reduced under (2) c), f) for reporting and cooperation"],["Art. 83 (5) a)，最高档","Art. 83 (5) a), top tier"]],a:0,why:["Knuddels（LfDI Baden-Württemberg，2018）：2 万欧元，德国第一批 GDPR 罚款之一。","Knuddels (LfDI Baden-Württemberg, 2018): €20,000, one of Germany's first GDPR fines."]}],
+  text:["**方案**：GDPR 适用（Art. 2 (1)、3 (1) GDPR）。明文存储密码违反 Art. 32 (1) a) GDPR，须立即改为加盐哈希并记录（Art. 33 (5) GDPR）。泄露（Art. 4 (12) GDPR）须在知悉后 72 小时内报告监管机构，信息可分阶段补充（Art. 33 (1)、(4) GDPR）；因邮箱 + 明文密码构成高风险，须通知用户改密码（Art. 34 (1) GDPR）。预计依 Art. 83 (4) a) i.c.w. Art. 32 GDPR 罚款，主动报告和配合依 Art. 83 (2) c)、f) GDPR 减轻（参照 Knuddels：2 万欧元）。","**Plan**: The GDPR applies (Art. 2 (1), 3 (1) GDPR). Plain-text passwords violate Art. 32 (1) a) GDPR; switch to salted hashing and document it (Art. 33 (5) GDPR). The breach (Art. 4 (12) GDPR) must be notified within 72 h of awareness, details in phases (Art. 33 (1), (4) GDPR); e-mail + plain password is a high risk, so users must be told to change passwords (Art. 34 (1) GDPR). Expected fine under Art. 83 (4) a) i.c.w. Art. 32 GDPR, reduced for reporting and cooperation, Art. 83 (2) c), f) GDPR (cf. Knuddels: €20,000)."]},
+ learn:["gdpr4_12","gdpr32","gdpr33","gdpr34","gdpr83","bdsg43"],
+ tips:[["Knuddels = 「坏事 + 好态度 = 低罚款」的经典例子。","Knuddels = classic ‘bad incident + good attitude = low fine’."]]},
+
+/* ───────────────── Emotet 医院（V09） ───────────────── */
+{id:"emotet", n:6, icon:"🏥", l:["V09","V10"], mentor:"ada", judge:"hahn", opp:null,
+ doc:["事 故 处 理 报 告","INCIDENT REPORT"],
+ title:["急诊室里的勒索软件","Ransomware in the ER"],
+ role:["医院的信息安全官（CISO）","Hospital information security officer (CISO)"],
+ sub:["改编自 Emotet / 医院案例（Slide 125）：Art. 4 (12) · 32 · 33 · § 32 BSIG · § 303b StGB","Adapted from the Emotet hospital case (Slide 125): Art. 4 (12) · 32 · 33 · § 32 BSIG · § 303b StGB"],
+ tpl:[["Art. 2 / 3：医院在德国","Art. 2 / 3: hospital in Germany"],["Art. 9 (2) h)：健康数据","Art. 9 (2) h): health data"],null,null,["Art. 32 (1) b)–d) + § 22 (2) BDSG","Art. 32 (1) b)–d) + § 22 (2) BDSG"],null,null,["Art. 33 / 34；另 § 32 BSIG、刑事报案","Art. 33 / 34; also § 32 BSIG, criminal complaint"]],
+ intro:{bg:"hospital", lines:[
+  ["nar","n","周一早上，一家地区医院。所有屏幕同时变黑，只剩一行红字。","Monday morning, a regional hospital. Every screen goes black except one red line."],
+  ["hahn","s","我是院长 Dr. Hahn！450 台电脑全被锁了，急救中心让救护车改道去别的医院！","I'm Dr. Hahn, the director! 450 computers are locked; ambulances are being diverted!"],
+  ["dorn","w","IT 主管 Dorn……三周前有位护士打开过一封「发票」邮件，附件是带宏的 Word 文件。","Dorn, IT head… three weeks ago a nurse opened an ‘invoice’ e-mail with a macro Word attachment."],
+  ["ada","t","典型的 Emotet：先潜伏，再下载勒索软件。课件上的医院在 2019 年 11 月遇到过一模一样的事。","Classic Emotet: lurk first, then drop ransomware. The hospital on the slides went through exactly this in November 2019."],
+  ["?","ada",["数据没被偷，只是被加密锁住。这算 personal data breach 吗？","No data stolen, only encrypted. Is it a personal data breach?"],[["算：可用性丧失（loss / destruction of availability）","Yes: loss of availability"],["不算：没人看到数据","No: nobody saw the data"],["只有付了赎金才算","Only if a ransom is paid"]],0,["Art. 4 (12) 包括 destruction、loss、alteration，不只是泄密。","Art. 4 (12) covers destruction, loss, alteration — not just disclosure."]],
+  ["me","n","我是 CISO。先止损，再按清单走。","I'm the CISO. Contain first, then follow the checklist."]]},
+ inv:{bg:"hospital", lines:[["ada","n","收集复盘需要的事实。","Gather the facts for the post-mortem."]],
+  spots:[
+   {x:22,y:30,icon:"📎",label:["钓鱼邮件","Phishing e-mail"],c:"c_macro",lines:[["me","n","附件 rechnung.doc，打开后提示「请启用宏」。医院默认允许宏。","Attachment rechnung.doc asks ‘please enable macros’. Macros were allowed by default."]]},
+   {x:52,y:26,icon:"💽",label:["备份","Backups"],c:"c_backup",lines:[["dorn","w","备份……和生产网络连在一起，也被加密了。从来没演练过恢复。","The backups… were on the production network, encrypted too. Restore was never tested."]]},
+   {x:80,y:32,icon:"🎓",label:["培训记录","Training records"],c:"c_train",lines:[["me","t","过去三年没有任何钓鱼邮件培训。","No phishing awareness training in three years."]]},
+   {x:34,y:72,icon:"🕵️",label:["取证结果","Forensics"],c:"c_forensic",lines:[["me","s","取证发现：攻击者在加密之前还导出了一个病人数据库的片段。","Forensics: before encrypting, the attackers also exfiltrated part of a patient database."]]},
+   {x:70,y:72,icon:"🏛️",label:["医院规模","Hospital size"],c:"c_kritis",lines:[["hahn","n","我们每年治疗超过 3 万名住院病人，是地区唯一的急诊中心。","We treat over 30,000 inpatients a year; we're the region's only ER."],["ada","t","这可能让医院成为 NIS2 下的重要机构 / KRITIS，另有报告义务。","That may make the hospital an important entity / critical infrastructure under NIS2, with extra reporting duties."]]}]},
+ clues:{
+  c_macro:{icon:"📎",n:["默认允许宏","Macros enabled by default"],d:["钓鱼附件靠宏执行；医院没有禁用宏。","The phishing attachment ran via macros; macros weren't disabled."]},
+  c_backup:{icon:"💽",n:["在线备份、未演练","Online, untested backups"],d:["备份与生产网络相连，也被加密；恢复从未测试。","Backups connected to production, encrypted too; restore never tested."]},
+  c_train:{icon:"🎓",n:["没有培训","No training"],d:["三年没有安全意识培训。","No security awareness training for three years."]},
+  c_forensic:{icon:"🕵️",n:["病人数据被导出","Patient data exfiltrated"],d:["加密前导出了部分病人数据库 → 保密性也受损。","Part of a patient database exfiltrated → confidentiality breached too."]},
+  c_kritis:{icon:"🏛️",n:["地区唯一急诊","Region's only ER"],d:["规模大，可能属于 NIS2 / KRITIS → § 32 BSIG。","Large; possibly NIS2 / critical infrastructure → § 32 BSIG."]}},
+ research:{lines:[["ada","n","GDPR 之外，还有其他法律吗？","Besides the GDPR, which other laws?"]],
+  issues:[
+   {q:["加密锁死算泄露吗？（定义）","Is encryption lock-out a breach? (definition)"],a:"gdpr4_12",hint:["搜索「breach」。","Search ‘breach’."]},
+   {q:["禁用宏、离线备份、培训、演练：对应哪条？","Disable macros, offline backups, training, drills: which provision?"],a:"gdpr32",hint:["搜索「恢复」或「resilience」。","Search ‘restore’ or ‘resilience’."]},
+   {q:["德国对医院（健康数据）还有什么具体措施要求？","What specific German measures apply to hospitals (health data)?"],a:"bdsg22",hint:["搜索「培训」或「日志」。","Search ‘training’ or ‘logging’."]},
+   {q:["作为重要机构，还要向 BSI 报告吗？","As an important entity, must it also report to the BSI?"],a:"bsig32",hint:["搜索「NIS2」或「24」。","Search ‘NIS2’ or ‘24’."]},
+   {q:["攻击者犯了什么罪？","Which offence did the attackers commit?"],a:["stgb303b","stgb202a"],hint:["搜索「勒索」或「破坏」。","Search ‘ransomware’ or ‘sabotage’."]}]},
+ trial:{bg:"hospital", witness:"dorn", title:["事故复盘会：IT 主管 Dorn","Post-mortem: IT head Dorn"],
+  lines:[["hahn","n","系统恢复了。现在复盘。Dorn 先说。","Systems are back. Post-mortem now. Dorn first."],["dorn","w","我承认有问题，但……","I admit there were issues, but…"]],
+  test:[
+   {t:["数据只是被加密了，没丢也没泄露，所以不用向监管机构报告。","Data was only encrypted, not lost or leaked, so no report to the authority."],c:["gdpr4_12","c_forensic"],press:[["dorn","t","病人数据都还在服务器上。","Patient data is still on the servers."]],
+    ok:[["me","n","可用性丧失本身就是 breach（Art. 4 (12)）。而且取证显示有数据被导出，保密性也受损了。","Loss of availability is itself a breach (Art. 4 (12)). And forensics show data was exfiltrated — confidentiality is hit too."]]},
+   {t:["全是那个护士的错，开除她就完事了。","It's all the nurse's fault; fire her and we're done."],c:["gdpr32","c_train","bdsg22"],press:[["dorn","a","谁让她点的！","Who told her to click!"]],
+    ok:[["me","n","培训是组织措施，属于控制者的义务：Art. 32 GDPR，以及 § 22 (2) No. 3 BDSG（==increase awareness of the staff==）。三年没培训，是医院的问题。","Training is an organisational measure and the controller's duty: Art. 32 GDPR and § 22 (2) No. 3 BDSG (==increase awareness of the staff==). No training for three years is the hospital's failure."]]},
+   {t:["我们有备份，Art. 32 的要求已经满足了。","We had backups, so Art. 32 is satisfied."],c:["c_backup","gdpr32"],press:[["dorn","w","……虽然它们也被加密了。","…though they were encrypted too."]],
+    ok:[["me","n","Art. 32 (1) c) 要求能 ==restore the availability … in a timely manner==，d) 要 ==regularly testing==。在线、没演练过的备份做不到。","Art. 32 (1) c) requires the ability to ==restore the availability … in a timely manner==, d) ==regularly testing==. Online, untested backups can't do that."]]},
+   {t:["向数据保护监管机构报告了，就不用再报告其他机构了。","Once we've told the data protection authority, no other body needs a report."],c:["bsig32","c_kritis"],press:[["dorn","h","一个事件报一次就够了吧？","One incident, one report, right?"]],
+    ok:[["me","n","一个事件，多个报告义务：GDPR 72 h；作为 NIS2 重要机构还要按 § 32 BSIG 向 BSI 报告：24 h 初报、72 h、1 个月。","One incident, several duties: GDPR 72 h; as a NIS2 entity also § 32 BSIG to the BSI: 24 h early warning, 72 h, one month."]]},
+   {t:["报警也没用，黑客在国外，抓不到。","Calling the police is pointless; the hackers are abroad."],press:[["ada","t","这句其实不需要反驳，但想一想：报案对医院有没有好处？","No need to object, but think: does a criminal complaint help the hospital?"],["?","ada",["报案的意义？","Why file a criminal complaint?"],[["帮助调查、发现关联攻击、有时能恢复数据（如 Emotet 基础设施 2021 年被国际执法摧毁）","Helps investigation, links attacks, sometimes recovers data (e.g. the Emotet infrastructure was taken down by international police in 2021)"],["没有意义","No point"]],0,["老师：IT 安全人员懂 IT 刑法，是为了知道什么时候可以报警。","Lecturer: IT security staff learn IT criminal law to know when to involve the police."]]]}],
+  end:[["hahn","n","明白了。请按考试清单的顺序写复盘报告。","Understood. Write the report in checklist order."]]},
+ verdict:{steps:[
+  {t:0,p:"Art. 2 / 3",q:["适用范围？","Scope?"],o:[["适用：德国医院自动化处理病人数据","Applies: German hospital processing patient data automatically"],["不适用：被黑了","Not applicable: we were hacked"]],a:0,why:["Art. 2 (1)、3 (1) GDPR。","Art. 2 (1), 3 (1) GDPR."]},
+  {t:1,p:"Art. 9",q:["数据类别？","Data category?"],o:[["健康数据，Art. 9 (1)；治疗依据 Art. 9 (2) h) GDPR + § 22 (1) BDSG","Health data, Art. 9 (1); treatment basis Art. 9 (2) h) GDPR + § 22 (1) BDSG"],["普通数据","Ordinary data"]],a:0,why:["健康数据泄露 → 通常 high risk。","Health data breach → usually high risk."]},
+  {t:4,p:"Art. 32",q:["安全措施的教训？","Security lessons?"],o:[["违反 Art. 32 (1) b)–d) GDPR 和 § 22 (2) BDSG：禁用宏、培训、离线备份、演练恢复","Violated Art. 32 (1) b)–d) GDPR and § 22 (2) BDSG: disable macros, training, offline backups, restore drills"],["没有问题","No problem"]],a:0,why:["state of the art 来源：BSI IT-Grundschutz、医疗行业 B3S。","State-of-the-art sources: BSI IT-Grundschutz, hospital B3S."]},
+  {t:7,p:"Art. 33 / 34",q:["报告与通知？","Reporting and notification?"],o:[["Art. 33 GDPR 72 h 报告；健康数据被导出 → high risk → Art. 34 GDPR 通知病人；另 § 32 BSIG","Art. 33 GDPR 72 h; exfiltrated health data → high risk → Art. 34 GDPR; plus § 32 BSIG"],["只需内部记录","Internal record only"]],a:0,why:["报告和通知是不同对象：机构 vs 病人。","Different addressees: authority vs patients."]},
+  {t:7,p:"StGB",q:["刑法层面？","Criminal law?"],o:[["攻击者：§ 303b StGB 计算机破坏（+ § 202a 数据窥探）；医院应报案","Attackers: § 303b StGB computer sabotage (+ § 202a data espionage); hospital should file a complaint"],["护士犯了罪","The nurse committed a crime"]],a:0,why:["点了钓鱼邮件的员工不是罪犯。","The employee who clicked is not a criminal."]}],
+  text:["**复盘报告**：GDPR 适用（Art. 2 (1)、3 (1) GDPR），涉及健康数据（Art. 9 (1)、(2) h) GDPR，§ 22 (1) BDSG）。勒索软件加密及数据导出构成 Art. 4 (12) GDPR 的泄露。TOM 不足（允许宏、无培训、在线且未演练的备份），违反 Art. 32 (1) b)–d) GDPR 和 § 22 (2) No. 3 BDSG。须在 72 小时内报告监管机构（Art. 33 GDPR），通知病人（Art. 34 GDPR），并依 § 32 BSIG 向 BSI 报告（24 h / 72 h / 1 个月）。攻击者可能构成 § 303b、§ 202a StGB，建议报案。","**Report**: The GDPR applies (Art. 2 (1), 3 (1) GDPR); health data is involved (Art. 9 (1), (2) h) GDPR, § 22 (1) BDSG). Encryption and exfiltration are a breach under Art. 4 (12) GDPR. Insufficient TOMs (macros allowed, no training, online untested backups) violate Art. 32 (1) b)–d) GDPR and § 22 (2) No. 3 BDSG. Notify the authority within 72 h (Art. 33 GDPR), inform patients (Art. 34 GDPR) and report to the BSI under § 32 BSIG (24 h / 72 h / 1 month). The attackers may be liable under §§ 303b, 202a StGB; file a criminal complaint."]},
+ learn:["gdpr4_12","gdpr32","bdsg22","gdpr33","gdpr34","bsig32","stgb303b","stgb202a","gdpr9"],
+ tips:[["Emotet 案的四个教训：禁用宏、培训、离线备份、应急计划 + 定期测试（Art. 32 (1) b)–d)）。","Emotet's four lessons: disable macros, training, offline backups, emergency plan + regular tests (Art. 32 (1) b)–d))."]]},
+
+/* ───────────────── 牙医 AI 聊天机器人（V10，完整考试模板） ───────────────── */
+{id:"dentist", n:8, icon:"🦷", l:["V10"], mentor:"ada", judge:"zahn", opp:null,
+ doc:["法 律 意 见 书","LEGAL OPINION"],
+ title:["会聊天的牙医前台","The Chatbot at the Dentist's"],
+ role:["律师（为牙医做合规审查）","Lawyer (compliance check for a dentist)"],
+ sub:["课件讨论题（Slide 153）：按考试模板全套检查 Art. 2/3 → 9 → 13 → 28 → 32 → 44–46 → 35 → 82/83","Slide 153 discussion: full exam template Art. 2/3 → 9 → 13 → 28 → 32 → 44–46 → 35 → 82/83"],
+ tpl:[["Art. 2 / 3：德国诊所","Art. 2 / 3: German practice"],["Art. 9 (1)、(2) a)/h)：健康数据","Art. 9 (1), (2) a)/h): health data"],["Art. 13：聊天前告知","Art. 13: inform before chat"],["Art. 28：SmileBot = 处理者","Art. 28: SmileBot = processor"],["Art. 32：加密、删除期限","Art. 32: encryption, retention"],["Art. 44–46：美国但不在 DPF 名单 → SCC + TIA","Art. 44–46: US, not DPF-listed → SCC + TIA"],["Art. 35：新技术 + 健康数据 → DPIA","Art. 35: new tech + health data → DPIA"],["Art. 82 / 83 (5) a) / 58","Art. 82 / 83 (5) a) / 58"]],
+ intro:{bg:"dental", lines:[
+  ["zahn","h","我是牙医 Mira Zahn。前台太忙了，我想用 AI 聊天机器人 SmileBot 接预约、回答问题。","I'm dentist Mira Zahn. Reception is overloaded, so I want the AI chatbot SmileBot to take bookings and answer questions."],
+  ["nolte","h","SmileBot 来自美国，聪明、便宜、马上能用！","SmileBot is from the US: smart, cheap, ready now!"],
+  ["ada","t","课上就讨论过这个例子，全班投票 8 : 2。这是完整的考试模板练习，一步都不要跳。","We discussed this in class; the vote was 8 : 2. It's a full exam-template drill — skip nothing."],
+  ["?","ada",["你觉得老师的结论是？","What do you think the lecturer concluded?"],[["要做 DPIA：健康数据 + 新技术 + 可能传到第三国","DPIA needed: health data + new tech + possible third-country transfer"],["诊所太小，什么都不用做","Practice too small, nothing needed"],["病人同意就够了","Patient consent is enough"]],0,["我们一步一步验证这个结论。","Let's verify that step by step."]],
+  ["me","n","先看实际的聊天记录和合同。","Let me see real chat logs and the contract first."]]},
+ inv:{bg:"dental", lines:[["ada","n","按模板收集：数据、合同、服务器、告知、风险。","Collect per the template: data, contract, servers, information, risk."]],
+  spots:[
+   {x:24,y:30,icon:"💬",label:["测试聊天记录","Test chat log"],c:"c_chatlog",lines:[["me","s","病人写：「我牙龈出血，在吃抗凝药，能预约吗？」——这就是健康数据。","A patient wrote: ‘My gums bleed, I'm on blood thinners, can I book?’ That's health data."]]},
+   {x:56,y:26,icon:"📃",label:["SmileBot 合同","SmileBot contract"],c:"c_contract2",lines:[["nolte","n","只有使用条款：SmileBot 可以用聊天内容「改进模型」。","Only terms of use: SmileBot may use chats ‘to improve the model’."],["ada","t","用病人数据训练自己的模型？那它可能已经不只是处理者了。","Training its own model on patient data? Then it may be more than a processor."]]},
+   {x:82,y:34,icon:"🌎",label:["服务器位置","Server location"],c:"c_dpf",lines:[["me","t","服务器在美国。我在 dataprivacyframework.gov 查了：SmileBot **不在**认证名单上。","Servers in the US. I checked dataprivacyframework.gov: SmileBot is **not** on the certified list."]]},
+   {x:36,y:72,icon:"🔏",label:["网站隐私声明","Website privacy notice"],c:"c_notice2",lines:[["me","n","隐私声明没提聊天机器人，也没提美国。","The privacy notice mentions neither the chatbot nor the US."]]},
+   {x:70,y:72,icon:"🗄️",label:["存储设置","Retention setting"],c:"c_retention",lines:[["me","w","聊天记录默认「永久保存」，传输只用 TLS，存储不加密。","Chats are kept ‘forever’ by default; TLS in transit only, no encryption at rest."]]}]},
+ clues:{
+  c_chatlog:{icon:"💬",n:["病人写下症状","Patients type symptoms"],d:["聊天里出现牙龈出血、用药等健康数据。","Chats contain health data like bleeding gums and medication."]},
+  c_contract2:{icon:"📃",n:["没有 DPA，还要训练模型","No DPA, model training"],d:["只有使用条款；供应商可用聊天内容训练自己的模型。","Only terms of use; vendor may train its own model on chats."]},
+  c_dpf:{icon:"🌎",n:["美国，未列入 DPF","US, not DPF-listed"],d:["服务器在美国，SmileBot 不在 DPF 认证名单上。","US servers; SmileBot not DPF-certified."]},
+  c_notice2:{icon:"🔏",n:["告知缺失","Missing information"],d:["隐私声明没提聊天机器人和美国传输。","Privacy notice omits the chatbot and the US transfer."]},
+  c_retention:{icon:"🗄️",n:["永久保存、未加密存储","Kept forever, unencrypted at rest"],d:["违反存储限制和安全要求。","Conflicts with storage limitation and security."]}},
+ research:{lines:[["ada","n","严格按模板顺序找条文。","Find provisions strictly in template order."]],
+  issues:[
+   {q:["① 适用范围：诊所在德国（establishment）。","① Scope: the practice is in Germany (establishment)."],a:["gdpr3","gdpr2"],hint:["搜索「地域」。","Search ‘territorial’."]},
+   {q:["② 合法依据：病人写的症状属于什么数据？","② Legal basis: what kind of data are typed symptoms?"],a:"gdpr9",hint:["搜索「健康」。","Search ‘health’."]},
+   {q:["③ 告知：聊天前要告诉病人什么？","③ Information: what must patients be told before chatting?"],a:"gdpr13",hint:["搜索「告知」。","Search ‘information’."]},
+   {q:["④ 合同：SmileBot 代表诊所处理数据。","④ Contract: SmileBot processes on the practice's behalf."],a:"gdpr28",hint:["搜索「处理者」。","Search ‘processor’."]},
+   {q:["⑤ 安全：加密和删除期限。","⑤ Security: encryption and retention."],a:"gdpr32",hint:["搜索「加密」。","Search ‘encryption’."]},
+   {q:["⑥ 第三国：美国公司不在 DPF 名单上。","⑥ Third country: US company not on the DPF list."],a:["gdpr46","gdpr44","gdpr45"],hint:["搜索「SCC」。","Search ‘SCC’."]},
+   {q:["⑦ 新技术 + 健康数据：要先评估什么？","⑦ New tech + health data: what assessment first?"],a:"gdpr35",hint:["搜索「DPIA」。","Search ‘DPIA’."]}]},
+ trial:{bg:"dental", witness:"nolte", title:["销售 Nolte 的推销","Sales pitch by Mr Nolte"],
+  lines:[["zahn","n","Nolte 先生，请回答我律师的问题。","Mr Nolte, please answer my lawyer's questions."],["nolte","h","当然！SmileBot 零风险！","Of course! SmileBot is zero risk!"]],
+  test:[
+   {t:["SmileBot 只管预约，不处理健康数据。","SmileBot only handles bookings, no health data."],c:["c_chatlog","gdpr9"],press:[["nolte","h","我们又不是医生。","We're not doctors."]],
+    ok:[["me","n","测试记录里病人自己写了牙龈出血和抗凝药。==data concerning health== → Art. 9 (1) 原则禁止，需要 (2) 的例外，比如 a) 明确同意或 h) 医疗。","The test log shows patients writing about bleeding gums and blood thinners. ==data concerning health== → Art. 9 (1) prohibition; an exception in (2) is needed, e.g. a) explicit consent or h) medical care."]]},
+   {t:["我们只是工具，签个使用条款就够了，不需要别的合同。","We're just a tool; terms of use are enough, no other contract."],c:["gdpr28","c_contract2"],press:[["nolte","t","大家都签我们的标准条款。","Everyone signs our standard terms."]],
+    ok:[["me","n","按指示处理 → 处理者 → Art. 28 (3) DPA，处理 ==only on documented instructions==。用病人数据训练自己的模型，正好违背这一点。","Processing on instructions → processor → Art. 28 (3) DPA, ==only on documented instructions==. Training your own model on patient data contradicts exactly that."]]},
+   {t:["我们是美国公司，有 DPF，所以传输没问题。","We're a US company with the DPF, so transfers are fine."],c:["c_dpf","gdpr45","gdpr46"],press:[["nolte","h","DPF 就是欧美之间的协议嘛。","The DPF is the EU-US deal."]],
+    ok:[["me","n","DPF 充分性决定 (EU) 2023/1795 只覆盖名单上认证的公司。SmileBot 不在名单上 → 需要 Art. 46 (2) c) SCC + TIA。","The DPF adequacy decision (EU) 2023/1795 covers only certified companies on the list. SmileBot isn't → Art. 46 (2) c) SCCs + TIA needed."]]},
+   {t:["病人用聊天就表示同意了，隐私声明不用改。","Using the chat means consent; no need to change the privacy notice."],c:["gdpr13","c_notice2","gdpr4_11"],press:[["nolte","h","继续聊天 = 同意！","Keep chatting = consent!"]],
+    ok:[["me","n","Art. 13 要求收集时告知控制者、目的、依据、接收者和 ==transfer personal data to a third country==。而且健康数据要 ==explicit== 同意，聊天本身不是同意。","Art. 13 requires information at collection: controller, purposes, legal basis, recipients and any ==transfer personal data to a third country==. And health data needs ==explicit== consent; chatting isn't consent."]]},
+   {t:["诊所这么小，不需要影响评估，那是大公司的事。","A practice this small doesn't need an impact assessment; that's for big companies."],c:["gdpr35","c_chatlog"],press:[["nolte","w","牙医诊所而已嘛。","It's just a dentist."]],
+    ok:[["me","n","Art. 35 (1) 看的是风险，不是公司大小：==in particular using new technologies== + 健康数据 + 第三国 → ==likely to result in a high risk== → 处理前 DPIA。","Art. 35 (1) is about risk, not size: ==in particular using new technologies== + health data + third country → ==likely to result in a high risk== → DPIA before processing."]]}],
+  end:[["zahn","t","我明白了。请写一份完整的法律意见，就像考试答题那样。","I see. Please write a full legal opinion, like an exam answer."]]},
+ verdict:{steps:[
+  {t:0,p:"Art. 2 / 3",q:["① 适用范围？","① Scope?"],o:[["适用：德国诊所自动化处理（Art. 2 (1)、3 (1) GDPR）","Applies: German practice, automated processing (Art. 2 (1), 3 (1) GDPR)"],["不适用：机器人在美国","No: bot is in the US"]],a:0,why:["控制者 = 诊所（Art. 4 (7)）。","Controller = the practice (Art. 4 (7))."]},
+  {t:1,p:"Art. 6 / 9",q:["② 合法依据？","② Legal basis?"],o:[["预约：Art. 6 (1) b)；症状 = 健康数据 → Art. 9 (2) a) 明确同意或 (2) h)","Bookings: Art. 6 (1) b); symptoms = health data → Art. 9 (2) a) explicit consent or (2) h)"],["Art. 6 (1) f) 就够了","Art. 6 (1) f) suffices"]],a:0,why:["Art. 9 数据不能只靠 Art. 6。","Art. 9 data can't rest on Art. 6 alone."]},
+  {t:2,p:"Art. 13",q:["③ 告知？","③ Information?"],o:[["聊天开始前告知：控制者、目的、依据、SmileBot、美国传输、存储期限","Before the chat: controller, purposes, basis, SmileBot, US transfer, retention"],["不需要","Not needed"]],a:0,why:["透明是合法处理的前提。","Transparency is a precondition."]},
+  {t:3,p:"Art. 28",q:["④ 合同？","④ Contract?"],o:[["签 Art. 28 (3) DPA，禁止用病人数据训练自己的模型","Sign an Art. 28 (3) DPA; forbid training own models on patient data"],["使用条款就够","Terms of use suffice"]],a:0,why:["否则 SmileBot 可能变成自己的控制者。","Otherwise SmileBot may become a controller itself."]},
+  {t:4,p:"Art. 32",q:["⑤ 安全？","⑤ Security?"],o:[["存储加密、访问控制、明确删除期限（不能永久保存）","Encryption at rest, access control, defined deletion (not ‘forever’)"],["TLS 就够","TLS is enough"]],a:0,why:["还有 Art. 5 (1) e) 存储限制、Art. 25 默认设置。","Also Art. 5 (1) e) storage limitation, Art. 25 by default."]},
+  {t:5,p:"Art. 44–46",q:["⑥ 第三国？","⑥ Third country?"],o:[["不在 DPF 名单 → SCC（Art. 46 (2) c)）+ TIA；或选欧盟供应商","Not DPF-listed → SCCs (Art. 46 (2) c)) + TIA; or choose an EU vendor"],["Art. 49 同意就行","Art. 49 consent will do"]],a:0,why:["老师：先找欧洲替代方案。","Lecturer: look for a European alternative first."]},
+  {t:6,p:"Art. 35",q:["⑦ DPIA？","⑦ DPIA?"],o:[["必须，在上线前","Required, before go-live"],["不需要","Not required"]],a:0,why:["课堂投票 8 : 2，老师同意多数。","Class vote 8 : 2; the lecturer agreed with the majority."]},
+  {t:7,p:"Art. 82 / 83 / 58",q:["⑧ 不合规的后果？","⑧ Consequences of non-compliance?"],o:[["病人 Art. 82 赔偿；罚款 Art. 83 (5) a)（Art. 9）/ (4) a)（Art. 28、32、35）；Art. 58 禁止使用","Patients: Art. 82 damages; fines Art. 83 (5) a) (Art. 9) / (4) a) (Art. 28, 32, 35); Art. 58 ban"],["没有后果","No consequences"]],a:0,why:["后果是模板的最后一步，考试别忘了写。","Consequences are the template's last step — don't forget them."]}],
+  text:["**法律意见**：GDPR 适用（Art. 2 (1)、3 (1) GDPR）；诊所为控制者。预约可依 Art. 6 (1) b) GDPR，症状属健康数据，须有 Art. 9 (2) a)（明确同意）或 h) GDPR 的例外。聊天前须依 Art. 13 GDPR 告知，包括美国传输。须与 SmileBot 签订 Art. 28 (3) GDPR 合同，禁止其用病人数据训练模型。须依 Art. 32 GDPR 加密存储并规定删除期限。SmileBot 不在 DPF 名单上，须有 SCC（Art. 46 (2) c) GDPR）+ TIA，或改选欧盟供应商。上线前须做 DPIA（Art. 35 (1) GDPR）。否则面临 Art. 82、83 (4) a) / (5) a)、58 (2) f) GDPR 的后果。**结论：目前不能上线。**","**Opinion**: The GDPR applies (Art. 2 (1), 3 (1) GDPR); the practice is controller. Bookings may rest on Art. 6 (1) b) GDPR; symptoms are health data requiring Art. 9 (2) a) (explicit consent) or h) GDPR. Before chatting, inform under Art. 13 GDPR, including the US transfer. Sign an Art. 28 (3) GDPR contract with SmileBot that forbids model training on patient data. Encrypt at rest and set deletion periods (Art. 32 GDPR). SmileBot is not DPF-listed: SCCs (Art. 46 (2) c) GDPR) + TIA, or pick an EU vendor. Carry out a DPIA before go-live (Art. 35 (1) GDPR). Otherwise Art. 82, 83 (4) a) / (5) a), 58 (2) f) GDPR apply. **Conclusion: not ready to go live.**"]},
+ learn:["gdpr9","gdpr13","gdpr28","gdpr32","gdpr45","gdpr46","gdpr35","gdpr82","gdpr83","gdpr58"],
+ tips:[["这就是考试大案例的标准结构：按模板 8 步写，每步一个 Obersatz + 涵摄 + 结论。","This is the exam's big-case structure: 8 template steps, each with Obersatz + subsumption + result."]]}
+);
+
+CASES.sort((a,b)=>(a.n??99)-(b.n??99));
 const SLIDES = {"V01": {"slides": "slides/V01_slides.pdf", "pages": {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10, "11": 11, "12": 12, "13": 13}, "notes": "slides/V01_shared-notes.pdf"}, "V02": {"slides": "slides/V02_slides.pdf", "pages": {"13": 1, "14": 2, "15": 3, "16": 4, "17": 5, "18": 6, "19": 7, "20": 8, "21": 9, "22": 10, "23": 11, "24": 12, "25": 13, "26": 14}, "notes": "slides/V02_shared-notes.pdf"}, "V03": {"slides": "slides/V03_slides.pdf", "pages": {"27": 1, "28": 2, "29": 3, "30": 4, "31": 5, "32": 6, "33": 7, "34": 8}, "notes": "slides/V03_shared-notes.pdf"}, "V04": {"slides": "slides/V04_slides.pdf", "pages": {"34": 1, "35": 2, "36": 3, "37": 4, "38": 5, "39": 6, "40": 7, "41": 8, "42": 9, "43": 10, "44": 11, "45": 12, "46": 13, "47": 14, "48": 15}, "notes": "slides/V04_shared-notes.pdf"}, "V05": {"slides": "slides/V05_slides.pdf", "pages": {"49": 1, "50": 2, "51": 3, "52": 4, "53": 5, "54": 6, "55": 7, "56": 8}, "notes": "slides/V05_shared-notes.pdf"}, "V06": {"slides": "slides/V06_slides.pdf", "pages": {"57": 1, "58": 2, "59": 3, "60": 4, "61": 5, "62": 6, "63": 7, "64": 8, "65": 9}, "notes": "slides/V06_shared-notes.pdf"}, "V08": {"slides": "slides/V08_slides.pdf", "pages": {"89": 1, "90": 2, "91": 3, "92": 4, "93": 5, "94": 6, "95": 7, "96": 8, "97": 9, "98": 10, "99": 11, "100": 12, "101": 13, "102": 14, "103": 15, "104": 16, "105": 17, "106": 18, "107": 19, "108": 20, "109": 21, "110": 22, "111": 23, "112": 24, "113": 25, "114": 26, "115": 27, "116": 28, "117": 29, "118": 30, "119": 31}, "notes": "slides/V08_shared-notes.pdf"}, "V09": {"slides": "slides/V09_slides.pdf", "pages": {"120": 1, "121": 2, "122": 3, "123": 4, "124": 5, "125": 6, "126": 7, "127": 8, "128": 9, "129": 10, "130": 11, "131": 12, "132": 13, "133": 14, "134": 15, "135": 16, "136": 17, "137": 18, "138": 19, "139": 20, "140": 21, "141": 22, "142": 23, "143": 24}, "notes": "slides/V09_shared-notes.pdf"}, "V10": {"slides": "slides/V10_slides.pdf", "pages": {"144": 1, "145": 2, "146": 3, "147": 4, "148": 5, "149": 6, "150": 7, "151": 8, "152": 9, "153": 10, "154": 11, "155": 12, "156": 13, "157": 14, "158": 15, "159": 16, "160": 17, "161": 18, "162": 19, "163": 20, "164": 21, "165": 22, "166": 23, "167": 24, "168": 25, "169": 26, "170": 27, "171": 28, "172": 29, "173": 30, "174": 31, "175": 32, "176": 33, "177": 34, "178": 35, "179": 36, "180": 37, "181": 38, "182": 39}, "notes": "slides/V10_shared-notes.pdf"}};
 const PDFS = {V01:"01_V01_课程导论.pdf",V02:"02_V02_数据保护基础.pdf",V03:"03_V03_适用范围_定义_原则.pdf",V04:"04_V04_合法性_敏感数据_Cookies.pdf",V05:"05_V05_泄露案例_数据主体权利.pdf",V06:"06_V06_控制者与处理者.pdf",V07:"07_V07_处理安全_Art32.pdf",V08:"08_V08_数据泄露报告_Art33_34.pdf",V09:"09_V09_答疑_案例_DPO_第三国传输.pdf",V10:"10_V10_DPIA_IT刑法_案例.pdf"};
 
 /* ---------- state ---------- */
 const KEY="itl_court_v1";
-let S = {lang:"zh", prog:{}};
+let S = {lang:"zh", prog:{}, gl:{}, snd:true, bq:{}};
 try{ Object.assign(S, JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){}
+S.gl=S.gl||{}; S.bq=S.bq||{}; if(S.snd===undefined) S.snd=true;
 function save(){ try{localStorage.setItem(KEY, JSON.stringify(S));}catch(e){} }
 let C=null, R=null;
+
+/* ---------- sound (WebAudio, no files) ---------- */
+let AC=null;
+function tone(f,d,type,vol,slide){ if(!S.snd) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(), g=AC.createGain(); o.type=type||"square"; o.frequency.value=f; if(slide) o.frequency.exponentialRampToValueAtTime(slide, AC.currentTime+d); g.gain.value=vol||.04; g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime+d); o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+d); }catch(e){} }
+const SFX={blip:()=>tone(880,.03,"square",.012),obj:()=>{tone(220,.35,"sawtooth",.08,660);setTimeout(()=>tone(660,.25,"square",.06,330),120);},hold:()=>{tone(523,.12,"square",.05);setTimeout(()=>tone(784,.18,"square",.05),110);},get:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.12,"triangle",.06),i*80)),bad:()=>tone(140,.4,"sawtooth",.07,70),gavel:()=>{tone(90,.25,"square",.12,40);setTimeout(()=>tone(90,.25,"square",.12,40),260);},ok:()=>{tone(660,.1,"triangle",.06);setTimeout(()=>tone(990,.15,"triangle",.06),90);}};
+function toggleSnd(){ S.snd=!S.snd; save(); $("sndBtn").textContent=S.snd?"🔊":"🔇"; }
 
 /* ---------- text helpers ---------- */
 const $=id=>document.getElementById(id);
 function fmt(s){ return String(s).replace(/==(.+?)==/g,"<mark>$1</mark>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
-function L(x){ if(!Array.isArray(x)) return fmt(x); if(S.lang==="en") return fmt(x[1]); if(S.lang==="both") return fmt(x[0])+'<div style="font-size:.88em;color:#5a5070;margin-top:3px">'+fmt(x[1])+'</div>'; return fmt(x[0]); }
+const GL_RE = (()=>{ const pats=[]; for(const k in GLOSS) for(const m of GLOSS[k].m) pats.push([m,k]); pats.sort((a,b)=>b[0].length-a[0].length); const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); return {re:new RegExp(pats.map(([m])=>/^[A-Za-z]/.test(m)?"(?<![A-Za-z])"+esc(m)+"(?![A-Za-z])":esc(m)).join("|"),"g"), map:Object.fromEntries(pats)}; })();
+function glossify(s){ const seen=new Set(); return String(s).replace(GL_RE.re, m=>{ const k=GL_RE.map[m]; if(!k||seen.has(k)) return m; seen.add(k); return "\u0001"+k+"\u0002"+m+"\u0003"; }); }
+function G(s){ return fmt(glossify(s)).replace(/\u0001(\w+)\u0002([^\u0003]*)\u0003/g,(_,k,t)=>`<span class="gl" onclick="gl(event,'${k}')">${t}</span>`); }
+function L(x,g){ const f=g?G:fmt; if(!Array.isArray(x)) return f(x); if(S.lang==="en") return f(x[1]); if(S.lang==="both") return f(x[0])+'<div style="font-size:.88em;color:#5a5070;margin-top:3px">'+f(x[1])+'</div>'; return f(x[0]); }
 function L1(x){ if(!Array.isArray(x)) return fmt(x); return fmt(S.lang==="en"?x[1]:x[0]); }
 function arr(x){ return x==null?[]:(Array.isArray(x)?x:[x]); }
 function toast(h){ let w=$("toasts"); if(!w){w=document.createElement("div");w.id="toasts";document.body.appendChild(w);} const d=document.createElement("div"); d.className="toast"; d.innerHTML=h; w.appendChild(d); setTimeout(()=>d.remove(),2400); }
 function cname(id){ if(id==="me") return S.lang==="en"?"Me":"我"; const c=CHARS[id]; return c?L1(c.n):""; }
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function fx(html,ms){ const d=document.createElement("div"); d.innerHTML=html; const el=d.firstChild; $("fx").appendChild(el); setTimeout(()=>el.remove(),ms||1600); }
+function flash(red){ fx(`<div class="flash ${red?"red":""}"></div>`,400); }
+
+/* ---------- glossary popup ---------- */
+function gl(e,k){ if(e){e.stopPropagation();e.preventDefault();} const g=GLOSS[k]; if(!g) return;
+ const first=!S.gl[k]; S.gl[k]=1; save(); if(first){ SFX.get(); toast("📇 "+L1(["新术语卡！","New glossary card!"])+` (${Object.keys(S.gl).length}/${Object.keys(GLOSS).length})`); }
+ $("gpop").innerHTML = `<button class="x" onclick="$('gpop').classList.remove('on')">✕</button><div class="ab">${g.a?g.m[0]:"📇 "+L1(g.t)}</div><div style="font-weight:800;margin:4px 0">${g.a?L(g.t):""}</div><div style="font-size:13px;color:#888;font-style:italic">🇩🇪 ${g.de}</div><div style="margin-top:8px;line-height:1.55">${L(g.d)}</div>${g.f&&g.f[0]?`<div class="fun">💡 ${L(g.f)}</div>`:""}`;
+ $("gpop").classList.add("on");
+ if($("ovBook").classList.contains("on")) renderBook();
+}
+document.addEventListener("click",e=>{ const p=$("gpop"); if(p.classList.contains("on") && !p.contains(e.target) && !(e.target.classList&&e.target.classList.contains("gl")) && !e.target.closest(".gcard")) p.classList.remove("on"); });
 
 /* ---------- language ---------- */
 function cycleLang(){ S.lang = {zh:"both",both:"en",en:"zh"}[S.lang]; save(); applyLang(); }
 function applyLang(){
  $("langBtn").textContent = {zh:"中文",en:"English",both:"中 + EN"}[S.lang];
- document.body.classList.toggle("lang-en", S.lang==="en");
- $("heroTxt").innerHTML = L(["扮演律师、检察官、监管机构调查员和数据保护官，<br>收集线索 → 查找法条 → 在法庭上提出异议 → 一步步写出判决。<br>所有案件都改编自课件案例，专有名词都带英文。","Play lawyer, prosecutor, authority investigator and DPO:<br>collect clues → find the provision → object in court → build the judgment step by step.<br>All cases are adapted from the lecture slides."]);
+ $("sndBtn").textContent=S.snd?"🔊":"🔇";
+ $("heroTxt").innerHTML = L(["扮演律师、检察官、监管机构调查员、数据保护官……<br>收集线索 → 查找法条 → 在法庭上喊出「异议！」→ 按考试模板一步步写出结论。","Play lawyer, prosecutor, investigator, DPO…<br>collect clues → find the law → shout ‘Objection!’ → build the answer step by step with the exam template."]);
+ $("examBox").innerHTML = L([`<b>📝 考试结构（老师）</b><br>① <b>基础题</b>：某事项在哪里规定、规定了什么、定义是什么、用自己的话解释 → 「📝 基础题」模式<br>② <b>案例题</b>（分值最高之一，不会考 Zoho）：按审查模板 ${TPL.map(t=>t[0]).join(" → ")} → 「🗂️ 案例模式」`,`<b>📝 Exam structure (lecturer)</b><br>① <b>Basic questions</b>: where is it regulated, what does it say, definitions, explain in your own words → ‘📝 Basics’<br>② <b>One case</b> (among the highest-scoring, not Zoho): use the template ${TPL.map(t=>t[0]).join(" → ")} → ‘🗂️ Cases’`]);
  if($("sSelect").classList.contains("on")) renderSelect();
- if(curLine) showLine(curLine, true);
+ if($("sBasic").classList.contains("on")) renderBasic();
+ if(curLine && curLine[0]!=="?") showLine(curLine, true);
  if($("ovBook").classList.contains("on")) renderBook();
  if($("ovRec").classList.contains("on")) renderRecord();
  if($("ovHB").classList.contains("on")) openHB();
@@ -797,9 +1250,12 @@ function applyLang(){
 
 /* ---------- screens ---------- */
 function show(id){ document.querySelectorAll(".scr").forEach(e=>e.classList.toggle("on", e.id===id)); window.scrollTo(0,0); }
-function goTitle(){ if(R && !confirm("离开当前案件？进度不会保存。 Leave this case?")) return; R=null; C=null; $("hearts").style.display="none"; $("recBtn").style.display="none"; show("sTitle"); }
-function goSelect(){ R=null; C=null; $("hearts").style.display="none"; $("recBtn").style.display="none"; renderSelect(); show("sSelect"); }
+function resetHud(){ $("hearts").style.display="none"; $("recBtn").style.display="none"; }
+function goTitle(){ if(R && !confirm("离开当前案件？进度不会保存。 Leave this case?")) return; R=null; C=null; resetHud(); show("sTitle"); }
+function goSelect(){ R=null; C=null; resetHud(); renderSelect(); show("sSelect"); }
 function renderSelect(){
+ const done=CASES.filter(c=>S.prog[c.id]).length;
+ $("selH").innerHTML = L1([`🗂️ 案件档案 · 已结案 ${done}/${CASES.length} · 📇 术语卡 ${Object.keys(S.gl).length}/${Object.keys(GLOSS).length}`,`🗂️ Case files · solved ${done}/${CASES.length} · 📇 glossary ${Object.keys(S.gl).length}/${Object.keys(GLOSS).length}`]);
  $("caseGrid").innerHTML = CASES.map((c,i)=>{
   const p=S.prog[c.id]; const st=p?"⭐".repeat(p.stars)+"☆".repeat(3-p.stars):"";
   return `<div class="cc" onclick="startCase('${c.id}')"><div class="st">${st}</div><div class="ic">${c.icon}</div><div style="font-size:12px;font-weight:700;color:#888">${S.lang==="en"?"Case":"案件"} ${i+1} · ${c.l.join(" / ")}</div><h3>${L(c.title)}</h3><span class="rl">🎭 ${L1(c.role)}</span><div class="sb">${L(c.sub)}</div></div>`;
@@ -813,74 +1269,98 @@ let portraits={L:null,R:null};
 function setPor(side, id, ex, talk){
  const el=$(side==="L"?"pL":"pR");
  if(!id){ el.innerHTML=""; portraits[side]=null; return; }
- el.innerHTML = charSVG(id, ex);
- portraits[side]=id;
+ el.innerHTML = charSVG(id, ex); portraits[side]=id;
  el.classList.remove("dim","talk"); if(talk){ void el.offsetWidth; el.classList.add("talk"); }
 }
 function dimOther(side){ const o=$(side==="L"?"pR":"pL"); o.classList.add("dim"); $(side==="L"?"pL":"pR").classList.remove("dim"); }
 
 /* ---------- dialogue ---------- */
-let queue=[], qDone=null, curLine=null, typing=null, dlgMode="", lastEx={};
-function play(lines, done){ queue = lines.slice(); qDone = done; $("card").classList.remove("on"); $("spots").innerHTML=""; setBar([skipBtn()]); next(); }
-function skipBtn(){ return {t:"⏩ 跳过 Skip", f:skipAll}; }
-function skipAll(){ queue=[]; if(typing){clearInterval(typing);typing=null;} next(); }
+let queue=[], qDone=null, curLine=null, typing=null, dlgMode="", typeFinish=null, cardRefresh=null;
+function play(lines, done){ queue = lines.slice(); qDone = done; $("card").classList.remove("on","low"); $("spots").innerHTML=""; setBar([skipBtn()]); next(); }
+function skipBtn(){ return {t:"⏩ "+L1(["跳过","Skip"]), f:skipAll}; }
+function skipAll(){ if(curLine&&curLine[0]==="?") return; while(queue.length && queue[0][0]!=="?") queue.shift(); if(typing){clearInterval(typing);typing=null;} next(); }
 function next(){
  if(!queue.length){ curLine=null; const d=qDone; qDone=null; $("dlg").style.display="none"; if(d) d(); return; }
+ setBar([skipBtn()]);
  showLine(queue.shift());
 }
 function showLine(ln, re){
- curLine = ln; const [who, ex, zh, en] = ln;
+ curLine = ln;
+ if(ln[0]==="?") return askLine(ln);
+ const [who, ex, zh, en] = ln;
  $("dlg").style.display="block"; $("dlg").className = who==="nar"?"nar":"";
  if(who==="nar"){ $("dNm").style.display="none"; }
  else {
   $("dNm").style.display="block";
   const c=CHARS[who]; $("dNm").innerHTML = cname(who)+(c&&c.tag&&S.lang!=="en"?`<small>${L1(c.tag)}</small>`:"");
   const side = who==="me"?"L":"R";
-  if(!re || portraits[side]!==who) setPor(side, who, ex, !re); else setPor(side, who, ex, false);
+  setPor(side, who, ex, !re);
   if(side==="R" && !portraits.L) setPor("L","me","n");
   dimOther(side);
  }
  typeText(zh, en, re);
 }
+function askLine(ln){
+ const [,who,q,opts,a,why]=ln; const ord=shuffle(opts.map((_,i)=>i));
+ $("dlg").style.display="block"; $("dlg").className=""; $("dNm").style.display="block"; $("dNm").innerHTML="❓ "+cname(who);
+ setPor(who==="me"?"L":"R", who, "t"); if(!portraits.L) setPor("L","me","t");
+ typeText(q[0],q[1],true); $("dMore").style.visibility="hidden"; dlgMode="ask";
+ const A={a,p:null,draw:(p)=>{ $("card").innerHTML = `<span class="ph">❓ ${L1(["想一想","Think"])}</span><div class="qq">${L(q,1)}</div>`+ord.map(i=>`<button class="opt ${p!=null&&i===a?"ok":""} ${p===i&&i!==a?"bad":""}" onclick="askPick(${i})">${L(opts[i])}</button>`).join("")+(p!=null?`<div class="why">${p===a?"✅":"❌"} ${L(why,1)}</div>`:""); }};
+ R.ask=A; A.draw(null); $("card").classList.add("on","low"); $("dlg").style.display="none";
+ setBar([]); cardRefresh=()=>A.draw(A.p);
+}
+function askPick(i){ const A=R.ask; if(A.p===A.a) return; A.p=i; A.draw(i);
+ if(i!==A.a){ R.mist++; SFX.bad(); return; }
+ SFX.ok(); setBar([{t:"➡️ "+L1(["继续","Continue"]),c:"go",f:()=>{ cardRefresh=null; $("card").classList.remove("on","low"); dlgMode=""; next(); }}]);
+}
 function typeText(zh, en, instant){
  const main = S.lang==="en"?en:zh, sub = S.lang==="both"?en:"";
- const tx=$("dTx"); tx.innerHTML = fmt(main); $("dSub").innerHTML = sub?fmt(sub):""; $("dSub").style.display = sub?"block":"none";
+ const tx=$("dTx"); tx.innerHTML = G(main); $("dSub").innerHTML = sub?G(sub):""; $("dSub").style.display = sub?"block":"none";
  $("dMore").style.visibility="hidden";
  if(typing){ clearInterval(typing); typing=null; }
- if(instant){ $("dMore").style.visibility="visible"; return; }
+ if(instant){ $("dMore").style.visibility="visible"; $("dSub").style.opacity=1; return; }
  const nodes=[]; (function walk(n){ n.childNodes.forEach(k=>{ if(k.nodeType===3){ nodes.push([k,k.textContent]); k.textContent=""; } else walk(k); }); })(tx);
  $("dSub").style.opacity=0;
- let ni=0, ci=0;
+ let ni=0, ci=0, cnt=0;
+ typeFinish = ()=>{ nodes.forEach(([nd,full])=>nd.textContent=full); };
  typing=setInterval(()=>{
   for(let s=0;s<2;s++){
    if(ni>=nodes.length){ finishType(); return; }
    const [nd,full]=nodes[ni]; ci++; nd.textContent=full.slice(0,ci);
    if(ci>=full.length){ ni++; ci=0; }
   }
+  if(++cnt%3===0) SFX.blip();
  },22);
- typeFinish = ()=>{ nodes.forEach(([nd,full])=>nd.textContent=full); };
 }
-let typeFinish=null;
 function finishType(){ if(typing){clearInterval(typing);typing=null;} if(typeFinish){typeFinish();typeFinish=null;} $("dSub").style.opacity=1; $("dMore").style.visibility="visible"; }
 function dlgClick(){
- if(dlgMode==="testi") return;
+ if(dlgMode==="testi"||dlgMode==="ask") return;
  if(typing){ finishType(); return; }
  next();
 }
-document.addEventListener("keydown",e=>{ if((e.key===" "||e.key==="Enter") && $("dlg").style.display==="block" && !document.querySelector(".ov.on") && dlgMode!=="testi" && document.activeElement.tagName!=="INPUT"){ e.preventDefault(); dlgClick(); } });
+/* keyboard: modifier keys (Ctrl, ⌘, Alt, Shift) and IME composition never close or trigger anything */
+document.addEventListener("keydown",e=>{
+ if(e.isComposing||e.keyCode===229) return;
+ if(["Control","Meta","Alt","Shift","CapsLock"].includes(e.key)) return;
+ const inInput=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+ if(e.key==="Escape"){ if($("gpop").classList.contains("on")) $("gpop").classList.remove("on"); else document.querySelectorAll(".ov.on").forEach(o=>closeOv(o.id)); return; }
+ if(inInput || e.ctrlKey || e.metaKey || e.altKey) return;
+ if((e.key===" "||e.key==="Enter") && $("sGame").classList.contains("on") && $("dlg").style.display==="block" && !document.querySelector(".ov.on")){ e.preventDefault(); dlgClick(); }
+ if(e.key==="/" && !document.querySelector(".ov.on")){ e.preventDefault(); openBook(); }
+});
 
 /* ---------- action bar ---------- */
-function setBar(btns){ $("bar").innerHTML=""; btns.forEach(b=>{ const e=document.createElement("button"); e.className="btn "+(b.c||""); e.innerHTML=b.t; e.onclick=b.f; if(b.dis) e.disabled=true; $("bar").appendChild(e); }); }
+function setBar(btns){ $("bar").innerHTML=""; btns.forEach(b=>{ const e=document.createElement("button"); e.className="btn "+(b.c||""); e.innerHTML=b.t; e.onclick=()=>b.f(); if(b.dis) e.disabled=true; $("bar").appendChild(e); }); }
 
 /* ---------- case flow ---------- */
 function startCase(id){
  C = CASES.find(c=>c.id===id);
  R = {found:new Set(), cited:new Set(), solved:new Set(), hearts:5, mist:0, stmt:0, issue:0, step:0};
  show("sGame"); $("recBtn").style.display="inline-block"; $("hearts").style.display="none";
- setPor("L",null); setPor("R",null);
+ setPor("L",null); setPor("R",null); cardRefresh=null; $("dlg").style.display="none"; setBar([]);
  setBg(C.intro.bg); banner(["第一幕 · 委托 Mandat","Act 1 · The brief (Mandat)"]);
- toast("🎭 "+L1(["你的角色：","Your role: "])+L1(C.role));
- play(C.intro.lines, phaseInv);
+ fx(`<div class="tmark">${C.icon} ${L1(C.title)}<small>🎭 ${L1(C.role)}</small></div>`,1700);
+ setTimeout(()=>{ if(R) play(C.intro.lines, phaseInv); },1200);
 }
 function phaseInv(){
  setBg(C.inv.bg); banner(["第二幕 · 调查取证 Ermittlung","Act 2 · Investigation (Ermittlung)"]);
@@ -891,41 +1371,35 @@ function showSpots(){
  const sp=C.inv.spots;
  $("spots").innerHTML = sp.map((s,i)=>`<button class="spot ${R.found.has(s.c)?"done":""}" style="left:${Math.min(80,Math.max(20,s.x))}%;top:${s.y}%" onclick="spot(${i})"><b>${s.icon}</b>${L1(s.label)}${R.found.has(s.c)?" ✔":""}</button>`).join("");
  const n=sp.filter(s=>R.found.has(s.c)).length, all=n===sp.length;
- setBar([{t:`💼 ${L1(["证据","Evidence"])} ${n}/${sp.length}`,f:openRecord},{t:all?"➡️ "+L1(["去查法条","Find the law"]):"🔍 "+L1(["点击画面上的线索","Click the clues"]),c:all?"go":"",dis:!all,f:phaseResearch}]);
- if(all && !R.invToast){ R.invToast=1; toast("✅ "+L1(["线索收集完毕！","All clues collected!"])); }
+ setBar([{t:`💼 ${L1(["证据","Evidence"])} ${n}/${sp.length}`,f:()=>openRecord()},{t:all?"➡️ "+L1(["去查法条","Find the law"]):"🔍 "+L1(["点击画面上的线索","Click the clues"]),c:all?"go":"",dis:!all,f:phaseResearch}]);
 }
 function spot(i){
  const s=C.inv.spots[i];
- play(s.lines, ()=>{ if(!R.found.has(s.c)){ R.found.add(s.c); const cl=C.clues[s.c]; toast(`${cl.icon} ${L1(["获得证据：","Evidence added: "])}<b>${L1(cl.n)}</b>`); } showSpots(); });
+ play(s.lines, ()=>{ if(!R.found.has(s.c)){ R.found.add(s.c); const cl=C.clues[s.c]; SFX.get(); fx(`<div class="get"><div class="i">${cl.icon}</div><small>${L1(["证据入手！","Evidence added!"])}</small><b>${L1(cl.n)}</b></div>`,1500); } showSpots(); });
 }
-
-/* research */
-let cardRefresh=null;
 function phaseResearch(){
  $("spots").innerHTML=""; banner(["第三幕 · 法条检索 Normsuche","Act 3 · Finding the law (Normsuche)"]);
  play(C.research.lines, ()=>showIssue(0));
 }
 function showIssue(i){
  R.issue=i; const is=C.research.issues[i]; dlgMode="";
- $("dlg").style.display="none";
+ $("dlg").style.display="none"; setPor("R",C.mentor,"t"); setPor("L","me","t");
  const draw=()=>{
-  $("card").innerHTML = `<span class="ph">${L1(["问题","Issue"])} ${i+1}/${C.research.issues.length}</span><div class="qq">${L(is.q)}</div><div style="font-size:14px;color:#5a5070">${L(["打开法典，搜索关键词，找到后点「引用」。考试可带法条，所以重点是会找。","Open the statute book, search, then click ‘Cite’. The exam is open-book, so the skill is finding it."])}</div>${R.hintOn?`<div class="hint">💡 ${L(is.hint)}</div>`:""}`;
+  $("card").innerHTML = `<span class="ph">${L1(["问题","Issue"])} ${i+1}/${C.research.issues.length}</span><div class="qq">${L(is.q,1)}</div><div style="font-size:14px;color:#5a5070">${L(["打开法典，搜索关键词，找到后点「引用」。考试可带法条，所以练的是「会找」。","Open the statute book, search, then click ‘Cite’. The exam is open-book: the skill is finding it."])}</div>${R.hintOn?`<div class="hint">💡 ${L(is.hint)}</div>`:""}`;
  };
- cardRefresh=draw; R.hintOn=false; draw(); $("card").classList.add("on");
+ cardRefresh=draw; R.hintOn=false; draw(); $("card").classList.remove("low"); $("card").classList.add("on");
  setBar([{t:"📖 "+L1(["打开法典查找","Open the statute book"]),c:"go",f:()=>openBook(id=>citeIssue(id))},{t:"💡 "+L1(["提示","Hint"]),f:()=>{R.hintOn=true;draw();}}]);
 }
 function citeIssue(id){
  const is=C.research.issues[R.issue];
  if(arr(is.a).includes(id)){
-  closeOv("ovBook"); R.cited.add(id); arr(is.a).forEach(a=>R.cited.add(a));
-  const law=LAW[id];
+  closeOv("ovBook"); R.cited.add(id); arr(is.a).forEach(a=>R.cited.add(a)); SFX.ok();
   $("card").innerHTML = `<span class="ph">✅ ${L1(["找到了！","Found it!"])}</span>${lawCard(id)}`;
   cardRefresh=null;
-  toast("📜 "+L1(["法条已加入证据夹：","Added to the record: "])+law.cite);
   const last = R.issue+1>=C.research.issues.length;
-  setBar([{t:last?"⚖️ "+L1(["进入法庭","Enter the courtroom"]):"➡️ "+L1(["下一个问题","Next issue"]),c:"go",f:()=>{ if(last) phaseTrial(); else showIssue(R.issue+1); }}]);
+  setBar([{t:last?"⚖️ "+L1(["开庭！","To the hearing!"]):"➡️ "+L1(["下一个问题","Next issue"]),c:"go",f:()=>{ if(last) phaseTrial(); else showIssue(R.issue+1); }}]);
  } else {
-  R.mist++; R.hintOn=true; closeOv("ovBook"); if(cardRefresh) cardRefresh();
+  R.mist++; R.hintOn=true; SFX.bad(); closeOv("ovBook"); if(cardRefresh) cardRefresh();
   toast("❌ "+L1(["不是这一条，看看提示再找。","Not this one — check the hint."]) + ` (${LAW[id].cite})`);
  }
 }
@@ -933,100 +1407,145 @@ function citeIssue(id){
 /* trial */
 function phaseTrial(){
  $("card").classList.remove("on"); cardRefresh=null;
- const t=C.trial; setBg(t.bg); banner(["第四幕 · 法庭 Verhandlung","Act 4 · The hearing (Verhandlung)"]);
+ const t=C.trial; setBg(t.bg); banner(["第四幕 · 交叉询问 Verhandlung","Act 4 · Cross-examination (Verhandlung)"]);
  R.hearts=5; R.solved=new Set(); drawHearts(); $("hearts").style.display="inline";
- play(t.lines, ()=>{ toast("🗣️ "+L1(t.title)); showStmt(0); });
+ play(t.lines, ()=>{ SFX.gavel(); setBar([]); fx(`<div class="tmark">${S.lang==="en"?"— TESTIMONY —":"— 证 词 —"}<small>Zeugenaussage · ${L1(t.title)}</small></div>`,1700); setTimeout(()=>{ if(R) showStmt(0); },1500); });
 }
 function drawHearts(){ $("hearts").textContent = "⚖️".repeat(R.hearts)+"▫️".repeat(5-R.hearts); }
 function contraIdx(){ return C.trial.test.map((s,i)=>s.c?i:-1).filter(i=>i>=0); }
 function showStmt(i){
  const T=C.trial.test; R.stmt=(i+T.length)%T.length; const st=T[R.stmt];
- dlgMode="testi"; $("card").classList.remove("on");
+ dlgMode="testi"; $("card").classList.remove("on","low");
  const w=C.trial.witness;
  curLine=null; $("dlg").style.display="block"; $("dlg").className="testi";
  $("dNm").style.display="block"; $("dNm").innerHTML = cname(w)+` <small>${L1(["证词","Testimony"])} ${R.stmt+1}/${T.length}${R.solved.has(R.stmt)?" ✔":""}</small>`;
- setPor("R", w, R.solved.has(R.stmt)?"w":"n"); if(!portraits.L) setPor("L","me","t"); dimOther("R");
+ setPor("R", w, R.solved.has(R.stmt)?"w":"n"); setPor("L","me","t"); dimOther("R");
  typeText(st.t[0], st.t[1], true); $("dMore").style.visibility="hidden";
  const need=contraIdx().length, got=R.solved.size;
- banner([`证词 Testimony · 已驳倒 ${got}/${need}`,`Testimony · refuted ${got}/${need}`]);
+ banner([`证词 · 已驳倒 ${got}/${need}`,`Testimony · refuted ${got}/${need}`]);
  setBar([{t:"◀",f:()=>showStmt(R.stmt-1)},{t:"🔎 "+L1(["追问","Press"]),c:"blue",f:press},{t:"✋ "+L1(["出示","Present"]),c:"red",f:()=>openRecord(present)},{t:"▶",f:()=>showStmt(R.stmt+1)}]);
 }
-function press(){ const st=C.trial.test[R.stmt]; dlgMode=""; const back=R.stmt; play(st.press, ()=>showStmt(back)); }
-function objection(cb){
- const o=$("obj"); $("objTx").innerHTML = (S.lang==="en"?"Objection!":"异议！")+`<small>${S.lang==="zh"?"Objection! · Einspruch!":"Einspruch!"}</small>`;
- o.classList.add("on"); $("stage").classList.add("shake");
- setTimeout(()=>{ o.classList.remove("on"); $("stage").classList.remove("shake"); cb(); },1100);
+function bubble(kind, cb){
+ const o=$("obj"); o.className="on "+(kind==="hold"?"blue":kind==="end"?"gold":"");
+ const T={obj:[["异议！","Objection!"],"Einspruch!"],hold:[["等等！","Hold it!"],"Moment mal!"],end:[["结案！","Case closed!"],"Fall gelöst!"]}[kind];
+ $("objTx").innerHTML = L1(T[0])+`<small>${S.lang==="en"?T[1]:T[0][1]+" · "+T[1]}</small>`;
+ if(kind!=="hold"){ $("stage").classList.add("shake"); flash(); }
+ (kind==="obj"?SFX.obj:kind==="hold"?SFX.hold:SFX.gavel)();
+ setTimeout(()=>{ o.className=""; $("stage").classList.remove("shake"); cb&&cb(); }, kind==="hold"?750:1100);
 }
+function press(){ const st=C.trial.test[R.stmt]; dlgMode=""; const back=R.stmt; setPor("L","me","s"); setBar([]); bubble("hold",()=>play(st.press, ()=>showStmt(back))); }
 function present(id){
- closeOv("ovRec"); const st=C.trial.test[R.stmt]; const back=R.stmt; dlgMode="";
+ const st=C.trial.test[R.stmt]; const back=R.stmt; dlgMode="";
  if(R.solved.has(back)){ toast(L1(["这句证词已经驳倒了。","Already refuted."])); dlgMode="testi"; return; }
+ setBar([]);
  if(st.c && arr(st.c).includes(id)){
-  objection(()=>play(st.ok, ()=>{
+  setPor("L","me","p"); dimOther("L");
+  bubble("obj",()=>play(st.ok, ()=>{
    R.solved.add(back);
    if(R.solved.size>=contraIdx().length){ $("hearts").style.display="none"; play(C.trial.end, phaseVerdict); }
    else { toast("✅ "+L1(["驳倒一句！继续找下一个矛盾。","Refuted! Find the next contradiction."])); showStmt(back+1); }
   }));
  } else {
-  R.hearts--; R.mist++; drawHearts(); $("stage").classList.add("shake"); setTimeout(()=>$("stage").classList.remove("shake"),400);
+  R.hearts--; R.mist++; drawHearts(); $("stage").classList.add("shake"); flash(true); SFX.bad(); setTimeout(()=>$("stage").classList.remove("shake"),400);
   const m=C.mentor;
-  const lines = st.c ? [[C.judge,"a","这和这句证词有什么关系？","How does that relate to this statement?"],[m,"t","方向对了，这句确实有问题，但要出示更直接的证据或法条。先「追问」看看？","You're on the right track — this statement is flawed, but present something more direct. Try ‘Press’ first?"]]
+  const lines = st.c ? [[C.judge,"a","这和这句证词有什么关系？","How does that relate to this statement?"],[m,"t","方向对了，这句确实有问题，但要出示更直接的证据或法条。先「追问」看看？","Right idea — this statement is flawed, but present something more direct. Try ‘Press’ first?"]]
    : [[C.judge,"a","这句证词本身没有矛盾。","There is nothing contradictory in this statement."],[m,"t","不是每句都要反驳。先「追问」，再看下一句。","Not every statement needs an objection. Press it, then move on."]];
   if(R.hearts<=0){
-   lines.push([C.judge,"a","本庭的耐心用完了！重新开始这一轮询问。","The court's patience is exhausted! We restart this examination."]);
+   lines.push([C.judge,"a","耐心用完了！重新开始这一轮询问。","Patience exhausted! We restart this examination."]);
    play(lines, ()=>{ R.hearts=5; R.solved=new Set(); drawHearts(); showStmt(0); });
   } else play(lines, ()=>showStmt(back));
  }
 }
 
-/* verdict */
+/* verdict = exam template */
+function tplBar(cur, done){ return `<div class="tplbar">${TPL.map((t,i)=>`<span class="${i===cur?"on":done.has(i)?"done":""}" title="${t[1]} / ${t[2]}">${t[0]}</span>`).join("")}</div>`; }
 function phaseVerdict(){
- dlgMode=""; $("hearts").style.display="none"; banner(["第五幕 · 引导式判决 Urteil","Act 5 · Guided judgment (Urteil)"]);
- setPor("R", C.judge, "t");
- R.step=0; R.vorder={}; showStep();
+ dlgMode=""; $("hearts").style.display="none"; banner(["第五幕 · 按考试模板作答","Act 5 · Answer with the exam template"]);
+ setPor("R", C.judge, "t"); setPor("L","me","n");
+ R.step=0; R.vorder={}; R.tdone=new Set(); showStep();
 }
 function showStep(){
  const V=C.verdict.steps, st=V[R.step];
  if(!R.vorder[R.step]) R.vorder[R.step]=shuffle(st.o.map((_,i)=>i));
  const ord=R.vorder[R.step];
  const draw=(picked)=>{
-  $("card").innerHTML = `<span class="ph">${L1(["判决步骤","Step"])} ${R.step+1}/${V.length} · ${st.p}</span><div class="qq">${L(st.q)}</div>`+
+  $("card").innerHTML = `<span class="ph">📝 ${L1(["案例题","Case question"])} ${R.step+1}/${V.length} · ${st.p}</span>${tplBar(st.t, R.tdone)}<div class="qq">${L(st.q,1)}</div>`+
    ord.map(i=>`<button class="opt ${picked!=null&&i===st.a?"ok":""} ${picked===i&&i!==st.a?"bad":""}" onclick="pickStep(${i})">${L(st.o[i])}</button>`).join("")+
-   (picked!=null?`<div class="why">${picked===st.a?"✅":"❌"} ${L(st.why)}</div>`:"");
+   (picked!=null?`<div class="why">${picked===st.a?"✅":"❌"} ${L(st.why,1)}</div>`:"");
  };
  R.vdraw=draw; cardRefresh=()=>draw(R.vpick); R.vpick=null; draw(null);
- $("dlg").style.display="none"; $("card").classList.add("on"); $("card").scrollTop=0;
+ $("dlg").style.display="none"; $("card").classList.remove("low"); $("card").classList.add("on"); $("card").scrollTop=0;
  setBar([{t:"📖 "+L1(["查法典","Statutes"]),f:()=>openBook()},{t:"💼 "+L1(["证据","Evidence"]),f:()=>openRecord()}]);
 }
 function pickStep(i){
  const st=C.verdict.steps[R.step];
  if(R.vpick===st.a) return;
  R.vpick=i; R.vdraw(i);
- if(i!==st.a){ R.mist++; setTimeout(()=>{ if(R.vpick!==st.a){R.vpick=null;R.vdraw(null);} },1800); return; }
+ if(i!==st.a){ R.mist++; SFX.bad(); setTimeout(()=>{ if(R && R.vpick!==st.a){R.vpick=null;R.vdraw(null);} },1800); return; }
+ SFX.ok(); if(st.t!=null) R.tdone.add(st.t);
  const last = R.step+1>=C.verdict.steps.length;
- setBar([{t:last?"📜 "+L1(["宣读判决","Deliver the judgment"]):"➡️ "+L1(["下一步","Next step"]),c:"go",f:()=>{ if(last) finish(); else { R.step++; showStep(); } }}]);
+ setBar([{t:last?"🔨 "+L1(["宣布结论","Deliver the result"]):"➡️ "+L1(["下一题","Next question"]),c:"go",f:()=>{ if(last) finish(); else { R.step++; showStep(); } }}]);
 }
 function finish(){
- cardRefresh=null;
+ cardRefresh=null; $("card").classList.remove("on"); setBar([]);
  const stars = R.mist<=1?3:R.mist<=4?2:1;
  const p=S.prog[C.id]; if(!p || p.stars<stars){ S.prog[C.id]={stars}; save(); }
- objection(()=>{});
- $("objTx").innerHTML = (S.lang==="en"?"Case closed!":"结案！")+`<small>${S.lang==="en"?"":"Case closed! · "}Fall gelöst!</small>`;
- setTimeout(()=>showResult(stars),1100);
+ setPor("R", C.judge, "h");
+ fx(`<div class="gavel">🔨</div>`,1100); SFX.gavel();
+ setTimeout(()=>bubble("end",()=>showResult(stars)),600);
+}
+function tplTable(c){
+ if(!c.tpl) return "";
+ return `<table class="tpltab">${TPL.map((t,i)=>{ const v=c.tpl[i]; return `<tr class="${v?"":"na"}"><td>${i+1}. ${t[0]}<br><span style="font-weight:600;font-size:12px">${L1([t[1],t[2]])}</span></td><td>${v?L(v,1):"— "+L1(["本案不涉及","not relevant here"])}</td></tr>`; }).join("")}</table>`;
 }
 function showResult(stars){
- show("sResult"); $("recBtn").style.display="none";
+ show("sResult"); resetHud();
  const idx=CASES.indexOf(C), nx=CASES[idx+1];
  $("resBox").innerHTML = `<h2>${C.icon} ${L1(C.title)} · ${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</h2>
   <div style="font-size:14px;color:#5a5070;margin-bottom:8px">${L1(["失误次数","Mistakes"])}: ${R.mist} · 🎭 ${L1(C.role)}</div>
-  <div class="doc"><h3>⚖️ ${L1(C.doc||["判 决 书","JUDGMENT"])}</h3>${L(C.verdict.text)}</div>
+  <div class="doc"><h3>⚖️ ${L1(C.doc||["判 决 书","JUDGMENT"])}</h3>${L(C.verdict.text,1)}<div class="stamp">${L1(["结案","CLOSED"])}</div></div>
+  <h3>🧭 ${L1(["考试模板：本案每一步写什么","Exam template: what to write at each step"])}</h3>${tplTable(C)}
   <h3>🧠 ${L1(["本案知识点（点课件链接复习原文）","Key provisions (open the slides to review)"])}</h3>${C.learn.map(id=>lawCard(id)).join("")}
-  <h3>💡 ${L1(["考试提示","Exam tips"])}</h3><ul>${C.tips.map(t=>`<li>${L(t)}</li>`).join("")}</ul>
+  <h3>💡 ${L1(["考试提示","Exam tips"])}</h3><ul>${C.tips.map(t=>`<li>${L(t,1)}</li>`).join("")}</ul>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="goSelect()">📂 ${L1(["案件列表","All cases"])}</button><button class="btn" onclick="startCase('${C.id}')">🔁 ${L1(["重玩","Replay"])}</button>${nx?`<button class="btn go" onclick="startCase('${nx.id}')">➡️ ${L1(["下一案","Next case"])}: ${nx.icon} ${L1(nx.title)}</button>`:""}</div>`;
  R=null;
 }
 
-/* ---------- statute book ---------- */
-let bookCb=null, bookLec="all";
+/* ---------- basic questions (exam part ①) ---------- */
+let B={lec:"all",ty:"all",i:0,list:[],pick:null,show:false,ord:null,txt:""};
+const TYN={where:["在哪里规定","Where regulated"],what:["规定了什么","What it says"],def:["定义","Definition"],own:["用自己的话解释","Own words"]};
+function goBasic(){ R=null; C=null; resetHud(); buildBasic(); show("sBasic"); renderBasic(); }
+function buildBasic(){ B.list=BASICQ.map((q,i)=>i).filter(i=>(B.lec==="all"||BASICQ[i].l===B.lec)&&(B.ty==="all"||BASICQ[i].ty===B.ty)); B.i=0; B.pick=null; B.show=false; B.ord=null; B.txt=""; }
+function renderBasic(){
+ const lecs=["all",...[...new Set(BASICQ.map(q=>q.l))].sort()];
+ const done=Object.keys(S.bq).length;
+ let h=`<button class="x" onclick="goTitle()">✕</button><h2>📝 ${L1(["基础题（考试第 ① 部分）","Basic questions (exam part ①)"])} · ✅ ${done}/${BASICQ.length}</h2>
+ <div class="fl">${lecs.map(l=>`<button class="${B.lec===l?"on":""}" onclick="B.lec='${l}';buildBasic();renderBasic()">${l==="all"?L1(["全部讲次","All"]):l}</button>`).join("")}</div>
+ <div class="fl">${["all","where","what","def","own"].map(t=>`<button class="${B.ty===t?"on":""}" onclick="B.ty='${t}';buildBasic();renderBasic()">${t==="all"?L1(["全部题型","All types"]):L1(TYN[t])}</button>`).join("")}</div>`;
+ if(!B.list.length){ $("basicBox").innerHTML=h+`<p>${L1(["没有题目。","No questions."])}</p>`; return; }
+ const qi=B.list[B.i], q=BASICQ[qi];
+ h+=`<div style="margin:10px 0 4px"><span class="tag">${q.l}</span> <span class="tag" style="background:#fff3cd;color:#8a6d00">${L1(TYN[q.ty])}</span> <span style="font-size:13px;color:#888">${B.i+1}/${B.list.length}${S.bq[qi]?" · ✅":""}</span></div><div style="font-size:18px;font-weight:800;line-height:1.5;margin:6px 0 10px">${L(q.q,1)}</div>`;
+ if(q.ty==="where"){
+  h+= B.pick? (B.pick===q.a?`<div class="why">✅ ${L1(["对！考试写法：","Correct! Exam wording: "])}<b>${LAW[q.a].cite}</b></div>${lawCard(q.a)}`:`<div class="why">❌ ${LAW[B.pick].cite} — ${L1(["再找找。","try again."])}</div>`) : `<p style="color:#5a5070">${L1(["用法典搜索，找到后点「引用」。","Search the statute book and click ‘Cite’."])}</p>`;
+  h+=`<button class="btn go" onclick="openBook(basicCite)">📖 ${L1(["去法典里找","Find it in the statute book"])}</button>`;
+ } else if(q.ty==="own"){
+  h+=`<textarea id="own" placeholder="${S.lang==="en"?"Write your answer, then compare…":"先自己写，再对照参考答案……"}">${B.txt||""}</textarea><div style="margin-top:8px"><button class="btn go" onclick="B.txt=$('own').value;B.show=true;renderBasic()">👀 ${L1(["看参考答案","Show model answer"])}</button></div>`;
+  if(B.show) h+=`<div class="why"><b>📝 ${L1(["参考答案","Model answer"])}</b><br>${L(q.m,1)}</div><div class="kp"><b>${L1(["自评：你的答案提到了这些要点吗？","Self-check: did your answer cover these points?"])}</b>${q.k.map(k=>`<label><input type="checkbox" onchange="ownTick()"> ${L(k)}</label>`).join("")}</div>`;
+ } else {
+  const ord=B.ord||(B.ord=shuffle(q.o.map((_,i)=>i)));
+  h+=ord.map(i=>`<button class="opt ${B.pick!=null&&i===q.a?"ok":""} ${B.pick===i&&i!==q.a?"bad":""}" onclick="basicPick(${i})">${L(q.o[i])}</button>`).join("");
+  if(B.pick!=null) h+=`<div class="why">${B.pick===q.a?"✅":"❌"} ${L(q.why,1)}</div>`;
+ }
+ h+=`<div style="display:flex;gap:8px;margin-top:14px;justify-content:space-between"><button class="btn" onclick="basicGo(-1)">◀</button><button class="btn" onclick="basicGo(1,1)">🎲 ${L1(["随机","Random"])}</button><button class="btn go" onclick="basicGo(1)">▶</button></div>`;
+ $("basicBox").innerHTML=h;
+}
+function basicGo(d,rnd){ B.i = rnd? Math.floor(Math.random()*B.list.length) : (B.i+d+B.list.length)%B.list.length; B.pick=null; B.show=false; B.ord=null; B.txt=""; renderBasic(); }
+function basicPick(i){ const qi=B.list[B.i], q=BASICQ[qi]; if(B.pick===q.a) return; B.pick=i; if(i===q.a){ S.bq[qi]=1; save(); SFX.ok(); } else SFX.bad(); renderBasic(); }
+function basicCite(id){ const qi=B.list[B.i], q=BASICQ[qi]; closeOv("ovBook"); B.pick=id; if(id===q.a){ S.bq[qi]=1; save(); SFX.ok(); } else SFX.bad(); renderBasic(); }
+function ownTick(){ const qi=B.list[B.i]; const bx=[...document.querySelectorAll(".kp input")]; if(bx.every(b=>b.checked)){ S.bq[qi]=1; save(); SFX.ok(); toast("✅ "+L1(["全部要点都写到了！","All key points covered!"])); } }
+
+/* ---------- statute book + glossary ---------- */
+let bookCb=null, bookLec="all", bookTab="law";
 function slideHref(l,s){
  const m=SLIDES[l];
  if(m && s){ const ks=Object.keys(m.pages).map(Number).sort((a,b)=>a-b); let k=ks.filter(x=>x<=s).pop(); if(k==null) k=ks[0]; return {h:`${m.slides}#page=${m.pages[k]}`, t:`Slide ${s}`}; }
@@ -1036,20 +1555,30 @@ function slideHref(l,s){
 function lawCard(id, act){
  const x=LAW[id]; if(!x) return "";
  const sl=slideHref(x.l,x.s);
- return `<div class="law"><div class="c">${x.cite} <span class="tag">${x.l}</span></div><div class="de">${x.de}</div><div class="ti">${L(x.t)}</div><div class="en">${fmt(x.en)}</div>${S.lang!=="en"?`<div class="zh">💬 ${fmt(x.zh)}</div>`:""}<div class="lk">${sl?`<a href="${sl.h}" target="_blank">📑 ${L1(["课件","Slides"])} · ${sl.t}</a>`:""}${PDFS[x.l]?`<a href="pdf/${PDFS[x.l]}" target="_blank">📚 ${x.l} ${L1(["复习笔记","notes"])}</a>`:""}${act||""}</div></div>`;
+ return `<div class="law"><div class="c">${x.cite} <span class="tag">${x.l}</span></div><div class="de">${x.de}</div><div class="ti">${L(x.t)}</div><div class="en">${fmt(x.en)}</div>${S.lang!=="en"?`<div class="zh">💬 ${G(x.zh)}</div>`:""}<div class="lk">${sl?`<a href="${sl.h}" target="_blank">📑 ${L1(["课件","Slides"])} · ${sl.t}</a>`:""}${PDFS[x.l]?`<a href="pdf/${PDFS[x.l]}" target="_blank">📚 ${x.l} ${L1(["复习笔记","notes"])}</a>`:""}${act||""}</div></div>`;
 }
-function openBook(cb){
- bookCb = typeof cb==="function"?cb:null;
- $("bookTask").innerHTML = bookCb && R && C.research.issues[R.issue] && $("card").classList.contains("on") ? `<div class="hint" style="background:#e8f1ff;border-radius:10px;padding:8px;margin-bottom:8px">🎯 ${L(C.research.issues[R.issue].q)}</div>`:"";
+function openBook(cb, tab){
+ bookCb = typeof cb==="function"?cb:null; bookTab = bookCb?"law":(tab||"law");
+ let task=null;
+ if(bookCb && R && C && $("card").classList.contains("on") && C.research.issues[R.issue]) task=C.research.issues[R.issue].q;
+ else if(bookCb && $("sBasic").classList.contains("on")) task=BASICQ[B.list[B.i]].q;
+ $("bookTask").innerHTML = task? `<div class="hint" style="margin-bottom:8px">🎯 ${L(task)}</div>`:"";
  $("q").value=""; $("ovBook").classList.add("on"); renderBook(); setTimeout(()=>$("q").focus(),50);
 }
 function norm(s){ return String(s).toLowerCase().replace(/==|\*\*/g,""); }
 function squash(s){ return norm(s).replace(/[\s.()§]/g,"").replace(/article|art/g,"art"); }
 function renderBook(){
+ $("bookTitle").innerHTML = bookTab==="law"? "📖 "+L1(["法典 · Gesetzbuch","Statute book · Gesetzbuch"]) : "📇 "+L1(["术语卡 · 缩写与法律概念","Glossary · abbreviations and legal terms"])+` (${Object.keys(S.gl).length}/${Object.keys(GLOSS).length})`;
+ $("bookTabs").innerHTML = bookCb? "" : [["law",["📖 法条","📖 Provisions"]],["abbr",["🔤 缩写","🔤 Abbreviations"]],["term",["🧑‍⚖️ 术语","🧑‍⚖️ Legal terms"]]].map(([k,n])=>`<button class="${bookTab===k?"on":""}" onclick="bookTab='${k}';renderBook()">${L1(n)}</button>`).join("");
+ const q=norm($("q").value.trim()), qs=squash(q), terms=q.split(/\s+/).filter(Boolean);
+ if(bookTab!=="law"){
+  $("bookFl").innerHTML="";
+  const ks=Object.keys(GLOSS).filter(k=>(bookTab==="abbr")===!!GLOSS[k].a).filter(k=>{ if(!q) return true; const g=GLOSS[k]; const hay=norm([g.m.join(" "),g.t.join(" "),g.de,g.d.join(" ")].join(" ")); return terms.every(t=>hay.includes(t)); });
+  $("bookList").innerHTML = ks.map(k=>{ const g=GLOSS[k], got=S.gl[k]; return `<div class="gcard ${got?"":"locked"}" onclick="gl(event,'${k}')"><span class="ab">${g.a?g.m.join(" / "):L1(g.t)}</span> ${got?"":"🔒"}<div style="font-weight:700">${g.a?L(g.t):""} <span style="font-size:12px;color:#888;font-style:italic">🇩🇪 ${g.de}</span></div><div style="font-size:14px;margin-top:4px">${L(g.d)}</div></div>`; }).join("") || `<p>${L1(["没找到。","Nothing found."])}</p>`;
+  return;
+ }
  const lecs=["all",...[...new Set(Object.values(LAW).map(x=>x.l))].sort()];
  $("bookFl").innerHTML = lecs.map(l=>`<button class="${bookLec===l?"on":""}" onclick="bookLec='${l}';renderBook()">${l==="all"?L1(["全部","All"]):l}</button>`).join("");
- const q=norm($("q").value.trim()), qs=squash(q);
- const terms=q.split(/\s+/).filter(Boolean);
  const ids=Object.keys(LAW).filter(id=>{
   const x=LAW[id]; if(bookLec!=="all" && x.l!==bookLec) return false;
   if(!q) return true;
@@ -1059,7 +1588,9 @@ function renderBook(){
  $("bookList").innerHTML = ids.length? ids.map(id=>lawCard(id, bookCb?`<button class="btn go act" style="padding:5px 12px;font-size:14px" onclick="bookPick('${id}')">✔ ${L1(["引用","Cite"])}</button>`:"")).join("") : `<p>${L1(["没找到，换个关键词试试（中文、英文、德文都可以）。","Nothing found — try another keyword (Chinese, English or German)."])}</p>`;
 }
 function bookPick(id){ if(bookCb) bookCb(id); }
-function closeOv(id){ $(id).classList.remove("on"); if(id==="ovRec"){ recCb=null; if(R && R.stmt!=null && $("dlg").className==="testi") dlgMode="testi"; } if(id==="ovBook") bookCb=null; }
+function closeOv(id){ $(id).classList.remove("on"); if(id==="ovRec"){ recCb=null; if(R && $("dlg").className==="testi") dlgMode="testi"; } if(id==="ovBook") bookCb=null; }
+/* the dark backdrop closes a panel only when the click both starts and ends on it */
+document.querySelectorAll(".ov").forEach(o=>{ let downOnBg=false; o.addEventListener("mousedown",e=>{ downOnBg = e.target===o && !e.ctrlKey && !e.metaKey && e.button===0; }); o.addEventListener("click",e=>{ if(e.target===o && downOnBg && !e.ctrlKey && !e.metaKey) closeOv(o.id); downOnBg=false; }); });
 
 /* ---------- court record ---------- */
 let recCb=null, recTab="ev";
@@ -1072,7 +1603,7 @@ function renderRecord(){
  const actBtn=id=>recCb?`<button class="btn red act" style="padding:5px 12px;font-size:14px" onclick="recPick('${id}')">✋ ${L1(["出示","Present"])}</button>`:"";
  let h="";
  if(recTab==="ev"){
-  const f=[...R.found]; h = f.length? f.map(id=>{const c=C.clues[id]; return `<div class="ev"><div class="ic">${c.icon}</div><div><b>${L1(c.n)}</b><div style="font-size:14px">${L(c.d)}</div></div><div class="act">${actBtn(id)}</div></div>`;}).join("") : `<p>${L1(["还没有证据。","No evidence yet."])}</p>`;
+  const f=[...R.found]; h = f.length? f.map(id=>{const c=C.clues[id]; return `<div class="ev"><div class="ic">${c.icon}</div><div><b>${L1(c.n)}</b><div style="font-size:14px">${L(c.d,1)}</div></div><div class="act">${actBtn(id)}</div></div>`;}).join("") : `<p>${L1(["还没有证据。","No evidence yet."])}</p>`;
  } else if(recTab==="law"){
   const f=[...R.cited]; h = f.length? f.map(id=>lawCard(id, actBtn(id))).join("") : `<p>${L1(["还没有引用法条。","No provisions cited yet."])}</p>`;
  } else h = Object.keys(LAW).map(id=>lawCard(id, actBtn(id))).join("");
@@ -1084,20 +1615,18 @@ function recPick(id){ const cb=recCb; recCb=null; closeOv("ovRec"); if(cb) cb(id
 function openHB(){
  const H=[
   ["📘 律师手册：怎样像律师一样处理案件","📘 Handbook: handling a case like a lawyer"],
-  ["<h3>① 办案六步</h3><ol><li><b>事实（Sachverhalt）</b>：谁、什么时候、什么数据、发生了什么？画时间线。</li><li><b>目标 / 问题</b>：委托人想要什么？赔偿（Art. 82）、停止侵害、撤销罚款，还是合规意见？</li><li><b>找法条（Normsuche）</b>：先找请求权基础 / 义务条文，再找定义（Art. 4）、例外和特别法（BDSG、TDDDG）。</li><li><b>收集证据（Beweise）</b>：日志、合同、截图、银行流水……每个要件都要有证据支持。</li><li><b>涵摄（Subsumtion）</b>：把事实一条一条套进法条的要件。</li><li><b>结论 + 法律后果</b>：违反了什么 → 罚款档位 / 赔偿 / 命令 / 刑罚。</li></ol>","<h3>① Six steps</h3><ol><li><b>Facts (Sachverhalt)</b>: who, when, what data, what happened? Draw a timeline.</li><li><b>Goal / issue</b>: what does the client want? Damages (Art. 82), injunction, quashing a fine, or a compliance opinion?</li><li><b>Find the law (Normsuche)</b>: first the claim basis / duty, then definitions (Art. 4), exceptions and special laws (BDSG, TDDDG).</li><li><b>Evidence (Beweise)</b>: logs, contracts, screenshots, bank statements… each element needs proof.</li><li><b>Subsumption</b>: apply the facts to each element of the provision.</li><li><b>Result + consequence</b>: what was infringed → fine tier / damages / order / penalty.</li></ol>"],
-  ["<h3>② 鉴定式（Gutachtenstil）四句</h3><ul><li><b>Obersatz</b> 大前提：「A 可能依据 Art. X 享有……，前提是……」</li><li><b>Definition</b> 定义：法条要件是什么意思？</li><li><b>Subsumtion</b> 涵摄：本案事实满足吗？</li><li><b>Ergebnis</b> 结论：所以……</li></ul>","<h3>② Gutachtenstil in four sentences</h3><ul><li><b>Obersatz</b>: ‘A may have a claim under Art. X if …’</li><li><b>Definition</b>: what do the elements mean?</li><li><b>Subsumption</b>: are they met here?</li><li><b>Ergebnis</b>: therefore …</li></ul>"],
-  ["<h3>③ 考试规则（老师）</h3><ul><li>引用必须写法律缩写：Art. 83 (4) a) <b>GDPR</b>，否则每处 −0.25。</li><li>留 3 cm 页边距（否则 −1）。只能带有标记的法条文本，不能带笔记。</li><li>考试 = 基础题 + 一个大案例（分数最多）。</li><li>IT 安全要求在哪？Art. 5 (1) f)、24、25、32 GDPR。「state of the art 在哪找」→ BSI IT-Grundschutz、ENISA、ISO 27001、B3S 等，不是 Art. 32 本身。</li></ul>","<h3>③ Exam rules (lecturer)</h3><ul><li>Always cite with the abbreviation: Art. 83 (4) a) <b>GDPR</b> — otherwise −0.25 each.</li><li>3 cm margin (else −1). Only marked statute texts, no notes.</li><li>Exam = basic questions + one big case (most points).</li><li>Where is IT security required? Art. 5 (1) f), 24, 25, 32 GDPR. ‘Where is the state of the art?’ → BSI IT-Grundschutz, ENISA, ISO 27001, B3S, not Art. 32 itself.</li></ul>"],
-  ["<h3>④ 万能检查清单（Zoho 案例，Slide 182）</h3><p>Art. 2 / 3 适用范围 → Art. 6（/ 9）合法依据 → Art. 13 告知 → Art. 26 / 28 合同 → Art. 32 TOM → Art. 44–46 第三国 → Art. 35 DPIA → Art. 82 / 83 / 58 后果</p>","<h3>④ Universal checklist (Zoho case, Slide 182)</h3><p>Art. 2 / 3 scope → Art. 6 (/ 9) legal basis → Art. 13 information → Art. 26 / 28 contract → Art. 32 TOMs → Art. 44–46 third countries → Art. 35 DPIA → Art. 82 / 83 / 58 consequences</p>"],
-  ["<h3>⑤ 常见陷阱</h3><ul><li>Art. 33 = <b>risk</b>（报告机构，72 h 从<b>知悉</b>起）；Art. 34 = <b>high risk</b>（通知本人）。</li><li>罚款档位跟着违反的条文走：Art. 25–39 → 83 (4) a)；Art. 5、6、7、9 → 83 (5) a)。营业额按集团。</li><li>Art. 82（民事，钱给受害人）≠ Art. 83（罚款，钱给国家）。</li><li>§ 43 (4) BDSG = 使用限制，不是豁免。</li><li>IT 刑法 = 三部法律：GeschGehG、§ 42 BDSG、StGB。</li><li>BDSG 第 3 部分（§§ 45 ff.，如 § 64）只管警察 / 检察院（LED），不是 GDPR。</li><li>Recital 不能单独引：Art. 6 (1) f) GDPR i.c.w. Recital 49。</li></ul>","<h3>⑤ Common traps</h3><ul><li>Art. 33 = <b>risk</b> (authority, 72 h from <b>awareness</b>); Art. 34 = <b>high risk</b> (data subjects).</li><li>Fine tier follows the infringed article: Art. 25–39 → 83 (4) a); Art. 5, 6, 7, 9 → 83 (5) a). Turnover = group.</li><li>Art. 82 (civil, money to victim) ≠ Art. 83 (fine, money to state).</li><li>§ 43 (4) BDSG = use restriction, not immunity.</li><li>IT criminal law = three laws: GeschGehG, § 42 BDSG, StGB.</li><li>BDSG Part 3 (§§ 45 ff., e.g. § 64) is for police / prosecutors (LED), not the GDPR.</li><li>Never cite a recital alone: Art. 6 (1) f) GDPR i.c.w. Recital 49.</li></ul>"]
+  [`<h3>📝 考试结构</h3><ol><li><b>基础题</b>：某事项在哪里规定？规定了什么？某个定义是什么？用自己的话解释这个定义。</li><li><b>案例题</b>（总有一个，分值最高之一，不会是 Zoho）：下面有几个问题，用审查模板答。</li></ol>`,`<h3>📝 Exam structure</h3><ol><li><b>Basic questions</b>: where is X regulated? What does it say? What is definition Y? Explain it in your own words.</li><li><b>One case</b> (among the highest-scoring, not Zoho) with several sub-questions; answer with the template.</li></ol>`],
+  [`<h3>🧭 审查模板（审查一个新 IT 工具 / 服务，Slide 182）</h3><ol>${TPL.map(t=>`<li><b>${t[0]} GDPR</b>：${t[1]}</li>`).join("")}</ol><p>每一步都用鉴定式写一小段：Obersatz → Definition → Subsumtion → Ergebnis。不涉及的步骤写一句「本案不涉及第三国传输」也能体现结构。</p>`,`<h3>🧭 Template (checking a new IT tool / service, Slide 182)</h3><ol>${TPL.map(t=>`<li><b>${t[0]} GDPR</b>: ${t[2]}</li>`).join("")}</ol><p>Write each step in Gutachtenstil: Obersatz → definition → subsumption → result. A one-liner like ‘no third-country transfer here’ for irrelevant steps still shows structure.</p>`],
+  ["<h3>① 办案六步</h3><ol><li><b>事实（Sachverhalt）</b>：谁、什么时候、什么数据、发生了什么？画时间线。</li><li><b>目标 / 问题</b>：委托人想要什么？赔偿、停止侵害、撤销罚款，还是合规意见？</li><li><b>找法条（Normsuche）</b>：先找请求权基础 / 义务条文，再找定义（Art. 4）、例外和特别法（BDSG、TDDDG）。</li><li><b>证据（Beweise）</b>：每个要件都要有证据。</li><li><b>涵摄（Subsumtion）</b>：事实逐条套进要件。</li><li><b>结论 + 法律后果</b>。</li></ol>","<h3>① Six steps</h3><ol><li><b>Facts</b>: who, when, what data, what happened? Timeline.</li><li><b>Goal / issue</b>: damages, injunction, quashing a fine, compliance opinion?</li><li><b>Find the law</b>: claim basis / duty first, then definitions (Art. 4), exceptions, special laws (BDSG, TDDDG).</li><li><b>Evidence</b> for every element.</li><li><b>Subsumption</b>.</li><li><b>Result + consequence</b>.</li></ol>"],
+  ["<h3>③ 考试规则（老师）</h3><ul><li>引用必须写法律缩写：Art. 83 (4) a) <b>GDPR</b>，否则每处 −0.25。</li><li>留 3 cm 页边距（否则 −1）。只能带有标记的法条文本，不能带笔记。</li><li>哪些条文要求 IT 安全？Art. 5 (1) f)、24、25、32 GDPR。「state of the art 在哪找」→ BSI IT-Grundschutz、ENISA、ISO 27001、B3S。</li></ul>","<h3>③ Exam rules</h3><ul><li>Always cite with the abbreviation: Art. 83 (4) a) <b>GDPR</b> — otherwise −0.25 each.</li><li>3 cm margin (else −1). Only marked statute texts, no notes.</li><li>Which articles require IT security? Art. 5 (1) f), 24, 25, 32 GDPR. ‘Where is the state of the art?’ → BSI IT-Grundschutz, ENISA, ISO 27001, B3S.</li></ul>"],
+  ["<h3>⑤ 常见陷阱</h3><ul><li>Art. 33 = <b>risk</b>（报告机构，72 h 从<b>知悉</b>起）；Art. 34 = <b>high risk</b>（通知本人）。</li><li>罚款档位：Art. 25–39 → 83 (4) a)；Art. 5、6、7、9 → 83 (5) a)。营业额按集团。</li><li>Art. 82（民事，钱给受害人）≠ Art. 83（罚款，钱给国家）。</li><li>§ 43 (4) BDSG = 使用限制，不是豁免。</li><li>IT 刑法 = 三部法律：GeschGehG、§ 42 BDSG、StGB。</li><li>BDSG 第 3 部分（§§ 45 ff.）只管警察 / 检察院（LED）。</li><li>Recital 不能单独引：Art. 6 (1) f) GDPR i.c.w. Recital 49。</li><li>「250 人」是 Art. 30 (5) 的记录义务例外，和 DPO 无关（DPO 看 § 38 BDSG 的 20 人）。</li></ul>","<h3>⑤ Common traps</h3><ul><li>Art. 33 = <b>risk</b> (authority, 72 h from <b>awareness</b>); Art. 34 = <b>high risk</b> (data subjects).</li><li>Tiers: Art. 25–39 → 83 (4) a); Art. 5, 6, 7, 9 → 83 (5) a). Turnover = group.</li><li>Art. 82 (civil) ≠ Art. 83 (fine).</li><li>§ 43 (4) BDSG = use restriction, not immunity.</li><li>IT criminal law = three laws.</li><li>BDSG Part 3 is for police / prosecutors (LED).</li><li>Never cite a recital alone.</li><li>‘250 employees’ is the Art. 30 (5) records exemption, not about DPOs (§ 38 BDSG: 20).</li></ul>"]
  ];
  $("hbBox").innerHTML = `<button class="x" onclick="closeOv('ovHB')">✕</button><h2>${L1(H[0])}</h2>`+H.slice(1).map(x=>S.lang==="both"?x[0]+'<div style="color:#5a5070;font-size:.92em">'+x[1]+'</div>':(S.lang==="en"?x[1]:x[0])).join("")+`<p style="font-size:13px">📚 <a href="ITL-Review-Notes.html" target="_blank">${L1(["完整复习笔记","Full review notes"])}</a> · 🎯 <a href="ITL-Article-Quiz-iOS.html" target="_blank">${L1(["条文练习","Article quiz"])}</a> · ⚔️ <a href="ITL-Paragraphengruft-Game.html" target="_blank">${L1(["法条地牢","Paragraph dungeon"])}</a></p>`;
  $("ovHB").classList.add("on");
 }
-document.querySelectorAll(".ov").forEach(o=>o.addEventListener("click",e=>{ if(e.target===o) closeOv(o.id); }));
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelectorAll(".ov.on").forEach(o=>closeOv(o.id)); });
 
 /* ---------- init ---------- */
-$("heroPors").innerHTML = ["ada","me","judge","frost"].map((k,i)=>`<div>${charSVG(k,["h","n","t","a"][i])}</div>`).join("");
+$("heroPors").innerHTML = ["ada","me","judge","frost"].map((k,i)=>`<div>${charSVG(k,["h","p","t","a"][i])}</div>`).join("");
 applyLang();
 </script>
 </body>
