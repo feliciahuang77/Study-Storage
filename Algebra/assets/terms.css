@@ -1,0 +1,6 @@
+.tz{border-bottom:1px dotted currentColor;cursor:pointer;text-decoration:none}
+.tz.open::after,body.tz-all .tz::after{content:" " attr(data-en);font-size:.78em;font-style:italic;color:var(--muted,#777);background:rgba(127,127,127,.12);border-radius:4px;padding:0 4px;margin-left:2px;white-space:normal}
+body.tz-all .tz{border-bottom-color:transparent}
+a.xref{text-decoration:underline dotted;text-underline-offset:2px}
+#tzBtn{font-size:1em}
+#tzBtn[aria-pressed="true"]{outline:2px solid var(--accent,#e08a2c)}
