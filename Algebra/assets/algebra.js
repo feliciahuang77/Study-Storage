@@ -1,3 +1,4 @@
+/*terms*/(function(){var V='20261221t';var me=document.querySelector('script[src*="assets/algebra.js"]');var b=me?me.getAttribute('src').replace(/algebra\.js.*$/,''):'assets/';var l=document.createElement('link');l.rel='stylesheet';l.href=b+'terms.css?v='+V;document.head.appendChild(l);var s=document.createElement('script');s.src=b+'terms.js?v='+V;s.defer=true;document.head.appendChild(s);})();/*/terms*/
 /* load 📝 notes + 🤖 ask-AI add-on (assets/notes.js / notes.css) */
 (function(){
   var V = '20261210n';
