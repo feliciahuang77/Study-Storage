@@ -129,6 +129,13 @@ a{color:#2f6fd6}
 #card .qq{font-size:17px;font-weight:700;line-height:1.5;margin:4px 0 10px}
 .opt{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:9px 12px;margin:7px 0;font-size:15px;line-height:1.45;box-shadow:0 3px 0 var(--ink)}
 .opt.ok{background:#c8f7d8}.opt.bad{background:#ffd0cc}
+.minibox{background:#f3fbf6;border:2px dashed #3aa36b;border-radius:12px;padding:8px 11px;margin:4px 0 8px;font-size:14.5px;line-height:1.55}
+.minibox b.mt{color:#1f7a4a}
+.core{background:#eef3ff;border-left:4px solid #5b6cd9;border-radius:9px;padding:7px 10px;margin:8px 0;font-size:14px;line-height:1.55}
+.core .ar{color:#c0392b;font-weight:800}
+.pr{color:#e0a100;font-size:13px;letter-spacing:-1px;margin-left:4px}
+.mlist .minibox{margin:8px 0}
+.mbadge{display:inline-block;background:#e4f6ec;color:#1f7a4a;border-radius:8px;padding:1px 7px;font-size:12px;font-weight:700;margin-top:4px}
 .why{background:#fff6d6;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14.5px;line-height:1.5}
 .hint{background:#e8f1ff;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14.5px}
 .tplbar{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}
@@ -2152,6 +2159,182 @@ BASICQ.push(
 {ty:"own",l:"V04",c:["cctv"],q:["用自己的话解释：Art. 6 (1) f) 正当利益的三步检查。","In your own words: the three-step test of Art. 6 (1) f)."],m:["第一步：控制者或第三方有正当利益（如防盗）。第二步：处理对实现这个利益是必要的，没有更温和的手段（如只在有具体怀疑时、只拍出入口）。第三步：利益衡量，数据主体的利益或基本权利不得压倒控制者的利益，考虑合理期待（Recital 47）。三步都满足才合法。","Step 1: a legitimate interest of the controller or a third party (e.g. theft prevention). Step 2: necessity — no milder means (e.g. only with concrete suspicion, only entrances). Step 3: balancing — the data subject's interests or rights must not override, considering reasonable expectations (Recital 47). All three must be met."],k:[["正当利益","Legitimate interest"],["必要性 / 更温和手段","Necessity / milder means"],["利益衡量 + 合理期待","Balancing + reasonable expectations"]]}
 );
 
+/* v5: main cases vs. 📎 side cases (附案), core-provision lines, priorities, citation drills.
+   Felicia 21.12.2026: keep the most representative cases as main cases; simplify similar ones
+   into short questions attached to a main case ("了解一下就行"). Reference = 00_总览 tables. */
+
+/* ---- 1. demote similar full cases → parent main case ---- */
+const DEMOTE={photo:"fonts",pharma:"fonts",access:"chat",invoice:"emotet",ride:"meet",ghost:"archive",post:"linkup",score:"dentist"};
+for(let i=CASES.length-1;i>=0;i--) if(DEMOTE[CASES[i].id]) CASES.splice(i,1);
+BASICQ.forEach(q=>{ if(q.c){ q.c=[...new Set(q.c.map(id=>DEMOTE[id]||id))]; } });
+
+/* ---- 2. core provision = concept → consequence (overview table, section 二) ---- */
+const CORE={
+ scope:[["Art. 2 (1) GDPR = material scope（自动化 / 文件系统）；Art. 2 (2) c) = household exemption；Art. 3 (2) a) = offering goods","Art. 2 (1) GDPR = material scope (automated / filing system); Art. 2 (2) c) = household exemption; Art. 3 (2) a) = offering goods"],["—（先判断 GDPR 是否适用，再谈义务）","— (first decide whether the GDPR applies at all)"]],
+ cookie:[["§ 25 (1) TDDDG = consent for cookies（预勾选 ≠ 同意，C-673/17 Planet49）","§ 25 (1) TDDDG = consent for cookies (pre-ticked box ≠ consent, C-673/17 Planet49)"],["停止侵害（injunction）；必需 Cookie 依 § 25 (2) No. 2 TDDDG 无需同意","Injunction; strictly necessary cookies need no consent (§ 25 (2) No. 2 TDDDG)"]],
+ fonts:[["Art. 82 (1) GDPR = non-material damage（IP 地址无依据传给 Google）","Art. 82 (1) GDPR = non-material damage (IP address sent to Google without a legal basis)"],["民事赔偿 100 €；可与 Art. 77 投诉并行（C-132/21）","Civil compensation € 100; can run in parallel with an Art. 77 complaint (C-132/21)"]],
+ chat:[["Art. 32 (1) a) GDPR = security of processing（no encryption）","Art. 32 (1) a) GDPR = security of processing (no encryption)"],["Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR = fine（从轻：Art. 83 (2) c)、f)，Knuddels 2 万 €）","Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR = fine (mitigated under Art. 83 (2) c), f); Knuddels € 20k)"]],
+ usb:[["Art. 34 (1) GDPR = high risk → 通知本人（(3) c) 公开通知）","Art. 34 (1) GDPR = high risk → inform data subjects ((3) c) public communication)"],["Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR；报告内容受 § 43 (4) BDSG 使用限制","Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR; the report itself is protected by § 43 (4) BDSG"]],
+ dpo:[["Art. 37 (4) GDPR + § 38 (1) BDSG = 20 人以上须任命 DPO；Art. 38 (6) GDPR = 无利益冲突（CEO ✗）","Art. 37 (4) GDPR + § 38 (1) BDSG = DPO required from 20 staff; Art. 38 (6) GDPR = no conflict of interest (CEO ✗)"],["Art. 83 (4) a) GDPR = fine；上限按集团营业额（C-383/23）","Art. 83 (4) a) GDPR = fine; cap based on group turnover (C-383/23)"]],
+ emotet:[["Art. 32 (1) b)–d) GDPR = 禁宏、培训、离线备份、应急计划","Art. 32 (1) b)–d) GDPR = block macros, training, offline backup, emergency plan"],["Art. 33 / 34 GDPR = 报告；攻击者：§ 303b StGB","Art. 33 / 34 GDPR = notification; the attacker: § 303b StGB"]],
+ recipe:[["§ 2 No. 1 GeschGehG = trade secret（须有 reasonable secrecy measures）","§ 2 No. 1 GeschGehG = trade secret (needs reasonable secrecy measures)"],["§ 23 GeschGehG = 最高 3 年；客户数据：§ 42 BDSG","§ 23 GeschGehG = up to 3 years; customer data: § 42 BDSG"]],
+ dentist:[["Art. 35 (1) GDPR = DPIA（健康数据 + 新技术 + 可能第三国）","Art. 35 (1) GDPR = DPIA (health data + new technology + possible third country)"],["上线前不合规 → 不能上线；否则 Art. 83 / 58 (2) f) GDPR","Not compliant before go-live → do not launch; otherwise Art. 83 / 58 (2) f) GDPR"]],
+ meet:[["Art. 44 → 45 / 46 (2) c) / 49 GDPR = 两步检查（先 Art. 6，再 Chapter V）","Art. 44 → 45 / 46 (2) c) / 49 GDPR = two-step check (Art. 6 first, then Chapter V)"],["没有传输工具 → 禁止传输（不是暂停）；Art. 83 (5) c) GDPR","No transfer tool → transfer prohibited (not suspended); Art. 83 (5) c) GDPR"]],
+ archive:[["Art. 5 (1) e) + Art. 25 (1) GDPR = storage limitation、data protection by design","Art. 5 (1) e) + Art. 25 (1) GDPR = storage limitation, data protection by design"],["Art. 83 (5) a) GDPR = fine；公司直接负责，过失即可（C-807/21）","Art. 83 (5) a) GDPR = fine; the company is liable directly, negligence suffices (C-807/21)"]],
+ cctv:[["§ 26 (1) BDSG / Art. 6 (1) f) GDPR = 员工监控的必要性（C-34/21）","§ 26 (1) BDSG / Art. 6 (1) f) GDPR = necessity of employee monitoring (C-34/21)"],["Art. 83 (5) a) GDPR = fine（1040 万 → 90 万 €，OLG Celle）","Art. 83 (5) a) GDPR = fine (€ 10.4 m → € 900k, OLG Celle)"]],
+ linkup:[["Art. 6 (1) a), b), f) GDPR = 行为广告无合法依据；Art. 13 (1) c) / 14 (1) c) = transparency","Art. 6 (1) a), b), f) GDPR = no lawful basis for behavioural ads; Art. 13 (1) c) / 14 (1) c) = transparency"],["Art. 83 (5) a), b) GDPR = fine（3.1 亿 €）；Art. 58 (2) d) 命令整改","Art. 83 (5) a), b) GDPR = fine (€ 310 m); Art. 58 (2) d) order to comply"]]
+};
+CASES.forEach(c=>{ if(CORE[c.id]) c.core=CORE[c.id]; });
+
+/* ---- 3. 📎 side cases: short story + one question, attached to a main case ---- */
+const MINI=[
+/* fonts ← Art. 82 / private enforcement */
+{id:"photo",c:"fonts",icon:"🖼️",l:"V08",t:["海报上的我（大学多元化照片）","My face on the poster (university diversity photo)"],
+ st:["大学把一位研究员的照片印在多元化宣传海报上，刻意突出她的肤色。她只同意过活动记录，撤回同意后海报仍在用。法院判给 5,000 €（课件没写法院名，考试不要编）。","A university used a researcher's photo on a diversity poster, highlighting her skin colour. She had only agreed to event documentation; the poster stayed up after she withdrew. The court awarded € 5,000 (the slides name no court — don't invent one)."],
+ core:["Art. 82 (1) GDPR = compensation（涉及 Art. 9 数据、超出原目的、Art. 7 (3) 撤回后继续使用）","Art. 82 (1) GDPR = compensation (Art. 9 data, beyond the original purpose, used after withdrawal under Art. 7 (3))"],cons:["民事赔偿 5,000 €","Civil compensation € 5,000"],
+ q:{ty:"what",lw:["gdpr82","gdpr9"],q:["为什么这里赔 5,000 €，而 Google Fonts 只赔 100 €？","Why € 5,000 here, but only € 100 for Google Fonts?"],o:[["特殊类别数据（Art. 9）+ 大范围、长时间公开 + 撤回后仍使用，非物质损害严重得多","Special-category data (Art. 9), wide and long publication, use after withdrawal — much heavier non-material damage"],["因为大学是公共机构，必须多付","Because universities are public bodies and must pay more"],["因为这是 Art. 83 罚款，不是赔偿","Because this is an Art. 83 fine, not compensation"],["因为照片案适用 Art. 82 的最低金额 5,000 €","Because Art. 82 sets a € 5,000 minimum for photos"]],a:0,why:["Art. 82 没有固定金额也没有最低门槛（C-300/21）；损害越重赔得越多。通常 100–500 €，这个案子是例外。","Art. 82 has no fixed amount and no threshold (C-300/21); heavier damage → more money. Usually € 100–500; this case is the exception."]}},
+{id:"pharma",c:"fonts",icon:"💊",l:"V02",t:["竞争对手的 GDPR 武器（Lindenapotheke）","The competitor's GDPR weapon (Lindenapotheke)"],
+ st:["一家药店在 Amazon 上卖非处方药，顾客下单时输入姓名、地址和药品。另一家药店不是数据主体，却起诉它违反 GDPR。","A pharmacy sells over-the-counter drugs on Amazon; buyers enter name, address and the medicine. A rival pharmacy — not a data subject — sues it for breaching the GDPR."],
+ core:["§ 3, 3a UWG = unfair commercial practice（竞争对手可起诉，C-21/23）；订药数据 = 健康数据 Art. 9 (1) GDPR","§ 3, 3a UWG = unfair commercial practice (competitors may sue, C-21/23); order data = health data, Art. 9 (1) GDPR"],cons:["不作为 / 损害赔偿请求","Injunction / damages claim"],
+ q:{ty:"tf",lw:["uwg3","c21"],q:["判断：","True or false?"],s:["只有数据主体本人（Art. 82）或监管机构（Art. 58 / 83）才能追究 GDPR 违规。","Only the data subject (Art. 82) or the authority (Art. 58 / 83) can enforce GDPR breaches."],a:false,why:["EuGH C-21/23：竞争对手也可以依 § 3、3a UWG 起诉违反 GDPR 的市场行为。所以执行 GDPR 有三条路：Art. 77/58/83（公法）、Art. 82（本人）、UWG（竞争对手）。","ECJ C-21/23: competitors may also sue under § 3, 3a UWG. So three routes: Art. 77/58/83 (public law), Art. 82 (data subject), UWG (competitors)."]}},
+/* chat ← Art. 32 / Art. 5 (1) f) and fine tiers */
+{id:"access",c:"chat",icon:"🏥",l:"V05",t:["985 个医生账号（Barreiro 医院）","985 doctor accounts (Barreiro hospital)"],
+ st:["葡萄牙 Barreiro 医院：只有 296 名医生，却有 985 个「医生」账号，技术员也能看全部病历，没有权限管理方案。CNPD 2018 年罚款 40 万 €。（德国 Celle 诊所类似：3 万份病历因端口开放上网。）","Barreiro hospital, Portugal: 296 doctors but 985 ‘doctor’ accounts; technicians could see all records; no authorisation concept. CNPD fined € 400k in 2018. (Similar in Germany: a Celle clinic exposed 30,000 records via open ports.)"],
+ core:["Art. 32 GDPR = security of processing（no authorisation concept）","Art. 32 GDPR = security of processing (no authorisation concept)"],cons:["Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR = fine","Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR = fine"],
+ q:{ty:"what",lw:["gdpr32","gdpr83"],q:["考试里这个案例最该写的一句话是？","Which one sentence should your exam answer contain?"],o:[["违反 Art. 32 GDPR（缺少权限管理这一 TOM）；罚款：Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR","Breach of Art. 32 GDPR (no access-control TOM); fine: Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR"],["违反 Art. 33 GDPR；罚款：Art. 83 (5) a)","Breach of Art. 33 GDPR; fine: Art. 83 (5) a)"],["违反 Art. 83 GDPR","Breach of Art. 83 GDPR"],["违反 Art. 32；罚款 Art. 83","Breach of Art. 32; fine Art. 83"]],a:0,why:["老师的模板：「1. Violating tec/org measures 2. Fine: Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR」。最后一个选项没写 GDPR、也没写到 (4) a)，每处 −0.25。","Lecturer's pattern: ‘1. Violating tec/org measures 2. Fine: Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR’. The last option lacks ‘GDPR’ and (4) a) — −0.25 each."]}},
+{id:"bcc",c:"chat",icon:"📧",l:"V07",t:["群发邮件忘了用 BCC","The mass e-mail without BCC"],
+ st:["一家机构给 200 位患者 / 客户群发通知，把所有地址放在「收件人 / 抄送」里，每个人都看到了其他人的邮箱。","An organisation e-mails 200 patients / clients and puts all addresses in ‘To / CC’ — everyone sees everyone else's address."],
+ core:["Art. 5 (1) f) GDPR = integrity and confidentiality","Art. 5 (1) f) GDPR = integrity and confidentiality"],cons:["Art. 83 (5) a) GDPR = fine（2000 万 / 4% 档）","Art. 83 (5) a) GDPR = fine (€ 20 m / 4 % tier)"],
+ q:{ty:"what",lw:["gdpr5","gdpr83"],q:["违反的是原则 Art. 5 (1) f)，罚款档位写哪条？","The breach is of the principle in Art. 5 (1) f) — which fine tier?"],o:[["Art. 83 (5) a) GDPR","Art. 83 (5) a) GDPR"],["Art. 83 (4) a) GDPR","Art. 83 (4) a) GDPR"],["Art. 83 (5) b) GDPR","Art. 83 (5) b) GDPR"],["Art. 82 (1) GDPR","Art. 82 (1) GDPR"]],a:0,why:["档位跟着违反的条文走：Art. 5 / 6 / 7 / 9 → 83 (5) a)；Art. 32 / 28 / 33 → 83 (4) a)；Art. 13 和数据主体权利 → 83 (5) b)。","The tier follows the breached article: Art. 5 / 6 / 7 / 9 → 83 (5) a); Art. 32 / 28 / 33 → 83 (4) a); Art. 13 and data-subject rights → 83 (5) b)."]}},
+{id:"telco",c:"chat",icon:"🧾",l:"V05",t:["账单寄给了别人（西班牙电信）","Bills sent to the wrong customer (Spanish telecom)"],
+ st:["西班牙一家电信公司把客户账单发给了另一个人，西班牙监管机构 AEPD 罚款 5 万 €。","A Spanish telecom company sent a customer's bills to someone else; the Spanish authority AEPD fined € 50,000."],
+ core:["Art. 5 (1) f) GDPR = integrity and confidentiality","Art. 5 (1) f) GDPR = integrity and confidentiality"],cons:["Art. 83 (5) a) GDPR = fine","Art. 83 (5) a) GDPR = fine"],
+ q:{ty:"tf",lw:["gdpr5"],q:["判断：","True or false?"],s:["Art. 5 (1) f) GDPR 也是「要求 IT 安全」的四个条文之一。","Art. 5 (1) f) GDPR is one of the four articles that require IT security."],a:true,why:["四个条文：Art. 5 (1) f)、24、25、32 GDPR。33 / 34 / 35 / 82 / 83 是报告、评估和后果，不是安全要求本身。","The four: Art. 5 (1) f), 24, 25, 32 GDPR. 33 / 34 / 35 / 82 / 83 are reporting, assessment and consequences."]}},
+/* usb ← Art. 33 / 34 / Art. 32 (1) a) */
+{id:"heathrow",c:"usb",icon:"✈️",l:"V10",t:["Heathrow 机场丢失的 U 盘","Heathrow's lost USB stick"],
+ st:["一名员工丢了未加密的 U 盘，里面有安保相关数据，被路人捡到。调查发现 6,500 名员工里只有约 2% 受过数据保护培训。英国 ICO 依旧法罚款 12 万 £。","An employee lost an unencrypted USB stick with security data; a passer-by found it. Only about 2 % of 6,500 staff had data-protection training. The UK ICO fined £ 120,000 under the old law."],
+ core:["Art. 32 (1) a) GDPR = encryption（+ 培训作为组织措施）","Art. 32 (1) a) GDPR = encryption (+ training as an organisational measure)"],cons:["罚款（英国旧法）；今天：Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR","Fine (old UK law); today: Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR"],
+ q:{ty:"tf",lw:["gdpr34","gdpr32"],q:["判断：","True or false?"],s:["如果 U 盘做了强加密，丢失后通常不必通知数据主体。","If the stick had been strongly encrypted, the data subjects would usually not need to be informed."],a:true,why:["Art. 34 (3) a) GDPR：数据对未授权者不可读（如加密）→ 无需通知本人。是否报告机构看 Art. 33 (1) 的风险；不报也要依 Art. 33 (5) 记录。","Art. 34 (3) a) GDPR: data unintelligible to others (encryption) → no communication needed. Reporting to the authority depends on Art. 33 (1) risk; either way document it under Art. 33 (5)."]}},
+{id:"blood",c:"usb",icon:"🩸",l:"V08",t:["车顶上的血样袋","Blood samples on the car roof"],
+ st:["护工把装有血样和化验单的袋子放在车顶，开车走了，袋子丢了。","A care worker put a bag of blood samples and lab forms on the car roof and drove off — the bag is gone."],
+ core:["Art. 4 (12) GDPR = personal data breach（loss）","Art. 4 (12) GDPR = personal data breach (loss)"],cons:["Art. 33 GDPR = 72 小时内报告监管机构（健康数据 → 检查 Art. 34）","Art. 33 GDPR = report to the authority within 72 h (health data → check Art. 34)"],
+ q:{ty:"where",a:"gdpr4_12",q:["丢失纸质资料也算「个人数据泄露」——定义在哪？","Losing paper records is also a ‘personal data breach’ — where is it defined?"]}},
+{id:"misdir",c:"usb",icon:"📮",l:"V08",t:["寄错给养老保险机构的 30 份账单","30 medical bills sent to the pension insurer"],
+ st:["诊所把 30 份医疗账单错寄给了养老保险机构。收件方本身负有法定保密义务。","A practice sent 30 medical bills to the pension insurance fund by mistake. The recipient is itself bound by statutory confidentiality."],
+ core:["Art. 33 (1), (4) GDPR = 报告 + 分阶段补充；收件方有保密义务 → 不是 high risk","Art. 33 (1), (4) GDPR = report + information in phases; recipient bound by secrecy → not high risk"],cons:["不需要 Art. 34 通知本人","No Art. 34 communication needed"],
+ q:{ty:"what",lw:["gdpr33","gdpr34"],q:["该怎么做？","What must the practice do?"],o:[["报告监管机构（Art. 33），但不必通知患者（无 high risk）","Report to the authority (Art. 33), but no need to inform patients (no high risk)"],["什么都不用做，健康数据寄给机构没关系","Nothing — sending health data to an authority is fine"],["必须通知所有患者（Art. 34），不必报告机构","Must inform all patients (Art. 34), no need to report"],["只要依 § 43 (4) BDSG 申请豁免","Just apply for immunity under § 43 (4) BDSG"]],a:0,why:["老师强调：Art. 33 = risk（机构，72 h）；Art. 34 = high risk（本人）。§ 43 (4) BDSG 是使用限制，不是豁免。","Lecturer: Art. 33 = risk (authority, 72 h); Art. 34 = high risk (data subjects). § 43 (4) BDSG is a use restriction, not immunity."]}},
+/* emotet ← Art. 32 attacks */
+{id:"invoice",c:"emotet",icon:"🧾",l:"V09",t:["被调包的发票（OLG Schleswig）","The swapped invoice (OLG Schleswig)"],
+ st:["公司只用 TLS 把一张约 1.5 万 € 的发票发给客户，邮箱被入侵，骗子改了银行账号，客户把钱付给了骗子（OLG Schleswig 12 U 9/24）。","A company sent a ~€ 15k invoice by e-mail with TLS only; the mailbox was hacked, the bank details changed, and the customer paid the fraudster (OLG Schleswig 12 U 9/24)."],
+ core:["Art. 32 GDPR = 高金额需端到端加密（风险越高，要求越高）","Art. 32 GDPR = high amounts need end-to-end encryption (higher risk → higher standard)"],cons:["Art. 82 GDPR = 赔偿（客户以此抵销）","Art. 82 GDPR = compensation (customer set it off)"],
+ q:{ty:"tf",lw:["gdpr32"],q:["判断：","True or false?"],s:["只要用了 TLS，邮件发送就总是符合 Art. 32 GDPR 的 state of the art。","As long as TLS is used, e-mail always meets the state of the art under Art. 32 GDPR."],a:false,why:["Art. 32 是风险导向的：同一封邮件，内容风险越高，要求越高。高额发票 → 端到端加密。","Art. 32 is risk-based: the riskier the content, the higher the standard. High-value invoices → end-to-end encryption."]}},
+{id:"mainz",c:"emotet",icon:"🏨",l:"V08",t:["一年 23 次泄露报告（Mainz 大学医院）","23 breach reports in one year (Mainz university hospital)"],
+ st:["Mainz 大学医院一年内向监管机构报告了 23 次数据泄露（如病人被搞混、账单发错），监管机构认定是组织缺陷，罚款 105,000 €。","Mainz university hospital filed 23 breach reports in one year (patients mixed up, misdirected bills). The authority found organisational failures and fined € 105,000."],
+ core:["Art. 32 GDPR = TOM 不足（组织缺陷）","Art. 32 GDPR = insufficient TOM (organisational failures)"],cons:["Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR = fine","Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR = fine"],
+ q:{ty:"tf",lw:["gdpr32","bdsg43"],q:["判断：","True or false?"],s:["医院每次都按时报告了，所以不会被罚款。","The hospital reported every time, so it cannot be fined."],a:false,why:["报告是 Art. 33 的义务，不是免罚卡。§ 43 (4) BDSG 只限制报告内容的使用；反复泄露本身就证明了 Art. 32 的组织措施不足。","Reporting is an Art. 33 duty, not a free pass. § 43 (4) BDSG only restricts use of the report; repeated breaches themselves show Art. 32 failures."]}},
+{id:"freezer",c:"emotet",icon:"🧊",l:"V04",t:["超市冷冻柜被远程破坏","The sabotaged supermarket freezers"],
+ st:["攻击者通过联网的控制系统（OT）远程关掉了连锁超市的冷冻柜，货物全部报废。","Attackers switched off a supermarket chain's freezers via the networked control system (OT); all stock was ruined."],
+ core:["Art. 32 GDPR = security of processing（如果涉及个人数据）","Art. 32 GDPR = security of processing (where personal data is involved)"],cons:["§ 303b StGB = computer sabotage；预告：BSIG / NIS2","§ 303b StGB = computer sabotage; preview: BSIG / NIS2"],
+ q:{ty:"what",lw:["stgb303b"],q:["攻击者可能构成哪条罪名？","Which offence may the attackers have committed?"],o:[["§ 303b StGB（computer sabotage）","§ 303b StGB (computer sabotage)"],["§ 42 BDSG","§ 42 BDSG"],["§ 23 GeschGehG","§ 23 GeschGehG"],["Art. 83 GDPR","Art. 83 GDPR"]],a:0,why:["干扰对他人重要的数据处理 → § 303b StGB（+ § 303a 数据篡改）。Art. 83 是罚款，针对的是控制者，不是攻击者。","Disrupting data processing of importance to others → § 303b StGB (+ § 303a). Art. 83 fines the controller, not the attacker."]}},
+/* meet ← third countries */
+{id:"ride",c:"meet",icon:"🚗",l:"V10",t:["封口费与跨洋数据（Uber）","Hush money and ocean-crossing data (Uber)"],
+ st:["Uber 2016 年被黑，付了黑客封口费，一年后才公开（荷兰 AP 2018 罚 60 万 €）。2024 年又因把欧洲司机数据传到美国却没有 SCC 被罚 2.9 亿 €。","Uber was hacked in 2016, paid the hackers hush money and disclosed a year later (Dutch AP 2018: € 600k). In 2024 it was fined € 290 m for sending EU drivers' data to the US without SCC."],
+ core:["Art. 33 GDPR = 报告太晚；Art. 44, 46 (2) c) GDPR = 没有传输工具","Art. 33 GDPR = late notification; Art. 44, 46 (2) c) GDPR = no transfer tool"],cons:["Art. 83 GDPR = fine：Art. 33 → (4) a)，Art. 44–49 → (5) c)","Art. 83 GDPR = fine: Art. 33 → (4) a), Art. 44–49 → (5) c)"],
+ q:{ty:"match",lw:["gdpr83"],q:["配对：违反的条文 ↔ 罚款档位","Match: breached article ↔ fine tier"],pairs:[[["Art. 33 GDPR（报告）","Art. 33 GDPR (notification)"],["Art. 83 (4) a)","Art. 83 (4) a)"]],[["Art. 44 / 46 GDPR（传输）","Art. 44 / 46 GDPR (transfer)"],["Art. 83 (5) c)","Art. 83 (5) c)"]],[["Art. 6 GDPR（合法性）","Art. 6 GDPR (lawfulness)"],["Art. 83 (5) a)","Art. 83 (5) a)"]],[["Art. 15 / 17 GDPR（权利）","Art. 15 / 17 GDPR (rights)"],["Art. 83 (5) b)","Art. 83 (5) b)"]]],why:["(4) a) = 控制者 / 处理者义务（Art. 8, 11, 25–39, 42, 43）；(5) a) = 原则和合法性；(5) b) = 数据主体权利；(5) c) = 第三国传输。","(4) a) = controller / processor duties (Art. 8, 11, 25–39, 42, 43); (5) a) = principles and lawfulness; (5) b) = data-subject rights; (5) c) = third-country transfers."]}},
+{id:"mulct",c:"meet",icon:"🍪",l:"V09",t:["mul-ct.de 的 Cookie Banner","The mul-ct.de cookie banner"],
+ st:["网站 mul-ct.de 的 Cookie Banner 请访客同意：数据会传到美国（Google、Facebook、YouTube），并说明美国可能没有同等保护。","The mul-ct.de cookie banner asks visitors to agree that data goes to the US (Google, Facebook, YouTube) and explains the US may lack equivalent protection."],
+ core:["Art. 49 (1) a) GDPR = explicit consent + 告知风险","Art. 49 (1) a) GDPR = explicit consent + informed of the risks"],cons:["—（例外，不是常规；只适合偶尔、不重复的传输）","— (an exception, not the rule; only occasional, non-repetitive transfers)"],
+ q:{ty:"where",a:"gdpr49",q:["「明确同意并被告知风险后向第三国传输」规定在哪？","Where is ‘transfer to a third country after explicit consent, informed of the risks’ regulated?"]}},
+{id:"daimler",c:"meet",icon:"🏭",l:"V09",t:["跨国集团内部共享数据（Daimler-Chrysler）","Group-internal data sharing (Daimler-Chrysler)"],
+ st:["德美合并的汽车集团想在全球各子公司之间共享员工数据，不想每家子公司都签一份 SCC。","A German-US car group wants to share staff data across all subsidiaries worldwide without signing SCC for every pair."],
+ core:["Art. 46 (2) b), 47 GDPR = Binding Corporate Rules（监管机构批准）","Art. 46 (2) b), 47 GDPR = Binding Corporate Rules (approved by the authority)"],cons:["—","—"],
+ q:{ty:"what",lw:["gdpr46"],q:["集团内部最合适的传输工具是？","Best transfer tool inside a corporate group?"],o:[["BCR（Art. 47 GDPR）","BCR (Art. 47 GDPR)"],["每次都用 Art. 49 (1) a) 同意","Art. 49 (1) a) consent every time"],["不需要工具，集团内部不算传输","None — intra-group is not a transfer"],["§ 26 BDSG","§ 26 BDSG"]],a:0,why:["集团内部传到第三国也是 Art. 44 的传输。BCR 是集团内部规则，经监管机构批准后适用（Art. 46 (2) b)、47）。","Intra-group transfers to third countries are still Art. 44 transfers. BCR = group rules approved by the authority (Art. 46 (2) b), 47)."]}},
+{id:"s64",c:"meet",icon:"📑",l:"V08",t:["合同里要加 § 64 BDSG？","Put § 64 BDSG in the contract?"],
+ st:["客户的法务要求在数据处理合同的 TOM 附件里写上「依 § 64 BDSG」。客户是一家普通公司，不是警察或检察院。","A client's legal team wants the DPA's TOM annex to say ‘according to § 64 BDSG’. The client is an ordinary company, not police or prosecutors."],
+ core:["§ 45 BDSG = Teil 3 只适用于刑事执法（LED 2016/680）→ 公司用 Art. 32 GDPR","§ 45 BDSG = Part 3 only covers law enforcement (LED 2016/680) → a company uses Art. 32 GDPR"],cons:["—（引错法条 = 扣分）","— (wrong provision = lost points)"],
+ q:{ty:"tf",lw:["gdpr32"],q:["判断：","True or false?"],s:["§ 64 BDSG 的控制清单更详细，所以普通公司应该引用 § 64 BDSG 而不是 Art. 32 GDPR。","§ 64 BDSG has a more detailed control list, so an ordinary company should cite § 64 BDSG rather than Art. 32 GDPR."],a:false,why:["BDSG Teil 1 = §§ 1–21 共同规定；Teil 2 = §§ 22–44 GDPR 开放条款；Teil 3 = §§ 45–84 执法（LED）。公司 → Art. 32 GDPR。","BDSG Part 1 = §§ 1–21 common; Part 2 = §§ 22–44 GDPR opening clauses; Part 3 = §§ 45–84 law enforcement (LED). Companies → Art. 32 GDPR."]}},
+/* archive ← storage / erasure */
+{id:"ghost",c:"archive",icon:"👻",l:"V07",t:["外卖平台的幽灵账户（Delivery Hero）","The ghost accounts (Delivery Hero)"],
+ st:["外卖平台多年不删前客户的账户，不回复访问请求，客户反对后还继续发广告邮件。柏林监管机构 2019 年罚款约 19.5 万 €。","A food-delivery platform kept former customers' accounts for years, ignored access requests and kept sending ads after objections. Berlin DPA fined about € 195k in 2019."],
+ core:["Art. 17 GDPR = right to erasure（+ Art. 15 访问、Art. 21 (3) 反对直销）","Art. 17 GDPR = right to erasure (+ Art. 15 access, Art. 21 (3) objection to direct marketing)"],cons:["Art. 83 (5) b) GDPR = fine（数据主体权利档）","Art. 83 (5) b) GDPR = fine (data-subject rights tier)"],
+ q:{ty:"what",lw:["gdpr17","gdpr83"],q:["违反数据主体权利（Art. 15、17、21），罚款写哪一档？","Breach of data-subject rights (Art. 15, 17, 21) — which fine tier?"],o:[["Art. 83 (5) b) GDPR","Art. 83 (5) b) GDPR"],["Art. 83 (4) a) GDPR","Art. 83 (4) a) GDPR"],["Art. 83 (5) c) GDPR","Art. 83 (5) c) GDPR"],["Art. 83 (6) GDPR","Art. 83 (6) GDPR"]],a:0,why:["Art. 12–22 → 83 (5) b)。很多人会写成 (4) a)。期限：访问请求一个月（Art. 12 (3)）。","Art. 12–22 → 83 (5) b). Many write (4) a) by mistake. Deadline: access requests one month (Art. 12 (3))."]}},
+/* linkup ← lawfulness / profiling */
+{id:"post",c:"linkup",icon:"📬",l:"V07",t:["邮差知道你投给谁（Österreichische Post）","The postman knows your vote (Österreichische Post)"],
+ st:["奥地利邮政用客户的地址、年龄等推算出每个人的「政党倾向」，并卖给广告商。","The Austrian Post used address, age etc. to calculate each person's ‘party affinity’ and sold it to advertisers."],
+ core:["Art. 9 (1) GDPR = special categories（political opinions，画像 Art. 4 (4) 推算出来的也算）","Art. 9 (1) GDPR = special categories (political opinions — inferred by profiling under Art. 4 (4) counts too)"],cons:["Art. 83 (5) a) GDPR = fine；Art. 82：无最低门槛（C-300/21）","Art. 83 (5) a) GDPR = fine; Art. 82: no minimum threshold (C-300/21)"],
+ q:{ty:"tf",lw:["gdpr9","c300"],q:["判断：","True or false?"],s:["政党倾向只是算出来的概率，不是真实数据，所以不属于 Art. 9 的特殊类别。","Party affinity is only a calculated probability, not real data, so it is not an Art. 9 special category."],a:false,why:["推算出来、揭示政治观点的数据也属于 Art. 9 (1)。没有 Art. 9 (2) 的例外就不能处理，Art. 6 (1) f) 弥补不了。","Inferred data revealing political opinions falls under Art. 9 (1). Without an Art. 9 (2) exception it is prohibited; Art. 6 (1) f) cannot fix that."]}},
+{id:"cambridge",c:"linkup",icon:"🗳️",l:"V10",t:["Facebook – Cambridge Analytica","Facebook – Cambridge Analytica"],
+ st:["一个性格测试 App 收集了约 8,700 万 Facebook 用户（多数是测试者的好友）的数据，用于政治微定向。英国 ICO 依旧法罚了最高额 50 万 £。","A personality-quiz app harvested data of about 87 m Facebook users (mostly the quiz-takers' friends) for political micro-targeting. The UK ICO fined the old-law maximum of £ 500k."],
+ core:["Art. 5 (1) a), b), 6 GDPR = transparency、purpose limitation、no lawful basis（如在 GDPR 下）","Art. 5 (1) a), b), 6 GDPR = transparency, purpose limitation, no lawful basis (if under the GDPR)"],cons:["Art. 83 (5) a) GDPR = 最高 2000 万 € / 4%","Art. 83 (5) a) GDPR = up to € 20 m / 4 %"],
+ q:{ty:"what",lw:["gdpr5","gdpr6"],q:["好友们从没用过这个 App，他们的数据被用于政治广告，主要违反了哪个原则？","The friends never used the app, yet their data went into political ads. Which principle is mainly breached?"],o:[["Art. 5 (1) b) purpose limitation（+ a) transparency）","Art. 5 (1) b) purpose limitation (+ a) transparency)"],["Art. 5 (1) d) accuracy","Art. 5 (1) d) accuracy"],["Art. 5 (1) e) storage limitation","Art. 5 (1) e) storage limitation"],["Art. 32 security","Art. 32 security"]],a:0,why:["数据为社交目的收集，却被用于完全不同的政治目的，本人也不知情。课件强调：在 GDPR 下最高可罚 4%。","Collected for social purposes, used for an entirely different political purpose without the people knowing. Under the GDPR up to 4 %."]}},
+/* dentist ← DPIA / scoring */
+{id:"score",c:"dentist",icon:"📉",l:"V07",t:["被一个分数拒绝（SCHUFA）","Rejected by a number (SCHUFA)"],
+ st:["网店根据信用机构的分数自动拒绝「先收货后付款」，顾客问分数怎么算，机构以商业秘密为由拒绝说明。","A web shop automatically refuses ‘buy now, pay later’ based on a credit agency score; the agency refuses to explain the score, citing trade secrets."],
+ core:["Art. 22 (1) GDPR = 分数本身就是自动化决定（C-634/21）；§ 37a BDSG = scoring（不能用 Art. 9 数据、姓名、地址、社交网络）","Art. 22 (1) GDPR = the score itself is an automated decision (C-634/21); § 37a BDSG = scoring (no Art. 9 data, name, address, social networks)"],cons:["Art. 15 (1) h) 说明逻辑；Art. 35 (3) a) 评分需 DPIA；Art. 82 赔偿","Art. 15 (1) h) explain the logic; Art. 35 (3) a) scoring needs a DPIA; Art. 82 compensation"],
+ q:{ty:"where",a:"gdpr22",q:["「不受纯自动化决定（如信用评分）约束」的权利规定在哪？","Where is the right not to be subject to purely automated decisions (e.g. credit scoring) regulated?"]}},
+{id:"shopcam",c:"dentist",icon:"🛒",l:"V10",t:["分析顾客行为的超市摄像头","Supermarket cameras analysing shoppers"],
+ st:["超市想用摄像头分析顾客在货架前停留多久、拿了什么；共享汽车公司想长期记录位置数据。","A supermarket wants cameras to analyse how long shoppers stop and what they pick up; a car-sharing firm wants to log location data long-term."],
+ core:["Art. 35 (4) GDPR = DSK Muss-Liste（黑名单）→ 必须 DPIA","Art. 35 (4) GDPR = DSK must-list (blacklist) → DPIA required"],cons:["—（处理前做 DPIA）","— (DPIA before processing)"],
+ q:{ty:"what",lw:["gdpr35"],q:["9 项标准满足几项通常就要做 DPIA？","How many of the 9 criteria usually trigger a DPIA?"],o:[["≥ 2 项","≥ 2"],["≥ 5 项","≥ 5"],["全部 9 项","All 9"],["1 项就够","Just 1"]],a:0,why:["EDPB / WP248：满足两项及以上通常需要 DPIA；监控公共区域、行为分析就在 Muss-Liste 上。","EDPB / WP248: two or more criteria usually mean a DPIA; monitoring public areas and behaviour analysis are on the must-list."]}},
+/* cctv ← transparency */
+{id:"camsign",c:"cctv",icon:"🪧",l:"V03",t:["视频监控告示牌","The CCTV sign"],
+ st:["商店门口只贴了一个摄像头图标，没有写谁在监控、为什么、存多久、联系谁。","A shop door shows only a camera icon — no controller, purpose, retention period or contact."],
+ core:["Art. 13 GDPR = information obligation（transparency）","Art. 13 GDPR = information obligation (transparency)"],cons:["Art. 83 (5) b) GDPR = fine","Art. 83 (5) b) GDPR = fine"],
+ q:{ty:"where",a:"gdpr13",q:["收集数据时必须告知控制者、目的、法律依据等——规定在哪？","Where is the duty to inform about controller, purposes, legal basis at collection regulated?"]}},
+/* dpo ← DPO duty */
+{id:"rapidata",c:"dpo",icon:"📵",l:"V09",t:["没任命 DPO 的 Rapidata","Rapidata without a DPO"],
+ st:["Rapidata GmbH 是一家小公司，监管机构多次提醒后仍没有任命 DPO。BfDI 2019 年罚款 1 万 €（考虑到是微型企业）。","Rapidata GmbH, a small firm, still had no DPO after repeated reminders. The BfDI fined € 10,000 in 2019 (micro-enterprise)."],
+ core:["Art. 37 GDPR + § 38 (1) BDSG = 通常 ≥ 20 人经常自动化处理个人数据 → 须任命","Art. 37 GDPR + § 38 (1) BDSG = usually ≥ 20 people regularly processing data automatically → must appoint"],cons:["Art. 83 (4) a) GDPR = fine（1 万 €）","Art. 83 (4) a) GDPR = fine (€ 10,000)"],
+ q:{ty:"where",a:"bdsg38",q:["德国「20 人门槛」规定在哪？","Where is the German ‘20-person threshold’ for DPOs?"]}},
+/* recipe ← IT criminal law */
+{id:"phish",c:"recipe",icon:"🎣",l:"V10",t:["「请重新确认银行账户数据」","‘Please re-confirm your bank details’"],
+ st:["有人群发假冒银行的邮件，附上钓鱼网站链接，用骗到的登录数据转走客户的钱。","Someone mass-mails fake bank messages with a phishing link and uses the stolen logins to move customers' money."],
+ core:["§ 202c StGB = preparation（制作 / 提供钓鱼工具）；§ 263a StGB = computer fraud（转账）","§ 202c StGB = preparation (making / supplying phishing tools); § 263a StGB = computer fraud (the transfer)"],cons:["刑罚","Criminal penalty"],
+ q:{ty:"match",lw:["stgb263a"],q:["配对：行为 ↔ 罪名","Match: act ↔ offence"],pairs:[[["准备钓鱼网站 / 工具","Preparing phishing site / tools"],["§ 202c StGB","§ 202c StGB"]],[["用骗来的登录转账","Transferring money with stolen logins"],["§ 263a StGB","§ 263a StGB"]],[["绕过密码保护进入系统","Bypassing password protection"],["§ 202a StGB","§ 202a StGB"]],[["勒索软件加密数据","Ransomware encrypting data"],["§ 303a StGB","§ 303a StGB"]]],why:["IT 刑法考三部法律：GeschGehG、§ 42 BDSG、StGB（只写 StGB = 3 分只得 1 分）。","IT criminal law = three laws: GeschGehG, § 42 BDSG, StGB (StGB alone = 1 of 3 points)."]}},
+{id:"coke",c:"recipe",icon:"🥤",l:"V10",t:["可口可乐配方：分给 10 个供应商","The Coca-Cola recipe: split across 10 suppliers"],
+ st:["配方被拆成 10 份分给不同供应商，每家都签了 NDA，没有人知道完整配方。","The recipe is split into 10 parts for different suppliers; each signs an NDA and nobody knows the whole."],
+ core:["§ 2 No. 1 b) GeschGehG = reasonable secrecy measures","§ 2 No. 1 b) GeschGehG = reasonable secrecy measures"],cons:["泄露：§ 23 GeschGehG = 最高 3 年","Disclosure: § 23 GeschGehG = up to 3 years"],
+ q:{ty:"tf",lw:["gg2"],q:["判断：","True or false?"],s:["只要信息有商业价值，就自动受 GeschGehG 保护。","Information is protected by the GeschGehG as soon as it has commercial value."],a:false,why:["§ 2 No. 1 GeschGehG 三要件：a) 不为人知、有经济价值；b) 采取了合理保密措施（NDA、拆分、权限）；c) 有正当保密利益。没有保密措施就不是商业秘密。","§ 2 No. 1 GeschGehG: a) secret with commercial value; b) reasonable secrecy measures (NDA, splitting, access); c) legitimate interest. No measures → no trade secret."]}},
+/* scope ← household / personal data */
+{id:"bghchat",c:"scope",icon:"💬",l:"V03",t:["把私人聊天转给对方雇主（BGH I ZR 256/25）","Forwarding a private chat to the employer (BGH I ZR 256/25)"],
+ st:["一个人把和熟人的私人聊天截图转发给了对方的雇主。","Someone forwarded screenshots of a private chat with an acquaintance to that person's employer."],
+ core:["Art. 2 (2) c) GDPR = household exemption——转给雇主就超出了纯私人范围","Art. 2 (2) c) GDPR = household exemption — sending it to the employer leaves the purely personal sphere"],cons:["Art. 82 GDPR = compensation","Art. 82 GDPR = compensation"],
+ q:{ty:"tf",lw:["gdpr2"],q:["判断：","True or false?"],s:["私人聊天永远适用家庭豁免，GDPR 不管。","Private chats are always covered by the household exemption."],a:false,why:["家庭豁免只管「纯个人或家庭活动」。一旦转给雇主（职业领域），GDPR 适用，可能有 Art. 82 赔偿。","The exemption covers only purely personal or household activity. Forwarding to an employer brings the GDPR back — Art. 82 may apply."]}},
+{id:"vin",c:"scope",icon:"🚘",l:"V02",t:["办公室温度和车辆识别号","Office temperature and the VIN"],
+ st:["老师的例子：办公室温度记录算不算个人数据？汽车的车辆识别号（FIN / VIN）呢？","Lecturer's example: is an office temperature log personal data? And a car's vehicle identification number (VIN)?"],
+ core:["Art. 4 (1) GDPR = personal data（与已识别或可识别的人相关）","Art. 4 (1) GDPR = personal data (relating to an identified or identifiable person)"],cons:["—","—"],
+ q:{ty:"what",lw:["gdpr4_1"],q:["哪个说法对？","Which is correct?"],o:[["VIN 可以联系到车主 → 个人数据；纯温度值通常不是","A VIN can be linked to the owner → personal data; a plain temperature usually isn't"],["两者都不是，因为都不含姓名","Neither — no name involved"],["两者都是，所有数据都是个人数据","Both — all data is personal data"],["只有温度是，因为在办公室里测","Only the temperature, because it's measured in an office"]],a:0,why:["关键词 ==identifiable==：不需要姓名，只要能间接识别到人（如通过登记查到车主）。温度如果能对应到某个单人办公室的人，也可能变成个人数据。","Key word ==identifiable==: no name needed, indirect identification (e.g. via registration) suffices. A temperature tied to one person's office could become personal data."]}},
+/* cookie ← consent */
+{id:"vueling",c:"cookie",icon:"🛫",l:"V04",t:["Vueling 的 Cookie Banner","Vueling's cookie banner"],
+ st:["航空公司 Vueling 的网站写着「继续浏览即表示同意使用 Cookie」，没有拒绝选项。西班牙 AEPD 罚款 3 万 €。","Airline Vueling's website said ‘by continuing to browse you accept cookies’ with no option to refuse. The Spanish AEPD fined € 30,000."],
+ core:["§ 25 (1) TDDDG = consent for cookies（continue browsing ≠ consent）","§ 25 (1) TDDDG = consent for cookies (continuing to browse ≠ consent)"],cons:["罚款","Fine"],
+ q:{ty:"tf",lw:["tdddg25","gdpr4_11"],q:["判断：","True or false?"],s:["用户看到横幅后继续浏览，就算是 Art. 4 (11) GDPR 意义上的「明确的肯定行为」。","Continuing to browse after seeing a banner is a ‘clear affirmative action’ under Art. 4 (11) GDPR."],a:false,why:["同意须 freely given、specific、informed、unambiguous，并通过 clear affirmative action。沉默、预勾选（Planet49）、继续浏览都不算。","Consent must be freely given, specific, informed, unambiguous, by a clear affirmative action. Silence, pre-ticked boxes (Planet49) or continued browsing don't count."]}}
+];
+MINI.forEach(m=>{ const q=m.q; q.mc=m.id; q.c=[m.c]; q.l=m.l; BASICQ.push(q); });
+const MINIBY={}; MINI.forEach(m=>{ (MINIBY[m.c]=MINIBY[m.c]||[]).push(m); });
+
+/* ---- 4. answer technique: citation format & fine tiers (overview section 三) ---- */
+BASICQ.push(
+{ty:"cite",l:"V02",lw:["gdpr83","gdpr32"],q:["哪种写法不扣分？（IT 安全案例的后果）","Which citation loses no points? (consequence in an IT-security case)"],o:[["Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR","Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR"],["Art. 83 (4) a) i.c.w. Art. 32","Art. 83 (4) a) i.c.w. Art. 32"],["Art. 83 GDPR","Art. 83 GDPR"],["罚款条文 + 安全条文","the fine article + the security article"]],a:0,why:["每处没写法律缩写 −0.25；要写到最细（(4) a)），组合用 i.c.w.（in conjunction with）。","−0.25 for each citation without the law abbreviation; cite to the finest level ((4) a)); combine with i.c.w."]},
+{ty:"cite",l:"V02",lw:["rec49","gdpr6"],q:["存日志防御攻击是合法的——怎么引？","Logging to defend against attacks is lawful — how do you cite it?"],o:[["Art. 6 (1) f) GDPR i.c.w. Recital 49","Art. 6 (1) f) GDPR i.c.w. Recital 49"],["Recital 49 GDPR","Recital 49 GDPR"],["Art. 6 GDPR","Art. 6 GDPR"],["Recital 49 i.c.w. Recital 47","Recital 49 i.c.w. Recital 47"]],a:0,why:["Recital 不是法律依据，永远不能单独引，要和条文一起：Art. 6 (1) f) GDPR i.c.w. Recital 49。","A recital is never a legal basis on its own: Art. 6 (1) f) GDPR i.c.w. Recital 49."]},
+{ty:"cite",l:"V02",lw:["gdpr33"],q:["考题：「向监管机构报告数据泄露的义务在哪里规定？」(1 分) 最好的答案是？","Exam: ‘Where is the duty to notify a breach to the authority regulated?’ (1 point) Best answer?"],o:[["Art. 33 GDPR.","Art. 33 GDPR."],["Art. 33.","Art. 33."],["在 GDPR 里。","In the GDPR."],["先抄题目，再写半页 Art. 33 和 34 的区别。","Copy the question, then half a page on Art. 33 vs 34."]],a:0,why:["「在哪规定」就只答「Art. xy + 法律缩写」。只答所问，不重复题目；按分值分配篇幅。","‘Where’ → just ‘Art. xy + abbreviation’. Answer only what is asked, don't repeat the question; length follows the points."]},
+{ty:"tf",l:"V02",lw:["bdsg22"],q:["判断：","True or false?"],s:["§ 22 Abs. 2 BDSG、§ 22 (2) BDSG 和 § 22 II BDSG 三种写法都对。","§ 22 Abs. 2 BDSG, § 22 (2) BDSG and § 22 II BDSG are all correct."],a:true,why:["都对。德国法用 §（Section），EU 法用 Art.（Article）：Art. 6 (1) f GDPR = Art. 6 I f GDPR。","All correct. German law uses § (Section), EU law Art. (Article): Art. 6 (1) f GDPR = Art. 6 I f GDPR."]},
+{ty:"tf",l:"V02",q:["判断：","True or false?"],s:["上下文很清楚是 GDPR 时，只写「Art. 5」也可以。","If the context clearly means the GDPR, writing just ‘Art. 5’ is fine."],a:false,why:["老师：只说「5 号房间」不够，要说「科特布斯主校区 HS1 楼 5 号房间」。每处 −0.25。","Lecturer: ‘room 5’ isn't enough — say ‘room 5, HS1, main campus Cottbus’. −0.25 each time."]},
+{ty:"tf",l:"V02",q:["判断：","True or false?"],s:["题目分两部分时，把第一部分答得特别详细，就能拿满分。","For a two-part question, a very detailed answer to the first part earns full marks."],a:false,why:["两部分都要答。Art. 8 Charter 的例子：只答了一半 → 1.5/2 分。「1(2)」= 第 1 题 2 分，按分值分配篇幅。","Answer both parts. Art. 8 Charter example: half answered → 1.5/2. ‘1(2)’ = question 1, 2 points; length follows points."]},
+{ty:"what",l:"V02",q:["Art. 8 Charter（基本权利）包含哪些内容？","What does Art. 8 of the Charter contain?"],o:[["保护个人数据 + 访问和更正的权利 + 独立机构监督","Protection of personal data + right of access and rectification + control by an independent authority"],["只有保护个人数据","Only protection of personal data"],["罚款上限 2000 万 €","A € 20 m fine cap"],["Cookie 需要同意","Cookies need consent"]],a:0,why:["Art. 8 (1) protection、(2) fair processing、specified purposes、consent or legitimate basis、access and rectification、(3) independent authority。答「两部分」的题目要两部分都写。","Art. 8 (1) protection, (2) fair processing for specified purposes on consent or a legitimate basis, access and rectification, (3) independent authority."]},
+{ty:"match",l:"V08",lw:["gdpr83"],q:["配对：违反的条文 ↔ 罚款档位（总览规则）","Match: breached article ↔ fine tier (overview rule)"],pairs:[[["Art. 32 / 28 / 33 GDPR","Art. 32 / 28 / 33 GDPR"],["Art. 83 (4) a)：1000 万 / 2%","Art. 83 (4) a): € 10 m / 2 %"]],[["Art. 5 / 6 / 7 / 9 GDPR","Art. 5 / 6 / 7 / 9 GDPR"],["Art. 83 (5) a)：2000 万 / 4%","Art. 83 (5) a): € 20 m / 4 %"]],[["Art. 13 GDPR（告知）","Art. 13 GDPR (information)"],["Art. 83 (5) b)","Art. 83 (5) b)"]],[["Art. 44–49 GDPR（第三国）","Art. 44–49 GDPR (third countries)"],["Art. 83 (5) c)","Art. 83 (5) c)"]]],why:["档位跟着违反的条文走，写成「Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR」。","The tier follows the breached article: ‘Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR’."]},
+{ty:"tf",l:"V07",lw:["gdpr32"],q:["判断：","True or false?"],s:["考试问「去哪里找 state of the art」，答「Art. 32 GDPR」就对了。","Asked ‘where do you find the state of the art?’, ‘Art. 32 GDPR’ is the right answer."],a:false,why:["Art. 32 只要求考虑 state of the art，不定义它。要答：BSI IT-Grundschutz、ENISA、CNIL、ISO 27001、行业标准（B3S）。","Art. 32 only requires considering it. Answer: BSI IT-Grundschutz, ENISA, CNIL, ISO 27001, sector standards (B3S)."]},
+{ty:"tf",l:"V09",lw:["gdpr9","bdsg22"],q:["判断：","True or false?"],s:["Art. 9 (4) GDPR 允许成员国对所有特殊类别数据加规定，德国用 § 22 BDSG 做了。","Art. 9 (4) GDPR lets member states add rules for all special categories; Germany did so in § 22 BDSG."],a:false,why:["Art. 9 (4) 只开放 genetic、biometric、health 三类。§ 22 BDSG 是德国用开放条款加的措施（(2) 十类措施）。","Art. 9 (4) opens only genetic, biometric and health data. § 22 BDSG adds German measures (ten in (2))."]},
+{ty:"what",l:"V09",lw:["gdpr33","bsig32"],q:["同一起事件的平行报告期限，哪组对？","Parallel reporting deadlines for one incident — which set is right?"],o:[["GDPR 72 h / BSIG（NIS2）24 h 初报 / DORA 4 h","GDPR 72 h / BSIG (NIS2) 24 h early warning / DORA 4 h"],["全部都是 72 h","All 72 h"],["GDPR 24 h / BSIG 72 h / DORA 1 个月","GDPR 24 h / BSIG 72 h / DORA 1 month"],["GDPR 报告了就不用再报其他机构","A GDPR report replaces all others"]],a:0,why:["GDPR 报告不能代替其他报告；BSIG：24 h 初报、72 h 报告、1 个月终报。最好事先写好内部流程。","A GDPR report doesn't replace the others; BSIG: 24 h, 72 h, 1 month. Prepare an internal process in advance."]},
+{ty:"tf",l:"V10",lw:["stgb202a","gg23","bdsg42"],q:["判断：","True or false?"],s:["问「IT 刑法有哪些规定」，写出 StGB 的 5 个条文就能拿满分。","Asked for IT criminal law, listing 5 StGB provisions earns full marks."],a:false,why:["要写三部不同的法律：GeschGehG、§ 42 BDSG、StGB。只写 StGB = 3 分只得 1 分。","Three different laws: GeschGehG, § 42 BDSG, StGB. StGB only = 1 of 3 points."]}
+);
+
+/* ---- 5. priority stars (overview section 一) ---- */
+const PRIO={3:"gdpr2 gdpr4_1 gdpr4_2 gdpr4_11 gdpr4_12 gdpr5 gdpr6 rec49 gdpr9 bdsg22 tdddg25 gdpr24 gdpr25 gdpr28 gdpr32 gdpr33 gdpr34 gdpr35 bdsg43 gdpr82 gdpr83 gdpr38 gdpr39 gdpr44 gdpr45 gdpr46 gdpr49 gg2 gg23 bdsg42 stgb202a stgb263a stgb303b",
+ 2:"gdpr3 gdpr13 gdpr14 gdpr7 gdpr26 gdpr30 gdpr77 gdpr58 gdpr37 bdsg38 uwg3 c21 bdsg37a planet49 c807 c300 c634 gdpr15 gdpr17 gdpr22 gdpr4_4 gdpr4_5 gdpr4_7 gdpr4_8 gdpr4_15",
+ 1:"gdpr21 bsig32 bdsg26"};
+for(const p in PRIO) PRIO[p].split(" ").forEach(k=>{ if(LAW[k]) LAW[k].p=+p; });
+
 CASES.sort((a,b)=>(a.n??99)-(b.n??99));
 const SLIDES = {"V01": {"slides": "slides/V01_slides.pdf", "pages": {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10, "11": 11, "12": 12, "13": 13}, "notes": "slides/V01_shared-notes.pdf"}, "V02": {"slides": "slides/V02_slides.pdf", "pages": {"13": 1, "14": 2, "15": 3, "16": 4, "17": 5, "18": 6, "19": 7, "20": 8, "21": 9, "22": 10, "23": 11, "24": 12, "25": 13, "26": 14}, "notes": "slides/V02_shared-notes.pdf"}, "V03": {"slides": "slides/V03_slides.pdf", "pages": {"27": 1, "28": 2, "29": 3, "30": 4, "31": 5, "32": 6, "33": 7, "34": 8}, "notes": "slides/V03_shared-notes.pdf"}, "V04": {"slides": "slides/V04_slides.pdf", "pages": {"34": 1, "35": 2, "36": 3, "37": 4, "38": 5, "39": 6, "40": 7, "41": 8, "42": 9, "43": 10, "44": 11, "45": 12, "46": 13, "47": 14, "48": 15}, "notes": "slides/V04_shared-notes.pdf"}, "V05": {"slides": "slides/V05_slides.pdf", "pages": {"49": 1, "50": 2, "51": 3, "52": 4, "53": 5, "54": 6, "55": 7, "56": 8}, "notes": "slides/V05_shared-notes.pdf"}, "V06": {"slides": "slides/V06_slides.pdf", "pages": {"57": 1, "58": 2, "59": 3, "60": 4, "61": 5, "62": 6, "63": 7, "64": 8, "65": 9}, "notes": "slides/V06_shared-notes.pdf"}, "V08": {"slides": "slides/V08_slides.pdf", "pages": {"89": 1, "90": 2, "91": 3, "92": 4, "93": 5, "94": 6, "95": 7, "96": 8, "97": 9, "98": 10, "99": 11, "100": 12, "101": 13, "102": 14, "103": 15, "104": 16, "105": 17, "106": 18, "107": 19, "108": 20, "109": 21, "110": 22, "111": 23, "112": 24, "113": 25, "114": 26, "115": 27, "116": 28, "117": 29, "118": 30, "119": 31}, "notes": "slides/V08_shared-notes.pdf"}, "V09": {"slides": "slides/V09_slides.pdf", "pages": {"120": 1, "121": 2, "122": 3, "123": 4, "124": 5, "125": 6, "126": 7, "127": 8, "128": 9, "129": 10, "130": 11, "131": 12, "132": 13, "133": 14, "134": 15, "135": 16, "136": 17, "137": 18, "138": 19, "139": 20, "140": 21, "141": 22, "142": 23, "143": 24}, "notes": "slides/V09_shared-notes.pdf"}, "V10": {"slides": "slides/V10_slides.pdf", "pages": {"144": 1, "145": 2, "146": 3, "147": 4, "148": 5, "149": 6, "150": 7, "151": 8, "152": 9, "153": 10, "154": 11, "155": 12, "156": 13, "157": 14, "158": 15, "159": 16, "160": 17, "161": 18, "162": 19, "163": 20, "164": 21, "165": 22, "166": 23, "167": 24, "168": 25, "169": 26, "170": 27, "171": 28, "172": 29, "173": 30, "174": 31, "175": 32, "176": 33, "177": 34, "178": 35, "179": 36, "180": 37, "181": 38, "182": 39}, "notes": "slides/V10_shared-notes.pdf"}};
 const PDFS = {V01:"01_V01_课程导论.pdf",V02:"02_V02_数据保护基础.pdf",V03:"03_V03_适用范围_定义_原则.pdf",V04:"04_V04_合法性_敏感数据_Cookies.pdf",V05:"05_V05_泄露案例_数据主体权利.pdf",V06:"06_V06_控制者与处理者.pdf",V07:"07_V07_处理安全_Art32.pdf",V08:"08_V08_数据泄露报告_Art33_34.pdf",V09:"09_V09_答疑_案例_DPO_第三国传输.pdf",V10:"10_V10_DPIA_IT刑法_案例.pdf"};
@@ -2220,7 +2403,7 @@ function renderSelect(){
  $("selH").innerHTML = L1([`🗂️ 案件档案 · 已结案 ${done}/${CASES.length} · 📇 术语卡 ${Object.keys(S.gl).length}/${Object.keys(GLOSS).length}`,`🗂️ Case files · solved ${done}/${CASES.length} · 📇 glossary ${Object.keys(S.gl).length}/${Object.keys(GLOSS).length}`]);
  $("caseGrid").innerHTML = CASES.map((c,i)=>{
   const p=S.prog[c.id]; const st=p?"⭐".repeat(p.stars)+"☆".repeat(3-p.stars):"";
-  return `<div class="cc" onclick="startCase('${c.id}')"><div class="st">${st}</div><div class="ic">${c.icon}</div><div style="font-size:12px;font-weight:700;color:#888">${S.lang==="en"?"Case":"案件"} ${i+1} · ${c.l.join(" / ")}</div><h3>${L(c.title)}</h3><span class="rl">🎭 ${L1(c.role)}</span><div class="sb">${L(c.sub)}</div></div>`;
+  return `<div class="cc" onclick="startCase('${c.id}')"><div class="st">${st}</div><div class="ic">${c.icon}</div><div style="font-size:12px;font-weight:700;color:#888">${S.lang==="en"?"Case":"案件"} ${i+1} · ${c.l.join(" / ")}</div><h3>${L(c.title)}</h3><span class="rl">🎭 ${L1(c.role)}</span><div class="sb">${L(c.sub)}</div>${MINIBY[c.id]?`<span class="mbadge">📎 +${MINIBY[c.id].length} ${L1(["附案","side cases"])}</span>`:""}</div>`;
  }).join("");
 }
 
@@ -2496,19 +2679,21 @@ function showResult(stars){
  $("resBox").innerHTML = `<h2>${C.icon} ${L1(C.title)} · ${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</h2>
   <div style="font-size:14px;color:#5a5070;margin-bottom:8px">${L1(["失误次数","Mistakes"])}: ${R.mist} · 🎭 ${L1(C.role)}</div>
   <div class="doc"><h3>⚖️ ${L1(C.doc||["判 决 书","JUDGMENT"])}</h3>${L(C.verdict.text,1)}<div class="stamp">${L1(["结案","CLOSED"])}</div></div>
+  ${C.core?`<h3>🎯 ${L1(["一句话答案（老师模板：违反什么 → 后果条文）","One-line answer (lecturer's pattern: what was breached → consequence)"])}</h3>`+coreHTML(C.core):""}
   <h3>🧭 ${L1(["考试模板：本案每一步写什么","Exam template: what to write at each step"])}</h3>${tplTable(C)}
   <h3>🧠 ${L1(["本案知识点（点课件链接复习原文）","Key provisions (open the slides to review)"])}</h3>${C.learn.map(id=>lawCard(id)).join("")}
   <h3>💡 ${L1(["考试提示","Exam tips"])}</h3><ul>${C.tips.map(t=>`<li>${L(t,1)}</li>`).join("")}</ul>
+  ${MINIBY[C.id]?`<h3>📎 ${L1(["附案：课件里的类似案例（了解即可）","Side cases: similar cases from the slides (just know them)"])}</h3><div class="mlist">${MINIBY[C.id].map(m=>`<div class="minibox"><b class="mt">${m.icon} ${L1(m.t)}</b> <span class="tag">${m.l}</span><br>${L(m.st,1)}${coreHTML([m.core,m.cons])}</div>`).join("")}</div>`:""}
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="goSelect()">📂 ${L1(["案件列表","All cases"])}</button><button class="btn" onclick="startCase('${C.id}')">🔁 ${L1(["重玩","Replay"])}</button>${nx?`<button class="btn go" onclick="startCase('${nx.id}')">➡️ ${L1(["下一案","Next case"])}: ${nx.icon} ${L1(nx.title)}</button>`:""}</div>`;
  R=null;
 }
 
 /* ---------- question engine (Basics screen + in-case exam corner) ---------- */
-const TYN={where:["在哪里规定","Where regulated"],what:["规定了什么","What it says"],def:["定义","Definition"],own:["用自己的话解释","Explain it"],tf:["判断对错","True or false"],cloze:["填关键词","Fill the keyword"],order:["排序","Put in order"],match:["配对","Match"]};
+const TYN={where:["在哪里规定","Where regulated"],what:["规定了什么","What it says"],def:["定义","Definition"],own:["用自己的话解释","Explain it"],tf:["判断对错","True or false"],cloze:["填关键词","Fill the keyword"],order:["排序","Put in order"],match:["配对","Match"],cite:["引用格式","Citation format"]};
 let Q=null; /* {q, st, rerender, ok} */
 function qNew(){ return {pick:null,show:false,ord:null,txt:"",seq:[],sel:null,got:{},done:false}; }
 function qHTML(){
- const q=Q.q, st=Q.st; let h=`<div style="font-size:17px;font-weight:800;line-height:1.5;margin:6px 0 10px">${L(q.q,1)}</div>`;
+ const q=Q.q, st=Q.st, mi=q.mc&&MINI.find(m=>m.id===q.mc); let h=(mi?`<div class="minibox"><b class="mt">📎 ${L1(["附案","Side case"])} · ${mi.icon} ${L1(mi.t)}</b> <span class="tag">${mi.l}</span><br>${L(mi.st,1)}</div>`:"")+`<div style="font-size:17px;font-weight:800;line-height:1.5;margin:6px 0 10px">${L(q.q,1)}</div>`;
  if(q.ty==="where"){
   h+= st.pick? (st.pick===q.a?`<div class="why">✅ ${L1(["对！考试写法：","Correct! Exam wording: "])}<b>${LAW[q.a].cite}</b></div>${lawCard(q.a)}`:`<div class="why">❌ ${LAW[st.pick].cite} — ${L1(["再找找。","try again."])}</div>`) : `<p style="color:#5a5070">${L1(["用法典搜索，找到后点「引用」。","Search the statute book and click ‘Cite’."])}</p>`;
   if(st.pick!==q.a) h+=`<button class="btn go" onclick="openBook(qCite)">📖 ${L1(["去法典里找","Find it in the statute book"])}</button>`;
@@ -2536,8 +2721,10 @@ function qHTML(){
   h+=ord.map(i=>`<button class="opt ${st.pick!=null&&i===q.a?"ok":""} ${st.pick===i&&i!==q.a?"bad":""}" onclick="qPick(${i})">${L(q.o[i])}</button>`).join("");
   if(st.pick!=null) h+=`<div class="why">${st.pick===q.a?"✅":"❌"} ${L(q.why,1)}</div>`;
  }
+ if(mi && qAnswered()) h+=coreHTML([mi.core,mi.cons]);
  return h;
 }
+function coreHTML(c){ return `<div class="core">🎯 <b>${L1(["核心条文 = 概念","Core provision = concept"])}</b>：${L(c[0],1)}<br><span class="ar">→</span> <b>${L1(["后果","Consequence"])}</b>：${L(c[1],1)}</div>`; }
 function qRight(){ if(Q.st.done) return; Q.st.done=true; SFX.ok(); Q.ok&&Q.ok(); }
 function qWrong(){ SFX.bad(); Q.bad&&Q.bad(); }
 function qPick(v){ const q=Q.q, st=Q.st; if(st.done) return; st.pick=v; if(v===q.a) qRight(); else qWrong(); Q.rerender(); }
@@ -2551,13 +2738,13 @@ function qAnswered(){ const q=Q.q, st=Q.st; return st.done || (q.ty==="own"&&st.
 /* Basics screen (exam part ①) */
 let B={lec:"all",ty:"all",i:0,list:[],st:qNew()};
 function goBasic(){ R=null; C=null; resetHud(); buildBasic(); show("sBasic"); renderBasic(); }
-function buildBasic(){ B.list=BASICQ.map((q,i)=>i).filter(i=>(B.lec==="all"||BASICQ[i].l===B.lec)&&(B.ty==="all"||BASICQ[i].ty===B.ty)); B.i=0; B.st=qNew(); }
+function buildBasic(){ B.list=BASICQ.map((q,i)=>i).filter(i=>(B.lec==="all"||BASICQ[i].l===B.lec)&&(B.ty==="all"||(B.ty==="mini"?BASICQ[i].mc:BASICQ[i].ty===B.ty))); B.i=0; B.st=qNew(); }
 function renderBasic(){
  const lecs=["all",...[...new Set(BASICQ.map(q=>q.l))].sort()];
  const done=Object.keys(S.bq).length;
  let h=`<button class="x" onclick="goTitle()">✕</button><h2>📝 ${L1(["基础题（考试第 ① 部分）","Basic questions (exam part ①)"])} · ✅ ${done}/${BASICQ.length}</h2>
  <div class="fl">${lecs.map(l=>`<button class="${B.lec===l?"on":""}" onclick="B.lec='${l}';buildBasic();renderBasic()">${l==="all"?L1(["全部讲次","All"]):l}</button>`).join("")}</div>
- <div class="fl">${["all",...Object.keys(TYN)].map(t=>`<button class="${B.ty===t?"on":""}" onclick="B.ty='${t}';buildBasic();renderBasic()">${t==="all"?L1(["全部题型","All types"]):L1(TYN[t])}</button>`).join("")}</div>`;
+ <div class="fl">${["all","mini",...Object.keys(TYN)].map(t=>`<button class="${B.ty===t?"on":""}" onclick="B.ty='${t}';buildBasic();renderBasic()">${t==="all"?L1(["全部题型","All types"]):t==="mini"?"📎 "+L1(["附案","Side cases"]):L1(TYN[t])}</button>`).join("")}</div>`;
  if(!B.list.length){ $("basicBox").innerHTML=h+`<p>${L1(["没有题目。","No questions."])}</p>`; Q=null; return; }
  const qi=B.list[B.i], q=BASICQ[qi];
  Q={q, st:B.st, rerender:renderBasic, ok:()=>{ S.bq[qi]=1; save(); }};
@@ -2571,15 +2758,17 @@ function basicGo(d,rnd){ B.i = rnd? Math.floor(Math.random()*B.list.length) : (B
 function examSet(c){
  const rel=i=>{ const q=BASICQ[i]; if(q.c&&q.c.includes(c.id)) return 0; if(q.ty==="where"&&c.learn.includes(q.a)) return 1; if(q.lw&&q.lw.some(x=>c.learn.includes(x))) return 1; if(c.l.includes(q.l)) return 2; return 9; };
  const idx=BASICQ.map((_,i)=>i).filter(i=>rel(i)<9);
- const pick=[], used=new Set(), add=i=>{ if(i!=null&&!used.has(i)&&pick.length<5){ pick.push(i); used.add(i); } };
- const by=f=>shuffle(idx.filter(i=>f(BASICQ[i]))).sort((a,b)=>rel(a)-rel(b));
+ const pick=[], used=new Set(), add=i=>{ if(i!=null&&!used.has(i)&&pick.length<3){ pick.push(i); used.add(i); } };
+ const reg=i=>!BASICQ[i].mc;
+ const by=f=>shuffle(idx.filter(i=>reg(i)&&f(BASICQ[i]))).sort((a,b)=>rel(a)-rel(b));
  add(by(q=>q.c&&q.c.includes(c.id))[0]);
  add(by(q=>q.ty==="where")[0]);
  add(by(q=>["tf","cloze"].includes(q.ty))[0]);
  add(by(q=>["order","match","def","what"].includes(q.ty))[0]);
  add(by(q=>q.ty==="own")[0]);
- if(pick.length<4) by(()=>true).forEach(add);
- return pick;
+ if(pick.length<3) by(()=>true).forEach(add);
+ const minis=shuffle(BASICQ.map((_,i)=>i).filter(i=>BASICQ[i].mc&&BASICQ[i].c.includes(c.id))).slice(0,3);
+ return pick.concat(minis);
 }
 function phaseExam(){
  cardRefresh=null; setBar([]); dlgMode=""; $("dlg").style.display="none";
@@ -2587,7 +2776,7 @@ function phaseExam(){
  if(!R.ex.length) return finish();
  banner(["第六幕 · 考场角：基础题","Act 6 · Exam corner: basic questions"]); hud("exam");
  setPor("R", C.mentor, "h"); setPor("L","me","t");
- play([[C.mentor,"h","判决之前，先热热身：考试第 ① 部分是基础题——在哪规定、规定了什么、定义、用自己的话解释。这几题都和本案有关。","Before the result, a warm-up: exam part ① is basic questions — where, what, definitions, explain in your own words. These relate to this case."]], ()=>showExam());
+ play([[C.mentor,"h","判决之前，先热热身：考试第 ① 部分是基础题——在哪规定、规定了什么、定义、用自己的话解释。这几题都和本案有关。","Before the result, a warm-up: exam part ① is basic questions — where, what, definitions, explain in your own words. These relate to this case."]].concat(MINIBY[C.id]?[[C.mentor,"t","最后几题是 📎 附案：课件里和本案类似的案例，了解一下就行——记住「核心条文 = 概念 → 后果」这一行。","The last ones are 📎 side cases: similar cases from the slides. Just get the idea and remember the line ‘core provision = concept → consequence’."]]:[]), ()=>showExam());
 }
 function showExam(){
  const qi=R.ex[R.exi], q=BASICQ[qi];
@@ -2596,7 +2785,7 @@ function showExam(){
  Q={q, st:R.exst, rerender:showExam, ok:()=>{ S.bq[qi]=1; save(); }, bad:()=>{ R.mist+=0.5; }};
  const last=R.exi+1>=R.ex.length;
  const own=$("own"), keep=own&&document.activeElement===own;
- $("card").innerHTML=`<span class="ph">📝 ${L1(["考场角","Exam corner"])} ${R.exi+1}/${R.ex.length} · ${L1(TYN[q.ty])}</span>`+qHTML();
+ $("card").innerHTML=`<span class="ph">${q.mc?"📎 "+L1(["附案","Side case"]):"📝 "+L1(["考场角","Exam corner"])} ${R.exi+1}/${R.ex.length} · ${L1(TYN[q.ty])}</span>`+qHTML();
  if(keep&&$("own")) $("own").focus();
  $("card").classList.remove("low"); $("card").classList.add("on");
  cardRefresh=showExam;
@@ -2615,7 +2804,7 @@ function slideHref(l,s){
 function lawCard(id, act){
  const x=LAW[id]; if(!x) return "";
  const sl=slideHref(x.l,x.s);
- return `<div class="law"><div class="c">${x.cite} <span class="tag">${x.l}</span></div><div class="ti">${L(x.t)}</div><div class="en">${fmt(x.en)}</div>${S.lang!=="en"?`<div class="zh">💬 ${G(x.zh)}</div>`:""}${x.mem?`<div class="mn">🧠 ${L(x.mem)}</div>`:""}<div class="lk">${sl?`<a href="${sl.h}" target="_blank">📑 ${L1(["课件","Slides"])} · ${sl.t}</a>`:""}${PDFS[x.l]?`<a href="pdf/${PDFS[x.l]}" target="_blank">📚 ${x.l} ${L1(["复习笔记","notes"])}</a>`:""}${act||""}</div></div>`;
+ return `<div class="law"><div class="c">${x.cite} <span class="tag">${x.l}</span>${x.p?`<span class="pr" title="${L1(["优先级","Priority"])}">${"★".repeat(x.p)}</span>`:""}</div><div class="ti">${L(x.t)}</div><div class="en">${fmt(x.en)}</div>${S.lang!=="en"?`<div class="zh">💬 ${G(x.zh)}</div>`:""}${x.mem?`<div class="mn">🧠 ${L(x.mem)}</div>`:""}<div class="lk">${sl?`<a href="${sl.h}" target="_blank">📑 ${L1(["课件","Slides"])} · ${sl.t}</a>`:""}${PDFS[x.l]?`<a href="pdf/${PDFS[x.l]}" target="_blank">📚 ${x.l} ${L1(["复习笔记","notes"])}</a>`:""}${act||""}</div></div>`;
 }
 function openBook(cb, tab){
  bookCb = typeof cb==="function"?cb:null; bookTab = bookCb?"law":(tab||"law");
@@ -2637,10 +2826,10 @@ function renderBook(){
   $("bookList").innerHTML = ks.map(k=>{ const g=GLOSS[k], got=S.gl[k]; return `<div class="gcard ${got?"":"locked"}" onclick="gl(event,'${k}')"><span class="ab">${g.a?g.m.join(" / "):L1(g.t)}</span> ${got?"":"🔒"}<div style="font-weight:700">${g.a?L(g.t):""}</div><div style="font-size:14px;margin-top:4px">${L(g.d)}</div>${g.mn&&got?`<div class="mn">🧠 ${L(g.mn)}</div>`:""}</div>`; }).join("") || `<p>${L1(["没找到。","Nothing found."])}</p>`;
   return;
  }
- const lecs=["all",...[...new Set(Object.values(LAW).map(x=>x.l))].sort()];
- $("bookFl").innerHTML = lecs.map(l=>`<button class="${bookLec===l?"on":""}" onclick="bookLec='${l}';renderBook()">${l==="all"?L1(["全部","All"]):l}</button>`).join("");
+ const lecs=["all","p3",...[...new Set(Object.values(LAW).map(x=>x.l))].sort()];
+ $("bookFl").innerHTML = lecs.map(l=>`<button class="${bookLec===l?"on":""}" onclick="bookLec='${l}';renderBook()">${l==="all"?L1(["全部","All"]):l==="p3"?"★★★ "+L1(["必背","Must-know"]):l}</button>`).join("");
  const ids=Object.keys(LAW).filter(id=>{
-  const x=LAW[id]; if(bookLec!=="all" && x.l!==bookLec) return false;
+  const x=LAW[id]; if(bookLec==="p3"){ if(x.p!==3) return false; } else if(bookLec!=="all" && x.l!==bookLec) return false;
   if(!q) return true;
   const hay=norm([x.cite,x.de,x.t.join(" "),x.en,x.zh,x.k||""].join(" "));
   return terms.every(t=>hay.includes(t)) || (qs.length>2 && squash(x.cite).includes(qs));
@@ -2681,7 +2870,8 @@ function openHB(){
   [`<h3>🧭 审查模板（审查一个新 IT 工具 / 服务，Slide 182）</h3><ol>${TPL.map(t=>`<li><b>${t[0]} GDPR</b>：${t[1]}</li>`).join("")}</ol><p>每一步都用鉴定式写一小段：major premise → definition → subsumption → conclusion。不涉及的步骤写一句「本案不涉及第三国传输」也能体现结构。</p>`,`<h3>🧭 Template (checking a new IT tool / service, Slide 182)</h3><ol>${TPL.map(t=>`<li><b>${t[0]} GDPR</b>: ${t[2]}</li>`).join("")}</ol><p>Write each step in appraisal style: major premise → definition → subsumption → conclusion. A one-liner like ‘no third-country transfer here’ for irrelevant steps still shows structure.</p>`],
   ["<h3>① 办案六步</h3><ol><li><b>事实（facts）</b>：谁、什么时候、什么数据、发生了什么？画时间线。</li><li><b>目标 / 问题</b>：委托人想要什么？赔偿、停止侵害、撤销罚款，还是合规意见？</li><li><b>找法条（finding the law）</b>：先找请求权基础 / 义务条文，再找定义（Art. 4）、例外和特别法（BDSG、TDDDG）。</li><li><b>证据（evidence）</b>：每个要件都要有证据。</li><li><b>涵摄（subsumption）</b>：事实逐条套进要件。</li><li><b>结论 + 法律后果</b>。</li></ol>","<h3>① Six steps</h3><ol><li><b>Facts</b>: who, when, what data, what happened? Timeline.</li><li><b>Goal / issue</b>: damages, injunction, quashing a fine, compliance opinion?</li><li><b>Find the law</b>: claim basis / duty first, then definitions (Art. 4), exceptions, special laws (BDSG, TDDDG).</li><li><b>Evidence</b> for every element.</li><li><b>Subsumption</b>.</li><li><b>Result + consequence</b>.</li></ol>"],
   ["<h3>③ 考试规则（老师）</h3><ul><li>引用必须写法律缩写：Art. 83 (4) a) <b>GDPR</b>，否则每处 −0.25。</li><li>留 3 cm 页边距（否则 −1）。只能带有标记的法条文本，不能带笔记。</li><li>哪些条文要求 IT 安全？Art. 5 (1) f)、24、25、32 GDPR。「state of the art 在哪找」→ BSI IT-Grundschutz、ENISA、ISO 27001、B3S。</li></ul>","<h3>③ Exam rules</h3><ul><li>Always cite with the abbreviation: Art. 83 (4) a) <b>GDPR</b> — otherwise −0.25 each.</li><li>3 cm margin (else −1). Only marked statute texts, no notes.</li><li>Which articles require IT security? Art. 5 (1) f), 24, 25, 32 GDPR. ‘Where is the state of the art?’ → BSI IT-Grundschutz, ENISA, ISO 27001, B3S.</li></ul>"],
-  ["<h3>⑤ 常见陷阱</h3><ul><li>Art. 33 = <b>risk</b>（报告机构，72 h 从<b>知悉</b>起）；Art. 34 = <b>high risk</b>（通知本人）。</li><li>罚款档位：Art. 25–39 → 83 (4) a)；Art. 5、6、7、9 → 83 (5) a)。营业额按集团。</li><li>Art. 82（民事，钱给受害人）≠ Art. 83（罚款，钱给国家）。</li><li>§ 43 (4) BDSG = 使用限制，不是豁免。</li><li>IT 刑法 = 三部法律：GeschGehG、§ 42 BDSG、StGB。</li><li>BDSG 第 3 部分（§§ 45 ff.）只管警察 / 检察院（LED）。</li><li>Recital 不能单独引：Art. 6 (1) f) GDPR i.c.w. Recital 49。</li><li>「250 人」是 Art. 30 (5) 的记录义务例外，和 DPO 无关（DPO 看 § 38 BDSG 的 20 人）。</li></ul>","<h3>⑤ Common traps</h3><ul><li>Art. 33 = <b>risk</b> (authority, 72 h from <b>awareness</b>); Art. 34 = <b>high risk</b> (data subjects).</li><li>Tiers: Art. 25–39 → 83 (4) a); Art. 5, 6, 7, 9 → 83 (5) a). Turnover = group.</li><li>Art. 82 (civil) ≠ Art. 83 (fine).</li><li>§ 43 (4) BDSG = use restriction, not immunity.</li><li>IT criminal law = three laws.</li><li>BDSG Part 3 is for police / prosecutors (LED).</li><li>Never cite a recital alone.</li><li>‘250 employees’ is the Art. 30 (5) records exemption, not about DPOs (§ 38 BDSG: 20).</li></ul>"]
+  ["<h3>④ 答题技巧（总览 · 三）</h3><ul><li><b>一句话答案</b>：每个案例 = 一条核心条文（概念）+ 违规时一条后果条文。IT 安全案例：「1. Violating tec/org measures (Art. 32 GDPR) 2. Fine: Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR」。只有题目问到才补其他条文（要不要报告 → Art. 33；健康数据 → Art. 9）。</li><li><b>写到最细</b>：Art. 83 (4) a) GDPR，不是 Art. 83；组合用 i.c.w.。</li><li><b>Recital 不单独引</b>：Art. 6 (1) f) GDPR i.c.w. Recital 49。</li><li><b>§ 22 Abs. 2 = § 22 (2) = § 22 II BDSG</b> 都对；德国法 §，EU 法 Art.。</li><li>问「在哪规定」→ 只答「Art. xy GDPR」；只答所问，不重复题目；两部分的题两部分都答（Art. 8 Charter 只答一半 = 1.5/2）。</li><li>「1(2)」= 第 1 题 2 分，按分值分配篇幅；用自己的话。</li><li>贴标签只写条文号；一种颜色划规则，另一种划例外。</li></ul>","<h3>④ Answer technique (overview · III)</h3><ul><li><b>One-line answer</b>: each case = one core provision (concept) + one consequence provision if breached. IT security: ‘1. Violating tec/org measures (Art. 32 GDPR) 2. Fine: Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR’. Add others only if asked (report? → Art. 33; health data? → Art. 9).</li><li><b>Finest level</b>: Art. 83 (4) a) GDPR, not Art. 83; combine with i.c.w.</li><li><b>Never cite a recital alone</b>: Art. 6 (1) f) GDPR i.c.w. Recital 49.</li><li><b>§ 22 Abs. 2 = § 22 (2) = § 22 II BDSG</b> all fine; German law §, EU law Art.</li><li>‘Where regulated?’ → just ‘Art. xy GDPR’; answer only what is asked; answer both parts (Art. 8 Charter half-answered = 1.5/2).</li><li>‘1(2)’ = question 1, 2 points; length follows points; own words.</li><li>Tabs: article numbers only; one colour for rules, another for exceptions.</li></ul>"],
+  ["<h3>⑤ 常见陷阱</h3><ul><li>Art. 33 = <b>risk</b>（报告机构，72 h 从<b>知悉</b>起）；Art. 34 = <b>high risk</b>（通知本人）。</li><li>罚款档位跟着违反的条文走：Art. 25–39（如 32 / 28 / 33）→ 83 (4) a)；Art. 5、6、7、9 → 83 (5) a)；Art. 12–22（含 13 告知、15 / 17 权利）→ 83 (5) b)；Art. 44–49 → 83 (5) c)。营业额按集团。</li><li>Art. 82（民事，钱给受害人）≠ Art. 83（罚款，钱给国家）。</li><li>§ 43 (4) BDSG = 使用限制，不是豁免。</li><li>IT 刑法 = 三部法律：GeschGehG、§ 42 BDSG、StGB。</li><li>BDSG 第 3 部分（§§ 45 ff.）只管警察 / 检察院（LED）。</li><li>Recital 不能单独引：Art. 6 (1) f) GDPR i.c.w. Recital 49。</li><li>「250 人」是 Art. 30 (5) 的记录义务例外，和 DPO 无关（DPO 看 § 38 BDSG 的 20 人）。</li></ul>","<h3>⑤ Common traps</h3><ul><li>Art. 33 = <b>risk</b> (authority, 72 h from <b>awareness</b>); Art. 34 = <b>high risk</b> (data subjects).</li><li>Tiers follow the breached article: Art. 25–39 (e.g. 32 / 28 / 33) → 83 (4) a); Art. 5, 6, 7, 9 → 83 (5) a); Art. 12–22 (incl. 13, 15, 17) → 83 (5) b); Art. 44–49 → 83 (5) c). Turnover = group.</li><li>Art. 82 (civil) ≠ Art. 83 (fine).</li><li>§ 43 (4) BDSG = use restriction, not immunity.</li><li>IT criminal law = three laws.</li><li>BDSG Part 3 is for police / prosecutors (LED).</li><li>Never cite a recital alone.</li><li>‘250 employees’ is the Art. 30 (5) records exemption, not about DPOs (§ 38 BDSG: 20).</li></ul>"]
  ];
  $("hbBox").innerHTML = `<button class="x" onclick="closeOv('ovHB')">✕</button><h2>${L1(H[0])}</h2>`+H.slice(1).map(x=>S.lang==="both"?x[0]+'<div style="color:#5a5070;font-size:.92em">'+x[1]+'</div>':(S.lang==="en"?x[1]:x[0])).join("")+`<p style="font-size:13px">📚 <a href="ITL-Review-Notes.html" target="_blank">${L1(["完整复习笔记","Full review notes"])}</a> · 🎯 <a href="ITL-Article-Quiz-iOS.html" target="_blank">${L1(["条文练习","Article quiz"])}</a> · ⚔️ <a href="ITL-Paragraphengruft-Game.html" target="_blank">${L1(["法条地牢","Paragraph dungeon"])}</a></p>`;
  $("ovHB").classList.add("on");
