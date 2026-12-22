@@ -135,8 +135,56 @@ Every row allows more equations than the row before. So each kind is a special c
 <tr><td>common points 公共点</td><td>none 没有</td><td>$z=0$ and $x=y$: the point $(1:1:0)$</td></tr>
 <tr><td>back to affine 变回仿射</td><td></td><td>put $z=1$. Points with $z=0$ are the ones at infinity<span class="zhn">令 $z=1$ 就回到左边，$z=0$ 的是无穷远点</span></td></tr></tbody></table></div>
 
+**Link to eigenvectors.** If $Av=\mu v$ with $v\neq0$, then $\lambda v$ is an eigenvector too, for every $\lambda\neq0$. Only the direction counts, so an eigenvector is really a **point of projective space**.
+// 和特征向量的联系：特征向量乘一个非零数还是特征向量，只看方向。所以一个特征方向正好是射影空间里的一个点。
+
+Take $A=\begin{pmatrix}2&0\\0&3\end{pmatrix}$ and $v=(x,y)$, so $Av=(2x,3y)$. “$Av$ is parallel to $v$” means that the determinant is $0$:
+// “$Av$ 和 $v$ 平行”就是下面的行列式为 $0$，得到一个齐次方程：
+
+$$\det\begin{pmatrix}x&2x\\y&3y\end{pmatrix}=3xy-2xy=xy=0$$
+
+So the projective variety of $xy$ in $\mathbb{P}^1$ is $\{(1:0),(0:1)\}$, the two eigenvector directions.
+// 它的射影簇只有两个点，正好是两个特征方向。但射影空间不只装特征向量：每个非零向量的方向都是它的点。
+
 !! Affine space sits inside projective space: $(x,y)\mapsto(x:y:1)$. Projective $=$ affine $+$ points at infinity.
 // 射影 $=$ 仿射 $+$ 无穷远点。这门课只用仿射簇。
+
++++
+
++++ Linear algebra refresher for this lesson // 补充：这一课用到的线性代数
+
+One example for all rows: $A=\begin{pmatrix}1&-1&0\\0&1&-1\end{pmatrix}$, unless another matrix is given.
+// 除非另外写明，都用同一个矩阵 $A$ 做例子。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Word 词</th><th>Definition 定义</th><th>Example 例子</th></tr></thead><tbody>
+<tr><td><b>vector space $k^n$</b> 向量空间</td><td>lists of $n$ numbers, with $u+v$ and $\lambda u$<span class="zhn">$n$ 个数排成一列，能相加，能乘一个数</span></td><td>$\mathbb{R}^3$</td></tr>
+<tr><td><b>linear equation</b> 线性方程</td><td>$a_1x_1+\dots+a_nx_n=b$: no $x_1^2$, no $x_1x_2$. Homogeneous if $b=0$<span class="zhn">每个未知数只乘一个数再相加。$b=0$ 时叫齐次</span></td><td>$x-y=0$</td></tr>
+<tr><td><b>null space, kernel</b> 零空间、核</td><td>$\ker A=\{x\in k^n:\ Ax=0\}$, always a linear subspace<span class="zhn">乘上 $A$ 变成 $0$ 的所有向量，一定是子空间</span></td><td>$x-y=0,\ y-z=0$: the line $x=y=z$</td></tr>
+<tr><td><b>basis, dimension</b> 基、维数</td><td>a basis: independent vectors that produce all others. Dimension: how many there are<span class="zhn">基是互相独立、能组合出所有向量的一组向量，维数就是它们的个数</span></td><td>$\ker A$ has the basis $(1,1,1)$, dimension $1$</td></tr>
+<tr><td><b>rank</b> 秩</td><td>number of independent rows, that is of non-zero rows after Gauss<span class="zhn">高斯消元后剩下的非零行数，也就是真正有用的方程个数</span></td><td>$\operatorname{rank}A=2$</td></tr>
+<tr><td><b>dimension formula</b> 维数公式</td><td>$\dim\ker A=n-\operatorname{rank}A$<span class="zhn">未知数个数减去有用的方程个数</span></td><td>$3-2=1$</td></tr>
+<tr><td><b>determinant</b> 行列式</td><td>for a square matrix: $\det=0$ if and only if the columns are dependent<span class="zhn">只有方阵才有。等于 $0$ 就是各列线性相关，两列时就是平行</span></td><td>$\det\begin{pmatrix}1&2\\2&4\end{pmatrix}=0$</td></tr>
+<tr><td><b>eigenvector</b> 特征向量</td><td>$v\neq0$ with $Mv=\mu v$ for a square matrix $M$. The number $\mu$ is the eigenvalue<span class="zhn">乘上方阵 $M$ 后方向不变（或反向，或变成 $0$），只乘了一个数 $\mu$，叫特征值</span></td><td>$\begin{pmatrix}2&0\\0&3\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}=2\begin{pmatrix}1\\0\end{pmatrix}$</td></tr></tbody></table></div>
+
++++
+
++++ Null space and variety: the same idea // 补充：零空间和簇是同一个想法
+
+Both collect all points where something is $0$. A null space is a variety with only homogeneous linear equations:
+// 都是“让式子等于 $0$ 的所有点”。零空间就是方程全为一次齐次的簇：
+
+$$\ker\begin{pmatrix}1&-1&0\\0&1&-1\end{pmatrix}=V(x-y,\ y-z)$$
+
+<div class="scrollx"><table class="map"><thead><tr><th></th><th>Null space 零空间</th><th>Affine variety 仿射簇</th></tr></thead><tbody>
+<tr><td>equations 方程</td><td>homogeneous linear 一次齐次</td><td>polynomials of any degree 任意次数</td></tr>
+<tr><td>lives in 住在哪里</td><td>$k^n$, $n=$ number of columns 列数</td><td>$k^n$, $n=$ number of variables 变量数</td></tr>
+<tr><td>contains $0$? 含原点？</td><td>always 一定</td><td>not always 不一定</td></tr>
+<tr><td>can be empty? 会是空集？</td><td>no 不会</td><td>yes: $V(x^2+1)$ over $\mathbb{R}$ 会</td></tr>
+<tr><td>dimension 维数</td><td>$n-\operatorname{rank}A$</td><td>usually smaller with more equations, but no simple formula<span class="zhn">方程越多通常越小，没有这么简单的公式</span></td></tr>
+<tr><td>method 算法</td><td>Gauss elimination 高斯消元</td><td>Gröbner basis</td></tr></tbody></table></div>
+
+!! A variety generalises the null space from linear to polynomial equations.
+// 簇是零空间从一次方程到多项式方程的推广，Gröbner 基是高斯消元的推广。
 
 +++
 
