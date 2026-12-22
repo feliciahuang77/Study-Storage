@@ -17,7 +17,7 @@ window.SYM = {
 
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.resultants = {
-  concept:'resultant', zh:'结式', en:'Resultant', de:'Resultante', minutes:15,
+  concept:'resultant', zh:'结式', en:'Resultant', de:'Resultante', minutes:18,
   goal:'学完能做到：给你两个多项式，不解方程，就判断它们有没有公共根，并且能向考官讲清楚为什么。',
   steps:[
   {name:'小例子', en:'Example', min:2, html:T`
@@ -45,8 +45,8 @@ window.LESSONS.resultants = {
       </ol>
     </details>`},
 
-  {name:'起名字', en:'Definition', min:4, html:T`
-    <p class="lead">现象看到了，现在给它名字。长定义拆成四小块，每块都用同一个例子。</p>
+  {name:'起名字', en:'Definition', min:6, html:T`
+    <p class="lead">现象看到了，现在给它名字。长定义拆成五小块，每块都用同一个例子。</p>
 
     <section class="chunk"><h3>第一块：它想干什么</h3>
       <p>{{res}} 是一个检测器：输入两个多项式的系数，输出一个数。输出 $0$，就是“有公因式”。</p>
@@ -70,7 +70,23 @@ window.LESSONS.resultants = {
         <p>$3\times3$ 用 Sarrus 法则：三条往右下的斜线相加，减去三条往左下的斜线。</p>
         <p>课堂上老师说这部分是大家需要补的线性代数。更细的解释：[[glossary.html#g-kernel|核]]、[[glossary.html#g-determinant|行列式]]。</p></details></section>
 
-    <section class="chunk"><h3>第四块：正式定义</h3>
+    <section class="chunk"><h3>第四块：这张矩阵怎么自己写出来</h3>
+      <p>{{syl}} 不用背，按口诀写：<b>大小相加，对方几次写几列，每列下移一格，空格填 $0$。</b>点“下一步”，看它一列一列长出来。</p>
+      <div id="writer"></div>
+      <details><summary>为什么要下移，为什么是“对方几次写几列”？</summary>
+        <p>往下移一格，就是乘了一个 $x$。$f=x^2-3x+2$ 的系数是 $1,-3,2$；$xf=x^3-3x^2+2x$ 的系数还是 $1,-3,2$，只是每个都高了一次。</p>
+        <p>$f$ 的列对应 $A$ 的系数。$\deg A<\deg g$，所以 $A$ 恰好有 $\deg g$ 个系数，$f$ 就写 $\deg g$ 列。$g$ 同理，写 $\deg f$ 列。</p></details>
+      <details><summary>一般次数的矩阵长什么样？</summary>
+        <p>$f=a_0x^\ell+\dots+a_\ell,\ g=b_0x^m+\dots+b_m$。左边 $m$ 列，右边 $\ell$ 列，共 $\ell+m$ 行：</p>
+        $$\left(\begin{array}{ccc|ccc}a_0&&&b_0&&\\a_1&\ddots&&b_1&\ddots&\\\vdots&\ddots&a_0&\vdots&\ddots&b_0\\a_\ell&&a_1&b_m&&b_1\\&\ddots&\vdots&&\ddots&\vdots\\&&a_\ell&&&b_m\end{array}\right)$$
+        <p>看着吓人，其实就是上面的口诀，只是不写具体数字。</p></details>
+      <details><summary>老师 12 月 15 日黑板上的 5×5 长得不一样</summary>
+        <p>老师从低次写到高次，行是 $1,x,x^2,x^3,x^4$，列是 $f,\ xf,\ g,\ xg,\ x^2g$：</p>
+        $$\begin{pmatrix}f_0&0&g_0&0&0\\f_1&f_0&g_1&g_0&0\\f_2&f_1&g_2&g_1&g_0\\f_3&f_2&0&g_2&g_1\\0&f_3&0&0&g_2\end{pmatrix}$$
+        <p>口诀不变，只是把“从最高次开始”换成“从常数项开始”。两种写法的行列式最多差一个符号 $(-1)^{\ell m}$，“是不是 $0$”不受影响。这里 $3\cdot2=6$ 是偶数，连符号都一样。考试时选一种，从头用到尾。</p></details>
+      <div class="quiz" data-q="r-m1"></div></section>
+
+    <section class="chunk"><h3>第五块：正式定义</h3>
       <blockquote><p class="en">For $f=a_0x^\ell+\dots+a_\ell$ and $g=b_0x^m+\dots+b_m$ with $a_0\neq0$, $b_0\neq0$, the <b>resultant</b> of $f$ and $g$ with respect to $x$ is
       $$\mathrm{Res}(f,g;x):=\det\big(\mathrm{Syl}(f,g;x)\big).$$</p></blockquote>
       <table class="map"><thead><tr><th>定义里的话</th><th>我们的例子</th></tr></thead><tbody>
@@ -83,8 +99,7 @@ window.LESSONS.resultants = {
     <section class="chunk warn"><h3>三个反例，帮你守住边界</h3>
       <p><b>没有公共根：</b>$g=x-3$ 时 $\mathrm{Res}=9-9+2=2\neq0$。</p>
       <p><b>公因式不等于看得见的根：</b>在 $\mathbb{R}$ 上，$f=x^2+1$ 和 $g=x^3+x$ 有公因式 $x^2+1$，结式是 $0$，但它们没有公共<b>实</b>根。公共根是 $\pm i$。</p>
-      <p><b>首项系数不能偷偷变成 0：</b>把 $x-1$ 写成 $0x^2+x-1$，把 $x-2$ 写成 $0x^2+x-2$，再排 $4\times4$ 的表，第一行全是 $0$，行列式是 $0$。可它们并没有公共根。所以定义里要写 $a_0\neq0,\ b_0\neq0$。</p></section>
-    <details><summary>课堂写法和讲义写法不一样？</summary><p>老师 12 月 15 日在黑板上从低次写到高次（$1,x,x^2,\dots$），德语讲义从高次写到低次。两种表的行列式最多差一个符号 $(-1)^{\ell m}$，“是不是 $0$”不受影响。考试时选一种，从头用到尾。</p></details>`},
+      <p><b>首项系数不能偷偷变成 0：</b>把 $x-1$ 写成 $0x^2+x-1$，把 $x-2$ 写成 $0x^2+x-2$，再排 $4\times4$ 的表，第一行全是 $0$，行列式是 $0$。可它们并没有公共根。所以定义里要写 $a_0\neq0,\ b_0\neq0$。</p></section>`},
 
   {name:'自己推导', en:'Derive', min:4, html:T`
     <p class="lead">拿出纸和笔。先自己写，卡住了再点一条提示。</p>
@@ -108,7 +123,7 @@ window.LESSONS.resultants = {
       <details><summary class="en">What does the resultant have to do with the discriminant?</summary><p class="en">A double root of $f$ is a common root of $f$ and $f'$. For $f=ax^2+bx+c$ one gets $\mathrm{Res}(f,f')=-a(b^2-4ac)$.</p></details>
       <details><summary class="en">How do you use it to solve a system in $x$ and $y$?</summary><p class="en">Treat $f$ and $g$ as polynomials in $x$ whose coefficients depend on $y$. Then $\mathrm{Res}(f,g;x)$ is a polynomial in $y$ only. Solve it, then substitute back.</p></details></section>
     <section class="chunk"><h3>放进复习卡片</h3>
-      <p>一共 9 张。今天先过一遍，之后隔 1、3、7、14 天再出现。</p>
+      <p>一共 10 张。今天先过一遍，之后隔 1、3、7、14 天再出现。</p>
       <button class="btn main" id="addCards">加入复习并开始</button></section>`}
   ],
 
@@ -144,6 +159,7 @@ window.LESSONS.resultants = {
     ['r4','为什么要限制 $A,B$ 的次数？','否则 $A=g,\\ B=-f$ 永远成立，什么也检测不出来。'],
     ['r5','$\\deg f=3,\\ \\deg g=2$。Sylvester 矩阵多大？$f$ 占几列？','$5\\times5$。$f$ 占 $2$ 列（$\\deg g$ 列），$g$ 占 $3$ 列。'],
     ['r6','写出 $x^2-3x+2$ 和 $x-a$ 的 Sylvester 矩阵。','$$\\begin{pmatrix}1&1&0\\\\-3&-a&1\\\\2&0&-a\\end{pmatrix}$$'],
+    ['r10','怎么写 Sylvester 矩阵？说出口诀。','大小相加；对方几次写几列；每列下移一格；空格填 $0$。<br><span class="en">Size $\\deg f+\\deg g$; $f$ gets $\\deg g$ columns, $g$ gets $\\deg f$ columns; shift each column down by one; fill with zeros.</span>'],
     ['r7','判别式和结式有什么关系？','重根就是 $f$ 和 $f\'$ 的公共根。$\\mathrm{Res}(f,f\')=-a(b^2-4ac)$，其中 $f=ax^2+bx+c$。'],
     ['r8','举一个结式为 $0$、但没有公共实根的例子。','$x^2+1$ 和 $x^3+x$：公因式是 $x^2+1$，公共根是 $\\pm i$。'],
     ['r9','中英德三种说法：结式、公因式、互素','resultant, common factor, coprime<br>Resultante, gemeinsamer Faktor, teilerfremd']
@@ -157,6 +173,7 @@ window.QUIZ = {
   'r-v2':{type:'num', q:'$f=x^2-5x+6,\\ g=x-4$。结式是多少？', ans:[2], why:'和一次式 $x-4$ 的结式就是代入：$f(4)=16-20+6=2$。不是 $0$，没有公共根。', hint:'$\\mathrm{Res}(f,\\,x-a)=f(a)$'},
   'r-v3':{type:'num', q:'$f=x^2+bx+1$ 有重根时，$b$ 是多少？（两个值）', ans:[2,-2], why:'$f\'=2x+b$，$\\mathrm{Res}(f,f\')=4-b^2$。令它为 $0$，得 $b=\\pm2$。这就是判别式条件 $b^2-4=0$。', hint:'重根是 $f$ 和 $f\'$ 的公共根。'},
   'r-v4':{type:'num', q:'用结式消去 $x$：$x^2+y^2=5,\\ x+y=3$。$y$ 可以是哪些值？（两个值）', ans:[1,2], why:'$g=x-(3-y)$，所以代入 $x=3-y$：$(3-y)^2+y^2-5=2(y-1)(y-2)$。解是 $(2,1)$ 和 $(1,2)$，也就是圆和直线的两个交点。', hint:'把 $g$ 看成 $x-(3-y)$，结式就是代入 $x=3-y$。'},
+  'r-m1':{type:'mat', q:'自己写一张：$f=x^2+5,\\ g=3x^2-x+4$。从高次往低次写，先写 $f$ 的列。空着的格子算 $0$。', ans:[[1,0,3,0],[0,1,-1,3],[5,0,4,-1],[0,5,0,4]], why:'$f$ 缺了 $x$ 项，但系数 $0$ 也要占一格，所以 $f$ 的列是 $1,0,5$。两个都是 2 次，各写 2 列，共 $4\\times4$。', hint:'标红的格子不对。$f$ 的三个系数是 $1,0,5$，别漏掉中间的 $0$；第二列整体下移一格。'},
   'r-v5':{type:'mc', q:'$\\deg f=3,\\ \\deg g=2$。Sylvester 矩阵里有几列是 $f$ 的系数？', opts:['1 列','2 列','3 列','5 列'], ans:1, why:'$f$ 的列数等于 $A$ 的系数个数。$\\deg A<\\deg g=2$，所以 $A$ 有 $2$ 个系数，$f$ 占 $2$ 列。', hint:'每一列对应 $A$ 或 $B$ 的一个系数。'},
   'r-v6':{type:'mc', q:'在 $\\mathbb{R}$ 上算出 $\\mathrm{Res}(f,g)=0$。下面哪句一定对？', opts:['$f$ 和 $g$ 有公共实根','$f$ 和 $g$ 有非常数公因式','$f=g$','$f$ 或 $g$ 是零多项式'], ans:1, why:'结式为 $0$ 只保证有公因式。公因式可能是 $x^2+1$ 这样没有实根的多项式。', hint:'想想 $x^2+1$ 和 $x^3+x$。'}
 };

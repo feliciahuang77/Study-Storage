@@ -32,7 +32,7 @@ p{margin:.6em 0}.lead{font-size:19px}
 .lv{display:inline-block;font-size:13px;line-height:22px;padding:0 9px;border-radius:5px;white-space:nowrap}
 .lv.must{background:var(--hit);color:#1b1f2a}.lv.use{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.lv.know{color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
 .mapwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:start}
-.path{list-style:none;margin:0;padding:0}
+.path ol{list-style:none;margin:0;padding:0}.path section{margin:0 0 22px}.path h3{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;margin:0 0 4px}.path h3 small{grid-column:2;font-weight:400}.path .tn{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px;line-height:26px;text-align:center}
 .path li{position:relative;padding-left:34px}
 .path li::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--line)}
 .path li:first-child::before{top:26px}.path li:last-child::before{bottom:calc(100% - 26px)}
@@ -42,7 +42,6 @@ p{margin:.6em 0}.lead{font-size:19px}
 .path li.lesson button::before{background:var(--hit);border-color:#1b1f2a}
 .path button:hover{background:var(--soft)}.path button[aria-current=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--f)}
 .path .sec{color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}.path small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
-.path .cut{padding:22px 0 8px 34px;color:var(--mut);font-size:15px}.path .cut::before{display:none}
 #detail{position:sticky;top:66px;background:var(--soft);border-radius:12px;padding:20px 22px;max-height:calc(100vh - 84px);overflow:auto}
 #detail h2{margin:4px 0 0}#detail .tri{color:var(--mut);font-size:15px;margin:2px 0 12px}
 #detail h4{margin:16px 0 2px;font-size:15px;color:var(--mut);font-weight:600}#detail p{margin:.2em 0}
@@ -73,6 +72,10 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 .fb{margin-top:10px}.fb b.ok{color:var(--ok)}.fb b.no{color:var(--g)}
 .derive{margin:24px 0;padding:18px 20px;border:1.5px solid var(--line);border-radius:12px}
 .derive ol{padding-left:1.4em}.derive li{margin:8px 0}
+/* 写矩阵 */
+.scrollx{overflow-x:auto}.syl{width:auto;border-collapse:separate;border-spacing:4px}.syl th,.syl td{border:0;padding:0;text-align:center;vertical-align:middle;width:46px;height:42px}.syl td{background:var(--soft);border-radius:6px}.syl td.now{box-shadow:inset 0 0 0 2px var(--hit)}
+.syl .cut{position:relative}.syl .cut::before{content:"";position:absolute;left:-3px;top:-4px;bottom:-4px;width:2px;background:var(--mut)}.syl .cf .katex{color:var(--f)}.syl .cg .katex{color:var(--g)}
+.quiz .grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,56px));gap:6px;margin:12px 0}.quiz .grid input{width:100%;padding:2px;text-align:center}.quiz .grid input.bad{border-color:var(--g);background:light-dark(#fdeceb,#3a1f1e)}
 /* 图 */
 #play{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
 #play svg[role=img]{width:100%;height:auto;background:var(--soft);border-radius:12px;touch-action:pan-y;display:block}

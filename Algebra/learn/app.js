@@ -64,13 +64,13 @@ function detail(c) {
 }
 function home() {
   const d = due().length, st = Object.keys(S.steps).filter(k => k.startsWith('resultants')).length;
-  const li = c => `<li class="${c.lesson ? 'lesson ' : ''}${S.seen[c.id] ? 'seen' : ''}"><button data-go="${c.id}"><span class="sec">${c.sec}</span><span>${c.zh}<small class="en">${c.en}</small></span><span class="lv ${c.lvl}">${LV[c.lvl]}</span></button></li>`;
+  const li = c => `<li class="${c.lesson ? 'lesson ' : ''}${S.seen[c.id] ? 'seen' : ''}"><button data-go="${c.id}"><span class="sec">${c.sec}</span><span>${c.zh}<small class="en">${c.en}${c.done || c.topic === 'app' || c.topic === 'appx' ? '' : ' · <span lang="zh">可预习</span>'}</small></span><span class="lv ${c.lvl}">${LV[c.lvl]}</span></button></li>`;
   $('#app').innerHTML = `<div class="band"><div><h1>先看例子，再学名字</h1>
   <p>每课 10 到 15 分钟，只解决一个小问题。先用数字算一遍，动手拖一拖，再看定义；最后自己推导、讲出来、隔几天复习。</p>
   <div class="row"><a class="btn main" href="#resultants">${st ? (st < 6 ? `继续“结式”：已完成 ${st} / 6 步` : '重温“结式”') : '开始第一课：结式'}</a>${d ? `<a class="btn" href="#cards">今天要复习 ${d} 张</a>` : ''}</div></div>
   <svg viewBox="0 0 360 230" role="img" aria-label="抛物线 f 和直线 g 在横轴上相交于同一个根"><path d="M10 160H350" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M60 0C110 260 210 260 260 0" fill="none" stroke="#fff" stroke-width="7" transform="translate(0 6)"/><path d="M140 230L350 20" stroke="#ffb0a5" stroke-width="7"/><circle cx="210" cy="160" r="19" fill="#ffd02e"/><g font-size="24" font-style="italic" font-weight="600" fill="#fff"><text x="36" y="34">f</text><text x="322" y="24" fill="#ffb0a5">g</text></g></svg></div>
-  <h2>整门课的路线</h2><p class="small">从上往下学。点一个概念，看一句人话和一个数字例子。现在只有“结式”是完整的六步课。重要程度是我按讲义重点和课堂时间判断的，不是老师公布的考试范围。</p>
-  <div class="mapwrap"><ol class="path">${C.filter(c => c.done).map(li).join('')}<li class="cut">以下课堂还没讲到（截至 12 月 15 日），可以先预习</li>${C.filter(c => !c.done).map(li).join('')}</ol><aside id="detail"></aside></div>
+  <h2>整门课的路线</h2><p class="small">一共六大主题，从上往下学。点一个概念，看一句人话和一个数字例子。现在只有“结式”是完整的六步课。重要程度是我按讲义重点和课堂时间判断的，不是老师公布的考试范围。标着“可预习”的，截至 12 月 15 日课堂还没讲到。</p>
+  <div class="mapwrap"><div class="path">${TOPICS.map(([t, zh, en], n) => `<section><h3><span class="tn">${n < 6 ? n + 1 : '附'}</span>${zh}<small class="en">${en}</small></h3><ol>${C.filter(c => c.topic === t).map(li).join('')}</ol></section>`).join('')}</div><aside id="detail"></aside></div>
   <h2>备份进度</h2><p class="small">进度只保存在这台设备的浏览器里。换手机时，复制下面的文字，到新设备上粘贴恢复。</p>
   <div class="back"><textarea id="backup" aria-label="进度文字" spellcheck="false"></textarea><div class="row"><button class="btn" id="bOut">生成备份文字</button><button class="btn" id="bIn">用框里的文字恢复</button><span id="bMsg" role="status"></span></div></div>`;
   show(sel || 'resultant', false);
@@ -96,7 +96,9 @@ const nums = s => s.replace(/[，、；;\s]+/g, ',').replace(/[−–－]/g, '-'
 const same = (a, b) => a.length === b.length && [...a].sort((x, y) => x - y).every((v, i) => Math.abs(v - [...b].sort((x, y) => x - y)[i]) < 1e-9);
 function quiz(el, onDone) {
   const id = el.dataset.q, q = Q[id];
-  el.innerHTML = `<div>${R(q.q)}</div>` + (q.type === 'num'
+  el.innerHTML = `<div>${R(q.q)}</div>` + (q.type === 'mat'
+    ? `<form><div class="grid" style="--n:${q.ans.length}">${q.ans.flat().map((_, i) => `<input inputmode="text" autocomplete="off" aria-label="第 ${(i / q.ans.length | 0) + 1} 行第 ${i % q.ans.length + 1} 列">`).join('')}</div><div class="row"><button class="btn main">检查</button><button type="button" class="btn" data-h>给点提示</button></div></form>`
+    : q.type === 'num'
     ? `<form class="row"><input id="in-${id}" inputmode="text" autocomplete="off" aria-label="你的答案" placeholder="你的答案"><button class="btn main">检查</button><button type="button" class="btn" data-h>给点提示</button></form>`
     : `<div class="opts">${q.opts.map((o, i) => `<button class="btn" data-o="${i}"><span>${R(o)}</span></button>`).join('')}</div><button type="button" class="btn" data-h>给点提示</button>`) + '<div class="fb" role="status"></div>';
   const fb = $('.fb', el);
@@ -113,7 +115,11 @@ function quiz(el, onDone) {
     const o = e.target.closest('[data-o]'); if (o) judge(+o.dataset.o === q.ans, q.opts[+o.dataset.o]);
   };
   const f = $('form', el);
-  if (f) f.onsubmit = e => { e.preventDefault(); const v = $('input', f).value, n = nums(v); if (!n.length || n.some(Number.isNaN)) { fb.textContent = '请填数字，例如 1, 2 或 -1/2。'; return; } judge(same(n, q.ans), v); };
+  if (f && q.type === 'mat') f.onsubmit = e => {
+    e.preventDefault(); const c = $$('input', f), v = c.map(i => i.value.trim().replace(/[−–－]/g, '-') || '0'), ok = v.map((x, i) => Number(x) === q.ans.flat()[i]);
+    c.forEach((x, i) => { x.value = v[i]; x.classList.toggle('bad', !ok[i]); }); judge(ok.every(Boolean), v.map((x, i) => x + ((i + 1) % q.ans.length ? ' ' : '；')).join(''));
+  };
+  else if (f) f.onsubmit = e => { e.preventDefault(); const v = $('input', f).value, n = nums(v); if (!n.length || n.some(Number.isNaN)) { fb.textContent = '请填数字，例如 1, 2 或 -1/2。'; return; } judge(same(n, q.ans), v); };
 }
 
 /* ---------- 拖动图 ---------- */
@@ -149,6 +155,36 @@ function play(box) {
   draw();
 }
 
+/* ---------- 一步步写 Sylvester 矩阵 ---------- */
+function writer(box) {
+  const E = [{n: '2 次和 1 次', f: ['1', '-3', '2'], g: ['1', '-a'], ft: 'x^2-3x+2', gt: 'x-a'},
+             {n: '3 次和 2 次（老师的例子）', f: ['f_3', 'f_2', 'f_1', 'f_0'], g: ['g_2', 'g_1', 'g_0'], ft: 'f_3x^3+f_2x^2+f_1x+f_0', gt: 'g_2x^2+g_1x+g_0'}];
+  let k = 0, i = 0;
+  const pw = n => n > 1 ? 'x^' + n : n ? 'x' : '1', name = (n, p) => (n > 1 ? `x^${n}` : n ? 'x' : '') + p;
+  function draw() {
+    const {f, g, ft, gt} = E[k], l = f.length - 1, m = g.length - 1, N = l + m;
+    const cols = [...Array(m)].map((_, j) => ['f', f, j, m - 1 - j]).concat([...Array(l)].map((_, j) => ['g', g, j, l - 1 - j]));
+    const say = [`先定大小。次数相加：$${l}+${m}=${N}$，所以画 $${N}\\times${N}$ 的空格。每一行管一个幂次，从 $${pw(N - 1)}$ 写到 $1$。`,
+      `再分列。<b>对方几次，我就写几列。</b>$g$ 是 ${m} 次，所以 $f$ 写 ${m} 列；$f$ 是 ${l} 次，所以 $g$ 写 ${l} 列。`,
+      ...cols.map(([p, , j, e]) => j ? `$${p}$ 的第 ${j + 1} 列：系数照抄，整体<b>往下移一格</b>。这一列代表 $${name(e, p)}$。` : `$${p}$ 的第 1 列：系数从最高次写到常数项，从第一行开始。${e ? `这一列代表 $${name(e, p)}$，所以最高次正好落在 $${pw(N - 1)}$ 那一行。` : `这一列就是 $${p}$ 自己。`}${p === 'g' ? '注意又要回到第一行。' : ''}`),
+      `剩下的空格全部填 $0$。检查：每一块的最后一列，都应该正好碰到最底行。`,
+      k ? `完成。它的行列式就是 $\\mathrm{Res}(f,g)$。每一项里有 2 个 $f$ 的系数和 3 个 $g$ 的系数，正好对应 2 列 $f$、3 列 $g$。` : `完成。它的行列式就是 $\\mathrm{Res}(f,g)=a^2-3a+2$。`];
+    const shown = Math.max(0, Math.min(cols.length, i - 1)), zero = i >= cols.length + 2;
+    box.innerHTML = `<div class="row">${E.map((e, n) => `<button class="btn ${n === k ? 'main' : ''}" data-e="${n}">${e.n}</button>`).join('')}</div>
+    <p><span class="cf">${tex('f=' + ft)}</span>， <span class="cg">${tex('g=' + gt)}</span></p>
+    <div class="scrollx"><table class="syl"><tr><th></th>${cols.map(([p, , , e], c) => `<th class="c${p}">${i ? tex(name(e, p)) : ''}</th>`).join('')}</tr>
+    ${[...Array(N)].map((_, r) => `<tr><th>${tex(pw(N - 1 - r))}</th>${cols.map(([p, co, j], c) => { const v = co[r - j], on = c < shown && v !== undefined; return `<td class="${on ? 'c' + p : ''}${i > 1 && c === shown - 1 && !zero ? ' now' : ''}${c === m && i ? ' cut' : ''}">${on ? tex(v) : zero ? '0' : ''}</td>`; }).join('')}</tr>`).join('')}</table></div>
+    <p class="lead" role="status"><b>${i + 1} / ${say.length}</b>　${R(say[i])}</p>
+    <div class="row"><button class="btn" data-b ${i ? '' : 'disabled'}>上一步</button><button class="btn main" data-f ${i < say.length - 1 ? '' : 'disabled'}>下一步</button></div>`;
+  }
+  box.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const back = 'b' in b.dataset; if (b.dataset.e) { k = +b.dataset.e; i = 0; } else i += back ? -1 : 1;
+    draw(); const t = $(b.dataset.e ? `[data-e="${k}"]` : back ? '[data-b]' : '[data-f]', box); (t.disabled ? $(back ? '[data-f]' : '[data-b]', box) : t).focus({preventScroll: true});
+  };
+  draw();
+}
+
 /* ---------- 六步课 ---------- */
 function lesson(id, i) {
   const l = L[id], done = n => S.steps[id + n];
@@ -166,6 +202,7 @@ function lesson(id, i) {
   $('[data-next]').onclick = () => { S.steps[id + i] = 1; S.seen[l.concept] = 1; save(); if (i < l.steps.length - 1) go(i + 1); else location.hash = 'home'; };
   $$('.quiz').forEach(q => quiz(q));
   if ($('#play')) play($('#play'));
+  if ($('#writer')) writer($('#writer'));
   $$('.derive').forEach(el => {
     const d = l.derive[el.dataset.d]; let n = 0;
     const paint = () => { el.innerHTML = `<h3>${R(d.title)}</h3><ol>${d.hints.slice(0, n).map(h => `<li>${R(h)}</li>`).join('')}</ol>${n > d.hints.length ? `<div>${R(d.done)}</div>` : `<div class="row"><button class="btn" data-n>${n === 0 ? '我卡住了，给第一条提示' : n < d.hints.length ? `再给一条（${n} / ${d.hints.length}）` : '看最后一步'}</button></div>`}`; const b = $('[data-n]', el); if (b) b.onclick = () => { n++; paint(); }; };
