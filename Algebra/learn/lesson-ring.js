@@ -658,6 +658,26 @@ In general $f=g_N(x)\,y^N+\dots+g_1(x)\,y+g_0(x)$. The coefficients $g_i$ are po
 
 +++
 
++++ How to read the symbols in part 4 // ④里的符号怎么读
+
+The example is $f=(A\,xy)\,z^2+(B\,x)\,z+(C\,y)$, so $n=3$ and the last variable is $x_n=z$.
+// 用④里的同一个例子，$n=3$，最后一个变量 $x_n$ 就是 $z$。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Symbol 符号</th><th>Read it as 读作</th><th>In the example 例子里</th></tr></thead><tbody>
+<tr><td>$k[x_1,\dots,x_{n-1}]$</td><td>all polynomials in the first $n-1$ variables<span class="zhn">只含前 $n-1$ 个变量的所有多项式，没有 $x_n$</span></td><td>$k[x,y]$</td></tr>
+<tr><td>$g_i\in k[x_1,\dots,x_{n-1}]$</td><td>the coefficient of $x_n^i$, itself a polynomial<span class="zhn">$x_n^i$ 前面的系数，它自己也是多项式</span></td><td>$g_2=Axy,\ g_1=Bx,\ g_0=Cy$</td></tr>
+<tr><td>$\sum_i g_i\,x_n^i$</td><td>add the terms for $i=0,1,2,\dots$<span class="zhn">让 $i$ 依次取 $0,1,2,\dots$，把各项加起来</span></td><td>$g_0+g_1z+g_2z^2$</td></tr>
+<tr><td>$a'\in k^{n-1}$</td><td>a point: a list of $n-1$ numbers. The dash is only part of the name, not a derivative<span class="zhn">一个点，也就是 $n-1$ 个数。撇号只是名字的一部分，不是求导</span></td><td>$a'=(a,b)$</td></tr>
+<tr><td>$g_i(a')$</td><td>put the numbers into $g_i$. The result is a number<span class="zhn">把数代进 $g_i$，得到一个数</span></td><td>$g_2(a,b)=Aab$</td></tr>
+<tr><td>$g_i(a')=0$ for all $a'$</td><td>the <b>values</b> of $g_i$ are $0$ everywhere<span class="zhn">说的是<b>值</b>：处处为 $0$</span></td><td>$Aab=0$ for all $a,b$</td></tr>
+<tr><td>$g_i=0$</td><td>$g_i$ is the zero polynomial, its <b>coefficients</b> are $0$<span class="zhn">说的是<b>系数</b>：零多项式</span></td><td>$A=0$</td></tr>
+<tr><td>$\square$</td><td>end of the proof<span class="zhn">证明结束</span></td><td></td></tr></tbody></table></div>
+
+**A trick for every formal line:** put in $n=3$ and write the sum out.
+// 看不懂正式写法时，就取 $n=3$，把 $\sum$ 一项一项写开。
+
++++
+
 **In the exam:** “One direction is trivial. Over a finite field the other one fails: take the product of all $x-c$. Over an infinite field: in one variable, a non-zero polynomial has only finitely many roots, but the field is infinite. For more variables I use induction: I fix all variables except the last one.”
 // 口试就说这四句：一边显然；有限域上有反例，就是所有 $x-c$ 的乘积；无限域上，一个变量时根只有有限个，域却无限；多个变量用归纳法，固定其他变量，只看最后一个。
 
