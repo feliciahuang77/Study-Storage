@@ -1,0 +1,331 @@
+/* 互动图。课文里写 <div data-w="名字"></div> 就会出现；WIDGETS[名字](元素, 参数)。
+   除法、S-多项式和 Buchberger 都是真的在浏览器里用分数算出来的，不是预先写死的答案。 */
+{
+const $ = (s, r) => r.querySelector(s), $$ = (s, r) => [...r.querySelectorAll(s)];
+const tex = (s, d) => katex.renderToString(s, {displayMode: !!d, throwOnError: false});
+const zh = s => `<span class="zhn" lang="zh">${s}</span>`;
+const btns = (a, k, name) => `<div class="row">${a.map((t, i) => `<button class="btn ${i === k ? 'main' : ''}" data-${name}="${i}" aria-pressed="${i === k}">${t}</button>`).join('')}</div>`;
+// 重画之后把键盘焦点放回原来的控件
+const keep = (box, sel) => { const e = sel && $(sel, box); if (e && !e.disabled) e.focus({preventScroll: true}); };
+
+/* ---------- 多项式运算：项 = {e: 指数数组, n: 分子, d: 分母} ---------- */
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const fr = (n, d = 1) => { const g = gcd(n, d) || 1, s = d < 0 ? -1 : 1; return {n: s * n / g, d: s * d / g}; };
+const sum = a => a.reduce((x, y) => x + y, 0);
+const ORD = {
+  lex: (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; },
+  grlex: (a, b) => sum(a) - sum(b) || ORD.lex(a, b),
+  grevlex: (a, b) => { const s = sum(a) - sum(b); if (s) return s; for (let i = a.length - 1; i >= 0; i--) if (a[i] !== b[i]) return b[i] - a[i]; return 0; }
+};
+const P = {
+  // "x^2*y-1/2*x+3" → 项的列表，vars 决定变量顺序
+  parse(s, vars) {
+    return P.norm(s.replace(/\s/g, '').replace(/-/g, '+-').split('+').filter(Boolean).map(t => {
+      let c = 1, d = 1; const e = vars.map(() => 0);
+      if (t[0] === '-') { c = -1; t = t.slice(1); }
+      t.split('*').forEach(u => { const m = u.match(/^([a-z])(?:\^(\d+))?$/); if (m) e[vars.indexOf(m[1])] += +(m[2] || 1); else { const [p, q] = u.split('/'); c *= +p; d *= +(q || 1); } });
+      return {e, ...fr(c, d)};
+    }));
+  },
+  norm(ts) { const m = new Map(); ts.forEach(t => { const k = t.e.join(), o = m.get(k); m.set(k, o ? {e: t.e, ...fr(o.n * t.d + t.n * o.d, o.d * t.d)} : t); }); return [...m.values()].filter(t => t.n); },
+  sort: (p, o) => [...p].sort((a, b) => ORD[o](b.e, a.e)),
+  lt: (p, o) => P.sort(p, o)[0],
+  add: (p, q) => P.norm([...p, ...q]),
+  mul: (p, t) => p.map(u => ({e: u.e.map((x, i) => x + t.e[i]), ...fr(u.n * t.n, u.d * t.d)})),
+  neg: t => ({...t, n: -t.n}),
+  div: (a, b) => ({e: a.e.map((x, i) => x - b.e[i]), ...fr(a.n * b.d, a.d * b.n)}),
+  divides: (b, a) => b.e.every((x, i) => x <= a.e[i]),
+  monic: (p, o) => { const l = P.lt(p, o); return P.mul(p, {e: l.e.map(() => 0), ...fr(l.d, l.n)}); },
+  tex(p, o, vars) {
+    if (!p.length) return '0';
+    return P.sort(p, o).map((t, i) => {
+      const m = vars.map((v, j) => t.e[j] ? v + (t.e[j] > 1 ? `^{${t.e[j]}}` : '') : '').join(''), a = Math.abs(t.n), c = t.d > 1 ? `\\tfrac{${a}}{${t.d}}` : a === 1 && m ? '' : a;
+      return (t.n < 0 ? '-' : i ? '+' : '') + c + m;
+    }).join('');
+  },
+  // 多元除法，log 记下每一步
+  rem(f, G, o, log) {
+    let p = f, r = [];
+    while (p.length) {
+      const l = P.lt(p, o), i = G.findIndex(g => P.divides(P.lt(g, o), l));
+      if (i >= 0) { const t = P.div(l, P.lt(G[i], o)); log && log.push({p, i, t, r}); p = P.add(p, P.mul(G[i], P.neg(t))); }
+      else { log && log.push({p, i, l, r}); r = [...r, l]; p = P.add(p, [P.neg(l)]); }
+    }
+    return r;
+  },
+  lcm: (a, b) => a.map((x, i) => Math.max(x, b[i])),
+  spoly(f, g, o) { const a = P.lt(f, o), b = P.lt(g, o), L = {e: P.lcm(a.e, b.e), n: 1, d: 1}, u = P.div(L, a), v = P.div(L, b); return {L, u, v, s: P.add(P.mul(f, u), P.mul(g, P.neg(v)))}; }
+};
+window.POLY = P;
+
+/* ---------- 画图 ---------- */
+// f(x,y)=0 的曲线：把平面切成小格，在变号的边上连线
+function curve(f, v = 4, n = 100) {
+  const h = 2 * v / n, F = []; let d = '';
+  for (let i = 0; i <= n; i++) { F.push([]); for (let j = 0; j <= n; j++) F[i].push(f(-v + i * h + 1e-7, -v + j * h + 1.3e-7)); }
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const a = F[i][j], b = F[i + 1][j], c = F[i + 1][j + 1], e = F[i][j + 1], pt = [];
+    if (a * b < 0) pt.push([i + a / (a - b), j]); if (b * c < 0) pt.push([i + 1, j + b / (b - c)]);
+    if (e * c < 0) pt.push([i + e / (e - c), j + 1]); if (a * e < 0) pt.push([i, j + a / (a - e)]);
+    for (let k = 0; k + 1 < pt.length; k += 2) d += pt.slice(k, k + 2).map(([x, y], m) => (m ? 'L' : 'M') + (x * 400 / n).toFixed(1) + ' ' + (400 - y * 400 / n).toFixed(1)).join('');
+  }
+  return d;
+}
+const plane = (v, inner, label) => {
+  const X = x => 200 + x * 200 / v, Y = y => 200 - y * 200 / v; let g = '';
+  for (let i = -v + 1; i < v; i++) if (i) g += `<path d="M${X(i)} 196v8M196 ${Y(i)}h8"/>`;
+  return `<svg viewBox="0 0 400 400" role="img" aria-label="${label}"><g stroke="var(--mut)" stroke-width="1.5"><path d="M0 200H400M200 0V400"/>${g}</g><g font-size="15" fill="var(--mut)"><text x="388" y="192">x</text><text x="208" y="14">y</text><text x="${X(1) - 4}" y="221">1</text><text x="184" y="${Y(1) + 5}">1</text></g>${inner(X, Y)}</svg>`;
+};
+const path = (d, c, w = 4, x = '') => `<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const dot = (x, y, r = 8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--hit)" stroke="#1b1f2a" stroke-width="2"/>`;
+// 指数格点图：每个格子是一个单项式。cls(a,b) 给格子上色
+function lattice(n, m, cls, o = {}) {
+  const mon = (a, b) => (a ? 'x' + (a > 1 ? `<tspan dy="-6" font-size="11">${a}</tspan>` + (b ? '<tspan dy="6">y</tspan>' : '') : b ? 'y' : '') : b ? 'y' : '1') + (b > 1 ? `<tspan dy="-6" font-size="11">${b}</tspan>` : '');
+  let s = '';
+  for (let a = 0; a <= n; a++) for (let b = 0; b <= m; b++) {
+    const x = 34 + a * 58, y = 14 + (m - b) * 46, c = cls(a, b) || '';
+    s += `<g class="cell ${c}" ${o.click ? `data-c="${a},${b}" tabindex="0" role="button" aria-pressed="${/on|gen/.test(c)}" aria-label="x^${a} y^${b}"` : ''}><rect x="${x}" y="${y}" width="54" height="42" rx="6"/><text x="${x + 27}" y="${y + 27}" text-anchor="middle">${mon(a, b)}</text></g>`;
+  }
+  for (let a = 0; a <= n; a++) s += `<text class="ax" x="${61 + a * 58}" y="${m * 46 + 76}" text-anchor="middle">${a}</text>`;
+  for (let b = 0; b <= m; b++) s += `<text class="ax" x="14" y="${40 + (m - b) * 46}" text-anchor="middle">${b}</text>`;
+  return `<svg class="lat" viewBox="0 0 ${40 + (n + 1) * 58} ${(m + 1) * 46 + 58}" role="${o.click ? 'group' : 'img'}" aria-label="Exponent grid: exponent of x to the right, exponent of y upwards">${s}<text class="ax" x="${(n + 1) * 29 + 34}" y="${(m + 1) * 46 + 52}" text-anchor="middle">exponent of x</text></svg>`;
+}
+const cells = (box, fn) => { box.onclick = e => { const c = e.target.closest('[data-c]'); if (c) fn(c.dataset.c); }; box.onkeydown = e => { const c = e.target.closest('[data-c]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fn(c.dataset.c); } }; };
+// 一步一步走：list 返回 [html]，上一步 / 下一步
+function stepper(box, i, n, draw) {
+  const b = $('.go', box); b.innerHTML = `<button class="btn" data-b ${i ? '' : 'disabled'}>上一步</button><button class="btn main" data-f ${i < n - 1 ? '' : 'disabled'}>下一步</button><span class="small">${i + 1} / ${n}</span>`;
+  $('[data-b]', b).onclick = () => { draw(i - 1); keep(box, i > 1 ? '[data-b]' : '[data-f]'); }; $('[data-f]', b).onclick = () => { draw(i + 1); keep(box, i < n - 2 ? '[data-f]' : '[data-b]'); };
+}
+
+const W = window.WIDGETS = {};
+
+/* ---------- 结式：积木图，公因式和“小倍数能抵消” ---------- */
+W.cancel = box => {
+  let f = [1, 2], g = [2, 3]; const fac = r => r ? `x${r > 0 ? '-' : '+'}${Math.abs(r)}` : 'x';
+  const blk = (r, c, sh) => `<span class="blk ${c} ${sh ? 'sh' : ''}">${tex(fac(r))}</span>`;
+  const sel = (n, i, v) => `<select data-${n}="${i}" aria-label="root ${i + 1} of ${n}">${[0, 1, 2, 3, 4].map(k => `<option ${k === v ? 'selected' : ''}>${k}</option>`).join('')}</select>`;
+  function draw(foc) {
+    // 把 g 里和 f 相同的因式逐个配对
+    const gl = [...g], fs = f.map(r => { const k = gl.indexOf(r); if (k < 0) return false; gl.splice(k, 1); return true; }), fl = [...f], gs = g.map(r => { const k = fl.indexOf(r); if (k < 0) return false; fl.splice(k, 1); return true; });
+    const any = fs.some(Boolean), A = g.filter((_, i) => !gs[i]), B = f.filter((_, i) => !fs[i]), r = f.reduce((p, a) => p * g.reduce((q, b) => q * (a - b), 1), 1) || 0;
+    box.innerHTML = `<div class="row"><span class="cf">roots of ${tex('f')} ${sel('f', 0, f[0])} ${sel('f', 1, f[1])}</span><span class="cg">roots of ${tex('g')} ${sel('g', 0, g[0])} ${sel('g', 1, g[1])}</span></div>
+    <div class="blks"><div>${tex('f=')} ${f.map((x, i) => blk(x, 'f', fs[i])).join('')}</div><div>${tex('g=')} ${g.map((x, i) => blk(x, 'g', gs[i])).join('')}</div></div>
+    <div class="out ${any ? 'zero' : ''}" role="status">${any ? `<b>They share a block.</b> Give each one only the block it is missing:<div class="blks"><div>${A.length ? A.map(x => blk(x, 'g')).join('') : tex('1')} ${tex('\\cdot f\\;=\\;')} ${B.length ? B.map(x => blk(x, 'f')).join('') : tex('1')} ${tex('\\cdot g')}</div></div>The multipliers are smaller than ${tex('g')} and ${tex('f')}. ${tex('\\mathrm{Res}(f,g)=0')}${zh('有共同的积木。各自只补上缺的那一块，两边就一样了，相减等于 0。补的都比原来小。')}`
+      : `<b>No shared block.</b> To make both sides equal, ${tex('f')} needs all of ${tex('g')}, and ${tex('g')} needs all of ${tex('f')}. No small multipliers. ${tex(`\\mathrm{Res}(f,g)=${r}\\neq0`)}${zh('没有共同的积木。要让两边一样，只能整个补上对方，没有更小的办法。')}`}</div>`;
+    keep(box, foc);
+  }
+  box.onchange = e => { const n = 'f' in e.target.dataset ? 'f' : 'g', i = +e.target.dataset[n]; (n === 'f' ? f : g)[i] = +e.target.value; draw(`[data-${n}="${i}"]`); };
+  draw();
+};
+
+/* ---------- 消元：圆和可以移动的直线，影子落在 y 轴上 ---------- */
+W.shadow = box => {
+  let c = 3;
+  box.innerHTML = `<div class="two"><div class="pic"></div><div><label>Move the line 移动直线 ${tex('x+y=c')}<input type="range" min="-4" max="4" step="0.1" value="3"></label><div class="out" role="status"></div></div></div>`;
+  const circ = curve((x, y) => x * x + y * y - 5);
+  const draw = () => {
+    const D = 10 - c * c, ys = Math.abs(D) < 1e-9 ? [c / 2] : D > 0 ? [(c - Math.sqrt(D)) / 2, (c + Math.sqrt(D)) / 2] : [], f = x => String(+x.toFixed(2)), k = +c.toFixed(1), s = (n, t) => n ? (n > 0 ? '+' : '-') + f(Math.abs(n)) + t : '';
+    $('.pic', box).innerHTML = plane(4, (X, Y) => path(circ, 'f') + path(`M${X(c - 4)} ${Y(4)}L${X(c + 4)} ${Y(-4)}`, 'g') + ys.map(y => `<path d="M${X(c - y)} ${Y(y)}H200" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="4 6"/>` + dot(X(c - y), Y(y)) + `<rect x="193" y="${Y(y) - 7}" width="14" height="14" fill="var(--hit)" stroke="#1b1f2a" stroke-width="2"/>`).join(''), 'Circle and line with the shadows of their intersection points on the y-axis');
+    const o = $('.out', box); o.className = 'out ' + (ys.length ? 'zero' : '');
+    o.innerHTML = `<div>Without ${tex('x')} 消去 x 后：</div>${tex(`2y^2${s(-2 * k, 'y')}${s(k * k - 5, '')}=0`, true)}<div>${ys.length ? `${tex('y=' + ys.map(f).join(',\\ '))} are the squares on the ${tex('y')}-axis${zh('方程的根，就是 y 轴上的方块，也就是交点的影子。')}` : `No real ${tex('y')}: the line misses the circle${zh('没有实数根，直线和圆不相交。')}`}</div>`;
+  };
+  $('input', box).oninput = e => { c = +e.target.value; draw(); }; draw();
+};
+
+/* ---------- 钟表算术：哪些数能做除数 ---------- */
+W.clock = box => {
+  let n = 5;
+  function draw(foc) {
+    const N = [...Array(n).keys()], inv = N.map(a => N.find(b => a * b % n === 1 % n && b)), bad = N.filter(a => a && inv[a] === undefined);
+    box.innerHTML = `<div class="row">Clock with ${[2, 3, 4, 5, 6, 7].map(k => `<button class="btn ${k === n ? 'main' : ''}" data-n="${k}" aria-pressed="${k === n}">${k}</button>`).join('')} hours</div>
+    <div class="scrollx"><table class="tb"><tr><th>${tex('\\times')}</th>${N.map(b => `<th>${b}</th>`).join('')}</tr>${N.map(a => `<tr><th>${a}</th>${N.map(b => `<td class="${a * b % n === 1 ? 'z' : ''}">${a * b % n}</td>`).join('')}</tr>`).join('')}</table></div>
+    <div class="out ${bad.length ? '' : 'zero'}" role="status">${bad.length ? `<b>Not a field.</b> The rows ${bad.join(', ')} contain no 1, so you cannot divide by these numbers.${zh(`不是域。第 ${bad.join('、')} 行里没有 1，所以不能除以它们。`)}` : `<b>A field.</b> Every row except 0 contains a 1. ${n > 2 ? `Example: ${tex(`1\\div2=${inv[2]}`)}, because ${tex(`2\\cdot${inv[2]}=${2 * inv[2]}`)}, and ${2 * inv[2]} o'clock is 1.` : ''}${zh('是域。除了 0，每一行都有 1，所以每个非零数都能当除数。')}`}</div>`;
+    keep(box, foc);
+  }
+  box.onclick = e => { const b = e.target.closest('[data-n]'); if (b) { n = +b.dataset.n; draw(`[data-n="${n}"]`); } }; draw();
+};
+
+/* ---------- 群、环、域分类 ---------- */
+W.sort = box => {
+  const N = [['neither', '都不是'], ['group only', '只是群'], ['ring', '环'], ['field', '域']];
+  const I = [['whole numbers $\\mathbb{Z}$ with $+$ and $\\cdot$', '整数', 2, 'You can undo $+$. You cannot undo $\\cdot 2$, because $\\tfrac12$ is not in $\\mathbb{Z}$.', '减法没问题，除法会跑出去。'],
+    ['turning a square by $0°,90°,180°,270°$', '正方形的四个旋转', 1, 'Only one operation: one turn after another. Every turn can be undone.', '只有“接着转”这一种运算，每次都能转回来。'],
+    ['fractions $\\mathbb{Q}$ with $+$ and $\\cdot$', '有理数', 3, 'You can subtract, and divide by everything except $0$.', '加减乘除都行。'],
+    ['$0,1,2,3,\\dots$ with $+$', '自然数，只看加法', 0, 'You cannot undo $+3$: there is no $-3$.', '加了 3 退不回去，因为没有负数，连群都不是。'],
+    ['polynomials $\\mathbb{Q}[x]$ with $+$ and $\\cdot$', '多项式', 2, 'You cannot undo $\\cdot x$, because $1/x$ is not a polynomial.', '和整数一个道理：1/x 不是多项式。'],
+    ['the clock with $5$ hours', '5 小时的钟', 3, '$5$ is prime: $1,2,3,4$ all have inverses, for example $2\\cdot3=6=1$.', '5 是素数，每个非零数都有逆元。'],
+    ['the clock with $6$ hours', '6 小时的钟', 2, '$2$ has no inverse: $2\\cdot b$ is always $0$, $2$ or $4$.', '2 乘谁都得不到 1。'],
+    ['fractions of polynomials $\\mathbb{Q}(x)$', '多项式的分式', 3, 'The inverse of $f/g$ is $g/f$.', '上下颠倒就是逆元。整数变分数，多项式变分式，都是从环到域。']];
+  let i = 0, hit = 0, pick = -1; const RR = s => s.replace(/\$([^$]+)\$/g, (_, m) => tex(m));
+  function draw(foc) {
+    if (i >= I.length) { box.innerHTML = `<div class="out zero" role="status"><b>${hit} / ${I.length}</b>${zh(hit === I.length ? '全部一次答对。群、环、域你已经分清了。' : '再来一轮，看能不能全对。')}</div><div class="row"><button class="btn main" data-re>Again 再来一轮</button></div>`; keep(box, foc); return; }
+    const [t, z, a, w, wz] = I[i], ok = pick === a;
+    box.innerHTML = `<p class="small">${i + 1} / ${I.length}</p><div class="big">${RR(t)}${zh(z)}</div><div class="row">${N.map((n, k) => `<button class="btn ${pick >= 0 && k === a ? 'main' : ''}" data-k="${k}" ${pick >= 0 ? 'disabled' : ''}>${n[0]} ${n[1]}</button>`).join('')}</div>${pick >= 0 ? `<div class="out ${ok ? 'zero' : ''}" role="status"><b>${ok ? 'Right.' : `It is: ${N[a][0]}.`}</b> ${RR(w)}${zh(wz)}</div><div class="row"><button class="btn main" data-nx>${i < I.length - 1 ? 'Next 下一个' : 'Result 看结果'}</button></div>` : ''}`;
+    keep(box, foc);
+  }
+  box.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { pick = +b.dataset.k; if (pick === I[i][2]) hit++; draw('[data-nx]'); } else if ('nx' in b.dataset) { i++; pick = -1; draw('[data-k],[data-re]'); } else { i = hit = 0; pick = -1; draw('[data-k]'); } };
+  draw();
+};
+
+/* ---------- 搭多项式 ---------- */
+W.build = box => {
+  let S = new Set(['2,1', '0,1', '0,0']);
+  function draw(foc) {
+    const p = [...S].map(k => ({e: k.split(',').map(Number), n: 1, d: 1})), d = Math.max(...p.map(t => sum(t.e)));
+    box.innerHTML = `<div class="two"><div>${lattice(4, 4, (a, b) => S.has(a + ',' + b) ? 'on' : '', {click: 1})}</div><div class="out" role="status"><p>${tex('f=' + P.tex(p, 'grlex', ['x', 'y']))}</p><div>${p.length ? `Terms: ${p.length}. Total degree: ${d}.${zh(`${p.length} 项，总次数 ${d}：每个单项式把两个指数加起来，取最大的。`)}` : `The zero polynomial. Its degree is ${tex('-\\infty')}.${zh('零多项式，次数规定为负无穷。')}`}</div></div></div>`;
+    keep(box, foc);
+  }
+  cells(box, k => { S.has(k) ? S.delete(k) : S.add(k); draw(`[data-c="${k}"]`); }); draw();
+};
+
+/* ---------- 理想：不管怎么组合，曲线都穿过公共点 ---------- */
+W.combo = box => {
+  const H = [['1', () => 1], ['y', (x, y) => y], ['x', x => x], ['x-y', (x, y) => x - y], ['0', () => 0], ['-2', () => -2]], V = ['x', 'y']; let a = 1, b = 0;
+  const F = [P.parse('x-1', V), P.parse('y-2', V)], mul = (p, q) => q.reduce((s, t) => P.add(s, P.mul(p, t)), []);
+  function draw(foc) {
+    const p = P.add(mul(F[0], H[a][0] === '0' ? [] : P.parse(H[a][0], V)), mul(F[1], H[b][0] === '0' ? [] : P.parse(H[b][0], V))), w = (s, f) => /^.-./.test(s) || s[0] === '-' ? `(${s})(${f})` : s === '1' ? `(${f})` : `${s}\\,(${f})`;
+    const opt = (n, k) => `<select data-h="${n}">${H.map((h, i) => `<option value="${i}" ${i === k ? 'selected' : ''}>${h[0]}</option>`).join('')}</select>`;
+    box.innerHTML = `<div class="two"><div class="pic">${plane(4, (X, Y) => path(`M${X(1)} 0V400`, 'mut', 2, 'stroke-dasharray="6 6"') + path(`M0 ${Y(2)}H400`, 'mut', 2, 'stroke-dasharray="6 6"') + (p.length ? path(curve((x, y) => H[a][1](x, y) * (x - 1) + H[b][1](x, y) * (y - 2)), 'f') : '') + dot(X(1), Y(2)), 'The curve of the combination always passes through the point (1,2)')}</div>
+    <div><div class="row"><label>${tex('h_1=')} ${opt(0, a)}</label><label>${tex('h_2=')} ${opt(1, b)}</label></div><div class="out" role="status">${tex(w(H[a][0], 'x-1') + '+' + w(H[b][0], 'y-2'), true)}${tex('=' + P.tex(p, 'grlex', V), true)}<div>At ${tex('(1,2)')} this is ${tex('0')}. Always.${zh('随便换 h₁ 和 h₂，蓝线变来变去，但总穿过黄点 (1,2)。')}</div></div></div></div>`;
+    keep(box, foc);
+  }
+  box.onchange = e => { if (e.target.dataset.h === '0') a = +e.target.value; else b = +e.target.value; draw(`[data-h="${e.target.dataset.h}"]`); }; draw();
+};
+
+/* ---------- 辗转相除 ---------- */
+W.euclid = box => {
+  const E = [['x^3-1', 'x^2-1'], ['x^4-1', 'x^3+x^2-x-1'], ['x^2+1', 'x-1']], V = ['x'], t = p => P.tex(p, 'lex', V); let k = 0;
+  function draw(i = 0) {
+    let f = P.parse(E[k][0], V), g = P.parse(E[k][1], V); const rows = [];
+    while (g.length) { const log = [], r = P.rem(f, [g], 'lex', log), q = P.norm(log.filter(s => s.i === 0).map(s => s.t)); rows.push([f, q, g, r]); f = g; g = r; }
+    const n = rows.length + 1, last = i === n - 1, G = P.monic(f, 'lex');
+    box.innerHTML = `${btns(E.map(e => tex(e[0] + ',\\ ' + e[1])), k, 'e')}<div class="scrollx"><table class="eu">${rows.slice(0, i + 1).map(([f, q, g, r]) => `<tr><td>${tex(t(f))}</td><td>${tex('=')}</td><td>${tex(`(${t(q)})`)}</td><td>${tex('\\cdot')}</td><td class="cg">${tex(`(${t(g)})`)}</td><td>${tex('+')}</td><td class="${r.length ? 'cf' : 'z'}">${tex(t(r))}</td></tr>`).join('')}</table></div>
+    <p role="status">${last ? `The last non-zero remainder is ${tex(t(f))}. ${sum(G[0].e) ? `So ${tex(`\\gcd=${t(G)}`)}.${zh('最后一个不是 0 的余数就是最大公因式，首项系数化成 1。')}` : `It is a constant, so ${tex('\\gcd=1')}: the two are coprime.${zh('最后只剩常数，说明没有公因式，两者互素。')}`}` : `Old divisor becomes the new dividend, remainder becomes the new divisor.${zh('左右换班：除数（红）变成下一行的被除数，余数（蓝）变成下一行的除数。')}`}</p><div class="row go"></div>`;
+    stepper(box, i, n, draw); $$('[data-e]', box).forEach(b => b.onclick = () => { k = +b.dataset.e; draw(); keep(box, `[data-e="${k}"]`); });
+  }
+  draw();
+};
+
+/* ---------- 簇：两条曲线，交与并 ---------- */
+W.curves = box => {
+  const E = [['x^2+y^2-4', (x, y) => x * x + y * y - 4], ['y-x^2+2', (x, y) => y - x * x + 2], ['x-y', (x, y) => x - y], ['xy-1', (x, y) => x * y - 1], ['xy', (x, y) => x * y], ['x^2+y^2+1', (x, y) => x * x + y * y + 1]]; let a = 0, b = 2, m = 0;
+  // 交点：从格点出发做 Newton 迭代，去重
+  const meet = (f, g) => { const out = []; for (let i = -4; i <= 4; i += .5) for (let j = -4; j <= 4; j += .5) { let x = i + .13, y = j + .07; for (let k = 0; k < 40; k++) { const h = 1e-6, F = f(x, y), G = g(x, y), fx = (f(x + h, y) - F) / h, fy = (f(x, y + h) - F) / h, gx = (g(x + h, y) - G) / h, gy = (g(x, y + h) - G) / h, D = fx * gy - fy * gx; if (Math.abs(D) < 1e-9) break; x -= (F * gy - G * fy) / D; y -= (G * fx - F * gx) / D; } if (Math.abs(f(x, y)) + Math.abs(g(x, y)) < 1e-7 && Math.abs(x) < 4 && Math.abs(y) < 4 && !out.some(p => Math.hypot(p[0] - x, p[1] - y) < 1e-2)) out.push([x, y]); } return out; };
+  function draw(foc) {
+    const f = E[a], g = E[b], pts = a === b ? [] : meet(f[1], g[1]), opt = (n, k) => `<select data-v="${n}">${E.map((e, i) => `<option value="${i}" ${i === k ? 'selected' : ''}>${e[0].replace(/\^2/g, '²')}</option>`).join('')}</select>`;
+    box.innerHTML = `<div class="row"><label class="cf">${tex('f=')} ${opt('a', a)}</label><label class="cg">${tex('g=')} ${opt('b', b)}</label></div>${btns(['both equations 同时成立', 'at least one 至少一个成立'], m, 'm')}
+    <div class="two"><div class="pic">${plane(4, (X, Y) => path(curve(f[1]), 'f', m ? 5 : 2.5, m ? '' : 'opacity=".55"') + path(curve(g[1]), m ? 'f' : 'g', m ? 5 : 2.5, m ? '' : 'opacity=".55"') + (m ? '' : a === b ? path(curve(f[1]), 'hit', 7) : pts.map(p => dot(X(p[0]), Y(p[1]))).join('')), 'The curves of f and g')}</div>
+    <div class="out" role="status">${m ? `${tex('V(f)\\cup V(g)=V(f\\cdot g)')}<div>Everything blue. One product is enough.${zh('蓝色的全部。f·g = 0 就表示“f = 0 或者 g = 0”。')}</div>` : `${tex('V(f,g)=V(f)\\cap V(g)')}<div>${a === b ? `The same equation twice changes nothing.${zh('同一个方程写两遍，什么也没变。')}` : pts.length ? `${pts.length} real point${pts.length > 1 ? 's' : ''}: ${tex(pts.sort((p, q) => p[0] - q[0]).map(p => `(${+p[0].toFixed(2) || 0},${+p[1].toFixed(2) || 0})`).join('\\ '))}${zh('黄点：两个方程都满足的点。')}` : `No real point: ${tex('V(f,g)=\\emptyset')} over ${tex('\\mathbb{R}')}${zh('实数范围内没有点同时满足，这个簇是空集。')}`}</div>`}</div></div>`;
+    keep(box, foc);
+  }
+  box.onchange = e => { const v = e.target.dataset.v; if (v === 'a') a = +e.target.value; else b = +e.target.value; draw(`[data-v="${v}"]`); }; box.onclick = e => { const t = e.target.closest('[data-m]'); if (t) { m = +t.dataset.m; draw(`[data-m="${m}"]`); } }; draw();
+};
+
+/* ---------- 圆的有理参数化 ---------- */
+W.slope = box => {
+  box.innerHTML = `<div class="two"><div class="pic"></div><div><label>slope 斜率 ${tex('t')}<input type="range" min="-5" max="5" step="0.25" value="0.5"></label><div class="out" role="status"></div></div></div>`;
+  const c = curve((x, y) => x * x + y * y - 1, 2);
+  const draw = t => {
+    const n = Math.round(t * 4), D = 16 + n * n, q = (a, b) => { const f = fr(a, b); return f.d === 1 ? '' + f.n : `${f.n < 0 ? '-' : ''}\\tfrac{${Math.abs(f.n)}}{${f.d}}`; }, x = (1 - t * t) / (1 + t * t), y = 2 * t / (1 + t * t);
+    $('.pic', box).innerHTML = plane(2, (X, Y) => path(c, 'f') + path(`M${X(-2)} ${Y(-t)}L${X(2)} ${Y(3 * t)}`, 'g', 3) + `<circle cx="${X(-1)}" cy="${Y(0)}" r="7" fill="var(--bg)" stroke="var(--g)" stroke-width="3"/>` + dot(X(x), Y(y)), 'A line through (-1,0) meets the unit circle in one more point');
+    $('.out', box).innerHTML = `${tex(`t=${q(n, 4)}`)}${tex(`(x,y)=\\left(${q(16 - n * n, D)},\\ ${q(8 * n, D)}\\right)`, true)}<div>One slope, one point.${zh('每个斜率对应圆上一个点（黄点）。白圈 (−1,0) 永远到不了，那需要竖直的线。')}</div>`;
+  };
+  $('input', box).oninput = e => draw(+e.target.value); draw(.5);
+};
+
+/* ---------- 单项式序：两个单项式比大小 ---------- */
+W.duel = box => {
+  const V = ['x', 'y', 'z']; let m = [[2, 1, 2], [1, 3, 1]]; const T = e => P.tex([{e, n: 1, d: 1}], 'lex', V);
+  function draw(foc) {
+    const [a, b] = m, sa = sum(a), sb = sum(b), i = a.findIndex((x, k) => x !== b[k]), j = 2 - [...a].reverse().findIndex((x, k) => x !== b[2 - k]), eq = i < 0, sg = o => { const c = ORD[o](a, b); return c > 0 ? '\\succ' : c < 0 ? '\\prec' : '='; };
+    const deg = `total degree ${sa} and ${sb}`, why = eq ? ['the same monomial', 'the same monomial', 'the same monomial'] : [`first difference: ${tex(V[i])} has ${a[i]} and ${b[i]}. The larger wins.${zh(`从左往右，第一个不同的是 ${V[i]}，指数大的赢`)}`, sa !== sb ? `${deg}. The larger wins.${zh('总次数大的直接赢')}` : `${deg}: a tie. Then as in lex.${zh('总次数打平，再按 lex 比')}`, sa !== sb ? `${deg}. The larger wins.${zh('总次数大的直接赢')}` : `${deg}: a tie. Last difference: ${tex(V[j])} has ${a[j]} and ${b[j]}. The <b>smaller</b> wins.${zh(`打平后从右往左看，${V[j]} 的指数小的赢`)}`];
+    box.innerHTML = `<div class="duel">${m.map((e, r) => `<div><div class="big ${r ? 'cg' : 'cf'}">${tex(T(e))}</div>${V.map((v, k) => `<label>${tex(v)} <select data-m="${r}${k}">${[0, 1, 2, 3, 4, 5].map(n => `<option ${n === e[k] ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`).join('')}</div>`).join('')}</div>
+    <table class="tl" role="status"><tr><th>order 序</th><th>result 结果</th><th>why 理由</th></tr>${['lex', 'grlex', 'grevlex'].map((o, k) => `<tr><td><b>${o}</b></td><td class="nw">${tex(`${T(a)}${sg(o)}${T(b)}`)}</td><td>${why[k]}</td></tr>`).join('')}</table>`;
+    keep(box, foc);
+  }
+  box.onchange = e => { const k = e.target.dataset.m; m[+k[0]][+k[1]] = +e.target.value; draw(`[data-m="${k}"]`); }; draw();
+};
+
+/* ---------- 多元除法，一步一步 ---------- */
+W.divide = box => {
+  const V = ['x', 'y'], E = [['x*y^2-x', ['x*y-1', 'y^2-1']], ['x^2*y+x*y^2+y^2', ['x*y-1', 'y^2-1']], ['x^3+y^2', ['x^2-y', 'y-1']]]; let k = 0, sw = 0, o = 'lex';
+  function draw(i = 0) {
+    const G = E[k][1].map(s => P.parse(s, V)); if (sw) G.reverse(); const t = p => P.tex(p, o, V), log = [], r = P.rem(P.parse(E[k][0], V), G, o, log), n = log.length + 1, last = i === n - 1, s = log[i], lt = p => t([P.lt(p, o)]);
+    box.innerHTML = `${btns(E.map(e => tex(t(P.parse(e[0], V)))), k, 'e')}<div class="row"><label>order 序 <select data-o>${['lex', 'grlex'].map(x => `<option ${x === o ? 'selected' : ''}>${x}</option>`).join('')}</select></label><button class="btn" data-sw>Swap the divisors 交换除式顺序</button></div>
+    <p>${G.map((g, j) => `<span class="${j ? 'cg' : 'cf'}">${tex(`f_${j + 1}=${t(g)}`)}</span>`).join('， ')}</p>
+    <div class="scrollx"><table class="tl"><tr><th>still to divide 还没除的 ${tex('p')}</th><th>step 这一步</th><th>remainder 余数 ${tex('r')}</th></tr>
+    ${log.slice(0, i + 1).map((s, j) => `<tr class="${j === i ? 'now' : ''}"><td class="nw">${tex(t(s.p))}</td><td>${s.i >= 0 ? `subtract 减去 ${tex(`${t([s.t])}\\cdot f_${s.i + 1}`)}` : `${tex(t([s.l]))} to the remainder 放进余数`}</td><td class="nw">${tex(t(s.i >= 0 ? s.r : [...s.r, s.l]))}</td></tr>`).join('')}${last ? `<tr class="now"><td>${tex('0')}</td><td>done 完成</td><td class="z nw">${tex(t(r))}</td></tr>` : ''}</table></div>
+    <p role="status">${last ? (r.length ? `Remainder ${tex(t(r))}. No term of it is divisible by ${tex(G.map(lt).join('\\text{ or }'))}.${zh('余数里的每一项，都不能再被任何一个首项整除。')}` : `Remainder ${tex('0')}: the polynomial lies in ${tex('\\langle f_1,f_2\\rangle')}.${zh('余数是 0，说明它在这两个多项式生成的理想里。')}`) : `Leading term of ${tex('p')}: ${tex(lt(s.p))}. ${s.i >= 0 ? `${tex(lt(G[s.i]))} divides it. Subtract.${zh(`首项能被 f${s.i + 1} 的首项整除，就减掉一个倍数。`)}` : `No leading term divides it. Move it to the remainder.${zh('谁的首项都除不动它，就把它挪进余数，继续。')}`}`}</p><div class="row go"></div>`;
+    stepper(box, i, n, draw);
+    $$('[data-e]', box).forEach(b => b.onclick = () => { k = +b.dataset.e; draw(); keep(box, `[data-e="${k}"]`); }); $('[data-sw]', box).onclick = () => { sw ^= 1; draw(i ? 99 : 0); keep(box, '[data-sw]'); }; $('[data-o]', box).onchange = e => { o = e.target.value; draw(); keep(box, '[data-o]'); };
+  }
+  const d0 = draw; draw = i => { if (i === 99) { const l = [], G = E[k][1].map(s => P.parse(s, V)); if (sw) G.reverse(); P.rem(P.parse(E[k][0], V), G, o, l); i = l.length; } d0(i); };
+  draw(0);
+};
+
+/* ---------- 楼梯：单项式理想 ---------- */
+const corners = pts => pts.filter(p => !pts.some(q => q !== p && q[0] <= p[0] && q[1] <= p[1] && (q[0] < p[0] || q[1] < p[1])));
+W.stairs = box => {
+  let S = [[3, 0], [1, 2]];
+  function draw(foc) {
+    const c = corners(S), inn = (a, b) => S.some(p => p[0] <= a && p[1] <= b), t = p => P.tex([{e: p, n: 1, d: 1}], 'lex', ['x', 'y']), by = (p, q) => q[0] - p[0], list = a => a.map(p => tex(t(p))).join(', '), extra = S.filter(p => !c.includes(p)), fin = c.some(p => !p[1]) && c.some(p => !p[0]);
+    let left = 0; if (fin) for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) left += !inn(a, b);
+    box.innerHTML = `<div class="two"><div>${lattice(5, 5, (a, b) => c.some(p => p[0] === a && p[1] === b) ? 'gen' : S.some(p => p[0] === a && p[1] === b) ? 'on in' : inn(a, b) ? 'in' : '', {click: 1})}</div>
+    <div class="out" role="status">${S.length ? `<p>${tex('I=\\langle')}${list([...S].sort(by))}${tex('\\rangle')}</p><div>Corners you really need: ${list([...c].sort(by))}${extra.length ? `. Not needed: ${list(extra)}` : ''}.${zh('深黄是拐角，浅黄是被盖住的单项式（都在理想里）。落在楼梯里面的生成元是多余的。')}</div><div>${fin ? `${left} monomials stay outside.${zh(`外面只剩 ${left} 个单项式。`)}` : `Infinitely many monomials stay outside.${zh('外面还有无穷多个：要在两条边上都有拐角，才会只剩有限个。')}`}</div>` : `Click a cell to add a generator.${zh('点格子，加一个生成元。')}`}</div></div><div class="row"><button class="btn" data-clr>Clear 清空</button></div>`;
+    $('[data-clr]', box).onclick = () => { S = []; draw('[data-clr]'); }; keep(box, foc);
+  }
+  cells(box, k => { const p = k.split(',').map(Number), i = S.findIndex(q => q.join() === k); i < 0 ? S.push(p) : S.splice(i, 1); draw(`[data-c="${k}"]`); }); draw();
+};
+
+/* ---------- Gröbner 基：好的生成元和坏的生成元 ---------- */
+W.goodbad = box => {
+  const V = ['x', 'y'], o = 'grlex', G = [['x^2+y', 'x^2'], ['x^2', 'y']].map(g => g.map(s => P.parse(s, V))), F = ['y', 'x*y+y^2', 'x^3+y', 'x+y'].map(s => P.parse(s, V)); let k = 0, t = p => P.tex(p, o, V);
+  function draw(foc) {
+    const r = G.map(g => P.rem(F[k], g, o)), inI = !r[1].length;
+    box.innerHTML = `<p>Test a polynomial 选一个来测试：</p>${btns(F.map(f => tex(t(f))), k, 'e')}<div class="two">${G.map((g, j) => { const c = g.map(p => P.lt(p, o).e); return `<div><h4>${j ? 'Good generators 好的生成元' : 'First generators 原来的生成元'}</h4><p>${tex(`\\{${g.map(t).join(',\\ ')}\\}`)}</p>${lattice(3, 3, (a, b) => c.some(p => p[0] === a && p[1] === b) ? 'gen' : c.some(p => p[0] <= a && p[1] <= b) ? 'in' : '')}<div class="out ${r[j].length ? '' : 'zero'}">remainder 余数 ${tex(t(r[j]))}</div></div>`; }).join('')}</div>
+    <p role="status">${inI ? `${tex(t(F[k]))} <b>is</b> in the ideal. ${r[0].length ? `The good generators see it, the first ones do not.${zh('它其实在理想里。好的生成元余数是 0，原来的却给出非零余数，漏判了。')}` : `Both see it.${zh('在理想里，这次两组都判断对了。')}`}` : `${tex(t(F[k]))} is <b>not</b> in the ideal. With good generators a non-zero remainder is a proof.${zh('不在理想里。用好的生成元，余数不为 0 就是证明。')}`}</p>`;
+    keep(box, foc);
+  }
+  box.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { k = +b.dataset.e; draw(`[data-e="${k}"]`); } }; draw();
+};
+
+/* ---------- S-多项式 ---------- */
+W.spoly = box => {
+  const V = ['x', 'y'], o = 'grlex', E = [['x^2+y', 'x*y+1'], ['x^3-2*x*y', 'x^2*y-2*y^2+x'], ['2*x^2+1', '3*y^2-x']]; let k = 0;
+  function draw(i = 0) {
+    const [f, g] = E[k].map(s => P.parse(s, V)), t = p => P.tex(p, o, V), a = P.lt(f, o), b = P.lt(g, o), {L, u, v, s} = P.spoly(f, g, o), T = x => t([x]), one = x => ({...x, n: 1, d: 1});
+    const st = [`Leading terms: <span class="cf">${tex(T(a))}</span> and <span class="cg">${tex(T(b))}</span>.${zh('先圈出两个首项。')}`, `Smallest monomial that both divide: ${tex(T(L))}. In the grid: go right and up until you are above both.${zh('找最小公倍数：每个变量取较大的指数。在格子里就是同时在两者右上方的第一个格子。')}`, `Multiply so that both leading terms become ${tex(T(L))}:${tex(`${T(u)}\\cdot f=${t(P.mul(f, u))}`, true)}${tex(`${T(v)}\\cdot g=${t(P.mul(g, v))}`, true)}${zh('各乘一个因子，让两个首项变得一模一样。')}`, `Subtract. The leading terms cancel:${tex(`S(f,g)=${t(s)}`, true)}${zh('相减，首项抵消，藏在下面的东西就露出来了。')}`];
+    const at = (x, p, q) => x.e[0] === p && x.e[1] === q;
+    box.innerHTML = `${btns(E.map((_, n) => 'Pair ' + (n + 1)), k, 'e')}<p><span class="cf">${tex('f=' + t(f))}</span>， <span class="cg">${tex('g=' + t(g))}</span> <span class="small">(grlex)</span></p><div class="two"><div>${lattice(3, 3, (p, q) => i && at(L, p, q) ? 'gen' : at(a, p, q) ? 'cF' : at(b, p, q) ? 'cG' : i > 2 && s.some(x => at(x, p, q)) ? 'in' : '')}</div><div class="out" role="status">${st[i]}</div></div><div class="row go"></div>`;
+    stepper(box, i, 4, draw); $$('[data-e]', box).forEach(b => b.onclick = () => { k = +b.dataset.e; draw(); keep(box, `[data-e="${k}"]`); });
+  }
+  draw();
+};
+
+/* ---------- Buchberger 算法 ---------- */
+function buchberger(F, o) {                           // 返回每一步的记录
+  let G = [...F], done = new Set(), log = [{t: 'start', G}];
+  for (;;) {
+    const R = []; let zero = 0;
+    for (let j = 0; j < G.length; j++) for (let i = 0; i < j; i++) { if (done.has(i + ',' + j)) continue; done.add(i + ',' + j); const s = P.spoly(G[i], G[j], o).s, r = P.rem(s, G, o); if (r.length) { R.push(r); log.push({t: 'new', i, j, s, r, G: [...G, ...R]}); } else zero++; }
+    if (!R.length) { log.push({t: 'stop', zero, G}); break; } G = [...G, ...R];
+  }
+  let M = G.map(g => P.monic(g, o)); M = M.filter((g, i) => !M.some((h, j) => j !== i && P.divides(P.lt(h, o), P.lt(g, o)) && (P.lt(h, o).e.join() !== P.lt(g, o).e.join() || j < i))); log.push({t: 'min', G: M});
+  const red = M.map((g, i) => P.rem(g, M.filter((_, j) => j !== i), o)); log.push({t: 'red', G: red}); return log;
+}
+window.POLY.buchberger = buchberger;
+W.buch = (box, d) => {
+  const V = ['x', 'y'], E = [['lecture 课堂例子', ['x^3-2*x*y', 'x^2*y-2*y^2+x'], 'grlex'], ['circle, line 圆和直线', ['x^2+y^2-5', 'x+y-3'], 'lex'], ['linear 线性', ['x+2*y-4', 'x-y-1'], 'lex']]; let k = +(d && d.k || 0);
+  function draw(i = 0) {
+    const o = E[k][2], L = buchberger(E[k][1].map(s => P.parse(s, V)), o), s = L[i], t = p => P.tex(p, o, V), was = i ? L[i - 1].G.length : 0, c = s.G.map(p => P.lt(p, o).e), g = n => `g_{${n + 1}}`;
+    const say = {start: () => `Start with the given polynomials. Look only at the leading terms: they cover the yellow cells.${zh('从给定的多项式开始。只看首项，它们盖住黄色的格子。')}`,
+      new: () => `${tex(`S(${g(s.i)},${g(s.j)})=${t(s.s)}`, true)}Remainder ${tex(t(s.r))}. Not ${tex('0')}, so it is new: add it as ${tex(g(s.G.length - 1))}. The staircase grows.${zh('余数不是 0，说明首项里漏了东西。把它加进来，楼梯变大。')}`,
+      stop: () => `All ${s.zero ? s.zero + ' ' : ''}remaining pairs have remainder ${tex('0')}. By the S-pair criterion this is a Gröbner basis. Stop.${zh('剩下的每一对余数都是 0。按 S-对判别法，已经是 Gröbner 基，停。')}`,
+      min: () => `Clean up 1: make the leading coefficients ${tex('1')} and drop every polynomial whose leading term is covered by another one. The staircase does not change.${zh('整理第一步：首项系数化成 1，扔掉首项被别人盖住的。楼梯不变，所以还是 Gröbner 基。这叫极小基。')}`,
+      red: () => `Clean up 2: replace each one by its remainder modulo the others. This is <b>the</b> reduced Gröbner basis. It is unique.${zh('整理第二步：每个都除以其他的，取余数。得到约化 Gröbner 基，只有唯一一组。')}`}[s.t]();
+    box.innerHTML = `${btns(E.map(e => e[0]), k, 'e')}<div class="two"><div><ol class="gl">${s.G.map((p, n) => `<li class="${s.t === 'new' && n >= was ? 'nw1' : ''}">${tex(`${g(n)}=${t(p)}`)}</li>`).join('')}</ol>${lattice(3, 3, (a, b) => c.some(p => p[0] === a && p[1] === b) ? 'gen' : c.some(p => p[0] <= a && p[1] <= b) ? 'in' : '')}</div><div class="out" role="status">${say}<p class="small">order 序：${o}</p></div></div><div class="row go"></div>`;
+    stepper(box, i, L.length, draw); $$('[data-e]', box).forEach(b => b.onclick = () => { k = +b.dataset.e; draw(); keep(box, `[data-e="${k}"]`); });
+  }
+  draw();
+};
+}

@@ -1,0 +1,533 @@
+/* 第 1 章：交换环与理想。写法说明见 lesson-resultants.js 和 app.js 的 MD()；“=== ” 是“人话 + 对到定义”的一块。 */
+{
+const T = String.raw;
+Object.assign(window.CHAPTERS, {'ch-ring': {topic:'ring', zh:'交换环与理想', en:'Rings and ideals', de:'Ringe und Ideale', lessons:['l-field','l-poly','l-ideal','l-gcd'],
+  intro:T`
+=== What is this chapter about? // 这一章讲什么？
+We take a few equations and ask: which other equations follow from them? To answer, we need numbers to calculate with, polynomials to write the equations, and a name for "everything that follows".
+// 手里有几个方程，能推出哪些别的方程？为了说清楚这件事，要有能计算的数、写方程用的多项式，还要给“能推出的全部方程”起个名字。
+=> Numbers: a **field** $k$ (compare: group, ring, field in lesson 1). Equations: **polynomials** in $k[x_1,\dots,x_n]$. Everything that follows: an **ideal**. // 数对应域，方程对应多项式，“全部推论”对应理想。
+
+=== What is it for? // 有什么用？
+Once we speak about the whole collection instead of the few given equations, we may replace ugly equations by nice ones without changing the solutions.
+// 把眼光从“这几个方程”换成“全部推论”，就可以把难看的方程换成好看的，解不会变。
+=> If $\langle f_1,\dots,f_s\rangle=\langle g_1,\dots,g_t\rangle$, then $V(f_1,\dots,f_s)=V(g_1,\dots,g_t)$. (1.4.6) // 理想相同，解集就相同。
+
+=== Why does it work? // 为什么成立？
+If two things are $0$, their sum is $0$, and any multiple of them is $0$. So all these combinations are $0$ at every solution.
+// 两个东西都是 $0$，加起来还是 $0$，乘上什么也还是 $0$。所以这些组合在每个解上都是 $0$。
+=> $f_i(a)=0$ for all $i$ implies $(h_1f_1+\dots+h_sf_s)(a)=0$.
+
+=== A small example // 小例子
+From $x=1$ and $y=2$ you know at once that $xy=2$. In polynomials: $y(x-1)+(y-2)=xy-2$.
+// 由 $x=1,\ y=2$ 马上知道 $xy=2$。用多项式写，就是把两个方程各乘一点再相加。
+=> $xy-2\in\langle x-1,\ y-2\rangle$ // 所以 $xy-2$ 属于这两个生成的理想。
+
+### The big picture // 宏观视角
+
+**The new idea.** Do not study one equation. Study the set of all its consequences. A set with good rules is easier to handle than a list of formulas.
+// 新思路：不盯着一个方程，而是研究它的全部推论。带规则的集合，比一堆零散公式好处理。
+
+**The link to linear algebra.** A linear subspace is closed under sums and under multiples by **numbers**. An ideal is closed under sums and under multiples by **polynomials**. So an ideal is like a subspace with stronger multipliers.
+// 和线性代数的联系：子空间允许乘数，理想允许乘多项式。把理想想成“乘数更厉害的子空间”。
+
+!! One variable is easy: every ideal has a single generator, the gcd. Several variables are hard, and that is why the course needs Gröbner bases.
+// 一个变量很简单，每个理想只要一个生成元。多个变量就难了，所以后面才需要 Gröbner 基。`}});
+
+window.LESSONS['l-field'] = {concept:'field', zh:'群、环、域', en:'Group, ring, field', minutes:12,
+  goal:T`After this lesson you can tell group, ring and field apart with one question: what can you undo? // 学完只用一个问题就能分清群、环、域：什么能撤销？`,
+  steps:[
+  {name:'Tell them apart 一眼分清', lvl:'must', min:4, html:T`
+Do not learn three definitions. Learn **one question**: which steps can you undo?
+// 别背三个定义，只记**一个问题**：哪些步骤能撤销？
+
+=== Group: one operation, and you can undo it // 群：一种运算，做了能撤销
+Walk $3$ steps forward, then $3$ steps back, and you are where you started. Turn a square by $90°$, then turn it back.
+// 往前走 $3$ 步，再退 $3$ 步，回到原地。把正方形转 $90°$，再转回来。只有一种动作，而且能撤销。
+=> A set with **one** operation: brackets do not matter, there is a neutral element, and every element has an **inverse**. // “撤销”在定义里叫逆元，“什么都不做”叫单位元。
+
+=== Ring: two operations, only $+$ can be undone // 环：两种运算，只有加法能撤销
+Whole numbers: add $3$, undo it with $-3$. But multiply by $3$, and you cannot always go back: $1\div3$ is not a whole number.
+// 整数：加 $3$ 可以用减 $3$ 撤销；乘 $3$ 却不一定能撤销，$1\div3$ 不是整数。
+=> With $+$ it is a commutative group. There is also $\cdot$ with a $1$, and $a(b+c)=ab+ac$. Inverses for $\cdot$ are **not** required. // 本课的环默认乘法可交换，并且有 $1$。
+
+=== Field: two operations, both can be undone // 域：两种运算，都能撤销
+Fractions: add and subtract, multiply and divide. The only thing you cannot undo is multiplying by $0$.
+// 分数：加了能减，乘了能除。唯一撤销不了的，是乘以 $0$。
+=> A commutative ring with $1\neq0$ in which every $a\neq0$ has an inverse for $\cdot$. // 域就是“非零元素都能当除数”的环。
+
+### Side by side // 并排对比
+
+<div class="scrollx"><table class="cmp"><thead><tr><th>Can you …? 能不能</th><th>Group 群<br>$(\mathbb{Z},+)$</th><th>Ring 环<br>$\mathbb{Z}$</th><th>Field 域<br>$\mathbb{Q}$</th></tr></thead><tbody>
+<tr><td>do the first operation 做第一种运算</td><td>yes</td><td>yes, $+$</td><td>yes, $+$</td></tr>
+<tr><td>undo it 撤销它</td><td>yes</td><td>yes, $-$</td><td>yes, $-$</td></tr>
+<tr><td>do a second operation 做第二种运算</td><td class="no">no</td><td>yes, $\cdot$</td><td>yes, $\cdot$</td></tr>
+<tr><td>undo the second one 撤销第二种</td><td class="no">no</td><td class="no">not always</td><td>yes, $\div$ (except by $0$)</td></tr></tbody></table></div>
+
+Each step to the right adds one ability. So every field is a ring, and every ring is a group if you look only at $+$.
+// 每往右一格，就多一项能力。所以域一定是环，环只看加法就是群。反过来不成立。
+
+!! Group: undo one. Ring: undo only $+$. Field: undo both.
+// 群：一种能撤销。环：两种运算，只有加法能撤销。域：两种都能撤销。
+
+### Try it: sort them // 动手：分一分
+
+Give the **highest** name that fits. You see the reason at once.
+// 选最高的那一级，马上能看到理由。
+
+<div data-w="sort"></div>`},
+  {name:'Fields 域', lvl:'use', min:3, html:T`
+=== What is it? // 是什么？
+A field is a number world where you can add, subtract, multiply and divide, and you never fall out of it. A ring is the same world, but division may fail.
+// 域就是加减乘除都能放心做的数的世界，算来算去不会跑出去。环差一点：除法可能做不了。
+=> A **field** is a commutative ring with $1\neq0$ in which every $a\neq0$ has an inverse $a^{-1}$ with $a\cdot a^{-1}=1$. // “能除以 $a$”就是“$a$ 有逆元”。
+
+=== What is it for? // 有什么用？
+The coefficients of our polynomials come from a field. We need division all the time: to solve $3x=5$, and to divide polynomials.
+// 多项式的系数取自一个域。解 $3x=5$ 要除以 $3$，多项式做除法也要除以首项系数。
+=> "Let $k$ be a field" at the start of a theorem means: we may divide by every non-zero coefficient. // 定理开头写“设 $k$ 是域”，意思就是系数可以放心相除。
+
+=== Why this name for so little? // 为什么要专门起名字？
+Linear algebra, polynomial division and the gcd use only these rules, not special facts about real numbers. So one proof works for $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ and even for finite worlds.
+// 高斯消元、多项式除法只用到这几条规则，和实数的其他性质无关。证明一次，到处能用。
+
+=== A small example // 小例子
+In $\mathbb{Q}$ you can compute $1\div2$. In $\mathbb{Z}$ you cannot: the result $\tfrac12$ is not an integer.
+// $\mathbb{Q}$ 里 $1\div2$ 还在 $\mathbb{Q}$ 里；整数里 $1\div2$ 就跑出去了。
+=> $\mathbb{Q},\mathbb{R},\mathbb{C}$ are fields. $\mathbb{Z}$ and $k[x]$ are rings, but not fields.
+
+### Try it: clock arithmetic // 动手：钟表算术
+
+On a clock with $5$ hours, $3\cdot2=6$ is the same as $1$. A yellow cell means: these two are inverse to each other. When is every non-zero row served?
+// 在 5 小时的钟上，$6$ 点就是 $1$ 点。黄格表示这两个数互为逆元。哪些钟上，每个非零行都有黄格？
+
+<div data-w="clock"></div>
+
+You always get a field for a prime number of hours, and never otherwise.
+// 小时数是素数时才是域。$6=2\cdot3$ 的钟上，$2\cdot3=0$，所以 $2$ 和 $3$ 都没有逆元。`},
+  {name:'Definition 正式定义', lvl:'use', min:3, html:T`
+A commutative ring is a set with $+$ and $\cdot$ and the rules you know from school. Sort them into three groups and nothing is left to memorise.
+// 交换环的公理看着多，其实就是小学学过的规则。分成三组就不用背了。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Group 分组</th><th>Rules 规则</th><th>In $\mathbb{Z}$</th></tr></thead><tbody>
+<tr><td>Adding 加法</td><td>order and brackets do not matter, there is $0$, there is $-a$</td><td>$3+(-3)=0$</td></tr>
+<tr><td>Multiplying 乘法</td><td>order and brackets do not matter, there is $1$</td><td>$1\cdot7=7$</td></tr>
+<tr><td>Both together 两者一起</td><td>$a(b+c)=ab+ac$</td><td>$2(3+4)=6+8$</td></tr>
+<tr><td><b>Only for fields</b> 域才有</td><td>every $a\neq0$ has $a^{-1}$, and $1\neq0$</td><td>fails: $2$ has no inverse</td></tr></tbody></table></div>
+
+### Counterexamples // 反例
+
+**$k[x]$ is not a field.** The polynomial $x$ has no inverse: $x\cdot g$ has degree at least $1$ for every $g\neq0$, so it is never the constant $1$.
+// $k[x]$ 不是域：$x$ 乘上任何非零多项式，次数至少是 $1$，不可能等于常数 $1$。
+
+**The field matters for roots.** $x^2+1$ has no root in $\mathbb{R}$ but has $\pm i$ in $\mathbb{C}$. A field in which every non-constant polynomial has a root is called **algebraically closed**. $\mathbb{C}$ is (1.1.11), $\mathbb{Q}$ and $\mathbb{R}$ are not.
+// 有没有根要看在哪个域里。每个非常数多项式都有根的域叫代数闭域。$\mathbb{C}$ 是，$\mathbb{R}$ 不是。后面的零点定理就要靠这一点。
+
+!! Field: you can divide by every non-zero element. Algebraically closed: every non-constant polynomial has a root.
+// 域管的是除法，代数闭管的是根。两件事不要混。`},
+  {name:'Practice 练习与口试', lvl:'use', min:2, html:T`
+<div class="quiz" data-q="f1"></div>
+
+<div class="quiz" data-q="f2"></div>
+
+<div class="quiz" data-q="f3"></div>
+
+### Oral questions // 口试问答
+
++++ Group, ring, field: explain the difference. // 说说群、环、域的区别
+
+A group has one operation, and every step can be undone. A ring has two operations, and only addition can always be undone. In a field both can be undone, except multiplication by $0$. Examples: rotations of a square, $\mathbb{Z}$, $\mathbb{Q}$.
+// 按“能撤销什么”来讲，三句话加三个例子就够了。
+
++++
+
++++ What is the difference between a ring and a field? // 环和域有什么区别？
+
+In a field every non-zero element has a multiplicative inverse. $\mathbb{Z}$ is a ring but not a field, because $2$ has no inverse in $\mathbb{Z}$.
+// 先说定义，再马上给反例。
+
++++
+
++++ Why can a finite field never be algebraically closed? // 有限域为什么不可能代数闭？
+
+Multiply $(x-a)$ over all elements $a$ and add $1$. This polynomial has the value $1$ everywhere, so it has no root.
+// 把所有元素对应的 $x-a$ 乘起来再加 $1$，代入谁都得 $1$，没有根。
+
++++
+
+<p><button class="btn main" id="addCards">加入复习并开始</button></p>`}],
+  cards:[['f-1',T`What is a field? // 域是什么？`,T`A commutative ring with $1\neq0$ where every non-zero element has an inverse. // 除了 $0$，谁都能当除数。`],
+    ['f-4',T`Group, ring, field: which steps can you undo? // 群、环、域，各能撤销什么？`,T`Group: the one operation. Ring: $+$ but not always $\cdot$. Field: $+$ and $\cdot$ (except multiplying by $0$). // 一种；只有加法；两种都能。`],
+    ['f-5',T`One example each: a group, a ring that is not a field, a field. // 各举一例`,T`Rotations of a square; $\mathbb{Z}$; $\mathbb{Q}$. // 正方形的旋转、整数、有理数。`],
+    ['f-2',T`A ring that is not a field? // 举一个不是域的环`,T`$\mathbb{Z}$: $2$ has no inverse. Also $k[x]$: $x$ has no inverse.`],
+    ['f-3',T`Algebraically closed means … // 代数闭是什么意思？`,T`Every non-constant polynomial in $k[x]$ has a root in $k$. Example: $\mathbb{C}$. // $\mathbb{R}$ 不是，因为 $x^2+1$。`]]};
+
+window.LESSONS['l-poly'] = {concept:'poly', zh:'多项式和单项式', en:'Polynomials and monomials', minutes:8,
+  goal:T`After this lesson you can read $\sum_\alpha c_\alpha x^\alpha$ without fear. // 学完看到 $\sum_\alpha c_\alpha x^\alpha$ 不再发怵。`,
+  steps:[
+  {name:'Plain words 说人话', lvl:'use', min:3, html:T`
+=== What is it? // 是什么？
+A monomial is one building block, like $x^2y$. A polynomial is a finite pile of blocks, each with a number in front.
+// 单项式是一块积木，比如 $x^2y$。多项式是有限块积木，每块前面配一个数。
+=> $x^\alpha:=x_1^{\alpha_1}\cdots x_n^{\alpha_n}$ is a **monomial**, and $f=\sum_\alpha c_\alpha x^\alpha$ with only finitely many $c_\alpha\neq0$ is a **polynomial**. // $\alpha$ 只是把各个指数排成一列。
+
+=== What is it for? // 有什么用？
+Everything in this course is written with polynomials: circles, robot arms, chemical reactions. A computer stores one as a short list of exponents and numbers.
+// 圆、机械臂、化学反应都能写成多项式方程。计算机只要存一张“指数和系数”的小表。
+
+=== Why is it written so strangely? // 为什么写得这么怪？
+With three variables you would need three exponents each time. Writing $\alpha=(2,1,0)$ once is shorter than writing $x^2y^1z^0$ again and again.
+// 变量一多，每次写一串指数太累，所以打包成一个向量。
+=> $\alpha\in\mathbb{Z}^n_{\ge0}$ is the **exponent vector**, and $|\alpha|=\alpha_1+\dots+\alpha_n$ is the **total degree**.
+
+=== A small example // 小例子
+$f=3x^2y-5y+1$ has three blocks. In the list: $(2,1)$ with $3$, $(0,1)$ with $-5$, $(0,0)$ with $1$.
+// 三块积木，对应三个指数向量和三个系数。
+=> $c_{(2,1)}=3,\ c_{(0,1)}=-5,\ c_{(0,0)}=1$, all other $c_\alpha=0$. $\deg f=2+1=3$.
+
+### Try it: build a polynomial // 动手：搭一个多项式
+
+Each cell is one monomial. Click cells to put them in or take them out. This grid comes back in every Gröbner lesson.
+// 每个格子就是一个单项式，点一下放进去，再点一下拿出来。这张格子图后面会一直用到。
+
+<div data-w="build"></div>`},
+  {name:'Definition 正式定义', lvl:'use', min:3, html:T`
+<blockquote class="en"><b>Definition 1.1.2.</b> A polynomial $f$ in $x_1,\dots,x_n$ with coefficients in $k$ is a formal expression $f=\sum_\alpha c_\alpha x^\alpha$ with $\alpha\in\mathbb{Z}^n_{\ge0}$ and $c_\alpha\in k$, where $c_\alpha\neq0$ for only finitely many $\alpha$. The set of all these is $k[x_1,\dots,x_n]$.</blockquote>
+
+<div class="scrollx"><table class="map"><thead><tr><th>In the definition 定义里</th><th>$3x^2y-5y+1$</th><th>Meaning 意思</th></tr></thead><tbody>
+<tr><td>term $c_\alpha x^\alpha$, $c_\alpha\neq0$</td><td>$3x^2y$</td><td>block with its number<span class="zhn">项 = 系数加单项式</span></td></tr>
+<tr><td>monomial $x^\alpha$</td><td>$x^2y$</td><td>block without the number<span class="zhn">单项式不带系数</span></td></tr>
+<tr><td>finitely many</td><td>$3$ terms</td><td>$1+x+x^2+\cdots$ is not allowed<span class="zhn">不许无穷多项</span></td></tr>
+<tr><td>formal expression</td><td>the list of coefficients</td><td>not a function<span class="zhn">是式子，不是函数</span></td></tr></tbody></table></div>
+
+### A polynomial is not a function // 多项式不是函数
+
+Take the field $\mathbb{F}_2=\{0,1\}$ and $f=x^2+x$. Then $f(0)=0$ and $f(1)=1+1=0$. The function is always $0$, but the polynomial is not the zero polynomial: its coefficients are $1,1,0$.
+// 在只有 $0,1$ 的域里，$x^2+x$ 代入谁都是 $0$，可它本身不是零多项式，因为系数不全是 $0$。
+
+!! Over an **infinite** field the difference disappears: $f$ is the zero polynomial if and only if $f(a)=0$ for all $a\in k^n$. (1.1.8)
+// 域有无穷多个元素时，“处处为 $0$”就等于“系数全是 $0$”。
+
+<div class="derive" data-d="p1"></div>
+
+### The big picture // 宏观视角
+
+$k[x_1,\dots,x_n]$ is an infinite-dimensional vector space. The monomials are a basis, and a polynomial is a vector with finitely many non-zero entries. What is new compared with linear algebra: you can also **multiply** two vectors.
+// 多项式全体是一个无穷维向量空间，单项式是基，系数就是坐标。比线性代数多出来的，是两个“向量”还能相乘。`},
+  {name:'Practice 练习与口试', lvl:'use', min:2, html:T`
+<div class="quiz" data-q="p1"></div>
+
+<div class="quiz" data-q="p2"></div>
+
+<div class="quiz" data-q="p3"></div>
+
+### Oral questions // 口试问答
+
++++ Is a polynomial the same as a polynomial function? // 多项式和多项式函数一样吗？
+
+No. A polynomial is given by its coefficients, a function by its values. Over $\mathbb{F}_2$, $x^2+x$ and $0$ are different polynomials with the same function. Over an infinite field the two can be identified.
+// 先答“不一样”，再举 $\mathbb{F}_2$ 的例子，最后说无穷域上可以等同。
+
++++
+
+<p><button class="btn main" id="addCards">加入复习并开始</button></p>`}],
+  derive:{p1:{title:T`Why? The case of one variable // 为什么？先看一个变量`, hints:[
+    T`Suppose $f\in k[x]$ is not the zero polynomial and has degree $d$. How many roots can it have? // 非零的 $d$ 次多项式最多有几个根？`,
+    T`Each root $a$ lets us split off a factor $x-a$, and the degree drops by $1$. So there are at most $d$ roots. // 每有一个根就能提出一个因子，次数降 1。`,
+    T`But $k$ is infinite, and $f(a)=0$ for **all** $a$. // 可是域里有无穷多个元素，每个都是根。`],
+    done:T`<p class="en">Infinitely many roots, but at most $d$ are possible: a contradiction. So $f$ must be the zero polynomial. For more variables, repeat the argument one variable at a time (induction on $n$).<span class="zhn">根太多了，矛盾，所以 $f$ 只能是零多项式。多个变量时，一次处理一个变量，用归纳法。</span></p>`}},
+  cards:[['p-1',T`What does $x^\alpha$ mean for $\alpha=(2,0,3)$? // $x^\alpha$ 是什么？`,T`$x_1^2x_3^3$, a monomial of total degree $5$. // 指数打包成向量。`],
+    ['p-2',T`Give a non-zero polynomial that is $0$ as a function. // 不是零多项式，但处处取 $0$`,T`$x^2+x$ over $\mathbb{F}_2$. This happens only over finite fields. // 只在有限域上发生。`]]};
+
+window.LESSONS['l-ideal'] = {concept:'ideal', zh:'理想', en:'Ideals', minutes:15,
+  goal:T`After this lesson you can explain an ideal in one sentence and test whether a polynomial lies in it. // 学完能用一句话讲清理想，并会判断一个多项式在不在里面。`,
+  steps:[
+  {name:'Plain words 说人话', lvl:'must', min:4, html:T`
+=== What is it? // 是什么？
+You have some equations. The ideal is the collection of **everything you can get from them** by multiplying with anything and adding up.
+// 手里有几个方程，理想就是由它们“乘上任意东西再相加”能得到的全部。
+=> $\langle f_1,\dots,f_s\rangle=\{h_1f_1+\dots+h_sf_s:\ h_i\in k[x_1,\dots,x_n]\}$ is the **ideal generated by** $f_1,\dots,f_s$. // 尖括号读作“由它们生成的理想”。
+
+=== What is it for? // 有什么用？
+Solving equations means replacing them by simpler ones. The ideal tells you which replacements are allowed: choose any other generators of the same ideal, and the solutions stay the same.
+// 解方程就是不断换成更简单的方程。只要生成的理想没变，解就没变。
+=> $\langle f_1,\dots,f_s\rangle=\langle g_1,\dots,g_t\rangle\ \Rightarrow\ V(f_1,\dots,f_s)=V(g_1,\dots,g_t)$. (1.4.6)
+
+=== Why does it work? // 为什么成立？
+At a solution every $f_i$ is $0$. Then $h_1\cdot0+\dots+h_s\cdot0=0$ too. So everything in the ideal is $0$ at every solution.
+// 在解的地方，每个 $f_i$ 都是 $0$，随便怎么组合还是 $0$。
+=> If $a\in V(f_1,\dots,f_s)$ and $g\in\langle f_1,\dots,f_s\rangle$, then $g(a)=0$.
+
+=== A small example // 小例子
+$x-1=0$ and $y-2=0$ give $xy-2=0$, because $y(x-1)+1\cdot(y-2)=xy-2$.
+// 第一个乘 $y$，第二个乘 $1$，加起来正好是 $xy-2$。
+=> $h_1=y,\ h_2=1$, so $xy-2\in\langle x-1,\ y-2\rangle$.
+
+### Try it: mix the equations // 动手：随便组合
+
+The dashed lines are $x-1=0$ and $y-2=0$. Choose multipliers and watch the blue curve of the combination.
+// 虚线是两个原来的方程。随便选乘数，看组合出来的蓝色曲线。
+
+<div data-w="combo"></div>
+
+### The big picture // 宏观视角
+
+An ideal is to polynomials what a span is to vectors. The difference is the multipliers: numbers in a span, whole polynomials in an ideal. So ideals are much bigger, and generators can hide relations that you do not see at once.
+// 理想就像线性代数里的“张成”，只是乘数从数换成了多项式。因此理想大得多，生成元里藏着一眼看不出来的关系。整个 Gröbner 基理论就是为了把它们找出来。
+
+!! An ideal is the set of all consequences of some equations, made by multiplying and adding.
+// 理想就是“全部推论”。`},
+  {name:'Definition 正式定义', lvl:'must', min:4, html:T`
+### From the example to the definition // 从例子到定义
+
+Look at the set $I$ of everything we can build from $x-1$ and $y-2$. What do we notice?
+// 观察由 $x-1$ 和 $y-2$ 能搭出来的全部东西，会发现三条规律。
+
+1. $0$ is in it: multiply everything by $0$.
+2. The sum of two members is a member: just add the recipes.
+3. Any polynomial times a member is a member: multiply the recipe.
+// ① 全乘 $0$ 就得到 $0$。② 两个配方相加还是配方。③ 配方整体乘一个多项式，还是配方。
+
+Now forget the generators and keep only the three rules. That is the definition.
+// 把具体的生成元忘掉，只留下这三条规律，就是正式定义。
+
+<blockquote class="en"><b>Definition 1.4.1.</b> A subset $I\subseteq k[x_1,\dots,x_n]$ is an <b>ideal</b> if
+<br>(a) $0\in I$;
+<br>(b) $f,g\in I$ implies $f+g\in I$;
+<br>(c) $h\in k[x_1,\dots,x_n]$ and $f\in I$ imply $hf\in I$.</blockquote>
+
+<div class="scrollx"><table class="map"><thead><tr><th></th><th>Subspace 子空间</th><th>Ideal 理想</th></tr></thead><tbody>
+<tr><td>contains $0$</td><td>yes</td><td>yes</td></tr><tr><td>closed under $+$</td><td>yes</td><td>yes</td></tr>
+<tr><td>closed under multiples by</td><td>numbers $c\in k$</td><td>polynomials $h\in k[x_1,\dots,x_n]$</td></tr></tbody></table></div>
+
+!! Zero, sums, and **multiples by anything**.
+// 三个条件的口诀：有零，加法不出去，**乘谁都不出去**。
+
+### Not ideals // 不是理想的例子
+
+**All polynomials of degree at most $1$.** The sum is fine, but $x\cdot x=x^2$ falls out.
+// 次数不超过 $1$ 的多项式：相加没问题，乘一个 $x$ 就跑出去了。它是子空间，不是理想。
+
+**All constants $k$.** $1$ is in it, but $x\cdot1=x$ is not. In general: if $1\in I$, then $I$ is everything.
+// 全体常数：$1$ 在里面，乘 $x$ 就出去了。反过来，理想里一旦有 $1$，就什么都有了。
+
+### From points back to equations // 从点回到方程
+
+For a set of points $X$, let $I(X)$ be all polynomials that are $0$ on $X$. This is an ideal too, for the same three reasons.
+// 反过来，给一堆点，把“在这些点上都为 $0$”的多项式收集起来，也是理想。
+
+Going there and back can make the ideal bigger: $V(x^2)$ is the point $0$, but on it $x$ is $0$ as well. So
+$$\langle x^2\rangle\subsetneq I(V(x^2))=\langle x\rangle.$$
+// 走一个来回可能变大：$x^2$ 的零点只有 $0$，而 $x$ 在那里也为 $0$，可是 $x\notin\langle x^2\rangle$。解释这个差别的就是第 4 章的零点定理。`},
+  {name:'Methods 方法', lvl:'must', min:4, html:T`
+### Method 1. Show that $f$ is in the ideal // 证明在里面
+
+Find the multipliers. Write $f=h_1f_1+h_2f_2$ and check by expanding.
+// 找出乘数，写出来，展开验证。
+
+**Example.** Is $x^2-1\in\langle x-1,\ y-2\rangle$? Yes: $x^2-1=(x+1)(x-1)+0\cdot(y-2)$.
+// 直接提出因式 $x-1$ 就行。
+
+### Method 2. Show that $f$ is not in the ideal // 证明不在里面
+
+Find a point where all generators are $0$ but $f$ is not.
+// 找一个点：生成元全是 $0$，$f$ 却不是 $0$。
+
+**Example.** $x+y-4$ is not in $\langle x-1,\ y-2\rangle$, because at $(1,2)$ its value is $-1$.
+// 代入 $(1,2)$ 得 $-1$，所以不在。
+
+If no such point exists, this method says nothing. Remember $x$ and $\langle x^2\rangle$. The method that always works is division by a Gröbner basis (chapter 3).
+// 找不到这样的点，不能说明在里面。万能的方法要等第 3 章的 Gröbner 基。
+
+### Method 3. Show that two ideals are equal // 证明两个理想相等
+
+You do not have to compare infinitely many elements. Check only the **generators**, in both directions.
+// 不用比较无穷多个元素，只要检查生成元，两个方向各一次。
+
+!! $\langle f_1,\dots,f_s\rangle\subseteq I$ if and only if $f_1,\dots,f_s\in I$.
+// 生成元都在里面，整个理想就在里面。
+
+<div class="derive" data-d="i1"></div>
+
+<div class="derive" data-d="i2"></div>`},
+  {name:'Practice 练习与口试', lvl:'must', min:3, html:T`
+<div class="quiz" data-q="i1"></div>
+
+<div class="quiz" data-q="i2"></div>
+
+<div class="quiz" data-q="i3"></div>
+
+<div class="quiz" data-q="i4"></div>
+
+### Oral questions // 口试问答
+
++++ What is an ideal? // 什么是理想？
+
+A subset of the ring that contains $0$, is closed under addition, and is closed under multiplication by any ring element. For equations it is the set of all consequences we get by multiplying and adding.
+// 先说三条，再补一句人话。
+
++++
+
++++ Compare an ideal with a linear subspace. // 和线性子空间比较
+
+The first two conditions are the same. In the third one a subspace allows only numbers as multipliers, an ideal allows all polynomials. Every ideal is a subspace of $k[x_1,\dots,x_n]$, but not conversely.
+// 每个理想都是子空间，反过来不对，例如次数不超过 $1$ 的多项式。
+
++++
+
++++ Is a "basis" of an ideal like a basis of a vector space? // 理想的“基”和向量空间的基一样吗？
+
+No. It is only a generating set. Independence is not required and the representation is not unique, for example $y\cdot x-x\cdot y=0$ for the generators $x,y$.
+// 只要求能生成，不要求线性无关，表示法也不唯一。
+
++++
+
+<p><button class="btn main" id="addCards">加入复习并开始</button></p>`}],
+  derive:{i1:{title:T`Show $\langle x+y,\ x-y\rangle=\langle x,\ y\rangle$ over $\mathbb{Q}$ // 证明两个理想相等`, hints:[
+      T`"$\subseteq$": write $x+y$ and $x-y$ with $x$ and $y$. That is obvious. // 这个方向一眼看出。`,
+      T`"$\supseteq$": get $x$ from $x+y$ and $x-y$. Add them. // 把两个相加，$y$ 消掉。`],
+      done:T`$$x=\tfrac12(x+y)+\tfrac12(x-y),$$ $$y=\tfrac12(x+y)-\tfrac12(x-y).$$<p class="en">Both generators are there, so the ideals are equal. We needed $\tfrac12$, so this fails in a field where $2=0$.<span class="zhn">两个方向都成立。用到了除以 $2$，所以在 $2=0$ 的域里不行。</span></p>`},
+    i2:{title:T`Show that $\langle f_1,\dots,f_s\rangle$ really is an ideal (1.4.3) // 证明“生成的理想”真的是理想`, hints:[
+      T`(a) Take all $h_i=0$. // 乘数全取 $0$。`,
+      T`(b) Take $f=\sum h_if_i$ and $g=\sum p_if_i$. Then $f+g=\sum(h_i+p_i)f_i$. // 乘数相加。`,
+      T`(c) For any polynomial $h$: $hf=\sum(h\,h_i)f_i$. // 每个乘数都再乘 $h$。`],
+      done:T`<p class="en">In all three cases the result is again of the form "multipliers times $f_i$, added up". That is all we need.<span class="zhn">三种情况的结果都还是“乘数乘 $f_i$ 再相加”的样子，证完了。</span></p>`}},
+  cards:[['i-1',T`The three conditions for an ideal? // 理想的三个条件？`,T`$0\in I$; $f,g\in I\Rightarrow f+g\in I$; $f\in I,\ h$ any polynomial $\Rightarrow hf\in I$. // 有零，加不出去，乘谁都不出去。`],
+    ['i-2',T`What is $\langle f_1,\dots,f_s\rangle$? // 尖括号是什么？`,T`All combinations $h_1f_1+\dots+h_sf_s$ with polynomials $h_i$. // 全部推论。`],
+    ['i-3',T`How do you show $f\notin\langle f_1,\dots,f_s\rangle$ quickly? // 怎么快速证明不在里面？`,T`Find a point where all $f_i=0$ but $f\neq0$. // 找一个点。找不到时要用 Gröbner 基。`],
+    ['i-4',T`Example with $\langle f\rangle\neq I(V(f))$? // 来回一趟变大的例子？`,T`$f=x^2$: $V(f)=\{0\}$ and $I(V(f))=\langle x\rangle$, but $x\notin\langle x^2\rangle$.`]]};
+
+window.LESSONS['l-gcd'] = {concept:'gcd', zh:'带余除法和最大公因式', en:'Division and the gcd', minutes:14,
+  goal:T`After this lesson you can run the Euclidean algorithm and say why one generator is enough in $k[x]$. // 学完会做辗转相除，并能说明一个变量时为什么只需要一个生成元。`,
+  steps:[
+  {name:'Plain words 说人话', lvl:'must', min:4, html:T`
+=== What is it? // 是什么？
+Polynomials in one variable can be divided like whole numbers: so many times, and a rest. The gcd is the biggest block that sits in both polynomials.
+// 一个变量的多项式可以像整数一样做除法：商多少，余多少。最大公因式就是两者共有的最大那块。
+=> For $g\neq0$ there are unique $q,r$ with $f=q\,g+r$ and $\deg r<\deg g$. (1.5.2) $h=\gcd(f,g)$ divides both, and every common divisor divides $h$. (1.5.6)
+
+=== What is it for? // 有什么用？
+It solves the whole theory for one variable. Any list of equations can be replaced by a single one, and testing membership is one division.
+// 一个变量的问题全被它解决了：多少个方程都能换成一个，判断在不在理想里只要做一次除法。
+=> $\langle f,g\rangle=\langle\gcd(f,g)\rangle$, and $p\in\langle h\rangle$ if and only if the remainder of $p$ modulo $h$ is $0$.
+
+=== Why does it work? // 为什么成立？
+If something divides $f$ and $g$, it also divides the rest $f-q\,g$. So we may replace the big pair by a smaller pair and nothing is lost.
+// 能整除 $f$ 和 $g$ 的，也能整除余数 $f-qg$。所以可以把大的一对换成小的一对，公因式不变。
+=> $\gcd(f,g)=\gcd(g,r)$. The degree goes down each time, so the process stops.
+
+=== A small example // 小例子
+$x^3-1$ divided by $x^2-1$ leaves $x-1$. And $x-1$ divides $x^2-1$ with no rest. So the common block is $x-1$.
+// 第一次余 $x-1$，第二次除尽，共有的那块就是 $x-1$。
+=> $\gcd(x^3-1,\ x^2-1)=x-1$
+
+### Try it: the Euclidean algorithm // 动手：辗转相除
+
+<div data-w="euclid"></div>`},
+  {name:'Definition 定义与方法', lvl:'must', min:4, html:T`
+### How to divide // 怎么做除法
+
+Divide $f=x^3+2x^2-5$ by $g=x-1$. Always look at the **leading terms** only.
+// 每一步只看两个首项。
+
+<div class="scrollx"><table class="tl"><thead><tr><th>still to divide 还剩</th><th>leading terms 首项相除</th><th>subtract 减去</th></tr></thead><tbody>
+<tr><td>$x^3+2x^2-5$</td><td>$x^3/x=x^2$</td><td>$x^2(x-1)=x^3-x^2$</td></tr>
+<tr><td>$3x^2-5$</td><td>$3x^2/x=3x$</td><td>$3x(x-1)=3x^2-3x$</td></tr>
+<tr><td>$3x-5$</td><td>$3x/x=3$</td><td>$3(x-1)=3x-3$</td></tr>
+<tr><td>$-2$</td><td>degree too small, stop</td><td></td></tr></tbody></table></div>
+
+So $x^3+2x^2-5=(x^2+3x+3)(x-1)-2$. Check with $x=1$: $1+2-5=-2$.
+// 余数是 $-2$。检查：把 $x=1$ 代进 $f$，正好也是 $-2$。
+
+!! The remainder of $f$ on division by $x-a$ is $f(a)$. So $x-a$ divides $f$ if and only if $a$ is a root.
+// 除以 $x-a$ 的余数就是 $f(a)$。所以“有根 $a$”和“有因子 $x-a$”是一回事。
+
+### How to find the gcd // 怎么求最大公因式
+
+1. Divide $f$ by $g$.
+2. Replace $(f,g)$ by $(g,\text{remainder})$.
+3. Repeat until the remainder is $0$. The last non-zero remainder is the gcd.
+// ① 相除。② 除数和余数顶上来。③ 直到余数为 $0$，最后一个非零余数就是答案。
+
+The gcd is unique only up to a constant factor: $x-1$ and $5x-5$ are both correct. Usually we take leading coefficient $1$.
+// 差一个非零常数倍都算对，习惯上取首项系数为 $1$ 的那个。
+
+### Write the gcd as a combination // 把最大公因式写成组合
+
+Read the divisions backwards. From $x^3-1=x(x^2-1)+(x-1)$ we get
+$$x-1=1\cdot(x^3-1)+(-x)\cdot(x^2-1).$$
+This is the form $Af+Bg=\gcd(f,g)$. The proof about resultants uses it with $\gcd=1$.
+// 把除法倒过来写，就得到 $Af+Bg=\gcd$。结式那一章的证明用的就是 $\gcd=1$ 的情形。`},
+  {name:'Why 为什么', lvl:'must', min:3, html:T`
+### Every ideal of $k[x]$ has one generator (1.5.4) // $k[x]$ 里每个理想只需一个生成元
+
+Such an ideal is called a **principal ideal**. This proof is short and a likely exam question.
+// 由一个元素生成的理想叫主理想。这个证明很短，很适合口试问。
+
+<div class="derive" data-d="g1"></div>
+
+### Two variables: it breaks // 两个变量就不行了
+
+$\langle x,y\rangle$ in $k[x,y]$ has no single generator. A generator $h$ would divide $x$ and $y$, so $h$ would be a constant, and then the ideal would contain $1$. But every member of $\langle x,y\rangle$ is $0$ at $(0,0)$.
+// 如果只有一个生成元 $h$，它要同时整除 $x$ 和 $y$，只能是常数，于是 $1$ 也在理想里。但理想里的东西在原点都为 $0$，矛盾。
+
+### The big picture // 宏观视角
+
+Division gives an **algorithm**, and the algorithm proves a **structure theorem** (one generator), which answers **geometric** questions (common roots). Chapter 3 tries to repeat this story in several variables. Division still works there, but only with specially chosen generators.
+// 这一课是全课程的样板：先有算法，由算法推出结构，再用结构回答几何问题。第 3 章就是想在多个变量里重演一遍，难点在于生成元必须特别挑选。
+
+It is also Gaussian elimination in disguise: in both cases you subtract multiples to kill the leading part.
+// 和高斯消元是同一个动作：减去一个倍数，把最前面的消掉。`},
+  {name:'Practice 练习与口试', lvl:'must', min:3, html:T`
+<div class="quiz" data-q="g1"></div>
+
+<div class="quiz" data-q="g2"></div>
+
+<div class="quiz" data-q="g3"></div>
+
+<div class="quiz" data-q="g4"></div>
+
+### Oral questions // 口试问答
+
++++ Why does the Euclidean algorithm stop? // 辗转相除为什么会停？
+
+The degree of the remainder is strictly smaller than the degree of the divisor. Degrees are non-negative integers, so they cannot decrease forever.
+// 次数每次严格变小，不可能一直小下去。
+
++++
+
++++ How do you solve the ideal membership problem in $k[x]$? // 一个变量时怎么判断在不在理想里？
+
+Compute $h=\gcd(f_1,\dots,f_s)$. Then divide $f$ by $h$. $f$ is in the ideal if and only if the remainder is $0$.
+// 先求最大公因式，再做一次除法。
+
++++
+
+<p><button class="btn main" id="addCards">加入复习并开始</button></p>`}],
+  derive:{g1:{title:T`Proof // 证明`, hints:[
+      T`If $I=\{0\}$, take $0$. Otherwise choose a non-zero $g\in I$ of **smallest degree**. // 关键选择：挑次数最小的那个。`,
+      T`We want $I=\langle g\rangle$. Take any $f\in I$ and divide: $f=q\,g+r$ with $\deg r<\deg g$. // 任取一个，拿 $g$ 去除。`,
+      T`Is $r$ in $I$? Yes: $r=f-q\,g$, and both $f$ and $q\,g$ are in $I$. // 余数也在理想里。`],
+      done:T`<p class="en">So $r\in I$ has smaller degree than $g$. But $g$ was the smallest non-zero one. Hence $r=0$ and $f=q\,g\in\langle g\rangle$.<span class="zhn">余数比“最小的”还小，只能是 $0$。所以每个 $f$ 都是 $g$ 的倍数。</span></p>`}},
+  cards:[['g-1',T`Division with remainder in $k[x]$: the statement? // 带余除法的内容？`,T`$f=q\,g+r$ with $\deg r<\deg g$; $q$ and $r$ are unique. ($g\neq0$)`],
+    ['g-2',T`Why is $\gcd(f,g)=\gcd(g,r)$? // 为什么可以换成余数？`,T`$r=f-q\,g$, so the pairs $(f,g)$ and $(g,r)$ have the same common divisors.`],
+    ['g-3',T`Every ideal in $k[x]$ is principal: the idea of the proof? // 证明思路？`,T`Take $g\in I$ of smallest degree and divide. The remainder is in $I$ and smaller, so it is $0$. // 挑最小的，去除，余数只能是 $0$。`],
+    ['g-4',T`An ideal that is not principal? // 不是主理想的例子？`,T`$\langle x,y\rangle\subseteq k[x,y]$.`]]};
+
+Object.assign(window.QUIZ, {
+  'f1':{type:'num', q:T`On a clock with $7$ hours, which number is the inverse of $3$? // 7 小时的钟上，$3$ 的逆元是几？`, ans:[5], why:T`$3\cdot5=15=2\cdot7+1$, so $15$ is the same as $1$. // $15$ 除以 $7$ 余 $1$。`, hint:T`Find $b$ such that $3b$ leaves the remainder $1$ on division by $7$. // 找 $b$，使 $3b$ 除以 $7$ 余 $1$。`},
+  'f2':{type:'mc', q:T`Which one is a field? // 哪个是域？`, opts:[T`$\mathbb{Z}$`,T`$\mathbb{Q}$`,T`$\mathbb{Q}[x]$`,T`a clock with $4$ hours // 4 小时的钟`], ans:1, why:T`In the others $2$, $x$ and $2$ have no inverse. // 其他三个里分别是 $2$、$x$、$2$ 没有逆元。`, hint:T`Can you divide by every non-zero element? // 每个非零元素都能当除数吗？`},
+  'f3':{type:'mc', q:T`Which field is algebraically closed? // 哪个是代数闭域？`, opts:[T`$\mathbb{Q}$`,T`$\mathbb{R}$`,T`$\mathbb{C}$`], ans:2, why:T`$x^2+1$ has no root in $\mathbb{Q}$ or $\mathbb{R}$. // 前两个里 $x^2+1$ 没有根。`, hint:T`Test $x^2+1$. // 用 $x^2+1$ 检验。`},
+  'p1':{type:'num', q:T`What is the total degree of $3x^2y^3-x^4+7$? // 总次数是多少？`, ans:[5], why:T`$x^2y^3$ has $2+3=5$, $x^4$ has $4$. The maximum counts. // 取最大的。`, hint:T`Add the exponents inside each monomial. // 每个单项式把指数加起来。`},
+  'p2':{type:'num', q:T`How many monomials in $x,y$ have total degree at most $2$? // 总次数不超过 $2$ 的单项式有几个？`, ans:[6], why:T`$1,\ x,\ y,\ x^2,\ xy,\ y^2$. // 别忘了 $1$。`, hint:T`Do not forget $1=x^0y^0$. // $1$ 也是单项式。`},
+  'p3':{type:'mc', q:T`Over $\mathbb{F}_2=\{0,1\}$, what is true for $f=x^2+x$? // 在只有 $0,1$ 的域上？`, opts:[T`$f$ is the zero polynomial // 是零多项式`,T`$f$ is not the zero polynomial, but $f(a)=0$ for all $a$ // 不是零多项式，但处处取 $0$`,T`$f(1)=2$`], ans:1, why:T`$f(0)=0$ and $f(1)=1+1=0$, but the coefficients are not all $0$. // 式子和函数是两回事。`, hint:T`Compute $f(0)$ and $f(1)$ with $1+1=0$. // 注意 $1+1=0$。`},
+  'i1':{type:'mc', q:T`Which polynomial lies in $\langle x-1,\ y-2\rangle$? // 哪个在这个理想里？`, opts:[T`$x+y-4$`,T`$xy-1$`,T`$x^2+y-3$`,T`$x$`], ans:2, why:T`$x^2+y-3=(x+1)(x-1)+(y-2)$. The others are not $0$ at $(1,2)$. // 其他的代入 $(1,2)$ 都不是 $0$。`, hint:T`Put in the point $(1,2)$ first. // 先代入 $(1,2)$，排除不是 $0$ 的。`},
+  'i2':{type:'mc', q:T`Which set is an ideal of $k[x]$? // 哪个是理想？`, opts:[T`all polynomials of degree at most $3$ // 次数不超过 $3$ 的`,T`all polynomials with $f(2)=0$ // 满足 $f(2)=0$ 的`,T`all polynomials with $f(2)=1$ // 满足 $f(2)=1$ 的`], ans:1, why:T`If $f(2)=0$, then $(hf)(2)=h(2)\cdot0=0$. The first breaks with $x\cdot x^3$, the third does not contain $0$. // 第一个乘 $x$ 会出去，第三个连 $0$ 都没有。`, hint:T`Test: is $0$ in it? Can you multiply by $x$? // 先看有没有 $0$，再乘一个 $x$ 试试。`},
+  'i3':{type:'mc', q:T`An ideal $I$ contains $1$. What follows? // 理想里有 $1$，说明什么？`, opts:[T`$I=\{0,1\}$`,T`$I=k$`,T`$I=k[x_1,\dots,x_n]$`], ans:2, why:T`$h=h\cdot1\in I$ for every polynomial $h$. For equations it means "$1=0$ follows", so there is no solution. // 什么都在里面。对方程组来说就是推出了 $1=0$，无解。`, hint:T`Use condition (c) with $f=1$. // 用第三条，取 $f=1$。`},
+  'i4':{type:'mc', q:T`Why is $x\notin\langle x^2\rangle$, although both are $0$ exactly at $0$? // 零点一样，为什么 $x$ 不在里面？`, opts:[T`Because every non-zero multiple of $x^2$ has degree at least $2$ // 因为 $x^2$ 的非零倍数次数至少是 $2$`,T`Because $x$ is not $0$ at $0$ // 因为 $x$ 在 $0$ 处不为 $0$`,T`It is in the ideal // 其实在里面`], ans:0, why:T`So the ideal knows more than the set of points: it also remembers multiplicity. // 理想比点集记得更多，连“重数”都记得。`, hint:T`What do elements of $\langle x^2\rangle$ look like? // 想想里面的元素都长什么样。`},
+  'g1':{type:'num', q:T`What is the remainder of $x^3+2x^2+x+1$ on division by $x-1$? // 余数是多少？`, ans:[5], why:T`The remainder is $f(1)=1+2+1+1=5$. // 代入 $1$ 就行，不用真的除。`, hint:T`The remainder on division by $x-a$ is $f(a)$. // 余数等于 $f(a)$。`},
+  'g2':{type:'mc', q:T`$\langle x^2-1,\ x^2-3x+2\rangle=$ ?`, opts:[T`$\langle x-1\rangle$`,T`$\langle 1\rangle$`,T`$\langle x+1\rangle$`,T`$\langle (x-1)(x+1)(x-2)\rangle$`], ans:0, why:T`$(x-1)(x+1)$ and $(x-1)(x-2)$: the gcd is $x-1$. // 生成元就是最大公因式，不是最小公倍式。`, hint:T`Factor both. // 先因式分解，找共有的。`},
+  'g3':{type:'mc', q:T`Is $x^3-8$ in $\langle x^2-4,\ x^2-2x\rangle$? // 在不在里面？`, opts:['yes 在','no 不在'], ans:0, why:T`The gcd is $x-2$, and $2^3-8=0$, so $x-2$ divides $x^3-8$. // 先求最大公因式 $x-2$，再代入 $2$。`, hint:T`First find the gcd of the two generators. // 先求两个生成元的最大公因式。`},
+  'g4':{type:'mc', q:T`In the proof that every ideal of $k[x]$ has one generator, which element do we choose? // 证明里挑的是哪个元素？`, opts:[T`the one with the most terms // 项最多的`,T`a non-zero one of smallest degree // 次数最小的非零元素`,T`the first generator // 第一个生成元`], ans:1, why:T`Then the remainder, which is in $I$ and smaller, must be $0$. // 余数更小，只能是 $0$。`, hint:T`The remainder has to be impossible unless it is $0$. // 要让余数“没有地方去”。`}
+});
+}

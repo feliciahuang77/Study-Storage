@@ -1,0 +1,247 @@
+/* 第 2 章：仿射簇 */
+{
+const T = String.raw;
+Object.assign(window.CHAPTERS, {'ch-variety': {topic:'variety', zh:'仿射簇', en:'Affine varieties', de:'Affine Varietäten', lessons:['l-variety','l-param'],
+  intro:T`
+=== What is this chapter about? // 这一章讲什么？
+Equations have a picture. This chapter is about the picture: the set of all points that satisfy the equations.
+// 方程都有图形。这一章讲的就是图形：满足全部方程的点放在一起是什么样子。
+=> $V(f_1,\dots,f_s)=\{a\in k^n:\ f_1(a)=\dots=f_s(a)=0\}$ is an **affine variety**. // 仿射簇就是多项式方程组的解集。
+
+=== What is it for? // 有什么用？
+Many real things are varieties: a circle, a cone, all positions of a robot arm. If we understand the equations, we understand the shape, and the other way round.
+// 圆、锥面、机械臂的所有姿势，都是簇。看方程能懂形状，看形状也能帮我们懂方程。
+
+=== Why two descriptions? // 为什么要两种描述？
+You can describe a road by "walk like this" or by "you are on it if …". The first is good for making points, the second for testing points.
+// 描述一条路，可以说“这样走”，也可以说“满足什么条件就在路上”。前者方便造点，后者方便检查点。
+=> "Walk like this" is a **parametrization**, "you are on it if" is an **implicit** description. // 参数化负责造点，隐式方程负责检查。
+
+=== A small example // 小例子
+The parabola: walk with $x=t,\ y=t^2$, or test with $y-x^2=0$.
+// 抛物线：按 $x=t,\ y=t^2$ 走，或者检查 $y=x^2$。
+=> $\{(t,t^2):t\in k\}=V(y-x^2)$
+
+### The big picture // 宏观视角
+
+**Algebra and geometry are one subject.** More equations mean fewer points. A bigger ideal means a smaller variety. This dictionary is the heart of the course.
+// 代数和几何是同一件事的两面。方程越多，点越少；理想越大，簇越小。这本“对照词典”是整门课的核心。
+
+**The link to linear algebra.** If all equations have degree $1$, the variety is a point, a line, a plane and so on, and Gaussian elimination answers every question. Varieties are the same story with higher degrees.
+// 方程都是一次时，簇就是点、线、面，高斯消元全能解决。簇就是把次数放开后的同一个故事。
+
+!! $V$ turns equations into points. $I$ turns points into equations. Both turn "bigger" into "smaller".
+// $V$ 把方程变成点，$I$ 把点变成方程，而且大小关系都会反过来。`}});
+
+window.LESSONS['l-variety'] = {concept:'variety', zh:'仿射簇', en:'Affine varieties', minutes:14,
+  goal:T`After this lesson you can recognise a variety, draw simple ones, and prove that unions are varieties. // 学完能认出簇，画简单的簇，并证明两个簇的并还是簇。`,
+  steps:[
+  {name:'Plain words 说人话', lvl:'must', min:4, html:T`
+=== What is it? // 是什么？
+Take some polynomial equations. Mark every point that satisfies **all** of them. The marked points are the variety.
+// 写下几个多项式方程，把**全部都满足**的点涂上颜色，涂出来的就是簇。
+=> $V(f_1,\dots,f_s)=\{a\in k^n:\ f_i(a)=0\text{ for all }i\}$ (1.2.1)
+
+=== What is it for? // 有什么用？
+It turns the question "can I solve this system?" into questions about a shape: Is it empty? Is it finite? How many dimensions does it have?
+// 把“方程组有没有解”变成关于图形的三个问题：是不是空的？点是不是有限个？有几维？
+=> consistency, finiteness, dimension // 讲义在 1.2 节末尾提出的三个问题，后面的 Gröbner 基都能回答。
+
+=== Why "all of them"? // 为什么是“全部满足”？
+Each new equation is one more condition, so it can only remove points. Two curves together leave only their crossing points.
+// 每加一个方程，就多一个要求，点只会变少。两条曲线一起，就只剩交点。
+=> $V(f,g)=V(f)\cap V(g)$
+
+=== A small example // 小例子
+$x^2+y^2=4$ is a circle. Add $x=y$, and only two points are left.
+// 一个圆，再要求 $x=y$，只剩两个点。
+=> $V(x^2+y^2-4,\ x-y)=\{(\sqrt2,\sqrt2),\ (-\sqrt2,-\sqrt2)\}$
+
+### Try it: two curves // 动手：两条曲线
+
+Choose $f$ and $g$. Then switch between "both" and "at least one".
+// 选两个方程，再切换“同时成立”和“至少一个成立”。
+
+<div data-w="curves"></div>
+
+!! Comma means **and** (intersection). Product means **or** (union): $V(f)\cup V(g)=V(f\cdot g)$.
+// 逗号是“并且”，得到交集；乘号是“或者”，得到并集。`},
+  {name:'Definition 定义与例子', lvl:'must', min:4, html:T`
+### Read the definition // 逐段读定义
+
+<blockquote class="en"><b>Definition 1.2.1.</b> For finitely many $f_1,\dots,f_s\in k[x_1,\dots,x_n]$ the set $V_k(f_1,\dots,f_s)=\{(a_1,\dots,a_n)\in k^n: f_i(a_1,\dots,a_n)=0$ for all $i\}$ is called the <b>affine variety</b> defined by $f_1,\dots,f_s$.</blockquote>
+
+<div class="scrollx"><table class="map"><thead><tr><th>In the definition 定义里</th><th>Circle and line 圆和直线</th></tr></thead><tbody>
+<tr><td>$f_1,\dots,f_s$</td><td>$x^2+y^2-4,\ x-y$. Everything is moved to the left side<span class="zhn">先把右边都移到左边</span></td></tr>
+<tr><td>$k^n$, the affine space 仿射空间</td><td>$\mathbb{R}^2$, the plane</td></tr>
+<tr><td>for all $i$</td><td>on the circle <b>and</b> on the line</td></tr>
+<tr><td>the small $k$ in $V_k$</td><td>which numbers are allowed as coordinates<span class="zhn">坐标允许取哪些数</span></td></tr></tbody></table></div>
+
+### Examples worth knowing // 值得记住的例子
+
+<div class="scrollx"><table><thead><tr><th>Variety</th><th>Picture 图形</th><th>What it teaches 说明什么</th></tr></thead><tbody>
+<tr><td>$V(y-x^2)$</td><td>parabola</td><td>every graph of a polynomial is a variety<span class="zhn">多项式的函数图像都是簇</span></td></tr>
+<tr><td>$V(xz,\ yz)$</td><td>plane $z=0$ and the $z$-axis</td><td>one variety can have parts of different dimension<span class="zhn">一个簇里可以既有面又有线</span></td></tr>
+<tr><td>$V(x^2+y^2+1)$</td><td>empty over $\mathbb{R}$, not over $\mathbb{C}$</td><td>the field matters<span class="zhn">换个域，结果就变</span></td></tr>
+<tr><td>$V(xy,\ xy-1)$</td><td>empty over every field</td><td>the equations contradict each other: $1=xy-(xy-1)$<span class="zhn">方程自相矛盾，能推出 $1=0$</span></td></tr>
+<tr><td>$V(x^2+y^2-4,\ (x-z)^2+(y-w)^2-1)$</td><td>positions of a robot arm in $\mathbb{R}^4$</td><td>four coordinates, two equations, two free angles<span class="zhn">两节手臂，长 $2$ 和 $1$，两个角度可以自由转</span></td></tr></tbody></table></div>
+
+### Not varieties // 不是簇的集合
+
+**The line without one point, $\mathbb{R}\setminus\{0\}$.** A polynomial that is $0$ on it has infinitely many roots, so it is the zero polynomial, and then it is $0$ at the missing point too.
+// 直线挖掉一个点：在上面为 $0$ 的多项式有无穷多个根，只能是零多项式，那么挖掉的点也满足它。
+
+**The half plane $y\ge0$.** The same reason, applied to all vertical lines. Polynomial equations cannot say "greater than".
+// 半平面也不是：多项式方程说不出“大于”。`},
+  {name:'Why 证明', lvl:'must', min:3, html:T`
+### Union and intersection (Lemma 1.2.3) // 并与交
+
+The intersection is easy: write all equations together. The union needs one idea.
+// 交集很简单，把方程全写在一起。并集需要一个小主意。
+
+<div class="derive" data-d="v1"></div>
+
+**Use it.** $V(xz,\ yz)$: both equations have the factor $z$. By the lemma this is $V(z)\cup V(x,y)$, a plane and a line.
+// 用一下：$xz,\ yz$ 都有因子 $z$，所以是平面 $z=0$ 和 $z$ 轴的并。
+
+### Bigger ideal, smaller variety // 理想越大，簇越小
+
+If $V\subseteq W$, every polynomial that is $0$ on $W$ is also $0$ on $V$. So $I(V)\supseteq I(W)$.
+// 点少了，要求就松了，能在上面为 $0$ 的多项式反而更多。
+
+!! $V\subseteq W\iff I(V)\supseteq I(W)$, and $V=W\iff I(V)=I(W)$. (1.4.11)
+// 方向相反。簇由它的理想唯一决定。`},
+  {name:'Practice 练习与口试', lvl:'must', min:3, html:T`
+<div class="quiz" data-q="v1"></div>
+
+<div class="quiz" data-q="v2"></div>
+
+<div class="quiz" data-q="v3"></div>
+
+<div class="quiz" data-q="v4"></div>
+
+### Oral questions // 口试问答
+
++++ What is an affine variety? Give three examples. // 什么是仿射簇？举三个例子
+
+The set of common zeros of finitely many polynomials in $k^n$. Examples: a circle, a point $V(x-1,y-2)$, and the whole space $V(0)$. The empty set is one too: $V(1)$.
+// 定义加例子。能补上“整个空间”和“空集”会显得很清楚。
+
++++
+
++++ Is the union of infinitely many varieties a variety? // 无穷多个簇的并还是簇吗？
+
+Not always. The integers $\mathbb{Z}\subset\mathbb{R}$ are a union of points, but a non-zero polynomial has only finitely many roots. Intersections are always fine, even infinite ones.
+// 不一定，整数集就是反例。交集则永远没问题。
+
++++
+
+<p><button class="btn main" id="addCards">加入复习并开始</button></p>`}],
+  derive:{v1:{title:T`Show that $V\cup W$ is a variety // 证明并集是簇`, hints:[
+      T`Let $V=V(f_1,\dots,f_s)$ and $W=V(g_1,\dots,g_t)$. We need equations that say "in $V$ **or** in $W$". When is a product $0$? // “或者”用什么表示？想想乘积什么时候为 $0$。`,
+      T`Take all products $f_ig_j$. If $a\in V$, all $f_i(a)=0$, so all products are $0$. The same for $a\in W$. // 所以 $V\cup W\subseteq V(f_ig_j)$。`,
+      T`Now let all products be $0$ at $a$, and suppose $a\notin V$. Then some $f_i(a)\neq0$. // 反过来，假设 $a$ 不在 $V$ 里，就有某个 $f_i(a)\neq0$。`],
+      done:T`<p class="en">Fix this $i$. From $f_i(a)g_j(a)=0$ for all $j$ we may divide by $f_i(a)$ and get $g_j(a)=0$ for all $j$. So $a\in W$. Hence $V\cup W=V(f_ig_j:\ i,j)$.<span class="zhn">除以这个非零数，得到所有 $g_j(a)=0$，也就是 $a\in W$。这里用到了域里可以做除法。</span></p>`}},
+  cards:[['v-1',T`What is $V(f_1,\dots,f_s)$? // 是什么？`,T`All points of $k^n$ where every $f_i$ is $0$. // 全部方程都满足的点。`],
+    ['v-2',T`$V(f)\cup V(g)=$ ? $\ V(f)\cap V(g)=$ ?`,T`$V(fg)$ and $V(f,g)$. // 乘号是“或”，逗号是“且”。`],
+    ['v-3',T`Why is $\mathbb{R}\setminus\{0\}$ not a variety in $\mathbb{R}$? // 为什么不是簇？`,T`A polynomial that vanishes there has infinitely many roots, so it is $0$ everywhere, also at $0$. // 根太多，只能是零多项式。`],
+    ['v-4',T`$V\subseteq W$. What about $I(V)$ and $I(W)$? // 理想的大小关系？`,T`$I(V)\supseteq I(W)$. The direction is reversed. // 反过来。`]]};
+
+window.LESSONS['l-param'] = {concept:'param', zh:'参数化与隐式化', en:'Two ways to describe a shape', minutes:12,
+  goal:T`After this lesson you can go from a parametrization to an equation, and derive the famous one for the circle. // 学完能从参数式求方程，并能推导圆的有理参数化。`,
+  steps:[
+  {name:'Plain words 说人话', lvl:'use', min:4, html:T`
+=== What is it? // 是什么？
+Two ways to describe the same curve. One is a recipe for walking along it. The other is a test for being on it.
+// 同一条曲线的两种说法：一种是“怎么走”，一种是“怎么检查在不在上面”。
+=> **Parametric:** $x=p_1(t),\ y=p_2(t)$. **Implicit:** $f(x,y)=0$. // 参数表示和隐式表示。
+
+=== What is it for? // 有什么用？
+To draw or to steer something, you want the recipe. To test a point or to intersect two curves, you want the equation. So we must be able to change between them.
+// 画图、控制机械臂要参数式；检查一个点、求交点要方程。所以要会来回转换。
+=> Finding equations from a parametrization is called **implicitization**. // 从参数式求方程叫隐式化。
+
+=== How does it work? // 怎么做到？
+Get rid of $t$. The equations between $x$ and $y$ that are left over are the implicit description.
+// 把 $t$ 消掉，剩下的 $x$ 和 $y$ 的关系就是方程。
+=> Look in the ideal $\langle x-p_1(t),\ y-p_2(t)\rangle$ for polynomials without $t$. This is elimination (chapter 4).
+
+=== A small example // 小例子
+$x=t+1,\ y=t^2$. The first gives $t=x-1$. Put it into the second: $y=(x-1)^2$.
+// 由第一个式子得 $t=x-1$，代进第二个，$t$ 就没了。
+=> $\{(t+1,\ t^2)\}=V\big(y-(x-1)^2\big)$
+
+### Try it: walk around the circle // 动手：绕着圆走
+
+A line through $(-1,0)$ hits the circle in exactly one more point. Change its slope $t$.
+// 过 $(-1,0)$ 的直线，和圆恰好还有一个交点。改变斜率 $t$ 看看。
+
+<div data-w="slope"></div>`},
+  {name:'Derive 推导圆', lvl:'use', min:4, html:T`
+### The circle with fractions only // 只用分数走遍圆
+
+You know $x=\cos\varphi,\ y=\sin\varphi$. But these are not polynomials. The lines through $(-1,0)$ give a version without sine and cosine.
+// 三角函数不是多项式。用过 $(-1,0)$ 的直线，可以得到不含三角函数的写法。
+
+<div class="derive" data-d="c1"></div>
+
+**A gift.** For $t=\tfrac12$ the point is $(\tfrac35,\tfrac45)$, and this is $3^2+4^2=5^2$. Every rational slope gives such a triple.
+// 附赠：$t=\tfrac12$ 得到 $(\tfrac35,\tfrac45)$，就是勾股数 $3,4,5$。每个有理数斜率都能造出一组勾股数。
+
+### Read the definition // 读定义
+
+A **rational function** is a fraction of polynomials $f/g$ with $g\neq0$. In a **rational parametrization** every coordinate is such a fraction, and $V$ is the **smallest variety** that contains all the points.
+// 有理函数就是多项式的分式。有理参数化要求每个坐标都是分式。
+
+Why "smallest variety" and not "equal"? Because the point $(-1,0)$ is never reached. One missing point should not spoil the description. The circle is the smallest variety that contains all the other points.
+// 为什么说“包含这些点的最小簇”，而不说“等于”？因为 $(-1,0)$ 永远走不到。只差一个点，不该算失败。定义 1.3.6 里那句绕口的话就是这个意思。
+
+### The big picture // 宏观视角
+
+You know both descriptions from linear algebra. $\{x: Ax=b\}$ is implicit, $\{Ut+v\}$ is parametric, and Gaussian elimination changes one into the other in both directions. For varieties only one direction always works.
+// 线性代数里早就有这两种：$Ax=b$ 是隐式，$Ut+v$ 是参数式，高斯消元能互相转换。到了簇这里，只有一个方向永远行得通。
+
+!! Every rational parametrization can be made implicit. But not every variety has a rational parametrization.
+// 参数式总能变成方程；反过来，不是每个簇都有有理参数式。`},
+  {name:'Practice 练习与口试', lvl:'use', min:3, html:T`
+<div class="quiz" data-q="c1"></div>
+
+<div class="quiz" data-q="c2"></div>
+
+<div class="quiz" data-q="c3"></div>
+
+### Oral questions // 口试问答
+
++++ What are the advantages of the two descriptions? // 两种描述各有什么好处？
+
+A parametrization produces points easily and is good for drawing and steering. An implicit description tests points easily and is good for intersections.
+// 一个造点，一个验点。
+
++++
+
++++ How do you find the implicit equation in general? // 一般怎么求隐式方程？
+
+Take the ideal $\langle x_i-p_i(t)\rangle$ and eliminate the parameters, for example with a lex Gröbner basis in which $t$ is the largest variable.
+// 写成理想，用 Gröbner 基消去参数，把 $t$ 排在最前面。第 4 章会细讲。
+
++++
+
+<p><button class="btn main" id="addCards">加入复习并开始</button></p>`}],
+  derive:{c1:{title:T`Find the second intersection point // 求第二个交点`, hints:[
+      T`The line through $(-1,0)$ with slope $t$ is $y=t(x+1)$. Put it into $x^2+y^2-1=0$. // 写出直线，代入圆。`,
+      T`$x^2-1+t^2(x+1)^2=0$. We already know one solution: $x=-1$. So factor out $x+1$. // 已经知道一个根 $x=-1$，提出因子。`,
+      T`$(x+1)\big(x-1+t^2(x+1)\big)=0$. The other point comes from the second bracket. // 另一个点来自第二个括号。`],
+      done:T`$$x=\frac{1-t^2}{1+t^2},\qquad y=t(x+1)=\frac{2t}{1+t^2}.$$<p class="en">Check: $(1-t^2)^2+(2t)^2=(1+t^2)^2$.<span class="zhn">解一次方程就行，不用解二次方程，因为一个根早就知道了。</span></p>`}},
+  cards:[['c-1',T`Parametric or implicit: which one tests a point easily? // 哪种方便检查点？`,T`Implicit. Parametric is good for producing points. // 隐式验点，参数造点。`],
+    ['c-2',T`The rational parametrization of the unit circle? // 圆的有理参数化？`,T`$x=\frac{1-t^2}{1+t^2},\ y=\frac{2t}{1+t^2}$. Idea: lines through $(-1,0)$ with slope $t$. The point $(-1,0)$ is missing. // 记住想法，公式能现推。`]]};
+
+Object.assign(window.QUIZ, {
+  'v1':{type:'num', q:T`How many points does $V_{\mathbb{R}}(x^2+y^2-25,\ x-3)$ have? // 有几个点？`, ans:[2], why:T`$x=3$ gives $y^2=16$: the points $(3,4)$ and $(3,-4)$. // 圆和竖直线的两个交点。`, hint:T`Put $x=3$ into the first equation. // 把 $x=3$ 代进去。`},
+  'v2':{type:'mc', q:T`What is $V(xy)$ in $\mathbb{R}^2$? // 是什么图形？`, opts:[T`the origin // 原点`,T`both axes // 两条坐标轴`,T`a hyperbola // 双曲线`], ans:1, why:T`$xy=0$ means $x=0$ **or** $y=0$: $V(xy)=V(x)\cup V(y)$. // 乘积为 $0$ 就是“或者”。`, hint:T`When is a product $0$? // 乘积什么时候为 $0$？`},
+  'v3':{type:'mc', q:T`Which set is **not** an affine variety in $\mathbb{R}^2$? // 哪个不是簇？`, opts:[T`$\{(1,2)\}$`,T`the empty set // 空集`,T`$\{(x,y):\ x>0\}$`,T`$\{(1,2),(3,4)\}$`], ans:2, why:T`Finite sets and the empty set are varieties. An inequality is not a polynomial equation. // 有限个点都是簇，不等式划出来的区域不是。`, hint:T`Which one needs "greater than"? // 哪个要用到“大于”？`},
+  'v4':{type:'mc', q:T`You add one more equation to a system. What happens to the variety? // 多加一个方程，簇会怎样？`, opts:[T`It gets smaller or stays the same // 变小或不变`,T`It gets bigger or stays the same // 变大或不变`,T`It always changes // 一定改变`], ans:0, why:T`More conditions, fewer points. The ideal gets bigger or stays the same. // 条件多了点就少。理想那边正好相反。`, hint:T`Every point must now pass one more test. // 每个点要多过一关。`},
+  'c1':{type:'mc', q:T`What is the implicit equation of $x=t^2,\ y=t^3$? // 隐式方程是？`, opts:[T`$y^2=x^3$`,T`$y^3=x^2$`,T`$y=x^2$`], ans:0, why:T`$y^2=t^6=(t^2)^3=x^3$. // 想办法让两边的 $t$ 次数一样。`, hint:T`Find powers with the same exponent of $t$. // 让两边都变成 $t^6$。`},
+  'c2':{type:'num', q:T`On the unit circle, which $y$ belongs to the slope $t=\tfrac13$? // $t=\tfrac13$ 时 $y$ 是多少？`, ans:[0.6], why:T`$y=\frac{2/3}{1+1/9}=\frac{2}{3}\cdot\frac{9}{10}=\frac35$. // 对应 $(\tfrac45,\tfrac35)$，又是 $3,4,5$。`, hint:T`$y=\frac{2t}{1+t^2}$`},
+  'c3':{type:'mc', q:T`Which point of the circle is not reached by the rational parametrization? // 哪个点走不到？`, opts:[T`$(1,0)$`,T`$(0,1)$`,T`$(-1,0)$`], ans:2, why:T`It would need the vertical line, which has no slope. // 需要竖直线，斜率不存在。`, hint:T`Through which point do all the lines go? // 所有直线都过哪一点？`}
+});
+}
