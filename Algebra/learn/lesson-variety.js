@@ -560,7 +560,66 @@ You know both descriptions from linear algebra. $\{x: Ax=b\}$ is implicit, $\{Ut
 // 线性代数里早就有这两种：$Ax=b$ 是隐式，$Ut+v$ 是参数式，高斯消元能互相转换。到了簇这里，只有一个方向永远行得通。
 
 !! Every rational parametrization can be made implicit. But not every variety has a rational parametrization.
-// 参数式总能变成方程；反过来，不是每个簇都有有理参数式。`},
+// 参数式总能变成方程；反过来，不是每个簇都有有理参数式。
+
++++ Why can a parametrization always be made implicit? // 为什么参数式总能变成方程？
+
+**The idea.** $x$ and $y$ are both made from one single $t$. Two quantities from one source cannot be independent, so there is an equation between them.
+// 核心想法：$x$ 和 $y$ 都由同一个 $t$ 决定，两个量不可能互相无关，所以一定有一个方程把它们连起来。
+
+**Example.** $x=t^2,\ y=t^3$. List products of $x$ and $y$ until two of them give the same power of $t$:
+// 例子：把 $x,y$ 的乘积一个个写成 $t$ 的式子，写到有两个一样为止。
+
+<div class="scrollx"><table class="map"><thead><tr><th>$x$</th><th>$y$</th><th>$x^2$</th><th>$xy$</th><th>$y^2$</th><th>$x^3$</th></tr></thead><tbody><tr><td>$t^2$</td><td>$t^3$</td><td>$t^4$</td><td>$t^5$</td><td>$\boldsymbol{t^6}$</td><td>$\boldsymbol{t^6}$</td></tr></tbody></table></div>
+
+So $y^2-x^3=0$.
+// 于是得到方程。
+
+**Why it always works: count, as in linear algebra.** Let $x=p(t),\ y=q(t)$ have degree at most $d$, with $d\ge1$.
+// 为什么总能成功？像线性代数那样数个数：向量比维数多，就一定线性相关。
+
+1. Take all $x^ay^b$ with $0\le a,b\le N$. These are $(N+1)^2$ products. // 一共 $(N+1)^2$ 个乘积，相当于“向量”。
+2. Each one is a polynomial in $t$ of degree at most $2dN$. Such polynomials form a space of dimension $2dN+1$. // 它们都在一个 $2dN+1$ 维的空间里。
+3. For $N=2d$: $(2d+1)^2>4d^2+1$. More vectors than dimensions, so some combination, not all coefficients $0$, gives $0$. // 向量比维数多，所以有一个系数不全为 $0$ 的组合等于 $0$。
+4. This combination is a non-zero polynomial $f(x,y)$ with $f(p(t),q(t))=0$ for all $t$. // 这个组合就是要找的方程。
+
+With fractions, multiply by the common denominator first. In practice elimination finds the equation (chapter 4).
+// 坐标是分式时，先乘公分母，数法一样。实际计算用消元，第 4 章会讲。
+
++++
+
++++ Why does not every variety have a parametrization? // 为什么不是每个簇都有参数式？
+
+**The idea.** A parametrization is one walk. It cannot jump from one piece to another.
+// 核心想法：参数式是用一个 $t$ 走一条路，不能从一块跳到另一块。
+
+**Two points:** $V(x(x-1))=\{0,1\}$ on the line. Suppose $x=p(t)$ always stays in this set.
+// 最简单的反例：直线上的两个点。
+
+1. Then $p(t)\,(p(t)-1)=0$ for all $t$. // 每个 $t$ 都满足方程。
+2. A product of polynomials is the zero polynomial only if one factor is. So $p=0$ or $p=1$. // 乘积是零多项式，就有一个因子是零多项式。
+3. $p$ is constant: it stays at one point and never reaches the other. // 所以它只能停在一个点上，到不了另一个。
+
+**Two lines:** $V(xy)$. In the same way $x(t)\,y(t)=0$ gives $x(t)=0$ or $y(t)=0$: the walk stays on one axis.
+// 两条坐标轴也一样：只能走其中一条。（这里 $k$ 是无限域，比如 $\mathbb{R}$。分式也是同样的理由。）
+
+**Is one piece enough?** No. The curve $x^3+y^3=1$ over $\mathbb{C}$ is one piece, and still has no rational parametrization.
+// 只有一整块就行了吗？也不行。$x^3+y^3=1$ 是一整块，仍然没有有理参数式。圆能做到，是因为它只有 $2$ 次：过一个已知点的直线，只剩一个交点要求。$3$ 次曲线通常还剩两个，解出来就带根号了。
+
++++
+
++++ Extra: proof for $x^3+y^3=1$ // 补充：三次曲线的证明（不要求）
+
+Suppose $x=\frac ac,\ y=\frac bc$ with polynomials $a,b,c$ in $t$ without a common factor, not both fractions constant. Then $a^3+b^3=c^3$.
+// 假设有参数式，约分后写成公分母，得到 $a^3+b^3=c^3$。$a,b,c$ 两两互素。
+
+1. Take the derivative and divide by $3$: $\ a^2a'+b^2b'=c^2c'$. // 求导，约掉 $3$。
+2. Multiply the first equation by $c'$ and the second by $c$, then subtract: $\ a^2(ac'-a'c)=b^2(b'c-bc')$. // 消去 $c^3c'$。
+3. $a$ and $b$ have no common factor, so $a^2$ divides $b'c-bc'$. This is not $0$, because $\frac bc$ is not constant. // $a^2$ 整除右边的括号。如果 $\frac bc$ 是常数，$\frac ac$ 也会是常数。
+4. Compare degrees: $2\deg a\le\deg b+\deg c-1$. In the same way for $b$ and $c$. // 比较次数，另外两个同理。
+5. Add the three: $2(\deg a+\deg b+\deg c)\le2(\deg a+\deg b+\deg c)-3$. Impossible. // 三个加起来，得到 $0\le-3$，矛盾。
+
++++`},
   {name:'Practice 练习与口试', lvl:'use', min:3, html:T`
 <div class="quiz" data-q="c1"></div>
 
