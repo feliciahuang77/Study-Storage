@@ -196,6 +196,29 @@ A commutative ring is a set with $+$ and $\cdot$ and the rules you know from sch
 <tr><td>Both together 两者一起</td><td>$a(b+c)=ab+ac$</td><td>$2(3+4)=6+8$</td></tr>
 <tr><td><b>Only for fields</b> 域才有</td><td>every $a\neq0$ has $a^{-1}$, and $1\neq0$</td><td>fails: $2$ has no inverse</td></tr></tbody></table></div>
 
+**Solve $2x+3x=10$ and see the new rules at work.**
+// 再用解方程看新规则怎么用：
+
+1. Distributive: $(2+3)x=10$. // 用**分配律**提出 $x$，它把加法和乘法连起来。
+2. Inverse for $\cdot$: multiply by $\tfrac15$, so $x=2$. // 用**乘法逆元**，这一步需要域。
+
+**Associative is not distributive.** The associative law moves brackets inside **one** operation. The distributive law connects **two** operations. Expanding and factoring out are the same law, read in two directions.
+// 结合律只管一种运算，挪括号；分配律连接两种运算。展开和提公因式，是同一条分配律从两个方向用。
+
++++ Why must the addition in a ring be commutative? // 环的加法为什么一定可交换？
+
+The definition asks for it. But the distributive law forces it anyway. Expand $(1+1)(a+b)$ in two ways:
+// 定义里直接要求了，其实分配律也会逼出来。把 $(1+1)(a+b)$ 用两种方法展开：
+
+$$(a+b)+(a+b)=a+b+a+b$$
+
+$$(1+1)a+(1+1)b=a+a+b+b$$
+
+Both are equal. Cancel $a$ on the left and $b$ on the right: $b+a=a+b$. Nothing like this forces $ab=ba$, and matrices show that it can fail.
+// 两者相等，去掉最左的 $a$ 和最右的 $b$，就得到 $b+a=a+b$。乘法没有这样的理由，矩阵就是反例。
+
++++
+
 ### Counterexamples // 反例
 
 **$k[x]$ is not a field.** The polynomial $x$ has no inverse: $x\cdot g$ has degree at least $1$ for every $g\neq0$, so it is never the constant $1$.
