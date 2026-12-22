@@ -266,6 +266,28 @@ W.slope = box => {
   $('input', box).oninput = e => draw(+e.target.value); draw(.5);
 };
 
+/* ---------- 过已知点的直线：圆、双曲线、打圈的三次曲线 ---------- */
+W.known = box => {
+  // 每项：名称、方程、画图范围、曲线、已知点、第二个交点（分子分母，t = n/4）、直线
+  const C = [
+    ['loop 打圈', 'y^2=x^2-x^3', 4, (x, y) => y * y - x * x + x * x * x, [0, 0], n => [[16 - n * n, 16], [n * (16 - n * n), 64]], 'y=t\\,x'],
+    ['hyperbola 双曲线', 'x^2-y^2=1', 4, (x, y) => x * x - y * y - 1, [-1, 0], n => [[16 + n * n, 16 - n * n], [8 * n, 16 - n * n]], 'y=t\\,(x+1)'],
+    ['circle 圆', 'x^2+y^2=1', 2, (x, y) => x * x + y * y - 1, [-1, 0], n => [[16 - n * n, 16 + n * n], [8 * n, 16 + n * n]], 'y=t\\,(x+1)']];
+  const q = ([a, b]) => { const f = fr(a, b); return f.d === 1 ? '' + f.n : `${f.n < 0 ? '-' : ''}\\tfrac{${Math.abs(f.n)}}{${f.d}}`; };
+  let k = 0, t = .5;
+  box.innerHTML = `<div class="ch"></div><div class="two"><div class="pic"></div><div><label>slope 斜率 ${tex('t')}<input type="range" min="-2" max="2" step="0.25" value="0.5"></label><div class="out" role="status"></div></div></div>`;
+  const draw = foc => {
+    const [, eq, v, f, p, pt, line] = C[k], n = Math.round(t * 4), none = k === 1 && Math.abs(n) === 4, P = none ? null : pt(n), x = P && P[0][0] / P[0][1], y = P && P[1][0] / P[1][1], off = P && Math.max(Math.abs(x), Math.abs(y)) > v;
+    $('.ch', box).innerHTML = btns(C.map(c => c[0]), k, 'e');
+    $('.pic', box).innerHTML = plane(v, (X, Y) => path(curve(f, v), 'f') + path(`M${X(-v)} ${Y(p[1] + t * (-v - p[0]))}L${X(v)} ${Y(p[1] + t * (v - p[0]))}`, 'g', 3) + `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="7" fill="var(--bg)" stroke="var(--g)" stroke-width="3"/>` + (P && !off ? dot(X(x), Y(y)) : ''), 'A line through a known point of the curve and its other intersection point');
+    const note = none ? ['No second point: the line is parallel to an asymptote.', '没有第二个交点：直线和渐近线平行。'] : off ? ['The second point is outside the picture.', '第二个交点在图的外面。'] : k === 0 && Math.abs(n) === 4 ? ['The second point is the known point itself.', '第二个交点就是原点自己，曲线在这里又回到原点。'] : ['White: the known point. Yellow: the new point.', '白圈是已知点，黄点是新的点。'];
+    $('.out', box).innerHTML = `<p>${tex(eq)}</p><p>${tex(`${line},\\ \\ t=${q([n, 4])}`)}</p>${P ? tex(`(x,y)=\\left(${q(P[0])},\\ ${q(P[1])}\\right)`, true) : ''}<div>${note[0]}${zh(note[1])}</div>`;
+    keep(box, foc);
+  };
+  box.oninput = e => { t = +e.target.value; draw(); };
+  box.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { k = +b.dataset.e; draw(`[data-e="${k}"]`); } }; draw();
+};
+
 /* ---------- 单项式序：两个单项式比大小 ---------- */
 W.duel = box => {
   const V = ['x', 'y', 'z']; let m = [[2, 1, 2], [1, 3, 1]]; const T = e => P.tex([{e, n: 1, d: 1}], 'lex', V);

@@ -477,8 +477,8 @@ A non-zero polynomial in one variable has at most as many roots as its degree. S
     ['v-3',T`Why is $\mathbb{R}\setminus\{0\}$ not a variety in $\mathbb{R}$? // 为什么不是簇？`,T`A polynomial that vanishes there has infinitely many roots, so it is $0$ everywhere, also at $0$. // 根太多，只能是零多项式。`],
     ['v-4',T`$V\subseteq W$. What about $I(V)$ and $I(W)$? // 理想的大小关系？`,T`$I(V)\supseteq I(W)$. The direction is reversed. // 反过来。`]]};
 
-window.LESSONS['l-param'] = {concept:'param', zh:'参数化与隐式化', en:'Two ways to describe a shape', minutes:18,
-  goal:T`After this lesson you can go from a parametrization to an equation, and derive the famous one for the circle. // 学完能从参数式求方程，并能推导圆的有理参数化。`,
+window.LESSONS['l-param'] = {concept:'param', zh:'参数化与隐式化', en:'Two ways to describe a shape', minutes:32,
+  goal:T`After this lesson you can change between a parametrization and an equation, and derive the famous one for the circle. // 学完能在参数式和方程之间互相转换，并能推导圆的有理参数化。`,
   steps:[
   {name:'Plain words 说人话', lvl:'use', min:4, html:T`
 === What is it? // 是什么？
@@ -672,12 +672,197 @@ Suppose $x=\frac ac,\ y=\frac bc$ with polynomials $a,b,c$ in $t$ without a comm
 5. Add the three: $2(\deg a+\deg b+\deg c)\le2(\deg a+\deg b+\deg c)-3$. Impossible. // 三个加起来，得到 $0\le-3$，矛盾。
 
 +++`},
-  {name:'Practice 练习与口试', lvl:'use', min:3, html:T`
+  {name:'Both ways 互相转换', lvl:'use', min:12, html:T`
+### Typical examples, in both directions // 典型例子：参数式和方程互相转换
+
+Try each one yourself first, then open the solution. Most of them are examples or exercises in the script (section 1.3) or in the textbook by Cox, Little and O'Shea (chapter 1, §3). The source is given at the end of each one.
+// 先自己做，再展开看过程。大多数是讲义 1.3 节或教材第 1 章 §3 的例子和习题，每题最后写了出处。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Direction 方向</th><th>What you see 看到什么</th><th>What you do 怎么做</th><th>No. 例</th></tr></thead><tbody>
+<tr><td rowspan="4"><b>parameter → equation</b><br>参数式变方程<br>（消掉 $t$）</td><td>one coordinate is simple in $t$<br>有一个坐标能解出 $t$</td><td>solve for $t$, put it into the others<br>解出 $t$，代进其他式子</td><td>1, 2</td></tr>
+<tr><td>only powers of $t$<br>都是 $t$ 的幂</td><td>make the exponents equal<br>凑成相同的次数</td><td>3</td></tr>
+<tr><td>sine and cosine<br>三角函数</td><td>use a formula such as $\cos2t=2\cos^2t-1$<br>用三角公式</td><td>4</td></tr>
+<tr><td>everything of degree $1$<br>全是一次式</td><td>Gaussian elimination<br>高斯消元</td><td>5</td></tr>
+<tr><td rowspan="3"><b>equation → parameter</b><br>方程变参数式<br>（找一个 $t$）</td><td>already solved, like $y=f(x)$<br>已经解出 $y$</td><td>put $x=t$<br>直接令 $x=t$</td><td>6</td></tr>
+<tr><td>linear equations<br>线性方程组</td><td>Gaussian elimination, free variable $=t$<br>高斯消元，自由变量当 $t$</td><td>7</td></tr>
+<tr><td>a curve and a known point on it<br>曲线，且知道上面一个点</td><td>lines through this point, slope $=t$<br>过这个点画直线，斜率当 $t$</td><td>8, 9, 10</td></tr></tbody></table></div>
+
+!! Check at the end: put the formulas into the equation. Then ask which points are missing.
+// 最后都要检查两件事：代回去是否成立，以及有没有走不到的点。
+
+### From the parameter to the equation // 参数式变方程
+
++++ 1. The twisted cubic: $x=t,\ y=t^2,\ z=t^3$ // 空间里的扭曲三次曲线
+
+1. The first coordinate says $t=x$. // 第一个坐标直接就是 $t$。
+2. Put it into the others: $y=x^2,\ z=x^3$. // 代进另外两个。
+3. Every solution is reached: take $t=x$. No point is missing. // 每个解都走得到，取 $t=x$ 就行，没有漏点。
+
+**Result:** $V(y-x^2,\ z-x^3)$. A curve in space needs more than one equation here: each equation alone is a surface.
+// 空间里一个方程通常是一个曲面，这条曲线是两个曲面的交。
+
+Source: script, Example 1.3.8 (this curve is used in item 3).
+// 出处：讲义例 1.3.8 第 3 条用的就是这条曲线。
+
++++
+
++++ 2. Fractions: $x=\frac{t}{1+t},\ \ y=1-\frac1{t^2}$ // 坐标是分式
+
+1. Solve the first for $t$: $\ x(1+t)=t$, so $t=\frac{x}{1-x}$. // 从第一个式子解出 $t$。
+2. Then $\frac1{t^2}=\frac{(1-x)^2}{x^2}$, so $y=1-\frac{(1-x)^2}{x^2}=\frac{2x-1}{x^2}$. // 代进第二个式子，通分。
+3. Remove the fraction: $x^2y=2x-1$. // 去分母，得到多项式方程。
+4. **Missing point:** $x=1$ would need $t=1+t$, impossible. On the curve $x=1$ gives $y=1$. So $(1,1)$ is never reached. // $x=1$ 需要 $t=1+t$，不可能，所以点 $(1,1)$ 走不到。
+
+**Result:** $V(x^2y-2x+1)$. Check with $t=1$: the point is $(\tfrac12,0)$, and $\tfrac14\cdot0=2\cdot\tfrac12-1$.
+// 用 $t=1$ 检查：点 $(\tfrac12,0)$ 满足方程。
+
+Source: textbook, §3 Exercise 4. The script has almost the same one in Exercise 1.3.10 (3), but with $x=\frac{t}{1+t^2}$. There $\frac1{t^2}=1-y$ is the quick way, and the answer is $x^2(2-y)^2=1-y$.
+// 出处：教材 §3 习题 4。讲义习题 1.3.10 第 3 题几乎一样，但分母是 $1+t^2$，答案不同：先由第二个式子得 $\tfrac1{t^2}=1-y$，再代入 $x^2$。
+
++++
+
++++ 3. Only powers: $x=t^2,\ y=t^3$ // 只有幂次：尖点曲线
+
+1. Make both exponents $6$: $x^3=t^6$ and $y^2=t^6$. // $2$ 和 $3$ 的公倍数是 $6$。
+2. So $y^2=x^3$. // 两边相等。
+3. **And back:** for a point with $x\neq0$ take $t=\frac yx$. Then $t^2=\frac{y^2}{x^2}=\frac{x^3}{x^2}=x$ and $t^3=t\cdot t^2=\frac yx\cdot x=y$. The point $(0,0)$ comes from $t=0$. // 反过来也行：$t=\tfrac yx$，原点对应 $t=0$，没有漏点。
+
+**Result:** $V(y^2-x^3)$. It has a sharp tip at $(0,0)$, called a **cusp**.
+// 原点处有一个尖，叫尖点。
+
+A standard example, not from section 1.3.
+// 这是常见的标准例子，不在这一节的习题里。
+
++++
+
++++ 4. With cosine: $x=\cos t,\ y=\cos 2t$ // 三角函数
+
+1. $\cos2t=2\cos^2t-1$. // 二倍角公式。
+2. So $y=2x^2-1$: a parabola. // 代入 $x=\cos t$，得到抛物线。
+3. **Missing points:** $\cos t$ stays between $-1$ and $1$. So only the piece $-1\le x\le1$ is reached. // 余弦只在 $-1$ 到 $1$ 之间，所以只走到抛物线的一段。
+
+**Result:** the points lie on $V(y-2x^2+1)$, but they are not all of it. This is also not a rational parametrization, because cosine is not a fraction of polynomials.
+// 点都在抛物线上，但不是整条。而且余弦不是多项式的分式，所以这不算有理参数式。
+
+Source: textbook, §3 Exercise 2.
+// 出处：教材 §3 习题 2。
+
++++
+
++++ 5. A plane with two parameters: $x=1+u-v,\ y=u+2v,\ z=-1-u+v$ // 两个参数的平面
+
+1. Look for a combination without $u$ and $v$. // 找一个组合，让 $u$ 和 $v$ 都消失。
+2. $x+z=(1+u-v)+(-1-u+v)=0$. // 第一行加第三行，全部抵消。
+3. Is there a second equation? No. For any $x$ and $y$ we can solve $u-v=x-1,\ u+2v=y$. So $x$ and $y$ are free. // 没有第二个方程，因为 $x,y$ 可以随便取，总能解出 $u,v$。
+
+**Result:** $V(x+z)$. Two parameters in $3$-dimensional space, so $3-2=1$ equation.
+// 三维空间减去两个自由参数，剩一个方程。这就是线性代数里数维数。
+
+Source: textbook, §3 Exercise 13. Compare Remark 1.3.2 in the script.
+// 出处：教材 §3 习题 13，方法见讲义注 1.3.2。
+
++++
+
+### From the equation to the parameter // 方程变参数式
+
++++ 6. Already solved: $y=x^3-2x$ // 已经解出 $y$
+
+1. Put $x=t$. // 令 $x=t$。
+2. Then $y=t^3-2t$. // $y$ 跟着就有了。
+
+**Result:** $(t,\ t^3-2t)$. In the same way $V(y-f(x))$ is $(t,\ f(t))$ for every polynomial $f$. No point is missing.
+// 任何 $y=f(x)$ 都能这样写，没有漏点。
+
+Source: the general rule is textbook §3 Exercise 3.
+// 出处：一般规则是教材 §3 习题 3，这里的具体多项式是我选的。
+
++++
+
++++ 7. Linear equations: $x+y+z=1,\ \ x+2y-z=3$ // 线性方程组
+
+1. Second minus first: $y-2z=2$. // 第二行减第一行。
+2. First minus this one: $x+3z=-1$. // 第一行再减去新的这一行。
+3. $z$ is free. Call it $t$: $\ z=t,\ y=2+2t,\ x=-1-3t$. // $z$ 是自由变量，把它叫作 $t$。
+
+**Result:** $(-1-3t,\ 2+2t,\ t)$, a line in space. Check with $t=0$: $-1+2+0=1$ and $-1+4-0=3$.
+// 空间里的一条直线。用 $t=0$ 检查，两个方程都成立。
+
+Source: script, Example 1.3.1.
+// 出处：讲义例 1.3.1。
+
++++
+
+**Now the line trick.** Choose the curve and turn the line. It is the same idea three times.
+// 接下来都是“过一个已知点画直线”。换曲线，转动直线，看黄点怎么走。
+
+<div data-w="known"></div>
+
++++ 8. A curve with a loop: $y^2=x^2-x^3$ // 打圈的三次曲线
+
+1. $(0,0)$ is on the curve. Take lines through it: $y=tx$. // 原点在曲线上，过原点画直线。
+2. Put it in: $t^2x^2=x^2-x^3$, that is $x^2(x-1+t^2)=0$. // 代入，提出 $x^2$。
+3. $x=0$ is the known point, counted twice. The other solution is $x=1-t^2$. // $x=0$ 是已知点，而且是二重根。所以虽然是 $3$ 次曲线，也只剩一个解。
+4. Then $y=tx=t(1-t^2)$. // 再代回直线。
+
+**Result:** $(1-t^2,\ t-t^3)$. No point is missing: for $x\neq0$ take $t=\frac yx$, and $(0,0)$ is reached twice, for $t=1$ and $t=-1$. That makes the loop.
+// 没有漏点。原点在 $t=1$ 和 $t=-1$ 各走到一次，所以打了一个圈。
+
+Source: script, Exercise 1.3.10 (5), and textbook §3 Exercise 8 with $c=1$.
+// 出处：讲义习题 1.3.10 第 5 题；教材 §3 习题 8，取 $c=1$。
+
++++
+
++++ 9. The hyperbola: $x^2-y^2=1$ // 双曲线
+
+1. $(-1,0)$ is on it. Lines: $y=t(x+1)$, exactly as for the circle. // 和圆完全一样的直线。
+2. Put it in: $(x-1)(x+1)-t^2(x+1)^2=0$, so $(x+1)\big(x-1-t^2(x+1)\big)=0$. // 代入，提出 $x+1$。
+3. The second bracket gives $x(1-t^2)=1+t^2$. // 解第二个括号。
+
+**Result:** $x=\frac{1+t^2}{1-t^2},\ \ y=\frac{2t}{1-t^2}$ for $t\neq\pm1$. It is the formula of the circle with $-t^2$ in place of $t^2$.
+// 就是把圆的公式里的 $t^2$ 换成 $-t^2$。
+
+**What happens at $t=\pm1$?** The line is parallel to $y=\pm x$. These are the **asymptotes**: the lines that the hyperbola comes closer and closer to. There is no second point. The point $(-1,0)$ is also missing.
+// $t=\pm1$ 时分母为 $0$，直线和渐近线平行（渐近线就是双曲线越来越靠近的直线），没有第二个交点。另外 $(-1,0)$ 也走不到。
+
+Source: textbook, §3 Exercise 5.
+// 出处：教材 §3 习题 5。
+
++++
+
++++ 10. The sphere: $x^2+y^2+z^2=1$ // 球面
+
+A surface needs two parameters. Take the north pole $N=(0,0,1)$ and join it to a point $(u,v,0)$ of the ground plane.
+// 曲面要两个参数。从北极 $N$ 出发，连到平面 $z=0$ 上的点 $(u,v,0)$，看直线在哪里碰到球面。
+
+1. The line: $(su,\ sv,\ 1-s)$. For $s=0$ it is $N$, for $s=1$ it is $(u,v,0)$. // 直线上的点，$s$ 表示走了多远。
+2. Put it in: $s^2u^2+s^2v^2+(1-s)^2=1$, that is $s\big(s(u^2+v^2+1)-2\big)=0$. // 代入球面，提出 $s$。
+3. $s=0$ is $N$. The other one is $s=\frac{2}{u^2+v^2+1}$. // $s=0$ 就是北极，另一个是新的点。
+
+**Result:** with $d=u^2+v^2+1$
+$$x=\frac{2u}{d},\ \ y=\frac{2v}{d},\ \ z=\frac{u^2+v^2-1}{d}.$$
+// 只有北极走不到。
+
+Check with $u=v=1$: the point is $(\tfrac23,\tfrac23,\tfrac13)$, and $\tfrac49+\tfrac49+\tfrac19=1$.
+// 用 $u=v=1$ 检查，成立。
+
+Source: script, Exercise 1.3.10 (4), and textbook §3 Exercise 6.
+// 出处：讲义习题 1.3.10 第 4 题；教材 §3 习题 6。
+
++++`},
+  {name:'Practice 练习与口试', lvl:'use', min:5, html:T`
 <div class="quiz" data-q="c1"></div>
 
 <div class="quiz" data-q="c2"></div>
 
 <div class="quiz" data-q="c3"></div>
+
+<div class="quiz" data-q="c4"></div>
+
+<div class="quiz" data-q="c5"></div>
+
+<div class="quiz" data-q="c6"></div>
+
+<div class="quiz" data-q="c7"></div>
 
 ### Oral questions // 口试问答
 
@@ -721,6 +906,10 @@ Object.assign(window.QUIZ, {
   'v14':{type:'mc', q:T`$V(x)\subset V(xy)$: a line inside two lines. What about the ideals? // 一条直线在两条直线里面。理想呢？`, opts:[T`$\langle x\rangle\subset\langle xy\rangle$`,T`$\langle x\rangle\supset\langle xy\rangle$`,T`they are equal // 相等`], ans:1, why:T`$xy=y\cdot x$ lies in $\langle x\rangle$, but $x$ is not a multiple of $xy$. Fewer points, more polynomials that are $0$ there. // 点少的那边，能为 $0$ 的多项式更多，所以方向相反。`, hint:T`Is $xy$ a multiple of $x$? Is $x$ a multiple of $xy$? // 谁是谁的倍数？`},
   'c1':{type:'mc', q:T`What is the implicit equation of $x=t^2,\ y=t^3$? // 隐式方程是？`, opts:[T`$y^2=x^3$`,T`$y^3=x^2$`,T`$y=x^2$`], ans:0, why:T`$y^2=t^6=(t^2)^3=x^3$. // 想办法让两边的 $t$ 次数一样。`, hint:T`Find powers with the same exponent of $t$. // 让两边都变成 $t^6$。`},
   'c2':{type:'num', q:T`On the unit circle, which $y$ belongs to the slope $t=\tfrac13$? // $t=\tfrac13$ 时 $y$ 是多少？`, ans:[0.6], why:T`$y=\frac{2/3}{1+1/9}=\frac{2}{3}\cdot\frac{9}{10}=\frac35$. // 对应 $(\tfrac45,\tfrac35)$，又是 $3,4,5$。`, hint:T`$y=\frac{2t}{1+t^2}$`},
-  'c3':{type:'mc', q:T`Which point of the circle is not reached by the rational parametrization? // 哪个点走不到？`, opts:[T`$(1,0)$`,T`$(0,1)$`,T`$(-1,0)$`], ans:2, why:T`It would need the vertical line, which has no slope. // 需要竖直线，斜率不存在。`, hint:T`Through which point do all the lines go? // 所有直线都过哪一点？`}
+  'c3':{type:'mc', q:T`Which point of the circle is not reached by the rational parametrization? // 哪个点走不到？`, opts:[T`$(1,0)$`,T`$(0,1)$`,T`$(-1,0)$`], ans:2, why:T`It would need the vertical line, which has no slope. // 需要竖直线，斜率不存在。`, hint:T`Through which point do all the lines go? // 所有直线都过哪一点？`},
+  'c4':{type:'mc', q:T`What is the equation of $x=t-2,\ y=t^2+1$? // 消去 $t$，方程是？`, opts:[T`$y=(x-2)^2+1$`,T`$y=(x+2)^2+1$`,T`$y=x^2-3$`], ans:1, why:T`$t=x+2$, put into $y=t^2+1$. Check $t=0$: the point $(-2,1)$ fits. // 先解出 $t=x+2$ 再代入。用 $t=0$ 的点 $(-2,1)$ 可以检验。`, hint:T`Solve the first equation for $t$. // 先从第一个式子解出 $t$。`},
+  'c5':{type:'mc', q:T`Which one is a parametrization of $y^2=x^5$? // 哪个是它的参数式？`, opts:[T`$(t^2,\ t^5)$`,T`$(t^5,\ t^2)$`,T`$(t,\ t^5)$`], ans:0, why:T`$y^2=(t^5)^2=t^{10}$ and $x^5=(t^2)^5=t^{10}$. // 代回去，两边都是 $t^{10}$。`, hint:T`Put each one into the equation. // 把每个选项代进方程检查。`},
+  'c6':{type:'num', q:T`The line $y=2x$ meets $y^2=x^2-x^3$ at $(0,0)$ and at one more point. What is its $x$? // 另一个交点的 $x$ 是多少？`, ans:[-3], why:T`$4x^2=x^2-x^3$ gives $x^2(x+3)=0$. The point is $(-3,-6)$. // 提出 $x^2$，剩下 $x=-3$。也就是公式 $1-t^2$ 取 $t=2$。`, hint:T`Put $y=2x$ in and factor out $x^2$. // 代入后提出 $x^2$。`},
+  'c7':{type:'mc', q:T`The points $(t^2,\ t^2)$ with $t\in\mathbb{R}$ all lie on $y=x$. Which points of this line are missing? // 实数 $t$，直线上哪些点走不到？`, opts:[T`none // 没有`,T`only $(0,0)$ // 只有原点`,T`all points with $x<0$ // 所有 $x<0$ 的点`], ans:2, why:T`$t^2$ is never negative over $\mathbb{R}$. Half of the line is missing, but $V(y-x)$ is still the smallest variety that contains the points. // 实数的平方不会是负数，所以少了半条直线。但包含这些点的最小簇仍然是整条直线。`, hint:T`Which values can $t^2$ take? // $t^2$ 能取哪些值？`}
 });
 }
