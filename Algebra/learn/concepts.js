@@ -1,10 +1,30 @@
 /* 闯关地图的数据：每个概念 = 一句人话 + 一个数字例子 + 考试时能说出口的英文句子。
    lvl: must 必须会讲 / use 会用就行 / know 了解即可（根据讲义重点和课堂时间判断，不是老师公布的考试范围）
    unit: 主站详细页；des: 嵌入的译文小节（../script/）；de: 德语讲义章节号；src: 出处；deps: 先学什么 */
-// 前六组是课程公布的六大主题
-window.TOPICS = [['ring','交换环与理想','Commutative rings and ideals'],['variety','仿射簇','Affine varieties'],['groebner','Gröbner 基与希尔伯特基定理','Gröbner bases and the Hilbert basis theorem'],
+// linalg 是工具章，不属于课程公布的六大主题
+window.TOPICS = [['linalg','工具箱：线性代数','Toolbox: linear algebra'],['ring','交换环与理想','Commutative rings and ideals'],['variety','仿射簇','Affine varieties'],['groebner','Gröbner 基与希尔伯特基定理','Gröbner bases and the Hilbert basis theorem'],
  ['elim','用 Gröbner 基和结式消元','Elimination with Gröbner bases and resultants'],['nss','希尔伯特零点定理','Hilbert’s Nullstellensatz'],['app','选讲应用','Selected applications'],['appx','德语讲义附录','Appendices of the German script']];
 window.CONCEPTS = [
+{id:'lineq', topic:'linalg', sec:'1', zh:'解方程与消元', en:'Linear systems and elimination', de:'Lineare Gleichungssysteme, Gauß-Elimination', lvl:'must', done:1, deps:[], lesson:'l-solve',
+ plain:'把方程加加减减，让未知数一个个消失，直到能直接读出答案。',
+ ex:'$x+y=5,\\ 2x-y=1$：第二个减去第一个的 $2$ 倍，得 $-3y=-9$，所以 $y=3,\\ x=2$。',
+ say:'Row operations do not change the solution set. For linear polynomials, elimination computes a Gröbner basis.',
+ des:[], src:'参考 MIT 18.06，Prof. Gilbert Strang，<a href="https://www.youtube.com/watch?v=J7DzL2_Na80" target="_blank" rel="noopener">第 1 讲</a>、<a href="https://www.youtube.com/watch?v=QVKj3LADCnA" target="_blank" rel="noopener">第 2 讲</a>'},
+{id:'nullspace', topic:'linalg', sec:'2', zh:'零空间与秩', en:'Null space and rank', de:'Kern und Rang', lvl:'must', done:1, deps:['lineq'], lesson:'l-kernel',
+ plain:'零空间是被矩阵变成 $0$ 的所有向量；秩是真正有用的方程个数。',
+ ex:'$x+y+z=0,\\ x+2y+3z=0$：三个未知数，两个有用的方程，剩一个自由方向 $(1,-2,1)$。',
+ say:'The kernel of $A$ is the set of all $x$ with $Ax=0$. Its dimension is $n-\\operatorname{rank}A$.',
+ des:[], src:'参考 MIT 18.06，Prof. Gilbert Strang，<a href="https://www.youtube.com/watch?v=8o5Cmfpeo6g" target="_blank" rel="noopener">第 6 讲</a>到<a href="https://www.youtube.com/watch?v=yjBerM5jWsc" target="_blank" rel="noopener">第 9 讲</a>'},
+{id:'det', topic:'linalg', sec:'3', zh:'行列式', en:'Determinant', de:'Determinante', lvl:'must', done:1, deps:['nullspace'], lesson:'l-det',
+ plain:'解方程时必须除以的那个数。它等于 $0$，解就不唯一或者不存在。',
+ ex:'$ax+by=e,\\ cx+dy=f$ 消去 $y$ 得 $(ad-bc)x=ed-bf$，所以行列式是 $ad-bc$。',
+ say:'For a square matrix, $\\det A=0$ if and only if $Ax=0$ has a non-zero solution.',
+ des:[], src:'参考 MIT 18.06，Prof. Gilbert Strang，<a href="https://www.youtube.com/watch?v=srxexLishgY" target="_blank" rel="noopener">第 18 讲</a>到<a href="https://www.youtube.com/watch?v=QNpj-gOXW9M" target="_blank" rel="noopener">第 20 讲</a>'},
+{id:'eigen', topic:'linalg', sec:'4', zh:'特征值与特征向量', en:'Eigenvalue and eigenvector', de:'Eigenwert und Eigenvektor', lvl:'must', done:1, deps:['det'], lesson:'l-eigen',
+ plain:'矩阵不会转动、只会拉伸的方向叫特征向量，拉伸的倍数叫特征值。',
+ ex:'$\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ 把 $(1,1)$ 变成 $(3,3)$：方向没变，特征值是 $3$。',
+ say:'An eigenvector is a vector $v\\neq0$ with $Av=\\lambda v$. The eigenvalues are the roots of $\\det(A-\\lambda I)$.',
+ des:[], src:'参考 MIT 18.06，Prof. Gilbert Strang，<a href="https://www.youtube.com/watch?v=cdZnhQjJu4I" target="_blank" rel="noopener">第 21 讲</a>、<a href="https://www.youtube.com/watch?v=13r9QY6cmjc" target="_blank" rel="noopener">第 22 讲</a>'},
 {id:'field', topic:'ring', sec:'0', zh:'群、环、域', en:'Group, ring, field', de:'Gruppe, Ring, Körper', lvl:'must', done:1, deps:[], lesson:'l-field',
  plain:'只问一句：什么能撤销？群有一种运算，能撤销。环有两种，只有加法能撤销。域的两种都能撤销（乘 $0$ 除外）。',
  ex:'正方形的旋转是群。$\\mathbb{Z}$ 是环，$1\\div 2$ 会跑出整数。$\\mathbb{Q},\\mathbb{R},\\mathbb{C}$ 是域。',

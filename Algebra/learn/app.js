@@ -80,7 +80,7 @@ document.addEventListener('toggle', e => {
   const s = document.createElement('script'); s.src = `${BASE}sec-${k}.js`; s.onload = put; s.onerror = () => { $('.scr', d).textContent = '没有加载成功，请检查网络后重新点开。'; s.remove(); }; document.head.append(s);
 }, true);
 
-const ORDER = ['ch-ring', 'ch-variety', 'ch-groebner', 'ch-elim', 'resultants'];   // 章节的先后
+const ORDER = ['ch-ring', 'ch-variety', 'ch-groebner', 'ch-elim', 'resultants', 'ch-linalg'];   // 章节的先后
 
 /* ---------- 地图 ---------- */
 let sel = null;
@@ -90,7 +90,7 @@ function detail(c) {
   <p class="lead">${R(c.plain)}</p><h4>数字例子</h4><p>${R(c.ex)}</p><h4>考试时可以这样说</h4><p class="en">${R(c.say)}</p>
   ${c.deps.length ? `<h4>先要会</h4><div class="links">${c.deps.map(d => `<button class="linkbtn" data-go="${d}">${BY[d].zh}</button>`).join('')}</div>` : ''}
   <div class="row">${l ? `<a class="btn main" href="#${l}">${one}</a>` : ''}<button class="btn" data-add="c-${c.id}" ${inDeck ? 'disabled' : ''}>${inDeck ? '已在复习里' : '加入复习'}</button></div>
-  ${scripts(c)}<h4>往下读</h4><div class="links"><a href="${SITE}${c.unit}">详细笔记（中英）</a><a href="${SITE}script-en.html#s${c.des[0]}">在整本译文里看</a></div>
+  ${scripts(c)}${c.unit ? `<h4>往下读</h4><div class="links"><a href="${SITE}${c.unit}">详细笔记（中英）</a><a href="${SITE}script-en.html#s${c.des[0]}">在整本译文里看</a></div>` : ''}
   <h4>出处</h4><p class="small">${c.src}</p>`;
 }
 const did = id => L[id].steps.filter((_, n) => S.steps[id + n]).length;
@@ -101,8 +101,8 @@ function home() {
   <p>先弄清它是什么、有什么用，再用数字算一遍，看例子怎么一步步变成定义；最后自己推导、讲出来、隔几天复习。</p>
   <div class="row"><a class="btn main" href="#${cur || 'ch-ring'}">${cur ? (S.last ? '继续：' : '从头开始：') + L[cur].zh : '全部学完，重温一遍'}</a>${d ? `<a class="btn" href="#cards">今天要复习 ${d} 张</a>` : ''}</div></div>
   <svg viewBox="0 0 360 230" role="img" aria-label="抛物线 f 和直线 g 在横轴上相交于同一个根"><path d="M10 160H350" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M60 0C110 260 210 260 260 0" fill="none" stroke="#fff" stroke-width="7" transform="translate(0 6)"/><path d="M140 230L350 20" stroke="#ffb0a5" stroke-width="7"/><circle cx="210" cy="160" r="19" fill="#ffd02e"/><g font-size="24" font-style="italic" font-weight="600" fill="#fff"><text x="36" y="34">f</text><text x="322" y="24" fill="#ffb0a5">g</text></g></svg></div>
-  <h2>整门课的路线</h2><p class="small">一共六大主题，从上往下学。点一个概念，看一句人话和一个数字例子。前四个主题已经做成完整的章节，共 ${tot} 课，你学完了 ${st} 课。零点定理和应用还没做成小课。重要程度是我按讲义重点和课堂时间判断的，不是老师公布的考试范围。标着“可预习”的，截至 12 月 15 日课堂还没讲到。</p>
-  <div class="mapwrap"><div class="path">${TOPICS.map(([t, zh, en], n) => `<section><h3><span class="tn">${n < 6 ? n + 1 : '附'}</span>${zh}<small class="en">${en}</small></h3>${ORDER.filter(k => CH[k].topic === t).map(k => `<a class="chl" href="#${k}">整章：${CH[k].zh}</a>`).join('')}<ol>${C.filter(c => c.topic === t).map(li).join('')}</ol></section>`).join('')}</div><aside id="detail"></aside></div>
+  <h2>整门课的路线</h2><p class="small">一共六大主题，从上往下学。点一个概念，看一句人话和一个数字例子。最前面的线性代数是工具箱，忘了随时回来查。前四个主题和线性代数已经做成完整的章节，共 ${tot} 课，你学完了 ${st} 课。零点定理和应用还没做成小课。重要程度是我按讲义重点和课堂时间判断的，不是老师公布的考试范围。标着“可预习”的，截至 12 月 15 日课堂还没讲到。</p>
+  <div class="mapwrap"><div class="path">${TOPICS.map(([t, zh, en], n) => `<section><h3><span class="tn">${n ? n < 7 ? n : '附' : '线'}</span>${zh}<small class="en">${en}</small></h3>${ORDER.filter(k => CH[k].topic === t).map(k => `<a class="chl" href="#${k}">整章：${CH[k].zh}</a>`).join('')}<ol>${C.filter(c => c.topic === t).map(li).join('')}</ol></section>`).join('')}</div><aside id="detail"></aside></div>
   <h2>备份进度</h2><p class="small">进度只保存在这台设备的浏览器里。换手机时，复制下面的文字，到新设备上粘贴恢复。</p>
   <div class="back"><textarea id="backup" aria-label="进度文字" spellcheck="false"></textarea><div class="row"><button class="btn" id="bOut">生成备份文字</button><button class="btn" id="bIn">用框里的文字恢复</button><span id="bMsg" role="status"></span></div></div>`;
   show(sel || 'resultant', false);
@@ -260,8 +260,8 @@ function writer(box) {
 /* ---------- 章节页 ---------- */
 const widgets = () => $$('[data-w]').forEach(e => WIDGETS[e.dataset.w](e, e.dataset));
 function chapter(id) {
-  const c = CH[id], cs = [...new Set(c.lessons.map(k => L[k].concept))].map(k => BY[k]), n = TOPICS.findIndex(t => t[0] === c.topic) + 1, i = ORDER.indexOf(id), nx = ORDER[i + 1];
-  $('#app').innerHTML = `<article class="step"><p class="small">主题 ${n} · ${c.zh} · <i lang="de">${c.de}</i></p><h1>${c.en}</h1>${MD(c.intro)}
+  const c = CH[id], cs = [...new Set(c.lessons.map(k => L[k].concept))].map(k => BY[k]), n = TOPICS.findIndex(t => t[0] === c.topic), i = ORDER.indexOf(id), nx = ORDER[i + 1];
+  $('#app').innerHTML = `<article class="step"><p class="small">${n ? '主题 ' + n : '工具箱'} · ${c.zh} · <i lang="de">${c.de}</i></p><h1>${c.en}</h1>${MD(c.intro)}
   <h2>Lessons <small lang="zh">共 ${c.lessons.length} 节小课</small></h2><ol class="lessons">${c.lessons.map(k => { const l = L[k], n = did(k), t = l.steps.length; return `<li class="${n === t ? 'fin' : ''}"><a href="#${k}"><b>${l.en}</b> <span lang="zh">${l.zh}</span></a><div class="en">${R(l.goal)}</div><p class="small">约 ${l.minutes} 分钟 · ${n === t ? '已完成' : n ? `已完成 ${n} / ${t} 步` : `共 ${t} 步`}</p></li>`; }).join('')}</ol>
   <p class="small">时间紧的话，只看标着“${LV.must}”的步骤。</p>${nx ? `<div class="row"><a class="btn" href="#${nx}">下一章：${CH[nx].zh}</a></div>` : ''}${scripts({des: [...new Set(cs.flatMap(k => k.des))]})}<p class="small">出处：${[...new Set(cs.map(k => k.src))].join('；')}。</p></article>`;
   widgets();

@@ -443,4 +443,51 @@ W.climb = box => {
   }
   cells(box, k => { const p = k.split(',').map(Number); msg = inn(...p) ? 1 : 0; if (!msg) S.push(p); draw(`[data-c="${k}"]`); }); draw();
 };
+
+/* ---------- 线性代数：消元时直线转动，交点不动 ---------- */
+W.lines = box => {
+  const S = [
+    ['one solution 一个解', [['x+y=5', '2x-y=1', '', [1, 1, 5], [2, -1, 1]], ['x+y=5', '-3y=-9', 'Row 2 minus 2 times row 1.' + zh('第 2 个方程减去第 1 个的 2 倍，x 消失，红线变水平。'), [1, 1, 5], [0, -3, -9]], ['x=2', 'y=3', 'Divide by −3, then subtract row 2 from row 1.' + zh('第 2 个除以 −3，再从第 1 个里减去它。两条线变成横平竖直，答案直接读出来。'), [1, 0, 2], [0, 1, 3]]]],
+    ['no solution 无解', [['x+y=5', '2x+2y=4', '', [1, 1, 5], [2, 2, 4]], ['x+y=5', '0=-6', 'Row 2 minus 2 times row 1: impossible.' + zh('x 和 y 一起消失，剩下 0 = −6，矛盾。图上是两条平行线。'), [1, 1, 5], [2, 2, 4]]]],
+    ['infinitely many 无穷多解', [['x+y=5', '2x+2y=10', '', [1, 1, 5], [2, 2, 10]], ['x+y=5', '0=0', 'Row 2 minus 2 times row 1: nothing new.' + zh('剩下 0 = 0。第二个方程是多余的，两条线本来就重合。'), [1, 1, 5], [2, 2, 10]]]]]; let k = 0;
+  const seg = ([a, b, c], X, Y) => b ? `M${X(-6)} ${Y((c + 6 * a) / b)}L${X(6)} ${Y((c - 6 * a) / b)}` : `M${X(c / a)} ${Y(-6)}V${Y(6)}`;
+  function draw(i = 0) {
+    const L = S[k][1], s = L[i];
+    box.innerHTML = `${btns(S.map(x => x[0]), k, 'e')}<div class="two"><div class="pic">${plane(6, (X, Y) => path(seg(s[3], X, Y), 'f', k === 2 ? 9 : 4) + path(seg(s[4], X, Y), 'g') + (k ? '' : dot(X(2), Y(3))), 'The two lines of the system')}</div><div class="out" role="status"><p class="cf">${tex(s[0])}</p><p class="cg">${tex(s[1])}</p><p>${s[2] || `The system at the start.${zh('原来的方程组，一个方程一条直线。')}`}</p></div></div><div class="row go"></div>`;
+    stepper(box, i, L.length, draw); $$('[data-e]', box).forEach(b => b.onclick = () => { k = +b.dataset.e; draw(); keep(box, `[data-e="${k}"]`); });
+  }
+  draw();
+};
+
+/* ---------- 带箭头的向量 ---------- */
+const arrow = (x, y, c, X, Y, w = 5) => {
+  const a = X(x) - 200, b = Y(y) - 200, l = Math.hypot(a, b); if (l < 1) return dot(200, 200, 6);
+  const u = a / l, v = b / l, h = Math.min(16, l), p = (s, t) => `${(200 + a - u * s - v * t).toFixed(1)} ${(200 + b - v * s + u * t).toFixed(1)}`;
+  return `<path d="M200 200L${p(h * .8, 0)}" stroke="var(--${c})" stroke-width="${w}" fill="none"/><path d="M${p(0, 0)}L${p(h, h * .55)}L${p(h, -h * .55)}Z" fill="var(--${c})"/>`;
+};
+
+/* ---------- 行列式 = 两列张成的面积 ---------- */
+W.area = box => {
+  const m = {a: 3, c: 1, b: 1, d: 2}, sl = (n, c, t) => `<label class="${c}">${tex(n)} <b data-n="${n}"></b><input type="range" min="-3" max="3" step="1" value="${m[n]}" data-v="${n}" aria-label="${t}"></label>`;
+  box.innerHTML = `<div class="two"><div class="pic"></div><div><p class="mx2"></p>${sl('a', 'cf', 'a, first column, top')}${sl('c', 'cf', 'c, first column, bottom')}${sl('b', 'cg', 'b, second column, top')}${sl('d', 'cg', 'd, second column, bottom')}</div></div><div class="out" role="status"></div>`;
+  const draw = () => {
+    const {a, b, c, d} = m, D = a * d - b * c, s = n => n < 0 ? `(${n})` : n;
+    $('.pic', box).innerHTML = plane(6, (X, Y) => `<path d="M${X(0)} ${Y(0)}L${X(a)} ${Y(c)}L${X(a + b)} ${Y(c + d)}L${X(b)} ${Y(d)}Z" fill="var(--hit)" fill-opacity=".45" stroke="var(--mut)" stroke-width="1.5"/>` + arrow(a, c, 'f', X, Y) + arrow(b, d, 'g', X, Y), 'Parallelogram of the two columns');
+    $('.mx2', box).innerHTML = tex(`A=\\begin{pmatrix}${a}&${b}\\\\${c}&${d}\\end{pmatrix}`); $$('[data-n]', box).forEach(e => e.textContent = m[e.dataset.n]);
+    $('.out', box).className = 'out ' + (D ? '' : 'zero');
+    $('.out', box).innerHTML = `${tex(`\\det A=${s(a)}\\cdot${s(d)}-${s(b)}\\cdot${s(c)}=${D}`)}<div>${D > 0 ? `The yellow area is ${D}.${zh(`黄色面积是 ${D}。从蓝箭头转到红箭头是逆时针，所以是正的。`)}` : D ? `The yellow area is ${-D}. The minus sign means: flipped over.${zh(`黄色面积是 ${-D}。蓝箭头转到红箭头变成顺时针，图形翻了面，所以带负号。`)}` : `Both arrows lie on one line, or one of them is 0. No area is left.${zh('两个箭头在同一条直线上，或者有一个是 0。面积被压没了，这时 Ax = 0 有非零解。')}`}</div>`;
+  };
+  box.oninput = e => { m[e.target.dataset.v] = +e.target.value; draw(); }; draw();
+};
+
+/* ---------- 特征方向：转动 v，看 Av ---------- */
+W.eigen = box => {
+  const M = [[2, 1, 1, 2], [2, 0, 0, -1], [1, 1, 1, 1], [0, -1, 1, 0]], N = M.map(([a, b, c, d]) => `\\begin{pmatrix}${a}&${b}\\\\${c}&${d}\\end{pmatrix}`); let k = 0, t = 0;
+  function draw(foc) {
+    const [a, b, c, d] = M[k], r = t * Math.PI / 180, x = 1.2 * Math.cos(r), y = 1.2 * Math.sin(r), p = a * x + b * y, q = c * x + d * y, hit = Math.abs(x * q - y * p) < 1e-9, l = Math.round((p * x + q * y) / 1.44);
+    box.innerHTML = `${btns(N.map(n => tex(n)), k, 'e')}<div class="two"><div class="pic">${plane(4, (X, Y) => `<path d="M${X(-9 * x)} ${Y(-9 * y)}L${X(9 * x)} ${Y(9 * y)}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="6 6"/>` + arrow(p, q, 'g', X, Y, 7) + arrow(x, y, 'f', X, Y, 4), 'The vector v in blue and its image A v in red')}</div><div><label>Turn ${tex('v')} 转动 ${tex('v')}：${t}°<input type="range" min="0" max="180" step="15" value="${t}" aria-label="angle of v"></label><p><span class="cf">${tex('v')}</span> blue 蓝，<span class="cg">${tex('Av')}</span> red 红</p><div class="out ${hit ? 'zero' : ''}" role="status">${hit ? `<b>Eigenvector!</b> ${tex(`Av=${l === 1 ? '' : l === -1 ? '-' : l + '\\,'}v`)}, so ${tex(`\\lambda=${l}`)}.${zh(l ? l < 0 ? `找到了：Av 还在这条直线上，只是方向反过来，特征值是 ${l}。` : `找到了：Av 还在这条直线上，长度变成 ${l} 倍，特征值是 ${l}。` : '找到了：v 被压成 0，特征值是 0。这个方向就是零空间。')}` : `${tex('Av')} is turned away from the line of ${tex('v')}. Not an eigenvector.${zh(k === 3 ? 'Av 离开了 v 的直线。这个矩阵把所有向量转 90 度，所以怎么转都找不到。' : 'Av 离开了 v 所在的直线，不是特征向量。继续转。')}`}</div></div></div>`;
+    keep(box, foc);
+  }
+  box.oninput = e => { t = +e.target.value; draw('input'); }; box.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { k = +b.dataset.e; t = 0; draw(`[data-e="${k}"]`); } }; draw();
+};
 }

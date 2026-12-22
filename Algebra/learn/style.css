@@ -167,3 +167,4 @@ ol.must,.lessons{padding-left:1.4em}ol.must li,.lessons li{margin:14px 0;padding
 .won .tiles g g{animation:spin .6s calc(var(--i)*70ms) ease-in-out}.lost .nope,.lost form{animation:shake .14s 2}
 @media(prefers-reduced-motion:reduce){.won .tiles g g,.lost .nope,.lost form{animation:none}}
 @media(max-width:480px){.quiz{padding:0 14px 16px}.qh{margin:0 -14px 12px;padding:9px 14px}}
+.vids{list-style:none;padding:0;display:grid;gap:10px}.vids li{padding:12px 16px;border-radius:12px;background:var(--soft)}.vids a{font-weight:600}
