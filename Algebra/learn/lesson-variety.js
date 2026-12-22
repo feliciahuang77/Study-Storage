@@ -100,6 +100,46 @@ The space is the **whole paper**. A variety is the **drawing** on it.
 
 +++
 
++++ Subspace and variety: how are they related? // 子空间和簇是什么关系？
+
+Every row allows more equations than the row before. So each kind is a special case of the next one.
+// 越往下，允许的方程越多。所以上一行都是下一行的特例。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Word 词</th><th>Definition 定义</th><th>Equations 方程</th><th>Example in $\mathbb{R}^2$ 例子</th></tr></thead><tbody>
+<tr><td><b>linear subspace</b> 线性子空间</td><td>$U\subseteq k^n$ with $0\in U$, and $u+v\in U$, $\lambda u\in U$ for all $u,v\in U$, $\lambda\in k$<span class="zhn">含原点，相加、数乘都不跑出去</span></td><td>linear, right side $0$<span class="zhn">一次齐次方程，没有常数项</span></td><td>line $x-y=0$</td></tr>
+<tr><td><b>affine subspace</b> 仿射子空间</td><td>$p+U=\{p+u:\ u\in U\}$ with a point $p$ and a linear subspace $U$<span class="zhn">把线性子空间平移到点 $p$</span></td><td>linear, any right side<span class="zhn">一次方程，可以有常数项</span></td><td>line $x-y=1$</td></tr>
+<tr class="hit"><td><b>affine variety</b> 仿射簇</td><td>$V(f_1,\dots,f_s)$</td><td>polynomials of any degree<span class="zhn">任意次数的多项式</span></td><td>circle $x^2+y^2-4=0$</td></tr></tbody></table></div>
+
+!! linear subspace $\Rightarrow$ affine subspace $\Rightarrow$ affine variety. No arrow goes back.
+// 反过来都不成立：$x-y=1$ 不过原点，不是线性子空间；仿射子空间含有两点，就含有过这两点的整条直线，圆却不是：$(2,0)$ 和 $(0,2)$ 在圆上，它们的中点 $(1,1)$ 不在。
+
++++
+
++++ Projective variety: what is added? // 射影簇：多了什么？（了解即可）
+
+**The idea.** Two parallel lines never meet in the plane. Projective space adds points “at infinity”, and there they meet.
+// 思路：平面上平行线不相交。射影空间补上“无穷远点”，平行线就在那里相交。
+
+- **Projective space** $\mathbb{P}^n$: its points are $(a_0:a_1:\dots:a_n)$, not all $0$, and $(a_0:\dots:a_n)=(\lambda a_0:\dots:\lambda a_n)$ for every $\lambda\neq0$. Only the ratio counts. // 射影空间：用 $n+1$ 个数表示一个点，不全为 $0$，同乘一个非零数还是同一个点，只看比例。
+- **Homogeneous polynomial:** all terms have the same total degree, like $x^2+y^2-4z^2$. // 齐次多项式：每一项总次数相同。
+- **Projective variety:** the common zeros in $\mathbb{P}^n$ of finitely many homogeneous polynomials. // 射影簇：几个齐次多项式在射影空间里的公共零点。
+
+**Why homogeneous?** $(1:2)$ and $(2:4)$ are the same point, so both must give the same answer to “is it $0$?”. If all terms have degree $d$, then $f(\lambda a)=\lambda^d f(a)$, and this works.
+// 为什么要齐次？同一个点有很多种写法，“是不是 $0$”不能因写法而变。齐次时 $f(\lambda a)=\lambda^df(a)$，正好没问题。
+
+**The relation, with two parallel lines:**
+// 和仿射簇的关系，用两条平行线看：
+
+<div class="scrollx"><table class="map"><thead><tr><th></th><th>Affine 仿射，$\mathbb{R}^2$</th><th>Projective 射影，$\mathbb{P}^2$</th></tr></thead><tbody>
+<tr><td>equations 方程</td><td>$x-y=0,\ \ x-y=1$</td><td>$x-y=0,\ \ x-y=z$<span class="zhn">用新变量 $z$ 把每一项补成同次</span></td></tr>
+<tr><td>common points 公共点</td><td>none 没有</td><td>$z=0$ and $x=y$: the point $(1:1:0)$</td></tr>
+<tr><td>back to affine 变回仿射</td><td></td><td>put $z=1$. Points with $z=0$ are the ones at infinity<span class="zhn">令 $z=1$ 就回到左边，$z=0$ 的是无穷远点</span></td></tr></tbody></table></div>
+
+!! Affine space sits inside projective space: $(x,y)\mapsto(x:y:1)$. Projective $=$ affine $+$ points at infinity.
+// 射影 $=$ 仿射 $+$ 无穷远点。这门课只用仿射簇。
+
++++
+
 ### Read the definition // 逐段读定义
 
 <blockquote class="en"><b>Definition 1.2.1.</b> For finitely many $f_1,\dots,f_s\in k[x_1,\dots,x_n]$ the set $V_k(f_1,\dots,f_s)=\{(a_1,\dots,a_n)\in k^n: f_i(a_1,\dots,a_n)=0$ for all $i\}$ is called the <b>affine variety</b> defined by $f_1,\dots,f_s$.</blockquote>
