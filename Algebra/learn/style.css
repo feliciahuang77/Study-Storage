@@ -168,3 +168,5 @@ ol.must,.lessons{padding-left:1.4em}ol.must li,.lessons li{margin:14px 0;padding
 @media(prefers-reduced-motion:reduce){.won .tiles g g,.lost .nope,.lost form{animation:none}}
 @media(max-width:480px){.quiz{padding:0 14px 16px}.qh{margin:0 -14px 12px;padding:9px 14px}}
 .vids{list-style:none;padding:0;display:grid;gap:10px}.vids li{padding:12px 16px;border-radius:12px;background:var(--soft)}.vids a{font-weight:600}
+.sayt td:first-child{white-space:nowrap;font-size:19px}.sayl{display:flex;align-items:center;gap:10px;margin-top:6px}.say{padding:6px 10px;line-height:0;flex:none}
+@media(max-width:480px){#snd span{display:none}.sayl{flex-direction:column;align-items:flex-start;gap:6px}.sayt th,.sayt td{padding-left:4px;padding-right:6px}.sayt td:first-child{white-space:normal;min-width:52px}}

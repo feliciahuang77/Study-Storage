@@ -332,7 +332,7 @@ The intersection is easy: write all equations together. The union needs one idea
 
 +++ Tools in this proof // 用到的方法
 
-- **Equal sets need two inclusions**, “$\subseteq$” and “$\supseteq$”. // 集合相等，证两次包含。
+- **Equal sets need two inclusions**, “$\subseteq$” and “$\supseteq$”. Read $V\subseteq W$ as “V is a subset of W” and $V\supseteq W$ as “V contains W”. More: <a href="#symbols">how to say the symbols</a>. // 集合相等，证两次包含。其他符号的英文读法在“符号”页。
 - **To show “$A$ or $B$”, assume that $A$ fails and show $B$.** // 要证“或”，就假设第一个不成立，去证第二个。
 - **In a field $u\,v=0$ and $u\neq0$ give $v=0$.** // 域里可以除掉非零的数。
 

@@ -139,7 +139,7 @@ function sound(name) {
     });
   } catch (e) {}                                       // 浏览器不支持就安静地继续
 }
-addEventListener('click', e => { if (e.target.closest('button:not(#snd), .btn, [data-c], summary, .lessons a')) sound('tap'); }, true);
+addEventListener('click', e => { if (e.target.closest('button:not(#snd):not(.say), .btn:not(.say), [data-c], summary, .lessons a')) sound('tap'); }, true);
 { const b = $('#snd'), paint = () => { b.setAttribute('aria-pressed', !S.mute); b.lastElementChild.textContent = S.mute ? '音效关' : '音效开'; };
   b.onclick = () => { S.mute = !S.mute; save(); paint(); sound('tap'); }; paint(); }
 
@@ -338,12 +338,21 @@ function mistakes() {
 }
 
 /* ---------- 路由 ---------- */
+/* ---------- 符号怎么读：用浏览器自带的英文语音 ---------- */
+const canSay = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+function symbols() {
+  const btn = t => canSay ? `<button class="btn say" data-say="${t}" aria-label="听读音：${t}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>` : '';
+  $('#app').innerHTML = `<article class="step"><h1>How to say it <small lang="zh">符号怎么读</small></h1><p>口试时要把式子说出来。左边是符号，中间是英文读法，右边是放进句子里怎么读。${canSay ? '点喇叭可以听读音。' : ''}分号隔开的几种说法都可以。</p>
+  ${SYMBOLS.map(([t, a]) => `<h2>${t}</h2><div class="scrollx"><table class="map sayt"><thead><tr><th>Symbol 符号</th><th>Say 读作</th><th>Example 例子</th></tr></thead><tbody>${a.map(([s, r, z, e, x]) => `<tr><td>${tex(s)}</td><td><b class="en">${r}</b><span class="zhn" lang="zh">${z}</span></td><td>${tex(e)}<div class="sayl"><span class="en">${x}</span>${btn(x)}</div></td></tr>`).join('')}</tbody></table></div>`).join('')}</article>`;
+  $$('[data-say]').forEach(b => b.onclick = () => { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = 'en-US'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); });
+}
+
 function route() {
   closePop(); document.body.classList.remove('nozh');
   S.wrong = S.wrong.filter(w => Q[w.q]);
   const h = decodeURIComponent(location.hash.slice(1)) || 'home', v = h.startsWith('c-') ? 'home' : h;
   $$('header [data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === (L[v] || CH[v] ? 'home' : v)));
-  if (L[h]) lesson(h); else if (CH[h]) chapter(h); else if (h === 'cards') cards(); else if (h === 'mistakes') mistakes();
+  if (L[h]) lesson(h); else if (CH[h]) chapter(h); else if (h === 'cards') cards(); else if (h === 'mistakes') mistakes(); else if (h === 'symbols') symbols();
   else { home(); if (h.startsWith('c-') && BY[h.slice(2)]) { show(h.slice(2)); return; } }
   scrollTo(0, 0);
 }
