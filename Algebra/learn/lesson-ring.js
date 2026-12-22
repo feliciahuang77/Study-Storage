@@ -290,8 +290,18 @@ In a field every non-zero element has a multiplicative inverse. $\mathbb{Z}$ is 
 
 +++ Why can a finite field never be algebraically closed? // 有限域为什么不可能代数闭？
 
-Multiply $(x-a)$ over all elements $a$ and add $1$. This polynomial has the value $1$ everywhere, so it has no root.
-// 把所有元素对应的 $x-a$ 乘起来再加 $1$，代入谁都得 $1$，没有根。
+Algebraically closed means: every non-constant polynomial has a root. So one polynomial without a root is enough. Try the field $\mathbb{F}_3=\{0,1,2\}$ and take $f=x(x-1)(x-2)+1$:
+// 代数闭是说每个非常数多项式都有根，所以造出一个没有根的就够了。先看只有 $0,1,2$ 的域 $\mathbb{F}_3$：
+
+- $f(0)=0\cdot(-1)\cdot(-2)+1=1$
+- $f(1)=1\cdot0\cdot(-1)+1=1$
+- $f(2)=2\cdot1\cdot0+1=1$
+
+Every element makes one factor zero. So the product is $0$ and the value is always $1$, never $0$. The degree is $3$, so $f$ is not constant, and it has no root.
+// 代入哪个数，就有一个括号变成 $0$，乘积是 $0$，再加 $1$ 总是 $1$。根要求得 $0$，所以没有根。
+
+In general: multiply $(x-a)$ over **all** elements $a$ and add $1$. This needs finitely many elements, because a polynomial has only finitely many factors. For $\mathbb{C}$ the trick does not work.
+// 一般情况：有几个元素就乘几个括号，再加 $1$。必须有限，因为多项式不能有无穷多个括号，所以对 $\mathbb{C}$ 用不了。
 
 +++
 
