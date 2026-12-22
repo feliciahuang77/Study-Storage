@@ -591,8 +591,19 @@ To test $f(x,y)$, hold $x$ still and let only $y$ move. Each slice is a polynomi
 <tr><td>“$\Rightarrow$” necessary 必要性</td><td>$f$ is the zero polynomial, so $f(a)=0$ for all $a$<span class="zhn">系数全是 $0$，所以处处为 $0$</span></td><td>one line 一行；any field 任何域都对</td></tr>
 <tr><td>“$\Leftarrow$” sufficient 充分性</td><td>$f(a)=0$ for all $a$, so $f$ is the zero polynomial<span class="zhn">处处为 $0$，所以系数全是 $0$</span></td><td>the real work 真正要证的；needs an infinite field 需要无限域</td></tr></tbody></table></div>
 
-Try it yourself first, then open the full proof.
-// 先自己试试，再点开完整过程。
+### The proof in four parts // 整个证明分四步
+
+<div class="scrollx"><table class="map"><thead><tr><th>Part 部分</th><th>What it shows 证什么</th><th>What it uses 靠什么</th></tr></thead><tbody>
+<tr><td>① “$\Rightarrow$”</td><td>coefficients $0$, so values $0$<span class="zhn">系数全是 $0$，所以处处为 $0$</span></td><td>just put in 直接代入</td></tr>
+<tr><td>② “$\Leftarrow$”, $1$ variable</td><td>values $0$, so coefficients $0$<span class="zhn">处处为 $0$，所以系数全是 $0$</span></td><td>at most $m$ roots, and $k$ is infinite<span class="zhn">根最多 $m$ 个，域却无限</span></td></tr>
+<tr><td>③ “$\Leftarrow$”, $2$ variables</td><td>the step from $1$ to $2$<span class="zhn">从 $1$ 个推到 $2$ 个，看清楚做法</span></td><td>slices, and ② twice<span class="zhn">切片，用两次②</span></td></tr>
+<tr><td>④ “$\Leftarrow$”, $n$ variables</td><td>the step from $n-1$ to $n$<span class="zhn">从 $n-1$ 个推到 $n$ 个，归纳法</span></td><td>slices, ②, and the case $n-1$<span class="zhn">切片，用一次②，再用归纳假设</span></td></tr></tbody></table></div>
+
+Only ② needs the infinite field directly. ③ and ④ use it through ②.
+// 只有②直接用到“域无限”，③和④是通过②间接用到的。
+
+Try ② yourself first, then open the parts in order.
+// 先自己试试②，再按顺序点开①到④。后面标“补充”的可以以后再看。
 
 <div class="derive" data-d="p1"></div>
 
@@ -615,7 +626,50 @@ Let $f\in k[x]$ with $f(a)=0$ for all $a\in k$. Suppose $f$ is **not** the zero 
 
 +++
 
-+++ Why do we need an infinite field? Can't we just say: all coefficients must be $0$? // 为什么需要无限域？不能直接说系数都要是 $0$ 吗？
++++ Full proof, part 3: “$\Leftarrow$” for two variables // 完整证明③：充分性，两个变量
+
+Let $f(x,y)=0$ for all $x,y\in k$. **Sort $f$ by powers of $y$.** For example:
+// 先按 $y$ 的幂整理，系数里只剩 $x$。例如：
+
+$$3x^2y+xy-5y+x=(3x^2+x-5)\,y+x$$
+
+In general $f=g_N(x)\,y^N+\dots+g_1(x)\,y+g_0(x)$. The coefficients $g_i$ are polynomials in $x$ alone.
+// 一般写成这样，每个 $g_i$ 都是只含 $x$ 的多项式。
+
+1. Fix any number $a$ for $x$. Then $f(a,y)$ is a polynomial in $y$ only, with coefficients $g_i(a)$. // 按住 $x=a$，得到一片，系数是一个个数 $g_i(a)$。
+2. It is $0$ for every $y$. By part 2 all its coefficients are $0$: $g_i(a)=0$. // 这一片处处为 $0$，由②，系数 $g_i(a)$ 全是 $0$。
+3. This works for **every** $a\in k$. So each $g_i$ is $0$ everywhere. // $a$ 是随便取的，所以每个 $g_i$ 也处处为 $0$。
+4. Each $g_i$ has only one variable. By part 2 again, $g_i$ is the zero polynomial. // $g_i$ 只有一个变量，再用一次②，它是零多项式。
+5. All $g_i$ are zero, so $f$ is the zero polynomial. // 系数全没了，$f$ 就是零多项式。
+
++++
+
++++ Full proof, part 4: “$\Leftarrow$” from $n-1$ to $n$ variables // 完整证明④：充分性，从 $n-1$ 个变量推到 $n$ 个
+
+This is **induction** on the number of variables. Write $P(n)$ for the sentence: “A polynomial in $n$ variables that is $0$ everywhere is the zero polynomial.”
+// 对变量个数用**归纳法**。把要证的这句话记作 $P(n)$：“$n$ 个变量的多项式，如果处处为 $0$，就是零多项式。”
+
+- **Start:** $P(1)$ is part 2. // 起点：$P(1)$ 就是②，已经证过。
+- **We may use:** $P(n-1)$, for some $n\ge2$. // 归纳假设：$n-1$ 个变量时已经成立，可以直接用。
+- **We must show:** $P(n)$. // 要证：$n$ 个变量时也成立。
+
+So let $f$ have $n$ variables and be $0$ everywhere. On the right is the same step for $n=3$, with unknown numbers $p,q,r,s$.
+// 设 $f$ 有 $n$ 个变量，处处为 $0$。右边一列是 $n=3$ 的例子，$p,q,r,s$ 是未知的系数。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Step 步骤</th><th>$n$ variables 一般情况</th><th>Example 例子 $n=3$</th></tr></thead><tbody>
+<tr><td>1. Sort by the last variable<span class="zhn">按最后一个变量整理</span></td><td>$f=g_N\,x_n^N+\dots+g_1\,x_n+g_0$<span class="zhn">每个 $g_i$ 只含前 $n-1$ 个变量</span></td><td>$f=(px+qy)\,z+(rx+s)$<span class="zhn">$g_1=px+qy,\ g_0=rx+s$，只含 $x,y$</span></td></tr>
+<tr><td>2. Fix the first $n-1$ variables<span class="zhn">按住前 $n-1$ 个</span></td><td>only $x_n$ moves, the $g_i$ become numbers<span class="zhn">只有 $x_n$ 在变，$g_i$ 变成一个个数</span></td><td>$x=a,\ y=b$: only $z$ moves<span class="zhn">$(pa+qb)\,z+(ra+s)$</span></td></tr>
+<tr><td>3. Use $P(1)$<span class="zhn">用②</span></td><td>$0$ for every $x_n$, so all these numbers are $0$<span class="zhn">一个变量，处处为 $0$，所以系数都是 $0$</span></td><td>$pa+qb=0$ and $ra+s=0$</td></tr>
+<tr><td>4. The fixed point was arbitrary<span class="zhn">按住的点是任意的</span></td><td>so each $g_i$ is $0$ <b>everywhere</b><span class="zhn">所以每个 $g_i$ 自己也处处为 $0$</span></td><td>true for all $a,b$<span class="zhn">对所有 $a,b$ 都对</span></td></tr>
+<tr class="hit"><td>5. Use $P(n-1)$<span class="zhn">用归纳假设</span></td><td>$g_i$ has $n-1$ variables, so it is the zero polynomial<span class="zhn">$g_i$ 只有 $n-1$ 个变量，所以它是零多项式</span></td><td>$P(2)$ gives $p=q=0$ and $r=s=0$</td></tr>
+<tr><td>6. Put it back<span class="zhn">代回去</span></td><td>all $g_i=0$, so $f$ is the zero polynomial<span class="zhn">$f$ 是零多项式，$P(n)$ 成立</span></td><td>$f=0$</td></tr></tbody></table></div>
+
+**Why this is enough.** $P(1)$ gives $P(2)$, $P(2)$ gives $P(3)$, and so on. Like dominoes, every $n$ is reached.
+// 为什么这样就够了：$P(1)$ 推出 $P(2)$，$P(2)$ 推出 $P(3)$，像多米诺骨牌，每个 $n$ 都会轮到。③ 就是其中的第一次：从 $1$ 到 $2$。
+
++++
+
++++ Why do we need an infinite field? Can't we just say: all coefficients must be $0$? // 补充：为什么需要无限域？不能直接说系数都要是 $0$ 吗？
 
 **What we are given.** We only know that the **value** is $0$ at every point. We do not know yet that the terms cancel as letters. The step from values to coefficients is exactly what needs many points.
 // 题目只告诉我们代入每个点，**得数**是 $0$，并没有说字母已经互相约掉。从“得数是 $0$”推到“系数是 $0$”，靠的就是点够多。
@@ -637,25 +691,7 @@ In $x^2+x$ the two terms are different and do not cancel as letters. But at $x=1
 
 +++
 
-+++ Full proof, part 3: “$\Leftarrow$” for two variables // 完整证明③：充分性，两个变量
-
-Let $f(x,y)=0$ for all $x,y\in k$. **Sort $f$ by powers of $y$.** For example:
-// 先按 $y$ 的幂整理，系数里只剩 $x$。例如：
-
-$$3x^2y+xy-5y+x=(3x^2+x-5)\,y+x$$
-
-In general $f=g_N(x)\,y^N+\dots+g_1(x)\,y+g_0(x)$. The coefficients $g_i$ are polynomials in $x$ alone.
-// 一般写成这样，每个 $g_i$ 都是只含 $x$ 的多项式。
-
-1. Fix any number $a$ for $x$. Then $f(a,y)$ is a polynomial in $y$ only, with coefficients $g_i(a)$. // 按住 $x=a$，得到一片，系数是一个个数 $g_i(a)$。
-2. It is $0$ for every $y$. By part 2 all its coefficients are $0$: $g_i(a)=0$. // 这一片处处为 $0$，由②，系数 $g_i(a)$ 全是 $0$。
-3. This works for **every** $a\in k$. So each $g_i$ is $0$ everywhere. // $a$ 是随便取的，所以每个 $g_i$ 也处处为 $0$。
-4. Each $g_i$ has only one variable. By part 2 again, $g_i$ is the zero polynomial. // $g_i$ 只有一个变量，再用一次②，它是零多项式。
-5. All $g_i$ are zero, so $f$ is the zero polynomial. // 系数全没了，$f$ 就是零多项式。
-
-+++
-
-+++ Full proof, part 4: more variables, first with three // 完整证明④：更多变量，先看三个变量的例子
++++ The example with three variables, round by round // 补充：三个变量的例子，一轮一轮算到底
 
 **The idea: one variable disappears per round.** Three variables, then two, then one, then only numbers are left.
 // 思路：每一轮去掉一个变量。三个变成两个，两个变成一个，最后只剩数字，也就是系数。
@@ -670,8 +706,8 @@ be $0$ at every point. We show $p=q=r=s=0$.
 3. **Round 3, remove $x$.** From $p\,x=0$ for all $x$ we get $p=0$. From $r\,x+s=0$ for all $x$ we get $r=0$ and $s=0$. // 第三轮：只剩 $x$，得到 $p=0,\ r=0,\ s=0$。
 4. All coefficients are $0$, so $f$ is the zero polynomial. // 系数全是 $0$，证完。
 
-**With $n$ variables** it is the same, with $n$ rounds. The formal name is induction on $n$: one round turns a question with $n$ variables into questions with $n-1$ variables, and part 2 is the case $n=1$.
-// $n$ 个变量就做 $n$ 轮，每一轮做的事完全一样。正式的说法叫“对变量个数 $n$ 归纳”：一轮把 $n$ 个变量的问题变成 $n-1$ 个变量的问题，起点 $n=1$ 就是②。
+**Compare with part 4.** Round 1 is the step from $n-1$ to $n$. Rounds 2 and 3 are what the words “use $P(n-1)$” save you.
+// 和④对照：第一轮就是“从 $n-1$ 到 $n$”那一步。后面两轮不用再写，一句“用归纳假设”就代替了。
 
 +++
 
