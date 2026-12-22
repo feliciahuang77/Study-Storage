@@ -151,7 +151,7 @@ W.sort = box => {
   const I = [['whole numbers $\\mathbb{Z}$ with $+$ and $\\cdot$', '整数', 2, 'You can undo $+$. You cannot undo $\\cdot 2$, because $\\tfrac12$ is not in $\\mathbb{Z}$.', '减法没问题，除法会跑出去。'],
     ['turning a square by $0°,90°,180°,270°$', '正方形的四个旋转', 1, 'Only one operation: one turn after another. Every turn can be undone.', '只有“接着转”这一种运算，每次都能转回来。'],
     ['fractions $\\mathbb{Q}$ with $+$ and $\\cdot$', '有理数', 3, 'You can subtract, and divide by everything except $0$.', '加减乘除都行。'],
-    ['$0,1,2,3,\\dots$ with $+$', '自然数，只看加法', 0, 'You cannot undo $+3$: there is no $-3$.', '加了 3 退不回去，因为没有负数，连群都不是。'],
+    ['$0,1,2,3,\\dots$ with $+$', '自然数，只看加法', 0, 'Closed, associative, and $0$ is neutral. But $3+{?}=0$ has no answer here, so $3$ has no inverse. Not a group, so not a ring or a field either.', '封闭、结合律、单位元 0 都有，只差逆元：3 加哪个自然数都得不到 0。环和域的加法必须先是群，所以三个都不是。'],
     ['polynomials $\\mathbb{Q}[x]$ with $+$ and $\\cdot$', '多项式', 2, 'You cannot undo $\\cdot x$, because $1/x$ is not a polynomial.', '和整数一个道理：1/x 不是多项式。'],
     ['the clock with $5$ hours, $\\mathbb{Z}/5\\mathbb{Z}$', '5 小时的钟，也就是模 5', 3, '$5$ is prime: $1,2,3,4$ all have inverses, for example $2\\cdot3=6=1$.', '5 是素数，每个非零数都有逆元。'],
     ['the clock with $6$ hours, $\\mathbb{Z}/6\\mathbb{Z}$', '6 小时的钟，也就是模 6', 2, '$2$ has no inverse: $2\\cdot b$ is always $0$, $2$ or $4$.', '2 乘谁都得不到 1。'],

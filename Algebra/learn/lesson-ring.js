@@ -193,6 +193,9 @@ Inverse means: combine the two and you are back at the neutral element. The two 
 - **For $+$** the neutral element is $0$, because adding $0$ changes nothing. The inverse of $3$ is $4$: $3+4=7\equiv0\pmod 7$. // 加法的单位元是 $0$，因为加 $0$ 不变。$3$ 的加法逆元是 $4$，写成 $-3$。
 - **For $\cdot$** the neutral element is $1$, because multiplying by $1$ changes nothing. The inverse of $3$ is $5$: $3\cdot5=15\equiv1\pmod 7$. // 乘法的单位元是 $1$，因为乘 $1$ 不变。$3$ 的乘法逆元是 $5$，写成 $3^{-1}$。
 
+**Subtraction is not an extra rule.** It is defined by inverses: $5-3$ means $5+(-3)$. So do not ask “can I subtract?”. Ask: is there a number in the set with $3+{?}=0$?
+// 减法不是另一条规则，它由逆元定义：$5-3$ 就是 $5+(-3)$。所以检查时只用加法来问：集合里有没有一个数，加上 $3$ 等于 $0$？自然数里没有，所以自然数不是群。
+
 In rings and fields, “inverse” alone usually means the one for multiplication.
 // 环和域里只说“逆元”时，通常指乘法的。
 
