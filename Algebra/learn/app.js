@@ -80,7 +80,7 @@ document.addEventListener('toggle', e => {
   const s = document.createElement('script'); s.src = `${BASE}sec-${k}.js`; s.onload = put; s.onerror = () => { $('.scr', d).textContent = '没有加载成功，请检查网络后重新点开。'; s.remove(); }; document.head.append(s);
 }, true);
 
-const ORDER = ['ch-ring', 'ch-variety', 'ch-groebner', 'ch-elim', 'resultants', 'ch-linalg'];   // 章节的先后
+const ORDER = ['ch-ring', 'ch-variety', 'ch-groebner', 'ch-elim', 'resultants', 'ch-null', 'ch-app', 'ch-linalg'];   // 章节的先后
 
 /* ---------- 地图 ---------- */
 let sel = null;
@@ -101,7 +101,7 @@ function home() {
   <p>先弄清它是什么、有什么用，再用数字算一遍，看例子怎么一步步变成定义；最后自己推导、讲出来、隔几天复习。</p>
   <div class="row"><a class="btn main" href="#${cur || 'ch-ring'}">${cur ? (S.last ? '继续：' : '从头开始：') + L[cur].zh : '全部学完，重温一遍'}</a>${d ? `<a class="btn" href="#cards">今天要复习 ${d} 张</a>` : ''}</div></div>
   <svg viewBox="0 0 360 230" role="img" aria-label="抛物线 f 和直线 g 在横轴上相交于同一个根"><path d="M10 160H350" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M60 0C110 260 210 260 260 0" fill="none" stroke="#fff" stroke-width="7" transform="translate(0 6)"/><path d="M140 230L350 20" stroke="#ffb0a5" stroke-width="7"/><circle cx="210" cy="160" r="19" fill="#ffd02e"/><g font-size="24" font-style="italic" font-weight="600" fill="#fff"><text x="36" y="34">f</text><text x="322" y="24" fill="#ffb0a5">g</text></g></svg></div>
-  <h2>整门课的路线</h2><p class="small">一共六大主题，从上往下学。点一个概念，看一句人话和一个数字例子。最前面的线性代数是工具箱，忘了随时回来查。前四个主题和线性代数已经做成完整的章节，共 ${tot} 课，你学完了 ${st} 课。零点定理和应用还没做成小课。重要程度是我按讲义重点和课堂时间判断的，不是老师公布的考试范围。标着“可预习”的，截至 12 月 15 日课堂还没讲到。</p>
+  <h2>整门课的路线</h2><p class="small">一共六大主题，从上往下学。点一个概念，看一句人话和一个数字例子。最前面的线性代数是工具箱，忘了随时回来查。六个主题和线性代数都已经做成小课，共 ${tot} 课，你学完了 ${st} 课。第 3.3 节（投影与解的延拓）和三个附录还没做成小课，可以先看它们的说明和讲义译文。重要程度是我按讲义重点和课堂时间判断的，不是老师公布的考试范围。标着“可预习”的，截至 12 月 15 日课堂还没讲到。</p>
   <div class="mapwrap"><div class="path">${TOPICS.map(([t, zh, en], n) => `<section><h3><span class="tn">${n ? n < 7 ? n : '附' : '线'}</span>${zh}<small class="en">${en}</small></h3>${ORDER.filter(k => CH[k].topic === t).map(k => `<a class="chl" href="#${k}">整章：${CH[k].zh}</a>`).join('')}<ol>${C.filter(c => c.topic === t).map(li).join('')}</ol></section>`).join('')}</div><aside id="detail"></aside></div>
   <h2>备份进度</h2><p class="small">进度只保存在这台设备的浏览器里。换手机时，复制下面的文字，到新设备上粘贴恢复。</p>
   <div class="back"><textarea id="backup" aria-label="进度文字" spellcheck="false"></textarea><div class="row"><button class="btn" id="bOut">生成备份文字</button><button class="btn" id="bIn">用框里的文字恢复</button><span id="bMsg" role="status"></span></div></div>`;

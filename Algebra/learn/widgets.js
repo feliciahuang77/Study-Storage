@@ -508,4 +508,41 @@ W.affine = box => {
   };
   box.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { k = +b.dataset.e; draw(`[data-e="${k}"]`); } }; draw();
 };
+
+/* ---------- 根理想：(x+y)^m 什么时候掉进 ⟨x²,y³⟩ ---------- */
+W.power = box => {
+  const C = (n, k) => k ? C(n, k - 1) * (n - k + 1) / k : 1, v = (c, e) => e ? c + (e > 1 ? `^${e}` : '') : ''; let m = 1;
+  const draw = foc => {
+    const t = [...Array(m + 1)].map((_, j) => [m - j, j]).map(([a, b]) => ({inn: a >= 2 || b >= 3, s: `${C(m, b) > 1 ? C(m, b) : ''}${v('x', a)}${v('y', b)}`})), bad = t.filter(q => !q.inn);
+    box.innerHTML = `${btns([1, 2, 3, 4, 5].map(i => tex(`m=${i}`)), m - 1, 'e')}<div class="out ${bad.length ? '' : 'zero'}" role="status"><div class="blks"><div>${tex(`(x+y)^{${m}}=`)} ${t.map(q => `<span class="blk ${q.inn ? 'sh' : ''}">${tex(q.s)}</span>`).join(' + ')}</div></div>${bad.length ? `Yellow terms are multiples of ${tex('x^2')} or ${tex('y^3')}. Not yet inside: ${bad.map(q => tex(q.s)).join(', ')}.${zh('黄色的项是 x² 或 y³ 的倍数，已经在 I 里。还有白色的项，所以整个幂不在 I 里。')}` : `<b>${tex(`(x+y)^{${m}}\\in I`)}</b>. Every term contains ${tex('x^2')} or ${tex('y^3')}. So ${tex('x+y\\in\\sqrt I')}.${zh(`每一项都含有 x² 或 y³。${m === 4 ? 'm = 4 是最小的：指数加起来是 4，不可能同时 x 的次数小于 2、y 的次数小于 3。' : '进去以后，次数再高也还在里面。'}`)}`}</div>`;
+    keep(box, foc);
+  };
+  box.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { m = +b.dataset.e + 1; draw(`[data-e="${m - 1}"]`); } }; draw();
+};
+
+/* ---------- 最优化：推直线，直到和圆相切 ---------- */
+W.touch = box => {
+  let c = 1; const R5 = Math.sqrt(5);
+  box.innerHTML = `<div class="two"><div class="pic"></div><div><label>${tex('c')} = <b data-n></b><input type="range" min="-7" max="7" step="0.5" value="1" aria-label="value c of x plus 2 y" style="width:100%"></label><div class="out" role="status" style="margin-top:12px"></div></div></div>`;
+  const draw = () => {
+    const d = 5 - c * c / 5, h = Math.sqrt(Math.max(0, d)), x0 = c / 5, y0 = 2 * c / 5, p = d < -1e-9 ? [] : d < 1e-9 ? [[x0, y0]] : [[x0 - 2 * h / R5, y0 + h / R5], [x0 + 2 * h / R5, y0 - h / R5]];
+    $('.pic', box).innerHTML = plane(4, (X, Y) => `<circle cx="200" cy="200" r="${R5 * 50}" fill="none" stroke="var(--f)" stroke-width="4"/>` + path(`M${X(-9)} ${Y((c + 9) / 2)}L${X(9)} ${Y((c - 9) / 2)}`, 'g') + p.map(q => dot(X(q[0]), Y(q[1]), 9)).join(''), 'Circle and the line x + 2y = c');
+    $('[data-n]', box).textContent = c; $('.out', box).className = 'out ' + (p.length === 1 ? 'zero' : '');
+    $('.out', box).innerHTML = p.length === 2 ? `The line cuts the circle twice. The value ${c} is possible, and a bit more is possible too.${zh(`直线和圆有两个交点，所以 x+2y 能取到 ${c}，再往外推一点也行。`)}` : p.length ? `<b>It only touches, at ${tex(`(${x0},${y0})`)}.</b> ${c > 0 ? 'This is the maximum.' : 'This is the minimum.'}${zh(c > 0 ? '刚好相切：再推就碰不到了，所以最大值是 5。' : '刚好相切：这是最小值 −5。')}` : `No common point. The value ${c} is impossible on the circle.${zh(`碰不到圆了，x+2y 在圆上取不到 ${c}。`)}`;
+  };
+  box.oninput = e => { c = +e.target.value; draw(); }; draw();
+};
+
+/* ---------- 机械臂：给出手的位置，画出关节的全部位置 ---------- */
+W.arm = box => {
+  let z = 2, w = 1; const f = n => String(+n.toFixed(2)).replace('-', '−'), sl = (k, v, l) => `<label>${tex(k)} = <b data-n="${k}"></b><input type="range" min="-4" max="4" step="0.5" value="${v}" data-v="${k}" aria-label="${l}" style="width:100%"></label>`;
+  box.innerHTML = `<div class="two"><div class="pic"></div><div>${sl('z', z, 'target, horizontal')}${sl('w', w, 'target, vertical')}<div class="out" role="status" style="margin-top:12px"></div></div></div>`;
+  const draw = () => {
+    const D = z * z + w * w, d = Math.sqrt(D), a = D ? (D + 3) / (2 * D) : 0, q = D ? 4 - a * a * D : -1, h = Math.sqrt(Math.max(0, q)) / (d || 1), J = q < -1e-9 ? [] : q < 1e-9 ? [[a * z, a * w]] : [[a * z - h * w, a * w + h * z], [a * z + h * w, a * w - h * z]];
+    $('.pic', box).innerHTML = plane(4, (X, Y) => `<circle cx="200" cy="200" r="150" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/><circle cx="200" cy="200" r="50" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>` + J.map((j, i) => `<path d="M200 200L${X(j[0])} ${Y(j[1])}L${X(z)} ${Y(w)}" fill="none" stroke="var(--${i ? 'g' : 'f'})" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(j[0])}" cy="${Y(j[1])}" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`).join('') + dot(X(z), Y(w), 10), 'Robot arm with rods 2 and 1');
+    $('[data-n="z"]', box).textContent = f(z); $('[data-n="w"]', box).textContent = f(w); $('.out', box).className = 'out ' + (J.length ? '' : 'zero');
+    $('.out', box).innerHTML = `<p>Distance ${tex(`d\\approx${d.toFixed(2)}`)}</p>` + (J.length === 2 ? `Two ways to bend. Joint at (${f(J[0][0])}, ${f(J[0][1])}) or (${f(J[1][0])}, ${f(J[1][1])}).${zh('两种摆法，两种颜色各一种。空心圆是关节，黄点是手。')}` : J.length ? `One way: the arm is ${d > 2 ? 'straight' : 'folded back'}.${zh(d > 2 ? '完全伸直，只有一种摆法。' : '完全折回，只有一种摆法。')}` : `Out of reach. The hand can only reach distances from 1 to 3 (between the dashed circles).${zh('够不到。手只能到两个虚线圆之间，距离从 1 到 3。')}`);
+  };
+  box.oninput = e => { if (e.target.dataset.v === 'z') z = +e.target.value; else w = +e.target.value; draw(); }; draw();
+};
 }

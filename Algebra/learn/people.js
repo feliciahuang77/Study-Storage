@@ -17,5 +17,6 @@ window.PORTRAITS = {
   newton: {"file": "newton.jpg", "w": 360, "h": 434, "by": "Godfrey Kneller", "lic": "公有领域", "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg"},
   cayley: {"file": "cayley.jpg", "w": 343, "h": 520, "by": "Herbert Barraud", "lic": "公有领域", "page": "https://commons.wikimedia.org/wiki/File:Arthur_Cayley.jpg"},
   gauss: {"file": "gauss.jpg", "w": 360, "h": 459, "by": "Christian Albrecht Jensen", "lic": "公有领域", "page": "https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg"},
-  grassmann: {"file": "grassmann.jpg", "w": 268, "h": 326, "by": "作者不详", "lic": "公有领域", "page": "https://commons.wikimedia.org/wiki/File:Hermann_Gra%C3%9Fmann.jpg"}
+  grassmann: {"file": "grassmann.jpg", "w": 268, "h": 326, "by": "作者不详", "lic": "公有领域", "page": "https://commons.wikimedia.org/wiki/File:Hermann_Gra%C3%9Fmann.jpg"},
+  lasker: {"file": "lasker.jpg", "w": 355, "h": 520, "by": "Bundesarchiv, Bild 102-00457", "lic": "CC BY-SA 3.0 de（已缩小）", "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00457,_Emanuel_Lasker.jpg"}
 };
