@@ -33,7 +33,7 @@ The parabola: walk with $x=t,\ y=t^2$, or test with $y-x^2=0$.
 !! $V$ turns equations into points. $I$ turns points into equations. Both turn "bigger" into "smaller".
 // $V$ 把方程变成点，$I$ 把点变成方程，而且大小关系都会反过来。`}});
 
-window.LESSONS['l-variety'] = {concept:'variety', zh:'仿射簇', en:'Affine varieties', minutes:20,
+window.LESSONS['l-variety'] = {concept:'variety', zh:'仿射簇', en:'Affine varieties', minutes:22,
   goal:T`After this lesson you can recognise a variety, draw simple ones, and prove that unions are varieties. // 学完能认出簇，画简单的簇，并证明两个簇的并还是簇。`,
   steps:[
   {name:'Plain words 说人话', lvl:'must', min:4, html:T`
@@ -66,7 +66,7 @@ Choose $f$ and $g$. Then switch between "both" and "at least one".
 
 !! Comma means **and** (intersection). Product means **or** (union): $V(f)\cup V(g)=V(f\cdot g)$.
 // 逗号是“并且”，得到交集；乘号是“或者”，得到并集。`},
-  {name:'Definition 定义与例子', lvl:'must', min:4, html:T`
+  {name:'Definition 定义与例子', lvl:'must', min:6, html:T`
 ### Read the definition // 逐段读定义
 
 <blockquote class="en"><b>Definition 1.2.1.</b> For finitely many $f_1,\dots,f_s\in k[x_1,\dots,x_n]$ the set $V_k(f_1,\dots,f_s)=\{(a_1,\dots,a_n)\in k^n: f_i(a_1,\dots,a_n)=0$ for all $i\}$ is called the <b>affine variety</b> defined by $f_1,\dots,f_s$.</blockquote>
@@ -76,6 +76,27 @@ Choose $f$ and $g$. Then switch between "both" and "at least one".
 <tr><td>$k^n$, the affine space 仿射空间</td><td>$\mathbb{R}^2$, the plane</td></tr>
 <tr><td>for all $i$</td><td>on the circle <b>and</b> on the line</td></tr>
 <tr><td>the small $k$ in $V_k$</td><td>which numbers are allowed as coordinates<span class="zhn">坐标允许取哪些数</span></td></tr></tbody></table></div>
+
+### “$f=0$” means three different things // “$f=0$” 有三种意思
+
+In a variety we **look for** the points where $f$ is $0$. Nobody says that $f$ is $0$ everywhere, so its coefficients need not be $0$. Compare with the <a href="#l-poly">zero function</a>:
+// 簇是去**找**哪些点让 $f$ 为 $0$，是一个待解的方程。没有说处处为 $0$，所以系数不用是 $0$。和第 1 章的零函数对比：
+
+<div class="scrollx"><table class="map"><thead><tr><th>You read 看到的</th><th>Meaning 意思</th><th>Example over $\mathbb{R}$ 例子</th></tr></thead><tbody>
+<tr><td>solve $f=0$ 解方程</td><td>find <b>the</b> points $a$ with $f(a)=0$<span class="zhn">找出让它为 $0$ 的那些点，结果是一个集合 $V(f)$</span></td><td>$V(x^2+y^2-4)$ is a circle<span class="zhn">系数是 $1,1,-4$，都不是 $0$</span></td></tr>
+<tr><td>$f$ is the zero function 零函数</td><td>$f(a)=0$ for <b>every</b> $a$<span class="zhn">每个点都是解</span></td><td>$V(f)=k^n$, the whole space 整个空间</td></tr>
+<tr><td>$f$ is the zero polynomial 零多项式</td><td>all <b>coefficients</b> are $0$<span class="zhn">式子本身就是 $0$</span></td><td>$f=0$</td></tr></tbody></table></div>
+
+**The connection.** The zero function is the extreme case of a variety: every point is a solution.
+// 联系：零函数是簇的极端情形，所有点都是解。
+
+$$f\text{ is the zero function}\iff V(f)=k^n$$
+
+!! Over an infinite field: $V(f)=k^n$ if and only if $f$ is the zero polynomial.
+// 无限域上：$V(f)$ 是整个空间，当且仅当 $f$ 的系数全是 $0$。所以只要 $f$ 有一个系数不为 $0$，$V(f)$ 就一定漏掉一些点。
+
+Over $\mathbb{F}_2$ this fails: $V(x^2+x)=\{0,1\}$ is everything, but $x^2+x$ is not the zero polynomial.
+// 有限域上不对：$\mathbb{F}_2$ 上 $V(x^2+x)=\{0,1\}$ 已经是全部，可它不是零多项式。
 
 ### Examples worth knowing // 值得记住的例子
 
