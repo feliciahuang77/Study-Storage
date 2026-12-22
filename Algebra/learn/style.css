@@ -152,16 +152,16 @@ ol.must,.lessons{padding-left:1.4em}ol.must li,.lessons li{margin:14px 0;padding
 .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--line)}.btn:disabled{box-shadow:none}
 #snd{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--mut);font:inherit;font-size:14.5px;white-space:nowrap;cursor:pointer}#snd:hover{color:var(--ink)}
 #snd .mx,#snd[aria-pressed=false] .wv{display:none}#snd[aria-pressed=false] .mx{display:inline}
-/* ---------- 题卡：包豪斯几何。蓝红黄沿用全站的 f、g、重合 ---------- */
-.quiz{--edge:light-dark(#1b1f2a,#7f889b);margin:26px 6px 30px 0;padding:0 20px 20px;border:2px solid var(--edge);border-radius:14px;background:var(--bg);box-shadow:6px 6px 0 var(--hit)}
+/* ---------- 题卡：包豪斯几何。底色和边框沿用全站的浅灰蓝，图形用 f 蓝、g 红、重合黄 ---------- */
+.quiz{--edge:var(--line);margin:26px 6px 30px 0;padding:0 20px 20px;border:2px solid var(--edge);border-radius:14px;background:var(--soft);box-shadow:5px 5px 0 var(--line)}
 .qh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 -20px 14px;padding:10px 20px;border-bottom:2px solid var(--edge)}.qh b{font-size:15.5px}
 .qq{font-size:18.5px}.tiles{width:108px;height:24px;flex:none;overflow:visible}.tiles g g{transform-origin:12px 12px}
-.t0{fill:var(--f)}.t1{fill:var(--g)}.t2{fill:var(--hit)}.t3{fill:var(--ink)}
-.quiz .btn{border-color:var(--edge);box-shadow:0 4px 0 var(--edge)}.quiz .btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
+.t0{fill:var(--f)}.t1{fill:var(--g)}.t2{fill:var(--hit)}.t3{fill:light-dark(#b9c4dc,#56607a)}
+.quiz .btn{border-color:var(--edge);box-shadow:0 4px 0 var(--edge)}.quiz .btn:hover{border-color:var(--f)}.quiz .btn.main{border-color:var(--f);box-shadow:0 4px 0 light-dark(#143c97,#4d73bd)}.quiz .btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
 .quiz input{border:2px solid var(--edge)}
-.opts{gap:13px;margin:16px 0 18px}.opts .btn{padding:8px 16px 8px 9px;gap:13px;min-height:54px}.opts .btn:hover{background:light-dark(#fff8dc,#2d2a1c)}
-.opts i{flex:none;width:34px;height:34px;border-radius:7px;background:var(--soft);font:700 16px/34px system-ui,sans-serif;text-align:center}.opts .btn:hover i{background:var(--hit);color:#1b1f2a}
-.opts .btn.yes{background:light-dark(#dff5e8,#17382a)}.opts .btn.yes i{background:var(--ok);color:var(--on)}.opts .btn.nope{background:light-dark(#fde9e6,#43221f)}.opts .btn.nope i{background:var(--g);color:var(--on)}
+.opts{gap:13px;margin:16px 0 18px}.opts .btn{padding:8px 16px 8px 9px;gap:13px;min-height:54px}
+.opts i{flex:none;width:34px;height:34px;border-radius:7px;background:var(--soft);font:700 16px/34px system-ui,sans-serif;text-align:center}.opts .btn:hover i{background:var(--f);color:var(--on)}
+.opts .btn.yes{border-color:var(--ok);background:light-dark(#dff5e8,#17382a)}.opts .btn.yes i{background:var(--ok);color:var(--on)}.opts .btn.nope{border-color:var(--g);background:light-dark(#fde9e6,#43221f)}.opts .btn.nope i{background:var(--g);color:var(--on)}
 .quiz .fb:not(:empty){margin-top:18px;padding-top:12px;border-top:2px dashed var(--line)}
 @keyframes spin{50%{transform:rotate(180deg) scale(1.25)}to{transform:rotate(360deg)}}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .won .tiles g g{animation:spin .6s calc(var(--i)*70ms) ease-in-out}.lost .nope,.lost form{animation:shake .14s 2}
