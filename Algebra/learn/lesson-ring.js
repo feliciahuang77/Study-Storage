@@ -1,7 +1,7 @@
 /* 第 1 章：交换环与理想。写法说明见 lesson-resultants.js 和 app.js 的 MD()；“=== ” 是“人话 + 对到定义”的一块。 */
 {
 const T = String.raw;
-Object.assign(window.CHAPTERS, {'ch-ring': {topic:'ring', zh:'交换环与理想', en:'Rings and ideals', de:'Ringe und Ideale', lessons:['l-field','l-poly','l-ideal','l-gcd'],
+Object.assign(window.CHAPTERS, {'ch-ring': {topic:'ring', zh:'交换环与理想', en:'Rings and ideals', de:'Ringe und Ideale', lessons:['l-field','l-poly','l-ideal','l-gcd','l-induction'],
   intro:T`
 === What is this chapter about? // 这一章讲什么？
 We take a few equations and ask: which other equations follow from them? To answer, we need numbers to calculate with, polynomials to write the equations, and a name for "everything that follows".
@@ -745,7 +745,150 @@ Compute $h=\gcd(f_1,\dots,f_s)$. Then divide $f$ by $h$. $f$ is in the ideal if 
     ['g-3',T`Every ideal in $k[x]$ is principal: the idea of the proof? // 证明思路？`,T`Take $g\in I$ of smallest degree and divide. The remainder is in $I$ and smaller, so it is $0$. // 挑最小的，去除，余数只能是 $0$。`],
     ['g-4',T`An ideal that is not principal? // 不是主理想的例子？`,T`$\langle x,y\rangle\subseteq k[x,y]$.`]]};
 
+window.LESSONS['l-induction'] = {concept:'induction', zh:'数学归纳法', en:'Proof by induction', minutes:16,
+  goal:T`After this lesson you can write an induction proof in four lines, and prove that a polynomial has at most as many roots as its degree. // 学完能用四行写出归纳证明，并证明“根的个数不超过次数”。`,
+  steps:[
+  {name:'Plain words 说人话', lvl:'must', min:4, html:T`
+=== What is it? // 是什么？
+Think of a row of dominoes. The first one falls. And each one knocks over the next one. Then all of them fall.
+// 想象一排多米诺骨牌：第一块倒了，而且每一块倒下时都会碰倒下一块，那么全部都会倒。
+=> Let $P(n)$ be a statement for each $n\ge n_0$. If $P(n_0)$ is true, and $P(n)$ always implies $P(n+1)$, then $P(n)$ is true for **all** $n\ge n_0$. // “第一块倒”叫归纳起点（base case），“碰倒下一块”叫归纳步骤（induction step）。
+
+=== What is it for? // 有什么用？
+You want to prove something for infinitely many numbers, and you cannot check them one by one. Induction replaces infinitely many checks by two.
+// 要证明的结论涉及无穷多个数，一个个验证永远做不完。归纳法只要做两件事。
+=> In this course $n$ is often the **degree** of a polynomial or the **number of variables**.
+
+=== Why does it work? // 为什么成立？
+$P(1)$ is true. The step gives $P(2)$. The step again gives $P(3)$, and so on. You reach every number after finitely many steps.
+// $1$ 成立，推出 $2$，再推出 $3$……任何一个数，走有限步都能走到。
+
+=== A small example // 小例子
+Add the odd numbers: $1=1$, $1+3=4$, $1+3+5=9$. It looks as if you always get a square.
+// 奇数一个个加起来，得到 $1,4,9$，好像总是平方数。
+=> $1+3+5+\dots+(2n-1)=n^2$ for all $n\ge1$.
+
+### Try it: add one more layer // 动手：再加一层
+
+Each odd number is one layer around the square. Watch how a square of side $n$ becomes a square of side $n+1$.
+// 每个奇数正好是包在外面的一层。看边长 $n$ 的正方形怎么变成边长 $n+1$ 的。
+
+<div data-w="layers"></div>`},
+  {name:'Method 怎么写', lvl:'must', min:5, html:T`
+### The four lines // 固定四行
+
+Prove $1+3+\dots+(2n-1)=n^2$ for all $n\ge1$.
+// 就用刚才的例子，照着这四行写：
+
+<div class="scrollx"><table class="map"><thead><tr><th>Line 步骤</th><th>What you write 写什么</th></tr></thead><tbody>
+<tr><td><b>1. Base case</b> 归纳起点</td><td>$n=1$: the left side is $1$, the right side is $1^2=1$. True.</td></tr>
+<tr><td><b>2. Hypothesis</b> 归纳假设</td><td>Let $1+3+\dots+(2n-1)=n^2$ be true for **one** $n\ge1$. 假设对某一个 $n$ 成立</td></tr>
+<tr><td><b>3. Step</b> 归纳步骤</td><td>Add the next odd number $2n+1$ on both sides:<br>$1+3+\dots+(2n-1)+(2n+1)=n^2+(2n+1)=(n+1)^2$</td></tr>
+<tr><td><b>4. Conclusion</b> 结论</td><td>This is the statement for $n+1$. So it is true for all $n\ge1$.</td></tr></tbody></table></div>
+
+!! Base case, hypothesis, step, conclusion. In the step you must **use** the hypothesis.
+// 起点、假设、步骤、结论。步骤里一定要用到假设，没用到，多半是写错了。
+
+### “You assume what you want to prove?” // “这不是先假设了要证的东西吗？”
+
+No. You assume it for **one** $n$ and prove it for the **next** one. You prove the arrow $P(n)\Rightarrow P(n+1)$, not $P(n)$ itself. The base case starts the chain.
+// 不是。假设的是某一个 $n$，证明的是下一个 $n+1$。你证明的是“能碰倒下一块”，至于第一块倒没倒，由起点负责。
+
+### Second example: $x-1$ divides $x^n-1$ // 第二个例子：$x-1$ 整除 $x^n-1$
+
+1. Base case $n=1$: $x-1$ divides $x-1$. // 起点成立。
+2. Hypothesis: $x^n-1=(x-1)\,q$ for some polynomial $q$. // 假设对 $n$ 成立。
+3. Step: $x^{n+1}-1=x\,(x^n-1)+(x-1)=(x-1)(x\,q+1)$. // 关键是拆出 $x^n-1$，这样才用得上假设。
+4. So $x-1$ divides $x^{n+1}-1$, and the statement is true for all $n\ge1$. // 结论。
+
+In ideal language: $x^n-1\in\langle x-1\rangle$ for all $n\ge1$.
+// 用理想的话说：$x^n-1$ 都在 $\langle x-1\rangle$ 里。
+
+### Two mistakes // 两个常见错误
+
+**No base case.** “$n=n+1$ for all $n$.” The step works: from $n=n+1$ you get $n+1=n+2$. But the statement is never true. No first domino falls.
+// 忘了起点：$n=n+1$ 显然是错的，可归纳步骤居然能通过，两边加 $1$ 就行。只是第一块骨牌从来没倒。
+
+**Only examples.** $n^2+n+41$ is a prime number for $n=0,1,\dots,39$. For $n=40$ it is $41^2$. Forty good examples prove nothing.
+// 只验证例子：前 $40$ 个数代进去都是素数，$n=40$ 时却等于 $41^2$。例子再多也不是证明。`},
+  {name:'In algebra 用在这门课里', lvl:'must', min:4, html:T`
+### Induction on the degree (1.5.3) // 对次数做归纳
+
+**Statement.** A polynomial $f\neq0$ in $k[x]$ of degree $m$ has at most $m$ roots in $k$. For example, a polynomial of degree $2$ cannot have three roots.
+// $m$ 次非零多项式最多有 $m$ 个根。这里 $n$ 换成了次数 $m$，方法完全一样。
+
+<div class="derive" data-d="n1"></div>
+
+**Where do we need the field?** From $(b-a)\,q(b)=0$ and $b\neq a$ we conclude $q(b)=0$. Modulo $6$ this fails, because $2\cdot3\equiv0$. There $x^2+x$ has degree $2$ but **four** roots: $0,2,3,5$.
+// 域用在哪？由乘积为 $0$ 推出其中一个是 $0$。模 $6$ 不是域，$2\cdot3\equiv0$，于是二次的 $x^2+x$ 竟然有四个根。
+
+### Where the course uses induction // 课程里还用在哪
+
+<div class="scrollx"><table class="map"><thead><tr><th>Statement 结论</th><th>Induction on 对什么归纳</th></tr></thead><tbody>
+<tr><td>at most $\deg f$ roots (1.5.3) 根的个数</td><td>the degree 次数</td></tr>
+<tr><td>over an infinite field, “$0$ everywhere” means zero polynomial (1.1) 处处为 $0$ 就是零多项式</td><td>the number of variables 变量个数</td></tr>
+<tr><td>Dickson's lemma (2.3): finitely many corners 楼梯只有有限个拐角</td><td>the number of variables 变量个数</td></tr></tbody></table></div>
+
+### Strong induction // 强归纳法
+
+Sometimes the step goes back further than one. Then assume the statement for **all** smaller numbers, not only for the one before.
+// 有时一步退回去不止一格，就假设比它小的**全部**成立，而不只是前一个。
+
+**Example: division with remainder.** Divide $x^3+1$ by $x^2$: subtract $x\cdot x^2$ and $1$ is left. The degree fell from $3$ to $0$, not to $2$. So “true for degree $m-1$” is not enough. We need “true for all degrees below $m$”.
+// 带余除法就是这样：减一次，次数可能从 $3$ 直接掉到 $0$，所以要假设所有更低的次数都成立。`},
+  {name:'Practice 练习与口试', lvl:'must', min:3, html:T`
+### Your turn // 自己写一遍
+
+<div class="derive" data-d="n2"></div>
+
+<div class="quiz" data-q="n1"></div>
+
+<div class="quiz" data-q="n2"></div>
+
+<div class="quiz" data-q="n3"></div>
+
+<div class="quiz" data-q="n4"></div>
+
+<div class="quiz" data-q="n5"></div>
+
+### Oral questions // 口试问答
+
++++ How does a proof by induction work? // 归纳法怎么证明？
+
+First I prove the statement for the smallest $n$. Then I assume it for one $n$ and prove it for $n+1$. So it holds for all $n$, like a row of dominoes.
+// 起点、假设、步骤，最后一句用骨牌收尾。
+
++++
+
++++ Why has a polynomial of degree $m$ at most $m$ roots? // 为什么最多 $m$ 个根？
+
+Induction on $m$. A non-zero constant has no root. If $a$ is a root of $f$, then $f=(x-a)\,q$ with $\deg q=m-1$. Every other root of $f$ is a root of $q$, and $q$ has at most $m-1$ roots. Together at most $m$.
+// 有根 $a$ 就拆出 $x-a$，剩下的次数少 $1$，用归纳假设。
+
++++
+
+<p><button class="btn main" id="addCards">加入复习并开始</button></p>`}],
+  derive:{n1:{title:T`Proof // 证明`, hints:[
+      T`Base case $m=0$: $f$ is a non-zero constant, so it has no root. $0\le0$. // 起点：非零常数没有根。`,
+      T`Hypothesis: the statement is true for degree $m-1$. Let $\deg f=m\ge1$. If $f$ has no root, we are done. // 假设 $m-1$ 次成立。没有根就不用证了。`,
+      T`Otherwise let $a$ be a root. Then $f=(x-a)\,q$ with $\deg q=m-1$. // 有根 $a$，就能整除出 $x-a$（上一课）。`],
+      done:T`<p class="en">Let $b\neq a$ be another root: $0=f(b)=(b-a)\,q(b)$. Since $b-a\neq0$ and $k$ is a field, $q(b)=0$. So all other roots are roots of $q$, and by the hypothesis there are at most $m-1$. Together with $a$: at most $m$.<span class="zhn">其他的根都是 $q$ 的根，由归纳假设最多 $m-1$ 个，加上 $a$ 自己，最多 $m$ 个。</span></p>`},
+    n2:{title:T`Prove $1+2+4+\dots+2^n=2^{n+1}-1$ for all $n\ge0$ // 证明这个等式`, hints:[
+      T`Base case $n=0$: left side $1$, right side $2^1-1=1$. // 起点是 $n=0$，不是 $1$。`,
+      T`Hypothesis: $1+2+\dots+2^n=2^{n+1}-1$ for one $n$. Which number do you add to reach $n+1$? // 下一个要加的数是几？`,
+      T`Add $2^{n+1}$ on both sides. // 两边加 $2^{n+1}$。`],
+      done:T`$$2^{n+1}-1+2^{n+1}=2\cdot2^{n+1}-1$$ $$=2^{n+2}-1$$<p class="en">This is the statement for $n+1$.<span class="zhn">正好是 $n+1$ 时的等式，证完。</span></p>`}},
+  cards:[['n-1',T`The four lines of an induction proof? // 归纳证明的四行？`,T`Base case, hypothesis, step, conclusion. The step must use the hypothesis. // 起点、假设、步骤、结论。`],
+    ['n-2',T`Step for $1+3+\dots+(2n-1)=n^2$? // 归纳步骤怎么写？`,T`Add $2n+1$: $n^2+2n+1=(n+1)^2$. // 正方形外面再包一层。`],
+    ['n-3',T`Why has $f\neq0$ of degree $m$ at most $m$ roots? // 为什么最多 $m$ 个根？`,T`Induction on $m$: root $a$ gives $f=(x-a)\,q$, and $q$ has at most $m-1$ roots. // 拆出 $x-a$，次数少 $1$。`],
+    ['n-4',T`When do you need strong induction? // 什么时候用强归纳？`,T`When the step may go back more than one, as in division: the degree can fall by more than $1$. // 一步可能退不止一格时。`]]};
+
 Object.assign(window.QUIZ, {
+  'n1':{type:'num', q:T`$1+3+5+\dots+19=$ ? // 用刚证明的公式算`, ans:[100], why:T`$19=2\cdot10-1$, so $n=10$ and the sum is $10^2$. // 一共 $10$ 个奇数。`, hint:T`How many odd numbers are there? Solve $2n-1=19$. // 先算有几个奇数。`},
+  'n2':{type:'mc', q:T`What do you assume in the induction step? // 归纳步骤里假设什么？`, opts:[T`The statement for all $n$ // 对所有 $n$ 都成立`,T`The statement for one $n$ // 对某一个 $n$ 成立`,T`The statement for $n+1$ // 对 $n+1$ 成立`], ans:1, why:T`From one $n$ you prove the next. Assuming it for all $n$ would assume the result. // 从某一个推下一个。假设全部成立，就等于没证。`, hint:T`One domino knocks over the next one. // 一块碰倒下一块。`},
+  'n3':{type:'mc', q:T`“$n^2+n$ is odd for all $n\ge1$. Step: $(n+1)^2+(n+1)=(n^2+n)+2(n+1)$, and odd plus even is odd.” What is wrong? // 这个“证明”错在哪？`, opts:[T`The formula in the step // 步骤里的等式`,T`The base case is missing // 没有验证起点`,T`Nothing, it is correct // 没错`], ans:1, why:T`$1^2+1=2$ is even. The step is correct, but the first domino never falls. // 步骤没问题，可 $n=1$ 时就是偶数，第一块没倒。`, hint:T`Try $n=1$. // 代入 $n=1$ 试试。`},
+  'n4':{type:'num', q:T`$1+2+4+\dots+2^9=$ ? // 用上面证明的公式算`, ans:[1023], why:T`$2^{10}-1=1023$. // $n=9$，所以是 $2^{10}-1$。`, hint:T`$2^{n+1}-1$ with $n=9$. // 代入 $n=9$。`},
+  'n5':{type:'mc', q:T`A polynomial in $\mathbb{Q}[x]$ has degree at most $3$ and the roots $1,2,3,4$. Then it is: // 次数最多 $3$，却有四个根，它是：`, opts:[T`$(x-1)(x-2)(x-3)(x-4)$`,T`the zero polynomial // 零多项式`,T`impossible // 不可能存在`], ans:1, why:T`A non-zero one would have at most $3$ roots. So only $f=0$ is left. // 非零的话最多三个根，所以只能是零多项式。`, hint:T`The statement about roots needs $f\neq0$. // 定理要求 $f\neq0$。`},
   'f1':{type:'num', q:T`Modulo $7$, which number is the inverse of $3$ **for multiplication**? // 模 $7$ 时，$3$ 的**乘法**逆元是几？`, ans:[5], why:T`Inverse means: back to the neutral element. For $\cdot$ this is $1$: $3\cdot5=15\equiv1\pmod 7$, so the answer is $5$. For $+$ it is $0$: $3+4=7\equiv0\pmod 7$, so $4$ is the inverse for $+$. // 逆元就是“和它一起算，回到单位元”。乘法的单位元是 $1$（乘 $1$ 不变），所以乘法逆元是 $5$。加法的单位元是 $0$（加 $0$ 不变），所以加法逆元是 $4$。`, hint:T`Find $b$ such that $3b$ leaves the remainder $1$ on division by $7$. // 找 $b$，使 $3b$ 除以 $7$ 余 $1$。`},
   'f2':{type:'mc', q:T`Which one is a field? // 哪个是域？`, opts:[T`$\mathbb{Z}$`,T`$\mathbb{Q}$`,T`$\mathbb{Q}[x]$`,T`a clock with $4$ hours // 4 小时的钟`], ans:1, why:T`In the others $2$, $x$ and $2$ have no inverse. // 其他三个里分别是 $2$、$x$、$2$ 没有逆元。`, hint:T`Can you divide by every non-zero element? // 每个非零元素都能当除数吗？`},
   'x1':{type:'mc', q:T`$\{0,1,2,3,\dots\}$ with $+$ is not a group. Which condition fails? // 自然数的加法差了哪一条？`, opts:[T`closed // 封闭`,T`neutral element // 单位元`,T`inverses // 逆元`], ans:2, why:T`$3+{?}=0$ has no answer in the set. The other conditions hold, with neutral element $0$. // $3$ 加哪个自然数都得不到 $0$。其他三条都满足。`, hint:T`Ask with $+$ only: is there a number with $3+{?}=0$? // 只用加法来问。`},

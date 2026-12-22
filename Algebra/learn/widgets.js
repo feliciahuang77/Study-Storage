@@ -186,6 +186,20 @@ W.nest = box => {
   box.onclick = e => { const x = e.target.closest('[data-k]'); if (x) { k = x.dataset.k; draw(`[data-k="${k}"]`); } }; draw();
 };
 
+/* ---------- 归纳法：正方形外面包一层 ---------- */
+W.layers = box => {
+  const M = 7, c = 40;
+  function draw(i = 0) {
+    const n = i + 1; let g = '';
+    for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) { const l = Math.max(a, b); g += `<rect class="${l === i ? 'nw' : l % 2 ? 'odd' : ''}" x="${a * c + 2}" y="${(M - 1 - b) * c + 2}" width="${c - 4}" height="${c - 4}" rx="6"/>`; }
+    const odd = [...Array(n)].map((_, k) => 2 * k + 1).join('+');
+    box.innerHTML = `<div class="two"><div class="pic lay"><svg viewBox="0 0 ${M * c} ${M * c}" role="img" aria-label="A square of side ${n}, the outer layer has ${2 * n - 1} cells">${g}</svg></div>
+    <div class="out" role="status"><p>${tex(`${odd}=${n * n}=${n}^2`)}</p>${i ? `<div>Old square ${tex(`${i}^2=${i * i}`)}, new layer ${tex(`2\\cdot${i}+1=${2 * i + 1}`)}.${zh(`旧正方形 ${i * i} 格，外面这一层：上边 ${i} 格，右边 ${i} 格，再加一个角，共 ${2 * i + 1} 格。`)}</div><p>${tex(`${i}^2+(2\\cdot${i}+1)=${n}^2`)}</p>` : `<div>Base case: one cell.${zh('归纳起点：只有一格。')}</div>`}${i === M - 1 ? `<div><b>It never stops:</b> ${tex('n^2+(2n+1)=(n+1)^2')}${zh('不管边长是几，都能再包一层，这就是归纳步骤。')}</div>` : ''}</div></div><div class="row go"></div>`;
+    stepper(box, i, M, draw);
+  }
+  draw();
+};
+
 /* ---------- 搭多项式 ---------- */
 W.build = box => {
   let S = new Set(['2,1', '0,1', '0,0']);
