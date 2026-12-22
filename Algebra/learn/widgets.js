@@ -167,6 +167,25 @@ W.sort = box => {
   draw();
 };
 
+/* ---------- 群、环、域的包含关系 ---------- */
+W.nest = box => {
+  const RR = s => s.replace(/\$([^$]+)\$/g, (_, m) => tex(m)), D = {
+    g: ['Group', '群', 'turning <b>and</b> flipping a square', 'One operation, and it can be undone. But the order matters: “turn, then flip” is not “flip, then turn”. So it is not abelian.', '正方形的旋转加翻面。先转再翻，和先翻再转，结果不同，所以进不了里面的框。'],
+    a: ['Abelian group', '阿贝尔群', 'only turning a square; $\\mathbb{Z}$ with $+$', 'The order does not matter: $a+b=b+a$.', '只旋转不翻面，或者整数只看加法。换顺序结果一样。'],
+    r: ['Ring', '环', '$2\\times2$ matrices', 'You can add, subtract and multiply. But $AB\\neq BA$ in general, so the ring is not commutative.', '矩阵能加减乘，但乘法换顺序结果会变，所以不是交换环。'],
+    c: ['Commutative ring', '交换环', '$\\mathbb{Z}$ and $k[x_1,\\dots,x_n]$', 'Now $ab=ba$. But you cannot always divide: $1\\div2$ is not in $\\mathbb{Z}$, and $1\\div x$ is not a polynomial.', '整数和多项式都住在这里，我们整门课也在这里。除法不一定能做，所以不是域。'],
+    f: ['Field', '域', '$\\mathbb{Q},\\ \\mathbb{R},\\ \\mathbb{C}$', 'You can also divide by everything except $0$.', '最里面一层：能力最多，成员最少。']};
+  let k = 'c';
+  const b = (x, inner = '') => `<div class="nb ${k === x ? 'on' : ''}"><button data-k="${x}" aria-pressed="${k === x}"><b>${D[x][0]} ${D[x][1]}</b><span>${RR(D[x][2])}</span></button>${inner}</div>`;
+  function draw(foc) {
+    box.innerHTML = `<div class="two nest"><div><h4>One operation 一种运算</h4>${b('g', b('a'))}</div><div><h4>Two operations 两种运算</h4>${b('r', b('c', b('f')))}</div></div>
+    <p class="link">Forget the multiplication of a ring, and an <b>abelian group</b> is left.${zh('从两种运算到一种运算：环忘掉乘法，剩下的加法就是一个阿贝尔群。')}</p>
+    <div class="out" role="status"><b>${D[k][0]} ${D[k][1]}:</b> ${RR(D[k][3])}${zh(D[k][4])}</div>`;
+    keep(box, foc);
+  }
+  box.onclick = e => { const x = e.target.closest('[data-k]'); if (x) { k = x.dataset.k; draw(`[data-k="${k}"]`); } }; draw();
+};
+
 /* ---------- 搭多项式 ---------- */
 W.build = box => {
   let S = new Set(['2,1', '0,1', '0,0']);

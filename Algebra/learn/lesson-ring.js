@@ -34,7 +34,7 @@ From $x=1$ and $y=2$ you know at once that $xy=2$. In polynomials: $y(x-1)+(y-2)
 !! One variable is easy: every ideal has a single generator, the gcd. Several variables are hard, and that is why the course needs Gröbner bases.
 // 一个变量很简单，每个理想只要一个生成元。多个变量就难了，所以后面才需要 Gröbner 基。`}});
 
-window.LESSONS['l-field'] = {concept:'field', zh:'群、环、域', en:'Group, ring, field', minutes:12,
+window.LESSONS['l-field'] = {concept:'field', zh:'群、环、域', en:'Group, ring, field', minutes:16,
   goal:T`After this lesson you can tell group, ring and field apart with one question: what can you undo? // 学完只用一个问题就能分清群、环、域：什么能撤销？`,
   steps:[
   {name:'Tell them apart 一眼分清', lvl:'must', min:4, html:T`
@@ -76,6 +76,42 @@ Give the **highest** name that fits. You see the reason at once.
 // 选最高的那一级，马上能看到理由。
 
 <div data-w="sort"></div>`},
+  {name:'Who is inside whom 包含关系和用处', lvl:'must', min:4, html:T`
+Click a box: you see what lives there, and why it does not get further in.
+// 点一个框，看里面住着谁，以及它为什么进不了更里面的框。
+
+<div data-w="nest"></div>
+
+!! Every field is a commutative ring. Every ring becomes an abelian group if you forget its multiplication.
+// 域都是交换环。环忘掉乘法，只看加法，就是阿贝尔群。注意环不是“一种群”，因为它有两种运算。
+
+### Commutative or abelian? // 交换和阿贝尔
+
+Both words say $a\ast b=b\ast a$: the order does not matter. For groups people say **abelian**, for rings they say **commutative**, and then they mean the multiplication. The addition in a ring is always commutative.
+// 意思一样，都是“换顺序结果不变”。习惯上群说“阿贝尔”，环说“交换”，指的是乘法。环的加法本来就一定能交换。
+
+**Our polynomials commute:** $x\cdot y=y\cdot x$. That is why $k[x_1,\dots,x_n]$ is a commutative ring, and in this course "ring" always means "commutative ring with $1$".
+// 对，这门课里的多项式都能交换，因为系数来自域，变量之间也能交换。所以课上说“环”，都指有 $1$ 的交换环。
+
+**Matrices do not:** the order matters.
+// 反例是矩阵，换顺序结果就变了：
+
+$$\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}0&0\\1&0\end{pmatrix}=\begin{pmatrix}1&0\\0&0\end{pmatrix}$$
+
+$$\begin{pmatrix}0&0\\1&0\end{pmatrix}\begin{pmatrix}0&1\\0&0\end{pmatrix}=\begin{pmatrix}0&0\\0&1\end{pmatrix}$$
+
+### What are these definitions good for? // 这些定义有什么用？
+
+The name tells you what you are **allowed to do**. Whoever proves something with only these rules has proved it for every example at once.
+// 名字就是一张“许可证”，告诉你能做哪些操作。只用这几条规则证明的结论，对所有例子一次全成立。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Name 名字</th><th>You may 你可以</th><th>In this course 在这门课里</th></tr></thead><tbody>
+<tr><td><b>Group</b> 群</td><td>solve $a+x=b$ 解这种方程</td><td>move terms to the other side 移项</td></tr>
+<tr><td><b>Ring</b> 环</td><td>add, subtract, multiply 加减乘</td><td>$k[x_1,\dots,x_n]$, the home of all our equations and ideals 方程和理想都住在这里</td></tr>
+<tr><td><b>Field</b> 域</td><td>solve $ax=b$ for $a\neq0$ 还能除</td><td>the coefficients $k$: Gauss and polynomial division need it 系数取自域，高斯消元和多项式除法才做得下去</td></tr></tbody></table></div>
+
+**See the difference.** Divide $x^2$ by $2x$. You need $\tfrac12x$. With coefficients in the field $\mathbb{Q}$ this works. With coefficients in the ring $\mathbb{Z}$ you are stuck at the first step.
+// 看一个差别：$x^2$ 除以 $2x$，商是 $\tfrac12x$。系数在 $\mathbb{Q}$ 里没问题，系数只能用整数时，第一步就卡住了。所以定理开头总写“设 $k$ 是域”。`},
   {name:'Fields 域', lvl:'use', min:3, html:T`
 === What is it? // 是什么？
 A field is a number world where you can add, subtract, multiply and divide, and you never fall out of it. A ring is the same world, but division may fail.
@@ -132,6 +168,8 @@ A commutative ring is a set with $+$ and $\cdot$ and the rules you know from sch
 
 <div class="quiz" data-q="f3"></div>
 
+<div class="quiz" data-q="f4"></div>
+
 ### Oral questions // 口试问答
 
 +++ Group, ring, field: explain the difference. // 说说群、环、域的区别
@@ -159,6 +197,8 @@ Multiply $(x-a)$ over all elements $a$ and add $1$. This polynomial has the valu
   cards:[['f-1',T`What is a field? // 域是什么？`,T`A commutative ring with $1\neq0$ where every non-zero element has an inverse. // 除了 $0$，谁都能当除数。`],
     ['f-4',T`Group, ring, field: which steps can you undo? // 群、环、域，各能撤销什么？`,T`Group: the one operation. Ring: $+$ but not always $\cdot$. Field: $+$ and $\cdot$ (except multiplying by $0$). // 一种；只有加法；两种都能。`],
     ['f-5',T`One example each: a group, a ring that is not a field, a field. // 各举一例`,T`Rotations of a square; $\mathbb{Z}$; $\mathbb{Q}$. // 正方形的旋转、整数、有理数。`],
+    ['f-6',T`How do field, commutative ring and abelian group fit together? // 三者什么关系？`,T`Field $\Rightarrow$ commutative ring. A ring with only its $+$ is an abelian group. // 域在交换环里面；环忘掉乘法就是阿贝尔群。`],
+    ['f-7',T`Why must the coefficients $k$ be a field? // 系数为什么要取自域？`,T`We divide by leading coefficients. In $\mathbb{Z}[x]$, $x^2\div2x$ already fails. // 做除法要除以首项系数。`],
     ['f-2',T`A ring that is not a field? // 举一个不是域的环`,T`$\mathbb{Z}$: $2$ has no inverse. Also $k[x]$: $x$ has no inverse.`],
     ['f-3',T`Algebraically closed means … // 代数闭是什么意思？`,T`Every non-constant polynomial in $k[x]$ has a root in $k$. Example: $\mathbb{C}$. // $\mathbb{R}$ 不是，因为 $x^2+1$。`]]};
 
@@ -517,6 +557,7 @@ Compute $h=\gcd(f_1,\dots,f_s)$. Then divide $f$ by $h$. $f$ is in the ideal if 
 Object.assign(window.QUIZ, {
   'f1':{type:'num', q:T`On a clock with $7$ hours, which number is the inverse of $3$? // 7 小时的钟上，$3$ 的逆元是几？`, ans:[5], why:T`$3\cdot5=15=2\cdot7+1$, so $15$ is the same as $1$. // $15$ 除以 $7$ 余 $1$。`, hint:T`Find $b$ such that $3b$ leaves the remainder $1$ on division by $7$. // 找 $b$，使 $3b$ 除以 $7$ 余 $1$。`},
   'f2':{type:'mc', q:T`Which one is a field? // 哪个是域？`, opts:[T`$\mathbb{Z}$`,T`$\mathbb{Q}$`,T`$\mathbb{Q}[x]$`,T`a clock with $4$ hours // 4 小时的钟`], ans:1, why:T`In the others $2$, $x$ and $2$ have no inverse. // 其他三个里分别是 $2$、$x$、$2$ 没有逆元。`, hint:T`Can you divide by every non-zero element? // 每个非零元素都能当除数吗？`},
+  'f4':{type:'mc', q:T`Which sentence is wrong? // 哪句话是错的？`, opts:[T`Every field is a commutative ring. // 域都是交换环。`,T`Every commutative ring is a field. // 交换环都是域。`,T`A ring with only its $+$ is an abelian group. // 环只看加法是阿贝尔群。`], ans:1, why:T`$\mathbb{Z}$ is a commutative ring, but $2$ has no inverse. // 整数就是反例。`, hint:T`Think of $\mathbb{Z}$. // 想想整数。`},
   'f3':{type:'mc', q:T`Which field is algebraically closed? // 哪个是代数闭域？`, opts:[T`$\mathbb{Q}$`,T`$\mathbb{R}$`,T`$\mathbb{C}$`], ans:2, why:T`$x^2+1$ has no root in $\mathbb{Q}$ or $\mathbb{R}$. // 前两个里 $x^2+1$ 没有根。`, hint:T`Test $x^2+1$. // 用 $x^2+1$ 检验。`},
   'p1':{type:'num', q:T`What is the total degree of $3x^2y^3-x^4+7$? // 总次数是多少？`, ans:[5], why:T`$x^2y^3$ has $2+3=5$, $x^4$ has $4$. The maximum counts. // 取最大的。`, hint:T`Add the exponents inside each monomial. // 每个单项式把指数加起来。`},
   'p2':{type:'num', q:T`How many monomials in $x,y$ have total degree at most $2$? // 总次数不超过 $2$ 的单项式有几个？`, ans:[6], why:T`$1,\ x,\ y,\ x^2,\ xy,\ y^2$. // 别忘了 $1$。`, hint:T`Do not forget $1=x^0y^0$. // $1$ 也是单项式。`},

@@ -139,3 +139,7 @@ ol.must,.lessons{padding-left:1.4em}ol.must li,.lessons li{margin:14px 0;padding
 [data-w] .btn{max-width:100%;white-space:normal}[data-w] .btn .katex{white-space:normal}[data-w] .btn .base{white-space:nowrap}
 .scrollx{position:relative}.two>*{min-width:0}
 [data-w] .btn{position:relative;z-index:1}
+/* 包含关系图 */
+.nb{border:2px solid var(--line);border-radius:14px;padding:6px 10px 10px;background:var(--bg)}.nb .nb{margin-top:4px}.nb.on{border-color:var(--f);background:var(--soft)}.nb.on>button b{color:var(--f)}
+.nb>button{display:block;width:100%;min-height:44px;padding:6px 4px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.nb>button span{font-size:15px}.nb>button>span{display:block;color:var(--mut)}.nb>button .katex span{font-size:inherit}
+.nest+.link{margin:14px 0}
