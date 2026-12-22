@@ -92,9 +92,21 @@ The space is the **whole paper**. A variety is the **drawing** on it.
 **So $V\subseteq k^n$ always.** The space itself is a variety too: $k^n=V(0)$, because $0=0$ is true at every point.
 // 簇总是空间的子集。整个空间自己也是簇：方程 $0=0$ 处处成立，没有去掉任何点。
 
-+++ What does “affine” mean? // “affine（仿射）”是什么意思？
++++ Affine space and linear space: what is the difference? // 仿射空间和线性空间有什么区别？
 
-- **Points, not arrows.** $k^n$ is the same set as the vector space in linear algebra. “Affine” says: look at its elements as **points**, and no point is special, not even the origin. // 集合和线性代数里的 $k^n$ 一样，只是现在把元素看成**点**，不看成从原点出发的箭头，原点也不特殊。
+**The same lists of numbers, used in two ways.** In a linear space (= vector space) $(2,3)$ is an **arrow**: go $2$ right and $3$ up. In an affine space $(2,3)$ is a **place**.
+// 数是同样的数，看法不同。线性空间（也叫向量空间）里，$(2,3)$ 是一个箭头：往右 $2$，往上 $3$。仿射空间里，$(2,3)$ 是一个位置。
+
+<div class="scrollx"><table class="map"><thead><tr><th></th><th>Linear space $k^n$ 线性空间</th><th>Affine space $k^n$ 仿射空间</th></tr></thead><tbody>
+<tr><td>elements 元素</td><td>vectors, arrows 向量</td><td>points, places 点</td></tr>
+<tr><td>origin 原点</td><td>special: $v+0=v$<span class="zhn">特殊，是加法的单位元</span></td><td>a point like any other<span class="zhn">只是普通的一个点</span></td></tr>
+<tr><td>what you may do 能做什么</td><td>vector $+$ vector, number $\cdot$ vector<span class="zhn">向量相加，向量乘数</span></td><td>point $-$ point $=$ arrow, point $+$ arrow $=$ point<span class="zhn">两点相减得到箭头，点加箭头走到另一个点。点加点没有意义，就像“柏林 $+$ 汉堡”</span></td></tr>
+<tr><td>example 例子</td><td>$(1,1)+(2,3)=(3,4)$, three arrows 三个箭头</td><td>start at the point $(1,1)$, walk $(2,3)$, arrive at the point $(3,4)$<span class="zhn">从点 $(1,1)$ 出发，走 $(2,3)$，到达点 $(3,4)$</span></td></tr>
+<tr><td>typical subset 里面的典型对象</td><td>linear subspace, always contains $0$: $x-y=0$<span class="zhn">线性子空间，一定过原点</span></td><td>affine variety, need not contain $0$: $x-y=1$, or a circle<span class="zhn">仿射簇，可以不过原点</span></td></tr></tbody></table></div>
+
+!! A linear space with its origin forgotten is an affine space.
+// 线性空间忘掉原点的特殊地位，就是仿射空间。解方程只关心“哪些点满足”，所以这门课用仿射空间。
+
 - **A variety need not contain the origin.** The circle $x^2+y^2=4$ does not, and it is not a subspace. // 所以簇可以不过原点，比如这个圆。子空间一定要过原点。
 - **Why say it at all?** Outside this course there are also **projective** varieties, which have extra points at infinity. “Affine” means: without them. // 别的课里还有射影簇，多了无穷远点。说“仿射”就是没有这些点。有的书还要求簇“不可约”（不能拆成两个更小的簇），这里不要求。
 
