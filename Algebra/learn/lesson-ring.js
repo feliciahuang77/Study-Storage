@@ -165,10 +165,13 @@ Why not for $n=6$? There $2\cdot3=6\equiv0$. If $2$ had an inverse, multiplying 
 ### Group: four conditions // 群：四条
 
 <div class="scrollx"><table class="map"><thead><tr><th>Condition 条件</th><th>Plain words 人话</th><th>Fails for 反例</th></tr></thead><tbody>
-<tr><td><b>Closed</b> 封闭</td><td>the result stays inside 算完还在里面</td><td>odd numbers with $+$: $1+1=2$</td></tr>
+<tr><td><b>Closed</b> 封闭<br>$\ast:G\times G\to G$</td><td>the result stays inside 算完还在里面</td><td>odd numbers with $+$: $1+1=2$</td></tr>
 <tr><td><b>Associative</b> 结合律<br>$(a\ast b)\ast c=a\ast(b\ast c)$</td><td>brackets do not matter 括号放哪都一样</td><td>subtraction: $(5-3)-1=1$, but $5-(3-1)=3$</td></tr>
 <tr><td><b>Neutral element</b> 单位元<br>$e\ast a=a\ast e=a$</td><td>there is a “do nothing” 有一个“什么都不做”</td><td>$1,2,3,\dots$ with $+$: no $0$</td></tr>
 <tr><td><b>Inverse</b> 逆元<br>$a\ast a^{-1}=a^{-1}\ast a=e$</td><td>every step can be undone 每步都能撤销</td><td>$0,1,2,\dots$ with $+$: no $-3$</td></tr></tbody></table></div>
+
+**Some books list only three conditions.** Closed is then hidden in the word “operation”: $\ast:G\times G\to G$ says that every result lies in $G$. You check it when you pick a part of a group: the even numbers with $+$ are closed, the odd numbers are not.
+// 有的书只列三条，因为“封闭”藏在“运算”两个字里：箭头右边是 $G$，就是说结果一定还在 $G$ 里。从大的群里挑一部分时才要专门检查：偶数的加法封闭，奇数不封闭。
 
 If also $a\ast b=b\ast a$ for all $a,b$, the group is **abelian**.
 // 再加上“换顺序结果不变”，就是阿贝尔群。
