@@ -410,6 +410,12 @@ A number alone, such as $5$, is a polynomial too: a constant one.
 
 ### Finite fields and roots // 有限域和根
 
+**How to test for a root.** $a$ is a root of $f$ if and only if $f(a)=0$. In $\mathbb{F}_p$, “$=0$” means: the remainder modulo $p$ is $0$. So $5$ and $10$ count as $0$ in $\mathbb{F}_5$.
+// 判断一个数是不是根：代进去，得数为 $0$ 就是，不为 $0$ 就不是。在 $\mathbb{F}_p$ 里，“等于 $0$”指除以 $p$ 余 $0$，所以在 $\mathbb{F}_5$ 里 $5$ 和 $10$ 都算 $0$。
+
+**$f$ has a root** if at least **one** element gives $0$. **$f$ has no root** if **no** element gives $0$, so you must test all of them. In a finite field you can really do that.
+// “有根”只要找到一个得 $0$ 的；“没有根”要把所有元素都试过，没有一个得 $0$。有限域元素有限，真的可以全部试完。
+
 <div class="quiz" data-q="x18"></div>
 
 <div class="quiz" data-q="x19"></div>
@@ -1347,7 +1353,7 @@ Object.assign(window.QUIZ, {
   'x16':{type:'mc', q:T`Where does $\sqrt3\,x+\tfrac12$ lie? // 它在哪里？`, opts:[T`in $\mathbb{Q}[x]$ and in $\mathbb{R}[x]$ // 两个里都在`,T`in $\mathbb{R}[x]$, not in $\mathbb{Q}[x]$ // 只在 $\mathbb{R}[x]$ 里`,T`in $\mathbb{Q}[x]$, not in $\mathbb{R}[x]$ // 只在 $\mathbb{Q}[x]$ 里`], ans:1, why:T`Look only at the coefficients: $\sqrt3$ is not a fraction. // 只看系数，$\sqrt3$ 不是分数。`, hint:T`$k[x]$: the coefficients come from $k$. // $k$ 管的是系数。`},
   'x17':{type:'mc', q:T`Which one has an inverse for $\cdot$ in $\mathbb{Q}[x]$? // 哪个在 $\mathbb{Q}[x]$ 里有乘法逆元？`, opts:[T`$x$`,T`$x+1$`,T`$5$`], ans:2, why:T`$5\cdot\tfrac15=1$. Degrees add up when you multiply, so only non-zero constants can reach the constant $1$. // 相乘时次数相加，所以只有非零常数才能乘出 $1$。这也说明 $k[x]$ 不是域。`, hint:T`What happens to the degree when you multiply? // 相乘时次数怎么变？`},
   'x18':{type:'num', q:T`In $\mathbb{F}_5$ let $f=x(x-1)(x-2)(x-3)(x-4)+1$. What is $f(3)$? // $f(3)$ 是多少？`, ans:[1], why:T`The factor $x-3$ becomes $0$, so the product is $0$. The same happens for every element, so $f$ has no root. // $x-3$ 变成 $0$，整个乘积就是 $0$。每个元素都这样，所以 $f$ 没有根。`, hint:T`Which factor becomes $0$? // 哪个括号变成 $0$？`},
-  'x19':{type:'num', q:T`Find all roots of $x^2+1$ in $\mathbb{F}_5$. // 求 $x^2+1$ 在 $\mathbb{F}_5$ 里的所有根。`, ans:[2, 3], why:T`$2^2+1=5\equiv0$ and $3^2+1=10\equiv0$. Over $\mathbb{R}$ there is no root. It depends on the field. // 在 $\mathbb{R}$ 里没有根，在 $\mathbb{F}_5$ 里有两个。有没有根要看在哪个域里。`, hint:T`There are only five candidates: $0,1,2,3,4$. // 只有五个数，全试一遍。`},
+  'x19':{type:'num', q:T`Find all roots of $x^2+1$ in $\mathbb{F}_5$. // 求 $x^2+1$ 在 $\mathbb{F}_5$ 里的所有根。`, ans:[2, 3], why:T`Put in $0,1,2,3,4$: the values are $1,2,5,10,17$, and modulo $5$ that is $1,2,0,0,2$. So the roots are $2$ and $3$. Over $\mathbb{R}$ there is no root. It depends on the field. // 五个数全部代一遍，得数为 $0$ 的只有 $2$ 和 $3$。在 $\mathbb{R}$ 里没有根，在 $\mathbb{F}_5$ 里有两个。有没有根要看在哪个域里。`, hint:T`There are only five candidates: $0,1,2,3,4$. // 只有五个数，全试一遍。`},
   'f5':{type:'mc', q:T`Why is $\{1,2,3,\dots\}$ with $+$ not a group? // 正整数的加法为什么不是群？`, opts:[T`It is not closed. // 不封闭。`,T`It is not associative. // 不满足结合律。`,T`It has no neutral element. // 没有单位元。`], ans:2, why:T`$0$ is missing, so there are no inverses either. It **is** closed: positive plus positive is positive. $2-5=-3$ leaves the set, but that is subtraction, and the operation here is $+$. // 缺 $0$，所以也谈不上逆元。它**是**封闭的：正数加正数还是正数。$2-5$ 会跑出去，但那是减法，说明的是没有逆元，不是不封闭。`, hint:T`Look only at $+$. Can the sum of two positive numbers leave the set? Which number changes nothing when you add it? // 只看加法。两个正整数相加会跑出去吗？加上哪个数不会改变结果？`},
   'f4':{type:'mc', q:T`Which sentence is wrong? // 哪句话是错的？`, opts:[T`Every field is a commutative ring. // 域都是交换环。`,T`Every commutative ring is a field. // 交换环都是域。`,T`A ring with only its $+$ is an abelian group. // 环只看加法是阿贝尔群。`], ans:1, why:T`$\mathbb{Z}$ is a commutative ring, but $2$ has no inverse. // 整数就是反例。`, hint:T`Think of $\mathbb{Z}$. // 想想整数。`},
   'f3':{type:'mc', q:T`Which field is algebraically closed? // 哪个是代数闭域？`, opts:[T`$\mathbb{Q}$`,T`$\mathbb{R}$`,T`$\mathbb{C}$`], ans:2, why:T`$x^2+1$ has no root in $\mathbb{Q}$ or $\mathbb{R}$. // 前两个里 $x^2+1$ 没有根。`, hint:T`Test $x^2+1$. // 用 $x^2+1$ 检验。`},
