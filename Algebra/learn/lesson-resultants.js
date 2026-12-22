@@ -24,7 +24,7 @@ window.CHAPTERS = {resultants:{topic:'elim', zh:'结式', en:'Resultants', de:'R
 === What is it? // 是什么？
 Two polynomials, and one question: do they have a block in common? You may look only at their numbers, not at their roots. The resultant is one number that answers it: $0$ means yes, anything else means no.
 // 两个多项式，只问一件事：它们有没有共同的积木？不许解根，只许看系数。结式就是回答这个问题的一个数：$0$ 表示有，不是 $0$ 表示没有。
-=> $\mathrm{Res}(f,g):=\det\mathrm{Syl}(f,g)$, and $\mathrm{Res}(f,g)=0\iff f,g$ have a non-constant common factor. (3.2.4, 3.2.8) // “共同的积木”就是公因式，“一个数”就是行列式。
+=> $\mathrm{Res}(f,g):=\det\mathrm{Syl}(f,g)$, and $\mathrm{Res}(f,g)=0\iff f,g$ have a non-constant common factor. (3.2.4, 3.2.8) // $:=$ 读作“定义为”，左边是新名字。“共同的积木”就是公因式，“一个数”就是行列式。
 
 === What is it for? // 有什么用？
 Three jobs: find out whether two equations have a common solution without solving them; find double roots; and make one unknown disappear from a system.

@@ -399,7 +399,7 @@ window.LESSONS['l-poly'] = {concept:'poly', zh:'多项式和单项式', en:'Poly
 === What is it? // 是什么？
 A monomial is one building block, like $x^2y$. A polynomial is a finite pile of blocks, each with a number in front.
 // 单项式是一块积木，比如 $x^2y$。多项式是有限块积木，每块前面配一个数。
-=> $x^\alpha:=x_1^{\alpha_1}\cdots x_n^{\alpha_n}$ is a **monomial**, and $f=\sum_\alpha c_\alpha x^\alpha$ with only finitely many $c_\alpha\neq0$ is a **polynomial**. // $\alpha$ 只是把各个指数排成一列。
+=> $x^\alpha:=x_1^{\alpha_1}\cdots x_n^{\alpha_n}$ is a **monomial**, and $f=\sum_\alpha c_\alpha x^\alpha$ with only finitely many $c_\alpha\neq0$ is a **polynomial**. // $:=$ 读作“定义为”：左边是新名字，右边是它的意思，不需要证明。$\alpha$ 只是把各个指数排成一列。比如 $\alpha=(2,1)$ 时，$x^\alpha=x_1^2x_2$。
 
 === What is it for? // 有什么用？
 Everything in this course is written with polynomials: circles, robot arms, chemical reactions. A computer stores one as a short list of exponents and numbers.
