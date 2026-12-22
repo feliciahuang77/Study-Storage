@@ -514,6 +514,28 @@ Let $f\in k[x]$ with $f(a)=0$ for all $a\in k$. Suppose $f$ is **not** the zero 
 
 +++
 
++++ Why do we need an infinite field? Can't we just say: all coefficients must be $0$? // 为什么需要无限域？不能直接说系数都要是 $0$ 吗？
+
+**What we are given.** We only know that the **value** is $0$ at every point. We do not know yet that the terms cancel as letters. The step from values to coefficients is exactly what needs many points.
+// 题目只告诉我们代入每个点，**得数**是 $0$，并没有说字母已经互相约掉。从“得数是 $0$”推到“系数是 $0$”，靠的就是点够多。
+
+**Solve it like equations.** Let $f=ax^2+bx+c$ with unknown $a,b,c$. Each point gives one equation.
+// 用解方程来看：三个系数是未知数，每代入一个点，就得到一个方程。
+
+<div class="scrollx"><table class="map"><thead><tr><th></th><th>$\mathbb{R}$, infinitely many points 无穷多个点</th><th>$\mathbb{F}_2$, only $0$ and $1$ 只有两个点</th></tr></thead><tbody>
+<tr><td>$x=0$</td><td>$c=0$</td><td>$c=0$</td></tr>
+<tr><td>$x=1$</td><td>$a+b=0$</td><td>$a+b=0$</td></tr>
+<tr><td>$x=-1$</td><td>$a-b=0$</td><td>no new point: $-1=1$<span class="zhn">没有新的点了</span></td></tr>
+<tr><td>result 结论</td><td>$a=b=c=0$</td><td>$a=b=1,\ c=0$ is also possible<span class="zhn">还剩一个非零解，就是 $x^2+x$</span></td></tr></tbody></table></div>
+
+Three unknowns need three points. A polynomial can have any degree, so no finite number of points is enough for all of them. An infinite field always has enough.
+// 三个未知系数要三个点。次数可以任意高，未知系数也就任意多，所以只有无限域才保证点永远够用。
+
+In $x^2+x$ the two terms are different and do not cancel as letters. But at $x=1$ the values are $1+1=0$ in $\mathbb{F}_2$.
+// $x^2$ 和 $x$ 不是同类项，字母上约不掉；可是在 $\mathbb{F}_2$ 里代入 $1$，得数 $1+1=0$ 照样抵消了。
+
++++
+
 +++ Full proof, part 3: “$\Leftarrow$” for two variables // 完整证明③：充分性，两个变量
 
 Let $f(x,y)=0$ for all $x,y\in k$. **Sort $f$ by powers of $y$.** For example:
@@ -532,16 +554,32 @@ In general $f=g_N(x)\,y^N+\dots+g_1(x)\,y+g_0(x)$. The coefficients $g_i$ are po
 
 +++
 
-+++ Full proof, part 4: “$\Leftarrow$” for $n$ variables // 完整证明④：充分性，$n$ 个变量
++++ Full proof, part 4: more variables, first with three // 完整证明④：更多变量，先看三个变量的例子
 
-Induction on the number of variables $n$. The base case $n=1$ is part 2.
-// 对变量个数做归纳，起点 $n=1$ 就是②。
+**The idea: one variable disappears per round.** Three variables, then two, then one, then only numbers are left.
+// 思路：每一轮去掉一个变量。三个变成两个，两个变成一个，最后只剩数字，也就是系数。
 
-1. Hypothesis: the statement is true for $n-1$ variables. // 假设 $n-1$ 个变量时成立。
-2. Sort by the last variable: $f=\sum_{i=0}^N g_i(x_1,\dots,x_{n-1})\,x_n^i$. // 按最后一个变量整理。
-3. Fix $a_1,\dots,a_{n-1}$. The slice $f(a_1,\dots,a_{n-1},x_n)$ is $0$ for every $x_n$, so by part 2 all $g_i(a_1,\dots,a_{n-1})=0$. // 按住前面的，只让 $x_n$ 变，用②。
-4. This holds for all $a_1,\dots,a_{n-1}$. So each $g_i$ is $0$ everywhere, and it has only $n-1$ variables. // 每个 $g_i$ 都处处为 $0$，而且少了一个变量。
-5. By the hypothesis every $g_i$ is the zero polynomial, and so is $f$. // 用归纳假设，$g_i$ 都是零多项式，$f$ 也是。
+**Example.** Let $p,q,r,s$ be unknown numbers, and let
+$$f=(p\,x+q\,y)\,z+(r\,x+s)$$
+be $0$ at every point. We show $p=q=r=s=0$.
+// 例子：$p,q,r,s$ 是未知的系数。已知 $f$ 在每个点都是 $0$，要证四个系数全是 $0$。
+
+1. **Round 1, remove $z$.** Hold $x,y$ still. Then $f=(\text{number})\cdot z+(\text{number})$ is $0$ for every $z$. By part 2 both numbers are $0$: $\ p\,x+q\,y=0$ and $r\,x+s=0$. This is true for all $x,y$. // 第一轮：按住 $x,y$，只让 $z$ 变。它处处为 $0$，所以两个括号都是 $0$，而且对所有 $x,y$ 都对。$z$ 不见了。
+2. **Round 2, remove $y$.** Hold $x$ still and move $y$ in $q\,y+p\,x=0$. So $q=0$ and $p\,x=0$ for all $x$. // 第二轮：按住 $x$，只让 $y$ 变，得到 $q=0$ 和 $px=0$。$y$ 也不见了。
+3. **Round 3, remove $x$.** From $p\,x=0$ for all $x$ we get $p=0$. From $r\,x+s=0$ for all $x$ we get $r=0$ and $s=0$. // 第三轮：只剩 $x$，得到 $p=0,\ r=0,\ s=0$。
+4. All coefficients are $0$, so $f$ is the zero polynomial. // 系数全是 $0$，证完。
+
+**With $n$ variables** it is the same, with $n$ rounds. The formal name is induction on $n$: one round turns a question with $n$ variables into questions with $n-1$ variables, and part 2 is the case $n=1$.
+// $n$ 个变量就做 $n$ 轮，每一轮做的事完全一样。正式的说法叫“对变量个数 $n$ 归纳”：一轮把 $n$ 个变量的问题变成 $n-1$ 个变量的问题，起点 $n=1$ 就是②。
+
++++
+
++++ The same in symbols, for writing on the board // 同样的过程写成符号，口试写板书用
+
+1. $n=1$ is part 2. Suppose the statement is true for $n-1$ variables. // 起点和假设。
+2. Sort by the last variable: $f=g_N\,x_n^N+\dots+g_1\,x_n+g_0$, where each $g_i$ contains only $x_1,\dots,x_{n-1}$. // 按最后一个变量整理。例子里 $g_1=px+qy,\ g_0=rx+s$。
+3. Hold $x_1,\dots,x_{n-1}$ still and move $x_n$. By part 2 every $g_i$ is $0$ there. // 就是例子的第一轮。
+4. The point was arbitrary, so each $g_i$ is $0$ everywhere. By the hypothesis it is the zero polynomial. So $f$ is too. // $g_i$ 少一个变量，用归纳假设。后面几轮都藏在这句话里。
 
 +++
 
