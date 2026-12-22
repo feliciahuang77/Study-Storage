@@ -182,8 +182,16 @@ They are what you need to solve $3+x=5$:
 2. Associative: move the brackets, $((-3)+3)+x=2$. // 用**结合律**挪括号。
 3. Neutral element: $0+x=2$, so $x=2$. // 用**单位元**，$0$ 加谁都不变。
 
-**An inverse always belongs to an operation.** It brings you back to the neutral element of that operation. For $+$ this is $0$, for $\cdot$ it is $1$. Modulo $7$: $3+4\equiv0$, so $4$ is the inverse of $3$ for $+$, written $-3$. And $3\cdot5\equiv1$, so $5$ is the inverse of $3$ for $\cdot$, written $3^{-1}$.
-// 说逆元要先说是哪种运算，它带你回到那种运算的单位元。加法回到 $0$，乘法回到 $1$。环和域里只说“逆元”时，通常指乘法。
+### Two kinds of inverse // 两种逆元
+
+Inverse means: combine the two and you are back at the neutral element. The two operations have different neutral elements.
+// 逆元的意思是“和它一起算，回到单位元”，而两种运算的单位元不一样：
+
+- **For $+$** the neutral element is $0$, because adding $0$ changes nothing. The inverse of $3$ is $4$: $3+4=7\equiv0\pmod 7$. // 加法的单位元是 $0$，因为加 $0$ 不变。$3$ 的加法逆元是 $4$，写成 $-3$。
+- **For $\cdot$** the neutral element is $1$, because multiplying by $1$ changes nothing. The inverse of $3$ is $5$: $3\cdot5=15\equiv1\pmod 7$. // 乘法的单位元是 $1$，因为乘 $1$ 不变。$3$ 的乘法逆元是 $5$，写成 $3^{-1}$。
+
+In rings and fields, “inverse” alone usually means the one for multiplication.
+// 环和域里只说“逆元”时，通常指乘法的。
 
 !! Group: closed, associative, neutral element, inverses. Abelian: also $a\ast b=b\ast a$.
 // 群四条：封闭、结合律、单位元、逆元。能交换就是阿贝尔群。
@@ -637,7 +645,7 @@ Compute $h=\gcd(f_1,\dots,f_s)$. Then divide $f$ by $h$. $f$ is in the ideal if 
     ['g-4',T`An ideal that is not principal? // 不是主理想的例子？`,T`$\langle x,y\rangle\subseteq k[x,y]$.`]]};
 
 Object.assign(window.QUIZ, {
-  'f1':{type:'num', q:T`Modulo $7$, which number is the inverse of $3$ **for multiplication**? // 模 $7$ 时，$3$ 的**乘法**逆元是几？`, ans:[5], why:T`$3\cdot5=15\equiv1\pmod 7$. The inverse for $+$ is $4$, because $3+4=7\equiv0$. // 乘法要回到 $1$，所以是 $5$。如果你答 $4$，那是加法逆元：$3+4\equiv0$。`, hint:T`Find $b$ such that $3b$ leaves the remainder $1$ on division by $7$. // 找 $b$，使 $3b$ 除以 $7$ 余 $1$。`},
+  'f1':{type:'num', q:T`Modulo $7$, which number is the inverse of $3$ **for multiplication**? // 模 $7$ 时，$3$ 的**乘法**逆元是几？`, ans:[5], why:T`Inverse means: back to the neutral element. For $\cdot$ this is $1$: $3\cdot5=15\equiv1\pmod 7$, so the answer is $5$. For $+$ it is $0$: $3+4=7\equiv0\pmod 7$, so $4$ is the inverse for $+$. // 逆元就是“和它一起算，回到单位元”。乘法的单位元是 $1$（乘 $1$ 不变），所以乘法逆元是 $5$。加法的单位元是 $0$（加 $0$ 不变），所以加法逆元是 $4$。`, hint:T`Find $b$ such that $3b$ leaves the remainder $1$ on division by $7$. // 找 $b$，使 $3b$ 除以 $7$ 余 $1$。`},
   'f2':{type:'mc', q:T`Which one is a field? // 哪个是域？`, opts:[T`$\mathbb{Z}$`,T`$\mathbb{Q}$`,T`$\mathbb{Q}[x]$`,T`a clock with $4$ hours // 4 小时的钟`], ans:1, why:T`In the others $2$, $x$ and $2$ have no inverse. // 其他三个里分别是 $2$、$x$、$2$ 没有逆元。`, hint:T`Can you divide by every non-zero element? // 每个非零元素都能当除数吗？`},
   'f5':{type:'mc', q:T`Why is $\{1,2,3,\dots\}$ with $+$ not a group? // 正整数的加法为什么不是群？`, opts:[T`It is not closed. // 不封闭。`,T`It is not associative. // 不满足结合律。`,T`It has no neutral element. // 没有单位元。`], ans:2, why:T`$0$ is missing. Then there are no inverses either. // 缺 $0$，所以也谈不上逆元。`, hint:T`Which number changes nothing when you add it? // 加上哪个数不会改变结果？`},
   'f4':{type:'mc', q:T`Which sentence is wrong? // 哪句话是错的？`, opts:[T`Every field is a commutative ring. // 域都是交换环。`,T`Every commutative ring is a field. // 交换环都是域。`,T`A ring with only its $+$ is an abelian group. // 环只看加法是阿贝尔群。`], ans:1, why:T`$\mathbb{Z}$ is a commutative ring, but $2$ has no inverse. // 整数就是反例。`, hint:T`Think of $\mathbb{Z}$. // 想想整数。`},
