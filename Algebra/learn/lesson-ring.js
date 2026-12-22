@@ -42,7 +42,7 @@ $k[x]$ means: all polynomials in $x$ with coefficients in $k$. For example $\tfr
 !! One variable is easy: every ideal has a single generator, the gcd. Several variables are hard, and that is why the course needs Gröbner bases.
 // 一个变量很简单，每个理想只要一个生成元。多个变量就难了，所以后面才需要 Gröbner 基。`}});
 
-window.LESSONS['l-field'] = {concept:'field', zh:'群、环、域', en:'Group, ring, field', minutes:31,
+window.LESSONS['l-field'] = {concept:'field', zh:'群、环、域', en:'Group, ring, field', minutes:36,
   goal:T`After this lesson you can tell group, ring and field apart with one question: what can you undo? // 学完只用一个问题就能分清群、环、域：什么能撤销？`,
   steps:[
   {name:'Tell them apart 一眼分清', lvl:'must', min:4, html:T`
@@ -179,7 +179,7 @@ On a clock with $5$ hours, $3\cdot2=6$ is the same as $1$, written $6\equiv1\pmo
 
 Why not for $n=6$? There $2\cdot3=6\equiv0$. If $2$ had an inverse, multiplying by it would give $3\equiv0$, which is false.
 // 模 $6$ 时，$2\cdot3=6\equiv0$，所以 $2$ 和 $3$ 都没有逆元。`},
-  {name:'Definition 正式定义', lvl:'must', min:6, html:T`
+  {name:'Definition 正式定义', lvl:'must', min:10, html:T`
 “What can you undo?” helps you to tell the three apart. In the exam you also need the full definition. Start with the group: the ring and the field are built from it.
 // “能撤销什么”是用来分清三者的，口试时还要能说出完整定义。先背群，环和域都是在它上面搭出来的。
 
@@ -265,6 +265,61 @@ Both are equal. Cancel $a$ on the left and $b$ on the right: $b+a=a+b$. Nothing 
 
 +++
 
+### The definitions in the lecture // 讲义里的写法
+
+The lecture gives each rule a short name. The first letter says which rule, the small letter says which operation: $A$ for adding, $M$ for multiplying.
+// 讲义给每条规则起了缩写：大写字母是哪条规则，右下角是哪种运算，$A$ 是加法（addition），$M$ 是乘法（multiplication）。
+
+**Group.** A set $G$ with $\ast:G\times G\to G$, and for all $a,b,c\in G$:
+// 群只有一种运算，所以不用下标。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Name 缩写</th><th>Rule 规则</th><th>Meaning 意思</th></tr></thead><tbody>
+<tr><td>(A)</td><td>$a\ast(b\ast c)=(a\ast b)\ast c$</td><td>associative 结合律</td></tr>
+<tr><td>(N)</td><td>there is $e\in G$ with $a\ast e=a$</td><td>neutral element 单位元</td></tr>
+<tr><td>(I)</td><td>each $a$ has $a^{-1}\in G$ with $a\ast a^{-1}=e$</td><td>inverse 逆元</td></tr>
+<tr class="hit"><td>(C)</td><td>$a\ast b=b\ast a$</td><td>commutative 交换律. With (C): <b>abelian group</b>. Without (C): just a group<span class="zhn">有 (C) 才叫阿贝尔群，去掉 (C) 就只叫群</span></td></tr></tbody></table></div>
+
+**Ring.** A set $R$ with $+:R\times R\to R$ and $\cdot:R\times R\to R$, and for all $a,b,c\in R$:
+// 环有两种运算。前四条合起来就是“加法是阿贝尔群”。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Name 缩写</th><th>Rule 规则</th><th>Meaning 意思</th></tr></thead><tbody>
+<tr><td>$C_A$</td><td>$a+b=b+a$</td><td>$+$ is commutative 加法交换</td></tr>
+<tr><td>$A_A$</td><td>$a+(b+c)=(a+b)+c$</td><td>$+$ is associative 加法结合</td></tr>
+<tr><td>$N_A$</td><td>there is a unique $0$ with $a+0=a$</td><td>neutral element for $+$ 加法单位元</td></tr>
+<tr><td>$I_A$</td><td>each $a$ has a unique $-a$ with $a+(-a)=0$</td><td>inverse for $+$ 加法逆元</td></tr>
+<tr><td>$A_M$</td><td>$a\cdot(b\cdot c)=(a\cdot b)\cdot c$</td><td>$\cdot$ is associative 乘法结合</td></tr>
+<tr><td>$D$</td><td>$a\cdot(b+c)=a\cdot b+a\cdot c$<br>$(a+b)\cdot c=a\cdot c+b\cdot c$</td><td>distributive 分配律. Both sides are listed, because $\cdot$ need not commute<span class="zhn">乘法不一定交换，所以左右两边都要写</span></td></tr></tbody></table></div>
+
+**Extra words for better rings.** The basic definition does not ask for a $1$. Each word adds one property:
+// 讲义的“环”最宽松，连 $1$ 都没要求。下面每个词给环多加一个性质：
+
+<div class="scrollx"><table class="map"><thead><tr><th>Word 词</th><th>Extra rule 多加的要求</th><th>Has it 有</th><th>Does not 没有</th></tr></thead><tbody>
+<tr><td><b>commutative</b> 交换环</td><td>$C_M$: $a\cdot b=b\cdot a$</td><td>$\mathbb{Z}$</td><td>$2\times2$ matrices 矩阵</td></tr>
+<tr><td><b>unitary</b> 幺环（有 $1$ 的环）</td><td>$N_M$: there is a unique $1$ with $a\cdot1=a$</td><td>$\mathbb{Z}$</td><td>even numbers $2\mathbb{Z}$ 偶数: $1$ is not even</td></tr>
+<tr><td><b>proper</b> 非零环</td><td>$0_R\neq1_R$</td><td>$\mathbb{Z}$: $0\neq1$</td><td>$\{0\}$: here $0$ is also the $1$</td></tr>
+<tr class="hit"><td><b>field</b> 域</td><td>all three, and every $a\neq0$ has an inverse for $\cdot$<span class="zhn">上面三个都有，再加上非零元素都有乘法逆元</span></td><td>$\mathbb{Q}$</td><td>$\mathbb{Z}$: no $\tfrac12$</td></tr></tbody></table></div>
+
+The small $R$ in $0_R,1_R$ only says: the zero and the one **of this ring**. For $2\times2$ matrices, $1_R$ is the identity matrix.
+// $0_R$ 和 $1_R$ 的下标只表示“这个环里的零和一”，不一定是数字。比如矩阵环里，$1_R$ 是单位矩阵。
+
++++ Why do we need “proper”? What happens if $0=1$? // 为什么要“proper”？$0=1$ 会怎样？
+
+If $0=1$ in a unitary ring, then every $a$ is $0$:
+// 如果 $0=1$，整个环就只剩一个元素 $0$：
+
+$$a=a\cdot1=a\cdot0=0$$
+
+Here $a\cdot0=0$ comes from $a\cdot0=a\cdot(0+0)=a\cdot0+a\cdot0$: cancel one $a\cdot0$.
+// $a\cdot0=0$ 由分配律得到：$a\cdot0=a\cdot0+a\cdot0$，两边消去一个。
+
+So “proper” only throws out the ring $\{0\}$. Without it, $\{0\}$ would be a field, because it has no non-zero element that could fail.
+// 所以“proper”只排除 $\{0\}$ 这一个环。不排除的话，$\{0\}$ 里没有非零元素，“非零元素都有逆元”就自动成立，它会被算成域。
+
++++
+
+!! In this course “ring” means **commutative and unitary**, like $k[x_1,\dots,x_n]$. Commutative algebra is the theory of these rings.
+// 这门课用到的环都可交换、有 $1$。研究它们的理论叫交换代数。
+
 ### Counterexamples // 反例
 
 **$k[x]$ is not a field.** The polynomial $x$ has no inverse: $x\cdot g$ has degree at least $1$ for every $g\neq0$, so it is never the constant $1$.
@@ -285,6 +340,10 @@ Both are equal. Cancel $a$ on the left and $b$ on the right: $b+a=a+b$. Nothing 
 <div class="quiz" data-q="f4"></div>
 
 <div class="quiz" data-q="f5"></div>
+
+<div class="quiz" data-q="f6"></div>
+
+<div class="quiz" data-q="f7"></div>
 
 ### Oral questions // 口试问答
 
@@ -1452,6 +1511,8 @@ Object.assign(window.QUIZ, {
   'x18':{type:'num', q:T`In $\mathbb{F}_5$ let $f=x(x-1)(x-2)(x-3)(x-4)+1$. What is $f(3)$? // $f(3)$ 是多少？`, ans:[1], why:T`The factor $x-3$ becomes $0$, so the product is $0$. The same happens for every element, so $f$ has no root. // $x-3$ 变成 $0$，整个乘积就是 $0$。每个元素都这样，所以 $f$ 没有根。`, hint:T`Which factor becomes $0$? // 哪个括号变成 $0$？`},
   'x19':{type:'num', q:T`Find all roots of $x^2+1$ in $\mathbb{F}_5$. // 求 $x^2+1$ 在 $\mathbb{F}_5$ 里的所有根。`, ans:[2, 3], why:T`Put in $0,1,2,3,4$: the values are $1,2,5,10,17$, and modulo $5$ that is $1,2,0,0,2$. So the roots are $2$ and $3$. Over $\mathbb{R}$ there is no root. It depends on the field. // 五个数全部代一遍，得数为 $0$ 的只有 $2$ 和 $3$。在 $\mathbb{R}$ 里没有根，在 $\mathbb{F}_5$ 里有两个。有没有根要看在哪个域里。`, hint:T`There are only five candidates: $0,1,2,3,4$. // 只有五个数，全试一遍。`},
   'f5':{type:'mc', q:T`Why is $\{1,2,3,\dots\}$ with $+$ not a group? // 正整数的加法为什么不是群？`, opts:[T`It is not closed. // 不封闭。`,T`It is not associative. // 不满足结合律。`,T`It has no neutral element. // 没有单位元。`], ans:2, why:T`$0$ is missing, so there are no inverses either. It **is** closed: positive plus positive is positive. $2-5=-3$ leaves the set, but that is subtraction, and the operation here is $+$. // 缺 $0$，所以也谈不上逆元。它**是**封闭的：正数加正数还是正数。$2-5$ 会跑出去，但那是减法，说明的是没有逆元，不是不封闭。`, hint:T`Look only at $+$. Can the sum of two positive numbers leave the set? Which number changes nothing when you add it? // 只看加法。两个正整数相加会跑出去吗？加上哪个数不会改变结果？`},
+  'f6':{type:'mc', q:T`The even numbers $2\mathbb{Z}$ with $+$ and $\cdot$ are a ring in the sense of the lecture. Which property is missing? // 偶数按讲义的定义是环。它缺哪个性质？`, opts:[T`commutative // 交换`,T`unitary // 有 $1$`,T`inverses for $+$ // 加法逆元`], ans:1, why:T`$1$ is not even, and no even $e$ satisfies $2\cdot e=2$. So $2\mathbb{Z}$ is commutative, but not unitary. // $1$ 不是偶数，也没有别的偶数 $e$ 能让 $2e=2$。`, hint:T`Look for an even number $e$ with $a\cdot e=a$ for all $a$. // 找一个偶数 $e$，乘谁都不变。`},
+  'f7':{type:'mc', q:T`A unitary ring has $0_R=1_R$. What does it look like? // 一个有 $1$ 的环里 $0=1$，它是什么样？`, opts:[T`It is a field. // 是一个域`,T`It is $\mathbb{Z}/2\mathbb{Z}$. // 是模 $2$ 的环`,T`It has only the element $0$. // 只有一个元素 $0$`], ans:2, why:T`$a=a\cdot1=a\cdot0=0$ for every $a$. Such a ring is not **proper**, so it is not a field. In $\mathbb{Z}/2\mathbb{Z}$ we have $0\neq1$. // 每个元素都等于 $0$。它不是 proper，所以不算域。`, hint:T`Take any $a$ and write $a=a\cdot1$. Then replace $1$ by $0$. // 任取 $a$，写成 $a\cdot1$，再把 $1$ 换成 $0$。`},
   'f4':{type:'mc', q:T`Which sentence is wrong? // 哪句话是错的？`, opts:[T`Every field is a commutative ring. // 域都是交换环。`,T`Every commutative ring is a field. // 交换环都是域。`,T`A ring with only its $+$ is an abelian group. // 环只看加法是阿贝尔群。`], ans:1, why:T`$\mathbb{Z}$ is a commutative ring, but $2$ has no inverse. // 整数就是反例。`, hint:T`Think of $\mathbb{Z}$. // 想想整数。`},
   'f3':{type:'mc', q:T`Which field is algebraically closed? // 哪个是代数闭域？`, opts:[T`$\mathbb{Q}$`,T`$\mathbb{R}$`,T`$\mathbb{C}$`], ans:2, why:T`$x^2+1$ has no root in $\mathbb{Q}$ or $\mathbb{R}$. // 前两个里 $x^2+1$ 没有根。`, hint:T`Test $x^2+1$. // 用 $x^2+1$ 检验。`},
   'p1':{type:'num', q:T`What is the total degree of $3x^2y^3-x^4+7$? // 总次数是多少？`, ans:[5], why:T`$x^2y^3$ has $2+3=5$, $x^4$ has $4$. The maximum counts. // 取最大的。`, hint:T`Add the exponents inside each monomial. // 每个单项式把指数加起来。`},
