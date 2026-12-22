@@ -410,6 +410,18 @@ With three variables you would need three exponents each time. Writing $\alpha=(
 // 变量一多，每次写一串指数太累，所以打包成一个向量。
 => $\alpha\in\mathbb{Z}^n_{\ge0}$ is the **exponent vector**, and $|\alpha|=\alpha_1+\dots+\alpha_n$ is the **total degree**.
 
+**One monomial, one exponent vector.** Fix the order of the variables, here $(x,y,z)$. Then each monomial has exactly one vector, and each vector has exactly one monomial.
+// 一个单项式对应一个指数向量，反过来也一样。前提是先定好变量的顺序。没出现的变量，指数写 $0$。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Monomial 单项式</th><th>Written in full 写全</th><th>Exponent vector 指数向量</th></tr></thead><tbody>
+<tr><td>$x^2y$</td><td>$x^2y^1z^0$</td><td>$(2,1,0)$</td></tr>
+<tr><td>$yz$</td><td>$x^0y^1z^1$</td><td>$(0,1,1)$</td></tr>
+<tr><td>$1$</td><td>$x^0y^0z^0$</td><td>$(0,0,0)$</td></tr>
+<tr><td>$x^2y\cdot yz=x^2y^2z$</td><td>$x^2y^2z^1$</td><td>$(2,1,0)+(0,1,1)=(2,2,1)$</td></tr></tbody></table></div>
+
+The last row shows the use: to **multiply** monomials, **add** the vectors. The coefficient does not belong to the vector: $5x^2y$ and $x^2y$ both have $(2,1,0)$.
+// 最后一行是用处：单项式相乘，就是向量相加。系数不算在向量里，$5$ 要单独记。
+
 === A small example // 小例子
 $f=3x^2y-5y+1$ has three blocks. In the list: $(2,1)$ with $3$, $(0,1)$ with $-5$, $(0,0)$ with $1$.
 // 三块积木，对应三个指数向量和三个系数。
@@ -467,6 +479,7 @@ No. A polynomial is given by its coefficients, a function by its values. Over $\
     T`But $k$ is infinite, and $f(a)=0$ for **all** $a$. // 可是域里有无穷多个元素，每个都是根。`],
     done:T`<p class="en">Infinitely many roots, but at most $d$ are possible: a contradiction. So $f$ must be the zero polynomial. For more variables, repeat the argument one variable at a time (induction on $n$).<span class="zhn">根太多了，矛盾，所以 $f$ 只能是零多项式。多个变量时，一次处理一个变量，用归纳法。</span></p>`}},
   cards:[['p-1',T`What does $x^\alpha$ mean for $\alpha=(2,0,3)$? // $x^\alpha$ 是什么？`,T`$x_1^2x_3^3$, a monomial of total degree $5$. // 指数打包成向量。`],
+    ['p-4',T`Exponent vector of $x^2z$ in the variables $(x,y,z)$? // 指数向量是什么？`,T`$(2,0,1)$. Multiplying monomials means adding these vectors. // 没出现的 $y$ 写 $0$；相乘就是向量相加。`],
     ['p-2',T`Give a non-zero polynomial that is $0$ as a function. // 不是零多项式，但处处取 $0$`,T`$x^2+x$ over $\mathbb{F}_2$. This happens only over finite fields. // 只在有限域上发生。`]]};
 
 window.LESSONS['l-ideal'] = {concept:'ideal', zh:'理想', en:'Ideals', minutes:15,
