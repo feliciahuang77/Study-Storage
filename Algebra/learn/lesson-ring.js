@@ -23,6 +23,14 @@ From $x=1$ and $y=2$ you know at once that $xy=2$. In polynomials: $y(x-1)+(y-2)
 // 由 $x=1,\ y=2$ 马上知道 $xy=2$。用多项式写，就是把两个方程各乘一点再相加。
 => $xy-2\in\langle x-1,\ y-2\rangle$ // 所以 $xy-2$ 属于这两个生成的理想。
 
+### What is $k$? // $k$ 是什么？
+
+$k$ stands for **some field**: the numbers you may use as coefficients. Read it as $\mathbb{Q}$ or $\mathbb{R}$ for now. The letter comes from German “Körper” (field).
+// $k$ 代表“某个域”，也就是系数从哪个数集里取。先当成 $\mathbb{Q}$（分数）或 $\mathbb{R}$（实数）就行。德语里域叫 Körper，所以用 $k$。
+
+$k[x]$ means: all polynomials in $x$ with coefficients in $k$. For example $\tfrac12x+3$ is in $\mathbb{Q}[x]$. But $\sqrt2\,x+1$ is in $\mathbb{R}[x]$ and not in $\mathbb{Q}[x]$.
+// $k[x]$ 是系数在 $k$ 里、变量是 $x$ 的所有多项式。$k[x_1,\dots,x_n]$ 一样，只是有 $n$ 个变量。$\sqrt2$ 不是分数，所以 $\sqrt2\,x+1$ 不在 $\mathbb{Q}[x]$ 里。
+
 ### The big picture // 宏观视角
 
 **The new idea.** Do not study one equation. Study the set of all its consequences. A set with good rules is easier to handle than a list of formulas.
@@ -79,6 +87,9 @@ Give the **highest** name that fits. You see the reason at once.
   {name:'Who is inside whom 包含关系和用处', lvl:'must', min:4, html:T`
 Click a box: you see what lives there, and why it does not get further in.
 // 点一个框，看里面住着谁，以及它为什么进不了更里面的框。
+
+In the picture $k$ is any field, for example $\mathbb{Q}$. And $k[x_1,\dots,x_n]$ means: all polynomials in $x_1,\dots,x_n$ with coefficients in $k$.
+// 图里的 $k$ 是任意一个域，比如 $\mathbb{Q}$。$k[x_1,\dots,x_n]$ 就是系数在 $k$ 里、变量是 $x_1$ 到 $x_n$ 的所有多项式。
 
 <div data-w="nest"></div>
 
@@ -197,6 +208,7 @@ Multiply $(x-a)$ over all elements $a$ and add $1$. This polynomial has the valu
   cards:[['f-1',T`What is a field? // 域是什么？`,T`A commutative ring with $1\neq0$ where every non-zero element has an inverse. // 除了 $0$，谁都能当除数。`],
     ['f-4',T`Group, ring, field: which steps can you undo? // 群、环、域，各能撤销什么？`,T`Group: the one operation. Ring: $+$ but not always $\cdot$. Field: $+$ and $\cdot$ (except multiplying by $0$). // 一种；只有加法；两种都能。`],
     ['f-5',T`One example each: a group, a ring that is not a field, a field. // 各举一例`,T`Rotations of a square; $\mathbb{Z}$; $\mathbb{Q}$. // 正方形的旋转、整数、有理数。`],
+    ['f-8',T`What do $k$ and $k[x]$ mean? // $k$ 和 $k[x]$ 是什么意思？`,T`$k$: some field, e.g. $\mathbb{Q}$. $k[x]$: all polynomials in $x$ with coefficients in $k$. // $k$ 是某个域；$k[x]$ 是系数在 $k$ 里的多项式。`],
     ['f-6',T`How do field, commutative ring and abelian group fit together? // 三者什么关系？`,T`Field $\Rightarrow$ commutative ring. A ring with only its $+$ is an abelian group. // 域在交换环里面；环忘掉乘法就是阿贝尔群。`],
     ['f-7',T`Why must the coefficients $k$ be a field? // 系数为什么要取自域？`,T`We divide by leading coefficients. In $\mathbb{Z}[x]$, $x^2\div2x$ already fails. // 做除法要除以首项系数。`],
     ['f-2',T`A ring that is not a field? // 举一个不是域的环`,T`$\mathbb{Z}$: $2$ has no inverse. Also $k[x]$: $x$ has no inverse.`],
