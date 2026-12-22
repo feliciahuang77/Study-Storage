@@ -123,18 +123,43 @@ $('#app').addEventListener('click', e => {
   const a = e.target.closest('[data-add]'); if (a) { add([a.dataset.add]); a.disabled = true; a.textContent = '已在复习里'; }
 });
 
+/* ---------- 音效：现场合成，不用音频文件 ---------- */
+let AC;
+// 每个音：[频率起, 频率止, 开始, 长度, 音量]
+const SND = {tap: [[820, 260, 0, .05, .16]], yes: [[523, 523, .05, .16, .11], [659, 659, .14, .16, .11], [784, 784, .23, .3, .12]], no: [[233, 175, .05, .22, .15]]};
+function sound(name) {
+  if (S.mute) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    SND[name].forEach(([a, b, at, len, vol]) => {
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at;
+      o.type = 'triangle'; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + len);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + len + .02);
+    });
+  } catch (e) {}                                       // 浏览器不支持就安静地继续
+}
+addEventListener('click', e => { if (e.target.closest('button:not(#snd), .btn, [data-c], summary, .lessons a')) sound('tap'); }, true);
+{ const b = $('#snd'), paint = () => { b.setAttribute('aria-pressed', !S.mute); b.lastElementChild.textContent = S.mute ? '音效关' : '音效开'; };
+  b.onclick = () => { S.mute = !S.mute; save(); paint(); sound('tap'); }; paint(); }
+
 /* ---------- 题目 ---------- */
+// 题卡右上角的几何拼图：每题的排列由题号决定，答对时转一圈
+const TILE = ['<path d="M0 0H24V24A24 24 0 0 1 0 0"/>', '<circle cx="12" cy="12" r="12"/>', '<path d="M0 24L24 0V24Z"/>', '<path d="M0 1H24V9H0ZM0 15H24V23H0Z"/>', '<path d="M0 12A12 12 0 0 1 24 12Z"/><path d="M0 24A12 12 0 0 1 24 24Z"/>', '<path d="M12 0L24 12L12 24L0 12Z"/>'];
+const tiles = id => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 9973; return `<svg class="tiles" viewBox="0 0 108 24" aria-hidden="true">${[0, 1, 2, 3].map(i => `<g transform="translate(${i * 28})"><g class="t${(h + i) % 4}" style="--i:${i}">${TILE[(h * (i + 1) + i) % 6]}</g></g>`).join('')}</svg>`; };
 const nums = s => s.replace(/[，、；;\s]+/g, ',').replace(/[−–－]/g, '-').split(',').filter(Boolean).map(t => { const m = t.replace(/^.*=/, '').match(/^([+-]?\d*\.?\d+)(?:\/(\d+))?$/); return m ? m[1] / (m[2] || 1) : NaN; });
 const same = (a, b) => a.length === b.length && [...a].sort((x, y) => x - y).every((v, i) => Math.abs(v - [...b].sort((x, y) => x - y)[i]) < 1e-9);
 function quiz(el, onDone) {
   const id = el.dataset.q, q = Q[id];
-  el.innerHTML = `<div>${R(q.q)}</div>` + (q.type === 'mat'
+  el.innerHTML = `<div class="qh"><b>${{mc: '选一选', num: '填一填', mat: '填矩阵'}[q.type]}</b>${tiles(id)}</div><div class="qq">${R(q.q)}</div>` + (q.type === 'mat'
     ? `<form><div class="grid" style="--n:${q.ans.length}">${q.ans.flat().map((_, i) => `<input inputmode="text" autocomplete="off" aria-label="第 ${(i / q.ans.length | 0) + 1} 行第 ${i % q.ans.length + 1} 列">`).join('')}</div><div class="row"><button class="btn main">检查</button><button type="button" class="btn" data-h>给点提示</button></div></form>`
     : q.type === 'num'
     ? `<form class="row"><input id="in-${id}" inputmode="text" autocomplete="off" aria-label="你的答案" placeholder="你的答案"><button class="btn main">检查</button><button type="button" class="btn" data-h>给点提示</button></form>`
-    : `<div class="opts">${q.opts.map((o, i) => `<button class="btn" data-o="${i}"><span>${R(o)}</span></button>`).join('')}</div><button type="button" class="btn" data-h>给点提示</button>`) + '<div class="fb" role="status"></div>';
+    : `<div class="opts">${q.opts.map((o, i) => `<button class="btn" data-o="${i}"><i aria-hidden="true">${'ABCDEF'[i]}</i><span>${R(o)}</span></button>`).join('')}</div><button type="button" class="btn" data-h>给点提示</button>`) + '<div class="fb" role="status"></div>';
   const fb = $('.fb', el);
-  const judge = (ok, given) => {
+  const judge = (ok, given, opt) => {
+    sound(ok ? 'yes' : 'no'); el.classList.remove('won', 'lost'); void el.offsetWidth; el.classList.add(ok ? 'won' : 'lost');   // 重新触发动画
+    $$('[data-o]', el).forEach(b => b.classList.remove('yes', 'nope')); if (opt) opt.classList.add(ok ? 'yes' : 'nope');
     fb.innerHTML = ok ? `<b class="ok">对了。</b> ${R(q.why)}` : `<b class="no">还不对。</b> 再想想：${R(q.hint)} <button class="linkbtn" data-why>直接看解答</button>`;
     const w = S.wrong.find(w => w.q === id && !w.ok);
     if (!ok) { if (w) { w.times++; w.given = given; w.day = day(); } else S.wrong.push({q: id, given, day: day(), times: 1, ok: false}); }
@@ -144,7 +169,7 @@ function quiz(el, onDone) {
   el.onclick = e => {
     if (e.target.closest('[data-h]')) fb.innerHTML = R(q.hint);
     if (e.target.closest('[data-why]')) fb.innerHTML = R(q.why);
-    const o = e.target.closest('[data-o]'); if (o) judge(+o.dataset.o === q.ans, q.opts[+o.dataset.o]);
+    const o = e.target.closest('[data-o]'); if (o) judge(+o.dataset.o === q.ans, q.opts[+o.dataset.o], o);
   };
   const f = $('form', el);
   if (f && q.type === 'mat') f.onsubmit = e => {
