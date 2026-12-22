@@ -697,26 +697,6 @@ In $x^2+x$ the two terms are different and do not cancel as letters. But at $x=1
 
 +++
 
-+++ The example with three variables, round by round // 补充：三个变量的例子，一轮一轮算到底
-
-**The idea: one variable disappears per round.** Three variables, then two, then one, then only numbers are left.
-// 思路：每一轮去掉一个变量。三个变成两个，两个变成一个，最后只剩数字，也就是系数。
-
-**Example.** Let $p,q,r,s$ be unknown numbers, and let
-$$f=(p\,x+q\,y)\,z+(r\,x+s)$$
-be $0$ at every point. We show $p=q=r=s=0$.
-// 例子：$p,q,r,s$ 是未知的系数。已知 $f$ 在每个点都是 $0$，要证四个系数全是 $0$。
-
-1. **Round 1, remove $z$.** Hold $x,y$ still. Then $f=(\text{number})\cdot z+(\text{number})$ is $0$ for every $z$. By part 2 both numbers are $0$: $\ p\,x+q\,y=0$ and $r\,x+s=0$. This is true for all $x,y$. // 第一轮：按住 $x,y$，只让 $z$ 变。它处处为 $0$，所以两个括号都是 $0$，而且对所有 $x,y$ 都对。$z$ 不见了。
-2. **Round 2, remove $y$.** Hold $x$ still and move $y$ in $q\,y+p\,x=0$. So $q=0$ and $p\,x=0$ for all $x$. // 第二轮：按住 $x$，只让 $y$ 变，得到 $q=0$ 和 $px=0$。$y$ 也不见了。
-3. **Round 3, remove $x$.** From $p\,x=0$ for all $x$ we get $p=0$. From $r\,x+s=0$ for all $x$ we get $r=0$ and $s=0$. // 第三轮：只剩 $x$，得到 $p=0,\ r=0,\ s=0$。
-4. All coefficients are $0$, so $f$ is the zero polynomial. // 系数全是 $0$，证完。
-
-**Compare with part 4.** Round 1 is the step from $n-1$ to $n$. Rounds 2 and 3 are what the words “use $P(n-1)$” save you.
-// 和④对照：第一轮就是“从 $n-1$ 到 $n$”那一步。后面两轮不用再写，一句“用归纳假设”就代替了。
-
-+++
-
 +++ Board version: the formal proof for $n$ variables // 板书写法（补充）：$n$ 个变量的正式证明
 
 **Claim.** Let $k$ be infinite and $f\in k[x_1,\dots,x_n]$ with $f(a)=0$ for all $a\in k^n$. Then $f$ is the zero polynomial.
@@ -725,10 +705,10 @@ be $0$ at every point. We show $p=q=r=s=0$.
 **Proof** by induction on $n$. The base case $n=1$ is part 2. Let $n\ge2$, and let the claim be true for $n-1$ variables.
 // 对变量个数归纳，写明起点和假设。
 
-1. Sort by the last variable: $f=\sum_{i=0}^N g_i(x_1,\dots,x_{n-1})\,x_n^i$ with $g_i\in k[x_1,\dots,x_{n-1}]$. // 按最后一个变量整理。例子里 $g_1=px+qy,\ g_0=rx+s$。
-2. Fix $a'=(a_1,\dots,a_{n-1})\in k^{n-1}$. Then $f(a',x_n)=\sum_{i=0}^N g_i(a')\,x_n^i\in k[x_n]$ is $0$ for every $x_n\in k$. // 按住前面的，得到只含 $x_n$ 的多项式。对应例子的第一轮。
+1. Sort by the last variable: $f=\sum_{i=0}^N g_i(x_1,\dots,x_{n-1})\,x_n^i$ with $g_i\in k[x_1,\dots,x_{n-1}]$. // 按最后一个变量整理。④的例子里 $g_1=px+qy,\ g_0=rx+s$。
+2. Fix $a'=(a_1,\dots,a_{n-1})\in k^{n-1}$. Then $f(a',x_n)=\sum_{i=0}^N g_i(a')\,x_n^i\in k[x_n]$ is $0$ for every $x_n\in k$. // 按住前面的，得到只含 $x_n$ 的多项式。
 3. By the case $n=1$: $g_i(a')=0$ for $i=0,\dots,N$. // 用一个变量的结论，系数全为 $0$。
-4. $a'$ was arbitrary, so $g_i(a')=0$ for all $a'\in k^{n-1}$. By the hypothesis $g_0,\dots,g_N$ are zero polynomials. // $g_i$ 少一个变量，用归纳假设。例子的后面几轮都藏在这一句里。
+4. $a'$ was arbitrary, so $g_i(a')=0$ for all $a'\in k^{n-1}$. By the hypothesis $g_0,\dots,g_N$ are zero polynomials. // $g_i$ 少一个变量，用归纳假设。
 5. Hence $f=\sum_{i=0}^N 0\cdot x_n^i=0$. $\ \square$ // 所以 $f$ 是零多项式，证完。
 
 +++
