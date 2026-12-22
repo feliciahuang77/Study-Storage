@@ -193,6 +193,14 @@ Inverse means: combine the two and you are back at the neutral element. The two 
 - **For $+$** the neutral element is $0$, because adding $0$ changes nothing. The inverse of $3$ is $4$: $3+4=7\equiv0\pmod 7$. // 加法的单位元是 $0$，因为加 $0$ 不变。$3$ 的加法逆元是 $4$，写成 $-3$。
 - **For $\cdot$** the neutral element is $1$, because multiplying by $1$ changes nothing. The inverse of $3$ is $5$: $3\cdot5=15\equiv1\pmod 7$. // 乘法的单位元是 $1$，因为乘 $1$ 不变。$3$ 的乘法逆元是 $5$，写成 $3^{-1}$。
 
+**Who needs which inverse?** A ring must have inverses for $+$, because its addition is an abelian group. Only the inverses for $\cdot$ are optional.
+// 环不要求的只是乘法逆元。加法逆元必须有，因为环的加法是阿贝尔群。
+
+<div class="scrollx"><table class="cmp"><thead><tr><th></th><th>Inverse for $+$ 加法逆元</th><th>Inverse for $\cdot$ 乘法逆元</th></tr></thead><tbody>
+<tr><td>Group 群, e.g. $(\mathbb{Z},+)$</td><td>required 必须有</td><td class="no">no second operation 没有第二种运算</td></tr>
+<tr><td>Ring 环, e.g. $\mathbb{Z}$</td><td>required 必须有</td><td class="no">not required 不要求</td></tr>
+<tr><td>Field 域, e.g. $\mathbb{Q}$</td><td>required 必须有</td><td>required, except for $0$ 除了 $0$ 都必须有</td></tr></tbody></table></div>
+
 **Subtraction is not an extra rule.** It is defined by inverses: $5-3$ means $5+(-3)$. So do not ask “can I subtract?”. Ask: is there a number in the set with $3+{?}=0$?
 // 减法不是另一条规则，它由逆元定义：$5-3$ 就是 $5+(-3)$。所以检查时只用加法来问：集合里有没有一个数，加上 $3$ 等于 $0$？自然数里没有，所以自然数不是群。
 
