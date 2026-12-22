@@ -47,6 +47,11 @@ It turns the question "can I solve this system?" into questions about a shape: I
 // 把“方程组有没有解”变成关于图形的三个问题：是不是空的？点是不是有限个？有几维？
 => consistency, finiteness, dimension // 讲义在 1.2 节末尾提出的三个问题，后面的 Gröbner 基都能回答。
 
+=== Why "$=0$"? // 为什么要等于 $0$？
+Every equation can be written this way: move everything to the left. $x^2+y^2=4$ becomes $x^2+y^2-4=0$. So one polynomial is enough to store one equation.
+// 任何方程都能移项变成“$=0$”，解不会变。这样只写左边的多项式 $x^2+y^2-4$，就代表了整个方程。
+=> $p=q\iff p-q=0$, and only $0$ has these two properties: $u\,v=0$ means $u=0$ or $v=0$, and if $f=0$ and $g=0$, then $Af+Bg=0$ for all $A,B$. // 选 $0$ 还因为它好用：乘积为 $0$，必有一个因子为 $0$（求并集用）；几个 $0$ 怎么组合还是 $0$（理想用）。换成“$=5$”，两条都不成立。
+
 === Why "all of them"? // 为什么是“全部满足”？
 Each new equation is one more condition, so it can only remove points. Two curves together leave only their crossing points.
 // 每加一个方程，就多一个要求，点只会变少。两条曲线一起，就只剩交点。
