@@ -25,7 +25,7 @@ const R = s => s.replace(/\s\/\/ ([\s\S]+)$/, (_, z) => `<span class="zhn" lang=
 const duo = s => { const [a, z] = s.split(/\n\/\/ /); return [a, z]; };
 function body(s) {                                   // 连续的 “1. ” 或 “- ” 行变成列表
   const l = s.split('\n'), li = /^(\d+\.|-) /;
-  return l.every(x => li.test(x)) ? (t => `<${t}>${l.map(x => `<li>${x.replace(li, '')}</li>`).join('')}</${t}>`)(l[0][0] === '-' ? 'ul' : 'ol') : s;
+  return l.every(x => li.test(x)) ? (t => `<${t}>${l.map(x => `<li>${x.replace(li, '').replace(/\s\/\/ (.+)$/, '<span class="zhn" lang="zh">$1</span>')}</li>`).join('')}</${t}>`)(l[0][0] === '-' ? 'ul' : 'ol') : s;
 }
 function MD(src) {
   let open = false, out = '';

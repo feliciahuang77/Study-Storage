@@ -42,7 +42,7 @@ $k[x]$ means: all polynomials in $x$ with coefficients in $k$. For example $\tfr
 !! One variable is easy: every ideal has a single generator, the gcd. Several variables are hard, and that is why the course needs Gröbner bases.
 // 一个变量很简单，每个理想只要一个生成元。多个变量就难了，所以后面才需要 Gröbner 基。`}});
 
-window.LESSONS['l-field'] = {concept:'field', zh:'群、环、域', en:'Group, ring, field', minutes:16,
+window.LESSONS['l-field'] = {concept:'field', zh:'群、环、域', en:'Group, ring, field', minutes:19,
   goal:T`After this lesson you can tell group, ring and field apart with one question: what can you undo? // 学完只用一个问题就能分清群、环、域：什么能撤销？`,
   steps:[
   {name:'Tell them apart 一眼分清', lvl:'must', min:4, html:T`
@@ -158,12 +158,40 @@ On a clock with $5$ hours, $3\cdot2=6$ is the same as $1$, written $6\equiv1\pmo
 
 Why not for $n=6$? There $2\cdot3=6\equiv0$. If $2$ had an inverse, multiplying by it would give $3\equiv0$, which is false.
 // 模 $6$ 时，$2\cdot3=6\equiv0$，所以 $2$ 和 $3$ 都没有逆元。`},
-  {name:'Definition 正式定义', lvl:'use', min:3, html:T`
-A commutative ring is a set with $+$ and $\cdot$ and the rules you know from school. Sort them into three groups and nothing is left to memorise.
-// 交换环的公理看着多，其实就是小学学过的规则。分成三组就不用背了。
+  {name:'Definition 正式定义', lvl:'must', min:6, html:T`
+“What can you undo?” helps you to tell the three apart. In the exam you also need the full definition. Start with the group: the ring and the field are built from it.
+// “能撤销什么”是用来分清三者的，口试时还要能说出完整定义。先背群，环和域都是在它上面搭出来的。
+
+### Group: four conditions // 群：四条
+
+<div class="scrollx"><table class="map"><thead><tr><th>Condition 条件</th><th>Plain words 人话</th><th>Fails for 反例</th></tr></thead><tbody>
+<tr><td><b>Closed</b> 封闭</td><td>the result stays inside 算完还在里面</td><td>odd numbers with $+$: $1+1=2$</td></tr>
+<tr><td><b>Associative</b> 结合律<br>$(a\ast b)\ast c=a\ast(b\ast c)$</td><td>brackets do not matter 括号放哪都一样</td><td>subtraction: $(5-3)-1=1$, but $5-(3-1)=3$</td></tr>
+<tr><td><b>Neutral element</b> 单位元<br>$e\ast a=a\ast e=a$</td><td>there is a “do nothing” 有一个“什么都不做”</td><td>$1,2,3,\dots$ with $+$: no $0$</td></tr>
+<tr><td><b>Inverse</b> 逆元<br>$a\ast a^{-1}=a^{-1}\ast a=e$</td><td>every step can be undone 每步都能撤销</td><td>$0,1,2,\dots$ with $+$: no $-3$</td></tr></tbody></table></div>
+
+If also $a\ast b=b\ast a$ for all $a,b$, the group is **abelian**.
+// 再加上“换顺序结果不变”，就是阿贝尔群。
+
+### Why exactly these? // 为什么偏偏是这几条？
+
+They are what you need to solve $3+x=5$:
+// 它们正好是解 $3+x=5$ 所需要的规则，少一条就走不下去：
+
+1. Inverse: add $-3$ on both sides, $(-3)+(3+x)=(-3)+5$. // 用**逆元**，两边加 $-3$。
+2. Associative: move the brackets, $((-3)+3)+x=2$. // 用**结合律**挪括号。
+3. Neutral element: $0+x=2$, so $x=2$. // 用**单位元**，$0$ 加谁都不变。
+
+!! Group: closed, associative, neutral element, inverses. Abelian: also $a\ast b=b\ast a$.
+// 群四条：封闭、结合律、单位元、逆元。能交换就是阿贝尔群。
+
+### Ring and field // 环和域
+
+A commutative ring is a set with $+$ and $\cdot$ and the rules you know from school. Sort them into three parts. The first part is just “abelian group”.
+// 交换环的条件看着多，分成三部分就好记。第一部分就是“加法是阿贝尔群”。
 
 <div class="scrollx"><table class="map"><thead><tr><th>Group 分组</th><th>Rules 规则</th><th>In $\mathbb{Z}$</th></tr></thead><tbody>
-<tr><td>Adding 加法</td><td>order and brackets do not matter, there is $0$, there is $-a$</td><td>$3+(-3)=0$</td></tr>
+<tr><td>Adding 加法</td><td>abelian group 阿贝尔群: order and brackets do not matter, there is $0$, there is $-a$</td><td>$3+(-3)=0$</td></tr>
 <tr><td>Multiplying 乘法</td><td>order and brackets do not matter, there is $1$</td><td>$1\cdot7=7$</td></tr>
 <tr><td>Both together 两者一起</td><td>$a(b+c)=ab+ac$</td><td>$2(3+4)=6+8$</td></tr>
 <tr><td><b>Only for fields</b> 域才有</td><td>every $a\neq0$ has $a^{-1}$, and $1\neq0$</td><td>fails: $2$ has no inverse</td></tr></tbody></table></div>
@@ -187,7 +215,16 @@ A commutative ring is a set with $+$ and $\cdot$ and the rules you know from sch
 
 <div class="quiz" data-q="f4"></div>
 
+<div class="quiz" data-q="f5"></div>
+
 ### Oral questions // 口试问答
+
++++ What is a group? // 什么是群？
+
+A set $G$ with one operation $\ast$ such that: $a\ast b$ stays in $G$, the operation is associative, there is a neutral element $e$, and every $a$ has an inverse $a^{-1}$ with $a\ast a^{-1}=a^{-1}\ast a=e$. If the order never matters, $G$ is abelian. Example: $(\mathbb{Z},+)$ with $e=0$ and inverse $-a$.
+// 四条说全，再举例子。
+
++++
 
 +++ Group, ring, field: explain the difference. // 说说群、环、域的区别
 
@@ -215,6 +252,7 @@ Multiply $(x-a)$ over all elements $a$ and add $1$. This polynomial has the valu
     ['f-4',T`Group, ring, field: which steps can you undo? // 群、环、域，各能撤销什么？`,T`Group: the one operation. Ring: $+$ but not always $\cdot$. Field: $+$ and $\cdot$ (except multiplying by $0$). // 一种；只有加法；两种都能。`],
     ['f-5',T`One example each: a group, a ring that is not a field, a field. // 各举一例`,T`Rotations of a square; $\mathbb{Z}$; $\mathbb{Q}$. // 正方形的旋转、整数、有理数。`],
     ['f-8',T`What do $k$ and $k[x]$ mean? // $k$ 和 $k[x]$ 是什么意思？`,T`$k$: some field, e.g. $\mathbb{Q}$. $k[x]$: all polynomials in $x$ with coefficients in $k$. // $k$ 是某个域；$k[x]$ 是系数在 $k$ 里的多项式。`],
+    ['f-9',T`The four conditions of a group? // 群的四条是什么？`,T`Closed, associative, neutral element, inverses. Abelian: also $a\ast b=b\ast a$. // 封闭、结合律、单位元、逆元；能交换就是阿贝尔群。`],
     ['f-6',T`How do field, commutative ring and abelian group fit together? // 三者什么关系？`,T`Field $\Rightarrow$ commutative ring. A ring with only its $+$ is an abelian group. // 域在交换环里面；环忘掉乘法就是阿贝尔群。`],
     ['f-7',T`Why must the coefficients $k$ be a field? // 系数为什么要取自域？`,T`We divide by leading coefficients. In $\mathbb{Z}[x]$, $x^2\div2x$ already fails. // 做除法要除以首项系数。`],
     ['f-2',T`A ring that is not a field? // 举一个不是域的环`,T`$\mathbb{Z}$: $2$ has no inverse. Also $k[x]$: $x$ has no inverse.`],
@@ -575,6 +613,7 @@ Compute $h=\gcd(f_1,\dots,f_s)$. Then divide $f$ by $h$. $f$ is in the ideal if 
 Object.assign(window.QUIZ, {
   'f1':{type:'num', q:T`On a clock with $7$ hours, which number is the inverse of $3$? // 7 小时的钟上，$3$ 的逆元是几？`, ans:[5], why:T`$3\cdot5=15=2\cdot7+1$, so $15$ is the same as $1$. // $15$ 除以 $7$ 余 $1$。`, hint:T`Find $b$ such that $3b$ leaves the remainder $1$ on division by $7$. // 找 $b$，使 $3b$ 除以 $7$ 余 $1$。`},
   'f2':{type:'mc', q:T`Which one is a field? // 哪个是域？`, opts:[T`$\mathbb{Z}$`,T`$\mathbb{Q}$`,T`$\mathbb{Q}[x]$`,T`a clock with $4$ hours // 4 小时的钟`], ans:1, why:T`In the others $2$, $x$ and $2$ have no inverse. // 其他三个里分别是 $2$、$x$、$2$ 没有逆元。`, hint:T`Can you divide by every non-zero element? // 每个非零元素都能当除数吗？`},
+  'f5':{type:'mc', q:T`Why is $\{1,2,3,\dots\}$ with $+$ not a group? // 正整数的加法为什么不是群？`, opts:[T`It is not closed. // 不封闭。`,T`It is not associative. // 不满足结合律。`,T`It has no neutral element. // 没有单位元。`], ans:2, why:T`$0$ is missing. Then there are no inverses either. // 缺 $0$，所以也谈不上逆元。`, hint:T`Which number changes nothing when you add it? // 加上哪个数不会改变结果？`},
   'f4':{type:'mc', q:T`Which sentence is wrong? // 哪句话是错的？`, opts:[T`Every field is a commutative ring. // 域都是交换环。`,T`Every commutative ring is a field. // 交换环都是域。`,T`A ring with only its $+$ is an abelian group. // 环只看加法是阿贝尔群。`], ans:1, why:T`$\mathbb{Z}$ is a commutative ring, but $2$ has no inverse. // 整数就是反例。`, hint:T`Think of $\mathbb{Z}$. // 想想整数。`},
   'f3':{type:'mc', q:T`Which field is algebraically closed? // 哪个是代数闭域？`, opts:[T`$\mathbb{Q}$`,T`$\mathbb{R}$`,T`$\mathbb{C}$`], ans:2, why:T`$x^2+1$ has no root in $\mathbb{Q}$ or $\mathbb{R}$. // 前两个里 $x^2+1$ 没有根。`, hint:T`Test $x^2+1$. // 用 $x^2+1$ 检验。`},
   'p1':{type:'num', q:T`What is the total degree of $3x^2y^3-x^4+7$? // 总次数是多少？`, ans:[5], why:T`$x^2y^3$ has $2+3=5$, $x^4$ has $4$. The maximum counts. // 取最大的。`, hint:T`Add the exponents inside each monomial. // 每个单项式把指数加起来。`},
