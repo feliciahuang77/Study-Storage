@@ -361,7 +361,7 @@ We show $V\cup W=V(f_ig_j:\ i=1,\dots,s,\ j=1,\dots,t)$. Call the right side $U$
 // 反过来：所有乘积都是 $0$，要证它在 $V$ 里或在 $W$ 里。
 
 1. If $a\in V$, we are done. So let $a\notin V$. // 在 $V$ 里就完了，所以假设不在。
-2. Then one of the equations fails: there is an $i$ with $f_i(a)\neq0$. Keep this $i$. // 至少有一个 $f_i(a)\neq0$，把这个 $i$ 固定下来。
+2. Then one of the equations fails: there is an $i$ with $f_i(a)\neq0$. Keep this $i$. // $a\in V$ 要求**全部**方程成立，所以 $a\notin V$ 只说明**至少一个**不成立，不是全部都不成立。例：$V=V(x,y)$ 是原点，点 $(1,0)$ 不在 $V$ 里，但只有 $x\neq0$，$y=0$ 仍然成立。有一个就够用，把这个 $i$ 固定下来。
 3. For every $j$: $f_i(a)\,g_j(a)=0$. Divide by $f_i(a)\neq0$: $g_j(a)=0$. // 除掉这个非零数。
 4. All $g_j(a)=0$, so $a\in W$. // 于是 $a$ 在 $W$ 里。
 
