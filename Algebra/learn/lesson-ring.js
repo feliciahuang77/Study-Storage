@@ -610,8 +610,8 @@ Yes, several. The question is: **vector times vector, and the result is a vector
 <tr><td>square matrix times square matrix 方阵相乘</td><td>$AB$</td><td>again a square matrix<span class="zhn">这个真的可以！方阵全体也是带乘法的向量空间，只是 $AB\neq BA$ 常常发生</span></td></tr>
 <tr><td>polynomial times polynomial 多项式相乘</td><td>$x\cdot(x+1)=x^2+x$</td><td>again a polynomial, and the order does not matter<span class="zhn">结果还是多项式，而且可以交换</span></td></tr></tbody></table></div>
 
-A vector space with such a product is also a **ring**. That is why this course needs rings and ideals, not only vector spaces and subspaces.
-// 向量空间再配上这种乘法，就同时是一个环。所以这门课要讲环和理想，光有向量空间和子空间不够。
+If this product also follows the ring rules (associative, distributive, with a $1$), the vector space is also a **ring**. That is why this course needs rings and ideals, not only vector spaces and subspaces.
+// 如果这种乘法还满足结合律、分配律，并且有 $1$，这个向量空间就同时是一个环。所以这门课要讲环和理想，光有向量空间和子空间不够。
 
 +++`},
   {name:'Practice 练习与口试', lvl:'use', min:2, html:T`
