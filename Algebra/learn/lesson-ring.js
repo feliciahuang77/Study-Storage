@@ -651,8 +651,8 @@ In general $f=g_N(x)\,y^N+\dots+g_1(x)\,y+g_0(x)$. The coefficients $g_i$ are po
 
 <div class="scrollx"><table class="map"><thead><tr><th>Proof 证明</th><th>Example 例子: $x,y,z$, unknown numbers $A,B,C$</th></tr></thead><tbody>
 <tr><td>1. Sort by $x_n$: $f=\sum_i g_i\,x_n^i$ with $g_i\in k[x_1,\dots,x_{n-1}]$<span class="zhn">按最后一个变量整理</span></td><td>$f=(A\,xy)\,z^2+(B\,x)\,z+(C\,y)$<span class="zhn">$g_2=Axy,\ g_1=Bx,\ g_0=Cy$</span></td></tr>
-<tr><td>2. Fix $a'\in k^{n-1}$: $\ \sum_i g_i(a')\,x_n^i=0$ for every $x_n$<span class="zhn">按住前 $n-1$ 个变量</span></td><td>$x=a,\ y=b$: $\ (Aab)\,z^2+(Ba)\,z+(Cb)=0$ for every $z$<span class="zhn">$a,b$ 是按住的数，只有 $z$ 在变</span></td></tr>
-<tr><td>3. By ②: $g_i(a')=0$ for all $i$<span class="zhn">一个变量，系数全是 $0$</span></td><td>$Aab=0,\ \ Ba=0,\ \ Cb=0$</td></tr>
+<tr><td>2. Let $a'\in k^{n-1}$ be arbitrary. Then $h=\sum_i g_i(a')\,x_n^i\in k[x_n]$ and $h(c)=f(a',c)=0$ for all $c\in k$<span class="zhn">任取一个点 $a'$，按住前 $n-1$ 个变量。得到的 $h$ 只有一个变量 $x_n$，而且处处为 $0$</span></td><td>$x=a,\ y=b$: $\ h=(Aab)\,z^2+(Ba)\,z+(Cb)$ is $0$ for every number put in for $z$<span class="zhn">$a,b$ 是按住的数，只有 $z$ 在变</span></td></tr>
+<tr><td>3. By ②, $h$ is the zero polynomial: $g_i(a')=0$ for all $i$<span class="zhn">一个变量，系数全是 $0$</span></td><td>$Aab=0,\ \ Ba=0,\ \ Cb=0$</td></tr>
 <tr class="hit"><td>4. $a'$ was arbitrary, so $g_i$ is $0$ everywhere. By the hypothesis $g_i=0$<span class="zhn">到这里只知道 $g_i$ 的<b>值</b>处处为 $0$，还不知道<b>系数</b>是 $0$。这是同一个问题，只是少了一个变量，所以用归纳假设。②只管一个变量，这里不够用</span></td><td>$Axy$ is $0$ for all $x,y$, so $A=0$. In the same way $B=0$ and $C=0$<span class="zhn">只剩 $x,y$ 两个变量，用“两个变量”的结论</span></td></tr>
 <tr><td>5. So $f=\sum_i 0\cdot x_n^i=0$. $\ \square$<span class="zhn">证完</span></td><td>$f=0$</td></tr></tbody></table></div>
 
@@ -668,6 +668,7 @@ The example is $f=(A\,xy)\,z^2+(B\,x)\,z+(C\,y)$, so $n=3$ and the last variable
 <tr><td>$g_i\in k[x_1,\dots,x_{n-1}]$</td><td>the coefficient of $x_n^i$, itself a polynomial<span class="zhn">$x_n^i$ 前面的系数，它自己也是多项式</span></td><td>$g_2=Axy,\ g_1=Bx,\ g_0=Cy$</td></tr>
 <tr><td>$\sum_i g_i\,x_n^i$</td><td>add the terms for $i=0,1,2,\dots$<span class="zhn">让 $i$ 依次取 $0,1,2,\dots$，把各项加起来</span></td><td>$g_0+g_1z+g_2z^2$</td></tr>
 <tr><td>$a'\in k^{n-1}$</td><td>a point $a'=(a_1,\dots,a_{n-1})$: the numbers we <b>put in</b> for $x_1,\dots,x_{n-1}$. Not coefficients, and the dash is not a derivative<span class="zhn">一个点，就是<b>代入</b>前 $n-1$ 个变量的那组数。不是系数，撇号也不是求导</span></td><td>$a'=(a,b)$, put in $x=a,\ y=b$<span class="zhn">系数是 $A,B,C$</span></td></tr>
+<tr><td>$h(c)=f(a',c)$</td><td>put $a'$ in for the first $n-1$ variables and $c$ for $x_n$<span class="zhn">前 $n-1$ 个变量代入 $a'$，最后一个 $x_n$ 代入数 $c$</span></td><td>$f(a,b,c)$</td></tr>
 <tr><td>$g_i(a')$</td><td>put the numbers into $g_i$. The result is a number<span class="zhn">把数代进 $g_i$，得到一个数</span></td><td>$g_2(a,b)=Aab$</td></tr>
 <tr><td>$g_i(a')=0$ for all $a'$</td><td>the <b>values</b> of $g_i$ are $0$ everywhere<span class="zhn">说的是<b>值</b>：处处为 $0$</span></td><td>$Aab=0$ for all $a,b$</td></tr>
 <tr><td>$g_i=0$</td><td>$g_i$ is the zero polynomial, its <b>coefficients</b> are $0$<span class="zhn">说的是<b>系数</b>：零多项式</span></td><td>$A=0$</td></tr>
