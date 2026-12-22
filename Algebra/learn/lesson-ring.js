@@ -454,7 +454,7 @@ Because we divide by leading coefficients, in Gaussian elimination and in polyno
     ['f-2',T`A ring that is not a field? // 举一个不是域的环`,T`$\mathbb{Z}$: $2$ has no inverse. Also $k[x]$: $x$ has no inverse.`],
     ['f-3',T`Algebraically closed means … // 代数闭是什么意思？`,T`Every non-constant polynomial in $k[x]$ has a root in $k$. Example: $\mathbb{C}$. // $\mathbb{R}$ 不是，因为 $x^2+1$。`]]};
 
-window.LESSONS['l-poly'] = {concept:'poly', zh:'多项式和单项式', en:'Polynomials and monomials', minutes:14,
+window.LESSONS['l-poly'] = {concept:'poly', zh:'多项式和单项式', en:'Polynomials and monomials', minutes:24,
   goal:T`After this lesson you can read $\sum_\alpha c_\alpha x^\alpha$ without fear. // 学完看到 $\sum_\alpha c_\alpha x^\alpha$ 不再发怵。`,
   steps:[
   {name:'Plain words 说人话', lvl:'use', min:3, html:T`
@@ -751,12 +751,47 @@ If this product also follows the ring rules (associative, distributive, with a $
 // 如果这种乘法还满足结合律、分配律，并且有 $1$，这个向量空间就同时是一个环。所以这门课要讲环和理想，光有向量空间和子空间不够。
 
 +++`},
-  {name:'Practice 练习与口试', lvl:'use', min:2, html:T`
+  {name:'Practice 练习与口试', lvl:'use', min:12, html:T`
+Many of these questions come from real doubts while reading this lesson. Say your reason aloud before you click.
+// 很多题来自你读这一课时提过的疑问。先说出理由，再点答案。
+
+### Words and symbols // 名词和记号
+
 <div class="quiz" data-q="p1"></div>
 
 <div class="quiz" data-q="p2"></div>
 
+<div class="quiz" data-q="p4"></div>
+
+### Values and roots // 代入与根
+
+<div class="quiz" data-q="p5"></div>
+
+<div class="quiz" data-q="p6"></div>
+
+### Zero everywhere, or zero as a polynomial? // 处处为 $0$，还是系数全为 $0$？
+
 <div class="quiz" data-q="p3"></div>
+
+<div class="quiz" data-q="p7"></div>
+
+<div class="quiz" data-q="p8"></div>
+
+<div class="quiz" data-q="p9"></div>
+
+<div class="quiz" data-q="p10"></div>
+
+### The proof // 证明
+
+<div class="quiz" data-q="p11"></div>
+
+<div class="quiz" data-q="p12"></div>
+
+<div class="quiz" data-q="p13"></div>
+
+### Link to linear algebra // 和线性代数的联系
+
+<div class="quiz" data-q="p14"></div>
 
 ### Oral questions // 口试问答
 
@@ -764,6 +799,20 @@ If this product also follows the ring rules (associative, distributive, with a $
 
 No. A polynomial is given by its coefficients, a function by its values. Over $\mathbb{F}_2$, $x^2+x$ and $0$ are different polynomials with the same function. Over an infinite field the two can be identified.
 // 先答“不一样”，再举 $\mathbb{F}_2$ 的例子，最后说无穷域上可以等同。
+
++++
+
++++ Why does the theorem need an infinite field? // 定理为什么需要无限域？
+
+Over a finite field, the product of all $x-c$ is $0$ everywhere, but its leading coefficient is $1$. Over an infinite field this would need infinitely many factors. A non-zero polynomial of degree $m$ has at most $m$ roots, so it cannot be $0$ everywhere.
+// 先举有限域的反例，再说无限域上因子乘不完，最后用“$m$ 次最多 $m$ 个根”收尾。
+
++++
+
++++ How does the proof go from $n-1$ to $n$ variables? // 证明怎样从 $n-1$ 个变量推到 $n$ 个？
+
+I sort $f$ by the last variable. The coefficients $g_i$ have only $n-1$ variables. I fix these variables and use the case of one variable, so each $g_i$ is $0$ everywhere. By the induction hypothesis each $g_i$ is the zero polynomial, so $f$ is too.
+// 四步：按最后一个变量整理；按住前面的变量，用一个变量的结论；得到每个 $g_i$ 处处为 $0$；对 $g_i$ 用归纳假设。
 
 +++
 
@@ -1456,6 +1505,17 @@ Object.assign(window.QUIZ, {
   'p1':{type:'num', q:T`What is the total degree of $3x^2y^3-x^4+7$? // 总次数是多少？`, ans:[5], why:T`$x^2y^3$ has $2+3=5$, $x^4$ has $4$. The maximum counts. // 取最大的。`, hint:T`Add the exponents inside each monomial. // 每个单项式把指数加起来。`},
   'p2':{type:'num', q:T`How many monomials in $x,y$ have total degree at most $2$? // 总次数不超过 $2$ 的单项式有几个？`, ans:[6], why:T`$1,\ x,\ y,\ x^2,\ xy,\ y^2$. // 别忘了 $1$。`, hint:T`Do not forget $1=x^0y^0$. // $1$ 也是单项式。`},
   'p3':{type:'mc', q:T`Over $\mathbb{F}_2=\{0,1\}$, what is true for $f=x^2+x$? // 在只有 $0,1$ 的域上？`, opts:[T`$f$ is the zero polynomial // 是零多项式`,T`$f$ is not the zero polynomial, but $f(a)=0$ for all $a$ // 不是零多项式，但处处取 $0$`,T`$f(1)=2$`], ans:1, why:T`$f(0)=0$ and $f(1)=1+1=0$, but the coefficients are not all $0$. // 式子和函数是两回事。`, hint:T`Compute $f(0)$ and $f(1)$ with $1+1=0$. // 注意 $1+1=0$。`},
+  'p4':{type:'mc', q:T`What is $k[x]$? // $k[x]$ 是什么？`, opts:[T`one polynomial in $x$ // 某一个关于 $x$ 的多项式`,T`the value of $k$ at $x$ // $k$ 在 $x$ 处的值`,T`the set of all polynomials in $x$ with coefficients in $k$ // 系数在 $k$ 里、关于 $x$ 的所有多项式`], ans:2, why:T`$k[x]$ is a set, even a ring. One polynomial is an element of it: $x^2+1\in k[x]$. // $k[x]$ 是一整个集合，而且是环。单独一个多项式只是它的元素。`, hint:T`We write $f\in k[x]$. What stands on the right side of $\in$? // 我们写 $f\in k[x]$。$\in$ 的右边应该是什么？`},
+  'p5':{type:'num', q:T`Find all roots of $x^2+3$ in $\mathbb{F}_7=\{0,1,\dots,6\}$. // 在 $\mathbb{F}_7$ 里找出所有根，用逗号隔开。`, ans:[2, 5], why:T`$2^2+3=7=0$ and $5^2+3=28=4\cdot7=0$ in $\mathbb{F}_7$. A root is a number that makes the value $0$, and here “$0$” means divisible by $7$. // 根就是代入后得数为 $0$ 的数。在 $\mathbb{F}_7$ 里，得数能被 $7$ 整除就是 $0$。`, hint:T`Put in $0,1,\dots,6$ one after the other. When is the result a multiple of $7$? // 从 $0$ 到 $6$ 逐个代入，看得数是不是 $7$ 的倍数。`},
+  'p6':{type:'mc', q:T`Over $\mathbb{R}$, $x-1$ is $0$ at $x=1$, but its coefficients are $1$ and $-1$. Is this a counterexample to the theorem? // $x-1$ 有根，系数却不是 $0$。这推翻了定理吗？`, opts:[T`No. The theorem speaks about polynomials that are $0$ at **every** point. // 没有，定理说的是在**每个**点都为 $0$。`,T`Yes. A root means that all coefficients are $0$. // 推翻了，有根就说明系数全是 $0$。`,T`No, because the theorem forbids minus signs. // 没有，因为定理不允许减号。`], ans:0, why:T`At $x=2$ the value is $1$, so $x-1$ is not the zero function. One root says nothing about all coefficients. // 代入 $2$ 得 $1$，所以它不是零函数。有一个根，不代表系数全是 $0$。`, hint:T`Put in $x=2$. // 代入 $x=2$ 看看。`},
+  'p7':{type:'mc', q:T`Which polynomial over $\mathbb{F}_3$ is $0$ everywhere, but **not** the zero polynomial? // 在 $\mathbb{F}_3$ 上，哪个处处为 $0$，却**不是**零多项式？`, opts:[T`$x^2+2$`,T`$3x$`,T`$x^2+x$`,T`$x^3+2x$`], ans:3, why:T`$x^3+2x=x(x-1)(x-2)$ has one factor for each of $0,1,2$. $3x$ is a trap: $3=0$ in $\mathbb{F}_3$, so it **is** the zero polynomial. // 每个元素各有一个因子。$3x$ 是陷阱：$3=0$，所以它本来就是零多项式。`, hint:T`Test $0$, $1$ and $2$. Then look at the coefficients modulo $3$. // 先代入 $0,1,2$，再把系数也按 mod $3$ 看一遍。`},
+  'p8':{type:'num', q:T`You build $\prod_{c\in\mathbb{F}_5}(x-c)$, which is $0$ everywhere on $\mathbb{F}_5$. What is its degree? // 用“$x$ 减去每个元素，全部相乘”造反例，次数是多少？`, ans:[5], why:T`$\mathbb{F}_5$ has $5$ elements $0,1,2,3,4$, so there are $5$ factors. The result is $x^5+4x$. // 五个元素，五个因子，别漏了 $0$ 对应的因子 $x$。`, hint:T`One factor for each element. How many elements are there? // 每个元素一个因子，一共几个元素？`},
+  'p9':{type:'mc', q:T`Why can you not do the same over $\mathbb{R}$? // 为什么在 $\mathbb{R}$ 上不能照样造？`, opts:[T`Because in $\mathbb{R}$ a product can be non-zero although one factor is $0$. // 因为有因子为 $0$ 时乘积也可能不为 $0$。`,T`Because you would need infinitely many factors, and a polynomial has a finite degree. // 因为要乘无穷多个因子，而多项式次数有限。`,T`Because $x-c$ has no root in $\mathbb{R}$. // 因为 $x-c$ 在 $\mathbb{R}$ 里没有根。`], ans:1, why:T`Every number needs its own factor. After $m$ factors only $m$ points are covered. // 每个数都要一个因子，乘到第 $m$ 个，只管住 $m$ 个点。`, hint:T`How many numbers must be covered? // 一共要管住多少个数？`},
+  'p10':{type:'num', q:T`$f\in\mathbb{R}[x]$ has degree at most $4$, or is the zero polynomial. At how many different points must you see the value $0$ to be sure that $f$ is the zero polynomial? // $f$ 最高 $4$ 次。至少在几个不同的点看到得数 $0$，才能断定它是零多项式？`, ans:[5], why:T`A non-zero $f$ has at most $4$ roots. So $4$ zeros are still possible, but $5$ are not. // 非零的话最多 $4$ 个根。看到 $4$ 个还不能断定，看到第 $5$ 个就只能是零多项式。`, hint:T`How many roots can a non-zero polynomial of degree $4$ have at most? // 非零的 $4$ 次多项式最多几个根？`},
+  'p11':{type:'mc', q:T`Compare: ① all coefficients are $0$, ② $f(a)=0$ for all $a$. What fails over a finite field? // ①是系数全为 $0$，②是处处为 $0$。在有限域上，哪个方向会出错？`, opts:[T`only ① $\Rightarrow$ ② // 只有 ①推②`,T`only ② $\Rightarrow$ ① // 只有 ②推①`,T`both directions // 两个方向都错`], ans:1, why:T`① $\Rightarrow$ ② is always true: every term is $0$. ② $\Rightarrow$ ① fails for $x^2+x$ over $\mathbb{F}_2$. // ①推② 在任何域上都对，每一项都是 $0$。②推① 的反例就是 $x^2+x$。`, hint:T`Which of ① and ② is true for $x^2+x$ over $\mathbb{F}_2$? // $\mathbb{F}_2$ 上的 $x^2+x$ 满足①还是②？`},
+  'p12':{type:'num', q:T`Let $f(x,y)=2xy+y-6x-3$ over $\mathbb{R}$. Sort by $y$, then find the $x$ for which the slice $f(x,y)$ is $0$ for **every** $y$. // 先按 $y$ 整理，再找：$x$ 按在哪里时，这一片对**所有** $y$ 都是 $0$？`, ans:[-.5], why:T`$f=(2x+1)\,y-(6x+3)$. Both coefficients must be $0$: $2x+1=0$ and $6x+3=0$, so $x=-\tfrac12$. Only **one** slice is $0$, so $f$ is not the zero polynomial. The proof needs **all** slices. // 两个系数都要是 $0$，得 $x=-\tfrac12$。只有**一片**为 $0$，所以 $f$ 不是零多项式。证明里要求**每一片**都为 $0$。`, hint:T`Write $f=g_1(x)\,y+g_0(x)$. A slice is $0$ for every $y$ when both $g_1(x)$ and $g_0(x)$ are $0$. // 写成 $g_1(x)\,y+g_0(x)$，这一片处处为 $0$，两个系数就都得是 $0$。`},
+  'p13':{type:'mc', q:T`Step from $n-1$ to $n$: to what do we apply the induction hypothesis $P(n-1)$? // 从 $n-1$ 推到 $n$ 时，归纳假设用在谁身上？`, opts:[T`to $f$ itself // 用在 $f$ 自己身上`,T`to the slice $f(a',x_n)$ // 用在切出来的那一片上`,T`to the coefficients $g_i(x_1,\dots,x_{n-1})$ // 用在系数 $g_i$ 上`], ans:2, why:T`The $g_i$ have $n-1$ variables, so $P(n-1)$ fits. The slice has one variable, there we use $P(1)$. $f$ has $n$ variables, that is what we want to prove. // $g_i$ 正好有 $n-1$ 个变量。切片只有一个变量，用的是 $P(1)$。$f$ 有 $n$ 个变量，那是要证的，不能先用。`, hint:T`Count the variables of each one. Which has $n-1$? // 数一数各有几个变量，谁正好是 $n-1$ 个？`},
+  'p14':{type:'mc', q:T`Both $\mathbb{R}^2$ and $\mathbb{R}[x]$ are vector spaces. What does $\mathbb{R}[x]$ have in addition? // 两个都是向量空间，$\mathbb{R}[x]$ 多了什么？`, opts:[T`You can multiply two elements and get an element of the same set. // 两个元素相乘，结果还在里面。`,T`You can multiply an element by a number. // 可以乘一个数。`,T`You can add two elements. // 可以相加。`], ans:0, why:T`$x\cdot(x+1)=x^2+x$ is again in $\mathbb{R}[x]$. This product makes it a ring. The dot product in $\mathbb{R}^2$ gives a number, not a vector. // 这个乘法让它成为环。$\mathbb{R}^2$ 的点积得到的是数，不是向量。`, hint:T`Which two operations does every vector space have already? // 哪两种运算是所有向量空间本来就有的？`},
   'i1':{type:'mc', q:T`Which polynomial lies in $\langle x-1,\ y-2\rangle$? // 哪个在这个理想里？`, opts:[T`$x+y-4$`,T`$xy-1$`,T`$x^2+y-3$`,T`$x$`], ans:2, why:T`$x^2+y-3=(x+1)(x-1)+(y-2)$. The others are not $0$ at $(1,2)$. // 其他的代入 $(1,2)$ 都不是 $0$。`, hint:T`Put in the point $(1,2)$ first. // 先代入 $(1,2)$，排除不是 $0$ 的。`},
   'i2':{type:'mc', q:T`Which set is an ideal of $k[x]$? // 哪个是理想？`, opts:[T`all polynomials of degree at most $3$ // 次数不超过 $3$ 的`,T`all polynomials with $f(2)=0$ // 满足 $f(2)=0$ 的`,T`all polynomials with $f(2)=1$ // 满足 $f(2)=1$ 的`], ans:1, why:T`If $f(2)=0$, then $(hf)(2)=h(2)\cdot0=0$. The first breaks with $x\cdot x^3$, the third does not contain $0$. // 第一个乘 $x$ 会出去，第三个连 $0$ 都没有。`, hint:T`Test: is $0$ in it? Can you multiply by $x$? // 先看有没有 $0$，再乘一个 $x$ 试试。`},
   'i3':{type:'mc', q:T`An ideal $I$ contains $1$. What follows? // 理想里有 $1$，说明什么？`, opts:[T`$I=\{0,1\}$`,T`$I=k$`,T`$I=k[x_1,\dots,x_n]$`], ans:2, why:T`$h=h\cdot1\in I$ for every polynomial $h$. For equations it means "$1=0$ follows", so there is no solution. // 什么都在里面。对方程组来说就是推出了 $1=0$，无解。`, hint:T`Use condition (c) with $f=1$. // 用第三条，取 $f=1$。`},

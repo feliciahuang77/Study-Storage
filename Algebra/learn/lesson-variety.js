@@ -203,6 +203,8 @@ If $V\subseteq W$, every polynomial that is $0$ on $W$ is also $0$ on $V$. So $I
 
 <div class="quiz" data-q="v4"></div>
 
+<div class="quiz" data-q="v5"></div>
+
 ### Oral questions // 口试问答
 
 +++ What is an affine variety? Give three examples. // 什么是仿射簇？举三个例子
@@ -338,6 +340,7 @@ Object.assign(window.QUIZ, {
   'v2':{type:'mc', q:T`What is $V(xy)$ in $\mathbb{R}^2$? // 是什么图形？`, opts:[T`the origin // 原点`,T`both axes // 两条坐标轴`,T`a hyperbola // 双曲线`], ans:1, why:T`$xy=0$ means $x=0$ **or** $y=0$: $V(xy)=V(x)\cup V(y)$. // 乘积为 $0$ 就是“或者”。`, hint:T`When is a product $0$? // 乘积什么时候为 $0$？`},
   'v3':{type:'mc', q:T`Which set is **not** an affine variety in $\mathbb{R}^2$? // 哪个不是簇？`, opts:[T`$\{(1,2)\}$`,T`the empty set // 空集`,T`$\{(x,y):\ x>0\}$`,T`$\{(1,2),(3,4)\}$`], ans:2, why:T`Finite sets and the empty set are varieties. An inequality is not a polynomial equation. // 有限个点都是簇，不等式划出来的区域不是。`, hint:T`Which one needs "greater than"? // 哪个要用到“大于”？`},
   'v4':{type:'mc', q:T`You add one more equation to a system. What happens to the variety? // 多加一个方程，簇会怎样？`, opts:[T`It gets smaller or stays the same // 变小或不变`,T`It gets bigger or stays the same // 变大或不变`,T`It always changes // 一定改变`], ans:0, why:T`More conditions, fewer points. The ideal gets bigger or stays the same. // 条件多了点就少。理想那边正好相反。`, hint:T`Every point must now pass one more test. // 每个点要多过一关。`},
+  'v5':{type:'mc', q:T`Let $f\in\mathbb{R}[x,y]$ have at least one coefficient that is not $0$. What can you say about $V(f)$ in $\mathbb{R}^2$? // $f$ 至少有一个系数不是 $0$，那么 $V(f)$ 怎样？`, opts:[T`$V(f)$ is empty // 一定是空的`,T`$V(f)$ is all of $\mathbb{R}^2$ // 是整个平面`,T`$V(f)$ misses at least one point of $\mathbb{R}^2$ // 至少漏掉平面上一个点`], ans:2, why:T`$V(f)=\mathbb{R}^2$ would mean that $f$ is the zero function. Over the infinite field $\mathbb{R}$ only the zero polynomial does that. $V(f)$ may still have many points, like the circle $x^2+y^2-4=0$. // 如果是整个平面，$f$ 就是零函数，在无限域上只能是零多项式。但它可以有很多点，比如一个圆。`, hint:T`Think of the circle. When is **every** point a solution? // 想想圆。什么时候**每个**点都是解？`},
   'c1':{type:'mc', q:T`What is the implicit equation of $x=t^2,\ y=t^3$? // 隐式方程是？`, opts:[T`$y^2=x^3$`,T`$y^3=x^2$`,T`$y=x^2$`], ans:0, why:T`$y^2=t^6=(t^2)^3=x^3$. // 想办法让两边的 $t$ 次数一样。`, hint:T`Find powers with the same exponent of $t$. // 让两边都变成 $t^6$。`},
   'c2':{type:'num', q:T`On the unit circle, which $y$ belongs to the slope $t=\tfrac13$? // $t=\tfrac13$ 时 $y$ 是多少？`, ans:[0.6], why:T`$y=\frac{2/3}{1+1/9}=\frac{2}{3}\cdot\frac{9}{10}=\frac35$. // 对应 $(\tfrac45,\tfrac35)$，又是 $3,4,5$。`, hint:T`$y=\frac{2t}{1+t^2}$`},
   'c3':{type:'mc', q:T`Which point of the circle is not reached by the rational parametrization? // 哪个点走不到？`, opts:[T`$(1,0)$`,T`$(0,1)$`,T`$(-1,0)$`], ans:2, why:T`It would need the vertical line, which has no slope. // 需要竖直线，斜率不存在。`, hint:T`Through which point do all the lines go? // 所有直线都过哪一点？`}
