@@ -595,8 +595,25 @@ be $0$ at every point. We show $p=q=r=s=0$.
 
 ### The big picture // 宏观视角
 
-$k[x_1,\dots,x_n]$ is an infinite-dimensional vector space. The monomials are a basis, and a polynomial is a vector with finitely many non-zero entries. What is new compared with linear algebra: you can also **multiply** two vectors.
-// 多项式全体是一个无穷维向量空间，单项式是基，系数就是坐标。比线性代数多出来的，是两个“向量”还能相乘。`},
+$k[x_1,\dots,x_n]$ is an infinite-dimensional vector space. The monomials are a basis, and a polynomial is a vector with finitely many non-zero entries. What is new: two polynomials can be **multiplied**, and the result is again a polynomial. The definition of a vector space does not ask for this.
+// 多项式全体是一个无穷维向量空间，单项式是基，系数就是坐标。多出来的是：两个多项式相乘，结果还是多项式。向量空间的定义里没有这一条。
+
++++ But linear algebra has products too, doesn't it? // 线性代数里不是也有乘法吗？
+
+Yes, several. The question is: **vector times vector, and the result is a vector of the same space?**
+// 有，而且有好几种。关键看是不是“向量乘向量，结果还是同一个空间里的向量”。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Product 乘法</th><th>Example 例子</th><th>Result 结果</th></tr></thead><tbody>
+<tr><td>number times vector 数乘</td><td>$2\cdot(1,3)=(2,6)$</td><td>a vector, but only one factor is a vector<span class="zhn">只有一个因子是向量。这条在定义里</span></td></tr>
+<tr><td>dot product 点积</td><td>$(1,3)\cdot(2,1)=5$</td><td>a number, not a vector<span class="zhn">结果是数，跑出去了</span></td></tr>
+<tr><td>matrix times vector 矩阵乘向量</td><td>$Av$</td><td>a vector, but $A$ is a map<span class="zhn">$A$ 是映射，不是同一个空间的向量</span></td></tr>
+<tr><td>square matrix times square matrix 方阵相乘</td><td>$AB$</td><td>again a square matrix<span class="zhn">这个真的可以！方阵全体也是带乘法的向量空间，只是 $AB\neq BA$ 常常发生</span></td></tr>
+<tr><td>polynomial times polynomial 多项式相乘</td><td>$x\cdot(x+1)=x^2+x$</td><td>again a polynomial, and the order does not matter<span class="zhn">结果还是多项式，而且可以交换</span></td></tr></tbody></table></div>
+
+A vector space with such a product is also a **ring**. That is why this course needs rings and ideals, not only vector spaces and subspaces.
+// 向量空间再配上这种乘法，就同时是一个环。所以这门课要讲环和理想，光有向量空间和子空间不够。
+
++++`},
   {name:'Practice 练习与口试', lvl:'use', min:2, html:T`
 <div class="quiz" data-q="p1"></div>
 
