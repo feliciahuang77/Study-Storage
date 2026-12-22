@@ -1,179 +1,959 @@
-/* 第一课：结式 Resultant。文字里 $...$ 是公式，{{key}} 是可以点开的符号（见 SYM），[[链接|文字]] 指向主站页面。 */
+/* 第一章：结式 Resultant，四课。英文正文，中文注释。
+   写法见 app.js 的 MD()：空行分段；“// ”开头的行是中文注释；### 小节；+++ 折叠；!! 记忆重点；?? 提问。
+   文字里 $...$ 是公式，{{key}} 是可以点开的符号（见 SYM），[[链接|文字]] 指向主站页面。 */
 const T = String.raw;
 
 window.SYM = {
-  kx:  {t:T`k[x]`, read:'k 方括号 x · “k x” · „k x“', mean:'系数取自域 $k$、变量是 $x$ 的全部多项式。', ex:T`$x^2-3x+2\in\mathbb{Q}[x]$`},
-  kxd: {t:T`k[x]_d`, read:'k x 下标 d · “k x sub d” · „k x Index d“', mean:'次数不超过 $d$ 的多项式。它是一个 $d+1$ 维的向量空间，因为要填 $d+1$ 个系数。', ex:T`$k[x]_2$ 里有 $3x^2+x-1$，也有 $5$。它的维数是 $3$：$x^2,\ x,\ 1$ 三个格子。`},
-  deg: {t:T`\deg f`, read:'f 的次数 · “degree of f” · „Grad von f“', mean:'$f$ 里出现的 $x$ 的最高次幂。', ex:T`$\deg(x^2-3x+2)=2$，$\deg(x-a)=1$`},
-  res: {t:T`\mathrm{Res}(f,g)`, read:'f 和 g 的结式 · “resultant of f and g” · „Resultante von f und g“', mean:'Sylvester 矩阵的行列式。结果里没有 $x$，只剩系数。', ex:T`$\mathrm{Res}(x^2-3x+2,\ x-a)=a^2-3a+2$`},
-  syl: {t:T`\mathrm{Syl}(f,g)`, read:'Sylvester 矩阵 · “Sylvester matrix” · „Sylvester-Matrix“', mean:'把 $f$ 的系数竖着写，往下错位重复 $\\deg g$ 次；再把 $g$ 的系数竖着写，往下错位重复 $\\deg f$ 次。', ex:T`$f$ 是 2 次、$g$ 是 1 次：1 列 $f$，2 列 $g$，共 $3\times3$。`},
-  det: {t:T`\det M`, read:'M 的行列式 · “determinant of M” · „Determinante von M“', mean:'从方阵算出的一个数。它为 $0$，说明方阵把某个非零向量压成了 $0$。', ex:T`$\det\begin{pmatrix}1&2\\3&6\end{pmatrix}=1\cdot6-2\cdot3=0$`},
-  ker: {t:T`\ker T`, read:'T 的核 · “kernel of T” · „Kern von T“', mean:'被 $T$ 送到 $0$ 的所有向量。', ex:T`$T(x,y)=x+y$：$(1,-1)$ 被送到 $0$，所以在核里。`},
-  iff: {t:T`\iff`, read:'当且仅当 · “if and only if” · „genau dann, wenn“', mean:'两边同真同假，两个方向都要证明。', ex:T`$a^2-3a+2=0\iff a=1$ 或 $a=2$`},
-  neq: {t:T`(A,B)\neq(0,0)`, read:'A、B 不全为零 · “not both zero” · „nicht beide null“', mean:'至少有一个不是零多项式。允许其中一个是 $0$。', ex:T`$(-1,\ x-2)$ 可以，$(0,0)$ 不行。`},
-  in:  {t:T`\in`, read:'属于 · “in” · „Element von“', mean:'左边是右边集合里的一员。', ex:T`$3\in\mathbb{Z}$`},
-  C:   {t:T`\mathbb{C}`, read:'复数域 · “the complex numbers” · „die komplexen Zahlen“', mean:'在 $\\mathbb{C}$ 上，每个非常数多项式都有根。', ex:T`$x^2+1$ 在 $\mathbb{R}$ 上没有根，在 $\mathbb{C}$ 上有 $\pm i$。`}
+  kx:  {t:T`k[x]`, read:'k 方括号 x · “k x” · „k x“', en:'All polynomials in $x$ with coefficients in the field $k$.', mean:'系数取自域 $k$、变量是 $x$ 的全部多项式。', ex:T`$x^2-3x+2\in\mathbb{Q}[x]$`},
+  kxd: {t:T`k[x]_d`, read:'k x 下标 d · “k x sub d” · „k x Index d“', en:'Polynomials of degree at most $d$. A vector space of dimension $d+1$.', mean:'次数不超过 $d$ 的多项式。它是一个 $d+1$ 维的向量空间，因为要填 $d+1$ 个系数。', ex:T`$k[x]_2$ has the basis $x^2,\ x,\ 1$, so its dimension is $3$.`},
+  deg: {t:T`\deg f`, read:'f 的次数 · “degree of f” · „Grad von f“', en:'The highest power of $x$ in $f$.', mean:'$f$ 里出现的 $x$ 的最高次幂。', ex:T`$\deg(x^2-3x+2)=2$`},
+  res: {t:T`\mathrm{Res}(f,g)`, read:'f 和 g 的结式 · “resultant of f and g” · „Resultante von f und g“', en:'The determinant of the Sylvester matrix. It contains the coefficients but no $x$.', mean:'Sylvester 矩阵的行列式。结果里没有 $x$，只剩系数。', ex:T`$\mathrm{Res}(x^2-3x+2,\ x-a)=a^2-3a+2$`},
+  syl: {t:T`\mathrm{Syl}(f,g)`, read:'Sylvester 矩阵 · “Sylvester matrix” · „Sylvester-Matrix“', en:'The table of coefficients: $\\deg g$ shifted columns of $f$, then $\\deg f$ shifted columns of $g$.', mean:'把 $f$ 的系数竖着写，往下错位重复 $\\deg g$ 次；再把 $g$ 的系数竖着写，往下错位重复 $\\deg f$ 次。', ex:T`$\deg f=2,\ \deg g=1$: 1 column of $f$, 2 columns of $g$, size $3\times3$.`},
+  det: {t:T`\det M`, read:'M 的行列式 · “determinant of M” · „Determinante von M“', en:'One number computed from a square matrix. It is $0$ exactly when some non-zero vector is sent to $0$.', mean:'从方阵算出的一个数。它为 $0$，说明方阵把某个非零向量压成了 $0$。', ex:T`$\det\begin{pmatrix}1&2\\3&6\end{pmatrix}=1\cdot6-2\cdot3=0$`},
+  ker: {t:T`\ker T`, read:'T 的核 · “kernel of T” · „Kern von T“', en:'All vectors that $T$ sends to $0$.', mean:'被 $T$ 送到 $0$ 的所有向量。', ex:T`$T(x,y)=x+y$ sends $(1,-1)$ to $0$, so $(1,-1)\in\ker T$.`},
+  iff: {t:T`\iff`, read:'当且仅当 · “if and only if” · „genau dann, wenn“', en:'Both sides are true together or false together. A proof needs both directions.', mean:'两边同真同假，两个方向都要证明。', ex:T`$a^2-3a+2=0\iff a=1$ or $a=2$`},
+  neq: {t:T`(A,B)\neq(0,0)`, read:'A、B 不全为零 · “not both zero” · „nicht beide null“', en:'At least one of the two is not the zero polynomial.', mean:'至少有一个不是零多项式。允许其中一个是 $0$。', ex:T`$(-1,\ x-2)$ is allowed, $(0,0)$ is not.`},
+  C:   {t:T`\mathbb{C}`, read:'复数域 · “the complex numbers” · „die komplexen Zahlen“', en:'Over $\\mathbb{C}$ every non-constant polynomial has a root.', mean:'在 $\\mathbb{C}$ 上，每个非常数多项式都有根。', ex:T`$x^2+1$ has no root in $\mathbb{R}$, but $\pm i$ in $\mathbb{C}$.`},
+  fp:  {t:T`f'`, read:'f 的导数 · “f prime, the derivative” · „Ableitung von f“', en:'The derivative of $f$. For a polynomial: $x^n$ becomes $nx^{n-1}$.', mean:'$f$ 的导数。多项式求导：$x^n$ 变成 $nx^{n-1}$。', ex:T`$f=x^3-3x+2,\ f'=3x^2-3$`},
+  prod:{t:T`\prod_{i,j}`, read:'对所有 i、j 连乘 · “product over all i and j” · „Produkt über alle i, j“', en:'Multiply the expression for every choice of $i$ and $j$.', mean:'把每一组 $i,j$ 对应的式子全部乘起来。', ex:T`$\prod_{i,j}(a_i-b_j)$ with two $a$'s and two $b$'s has $4$ factors.`},
+  ideal:{t:T`\langle f,g\rangle`, read:'f 和 g 生成的理想 · “the ideal generated by f and g” · „das von f und g erzeugte Ideal“', en:'Everything of the form $Af+Bg$ with polynomials $A,B$.', mean:'所有能写成 $Af+Bg$ 的多项式，也就是从 $f=0,\\ g=0$ 能推出的式子。', ex:T`$2y^2-6y+4\in\langle x^2+y^2-5,\ x+y-3\rangle$`}
 };
 
+window.CHAPTERS = {resultants:{concept:'resultant', zh:'结式', en:'Resultants', de:'Resultanten', lessons:['res-1','res-2','res-3','res-4'],
+  intro:T`
+### What is it? // 是什么？
+
+A **test number** for two polynomials. You compute it from the coefficients. It is $0$ exactly when the two polynomials have a common factor.
+// 两个多项式的一个“检测数”，只用系数就能算。它等于 $0$，恰好说明两者有公因式。
+
+### What is it for? // 有什么用？
+
+1. **Common roots.** Do $f$ and $g$ share a root? You find out without solving either one.
+2. **Double roots.** Does $f$ have a double root? Test $f$ against its derivative. This gives the discriminant $b^2-4ac$.
+3. **Solving systems.** For two equations in $x$ and $y$ it removes $x$ and leaves one equation in $y$.
+// ① 不解方程，判断有没有公共根。② 判断有没有重根，中学的判别式就是这么来的。③ 解二元方程组时消去一个未知数，这是它在这门课里最主要的用途。
+
+### Why does it work? // 为什么可以？
+
+If two polynomials share a factor, small multiples of them cancel: $Af+Bg=0$. Finding $A$ and $B$ is a linear system, and a determinant tells us whether it has a solution other than $0$.
+// 有公因式，就能用小倍数互相抵消。找这两个倍数是解线性方程组，行列式告诉我们有没有非零解。
+
+### One small example // 一个小例子
+
+$f=x^2-3x+2$ has the roots $1$ and $2$. For $g=x-a$:
+$$\mathrm{Res}(f,g)=\det\begin{pmatrix}1&1&0\\-3&-a&1\\2&0&-a\end{pmatrix}$$
+$$=a^2-3a+2=(a-1)(a-2).$$
+It is $0$ exactly for $a=1$ and $a=2$, when $g$ hits a root of $f$.
+// $g$ 的根 $a$ 正好落在 $f$ 的根上时，结式才是 $0$。
+
+!! Exam answer in one breath: "The resultant is a determinant built from the coefficients of $f$ and $g$. It is zero if and only if they have a common factor, and we use it to eliminate a variable."
+// 考官问“什么是结式”，先说这一句，再举上面的例子。
+
+### The big picture // 宏观视角：突破在哪里？
+
+**The problem.** Roots are hard. Finding them is a nonlinear problem, and for degree $5$ or more there is no general formula with radicals.
+// 求根是非线性问题，很难，5 次以上连通用公式都没有。
+
+**Idea 1: turn a nonlinear question into a linear one.** We stop asking "where are the roots?" and ask "can small multiples of $f$ and $g$ cancel?". In $Af+Bg=0$ the unknowns are the coefficients of $A$ and $B$, and they appear only to the first power.
+// 思路一：把非线性问题换成线性问题。不问“根在哪”，改问“能不能抵消”。未知数变成 $A,B$ 的系数，而且都只有一次，这就是线性代数能处理的。
+
+**Idea 2: limit the degree.** All polynomials together form an infinite-dimensional space. With a degree limit the space is finite-dimensional, so a finite matrix can describe the problem.
+// 思路二：限制次数。全体多项式是无穷维的，限制次数后变成有限维，才能写成一张有限的矩阵。
+
+**Idea 3: ask only "does a solution exist?".** We do not need $A$ and $B$ themselves. One determinant answers yes or no.
+// 思路三：只问有没有，不去求出来。一个行列式就回答了。
+
+**Idea 4: let the coefficients be letters.** A determinant uses only $+,-,\cdot$. So it still works when the coefficients are polynomials in $y$. The yes/no test becomes an equation in $y$, and that is elimination.
+// 思路四：行列式只用加减乘，所以系数换成含 $y$ 的式子照样能算。检测数就变成了关于 $y$ 的方程，消元就是这样来的。
+
+### Linear algebra dictionary // 和线性代数一一对应
+
+<div class="scrollx"><table><thead><tr><th>Polynomials 多项式</th><th>Linear algebra 线性代数</th></tr></thead><tbody>
+<tr><td>a polynomial of degree at most $d$</td><td>a vector with $d+1$ entries</td></tr>
+<tr><td>powers $x^d,\dots,x,1$</td><td>basis<span class="zhn">基</span></td></tr>
+<tr><td>$(A,B)\mapsto Af+Bg$</td><td>linear map $T$<span class="zhn">线性映射</span></td></tr>
+<tr><td>Sylvester matrix</td><td>matrix of $T$<span class="zhn">$T$ 的表示矩阵</span></td></tr>
+<tr><td>$f,g$ have a common factor</td><td>$\ker T\neq0$: the columns are linearly dependent<span class="zhn">核不为零，也就是各列线性相关</span></td></tr>
+<tr><td>resultant is $0$</td><td>$\det T=0$: $T$ is not invertible<span class="zhn">不可逆</span></td></tr></tbody></table></div>
+
+You have seen this trick before. An eigenvalue is found in the same way: "is there a vector $v\neq0$ with $Mv=\lambda v$?" becomes the one equation $\det(M-\lambda I)=0$.
+// 你可能见过同样的招数：求特征值时，也是把“有没有非零向量”变成一个行列式等于 $0$。
+
+**What it cannot do.** It compares two polynomials at a time, the matrix grows with the degrees, and it tells you that a common factor exists but not which one. For more than two polynomials, Gröbner bases are the more general tool.
+// 局限：一次只比较两个多项式；次数越高矩阵越大；只告诉你有公因式，不直接告诉你是哪一个。多个多项式时，Gröbner 基更通用。
+
+!! The resultant turns a nonlinear question about roots into a linear question about coefficients.
+// 宏观上只记这一句：把关于根的非线性问题，变成关于系数的线性问题。`}};
+
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.resultants = {
-  concept:'resultant', zh:'结式', en:'Resultant', de:'Resultante', minutes:18,
-  goal:'学完能做到：给你两个多项式，不解方程，就判断它们有没有公共根，并且能向考官讲清楚为什么。',
+
+/* ============ 第 1 课 ============ */
+window.LESSONS['res-1'] = {
+  concept:'resultant', zh:'它们有公共根吗', en:'Do they share a root?', de:'Resultante', minutes:20,
+  goal:T`After this lesson you can build the definition of the resultant yourself, starting from one small example. // 学完能从一个小例子出发，自己一步步搭出结式的定义。`,
   steps:[
-  {name:'小例子', en:'Example', min:2, html:T`
-    <p class="lead">先不管名字。看两个多项式：</p>
-    <div class="pair"><div class="cf">$$f=x^2-3x+2$$</div><div class="cg">$$g=x-a$$</div></div>
-    <p>$f$ 可以拆成 $(x-1)(x-2)$，所以它的根是 $1$ 和 $2$。$g$ 只有一个根，就是 $a$。</p>
-    <p class="ask"><b>问题：</b>$a$ 取什么值时，$f$ 和 $g$ 有公共的根？<br><span class="en">For which $a$ do $f$ and $g$ have a common root?</span></p>
-    <div class="quiz" data-q="r-warm"></div>
-    <details><summary>看看刚才发生了什么</summary>
-      <p>$g$ 的根是 $a$。要让 $a$ 也是 $f$ 的根，把它代进 $f$ 就行：</p>
-      $$f(a)=a^2-3a+2.$$
-      <p>注意：算出来的式子里<b>没有 $x$</b>，只剩 $a$。它等于 $0$，就有公共根；不等于 $0$，就没有。</p>
-      <p>这样一个“检测数”，等一下就给它起名字。</p>
-      <p>可是，如果 $g$ 是 5 次多项式，根解不出来，没法代入，怎么办？这正是这节课要解决的问题。</p>
-    </details>`},
+  {name:'Examples 例子', lvl:'must', min:3, html:T`
+?? For which $a$ do $f=x^2-3x+2$ and $g=x-a$ have a common root?
+// $a$ 取什么值时，$f$ 和 $g$ 有公共的根？先别管任何术语。
 
-  {name:'动手拖一拖', en:'Play', min:2, html:T`
-    <p class="lead">拖动红点 $a$，看竖线的高度。高度变成 $0$ 时，两个多项式就有公共根。</p>
-    <div id="play"></div>
-    <details open><summary>你应该注意到三件事</summary>
-      <ol>
-        <li>$a=1$ 和 $a=2$ 时，红线正好穿过蓝线和横轴的交点，高度是 $0$。</li>
-        <li>$a=3$ 时高度是 $2$，不是 $0$，所以没有公共根。$a=1.5$ 时高度是负的，同样不是 $0$。<b>正负不重要，是不是 $0$ 才重要。</b></li>
-        <li>换成“没有实根”的 $f=x^2+1$，怎么拖都到不了 $0$。要让它为 $0$，$a$ 得是 $\pm i$。</li>
-      </ol>
-    </details>`},
+<div class="quiz" data-q="r-warm"></div>
 
-  {name:'起名字', en:'Definition', min:6, html:T`
-    <p class="lead">现象看到了，现在给它名字。长定义拆成五小块，每块都用同一个例子。</p>
++++ What just happened // 刚才发生了什么
 
-    <section class="chunk"><h3>第一块：它想干什么</h3>
-      <p>{{res}} 是一个检测器：输入两个多项式的系数，输出一个数。输出 $0$，就是“有公因式”。</p>
-      <p>公因式就是能同时整除两者的非常数多项式。$a=1$ 时，$f=(x-1)(x-2)$ 和 $g=x-1$ 的公因式是 $x-1$。</p>
-      <p>德语讲义用的词是 <i>gemeinsamer Faktor</i>，没有公因式叫 <i>teilerfremd</i>（互素，coprime）。</p></section>
+The only root of $g$ is $a$. So put $a$ into $f$: $$f(a)=a^2-3a+2.$$ This number contains no $x$. It is $0$ exactly when there is a common root. It is a **test number**.
+// $g$ 的根是 $a$，把它代进 $f$。算出来的式子里没有 $x$，它等于 $0$ 就有公共根。这是一个“检测数”。
 
-    <section class="chunk"><h3>第二块：把“有公因式”变成“能抵消”</h3>
-      <p>取 $a=1$。因为两者都含 $x-1$，可以给它们各乘一个很小的多项式，让结果抵消：</p>
-      $$\underbrace{(-1)}_{A}\cdot\underbrace{(x-1)(x-2)}_{f}+\underbrace{(x-2)}_{B}\cdot\underbrace{(x-1)}_{g}=0.$$
-      <p>讲义的引理 3.2.2 说：有公因式 {{iff}} 存在 $A,B$，满足 $Af+Bg=0$、$\deg A<\deg g$、$\deg B<\deg f$，并且 {{neq}}。</p>
-      <details><summary>为什么一定要限制次数？</summary><p>不限制的话，取 $A=g,\ B=-f$，永远有 $gf-fg=0$，什么也检测不出来。要用<b>更小</b>的倍数就能抵消，才说明它们真的有共同的部分。</p></details></section>
++++
 
-    <section class="chunk"><h3>第三块：把系数排成表</h3>
-      <p>$\deg A<1$，所以 $A=u$ 是一个数。$\deg B<2$，所以 $B=vx+w$。未知数是 $u,v,w$ 三个。展开 $Af+Bg$，按 $x^2,\ x,\ 1$ 收集：</p>
-      $$\begin{array}{r|ccc} & u & v & w\\\hline x^2 & 1 & 1 & 0\\ x & -3 & -a & 1\\ 1 & 2 & 0 & -a\end{array}$$
-      <p>这张表就是 {{syl}}。第一列是 $f$ 的系数，后两列是 $g$ 的系数，第二次写时往下错一格。</p>
-      <details><summary>一分钟补课：矩阵、核、行列式</summary>
-        <p>“$Af+Bg=0$ 有没有不全为零的解”，就是问这张表乘上 $(u,v,w)^T$ 能不能得到 $0$。被送到 $0$ 的向量叫做核 {{ker}}。</p>
-        <p>方阵有一条好用的事实：<b>有非零的核 $\iff$ 不可逆 $\iff$ 行列式为 $0$。</b></p>
-        <p>$2\times2$ 的行列式是 $\det\begin{pmatrix}p&q\\r&s\end{pmatrix}=ps-qr$。例如 $\begin{pmatrix}1&2\\3&6\end{pmatrix}$ 的行列式是 $0$，它确实把 $(2,-1)^T$ 送到 $0$。</p>
-        <p>$3\times3$ 用 Sarrus 法则：三条往右下的斜线相加，减去三条往左下的斜线。</p>
-        <p>课堂上老师说这部分是大家需要补的线性代数。更细的解释：[[glossary.html#g-kernel|核]]、[[glossary.html#g-determinant|行列式]]。</p></details></section>
+### Four pairs, one test number // 四对多项式，一个检测数
 
-    <section class="chunk"><h3>第四块：这张矩阵怎么自己写出来</h3>
-      <p>{{syl}} 不用背，按口诀写：<b>大小相加，对方几次写几列，每列下移一格，空格填 $0$。</b>点“下一步”，看它一列一列长出来。</p>
-      <div id="writer"></div>
-      <details><summary>为什么要下移，为什么是“对方几次写几列”？</summary>
-        <p>往下移一格，就是乘了一个 $x$。$f=x^2-3x+2$ 的系数是 $1,-3,2$；$xf=x^3-3x^2+2x$ 的系数还是 $1,-3,2$，只是每个都高了一次。</p>
-        <p>$f$ 的列对应 $A$ 的系数。$\deg A<\deg g$，所以 $A$ 恰好有 $\deg g$ 个系数，$f$ 就写 $\deg g$ 列。$g$ 同理，写 $\deg f$ 列。</p></details>
-      <details><summary>一般次数的矩阵长什么样？</summary>
-        <p>$f=a_0x^\ell+\dots+a_\ell,\ g=b_0x^m+\dots+b_m$。左边 $m$ 列，右边 $\ell$ 列，共 $\ell+m$ 行：</p>
-        $$\left(\begin{array}{ccc|ccc}a_0&&&b_0&&\\a_1&\ddots&&b_1&\ddots&\\\vdots&\ddots&a_0&\vdots&\ddots&b_0\\a_\ell&&a_1&b_m&&b_1\\&\ddots&\vdots&&\ddots&\vdots\\&&a_\ell&&&b_m\end{array}\right)$$
-        <p>看着吓人，其实就是上面的口诀，只是不写具体数字。</p></details>
-      <details><summary>老师 12 月 15 日黑板上的 5×5 长得不一样</summary>
-        <p>老师从低次写到高次，行是 $1,x,x^2,x^3,x^4$，列是 $f,\ xf,\ g,\ xg,\ x^2g$：</p>
-        $$\begin{pmatrix}f_0&0&g_0&0&0\\f_1&f_0&g_1&g_0&0\\f_2&f_1&g_2&g_1&g_0\\f_3&f_2&0&g_2&g_1\\0&f_3&0&0&g_2\end{pmatrix}$$
-        <p>口诀不变，只是把“从最高次开始”换成“从常数项开始”。两种写法的行列式最多差一个符号 $(-1)^{\ell m}$，“是不是 $0$”不受影响。这里 $3\cdot2=6$ 是偶数，连符号都一样。考试时选一种，从头用到尾。</p></details>
-      <div class="quiz" data-q="r-m1"></div></section>
+The last column is the test number that this lesson builds. First look at the pattern.
+// 最后一列就是这节课要造出来的检测数。先只看规律。
 
-    <section class="chunk"><h3>第五块：正式定义</h3>
-      <blockquote><p class="en">For $f=a_0x^\ell+\dots+a_\ell$ and $g=b_0x^m+\dots+b_m$ with $a_0\neq0$, $b_0\neq0$, the <b>resultant</b> of $f$ and $g$ with respect to $x$ is
-      $$\mathrm{Res}(f,g;x):=\det\big(\mathrm{Syl}(f,g;x)\big).$$</p></blockquote>
-      <table class="map"><thead><tr><th>定义里的话</th><th>我们的例子</th></tr></thead><tbody>
-        <tr><td>$f=a_0x^\ell+\dots$，次数 $\ell$</td><td>$x^2-3x+2$，$\ell=2$，$a_0=1$</td></tr>
-        <tr><td>$g=b_0x^m+\dots$，次数 $m$</td><td>$x-a$，$m=1$，$b_0=1$</td></tr>
-        <tr><td>$m$ 列 $f$，$\ell$ 列 $g$</td><td>1 列 $f$，2 列 $g$，共 $3\times3$</td></tr>
-        <tr><td>“$;x$”：消去的变量是 $x$</td><td>结果 $a^2-3a+2$ 里没有 $x$</td></tr></tbody></table>
-      <p>核心结论（命题 3.2.8）：$\mathrm{Res}(f,g)=0$ {{iff}} $f$ 和 $g$ 有公因式。在 {{C}} 上，这又等于“有公共根”（命题 3.2.11）。</p></section>
+<div class="scrollx"><table><thead><tr><th>$f$</th><th>$g$</th><th>Common factor 公因式</th><th>Common root 公共根</th><th>Test number 检测数</th></tr></thead><tbody>
+<tr><td>$x^2-3x+2$</td><td>$x-3$</td><td>none 没有</td><td>none 没有</td><td>$2$</td></tr>
+<tr class="hit"><td>$x^2-3x+2$</td><td>$x^2-5x+6$</td><td>$x-2$</td><td>$2$</td><td>$0$</td></tr>
+<tr><td>$x^2+1$</td><td>$x^2-1$</td><td>none 没有</td><td>none 没有</td><td>$4$</td></tr>
+<tr class="hit"><td>$x^2+1$</td><td>$x^3+x$</td><td>$x^2+1$</td><td>$\pm i$, not real 不是实数</td><td>$0$</td></tr>
+</tbody></table></div>
 
-    <section class="chunk warn"><h3>三个反例，帮你守住边界</h3>
-      <p><b>没有公共根：</b>$g=x-3$ 时 $\mathrm{Res}=9-9+2=2\neq0$。</p>
-      <p><b>公因式不等于看得见的根：</b>在 $\mathbb{R}$ 上，$f=x^2+1$ 和 $g=x^3+x$ 有公因式 $x^2+1$，结式是 $0$，但它们没有公共<b>实</b>根。公共根是 $\pm i$。</p>
-      <p><b>首项系数不能偷偷变成 0：</b>把 $x-1$ 写成 $0x^2+x-1$，把 $x-2$ 写成 $0x^2+x-2$，再排 $4\times4$ 的表，第一行全是 $0$，行列式是 $0$。可它们并没有公共根。所以定义里要写 $a_0\neq0,\ b_0\neq0$。</p></section>`},
+Row 4 is the surprise: the graphs never meet on the real axis, but the test number is still $0$. So the test is about **common factors**. Common roots follow only when we allow complex numbers.
+// 第 4 行最值得注意：在实数轴上看不到公共根，检测数还是 $0$。所以它检测的是公因式；允许复数时，才等于公共根。
 
-  {name:'自己推导', en:'Derive', min:4, html:T`
-    <p class="lead">拿出纸和笔。先自己写，卡住了再点一条提示。</p>
-    <div class="derive" data-d="d1"></div>
-    <div class="derive" data-d="d2"></div>`},
+!! Zero means a common factor. Non-zero means none. The sign and the size do not matter.
+// 等于 $0$：有公因式。不等于 $0$：没有。正负和大小都不重要。
 
-  {name:'变式题', en:'Variations', min:2, html:T`
-    <p class="lead">换个条件，看是不是真懂。答错的题会自动进错题本。</p>
-    <div class="quiz" data-q="r-v1"></div><div class="quiz" data-q="r-v2"></div><div class="quiz" data-q="r-v3"></div>
-    <div class="quiz" data-q="r-v4"></div><div class="quiz" data-q="r-v5"></div><div class="quiz" data-q="r-v6"></div>`},
+### Why not just compute the roots? // 为什么不直接解根？
 
-  {name:'讲出来，记住它', en:'Recall', min:3, html:T`
-    <p class="lead">考试是口试，30 到 45 分钟，可能要在白板上写。所以最后一步是开口讲。</p>
-    <section class="chunk"><h3>对着空气讲两分钟</h3>
-      <p>先不看，用英文讲一遍。讲完再逐句对照。</p>
-      <div class="speech"></div></section>
-    <section class="chunk"><h3>考官可能会追问</h3>
-      <p class="small">这些是我根据讲义和课堂重点猜的，不是老师给的题目。</p>
-      <details><summary class="en">Why do we need the degree conditions on $A$ and $B$?</summary><p class="en">Without them $A=g$, $B=-f$ always works, so the condition would say nothing.</p></details>
-      <details><summary class="en">Why is the matrix square?</summary><p class="en">$A$ has $m$ coefficients and $B$ has $\ell$, so there are $\ell+m$ unknowns. $Af+Bg$ has degree at most $\ell+m-1$, so there are $\ell+m$ equations.</p></details>
-      <details><summary class="en">What does the resultant have to do with the discriminant?</summary><p class="en">A double root of $f$ is a common root of $f$ and $f'$. For $f=ax^2+bx+c$ one gets $\mathrm{Res}(f,f')=-a(b^2-4ac)$.</p></details>
-      <details><summary class="en">How do you use it to solve a system in $x$ and $y$?</summary><p class="en">Treat $f$ and $g$ as polynomials in $x$ whose coefficients depend on $y$. Then $\mathrm{Res}(f,g;x)$ is a polynomial in $y$ only. Solve it, then substitute back.</p></details></section>
-    <section class="chunk"><h3>放进复习卡片</h3>
-      <p>一共 10 张。今天先过一遍，之后隔 1、3、7、14 天再出现。</p>
-      <button class="btn main" id="addCards">加入复习并开始</button></section>`}
+For degree $5$ or higher there is no general root formula with radicals, and later the coefficients will be letters or even polynomials in $y$. We need a test that uses **only the coefficients**.
+// 5 次以上没有通用的求根公式，而且之后系数会是字母，甚至是 $y$ 的多项式。所以要一个只用系数的检测方法。`},
+
+  {name:'Play 动手', lvl:'use', min:2, html:T`
+Drag the red point $a$ and watch the height of the dashed line. When the height is $0$, the two polynomials share a root.
+// 拖动红点 $a$，看虚线的高度。高度为 $0$ 时，两个多项式有公共根。
+
+<div id="play"></div>
+
+### Three things to notice // 你应该注意到三件事
+
+1. At $a=1$ and $a=2$ the red line hits the axis where the blue curve does. The height is $0$.
+2. At $a=1.5$ the height is negative. That is still not $0$, so there is no common root.
+3. For $f=x^2+1$ you never reach $0$. You would need $a=\pm i$.
+// ① $a=1,2$ 时红线和蓝线在横轴上碰到同一点。② $a=1.5$ 时高度是负数，照样不是 $0$。③ $x^2+1$ 怎么拖都到不了 $0$，除非 $a=\pm i$。`},
+
+  {name:'From example to definition 从例子到定义', lvl:'must', min:7, html:T`
+The formal definition looks long because five things were made general at once. Here we change **one thing at a time**.
+// 正式定义看着又长又难，是因为它一次推广了五件事。这里每次只推广一件。
+
+### Step 0. We know the root of $g$ // 知道 $g$ 的根
+
+$f=x^2-3x+2,\ g=x-a$. Put the root in: the test number is $f(a)$. This is easy, but it needs the root.
+// 代入就行，但前提是知道 $g$ 的根。
+
+### Step 1. We do not know the roots // 不知道根，怎么看出公因式？
+
+<p class="chg">Changed: $g=x-a$ becomes $g=x^2-5x+6$. We pretend that we cannot solve it.</p>
+
+If both contain the same factor, small multiples can cancel. Here $f=(x-1)(x-2)$ and $g=(x-2)(x-3)$, so
+$$\underbrace{(x-3)}_{A}\underbrace{(x-1)(x-2)}_{f}$$
+$$+\,\underbrace{(-(x-1))}_{B}\underbrace{(x-2)(x-3)}_{g}=0.$$
+// 有共同的因式，就能各乘一个很小的多项式，让它们互相抵消。这里共同的是 $x-2$，互相补上对方缺的那部分就行。
+
+"Small" is important: $\deg A<\deg g$ and $\deg B<\deg f$. Without this rule $A=g,\ B=-f$ **always** works, because $gf-fg=0$, and the test says nothing.
+// “小”很关键。如果不限制次数，取 $A=g,\ B=-f$ 永远能抵消，什么也检测不出来。
+
++++ Compare: a pair that cannot cancel // 对比：不能抵消的一对
+
+Take $f=x^2+1,\ g=x^2-1$ and try $A=ux+v,\ B=wx+z$. Compare the coefficients of $Af+Bg=0$:
+$$\begin{array}{ll}x^3:\ u+w=0&\quad x^2:\ v+z=0\\x:\ u-w=0&\quad 1:\ v-z=0\end{array}$$
+The first and third give $u=w=0$, the others give $v=z=0$. Only $A=B=0$ works, so there is no common factor.
+// 逐项比较系数，只能得到全是 $0$。抵消不了，所以没有公因式。
+
++++
+
+!! Common factor $\iff$ $Af+Bg=0$ for some small $A,B$ that are not both $0$. (Lemma 3.2.2)
+// 有公因式 $\iff$ 能用不全为零的小倍数抵消。这是整章的核心想法。
+
+### Step 2. We do not know $A$ and $B$ // 不知道 $A,B$，就设未知数
+
+<p class="chg">Changed: $A$ and $B$ are unknown, so their coefficients become letters $u,v,w,z$.</p>
+
+$A=ux+v$ and $B=wx+z$. Expand $Af+Bg$ and collect the powers of $x$. Each row must be $0$.
+// 展开 $Af+Bg$，按 $x$ 的幂次收集，每一行都要等于 $0$。
+
+$$\begin{array}{r|cc|cc}&u&v&w&z\\\hline x^3&1&0&1&0\\x^2&-3&1&-5&1\\x&2&-3&6&-5\\1&0&2&0&6\end{array}$$
+
+Read the columns: $1,-3,2$ is $f$, written twice and shifted down once. $1,-5,6$ is $g$, also written twice.
+// 竖着看：前两列都是 $f$ 的系数，第二次往下移一格；后两列是 $g$ 的系数，同样移一格。
+
+The question "is there a common factor?" is now "does this system have a solution other than $0$?". Here it does: $(u,v,w,z)=(1,-3,-1,1)$, which is exactly $A=x-3,\ B=-(x-1)$.
+// 问题变成：这个方程组有没有非零解？有，正好就是第 1 步的 $A,B$。
+
+### Step 3. One number decides // 一个数就能判断
+
+<p class="chg">Changed: instead of solving the system, compute one determinant.</p>
+
+A square system $Mv=0$ has a non-zero solution {{iff}} {{det}} $=0$. So the determinant of the table is our test number.
+// 方程个数等于未知数个数时，有非零解当且仅当行列式为 $0$。所以这张表的行列式就是检测数。
+
++++ One-minute catch-up: kernel and determinant // 一分钟补课：核与行列式
+
+The kernel {{ker}} is the set of vectors that the matrix sends to $0$. Example: $M=\begin{pmatrix}1&2\\3&6\end{pmatrix}$ sends $\begin{pmatrix}2\\-1\end{pmatrix}$ to $\begin{pmatrix}0\\0\end{pmatrix}$, and $\det M=1\cdot6-2\cdot3=0$.
+// 核就是被矩阵送到 $0$ 的向量。这个例子里两列成比例，所以能互相抵消，行列式也就是 $0$。
+
+For a square matrix these say the same: the kernel is not just $0$ $\iff$ $M$ is not invertible $\iff$ $\det M=0$.
+// 对方阵来说，三句话是同一件事：核不只有零、不可逆、行列式为 $0$。老师在 12 月 15 日的课上说这一条必须会。
+
++++
+
+### Step 4. Letters instead of numbers // 把数字换成字母
+
+<p class="chg">Changed: $1,-3,2$ becomes $a_0,a_1,a_2$, and $1,-5,6$ becomes $b_0,b_1,b_2$.</p>
+
+$$\begin{pmatrix}1&0&1&0\\-3&1&-5&1\\2&-3&6&-5\\0&2&0&6\end{pmatrix}\ \to\ \begin{pmatrix}a_0&0&b_0&0\\a_1&a_0&b_1&b_0\\a_2&a_1&b_2&b_1\\0&a_2&0&b_2\end{pmatrix}$$
+// 位置一个都没变，只是数字换成了字母。$a_0$ 是最高次项的系数，下标越大，次数越低。
+
+### Step 5. Any degrees // 次数也任意
+
+<p class="chg">Changed: degrees $2$ and $2$ become $\ell=\deg f$ and $m=\deg g$.</p>
+
+$\deg A<m$ means that $A$ has $m$ coefficients, so $f$ gets $m$ columns. In the same way $g$ gets $\ell$ columns. The matrix has size $\ell+m$.
+// $A$ 有 $m$ 个系数，所以 $f$ 写 $m$ 列；$B$ 有 $\ell$ 个系数，所以 $g$ 写 $\ell$ 列。总共 $\ell+m$ 列，也是 $\ell+m$ 行。
+
+$$\mathrm{Syl}(f,g;x)=\left(\begin{array}{ccc|ccc}a_0&&&b_0&&\\a_1&\ddots&&b_1&\ddots&\\\vdots&\ddots&a_0&\vdots&\ddots&b_0\\a_\ell&&a_1&b_m&&b_1\\&\ddots&\vdots&&\ddots&\vdots\\&&a_\ell&&&b_m\end{array}\right)$$
+
+### Step 6. Now the formal definition // 现在再看正式定义
+
+<blockquote class="en"><b>Definition 3.2.4.</b> For $f=a_0x^\ell+\dots+a_\ell$ and $g=b_0x^m+\dots+b_m$ in $k[x]$ with $a_0\neq0$ and $b_0\neq0$, the <b>resultant</b> of $f$ and $g$ with respect to $x$ is
+$$\mathrm{Res}(f,g;x):=\det\big(\mathrm{Syl}(f,g;x)\big).$$</blockquote>
+
+Read it piece by piece. Every piece comes from one step above.
+// 一段一段读，每一段都来自上面的某一步。
+
+<div class="scrollx"><table class="map"><thead><tr><th>In the definition 定义里</th><th>In our example 例子里</th><th>Why it is there 为什么要写</th></tr></thead><tbody>
+<tr><td>$f=a_0x^\ell+\dots+a_\ell$</td><td>$x^2-3x+2$: $\ell=2$, $a_0=1,a_1=-3,a_2=2$</td><td>Steps 4 and 5: letters, any degree<span class="zhn">字母和任意次数</span></td></tr>
+<tr><td>$a_0\neq0,\ b_0\neq0$</td><td>$1\neq0,\ 1\neq0$</td><td>$\ell$ and $m$ must be the true degrees<span class="zhn">保证 $\ell,m$ 是真正的次数</span></td></tr>
+<tr><td>$\mathrm{Syl}(f,g;x)$</td><td>the $4\times4$ table</td><td>Step 2: compare coefficients<span class="zhn">比较系数得到的表</span></td></tr>
+<tr><td>$\det$</td><td>$0$, because of the factor $x-2$</td><td>Step 3: one number decides<span class="zhn">一个数判断有没有非零解</span></td></tr>
+<tr><td>$;x$</td><td>the answer has no $x$</td><td>$x$ is the variable that disappears<span class="zhn">写的是被消去的变量，不是剩下的变量</span></td></tr>
+</tbody></table></div>
+
+!! $\mathrm{Res}(f,g)=0\iff f$ and $g$ have a common factor. Over $\mathbb{C}$: $\iff$ they have a common root. (3.2.8 and 3.2.11)
+// 这两句是全章最重要的结论，要能直接写在黑板上。
+
+### Three counterexamples // 三个反例，守住边界
+
+**Common factor, no real root.** $x^2+1$ and $x^3+x$ have resultant $0$, but no common real root.
+// 有公因式，不代表有公共实根。
+
+**A leading coefficient that is secretly $0$.** Write $x-1$ as $0x^2+x-1$ and $x-2$ as $0x^2+x-2$. The first row of the $4\times4$ table is all $0$, so the determinant is $0$. But there is no common factor. This is why the definition says $a_0\neq0$ and $b_0\neq0$.
+// 把一次式假装成二次式，第一行全是 $0$，行列式就误报为 $0$。所以定义要求首项系数不为 $0$。
+
+**Small but not zero.** $x-1$ and $x-1.01$ have resultant $-0.01$. The roots are very close, but there is no common factor.
+// 结式很小不等于 $0$。根靠得再近，也不算公共根。`},
+
+  {name:'Write the matrix 写矩阵', lvl:'must', min:3, html:T`
+!! **Add the degrees** for the size. **Each polynomial gets as many columns as the other one's degree.** **Shift down by one** each time. **Fill with $0$.**
+// 口诀：大小相加，对方几次写几列，每列下移一格，空格填 $0$。
+
+Press "Next" and watch the matrix grow column by column.
+// 点“下一步”，看它一列一列长出来。
+
+<div id="writer"></div>
+
+### Check yourself in five seconds // 五秒自查
+
+Add up each column. Every $f$ column must give $f(1)$ and every $g$ column must give $g(1)$. For $f=x^2-3x+2,\ g=x^2-5x+6$ the columns add up to $0,0,2,2$. Correct.
+// 每列加起来：$f$ 的列都等于 $f(1)$，$g$ 的列都等于 $g(1)$。对不上就是漏了系数。
+
+### Common mistakes // 最常见的三个错误
+
+1. A missing power is forgotten. $x^2+5$ has the coefficients $1,0,5$, not $1,5$.
+2. The numbers of columns are swapped. $f$ gets $\deg g$ columns, not $\deg f$.
+3. The first $g$ column starts one row too low. It starts in row 1 again.
+// ① 缺的项要补 $0$。② 列数看对方的次数，不是自己的。③ 写 $g$ 时要回到第一行重新开始。
+
+<div class="quiz" data-q="r-m1"></div>
+
+<div class="quiz" data-q="r-m2"></div>
+
++++ The matrix on the board on 15 December looked different // 12 月 15 日黑板上的 5×5 长得不一样
+
+The lecturer wrote the coefficients from low to high. Rows: $1,x,x^2,x^3,x^4$. Columns: $f,\ xf,\ g,\ xg,\ x^2g$.
+$$\begin{pmatrix}f_0&0&g_0&0&0\\f_1&f_0&g_1&g_0&0\\f_2&f_1&g_2&g_1&g_0\\f_3&f_2&0&g_2&g_1\\0&f_3&0&0&g_2\end{pmatrix}$$
+The rule is the same. The two determinants differ at most by the sign $(-1)^{\ell m}$, so "zero or not" is unchanged. In the exam choose one order and keep it.
+// 老师从常数项写起，讲义从最高次写起。规则一样，行列式最多差一个正负号。考试时选一种，从头用到尾。
+
++++`},
+
+  {name:'Why it works 为什么', lvl:'must', min:4, html:T`
+This is the proof you should be able to give at the whiteboard. Take paper, try first, then open one hint at a time.
+// 这是口试最可能要你讲的证明。先自己写，卡住了再点一条提示。
+
+<div class="derive" data-d="d2"></div>
+
+<div class="derive" data-d="d3"></div>
+
+### Exam level: the same proof with a linear map // 口试层：用线性映射再说一遍
+
+The lecturer packed steps 2 and 3 into one map:
+$$T:\ k[x]_{m-1}\times k[x]_{\ell-1}\to k[x]_{\ell+m-1}$$
+$$T(A,B)=Af+Bg.$$
+// 老师把第 2、3 步打包成一个线性映射。看着抽象，其实只是“输入 $A,B$，输出 $Af+Bg$”。{{kxd}} 是次数不超过 $d$ 的多项式。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Abstract 抽象说法</th><th>Our example 例子（2 次和 2 次）</th></tr></thead><tbody>
+<tr><td>input space $k[x]_{m-1}\times k[x]_{\ell-1}$, dimension $m+\ell$</td><td>$(ux+v,\ wx+z)$: $2+2=4$ unknowns</td></tr>
+<tr><td>output space $k[x]_{\ell+m-1}$, dimension $\ell+m$</td><td>$x^3,x^2,x,1$: $4$ equations</td></tr>
+<tr><td>$\ker T\neq0$</td><td>$(1,-3,-1,1)$ is sent to $0$</td></tr>
+<tr><td>the matrix of $T$ (Darstellungsmatrix)</td><td>the Sylvester matrix</td></tr></tbody></table></div>
+
+Both spaces have the same dimension, so the matrix is square and we may use the determinant:
+$$f,g\text{ have a common factor}\iff\ker T\neq0$$
+$$\iff T\text{ is not invertible}\iff\det=0.$$
+// 两边维数相同，矩阵才是方的，才谈得上行列式。考官问“为什么是方阵”，答案就是这一句。`},
+
+  {name:'Practice 练习', min:3, html:T`
+Wrong answers go to your mistake log automatically.
+// 答错的题会自动进错题本。
+
+<div class="quiz" data-q="r-v5"></div>
+
+<div class="quiz" data-q="r-v1"></div>
+
+<div class="quiz" data-q="r-p1"></div>
+
+<div class="quiz" data-q="r-v6"></div>
+
+<div class="quiz" data-q="r-p2"></div>`}
   ],
-
   derive:{
-    d1:{title:'推导一：算出 $\\mathrm{Res}(x^2-3x+2,\\ x-a)$', hints:[
-      T`先写未知数。$\deg A<\deg g=1$，所以 $A=u$。$\deg B<\deg f=2$，所以 $B=vx+w$。`,
-      T`展开：$u(x^2-3x+2)+(vx+w)(x-a)$。先只看 $x^2$ 的系数。它是 $u+v$。`,
-      T`$x$ 的系数是 $-3u-av+w$，常数项是 $2u-aw$。三个都要等于 $0$。`,
-      T`写成矩阵：$\begin{pmatrix}1&1&0\\-3&-a&1\\2&0&-a\end{pmatrix}\begin{pmatrix}u\\v\\w\end{pmatrix}=0$`,
-      T`按第一行展开：$1\cdot\big((-a)(-a)-1\cdot0\big)-1\cdot\big((-3)(-a)-1\cdot2\big)$`],
-      done:T`$$=a^2-(3a-2)=a^2-3a+2=(a-1)(a-2).$$<p>所以 $a=1$ 或 $a=2$ 时结式为 $0$，和第一步代入得到的完全一样。</p>`},
-    d2:{title:'推导二（必须会讲）：为什么结式为 $0$ 就有公因式？', hints:[
-      T`分三句话连起来：公因式 $\iff$ 能用小倍数抵消 $\iff$ 线性方程组有非零解 $\iff$ 行列式为 $0$。后两步是线性代数，重点是第一步。`,
-      T`先证“有公因式就能抵消”。设公因式是 $h$，那么 $f/h$ 和 $g/h$ 都是多项式。试试 $A=-g/h,\ B=f/h$。`,
-      T`检查：$Af+Bg=-\frac{gf}{h}+\frac{fg}{h}=0$。因为 $h$ 不是常数，次数确实变小了：$\deg A<\deg g,\ \deg B<\deg f$。`,
-      T`反过来，设没有公因式，也就是 $\gcd(f,g)=1$。那么存在 $C,D$ 使 $Cf+Dg=1$（Bézout）。现在假设 $Af+Bg=0$ 且 $A\neq0$。`,
-      T`把 $A$ 乘上 $1$：$A=A(Cf+Dg)=C(Af)+ADg$。再代入 $Af=-Bg$。`],
-      done:T`$$A=-CBg+ADg=(AD-CB)\,g.$$<p>$A$ 是 $g$ 的倍数且不为 $0$，所以 $\deg A\ge\deg g$，和限制矛盾。$B\neq0$ 时同理。因此没有公因式就不能用小倍数抵消。</p><p class="small">对照德语讲义第 53–54 页的证明，那里最后一行的符号写成了 $(CB-AD)g$，正负号写反了，不影响次数的结论。</p>`}
-  },
+    d2:{title:T`Part 1: common factor $\iff$ small multiples cancel (Lemma 3.2.2) // 第一部分：有公因式 $\iff$ 小倍数能抵消`, hints:[
+      T`"$\Rightarrow$": Let $h$ be a common factor. Then $f/h$ and $g/h$ are polynomials. Try $A=-g/h$ and $B=f/h$. // 先证“有公因式就能抵消”：互相补上对方缺的部分。`,
+      T`Check: $Af+Bg=-\frac{gf}{h}+\frac{fg}{h}=0$. Because $h$ is not constant, the degrees got smaller: $\deg A<\deg g,\ \deg B<\deg f$. // $h$ 不是常数，除以它次数就真的变小了。`,
+      T`"$\Leftarrow$": Show the contrapositive. Suppose there is no common factor, so $\gcd(f,g)=1$. Then $Cf+Dg=1$ for some $C,D$. // 反方向用逆否命题：假设没有公因式，那么 $1$ 能写成 $Cf+Dg$（Bézout）。`,
+      T`Now let $Af+Bg=0$ with $A\neq0$. Multiply $A$ by $1$: $A=A(Cf+Dg)=C(Af)+ADg$. // 关键一招：把 $A$ 乘上 $1$。`,
+      T`Replace $Af$ by $-Bg$. // 再用已知条件 $Af=-Bg$ 换掉。`],
+      done:T`$$A=-CBg+ADg=(AD-CB)\,g.$$<p class="en">So $A\neq0$ is a multiple of $g$, and $\deg A\ge\deg g$. That is not allowed. The case $B\neq0$ is the same. So small multiples cannot cancel.<span class="zhn">$A$ 是 $g$ 的倍数，次数至少是 $\deg g$，和“小”矛盾。原讲义这里写成 $(CB-AD)g$，正负号写反了，不影响结论。</span></p>`},
+    d3:{title:T`Part 2: small multiples cancel $\iff\mathrm{Res}(f,g)=0$ (Proposition 3.2.8) // 第二部分：能抵消 $\iff$ 结式为 $0$`, hints:[
+      T`How many unknowns are there? $A$ has $m$ coefficients and $B$ has $\ell$. Together $\ell+m$. // 先数未知数。`,
+      T`How many equations? $Af+Bg$ has degree at most $\ell+m-1$, so it has $\ell+m$ coefficients, and each must be $0$. // 再数方程，也是 $\ell+m$ 个。`,
+      T`So $Af+Bg=0$ is a homogeneous linear system with a square matrix. Which matrix? // 右边全是 $0$ 的方程组，矩阵是方的。`],
+      done:T`<p class="en">It is the Sylvester matrix. A square homogeneous system has a non-zero solution exactly when its determinant is $0$, and this determinant is $\mathrm{Res}(f,g)$ by definition. Together with part 1 the proof is complete.<span class="zhn">矩阵就是 Sylvester 矩阵，它的行列式按定义就是结式。两部分连起来，证明完成。</span></p>`}
+  }, cards:[]
+};
 
+/* ============ 第 2 课 ============ */
+window.LESSONS['res-2'] = {
+  concept:'resultant', zh:'怎么算结式', en:'Compute it', de:'Resultante berechnen', minutes:18,
+  goal:T`After this lesson you can choose the fastest of four methods and carry it out by hand. // 学完能从四种方法里挑最快的一种，并且手算出来。`,
+  steps:[
+  {name:'Which method 选方法', lvl:'use', min:2, html:T`
+There are four ways to compute the same number. Look at the problem first, then choose.
+// 四种方法算的是同一个数。先看题目长什么样，再决定用哪种。
+
+<div class="scrollx"><table><thead><tr><th>You see 看到</th><th>Use 用</th><th>Example 例子</th></tr></thead><tbody>
+<tr><td>One polynomial is linear<span class="zhn">有一个是一次式</span></td><td><b>A. Plug in</b> 代入</td><td>$x-3,\ x^2-3x+2$</td></tr>
+<tr><td>Letters as coefficients, or degrees at most 2 and 2<span class="zhn">系数是字母，或都不超过 2 次</span></td><td><b>B. Determinant</b> 行列式</td><td>$ax^2+bx+c,\ 2ax+b$</td></tr>
+<tr><td>Numbers, higher degree<span class="zhn">系数是数字，次数较高</span></td><td><b>C. Divide first</b> 先做带余除法</td><td>$x^2-2,\ x^3+x+1$</td></tr>
+<tr><td>The roots are known, or a theory question<span class="zhn">知道根，或者是理论题</span></td><td><b>D. Root differences</b> 根的差相乘</td><td>$(x-1)(x-2),\ (x-3)(x-5)$</td></tr></tbody></table></div>
+
+!! Order changes only the sign: $\mathrm{Res}(g,f)=(-1)^{\ell m}\,\mathrm{Res}(f,g)$.
+// 交换 $f,g$ 最多变一个正负号。$\ell m$ 是偶数时完全不变。只问“是不是 $0$”时可以不管符号。
+
++++ Why this sign? // 这个符号从哪来？
+
+Swapping $f$ and $g$ moves each of the $m$ columns of $f$ past the $\ell$ columns of $g$. That is $\ell m$ swaps of neighbouring columns, and each swap changes the sign of the determinant.
+// 交换相邻两列，行列式变号一次。$m$ 列各跨过 $\ell$ 列，一共变号 $\ell m$ 次。
+
++++`},
+
+  {name:'A · Plug in 代入', lvl:'must', min:3, html:T`
+!! $\mathrm{Res}(x-a,\ f)=f(a)$. Write the linear polynomial **first**, then put its root into the other one.
+// 一次式写在前面，结式就是把它的根代进另一个多项式。
+
+### Worked example 1 // 例 1
+
+$\mathrm{Res}(x-3,\ x^2-3x+2)$: the root is $3$, so the answer is $9-9+2=2$. Not $0$, so there is no common root.
+// 根是 $3$，代进去得 $2$，不是 $0$，没有公共根。
+
+### Worked example 2: the order matters // 例 2：注意顺序
+
+$\mathrm{Res}(x-2,\ x^3-1)=2^3-1=7$. But $\mathrm{Res}(x^3-1,\ x-2)=(-1)^{3\cdot1}\cdot7=-7$.
+// 一次式放在后面时，要乘 $(-1)^{\ell m}$。这里 $3\cdot1$ 是奇数，所以变号。
+
+### If the linear polynomial does not start with $1$ // 一次项系数不是 1
+
+For $g=\alpha x+\beta$ the root is $-\beta/\alpha$, and
+$$\mathrm{Res}(\alpha x+\beta,\ f)=\alpha^{\deg f}\cdot f\!\left(-\tfrac{\beta}{\alpha}\right).$$
+The factor $\alpha^{\deg f}$ clears the fractions.
+// 前面乘 $\alpha^{\deg f}$，正好把分母消掉，所以整系数算出来还是整数。
+
+$\mathrm{Res}(3x-1,\ x^2+x+1)=3^2\left(\tfrac19+\tfrac13+1\right)=1+3+9=13.$
+// 根是 $\tfrac13$，代入后乘 $3^2$。
+
++++ With letters: quadratic and linear // 字母版：二次式和一次式
+
+For $f=ax^2+bx+c$: $\ \mathrm{Res}(\alpha x+\beta,\ f)=a\beta^2-b\alpha\beta+c\alpha^2$. With $\alpha=1,\ \beta=q$ this answers exercise 3.2.12(2): $\mathrm{Res}(f,\ x+q)=aq^2-bq+c$.
+// 讲义习题 3.2.12(2) 的答案就是把 $x=-q$ 代进 $f$。
+
++++
+
+<div class="quiz" data-q="r-v2"></div>
+
+<div class="quiz" data-q="r-a1"></div>`},
+
+  {name:'B · Determinant 行列式', lvl:'use', min:4, html:T`
+### Size 2: two linear polynomials // 两个一次式
+
+$$\mathrm{Res}(ax+b,\ cx+d)=\det\begin{pmatrix}a&c\\b&d\end{pmatrix}=ad-bc.$$
+It is $0$ exactly when the roots $-b/a$ and $-d/c$ are equal.
+// 等于 $0$ 恰好就是两个根相同。这是讲义习题 3.2.12(1)。
+
+### Size 3: rule of Sarrus // 3×3：Sarrus 法则
+
+Three diagonals going down to the right count $+$. Three going down to the left count $-$.
+$$\det\begin{pmatrix}p&q&r\\s&t&u\\v&w&z\end{pmatrix}$$
+$$=ptz+quv+rsw-rtv-puw-qsz.$$
+// 往右下的三条斜线相加，减去往左下的三条。只适用于 $3\times3$，$4\times4$ 不能这样算。
+
+**Example.** $f=x^2-3x+2,\ g=x-a$:
+$$\det\begin{pmatrix}1&1&0\\-3&-a&1\\2&0&-a\end{pmatrix}$$
+$$=\underbrace{a^2+2+0}_{+}-\underbrace{(0+0+3a)}_{-}=a^2-3a+2.$$
+// 正的三条：$1\cdot(-a)(-a)$、$1\cdot1\cdot2$、$0$。负的三条：$0$、$0$、$1\cdot(-3)(-a)=3a$。
+
+### Size 4: make zeros, then expand // 4×4：先造 0，再展开
+
+Take $f=x^2+x+1,\ g=x^2-x+2$. Both columns start with $1$, so subtract column 1 from column 3, and column 2 from column 4. This does not change the determinant.
+$$\begin{pmatrix}1&0&1&0\\1&1&-1&1\\1&1&2&-1\\0&1&0&2\end{pmatrix}\ \text{becomes}\ \begin{pmatrix}1&0&0&0\\1&1&-2&0\\1&1&1&-2\\0&1&0&1\end{pmatrix}$$
+// 一列减去另一列，行列式不变。目标是让第一行只剩一个数。
+
+The first row has only one entry left, so delete row 1 and column 1:
+$$\det\begin{pmatrix}1&-2&0\\1&1&-2\\1&0&1\end{pmatrix}$$
+$$=(1+4+0)-(0+0-2)=7.$$
+// 划掉第一行第一列，剩下 $3\times3$ 用 Sarrus。结果 $7\neq0$，没有公因式。
+
++++ Shortcut for two quadratics (3.2.12(6)) // 两个二次式的公式
+
+$$\mathrm{Res}=(a_1c_2-a_2c_1)^2-(a_1b_2-a_2b_1)(b_1c_2-b_2c_1).$$
+Check with the example: $(2-1)^2-(-1-1)(2+1)=1+6=7$. Correct.
+// 不用背。知道有这个公式，考试时用上面“造 0 再展开”的方法就行。
+
++++
+
+<div class="quiz" data-q="r-b1"></div>`},
+
+  {name:'C · Divide first 先除再算', lvl:'use', min:3, html:T`
+At a root of $g$ the term $q\cdot g$ disappears. So we may replace $f$ by its **remainder** after division by $g$.
+// 在 $g$ 的根上，$g$ 的倍数都是 $0$。所以 $f$ 可以换成除以 $g$ 的余式，次数一下就低了。
+
+!! If $f=q\,g+r$ with $r\neq0$, then $\mathrm{Res}(g,f)=b_0^{\,\deg f-\deg r}\cdot\mathrm{Res}(g,r)$, where $b_0$ is the leading coefficient of $g$. If $r=0$, the resultant is $0$.
+// $b_0$ 是除式 $g$ 的首项系数。$g$ 的首项是 $1$ 时，前面的倍数就是 $1$，可以直接换。
+
+### Worked example // 完整算例
+
+Do $x^2-2$ and $x^3+x+1$ have a common root? The matrix would be $5\times5$. Divide instead:
+
+$$x^3+x+1=x\,(x^2-2)+(3x+1).$$
+// 写矩阵要 $5\times5$。改用除法，余式只有一次。
+
+1. The leading coefficient of $g=x^2-2$ is $1$, so $\mathrm{Res}(g,f)=\mathrm{Res}(x^2-2,\ 3x+1)$.
+2. Now one polynomial is linear: use method A. $\ell m=2$ is even, so the order does not matter.
+3. $3^2\cdot\left(\left(-\tfrac13\right)^2-2\right)=1-18=-17$.
+// ① 首项系数是 $1$，直接换。② 剩下一次式，用方法 A。③ 代入根 $-\tfrac13$，乘 $3^2$，得 $-17\neq0$，没有公共根。
+
+You can see the same thing directly: at $x=\pm\sqrt2$ we have $x^3+x+1=2x+x+1=3x+1\neq0$.
+// 直接验证：$x^2=2$ 时，$x^3=2x$，所以原式等于 $3x+1$，不是 $0$。
+
++++ The remainder is a constant // 余式是常数怎么办？
+
+$\mathrm{Res}(g,c)=c^{\deg g}$ for a constant $c\neq0$. Example: $x^3+x+5=x(x^2+1)+5$, so $\mathrm{Res}(x^2+1,\ x^3+x+5)=5^2=25$.
+// 和非零常数的结式是 $c^{\deg g}$，肯定不是 $0$。
+
++++
+
+This is the Euclidean algorithm: divide again and again. The last non-zero remainder is the gcd. If it is not constant, the resultant is $0$.
+// 反复相除就是求最大公因式的 Euclid 算法。最后一个非零余式不是常数，结式就是 $0$。
+
+<div class="quiz" data-q="r-c1"></div>`},
+
+  {name:'D · Root differences 根的差', lvl:'use', min:3, html:T`
+Suppose we know all the roots. A common root means that some difference $a_i-b_j$ is $0$. So multiply **all** the differences: the product is $0$ exactly when one of them is.
+// 知道全部根时，有公共根就是某个差为 $0$。把所有的差乘起来，只要有一个是 $0$，乘积就是 $0$。
+
+Change the roots and watch the table.
+// 改一改根，看哪一格变成 $0$。
+
+<div id="diff"></div>
+
+!! For $f=(x-a_1)\cdots(x-a_\ell)$ and $g=(x-b_1)\cdots(x-b_m)$: $\ \mathrm{Res}(f,g)=\prod_{i,j}(a_i-b_j)=g(a_1)\cdots g(a_\ell)$. (Theorem 3.2.17)
+// 结式等于所有根的差的乘积，也等于把 $f$ 的根逐个代进 $g$ 再相乘。
+
+**From the table to the formula.** Row $i$ of the table is $(a_i-b_1)(a_i-b_2)\cdots$, and this is just $g(a_i)$. So the product of the whole table is $g(a_1)g(a_2)\cdots$.
+// 表的第 $i$ 行乘起来就是 $g(a_i)$，所以两个公式是同一件事。
+
++++ If the leading coefficients are not $1$ // 首项系数不是 1
+
+$\mathrm{Res}(f,g)=a_0^{\,m}\,b_0^{\,\ell}\prod_{i,j}(a_i-b_j)=a_0^{\,m}\,g(a_1)\cdots g(a_\ell).$ This one formula explains methods A and C.
+// $f$ 占 $m$ 列，每列可以提出一个 $a_0$，所以是 $a_0^m$。方法 A 和 C 都是它的特例。
+
++++
+
++++ Exam level: why is it true? The proof for degrees 2 and 1 // 口试层：证明（2 次和 1 次的情形）
+
+Let $f=(x-a_1)(x-a_2),\ g=x-b$. The columns of the Sylvester matrix are $f,\ xg,\ g$. So multiplying from the left by the row $(t^2,t,1)$ gives $(f(t),\ t\,g(t),\ g(t))$. Take $t=b,a_1,a_2$:
+$$\begin{pmatrix}b^2&b&1\\a_1^2&a_1&1\\a_2^2&a_2&1\end{pmatrix}\mathrm{Syl}(f,g)=\begin{pmatrix}f(b)&0&0\\0&a_1g(a_1)&g(a_1)\\0&a_2g(a_2)&g(a_2)\end{pmatrix}.$$
+// 左乘一行幂次，就是把 $t$ 代进每一列代表的多项式。代入根，很多格子变成 $0$。
+
+Take determinants. The left matrix is a Vandermonde matrix:
+$$(b-a_1)(b-a_2)(a_1-a_2)\cdot\mathrm{Res}(f,g)$$
+$$=f(b)\,g(a_1)\,g(a_2)\,(a_1-a_2).$$
+Since $f(b)=(b-a_1)(b-a_2)$, we cancel and get $\mathrm{Res}(f,g)=g(a_1)g(a_2)$.
+// 两边取行列式，左边是 Vandermonde 行列式。约掉相同的因子就得到公式。
+
+We may cancel only if $a_1,a_2,b$ are different. The general case follows by a limit, because both sides are polynomials in the roots. For any degrees the proof is the same with bigger matrices.
+// 约分要求这些数互不相同。有相等的情况用取极限补上，因为两边都是根的多项式。一般次数的证明完全一样，只是矩阵更大。
+
++++
+
+<div class="quiz" data-q="r-d1"></div>`},
+
+  {name:'Discriminant 判别式', lvl:'must', min:3, html:T`
+?? When does a polynomial have a double root?
+// 什么时候有重根？这是老师 12 月 15 日讲的例子。
+
+At a double root the curve only touches the axis. The value **and** the slope are $0$ there. So a double root of $f$ is a common root of $f$ and its derivative $f'$.
+// 重根处曲线和横轴相切，函数值和斜率都是 $0$。所以重根就是 $f$ 和导数 {{fp}} 的公共根，而公共根正好可以用结式检测。
+
+!! $f$ has a multiple root (over $\mathbb{C}$) $\iff\mathrm{Res}(f,f')=0$.
+// 有重根 $\iff f$ 和 $f'$ 的结式为 $0$。
+
+### The quadratic // 二次式：和中学公式对上
+
+<div class="derive" data-d="d4"></div>
+
+### The cubic $x^3+px+q$ (3.2.12(4)) // 三次式
+
+<div class="derive" data-d="d5"></div>
+
+**Test it.** For $x^3-3x+2$: $4\cdot(-27)+27\cdot4=0$. And indeed $x^3-3x+2=(x-1)^2(x+2)$ has the double root $1$.
+// 代数字检验：结式为 $0$，因式分解确实有重根 $1$。`},
+
+  {name:'Practice 练习', min:2, html:T`
+First say which method you choose, then compute.
+// 先说用哪种方法，再动笔。
+
+<div class="quiz" data-q="r-v3"></div>
+
+<div class="quiz" data-q="r-e1"></div>
+
+<div class="quiz" data-q="r-e2"></div>
+
+<div class="quiz" data-q="r-e3"></div>`}
+  ],
+  derive:{
+    d4:{title:T`$\mathrm{Res}(f,f')$ for $f=ax^2+bx+c,\ a\neq0$ // 二次式和它的导数`, hints:[
+      T`$f'=2ax+b$. Degrees $2$ and $1$, so the size is $3$: one column of $f$, two columns of $f'$. // 先求导，再定大小：$f$ 写 1 列，$f'$ 写 2 列。`,
+      T`$\begin{pmatrix}a&2a&0\\b&b&2a\\c&0&b\end{pmatrix}$ // 系数从高次写到低次。`,
+      T`Sarrus, plus: $a\cdot b\cdot b+2a\cdot2a\cdot c+0=ab^2+4a^2c$. // 往右下的三条。`,
+      T`Sarrus, minus: $0\cdot b\cdot c+a\cdot2a\cdot0+2a\cdot b\cdot b=2ab^2$. // 往左下的三条。`],
+      done:T`$$\mathrm{Res}(f,f')=4a^2c-ab^2=-a\,(b^2-4ac).$$<p class="en">Since $a\neq0$, there is a double root exactly when $b^2-4ac=0$. This is the discriminant from school, up to the factor $-a$.<span class="zhn">就是中学的判别式，只差一个倍数 $-a$。老师课上得到的 $a(4ac-b^2)$ 是同一个式子。</span></p>`},
+    d5:{title:T`$\mathrm{Res}(f,f')$ for $f=x^3+px+q$ // 三次式，用方法 C 避开 5×5`, hints:[
+      T`$f'=3x^2+p$. The matrix would be $5\times5$, so divide $f$ by $f'$ first. // 直接写矩阵要 $5\times5$，先做除法。`,
+      T`$f=\tfrac{x}{3}\,f'+\left(\tfrac{2p}{3}x+q\right)$. The remainder is linear. // 余式是一次的。`,
+      T`Method C with $b_0=3$: $\mathrm{Res}(f',f)=3^{3-1}\cdot\mathrm{Res}\!\left(f',\ \tfrac{2p}{3}x+q\right)$. // 除式的首项系数是 $3$，次数从 $3$ 降到 $1$，所以乘 $3^2$。`,
+      T`Method A, letters version, with $\alpha=\tfrac{2p}{3},\ \beta=q$ and $f'=3x^2+0x+p$: $\ 3q^2+p\cdot\tfrac{4p^2}{9}$. // 代进 $a\beta^2-b\alpha\beta+c\alpha^2$。`],
+      done:T`$$\mathrm{Res}(f,f')=9\left(3q^2+\tfrac{4p^3}{9}\right)=4p^3+27q^2.$$<p class="en">The order does not matter, because $3\cdot2=6$ is even. So $x^3+px+q$ has a multiple root exactly when $4p^3+27q^2=0$.<span class="zhn">$\ell m=6$ 是偶数，交换顺序不变号。这个条件值得记住。</span></p>`}
+  }, cards:[]
+};
+
+/* ============ 第 3 课 ============ */
+window.LESSONS['res-3'] = {
+  concept:'resultant', zh:'用结式消元', en:'Eliminate with it', de:'Elimination mit Resultanten', minutes:18,
+  goal:T`After this lesson you can solve a system in $x$ and $y$ with a resultant, and you know when to distrust the result. // 学完能用结式解二元方程组，也知道什么时候结果会骗人。`,
+  steps:[
+  {name:'Circle and line 圆和直线', lvl:'must', min:3, html:T`
+?? Where do the circle $x^2+y^2=5$ and the line $x+y=3$ meet?
+// 圆和直线交在哪里？两个未知数，先想办法去掉一个。
+
+<div class="fig"><svg viewBox="0 0 360 340" role="img" aria-label="The circle and the line meet at (1,2) and (2,1). Their shadows on the y-axis are y=2 and y=1."><path d="M10 180H350M150 10V330" stroke="var(--mut)" stroke-width="1.5"/><circle cx="150" cy="180" r="111.8" fill="none" stroke="var(--f)" stroke-width="4"/><path d="M135 15L330 210" stroke="var(--g)" stroke-width="4"/><path d="M200 80H150M250 130H150" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="4 5"/><g fill="var(--hit)" stroke="#1b1f2a" stroke-width="2"><circle cx="200" cy="80" r="8"/><circle cx="250" cy="130" r="8"/><circle cx="150" cy="80" r="6"/><circle cx="150" cy="130" r="6"/></g><g font-size="16" fill="var(--ink)"><text x="212" y="76">(1, 2)</text><text x="262" y="126">(2, 1)</text><text x="40" y="76">y = 2</text><text x="101" y="126">y = 1</text><text x="336" y="200">x</text><text x="158" y="22">y</text></g></svg></div>
+
+**The picture.** "Eliminate $x$" means: look only at the shadows of the points on the $y$-axis. First find the shadows $y=1$ and $y=2$, then go back to the points.
+// 消去 $x$，就是先只看交点在 $y$ 轴上的影子。先求出影子，再回去找点。
+
+### The one new idea // 只有一个新想法
+
+Treat $y$ as if it were a known number. Then $f$ and $g$ are polynomials in $x$ only, and their coefficients contain $y$:
+$$f=\underbrace{1}_{a_0}x^2+\underbrace{0}_{a_1}x+\underbrace{(y^2-5)}_{a_2}$$
+$$g=\underbrace{1}_{b_0}x+\underbrace{(y-3)}_{b_1}.$$
+// 把 $y$ 当成一个已知数，两个式子就都只是 $x$ 的多项式，$y$ 藏在系数里。
+
+Now it is lesson 1 again. Write the Sylvester matrix and take the determinant:
+$$\det\begin{pmatrix}1&1&0\\0&y-3&1\\y^2-5&0&y-3\end{pmatrix}$$
+$$=(y-3)^2+(y^2-5)=2y^2-6y+4$$
+$$=2(y-1)(y-2).$$
+// 接下来和第 1 课一模一样。行列式里没有 $x$，只剩 $y$。
+
+For which $y$ do $f$ and $g$ have a common root $x$? Exactly for $y=1$ and $y=2$. Then $x=3-y$ gives the points $(2,1)$ and $(1,2)$.
+// 结式为 $0$ 的 $y$，就是能找到公共 $x$ 的 $y$。再代回直线求出 $x$。
+
+!! To eliminate $x$, view $f$ and $g$ as polynomials in $x$ with coefficients in $y$. Then $\mathrm{Res}(f,g;x)$ is a polynomial in $y$ alone.
+// 想消谁，分号后面就写谁。`},
+
+  {name:'Recipe 固定步骤', lvl:'must', min:4, html:T`
+1. **Choose** the variable with the lower degree and eliminate it.
+2. **Collect** the powers of that variable. Write missing powers as $0$.
+3. **Compute** $r(y)=\mathrm{Res}(f,g;x)$ and find its roots.
+4. **Go back:** for each root, find $x$ and check it in **both** equations.
+// ① 选次数低的变量消。② 按它的幂次整理系数，缺的补 $0$。③ 算结式，求根。④ 代回去求另一个变量，两个方程都要检查。
+
+### Worked example: circle and hyperbola // 完整算例：圆和双曲线
+
+$f=x^2+y^2-5,\ g=xy-2$.
+
+**1. Choose.** Both variables look the same here, so eliminate $x$.
+// 两个变量地位一样，消 $x$。
+
+**2. Collect.** $f$: $1,\ 0,\ y^2-5$. $\quad g$: $y,\ -2$.
+// $g$ 看成 $x$ 的一次式，首项系数是 $y$，常数项是 $-2$。
+
+**3. Compute.**
+$$\det\begin{pmatrix}1&y&0\\0&-2&y\\y^2-5&0&-2\end{pmatrix}$$
+$$=4+y^2(y^2-5)=y^4-5y^2+4$$
+$$=(y^2-1)(y^2-4).$$
+So $y=1,-1,2,-2$.
+// Sarrus：$1\cdot(-2)(-2)=4$，$y\cdot y\cdot(y^2-5)$，其余都是 $0$。把 $y^2$ 当成一个未知数来分解。
+
+**4. Go back.** $xy=2$ gives $x=2/y$. The points are $(2,1),\ (-2,-1),\ (1,2),\ (-1,-2)$. All four satisfy $x^2+y^2=5$.
+// 用简单的方程回代，再用另一个方程检查。
+
+### Practise step 2 // 单练第 2 步
+
+$f=x^2-2xy+y^2-7$. As a polynomial in $x$ its coefficients are $1,\ -2y,\ y^2-7$. Everything without $x$ goes into the last one.
+// 收集系数时，凡是不含 $x$ 的都归到常数项。
+
+<div class="quiz" data-q="r-f1"></div>
+
++++ Exercise 3.2.12(5): the full system // 讲义习题 3.2.12(5)
+
+For $x^2+y^3-5=0$ and $x^2-2xy+y^2-7=0$ the coefficients in $x$ are $1,0,y^3-5$ and $1,-2y,y^2-7$. The $4\times4$ determinant is
+$$r(y)=y^6+2y^5+y^4+4y^3-24y^2+4.$$
+With the shortcut for two quadratics: $(y^2-7-y^3+5)^2+4y^2(y^3-5)$.
+// 讲义允许用 SageMath 算。手算可以用第 2 课的二次式公式，再展开。
+
++++`},
+
+  {name:'Why it works 为什么', lvl:'must', min:3, html:T`
+We computed a determinant. Why must every solution $(x,y)$ satisfy $r(y)=0$? There is a one-line reason.
+// 为什么每个解的 $y$ 一定满足 $r(y)=0$？理由只有一行。
+
+!! There are polynomials $A,B$ with $\ Af+Bg=\mathrm{Res}(f,g;x)$. (Proposition 3.2.10)
+// 结式本身就是 $f$ 和 $g$ 的一个组合。
+
+At a common solution $f=0$ and $g=0$, so the left side is $0$. Hence $\mathrm{Res}=0$ there.
+// 在公共解上，左边是 $0+0$，所以右边也是 $0$。
+
+### See it in the circle example // 在圆的例子里看
+
+Take $A=1$ and $B=-x+y-3$:
+$$1\cdot(x^2+y^2-5)+(-x+y-3)(x+y-3)$$
+$$=2y^2-6y+4.$$
+All terms with $x$ cancel. Check: $(-x+(y-3))(x+(y-3))=(y-3)^2-x^2$.
+// 含 $x$ 的项全部抵消，只剩 $y$。用平方差公式一眼就能验证。
+
+**Connection to chapter 3.1.** This shows that $\mathrm{Res}(f,g;x)$ lies in the ideal {{ideal}} and contains no $x$. So it is an element of the elimination ideal, the same place where a Gröbner basis finds its polynomials in $y$.
+// 和 3.1 节接上：结式在理想里，又不含 $x$，所以它属于消元理想。Gröbner 基和结式是消元的两条路。
+
++++ Compare: Gröbner basis or resultant? // 对比：两种消元方法
+
+<table><thead><tr><th></th><th>Gröbner basis</th><th>Resultant</th></tr></thead><tbody><tr><td>How many polynomials 几个多项式</td><td>any number</td><td>two</td></tr><tr><td>Tool 工具</td><td>Buchberger's algorithm</td><td>one determinant</td></tr><tr><td>Result 结果</td><td>the whole elimination ideal</td><td>one element of it</td></tr></tbody></table>
+
++++
+
++++ Exam level: where do $A$ and $B$ come from? // 口试层：$A,B$ 从哪来？
+
+Let $S=\mathrm{Syl}(f,g;x)$ and let $S^\#$ be its adjugate matrix. Linear algebra says $S\,S^\#=\det(S)\cdot\mathrm{id}$.
+// 伴随矩阵 $S^\#$ 由小行列式组成，不需要做除法。它和 $S$ 相乘得到 $\det(S)$ 倍的单位矩阵。
+
+Look at the last column of this equation: $S\cdot(\text{last column of }S^\#)=(0,\dots,0,\mathrm{Res})^T$. A vector times $S$ means $Af+Bg$. The right side is the constant polynomial $\mathrm{Res}$. So the last column of $S^\#$ contains the coefficients of $A$ and $B$.
+// 只看最后一列：左边就是某个 $Af+Bg$，右边只有常数项，正好是结式。所以 $A,B$ 的系数就在 $S^\#$ 的最后一列。
+
+Minors use only $+,-,\cdot$, so $A$ and $B$ are again polynomials in the coefficients. This is the important part of the statement: no fractions.
+// 小行列式只用加减乘，所以 $A,B$ 还是多项式，没有分母。讲义特别强调了这一点。
+
++++
+
+<div class="quiz" data-q="r-f2"></div>`},
+
+  {name:'Traps 陷阱', lvl:'use', min:4, html:T`
+Every solution gives a root of $r$. The other direction can fail. There are three traps.
+// 每个解都给出 $r$ 的一个根，但反过来，$r$ 的根不一定都对应解。有三个陷阱。
+
+### Trap 1. Both leading coefficients vanish // 两个首项系数同时变成 0
+
+$f=xy-1,\ g=xy+y-1$. As polynomials in $x$: $f=y\cdot x-1$ and $g=y\cdot x+(y-1)$.
+$$\det\begin{pmatrix}y&y\\-1&y-1\end{pmatrix}=y^2-y+y=y^2.$$
+The root is $y=0$. But $f=-1$ at $y=0$, so there is **no solution**.
+// 结式说 $y=0$，可代回去 $f=-1$，根本没有解。
+
+Why? At $y=0$ both leading coefficients are $0$. This breaks the condition $a_0\neq0,\ b_0\neq0$ from the definition.
+// 因为 $y=0$ 时两个首项系数都是 $0$，违反了定义里的条件。这就是第 1 课那个反例的真实版本。
+
+!! If at $y=c$ at least one of the two leading coefficients is not $0$ and $r(c)=0$, then a common complex $x$ exists. If both are $0$, check by hand.
+// 至少一个首项系数不为 $0$，就能放心，复数范围内一定有 $x$。两个都是 $0$，必须代回去检查。
+
+### Trap 2. The common root is complex // 公共根是复数
+
+$f=x^2-y,\ g=x^2+y^2-2$ gives $r=(y-1)^2(y+2)^2$. For $y=1$ we get $x=\pm1$. For $y=-2$ we need $x^2=-2$, so $x=\pm i\sqrt2$: there is no real point.
+// $y=-2$ 是实数，但对应的 $x$ 是复数，所以在实平面上看不到这个交点。
+
+### Trap 3. More than two polynomials // 多于两个多项式
+
+Take three polynomials with the roots $\{1,2\},\ \{1,3\},\ \{3,2\}$:
+$$f_1=(x-1)(x-2)$$
+$$f_2=(x-1)(x-3)$$
+$$f_3=(x-3)(x-2)$$
+Every **pair** shares a root, so all three pairwise resultants are $0$. But **no** number is a root of all three.
+// 两两都有公共根，三个结式全是 $0$，可是没有一个数同时是三个的根。好比三个人两两都有共同朋友，但没有三人共同的朋友。
+
+**The repair (Theorem 3.2.15).** Mix $f_2$ and $f_3$ with a new letter $u$ and test once:
+$$\mathrm{Res}(f_1,\ f_2+u f_3;\ x)$$
+$$=\underbrace{(0+2u)}_{x=1}\cdot\underbrace{(-1+0)}_{x=2}=-2u.$$
+This is not the zero polynomial, so there is no common root of all three. Correct.
+// 补救办法：用一个新字母 $u$ 把 $f_2,f_3$ 混在一起，只测一次。结果 $-2u$ 不是零多项式，说明三个没有公共根，这次判断对了。
+
++++ Why does the letter $u$ help? // 为什么加个字母就行？
+
+At a root $a$ of $f_1$ the mixture is $f_2(a)+u f_3(a)$. As a polynomial in $u$ it is zero only if **both** $f_2(a)=0$ and $f_3(a)=0$. So the letter keeps the two conditions apart. For $s$ polynomials use $u_2f_2+\dots+u_sf_s$.
+// $f_2(a)+uf_3(a)$ 作为 $u$ 的多项式要恒等于 $0$，两个系数必须同时为 $0$。字母的作用是不让它们互相抵消。
+
++++
+
+<div class="quiz" data-q="r-t1"></div>`},
+
+  {name:'Script example 讲义例题', lvl:'know', min:2, html:T`
+This is example 3.2.13 in the script. It is too big for the exam by hand, but you should be able to **explain the plan**.
+// 讲义例 3.2.13。手算太大，但要能讲清楚思路。
+
+$$f=x^2y^3-2xy-1$$
+$$g=x^2+5xy^2+y^3-4.$$
+
+**1. Choose.** The degree in $x$ is $2$ and $2$, in $y$ it is $3$ and $3$. Eliminate $x$.
+// 关于 $x$ 次数更低，所以消 $x$，矩阵只有 $4\times4$。
+
+**2. Collect.** $f$: $y^3,\ -2y,\ -1$. $\quad g$: $1,\ 5y^2,\ y^3-4$.
+$$r(y)=\det\begin{pmatrix}y^3&0&1&0\\-2y&y^3&5y^2&1\\-1&-2y&y^3-4&5y^2\\0&-1&0&y^3-4\end{pmatrix}$$
+// 注意 $f$ 的首项系数是 $y^3$，不是 $1$。
+
+**3. Compute** (with SageMath). $r=y^{12}+2y^9-25y^7-22y^6+4y^5-18y^3-16y^2+1$. It has $12$ simple roots, and $4$ of them are real.
+// 展开和求根交给计算机。12 个根里有 4 个实根。
+
+**4. Go back.** The leading coefficient of $g$ is $1$, so trap 1 cannot happen. Every root gives a common $x$:
+
+<div class="scrollx"><table><thead><tr><th>$y$</th><td>$-0.97047$</td><td>$-0.30503$</td><td>$0.22336$</td><td>$1.96374$</td></tr></thead><tbody><tr><th>$x$</th><td>$0.87932$</td><td>$1.78791$</td><td>$-2.12583$</td><td>$-0.18711$</td></tr></tbody></table></div>
+
+**A mistake in the script.** It says that there are only $2$ real solutions. In its own computer output, $-0.9704704$ and $1.9637426$ appear with an imaginary part of size $10^{-16}$. That is rounding error, not a real imaginary part. An exact count gives $4$.
+// 原讲义说只有 2 个实数解，这是错的。计算机输出里有两个根带着 $10^{-16}$ 大小的虚部，那只是舍入误差。精确计数是 4 个。
+
++++ How to prove that a root is real // 怎么证明根真的是实数？
+
+Compute $r$ at two nearby numbers. If the sign changes, there is a real root in between. The script does this with $r(-0.4)<0<r(-0.3)$.
+// 找两个点，一正一负，中间就一定穿过 $0$。
+
++++`},
+
+  {name:'Practice 练习', min:2, html:T`
+<div class="quiz" data-q="r-v4"></div>
+
+<div class="quiz" data-q="r-g1"></div>
+
+<div class="quiz" data-q="r-g2"></div>
+
+<div class="quiz" data-q="r-g3"></div>`}
+  ], derive:{}, cards:[]
+};
+
+/* ============ 第 4 课 ============ */
+window.LESSONS['res-4'] = {
+  concept:'resultant', zh:'背下来，讲出来', en:'Remember and say it', de:'Mündliche Prüfung', minutes:12,
+  goal:T`After this lesson you can explain the whole chapter at the whiteboard in two minutes. // 学完能在白板前用两分钟讲完整章。`,
+  steps:[
+  {name:'Memory sheet 记忆重点', lvl:'must', min:4, html:T`
+### Learn by heart // 必须背下来
+
+<ol class="must">
+<li><b>Meaning</b> 意思<div>$\mathrm{Res}(f,g)=0\iff$ common factor. Over $\mathbb{C}$: $\iff$ common root.</div></li>
+<li><b>Key lemma</b> 核心引理<div>Common factor $\iff Af+Bg=0$ with $\deg A<\deg g,\ \deg B<\deg f,\ (A,B)\neq(0,0)$.</div></li>
+<li><b>Matrix rule</b> 写矩阵口诀<div>Add the degrees. $f$ gets $\deg g$ columns, $g$ gets $\deg f$ columns. Shift down. Fill with $0$.<span class="zhn">大小相加，对方几次写几列，每列下移一格，空格填 $0$。</span></div></li>
+<li><b>Linear case</b> 一次式<div>$\mathrm{Res}(x-a,\ f)=f(a)$.</div></li>
+<li><b>Double root</b> 重根<div>$f$ has a multiple root $\iff\mathrm{Res}(f,f')=0$. Quadratic: $-a(b^2-4ac)$.</div></li>
+<li><b>Elimination</b> 消元<div>$\mathrm{Res}(f,g;x)$ contains no $x$, and $Af+Bg=\mathrm{Res}(f,g;x)$.</div></li>
+</ol>
+
+### Understand, then derive when needed // 理解就行，用时现推
+
+- The product formula $\mathrm{Res}=\prod(a_i-b_j)$: remember "all differences of roots".
+- Division: replace $f$ by its remainder modulo $g$.
+- The sign $(-1)^{\ell m}$: count the column swaps.
+- $4p^3+27q^2$: divide $f$ by $f'$ first.
+// 这些不用硬背，记住关键词就能推出来：根的差、换成余式、数一数列交换了几次、先除一次。
+
+### Do not memorise // 不用背
+
+The big matrix with dots, the formula for two quadratics, the polynomial $r(y)$ of degree 12, and the SageMath code.
+// 带省略号的大矩阵、两个二次式的公式、那个 12 次多项式和代码，都不用背。
+
+### One picture for the whole chapter // 一条线串起整章
+
+<ol class="chain"><li>common factor<span class="zhn">公因式</span></li><li>small multiples cancel<span class="zhn">小倍数能抵消</span></li><li>linear system has a non-zero solution<span class="zhn">方程组有非零解</span></li><li>determinant is $0$<span class="zhn">行列式为 $0$</span></li><li>resultant is $0$<span class="zhn">结式为 $0$</span></li></ol>
+
+If you forget everything else, rebuild the chapter from this chain. Each link is one "if and only if".
+// 其他都忘了，也能从这条链重新推出整章。每一环都是“当且仅当”。`},
+
+  {name:'Two-minute talk 两分钟讲述', lvl:'must', min:3, html:T`
+Say it aloud in English without looking. Then compare sentence by sentence.
+// 先不看，用英文大声讲一遍，再逐句对照。
+
+<div class="speech"></div>`},
+
+  {name:'Oral questions 口试问答', lvl:'must', min:4, html:T`
+These questions are my guess from the script and the lecture. They are not from the lecturer. Answer aloud first, then open.
+// 题目是我根据讲义和课堂重点猜的，不是老师给的。先开口回答，再点开。
+
+### Basics // 基础题
+
++++ What is the resultant good for? // 结式有什么用？
+
+It decides from the coefficients alone whether two polynomials have a common factor. With two variables it eliminates one of them.
+// 只看系数判断公因式；有两个变量时可以消去一个。
+
++++
+
++++ Write the Sylvester matrix of $x^2+px+q$ and $x-a$. // 写出这两个的 Sylvester 矩阵
+
+$$\begin{pmatrix}1&1&0\\p&-a&1\\q&0&-a\end{pmatrix}$$ Its determinant is $a^2+pa+q$, that is, $f(a)$.
+// 行列式就是把 $a$ 代进 $f$。写完主动说出这一句，很加分。
+
++++
+
++++ Why do we need the degree conditions on $A$ and $B$? // 为什么限制次数？
+
+Without them $A=g,\ B=-f$ always works, so the condition would say nothing.
+// 否则永远成立，什么也检测不出来。
+
++++
+
++++ Why is the matrix square? // 为什么是方阵？
+
+$A$ has $m$ coefficients and $B$ has $\ell$: there are $\ell+m$ unknowns. $Af+Bg$ has degree at most $\ell+m-1$: there are $\ell+m$ equations.
+// 未知数和方程都是 $\ell+m$ 个。
+
++++
+
++++ What is the main idea, and how is it connected to linear algebra? // 核心思路是什么？和线性代数有什么联系？
+
+It turns a nonlinear question about roots into a linear question about coefficients. Polynomials of bounded degree form a finite-dimensional vector space, and $(A,B)\mapsto Af+Bg$ is a linear map. Its matrix is the Sylvester matrix. A common factor means that the kernel is not zero, so the determinant is zero.
+// 四句话：非线性变线性；限制次数得到有限维空间；映射的矩阵就是 Sylvester 矩阵；有公因式等于核不为零，等于行列式为零。
+
++++
+
+### Follow-up questions // 追问
+
++++ Prove that a zero resultant implies a common factor. // 证明结式为 0 就有公因式
+
+If the determinant is $0$, the system $Af+Bg=0$ has a non-zero solution with small degrees. If $f,g$ were coprime, $Cf+Dg=1$, and then $A=A(Cf+Dg)=(AD-CB)g$ would be a multiple of $g$. So $A=0$ or $\deg A\ge\deg g$. The same argument for $B$ gives a contradiction.
+// 反证：假设互素，把 $A$ 乘上 $1=Cf+Dg$，得到 $A$ 是 $g$ 的倍数，次数太大。对 $B$ 也一样，所以 $A,B$ 都只能是 $0$，矛盾。
+
++++
+
++++ Resultant zero over $\mathbb{R}$: is there a common real root? // 实数上结式为 0，一定有公共实根吗？
+
+No. $x^2+1$ and $x^3+x$ have the common factor $x^2+1$, but no real root. Over $\mathbb{C}$ the answer is yes, by the fundamental theorem of algebra.
+// 不一定。在复数上才一定，因为非常数的公因式在 $\mathbb{C}$ 上必有根。
+
++++
+
++++ What is the connection to the discriminant? // 和判别式的关系？
+
+A multiple root of $f$ is a common root of $f$ and $f'$. For $ax^2+bx+c$ we get $\mathrm{Res}(f,f')=-a(b^2-4ac)$.
+// 重根就是 $f$ 和 $f'$ 的公共根。
+
++++
+
++++ Does every root of $\mathrm{Res}(f,g;x)$ extend to a solution? // 结式的每个根都能补成解吗？
+
+Over $\mathbb{C}$ yes, unless both leading coefficients vanish there. Example: $xy-1$ and $xy+y-1$ give $y^2$, but $y=0$ has no solution.
+// 除非两个首项系数同时为 $0$。准备好这个反例。
+
++++
+
++++ What changes for three polynomials? // 三个多项式呢？
+
+Pairwise resultants are not enough: the root sets $\{1,2\},\{1,3\},\{3,2\}$ overlap in pairs but not together. Use $\mathrm{Res}(f_1,\ u_2f_2+u_3f_3)$ instead.
+// 两两检查不够，要用新字母混合后再测。
+
++++`},
+
+  {name:'Cards 复习卡片', min:1, html:T`
+There are 17 short cards. Go through them once today. They come back after 1, 3, 7 and 14 days.
+// 一共 17 张小卡片。今天先过一遍，之后隔 1、3、7、14 天再出现。
+
+<p><button class="btn main" id="addCards">加入复习并开始</button></p>`}
+  ],
+  derive:{},
   speech:[
-    'The resultant tells us whether two polynomials share a factor, without computing their roots.',
-    'The idea is this: $f$ and $g$ have a common factor if and only if there are $A$ and $B$, not both zero, with $Af+Bg=0$, $\\deg A<\\deg g$ and $\\deg B<\\deg f$.',
-    'Comparing coefficients turns this into a homogeneous linear system with $\\deg f+\\deg g$ equations and as many unknowns.',
-    'The matrix of this system is the Sylvester matrix, and its determinant is the resultant.',
-    'So the resultant is zero if and only if the system has a non-trivial solution, that is, if and only if $f$ and $g$ have a common factor.',
-    'For example, for $x^2-3x+2$ and $x-a$ the resultant is $a^2-3a+2$, which is zero exactly for $a=1$ and $a=2$.'],
-
+    T`The resultant tells us whether two polynomials have a common factor, and we do not need their roots. // 先说它是干什么的。`,
+    T`The idea: $f$ and $g$ have a common factor if and only if $Af+Bg=0$ for some $A,B$, not both zero, with $\deg A<\deg g$ and $\deg B<\deg f$. // 核心引理。`,
+    T`Comparing coefficients gives a homogeneous linear system with $\deg f+\deg g$ equations and the same number of unknowns. // 比较系数，变成线性方程组。`,
+    T`The matrix of this system is the Sylvester matrix. Its determinant is the resultant. // 给矩阵和行列式起名字。`,
+    T`So the resultant is zero if and only if there is a non-zero solution, that is, if and only if there is a common factor. // 得出结论。`,
+    T`For example, $x^2-3x+2$ and $x-a$ give $a^2-3a+2$. This is zero exactly for $a=1$ and $a=2$, the two roots of the first polynomial. // 立刻举例。`,
+    T`One application is the discriminant: $f$ has a double root exactly when $\mathrm{Res}(f,f')=0$. // 应用一。`,
+    T`The other is elimination: for a system in $x$ and $y$, $\mathrm{Res}(f,g;x)$ contains only $y$. We solve it and go back to find $x$. // 应用二。`],
   cards:[
-    ['r1','结式想干什么？用一句话说。','不解根，直接用系数判断两个多项式有没有公因式。<br><span class="en">It tests for a common factor using only the coefficients.</span>'],
-    ['r2','$\\mathrm{Res}(f,g)=0$ 当且仅当……','$f$ 和 $g$ 有非常数的公因式。在 $\\mathbb{C}$ 上，就是有公共根。'],
-    ['r3','引理 3.2.2 里，$A$ 和 $B$ 要满足哪三个条件？','$Af+Bg=0$；$\\deg A<\\deg g,\\ \\deg B<\\deg f$；$(A,B)\\neq(0,0)$。'],
-    ['r4','为什么要限制 $A,B$ 的次数？','否则 $A=g,\\ B=-f$ 永远成立，什么也检测不出来。'],
-    ['r5','$\\deg f=3,\\ \\deg g=2$。Sylvester 矩阵多大？$f$ 占几列？','$5\\times5$。$f$ 占 $2$ 列（$\\deg g$ 列），$g$ 占 $3$ 列。'],
-    ['r6','写出 $x^2-3x+2$ 和 $x-a$ 的 Sylvester 矩阵。','$$\\begin{pmatrix}1&1&0\\\\-3&-a&1\\\\2&0&-a\\end{pmatrix}$$'],
-    ['r10','怎么写 Sylvester 矩阵？说出口诀。','大小相加；对方几次写几列；每列下移一格；空格填 $0$。<br><span class="en">Size $\\deg f+\\deg g$; $f$ gets $\\deg g$ columns, $g$ gets $\\deg f$ columns; shift each column down by one; fill with zeros.</span>'],
-    ['r7','判别式和结式有什么关系？','重根就是 $f$ 和 $f\'$ 的公共根。$\\mathrm{Res}(f,f\')=-a(b^2-4ac)$，其中 $f=ax^2+bx+c$。'],
-    ['r8','举一个结式为 $0$、但没有公共实根的例子。','$x^2+1$ 和 $x^3+x$：公因式是 $x^2+1$，公共根是 $\\pm i$。'],
-    ['r9','中英德三种说法：结式、公因式、互素','resultant, common factor, coprime<br>Resultante, gemeinsamer Faktor, teilerfremd']
+    ['r1',T`What does the resultant do? One sentence. // 一句话：结式干什么？`,T`It decides from the coefficients alone whether two polynomials have a common factor. // 只用系数判断有没有公因式。`],
+    ['r17',T`The big idea of the resultant in one sentence? // 一句话说出宏观思路`,T`It turns a nonlinear question about roots into a linear question about coefficients. // 把根的非线性问题变成系数的线性问题。`],
+    ['r2',T`$\mathrm{Res}(f,g)=0\iff$ …`,T`$f$ and $g$ have a non-constant common factor. Over $\mathbb{C}$: a common root. // 有非常数公因式；在 $\mathbb{C}$ 上就是有公共根。`],
+    ['r3',T`Key lemma: which three conditions do $A$ and $B$ satisfy? // 引理里 $A,B$ 的三个条件？`,T`$Af+Bg=0$; $\deg A<\deg g,\ \deg B<\deg f$; $(A,B)\neq(0,0)$.`],
+    ['r4',T`Why must $A$ and $B$ have small degree? // 为什么限制次数？`,T`Otherwise $A=g,\ B=-f$ always works. // 否则永远成立，检测不出东西。`],
+    ['r5',T`$\deg f=3,\ \deg g=2$. Size of the matrix? How many columns of $f$? // 矩阵多大？$f$ 占几列？`,T`$5\times5$, with $2$ columns of $f$ and $3$ of $g$. // $f$ 的列数等于对方的次数。`],
+    ['r10',T`Say the rule for writing the Sylvester matrix. // 说出写矩阵的口诀`,T`Add the degrees; each gets as many columns as the other's degree; shift down by one; fill with $0$. // 大小相加，对方几次写几列，每列下移一格，空格填 $0$。`],
+    ['r6',T`Write the Sylvester matrix of $x^2-3x+2$ and $x-a$. // 写出矩阵`,T`$$\begin{pmatrix}1&1&0\\-3&-a&1\\2&0&-a\end{pmatrix}$$`],
+    ['r11',T`$\mathrm{Res}(x-a,\ f)=$ ? // 一次式在前面，结式是什么？`,T`$f(a)$. Example: $\mathrm{Res}(x-3,\ x^2-3x+2)=2$. // 把根代进去。`],
+    ['r12',T`$\mathrm{Res}(g,f)$ and $\mathrm{Res}(f,g)$: what is the difference? // 交换顺序会怎样？`,T`Only the sign $(-1)^{\ell m}$. // 两个次数都是奇数时才变号。`],
+    ['r13',T`Method C: how do you make the degree smaller? // 怎样降次？`,T`Replace $f$ by its remainder modulo $g$. If $g$ starts with $1$, no extra factor appears in $\mathrm{Res}(g,\cdot)$. // 换成除以 $g$ 的余式。`],
+    ['r14',T`Resultant in terms of the roots (both monic)? // 用根怎么写结式？`,T`$\mathrm{Res}(f,g)=\prod_{i,j}(a_i-b_j)$, all differences of roots. // 所有根的差相乘。`],
+    ['r7',T`When does $f$ have a multiple root? What happens for $ax^2+bx+c$? // 什么时候有重根？`,T`When $\mathrm{Res}(f,f')=0$. For the quadratic: $-a(b^2-4ac)$.`],
+    ['r8',T`Resultant $0$, but no common real root: an example? // 举例`,T`$x^2+1$ and $x^3+x$. The common roots are $\pm i$.`],
+    ['r15',T`Which equation shows that every solution satisfies $\mathrm{Res}(f,g;x)=0$? // 哪个等式说明解一定满足它？`,T`$Af+Bg=\mathrm{Res}(f,g;x)$. At a solution the left side is $0$. // 左边在解上等于 $0$。`],
+    ['r16',T`Give an example where a root of the resultant gives no solution. // 结式的根骗人的例子？`,T`$xy-1$ and $xy+y-1$: $\mathrm{Res}=y^2$, but $y=0$ has no solution. Both leading coefficients vanish. // 两个首项系数同时为 $0$。`],
+    ['r9',T`English and German: 结式、公因式、互素、重根`,T`resultant, common factor, coprime, multiple root<br><i lang="de">Resultante, gemeinsamer Faktor, teilerfremd, mehrfache Nullstelle</i>`]
   ]
 };
 
-/* 题目：type num = 填数（顺序不限），mc = 选择。why 在作答后显示。 */
+/* 题目：num = 填数（顺序不限），mc = 选择，mat = 填矩阵。why 在作答后显示。 */
 window.QUIZ = {
-  'r-warm':{type:'num', q:'$f=x^2-3x+2,\\ g=x-a$ 有公共根时，$a$ 是多少？填两个值，用逗号隔开。', ans:[1,2], why:'$a=1$ 和 $a=2$。$g$ 的根必须落在 $f$ 的根上。', hint:'$f$ 的根是哪两个？'},
-  'r-v1':{type:'num', q:'把 $g$ 换成 $x+a$。$a$ 取什么值时和 $f=x^2-3x+2$ 有公共根？（两个值）', ans:[-1,-2], why:'$g$ 的根是 $-a$，要等于 $1$ 或 $2$，所以 $a=-1$ 或 $-2$。', hint:'$x+a$ 的根不是 $a$。'},
-  'r-v2':{type:'num', q:'$f=x^2-5x+6,\\ g=x-4$。结式是多少？', ans:[2], why:'和一次式 $x-4$ 的结式就是代入：$f(4)=16-20+6=2$。不是 $0$，没有公共根。', hint:'$\\mathrm{Res}(f,\\,x-a)=f(a)$'},
-  'r-v3':{type:'num', q:'$f=x^2+bx+1$ 有重根时，$b$ 是多少？（两个值）', ans:[2,-2], why:'$f\'=2x+b$，$\\mathrm{Res}(f,f\')=4-b^2$。令它为 $0$，得 $b=\\pm2$。这就是判别式条件 $b^2-4=0$。', hint:'重根是 $f$ 和 $f\'$ 的公共根。'},
-  'r-v4':{type:'num', q:'用结式消去 $x$：$x^2+y^2=5,\\ x+y=3$。$y$ 可以是哪些值？（两个值）', ans:[1,2], why:'$g=x-(3-y)$，所以代入 $x=3-y$：$(3-y)^2+y^2-5=2(y-1)(y-2)$。解是 $(2,1)$ 和 $(1,2)$，也就是圆和直线的两个交点。', hint:'把 $g$ 看成 $x-(3-y)$，结式就是代入 $x=3-y$。'},
-  'r-m1':{type:'mat', q:'自己写一张：$f=x^2+5,\\ g=3x^2-x+4$。从高次往低次写，先写 $f$ 的列。空着的格子算 $0$。', ans:[[1,0,3,0],[0,1,-1,3],[5,0,4,-1],[0,5,0,4]], why:'$f$ 缺了 $x$ 项，但系数 $0$ 也要占一格，所以 $f$ 的列是 $1,0,5$。两个都是 2 次，各写 2 列，共 $4\\times4$。', hint:'标红的格子不对。$f$ 的三个系数是 $1,0,5$，别漏掉中间的 $0$；第二列整体下移一格。'},
-  'r-v5':{type:'mc', q:'$\\deg f=3,\\ \\deg g=2$。Sylvester 矩阵里有几列是 $f$ 的系数？', opts:['1 列','2 列','3 列','5 列'], ans:1, why:'$f$ 的列数等于 $A$ 的系数个数。$\\deg A<\\deg g=2$，所以 $A$ 有 $2$ 个系数，$f$ 占 $2$ 列。', hint:'每一列对应 $A$ 或 $B$ 的一个系数。'},
-  'r-v6':{type:'mc', q:'在 $\\mathbb{R}$ 上算出 $\\mathrm{Res}(f,g)=0$。下面哪句一定对？', opts:['$f$ 和 $g$ 有公共实根','$f$ 和 $g$ 有非常数公因式','$f=g$','$f$ 或 $g$ 是零多项式'], ans:1, why:'结式为 $0$ 只保证有公因式。公因式可能是 $x^2+1$ 这样没有实根的多项式。', hint:'想想 $x^2+1$ 和 $x^3+x$。'}
+  'r-warm':{type:'num', q:T`Give the two values of $a$, separated by a comma. // 填两个 $a$ 的值，用逗号隔开。`, ans:[1,2], why:T`$a=1$ and $a=2$, because $f=(x-1)(x-2)$. // $g$ 的根必须落在 $f$ 的根上。`, hint:T`What are the two roots of $f$? // $f$ 的根是哪两个？`},
+  'r-m1':{type:'mat', q:T`Write the matrix for $f=x^2+5,\ g=3x^2-x+4$. High powers first, $f$ first. Empty cells count as $0$. // 从高次往低次写，先写 $f$。空着的格子算 $0$。`, ans:[[1,0,3,0],[0,1,-1,3],[5,0,4,-1],[0,5,0,4]], why:T`$f$ has no $x$ term, but the coefficient $0$ needs a cell too: $1,0,5$. // 缺的项也要占一格。两个都是 2 次，各写 2 列。`, hint:T`The red cells are wrong. The coefficients of $f$ are $1,0,5$. The second column is shifted down by one. // 标红的格子不对。别漏掉中间的 $0$，第二列整体下移一格。`},
+  'r-m2':{type:'mat', q:T`Different degrees: $f=x^3-2x+4,\ g=2x+1$. // 次数不同的情况。先想 $f$ 写几列、$g$ 写几列。`, ans:[[1,2,0,0],[0,1,2,0],[-2,0,1,2],[4,0,0,1]], why:T`$\deg g=1$, so $f$ gets one column: $1,0,-2,4$. $\deg f=3$, so $g$ gets three. // $f$ 写 1 列，$g$ 写 3 列，每次下移一格。`, hint:T`$f$ gets only one column, because $\deg g=1$. Do not forget the missing $x^2$ term. // $f$ 只写 1 列，而且缺 $x^2$ 项要补 $0$。`},
+  'r-v5':{type:'mc', q:T`$\deg f=3,\ \deg g=2$. How many columns contain the coefficients of $f$? // 有几列是 $f$ 的系数？`, opts:['1','2','3','5'], ans:1, why:T`$\deg A<\deg g=2$, so $A$ has $2$ coefficients and $f$ gets $2$ columns. // $f$ 的列数等于对方的次数。`, hint:T`Each column belongs to one coefficient of $A$ or $B$. // 每一列对应 $A$ 或 $B$ 的一个系数。`},
+  'r-v1':{type:'num', q:T`Now $g=x+a$. For which $a$ is there a common root with $f=x^2-3x+2$? (two values) // 把 $g$ 换成 $x+a$，填两个值。`, ans:[-1,-2], why:T`The root of $g$ is $-a$. It must be $1$ or $2$, so $a=-1$ or $a=-2$. // $g$ 的根是 $-a$。`, hint:T`The root of $x+a$ is not $a$. // $x+a$ 的根不是 $a$。`},
+  'r-p1':{type:'mc', q:T`$f=(x-1)(x-4),\ g=(x-4)(x+2)$. Which $A,B$ show the common factor? // 哪一组小倍数能让它们抵消？`, opts:[T`$A=x+2,\ B=-(x-1)$`,T`$A=x-1,\ B=-(x+2)$`,T`$A=g,\ B=-f$`,T`$A=x-4,\ B=-(x-4)$`], ans:0, why:T`$A=-g/h$ and $B=f/h$ up to sign, with $h=x-4$. Each one takes the part that the other is missing. // 互相补上对方缺的那部分。第三组次数太大，不算数。`, hint:T`$f$ needs the factor that only $g$ has. // $f$ 缺的是 $g$ 独有的那个因式。`},
+  'r-v6':{type:'mc', q:T`Over $\mathbb{R}$ you find $\mathrm{Res}(f,g)=0$. What is certainly true? // 在实数上算出结式为 $0$，哪句一定对？`, opts:[T`$f$ and $g$ have a common real root // 有公共实根`,T`$f$ and $g$ have a non-constant common factor // 有非常数公因式`,T`$f=g$`,T`$f$ or $g$ is the zero polynomial // 有一个是零多项式`], ans:1, why:T`The factor may be $x^2+1$, which has no real root. // 公因式可能没有实根。`, hint:T`Think of $x^2+1$ and $x^3+x$. // 想想这一对。`},
+  'r-p2':{type:'mc', q:T`Why do we require $\deg A<\deg g$ and $\deg B<\deg f$? // 为什么限制次数？`, opts:[T`To keep the matrix small // 让矩阵小一点`,T`Otherwise $A=g,\ B=-f$ always works // 否则永远有解`,T`Because $f$ and $g$ are monic // 因为首项系数是 1`], ans:1, why:T`$gf-fg=0$ for all $f,g$. Without the bound the condition would always be true. // 不限制的话，这个条件永远成立，没有信息。`, hint:T`Find $A,B$ that work for every pair $f,g$. // 找一组对任何 $f,g$ 都成立的 $A,B$。`},
+  'r-v2':{type:'num', q:T`$\mathrm{Res}(x-4,\ x^2-5x+6)=$ ?`, ans:[2], why:T`$f(4)=16-20+6=2$. Not $0$, so there is no common root. // 代入 $4$。`, hint:T`$\mathrm{Res}(x-a,\ f)=f(a)$`},
+  'r-a1':{type:'num', q:T`$\mathrm{Res}(2x-1,\ x^2+x+1)=$ ?`, ans:[7], why:T`The root is $\tfrac12$: $\ 2^2\left(\tfrac14+\tfrac12+1\right)=1+2+4=7$. // 代入 $\tfrac12$，再乘 $2^2$。`, hint:T`Put in $\tfrac12$, then multiply by $2^{\deg f}=4$. // 别忘了乘 $2^{\deg f}$。`},
+  'r-b1':{type:'num', q:T`Compute with a determinant: $\mathrm{Res}(x^2+2x+3,\ 2x+1)=$ ? // 用 $3\times3$ 行列式算。`, ans:[9], why:T`$\det\begin{pmatrix}1&2&0\\2&1&2\\3&0&1\end{pmatrix}=(1+12+0)-(0+0+4)=9.$ // 也可以用方法 A 检查：$4\left(\tfrac14-1+3\right)=9$。`, hint:T`One column $1,2,3$, then two columns of $2,1$. Use Sarrus. // $f$ 写 1 列，$g$ 写 2 列。`},
+  'r-c1':{type:'num', q:T`Divide first: $\mathrm{Res}(x^2+1,\ x^3+2x+3)=$ ? // 先做除法再算。`, ans:[10], why:T`$x^3+2x+3=x(x^2+1)+(x+3)$. Then $\mathrm{Res}(x^2+1,\ x+3)=(-3)^2+1=10$. // 余式是 $x+3$，代入 $-3$。`, hint:T`The remainder after division by $x^2+1$ is $x+3$. // 余式是 $x+3$。`},
+  'r-d1':{type:'num', q:T`$f$ has the roots $0$ and $2$, $g$ has the roots $1$ and $5$. Both are monic. $\mathrm{Res}(f,g)=$ ? // 首项系数都是 $1$。`, ans:[-15], why:T`$(0-1)(0-5)(2-1)(2-5)=5\cdot(-3)=-15$. // 四个差相乘。`, hint:T`Multiply the four differences $a_i-b_j$. // 是 $f$ 的根减 $g$ 的根。`},
+  'r-v3':{type:'num', q:T`For which $b$ does $f=x^2+bx+1$ have a double root? (two values) // 填两个值。`, ans:[2,-2], why:T`$\mathrm{Res}(f,f')=-(b^2-4)=0$ gives $b=\pm2$. // 就是判别式为 $0$。`, hint:T`$\mathrm{Res}(f,f')=-a(b^2-4ac)$`},
+  'r-e1':{type:'mc', q:T`$f=x^7-2x+1$ and $g=x-1$. Which method is fastest? // 哪种方法最快？`, opts:[T`An $8\times8$ determinant // 行列式`,T`Put $x=1$ into $f$ // 代入`,T`Find all roots of $f$ // 求出全部根`], ans:1, why:T`$f(1)=1-2+1=0$, so the resultant is $0$ and $x-1$ is a common factor. // 一次式就代入。`, hint:T`One polynomial is linear. // 有一个是一次式。`},
+  'r-e2':{type:'num', q:T`$\mathrm{Res}(x^2-3x+2,\ x^2-5x+4)=$ ?`, ans:[0], why:T`Both contain $x-1$: $(x-1)(x-2)$ and $(x-1)(x-4)$. // 看出公因式，就不用算行列式了。`, hint:T`Try to factor before you compute. // 先试着因式分解。`},
+  'r-e3':{type:'num', q:T`$x^3-12x+q$ has a multiple root. Which $q$ are possible? (two values) // 有重根时 $q$ 是多少？`, ans:[16,-16], why:T`$4\cdot(-12)^3+27q^2=0$, so $q^2=256$ and $q=\pm16$. // 例如 $q=16$ 时重根是 $2$：$(x-2)^2(x+4)$。`, hint:T`$4p^3+27q^2=0$ with $p=-12$.`},
+  'r-f1':{type:'mc', q:T`$f=3x^2y-xy^2+4x+y-6$. What are its coefficients as a polynomial in $x$? // 看成 $x$ 的多项式，系数是？`, opts:[T`$3y,\ -y^2+4,\ y-6$`,T`$3,\ -1,\ 4,\ 1,\ -6$`,T`$3y,\ -y^2,\ 4,\ y-6$`,T`$3x^2,\ -x,\ 4x-6$`], ans:0, why:T`$x^2$: $3y$. $\ x$: $-y^2+4$. $\ 1$: $y-6$. // 把含 $x$ 的两项合并，才是 $x$ 的系数。`, hint:T`Collect both terms with $x^1$. // 含一次 $x$ 的有两项，要合并。`},
+  'r-f2':{type:'mc', q:T`Why does every common solution $(x_0,y_0)$ satisfy $\mathrm{Res}(f,g;x)(y_0)=0$? // 为什么公共解一定满足它？`, opts:[T`Because $Af+Bg=\mathrm{Res}(f,g;x)$ and $f=g=0$ there // 因为结式是 $f,g$ 的组合`,T`Because the determinant is always $0$ // 因为行列式总是 $0$`,T`Because $x_0=y_0$ // 因为两个坐标相等`], ans:0, why:T`At the solution the left side is $A\cdot0+B\cdot0=0$. // 左边等于 $0$，右边也是。`, hint:T`Look at Proposition 3.2.10. // 看命题 3.2.10。`},
+  'r-t1':{type:'mc', q:T`$r(y)=\mathrm{Res}(f,g;x)$ has the root $y=0$. When must you be suspicious? // 什么时候要怀疑这个根？`, opts:[T`When both leading coefficients in $x$ are $0$ at $y=0$ // 两个首项系数同时为 $0$`,T`When $y=0$ is a double root of $r$ // 它是 $r$ 的重根`,T`Always, roots of $r$ never help // 任何时候都不可信`], ans:0, why:T`Then the condition $a_0\neq0,\ b_0\neq0$ is broken, as for $xy-1$ and $xy+y-1$. // 定义的条件被破坏了。`, hint:T`Which condition is in the definition? // 定义里要求了什么？`},
+  'r-v4':{type:'num', q:T`Eliminate $x$: $x^2-y=0,\ x+y=2$. Which values can $y$ take? // $y$ 可以是哪些值？（两个）`, ans:[1,4], why:T`$x=2-y$ gives $(2-y)^2-y=y^2-5y+4=(y-1)(y-4)$. The points are $(1,1)$ and $(-2,4)$. // 一次式，用代入最快。`, hint:T`The second equation is linear in $x$. // 第二个方程关于 $x$ 是一次的。`},
+  'r-g1':{type:'num', q:T`$x^2+y^2=10,\ xy=3$. Give all possible $y$. (four values) // 填四个值。`, ans:[1,-1,3,-3], why:T`$r=y^4-10y^2+9=(y^2-1)(y^2-9)$. The points are $(3,1),(-3,-1),(1,3),(-1,-3)$. // 和课文里的圆与双曲线同一个套路。`, hint:T`$\det\begin{pmatrix}1&y&0\\0&-3&y\\y^2-10&0&-3\end{pmatrix}$`},
+  'r-g2':{type:'num', q:T`Which $y$ belongs to a **real** solution of $x^2-y=0,\ x^2+y^2=6$? // 哪个 $y$ 对应实数解？`, ans:[2], why:T`Subtract: $y^2+y-6=(y-2)(y+3)$. For $y=-3$ we would need $x^2=-3$, so only $y=2$ is real. // $y=-3$ 时 $x$ 不是实数。`, hint:T`You get two values of $y$. Check whether $x^2=y$ is possible. // 会得到两个 $y$，检查 $x^2=y$ 有没有实数解。`},
+  'r-g3':{type:'mc', q:T`Three polynomials, all pairwise resultants are $0$. Do they have a common root? // 三个多项式两两结式为 $0$，三个一定有公共根吗？`, opts:[T`Yes, always // 一定有`,T`Not necessarily // 不一定`], ans:1, why:T`Root sets $\{1,2\},\{1,3\},\{3,2\}$. Every pair overlaps, but there is no number in all three. // 两两有交集，三个没有。`, hint:T`Remember trap 3. // 想想陷阱 3。`}
 };
