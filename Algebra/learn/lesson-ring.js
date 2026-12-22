@@ -659,6 +659,9 @@ This is **induction** on the number of variables. Write $P(n)$ for the sentence:
 - **We may use:** $P(n-1)$, for some $n\ge2$. // 归纳假设：$n-1$ 个变量时已经成立，可以直接用。
 - **We must show:** $P(n)$. // 要证：$n$ 个变量时也成立。
 
+**Careful: we do not assume that any coefficient is $0$.** $n$ counts **variables**, not terms. We assume a **rule**: “if a polynomial in $n-1$ variables is $0$ everywhere, then its coefficients are $0$.” To use it on $g_i$, we must first show that $g_i$ is $0$ everywhere (steps 2 to 4). Only then does the rule give coefficients $0$ (step 5).
+// **注意：我们没有假设任何系数是 $0$。**$n$ 数的是**变量**个数，不是项数。假设的是一条**规则**：“$n-1$ 个变量的多项式，**如果**处处为 $0$，**那么**系数全是 $0$”。想对 $g_i$ 用它，要先证明 $g_i$ 处处为 $0$（第 2 到 4 步），然后规则才给出系数是 $0$（第 5 步）。
+
 So let $f$ have $n$ variables and be $0$ everywhere. On the right is the same step for $n=3$, with unknown numbers $p,q,r,s$.
 // 设 $f$ 有 $n$ 个变量，处处为 $0$。右边一列是 $n=3$ 的例子，$p,q,r,s$ 是未知的系数。
 
@@ -667,7 +670,7 @@ So let $f$ have $n$ variables and be $0$ everywhere. On the right is the same st
 <tr><td>2. Fix the first $n-1$ variables<span class="zhn">按住前 $n-1$ 个</span></td><td>only $x_n$ moves, the $g_i$ become numbers<span class="zhn">只有 $x_n$ 在变，$g_i$ 变成一个个数</span></td><td>$x=a,\ y=b$: only $z$ moves<span class="zhn">$(pa+qb)\,z+(ra+s)$</span></td></tr>
 <tr><td>3. Use $P(1)$<span class="zhn">用②</span></td><td>$0$ for every $x_n$, so all these numbers are $0$<span class="zhn">一个变量，处处为 $0$，所以系数都是 $0$</span></td><td>$pa+qb=0$ and $ra+s=0$</td></tr>
 <tr><td>4. The fixed point was arbitrary<span class="zhn">按住的点是任意的</span></td><td>so each $g_i$ is $0$ <b>everywhere</b><span class="zhn">所以每个 $g_i$ 自己也处处为 $0$</span></td><td>true for all $a,b$<span class="zhn">对所有 $a,b$ 都对</span></td></tr>
-<tr class="hit"><td>5. Use $P(n-1)$<span class="zhn">用归纳假设</span></td><td>$g_i$ has $n-1$ variables, so it is the zero polynomial<span class="zhn">$g_i$ 只有 $n-1$ 个变量，所以它是零多项式</span></td><td>$P(2)$ gives $p=q=0$ and $r=s=0$</td></tr>
+<tr class="hit"><td>5. Use $P(n-1)$<span class="zhn">用归纳假设</span></td><td>$g_i$ has $n-1$ variables <b>and</b> is $0$ everywhere (step 4), so it is the zero polynomial<span class="zhn">$g_i$ 只有 $n-1$ 个变量，<b>并且</b>第 4 步已证它处处为 $0$，所以它是零多项式</span></td><td>$P(2)$ gives $p=q=0$ and $r=s=0$</td></tr>
 <tr><td>6. Put it back<span class="zhn">代回去</span></td><td>all $g_i=0$, so $f$ is the zero polynomial<span class="zhn">$f$ 是零多项式，$P(n)$ 成立</span></td><td>$f=0$</td></tr></tbody></table></div>
 
 **Why this is enough.** $P(1)$ gives $P(2)$, $P(2)$ gives $P(3)$, and so on. Like dominoes, every $n$ is reached.
