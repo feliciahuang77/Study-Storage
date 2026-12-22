@@ -1299,8 +1299,8 @@ No. You assume it for **one** $n$ and prove it for the **next** one. You prove t
 <tr class="hit"><td>$P(n-1)$, $n\ge2$</td><td>$P(n)$</td><td>you **take away** something: one root, one variable<span class="zhn">手里有大小为 $n$ 的对象，拆掉一块变小</span></td><td>roots of a polynomial (1.5.3), zero function (1.1), Dickson's lemma (2.3)</td></tr>
 <tr><td>$P(j)$ for **all** $j<n$ from the start on<span class="zhn">比 $n$ 小的全部成立</span></td><td>$P(n)$</td><td>the smaller piece may be much smaller, not just by $1$<span class="zhn">拆完不一定刚好小 $1$，叫强归纳</span></td><td>every $n\ge2$ is a product of primes: $12=3\cdot4$ uses $3$ and $4$, not $11$</td></tr></tbody></table></div>
 
-The German script writes most of its inductions in the second form: “let $n\ge2$ and let the claim be verified for $n-1$”. This fits, because its proofs remove a root or a variable.
-// 德语讲义里的归纳大多用第二种写法，因为那些证明都是拆掉一个根或一个变量。口试时照这个写最稳妥。
+The German script uses the second form in 1.1, 1.5.3 and 2.3: “let $n\ge2$ and let the claim be verified in dimension $n-1$”. These proofs remove a root or a variable. In 3.3 and Appendix A.4 it uses the third form.
+// 德语讲义在 1.1、1.5.3、2.3 用第二种写法，因为那些证明都是拆掉一个根或一个变量；3.3 和附录 A.4 用第三种。口试讲这些证明时，照讲义的写法最稳妥。
 
 !! Check that the first step reaches the start. Base case $n=1$ and step from $n-1$ to $n$ for $n\ge2$: the first arrow is $P(1)\Rightarrow P(2)$. No gap.
 // 起点和递推要接得上：起点是 $n=1$，递推就要从 $n\ge2$ 开始，这样第一步正好是 $P(1)\Rightarrow P(2)$，中间不缺。
