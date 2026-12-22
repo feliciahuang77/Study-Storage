@@ -591,13 +591,16 @@ To test $f(x,y)$, hold $x$ still and let only $y$ move. Each slice is a polynomi
 <tr><td>“$\Rightarrow$” necessary 必要性</td><td>$f$ is the zero polynomial, so $f(a)=0$ for all $a$<span class="zhn">系数全是 $0$，所以处处为 $0$</span></td><td>one line 一行；any field 任何域都对</td></tr>
 <tr><td>“$\Leftarrow$” sufficient 充分性</td><td>$f(a)=0$ for all $a$, so $f$ is the zero polynomial<span class="zhn">处处为 $0$，所以系数全是 $0$</span></td><td>the real work 真正要证的；needs an infinite field 需要无限域</td></tr></tbody></table></div>
 
-### The proof in four parts // 整个证明分四步
+### The proof: ①, ②, ④, with ③ as a warm-up // 整个证明：①②④，③ 只是热身
 
 <div class="scrollx"><table class="map"><thead><tr><th>Part 部分</th><th>What it shows 证什么</th><th>What it uses 靠什么</th></tr></thead><tbody>
 <tr><td>① “$\Rightarrow$”</td><td>coefficients $0$, so values $0$<span class="zhn">系数全是 $0$，所以处处为 $0$</span></td><td>just put in 直接代入</td></tr>
 <tr><td>② “$\Leftarrow$”, $1$ variable</td><td>values $0$, so coefficients $0$<span class="zhn">处处为 $0$，所以系数全是 $0$</span></td><td>at most $m$ roots, and $k$ is infinite<span class="zhn">根最多 $m$ 个，域却无限</span></td></tr>
-<tr><td>③ “$\Leftarrow$”, $2$ variables</td><td>the step from $1$ to $2$<span class="zhn">从 $1$ 个推到 $2$ 个，看清楚做法</span></td><td>slices, and ② twice<span class="zhn">切片，用两次②</span></td></tr>
+<tr><td>③ “$\Leftarrow$”, $2$ variables<br><b>optional</b> 可省略</td><td>the step from $1$ to $2$<span class="zhn">从 $1$ 个推到 $2$ 个，看清楚做法</span></td><td>slices, and ② twice<span class="zhn">切片，用两次②</span></td></tr>
 <tr><td>④ “$\Leftarrow$”, $n$ variables</td><td>the step from $n-1$ to $n$<span class="zhn">从 $n-1$ 个推到 $n$ 个，归纳法</span></td><td>slices, ②, and the case $n-1$<span class="zhn">切片，用一次②，再用归纳假设</span></td></tr></tbody></table></div>
+
+**The complete proof is ① + ② + ④.** Induction needs one start, $n=1$, and one step, from $n-1$ to $n$. So ③ can be left out.
+// **完整的证明是①+②+④。**归纳法只要一个起点 $n=1$，再加一步“从 $n-1$ 到 $n$”，所以③可以省略。
 
 Only ② needs the infinite field directly. ③ and ④ use it through ②.
 // 只有②直接用到“域无限”，③和④是通过②间接用到的。
@@ -626,7 +629,10 @@ Let $f\in k[x]$ with $f(a)=0$ for all $a\in k$. Suppose $f$ is **not** the zero 
 
 +++
 
-+++ Full proof, part 3: “$\Leftarrow$” for two variables // 完整证明③：充分性，两个变量
++++ Part 3 (optional): “$\Leftarrow$” for two variables // ③（可省略）：充分性，两个变量，帮助理解
+
+**You may skip this part in the exam.** Induction needs only the start $n=1$ (part 2) and the step from $n-1$ to $n$ (part 4). The case $n=2$ is that step for $n=2$, so part 4 already contains it. It is here only to show the idea with few letters.
+// **这一部分考试时可以省略。**归纳法只需要起点 $n=1$（②）和“从 $n-1$ 到 $n$”（④）。$n=2$ 就是④里取 $n=2$，已经包含在内。放在这里，只是用较少的字母先看懂做法。
 
 Let $f(x,y)=0$ for all $x,y\in k$. **Sort $f$ by powers of $y$.** For example:
 // 先按 $y$ 的幂整理，系数里只剩 $x$。例如：
