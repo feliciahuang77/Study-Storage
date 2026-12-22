@@ -169,7 +169,7 @@ One example for all rows: $A=\begin{pmatrix}1&-1&0\\0&1&-1\end{pmatrix}$, unless
 <div class="scrollx"><table class="map"><thead><tr><th>Word 词</th><th>Definition 定义</th><th>Example 例子</th></tr></thead><tbody>
 <tr><td><b>vector space $k^n$</b> 向量空间</td><td>lists of $n$ numbers, with $u+v$ and $\lambda u$<span class="zhn">$n$ 个数排成一列，能相加，能乘一个数</span></td><td>$\mathbb{R}^3$</td></tr>
 <tr><td><b>linear equation</b> 线性方程</td><td>$a_1x_1+\dots+a_nx_n=b$: no $x_1^2$, no $x_1x_2$. Homogeneous if $b=0$<span class="zhn">每个未知数只乘一个数再相加。$b=0$ 时叫齐次</span></td><td>$x-y=0$</td></tr>
-<tr><td><b>null space, kernel</b> 零空间、核</td><td>$\ker A=\{x\in k^n:\ Ax=0\}$, always a linear subspace<span class="zhn">乘上 $A$ 变成 $0$ 的所有向量，一定是子空间</span></td><td>$x-y=0,\ y-z=0$: the line $x=y=z$</td></tr>
+<tr><td><b>null space, kernel</b> 零空间、核</td><td>$\ker A=\{x\in k^n:\ Ax=0\}$, always a linear subspace<span class="zhn">乘上 $A$ 变成 $0$ 的所有向量，一定是子空间</span></td><td>$x-y=0,\ y-z=0$: all points $(t,t,t)$, a line<span class="zhn">$t$ 随便取：$(0,0,0),(1,1,1),(2,2,2),\dots$ 连成一条直线，不是一个点</span></td></tr>
 <tr><td><b>basis, dimension</b> 基、维数</td><td>a basis: independent vectors that produce all others. Dimension: how many there are<span class="zhn">基是互相独立、能组合出所有向量的一组向量，维数就是它们的个数</span></td><td>$\ker A$ has the basis $(1,1,1)$, dimension $1$</td></tr>
 <tr><td><b>rank</b> 秩</td><td>number of independent rows, that is of non-zero rows after Gauss<span class="zhn">高斯消元后剩下的非零行数，也就是真正有用的方程个数</span></td><td>$\operatorname{rank}A=2$</td></tr>
 <tr><td><b>dimension formula</b> 维数公式</td><td>$\dim\ker A=n-\operatorname{rank}A$<span class="zhn">未知数个数减去有用的方程个数</span></td><td>$3-2=1$</td></tr>
