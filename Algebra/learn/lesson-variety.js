@@ -33,7 +33,7 @@ The parabola: walk with $x=t,\ y=t^2$, or test with $y-x^2=0$.
 !! $V$ turns equations into points. $I$ turns points into equations. Both turn "bigger" into "smaller".
 // $V$ 把方程变成点，$I$ 把点变成方程，而且大小关系都会反过来。`}});
 
-window.LESSONS['l-variety'] = {concept:'variety', zh:'仿射簇', en:'Affine varieties', minutes:24,
+window.LESSONS['l-variety'] = {concept:'variety', zh:'仿射簇', en:'Affine varieties', minutes:29,
   goal:T`After this lesson you can recognise a variety, draw simple ones, and prove that unions are varieties. // 学完能认出簇，画简单的簇，并证明两个簇的并还是簇。`,
   steps:[
   {name:'Plain words 说人话', lvl:'must', min:4, html:T`
@@ -397,7 +397,7 @@ If $V\subseteq W$, every polynomial that is $0$ on $W$ is also $0$ on $V$. So $I
 // 相等就是两个方向各用一次。
 
 +++`},
-  {name:'Practice 练习与口试', lvl:'must', min:3, html:T`
+  {name:'Practice 练习与口试', lvl:'must', min:8, html:T`
 <div class="quiz" data-q="v1"></div>
 
 <div class="quiz" data-q="v2"></div>
@@ -407,6 +407,34 @@ If $V\subseteq W$, every polynomial that is $0$ on $W$ is also $0$ on $V$. So $I
 <div class="quiz" data-q="v4"></div>
 
 <div class="quiz" data-q="v5"></div>
+
+### How many points? // 点有多少个？
+
+<div class="quiz" data-q="v6"></div>
+
+<div class="quiz" data-q="v7"></div>
+
+<div class="quiz" data-q="v8"></div>
+
+### “Or”, “and”, “not” // “或”“且”“不在里面”
+
+<div class="quiz" data-q="v9"></div>
+
+<div class="quiz" data-q="v10"></div>
+
+<div class="derive" data-d="v2"></div>
+
+### Affine space and linear space // 仿射空间和线性空间
+
+<div class="quiz" data-q="v11"></div>
+
+<div class="quiz" data-q="v12"></div>
+
+<div class="quiz" data-q="v13"></div>
+
+### Ideal and variety // 理想和簇的方向
+
+<div class="quiz" data-q="v14"></div>
 
 ### Oral questions // 口试问答
 
@@ -419,8 +447,16 @@ The set of common zeros of finitely many polynomials in $k^n$. Examples: a circl
 
 +++ Is the union of infinitely many varieties a variety? // 无穷多个簇的并还是簇吗？
 
-Not always. The integers $\mathbb{Z}\subset\mathbb{R}$ are a union of points, but a non-zero polynomial has only finitely many roots. Intersections are always fine, even infinite ones.
-// 不一定，整数集就是反例。交集则永远没问题。
+Not always. The reason is **not** that a variety must be finite: a circle has infinitely many points. The reason is that infinitely many polynomials cannot be multiplied.
+// 不一定。原因**不是**“解不能有无穷多个”，圆就有无穷多个点。原因是无穷多个多项式乘不出一个多项式。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Union 并</th><th>Equation 方程</th><th>Variety? 是簇吗</th></tr></thead><tbody>
+<tr><td>$\{1\}\cup\{2\}\cup\{3\}$</td><td>$(x-1)(x-2)(x-3)=0$</td><td>yes 是</td></tr>
+<tr><td>all integers $\mathbb{Z}\subset\mathbb{R}$<br>全部整数</td><td>needs infinitely many roots<br>需要无穷多个根</td><td>no 不是</td></tr>
+<tr><td>all points of the line $\mathbb{R}$<br>直线上所有的点</td><td>$0=0$</td><td>yes 是</td></tr></tbody></table></div>
+
+A non-zero polynomial in one variable has at most as many roots as its degree. So $\mathbb{Z}$ is not a variety. Intersections are always fine, even infinite ones.
+// 一元非零多项式的根不超过次数，所以整数集不是簇。交集则永远没问题，因为只是把方程放在一起。
 
 +++
 
@@ -430,7 +466,12 @@ Not always. The integers $\mathbb{Z}\subset\mathbb{R}$ are a union of points, bu
       T`Now several equations: let $V=V(f_1,\dots,f_s)$ and $W=V(g_1,\dots,g_t)$. We need equations that say "in $V$ **or** in $W$". When is a product $0$? // “或者”用什么表示？想想乘积什么时候为 $0$。`,
       T`Take all products $f_ig_j$. If $a\in V$, all $f_i(a)=0$, so all products are $0$. The same for $a\in W$. // 所以 $V\cup W\subseteq V(f_ig_j)$。`,
       T`Now let all products be $0$ at $a$, and suppose $a\notin V$. Then some $f_i(a)\neq0$. // 反过来，假设 $a$ 不在 $V$ 里，就有某个 $f_i(a)\neq0$。`],
-      done:T`<p class="en">Fix this $i$. From $f_i(a)g_j(a)=0$ for all $j$ we may divide by $f_i(a)$ and get $g_j(a)=0$ for all $j$. So $a\in W$. Hence $V\cup W=V(f_ig_j:\ i,j)$.<span class="zhn">除以这个非零数，得到所有 $g_j(a)=0$，也就是 $a\in W$。这里用到了域里可以做除法。</span></p>`}},
+      done:T`<p class="en">Fix this $i$. From $f_i(a)g_j(a)=0$ for all $j$ we may divide by $f_i(a)$ and get $g_j(a)=0$ for all $j$. So $a\in W$. Hence $V\cup W=V(f_ig_j:\ i,j)$.<span class="zhn">除以这个非零数，得到所有 $g_j(a)=0$，也就是 $a\in W$。这里用到了域里可以做除法。</span></p>`},
+    v2:{title:T`Write the two points $(1,2),\ (3,4)$ as one variety // 把两个点写成一个簇`, hints:[
+      T`One point is $V(x-1,\ y-2)$: a comma means "and". Write the other point in the same way. // 一个点要两个条件同时成立，用逗号。`,
+      T`The union uses products: every equation of the first point times every equation of the second. // 并集用乘积：第一个点的每个方程，乘第二个点的每个方程。`,
+      T`That gives $2\cdot2=4$ products. // 一共 $4$ 个乘积。`],
+      done:T`$$\begin{aligned}V\big(&(x-1)(x-3),\ (x-1)(y-4),\\&(y-2)(x-3),\ (y-2)(y-4)\big)\end{aligned}$$<p class="en">Test $(1,4)$: the third product is $2\cdot(-2)\neq0$, so this point is not in the set.<span class="zhn">验算 $(1,4)$：第三个乘积是 $(4-2)(1-3)=-4$，不是 $0$，所以它不在里面。只写第一个和第四个是不够的，那样会多出 $(1,4)$ 和 $(3,2)$。</span></p>`}},
   cards:[['v-1',T`What is $V(f_1,\dots,f_s)$? // 是什么？`,T`All points of $k^n$ where every $f_i$ is $0$. // 全部方程都满足的点。`],
     ['v-2',T`$V(f)\cup V(g)=$ ? $\ V(f)\cap V(g)=$ ?`,T`$V(fg)$ and $V(f,g)$. // 乘号是“或”，逗号是“且”。`],
     ['v-3',T`Why is $\mathbb{R}\setminus\{0\}$ not a variety in $\mathbb{R}$? // 为什么不是簇？`,T`A polynomial that vanishes there has infinitely many roots, so it is $0$ everywhere, also at $0$. // 根太多，只能是零多项式。`],
@@ -449,6 +490,19 @@ Two ways to describe the same curve. One is a recipe for walking along it. The o
 To draw or to steer something, you want the recipe. To test a point or to intersect two curves, you want the equation. So we must be able to change between them.
 // 画图、控制机械臂要参数式；检查一个点、求交点要方程。所以要会来回转换。
 => Finding equations from a parametrization is called **implicitization**. // 从参数式求方程叫隐式化。
+
++++ Which one is used when? The circle $x^2+y^2=25$ // 什么时候用哪一种？
+
+<div class="scrollx"><table class="map"><thead><tr><th>Task 要做的事</th><th>Better 更方便</th><th>Example 例子</th></tr></thead><tbody>
+<tr><td>draw the curve point by point<br>一个点一个点画出来</td><td>parametric<br>参数式</td><td>put $t=0,\,0.1,\,0.2,\dots$ into $(5\cos t,\,5\sin t)$</td></tr>
+<tr><td>is $(3,4)$ on it?<br>点在不在上面？</td><td>equation<br>方程</td><td>$9+16=25$: yes</td></tr>
+<tr><td>is $(1,2)$ inside?<br>点在里面还是外面？</td><td>equation<br>方程</td><td>$1+4<25$: inside</td></tr>
+<tr><td>meet the line $x=t,\ y=t+1$<br>和直线求交点</td><td>one of each<br>一条用参数式，一条用方程</td><td>$t^2+(t+1)^2=25$ gives $t=3$ or $t=-4$</td></tr></tbody></table></div>
+
+Technical drawing programs use both. Free curves are usually stored with a parameter (Bézier curves, splines).
+// 所以机械画图不是只靠参数方程，两种都用。自由曲线通常存成参数式，比如贝塞尔曲线和样条。
+
++++
 
 === How does it work? // 怎么做到？
 Get rid of $t$. The equations between $x$ and $y$ that are left over are the implicit description.
@@ -542,9 +596,18 @@ Take the ideal $\langle x_i-p_i(t)\rangle$ and eliminate the parameters, for exa
 Object.assign(window.QUIZ, {
   'v1':{type:'num', q:T`How many points does $V_{\mathbb{R}}(x^2+y^2-25,\ x-3)$ have? // 有几个点？`, ans:[2], why:T`$x=3$ gives $y^2=16$: the points $(3,4)$ and $(3,-4)$. // 圆和竖直线的两个交点。`, hint:T`Put $x=3$ into the first equation. // 把 $x=3$ 代进去。`},
   'v2':{type:'mc', q:T`What is $V(xy)$ in $\mathbb{R}^2$? // 是什么图形？`, opts:[T`the origin // 原点`,T`both axes // 两条坐标轴`,T`a hyperbola // 双曲线`], ans:1, why:T`$xy=0$ means $x=0$ **or** $y=0$: $V(xy)=V(x)\cup V(y)$. // 乘积为 $0$ 就是“或者”。`, hint:T`When is a product $0$? // 乘积什么时候为 $0$？`},
-  'v3':{type:'mc', q:T`Which set is **not** an affine variety in $\mathbb{R}^2$? // 哪个不是簇？`, opts:[T`$\{(1,2)\}$`,T`the empty set // 空集`,T`$\{(x,y):\ x>0\}$`,T`$\{(1,2),(3,4)\}$`], ans:2, why:T`Finite sets and the empty set are varieties. An inequality is not a polynomial equation. // 有限个点都是簇，不等式划出来的区域不是。`, hint:T`Which one needs "greater than"? // 哪个要用到“大于”？`},
+  'v3':{type:'mc', q:T`Which set is **not** an affine variety in $\mathbb{R}^2$? // 哪个不是簇？`, opts:[T`$\{(1,2)\}$`,T`the empty set // 空集`,T`$\{(x,y):\ x>0\}$`,T`$\{(1,2),(3,4)\}$`], ans:2, why:T`Every finite set of points is a variety, and so is the empty set. (A variety may also be infinite, like a circle.) An inequality is not a polynomial equation. // 任意有限个点都组成簇，空集也是。反过来不对：簇也可以有无穷多个点，比如圆。不等式划出来的区域不是簇。`, hint:T`Which one needs "greater than"? // 哪个要用到“大于”？`},
   'v4':{type:'mc', q:T`You add one more equation to a system. What happens to the variety? // 多加一个方程，簇会怎样？`, opts:[T`It gets smaller or stays the same // 变小或不变`,T`It gets bigger or stays the same // 变大或不变`,T`It always changes // 一定改变`], ans:0, why:T`More conditions, fewer points. The ideal gets bigger or stays the same. // 条件多了点就少。理想那边正好相反。`, hint:T`Every point must now pass one more test. // 每个点要多过一关。`},
   'v5':{type:'mc', q:T`Let $f\in\mathbb{R}[x,y]$ have at least one coefficient that is not $0$. What can you say about $V(f)$ in $\mathbb{R}^2$? // $f$ 至少有一个系数不是 $0$，那么 $V(f)$ 怎样？`, opts:[T`$V(f)$ is empty // 一定是空的`,T`$V(f)$ is all of $\mathbb{R}^2$ // 是整个平面`,T`$V(f)$ misses at least one point of $\mathbb{R}^2$ // 至少漏掉平面上一个点`], ans:2, why:T`$V(f)=\mathbb{R}^2$ would mean that $f$ is the zero function. Over the infinite field $\mathbb{R}$ only the zero polynomial does that. $V(f)$ may still have many points, like the circle $x^2+y^2-4=0$. // 如果是整个平面，$f$ 就是零函数，在无限域上只能是零多项式。但它可以有很多点，比如一个圆。`, hint:T`Think of the circle. When is **every** point a solution? // 想想圆。什么时候**每个**点都是解？`},
+  'v6':{type:'num', q:T`How many points does the affine space $\mathbb{F}_3^2$ have? // 仿射空间 $\mathbb{F}_3^2$ 有几个点？`, ans:[9], why:T`$3$ choices for $x$ and $3$ for $y$: $3\cdot3=9$. Over $\mathbb{R}$ there are infinitely many points. // 有限域上点是有限个，实数上是无穷多个。`, hint:T`$\mathbb{F}_3=\{0,1,2\}$. A point is a pair $(x,y)$. // 每个坐标有几种选法？`},
+  'v7':{type:'mc', q:T`How many points can a variety in $\mathbb{R}^2$ have? // 平面上的簇可以有多少个点？`, opts:[T`only finitely many // 只能有限个`,T`only infinitely many // 只能无穷多个`,T`none, finitely many or infinitely many // 没有、有限个、无穷多个都可以`], ans:2, why:T`$V(1)=\emptyset$, $V(x-1,\,y-2)$ is one point, $V(x^2+y^2-1)$ is a circle. // 三种情况各有一个例子。`, hint:T`Think of a circle, and of $V(1)$. // 想想圆和 $V(1)$。`},
+  'v8':{type:'mc', q:T`Why is $\mathbb{Z}$ not a variety in $\mathbb{R}$? // 整数集为什么不是簇？`, opts:[T`A variety cannot have infinitely many points // 簇不能有无穷多个点`,T`A non-zero polynomial in one variable has only finitely many roots // 一元非零多项式只有有限个根`,T`Integers are not real numbers // 整数不是实数`], ans:1, why:T`$f$ would have to be $0$ at $1,2,3,\dots$ without being the zero polynomial. That is impossible. But then $f=0$, and $V(0)$ is all of $\mathbb{R}$, not $\mathbb{Z}$. // 根太多，只能是零多项式，那样得到的又是整条直线。第一个选项是错的：$\mathbb{R}$ 自己就是有无穷多个点的簇。`, hint:T`$\mathbb{R}$ itself is a variety. Does that rule out one answer? // 直线 $\mathbb{R}$ 自己也是簇，能排除哪一个？`},
+  'v9':{type:'mc', q:T`Which variety is $V(x-1)\cup V(y-2)$? // 哪个是并集？`, opts:[T`$V(x-1,\ y-2)$`,T`$V\big((x-1)(y-2)\big)$`,T`$V(x-1+y-2)$`], ans:1, why:T`A product is $0$ when one factor is $0$: "or". A comma means "and", which gives only the point $(1,2)$. // 乘号是“或”，得到两条直线。逗号是“且”，只剩一个点。相加则是另一条直线。`, hint:T`Test the point $(1,7)$. It lies in the union. // 用 $(1,7)$ 检验，它在并集里。`},
+  'v10':{type:'mc', q:T`Let $V=V(x,\ y)$ and $a=(0,3)$, so $a\notin V$. What follows from "$a\notin V$" alone? // 只从 $a\notin V$ 能推出什么？`, opts:[T`all $f_i(a)\neq0$ // 每个方程都不成立`,T`at least one $f_i(a)\neq0$ // 至少一个方程不成立`,T`all $f_i(a)=0$ // 每个方程都成立`], ans:1, why:T`$x=0$ still holds at $a$, only $y=0$ fails. "Not all are $0$" means "at least one is not $0$". // 在 $a$ 点 $x=0$ 仍然成立，只有 $y=0$ 不成立。“不是全部成立”就是“至少一个不成立”。`, hint:T`Put $a$ into both equations. // 把 $a$ 代进两个方程。`},
+  'v11':{type:'mc', q:T`Which variety is also a linear subspace of $\mathbb{R}^2$? // 哪个簇同时是线性子空间？`, opts:[T`$V(x+y)$`,T`$V(x+y-1)$`,T`$V(x^2+y^2-1)$`], ans:0, why:T`It contains $(0,0)$, and sums and multiples of solutions are solutions. It is the null space of the matrix $(1\ \ 1)$. The other two do not contain $(0,0)$. // 过原点，相加和数乘都不会跑出去，就是矩阵 $(1\ \ 1)$ 的零空间。另外两个不过原点。`, hint:T`Put $(0,0)$ into each equation. // 先检查原点。`},
+  'v12':{type:'num', q:T`$f=x^5-y$ is taken in $k[x,y,z]$. For which $n$ is $V(f)\subseteq k^n$? // 把 $f$ 看成 $k[x,y,z]$ 里的多项式，$V(f)$ 在 $k^n$ 里，$n$ 是多少？`, ans:[3], why:T`$n$ is the number of variables of the ring. The degree $5$ plays no role, and $z$ counts even if it does not appear: it is free. // $n$ 是环里变量的个数，和次数 $5$ 无关。$z$ 没出现也算，它可以随便取。`, hint:T`Count the variables in the brackets. // 数方括号里的变量。`},
+  'v13':{type:'mc', q:T`Which operation makes sense for **points**, without choosing an origin? // 不选原点，对**点**能做哪件事？`, opts:[T`add two points // 两个点相加`,T`subtract two points and get an arrow // 两个点相减得到箭头`,T`multiply a point by $3$ // 把点乘 $3$`], ans:1, why:T`$Q-P$ is the way from $P$ to $Q$. It stays the same when the origin moves. The other two results change. // $Q-P$ 是从 $P$ 走到 $Q$ 的箭头，原点换地方它也不变。另外两个的结果会变。`, hint:T`Which result does not depend on where $(0,0)$ is? // 哪个结果和原点放在哪无关？`},
+  'v14':{type:'mc', q:T`$V(x)\subset V(xy)$: a line inside two lines. What about the ideals? // 一条直线在两条直线里面。理想呢？`, opts:[T`$\langle x\rangle\subset\langle xy\rangle$`,T`$\langle x\rangle\supset\langle xy\rangle$`,T`they are equal // 相等`], ans:1, why:T`$xy=y\cdot x$ lies in $\langle x\rangle$, but $x$ is not a multiple of $xy$. Fewer points, more polynomials that are $0$ there. // 点少的那边，能为 $0$ 的多项式更多，所以方向相反。`, hint:T`Is $xy$ a multiple of $x$? Is $x$ a multiple of $xy$? // 谁是谁的倍数？`},
   'c1':{type:'mc', q:T`What is the implicit equation of $x=t^2,\ y=t^3$? // 隐式方程是？`, opts:[T`$y^2=x^3$`,T`$y^3=x^2$`,T`$y=x^2$`], ans:0, why:T`$y^2=t^6=(t^2)^3=x^3$. // 想办法让两边的 $t$ 次数一样。`, hint:T`Find powers with the same exponent of $t$. // 让两边都变成 $t^6$。`},
   'c2':{type:'num', q:T`On the unit circle, which $y$ belongs to the slope $t=\tfrac13$? // $t=\tfrac13$ 时 $y$ 是多少？`, ans:[0.6], why:T`$y=\frac{2/3}{1+1/9}=\frac{2}{3}\cdot\frac{9}{10}=\frac35$. // 对应 $(\tfrac45,\tfrac35)$，又是 $3,4,5$。`, hint:T`$y=\frac{2t}{1+t^2}$`},
   'c3':{type:'mc', q:T`Which point of the circle is not reached by the rational parametrization? // 哪个点走不到？`, opts:[T`$(1,0)$`,T`$(0,1)$`,T`$(-1,0)$`], ans:2, why:T`It would need the vertical line, which has no slope. // 需要竖直线，斜率不存在。`, hint:T`Through which point do all the lines go? // 所有直线都过哪一点？`}
