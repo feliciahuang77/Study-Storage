@@ -141,6 +141,8 @@ The numbers in the “yes” column are examples. In general: if $u_1=u_2$ and $
 !! A linear space with its origin forgotten is an affine space.
 // 线性空间忘掉原点的特殊地位，就是仿射空间。解方程只关心“哪些点满足”，所以这门课用仿射空间。
 
+- **Where the word comes from.** Latin <i>affinis</i>: “neighbouring, related”. Euler used it in 1748 for curves that are related to each other. Example: stretch the circle $x^2+y^2=1$ to twice its width and you get an ellipse, a “relative” of the circle. // 词源：拉丁语 affinis，意思是“相邻的、有亲属关系的”。欧拉 1748 年用它称呼彼此“有亲缘”的曲线。比如把圆横向拉宽两倍，得到椭圆，两者就是“亲戚”。
+- **What stays the same between relatives?** You may move, stretch and slant. Lines stay lines, parallel stays parallel, a midpoint stays a midpoint. Lengths, angles and the position of the origin may change. Affine geometry studies what stays. // “亲戚”之间可以平移、拉伸、倾斜。不变的是：直线还是直线，平行还是平行，中点还是中点。会变的是长度、角度和原点的位置。仿射几何只研究不变的那些，所以原点不特殊。
 - **A variety need not contain the origin.** The circle $x^2+y^2=4$ does not, and it is not a subspace. // 所以簇可以不过原点，比如这个圆。子空间一定要过原点。
 - **Why say it at all?** Outside this course there are also **projective** varieties, which have extra points at infinity. “Affine” means: without them. // 别的课里还有射影簇，多了无穷远点。说“仿射”就是没有这些点。有的书还要求簇“不可约”（不能拆成两个更小的簇），这里不要求。
 
