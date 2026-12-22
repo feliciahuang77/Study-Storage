@@ -94,15 +94,20 @@ The space is the **whole paper**. A variety is the **drawing** on it.
 
 +++ Affine space and linear space: what is the difference? // 仿射空间和线性空间有什么区别？
 
-**The same lists of numbers, used in two ways.** In a linear space (= vector space) $(2,3)$ is an **arrow**: go $2$ right and $3$ up. In an affine space $(2,3)$ is a **place**.
-// 数是同样的数，看法不同。线性空间（也叫向量空间）里，$(2,3)$ 是一个箭头：往右 $2$，往上 $3$。仿射空间里，$(2,3)$ 是一个位置。
+**The same lists of numbers, used in two ways.** In a linear space (= vector space) $(2,3)$ is an **arrow**: go $2$ right and $3$ up. In an affine space $(2,3)$ is a **point**: the position $2$ right, $3$ up. Both spaces are the same set $k^n$. The difference is what you may do with the elements.
+// 数是同样的数，看法不同。线性空间（也叫向量空间）里，$(2,3)$ 是一个箭头：往右 $2$，往上 $3$。仿射空间里，$(2,3)$ 是一个点，也就是一个位置。两边都是同一个集合 $k^n$，区别在于允许对元素做什么运算。
 
 <div class="scrollx"><table class="map"><thead><tr><th></th><th>Linear space $k^n$ 线性空间</th><th>Affine space $k^n$ 仿射空间</th></tr></thead><tbody>
-<tr><td>elements 元素</td><td>vectors, arrows 向量</td><td>points, places 点</td></tr>
+<tr><td>elements 元素</td><td>vectors, drawn as arrows from $0$<span class="zhn">向量，画成从原点出发的箭头</span></td><td>points, drawn as dots<span class="zhn">点，画成一个圆点，只表示位置</span></td></tr>
 <tr><td>origin 原点</td><td>special: $v+0=v$<span class="zhn">特殊，是加法的单位元</span></td><td>a point like any other<span class="zhn">只是普通的一个点</span></td></tr>
 <tr><td>what you may do 能做什么</td><td>vector $+$ vector, number $\cdot$ vector<span class="zhn">向量相加，向量乘数</span></td><td>point $-$ point $=$ arrow, point $+$ arrow $=$ point<span class="zhn">两点相减得到箭头，点加箭头走到另一个点。点加点没有意义，就像“柏林 $+$ 汉堡”</span></td></tr>
 <tr><td>example 例子</td><td>$(1,1)+(2,3)=(3,4)$, three arrows 三个箭头</td><td>start at the point $(1,1)$, walk $(2,3)$, arrive at the point $(3,4)$<span class="zhn">从点 $(1,1)$ 出发，走 $(2,3)$，到达点 $(3,4)$</span></td></tr>
-<tr><td>typical subset 里面的典型对象</td><td>linear subspace, always contains $0$: $x-y=0$<span class="zhn">线性子空间，一定过原点</span></td><td>affine variety, need not contain $0$: $x-y=1$, or a circle<span class="zhn">仿射簇，可以不过原点</span></td></tr></tbody></table></div>
+<tr><td>typical subset 里面的典型对象</td><td>linear subspace, always contains $0$: $x-y=0$<span class="zhn">线性子空间，一定过原点：它自己也是向量空间，$v$ 在里面，$0\cdot v=0$ 也得在里面</span></td><td>affine variety, need not contain $0$: $x-y=1$, or a circle<span class="zhn">仿射簇，可以不过原点</span></td></tr></tbody></table></div>
+
+**See what you may do.** Choose an operation:
+// 能做什么，点一个运算看图：
+
+<div data-w="affine"></div>
 
 !! A linear space with its origin forgotten is an affine space.
 // 线性空间忘掉原点的特殊地位，就是仿射空间。解方程只关心“哪些点满足”，所以这门课用仿射空间。

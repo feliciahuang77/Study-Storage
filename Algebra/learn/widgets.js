@@ -490,4 +490,22 @@ W.eigen = box => {
   }
   box.oninput = e => { t = +e.target.value; draw('input'); }; box.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { k = +b.dataset.e; t = 0; draw(`[data-e="${k}"]`); } }; draw();
 };
+
+/* ---------- 线性空间和仿射空间各能做什么 ---------- */
+W.affine = box => {
+  const seg = (a, b, c, X, Y, x = '') => { const x1 = X(a[0]), y1 = Y(a[1]), x2 = X(b[0]), y2 = Y(b[1]), l = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / l, v = (y2 - y1) / l, q = (s, t) => `${(x2 - u * s - v * t).toFixed(1)} ${(y2 - v * s + u * t).toFixed(1)}`; return `<path d="M${x1} ${y1}L${q(13, 0)}" stroke="var(--${c})" stroke-width="5" fill="none" ${x}/><path d="M${q(0, 0)}L${q(16, 9)}L${q(16, -9)}Z" fill="var(--${c})"/>`; };
+  const tx = (p, t, X, Y, dx = 12, dy = 5) => `<text x="${X(p[0]) + dx}" y="${Y(p[1]) + dy}" font-size="17" font-weight="600" fill="var(--ink)">${t}</text>`, O = [0, 0], ln = (a, b, X, Y) => `<path d="M${X(a[0])} ${Y(a[1])}L${X(b[0])} ${Y(b[1])}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 6"/>`;
+  const A = [
+    ['vector + vector', 1, '(3,1)+(1,3)=(4,4)', 'Put the second arrow at the tip of the first. The result is again an arrow from the origin.', '把红箭头接在蓝箭头的末端，绿箭头就是和，仍然从原点出发。', (X, Y) => seg(O, [4, 4], 'ok', X, Y) + seg(O, [3, 1], 'f', X, Y) + seg([3, 1], [4, 4], 'g', X, Y) + tx([4, 4], '(4,4)', X, Y, -20, -12) + tx([3, 1], '(3,1)', X, Y, 8, 16) + tx([3.6, 2.5], '(1,3)', X, Y, 10)],
+    ['number · vector', 1, '3\\cdot(1,1)=(3,3)', 'The arrow gets 3 times as long and stays on the same line through the origin.', '箭头变成 3 倍长，还在同一条过原点的直线上。', (X, Y) => ln([-5, -5], [5, 5], X, Y) + seg(O, [3, 3], 'ok', X, Y) + seg(O, [1, 1], 'f', X, Y) + tx([3, 3], '(3,3)', X, Y, 12, 16) + tx([1, 1], '(1,1)', X, Y, 12, 16)],
+    ['point − point', 0, 'Q-P=(3,4)-(1,1)=(2,3)', 'The arrow from P to Q: how to walk from one point to the other. The origin plays no role.', '从 P 走到 Q 的箭头：往右 2，往上 3。和原点在哪里没有关系。', (X, Y) => seg([1, 1], [3, 4], 'g', X, Y) + dot(X(1), Y(1)) + dot(X(3), Y(4)) + tx([1, 1], 'P (1,1)', X, Y, 14, 14) + tx([3, 4], 'Q (3,4)', X, Y, 14) + tx([2, 2.5], '(2,3)', X, Y, 14, 14)],
+    ['point + arrow', 0, 'P+(2,3)=(1,1)+(2,3)=(3,4)', 'Start at P and walk along the arrow. You arrive at a point.', '从点 P 出发，沿箭头走，到达另一个点。', (X, Y) => seg([1, 1], [2.86, 3.79], 'g', X, Y) + dot(X(1), Y(1)) + dot(X(3), Y(4), 11) + tx([1, 1], 'P, start', X, Y, 14, 14) + tx([3, 4], 'arrive', X, Y, 16)],
+    ['point + point ?', 0, 'P+Q\\ \\text{?}', 'Not allowed, because the result depends on where you put the origin. With the origin at (0,0) the sum lands at A. If (1,0) is used as the origin, it lands at B.', '不允许，因为结果取决于原点放在哪。原点在 (0,0) 时，P + Q 落在 A。改用 (1,0) 当原点，同样两个点的坐标变成 (0,1) 和 (2,2)，相加得 (2,3)，落在 B。同样的两个点，得到两个不同的位置，所以没有意义。', (X, Y) => dot(X(1), Y(1)) + dot(X(3), Y(2)) + tx([1, 1], 'P', X, Y, 14, 14) + tx([3, 2], 'Q', X, Y, 14, 14) + [[4, 3, 'A'], [3, 3, 'B']].map(([x, y, n]) => `<circle cx="${X(x)}" cy="${Y(y)}" r="9" fill="none" stroke="var(--g)" stroke-width="3"/>` + tx([x, y], n, X, Y, -6, -16)).join('') + `<path d="M${X(1) - 6} ${Y(0) - 6}l12 12m0-12l-12 12" stroke="var(--g)" stroke-width="3"/>`]]; let k = 0;
+  const draw = foc => {
+    const a = A[k], g = a[1];
+    box.innerHTML = `${btns(A.map(x => x[0]), k, 'e')}<div class="two"><div class="pic">${plane(5, a[5], a[0])}</div><div class="out" role="status"><p><b>${g ? 'Linear space 线性空间' : 'Affine space 仿射空间'}</b></p><p>${tex(a[2])}</p>${a[3]}${zh(a[4])}</div></div>`;
+    keep(box, foc);
+  };
+  box.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { k = +b.dataset.e; draw(`[data-e="${k}"]`); } }; draw();
+};
 }
