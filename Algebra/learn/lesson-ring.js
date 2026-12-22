@@ -143,15 +143,21 @@ In $\mathbb{Q}$ you can compute $1\div2$. In $\mathbb{Z}$ you cannot: the result
 // $\mathbb{Q}$ 里 $1\div2$ 还在 $\mathbb{Q}$ 里；整数里 $1\div2$ 就跑出去了。
 => $\mathbb{Q},\mathbb{R},\mathbb{C}$ are fields. $\mathbb{Z}$ and $k[x]$ are rings, but not fields.
 
-### Try it: clock arithmetic // 动手：钟表算术
+### Try it: calculating mod $n$ // 动手：模 $n$ 运算（钟表算术）
 
-On a clock with $5$ hours, $3\cdot2=6$ is the same as $1$. A yellow cell means: these two are inverse to each other. When is every non-zero row served?
+“Clock” is only a nickname. The formal name is **arithmetic modulo $n$**, written $\mathbb{Z}/n\mathbb{Z}$: keep only the remainder after dividing by $n$.
+// “钟表”只是俗称，正式叫模 $n$ 运算，写成 $\mathbb{Z}/n\mathbb{Z}$：只看除以 $n$ 的余数。口试时说正式名字。
+
+On a clock with $5$ hours, $3\cdot2=6$ is the same as $1$, written $6\equiv1\pmod 5$. A yellow cell means: these two are inverse to each other. When is every non-zero row served?
 // 在 5 小时的钟上，$6$ 点就是 $1$ 点。黄格表示这两个数互为逆元。哪些钟上，每个非零行都有黄格？
 
 <div data-w="clock"></div>
 
-You always get a field for a prime number of hours, and never otherwise.
-// 小时数是素数时才是域。$6=2\cdot3$ 的钟上，$2\cdot3=0$，所以 $2$ 和 $3$ 都没有逆元。`},
+!! $\mathbb{Z}/n\mathbb{Z}$ is a field if and only if $n$ is prime. For a prime $p$ it is called $\mathbb{F}_p$.
+// $n$ 是素数时才是域，记作 $\mathbb{F}_p$。其他情况只是环。
+
+Why not for $n=6$? There $2\cdot3=6\equiv0$. If $2$ had an inverse, multiplying by it would give $3\equiv0$, which is false.
+// 模 $6$ 时，$2\cdot3=6\equiv0$，所以 $2$ 和 $3$ 都没有逆元。`},
   {name:'Definition 正式定义', lvl:'use', min:3, html:T`
 A commutative ring is a set with $+$ and $\cdot$ and the rules you know from school. Sort them into three groups and nothing is left to memorise.
 // 交换环的公理看着多，其实就是小学学过的规则。分成三组就不用背了。

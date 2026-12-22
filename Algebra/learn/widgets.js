@@ -153,8 +153,8 @@ W.sort = box => {
     ['fractions $\\mathbb{Q}$ with $+$ and $\\cdot$', '有理数', 3, 'You can subtract, and divide by everything except $0$.', '加减乘除都行。'],
     ['$0,1,2,3,\\dots$ with $+$', '自然数，只看加法', 0, 'You cannot undo $+3$: there is no $-3$.', '加了 3 退不回去，因为没有负数，连群都不是。'],
     ['polynomials $\\mathbb{Q}[x]$ with $+$ and $\\cdot$', '多项式', 2, 'You cannot undo $\\cdot x$, because $1/x$ is not a polynomial.', '和整数一个道理：1/x 不是多项式。'],
-    ['the clock with $5$ hours', '5 小时的钟', 3, '$5$ is prime: $1,2,3,4$ all have inverses, for example $2\\cdot3=6=1$.', '5 是素数，每个非零数都有逆元。'],
-    ['the clock with $6$ hours', '6 小时的钟', 2, '$2$ has no inverse: $2\\cdot b$ is always $0$, $2$ or $4$.', '2 乘谁都得不到 1。'],
+    ['the clock with $5$ hours, $\\mathbb{Z}/5\\mathbb{Z}$', '5 小时的钟，也就是模 5', 3, '$5$ is prime: $1,2,3,4$ all have inverses, for example $2\\cdot3=6=1$.', '5 是素数，每个非零数都有逆元。'],
+    ['the clock with $6$ hours, $\\mathbb{Z}/6\\mathbb{Z}$', '6 小时的钟，也就是模 6', 2, '$2$ has no inverse: $2\\cdot b$ is always $0$, $2$ or $4$.', '2 乘谁都得不到 1。'],
     ['fractions of polynomials $\\mathbb{Q}(x)$', '多项式的分式', 3, 'The inverse of $f/g$ is $g/f$.', '上下颠倒就是逆元。整数变分数，多项式变分式，都是从环到域。']];
   let i = 0, hit = 0, pick = -1; const RR = s => s.replace(/\$([^$]+)\$/g, (_, m) => tex(m));
   function draw(foc) {
