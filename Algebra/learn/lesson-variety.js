@@ -117,8 +117,8 @@ Every row allows more equations than the row before. So each kind is a special c
 
 +++ Projective variety: what is added? // 射影簇：多了什么？（了解即可）
 
-**The idea.** Two parallel lines never meet in the plane. Projective space adds points “at infinity”, and there they meet.
-// 思路：平面上平行线不相交。射影空间补上“无穷远点”，平行线就在那里相交。
+**The idea.** In the plane, parallel lines never meet, however far you go. So we **invent new points**, outside the plane: one for each direction. All lines with the same direction get the same new point. It is called a point “at infinity”.
+// 思路：在平面里，平行线走多远都不相交，这一点没有变。射影空间是**另外添加新的点**，不在原来的平面里：每个方向配一个，方向相同的直线共用同一个。这些新点就叫“无穷远点”。所以“相交”是规定出来的，就像为了解 $x^2=-1$ 而添加 $i$。
 
 - **Projective space** $\mathbb{P}^n$: its points are $(a_0:a_1:\dots:a_n)$, not all $0$, and $(a_0:\dots:a_n)=(\lambda a_0:\dots:\lambda a_n)$ for every $\lambda\neq0$. Only the ratio counts. // 射影空间：用 $n+1$ 个数表示一个点，不全为 $0$，同乘一个非零数还是同一个点，只看比例。
 - **Homogeneous polynomial:** all terms have the same total degree, like $x^2+y^2-4z^2$. // 齐次多项式：每一项总次数相同。
@@ -134,6 +134,16 @@ Every row allows more equations than the row before. So each kind is a special c
 <tr><td>equations 方程</td><td>$x-y=0,\ \ x-y=1$</td><td>$x-y=0,\ \ x-y=z$<span class="zhn">用新变量 $z$ 把每一项补成同次</span></td></tr>
 <tr><td>common points 公共点</td><td>none 没有</td><td>$z=0$ and $x=y$: the point $(1:1:0)$</td></tr>
 <tr><td>back to affine 变回仿射</td><td></td><td>put $z=1$. Points with $z=0$ are the ones at infinity<span class="zhn">令 $z=1$ 就回到左边，$z=0$ 的是无穷远点</span></td></tr></tbody></table></div>
+
+**Why is this new point a natural choice?** Walk along both lines, with $x=t$ getting larger. Divide by $t$, which does not change a projective point:
+// 为什么这样添加很自然？沿两条线往远处走，令 $x=t$ 越来越大。同除以 $t$，射影点不变：
+
+<div class="scrollx"><table class="map"><thead><tr><th>Line 直线</th><th>Point 点</th><th>Divided by $t$ 同除以 $t$</th><th>$t\to\infty$</th></tr></thead><tbody>
+<tr><td>$x-y=0$</td><td>$(t:t:1)$</td><td>$(1:1:\tfrac1t)$</td><td>$(1:1:0)$</td></tr>
+<tr><td>$x-y=1$</td><td>$(t:t-1:1)$</td><td>$(1:1-\tfrac1t:\tfrac1t)$</td><td>$(1:1:0)$</td></tr></tbody></table></div>
+
+Both run towards the same direction $(1,1)$. The last entry is $0$ only for the new point, never for a point of the plane.
+// 两条线趋向同一个方向 $(1,1)$。平面里的点最后一个数都是 $1$，永远到不了 $0$，所以在平面里确实不相交。
 
 **Link to eigenvectors.** If $Av=\mu v$ with $v\neq0$, then $\lambda v$ is an eigenvector too, for every $\lambda\neq0$. Only the direction counts, so an eigenvector is really a **point of projective space**.
 // 和特征向量的联系：特征向量乘一个非零数还是特征向量，只看方向。所以一个特征方向正好是射影空间里的一个点。
