@@ -426,7 +426,8 @@ Not always. The integers $\mathbb{Z}\subset\mathbb{R}$ are a union of points, bu
 
 <p><button class="btn main" id="addCards">加入复习并开始</button></p>`}],
   derive:{v1:{title:T`Show that $V\cup W$ is a variety // 证明并集是簇`, hints:[
-      T`Let $V=V(f_1,\dots,f_s)$ and $W=V(g_1,\dots,g_t)$. We need equations that say "in $V$ **or** in $W$". When is a product $0$? // “或者”用什么表示？想想乘积什么时候为 $0$。`,
+      T`Start with one equation each: $V=V(f),\ W=V(g)$. For a point $a$: $$\begin{aligned}a\in V\cup W&\iff f(a)=0\text{ or }g(a)=0\\&\iff f(a)\,g(a)=0\\&\iff a\in V(fg)\end{aligned}$$ // 先做每边只有一个方程的情况，每一步都是“当且仅当”，所以两个方向一次证完。注意 $V(f)$ 是点集，等于 $0$ 的是函数值 $f(a)$。`,
+      T`Now several equations: let $V=V(f_1,\dots,f_s)$ and $W=V(g_1,\dots,g_t)$. We need equations that say "in $V$ **or** in $W$". When is a product $0$? // “或者”用什么表示？想想乘积什么时候为 $0$。`,
       T`Take all products $f_ig_j$. If $a\in V$, all $f_i(a)=0$, so all products are $0$. The same for $a\in W$. // 所以 $V\cup W\subseteq V(f_ig_j)$。`,
       T`Now let all products be $0$ at $a$, and suppose $a\notin V$. Then some $f_i(a)\neq0$. // 反过来，假设 $a$ 不在 $V$ 里，就有某个 $f_i(a)\neq0$。`],
       done:T`<p class="en">Fix this $i$. From $f_i(a)g_j(a)=0$ for all $j$ we may divide by $f_i(a)$ and get $g_j(a)=0$ for all $j$. So $a\in W$. Hence $V\cup W=V(f_ig_j:\ i,j)$.<span class="zhn">除以这个非零数，得到所有 $g_j(a)=0$，也就是 $a\in W$。这里用到了域里可以做除法。</span></p>`}},
