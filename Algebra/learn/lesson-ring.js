@@ -653,7 +653,7 @@ In general $f=g_N(x)\,y^N+\dots+g_1(x)\,y+g_0(x)$. The coefficients $g_i$ are po
 <tr><td>1. Sort by $x_n$: $f=\sum_i g_i\,x_n^i$ with $g_i\in k[x_1,\dots,x_{n-1}]$<span class="zhn">按最后一个变量整理</span></td><td>$(px+qy)\,z+(rx+s)$</td></tr>
 <tr><td>2. Fix $a'\in k^{n-1}$: $\ \sum_i g_i(a')\,x_n^i=0$ for every $x_n$<span class="zhn">按住前 $n-1$ 个变量</span></td><td>$(pa+qb)\,z+(ra+s)=0$ for every $z$</td></tr>
 <tr><td>3. By ②: $g_i(a')=0$ for all $i$<span class="zhn">一个变量，系数全是 $0$</span></td><td>$pa+qb=0,\ ra+s=0$</td></tr>
-<tr class="hit"><td>4. $a'$ was arbitrary, so $g_i$ is $0$ everywhere. By the hypothesis $g_i=0$<span class="zhn">$g_i$ 处处为 $0$，又只有 $n-1$ 个变量，用归纳假设</span></td><td>$p=q=0,\ r=s=0$</td></tr>
+<tr class="hit"><td>4. $a'$ was arbitrary, so $g_i$ is $0$ everywhere. By the hypothesis $g_i=0$<span class="zhn">到这里只知道 $g_i$ 的<b>值</b>处处为 $0$，还不知道<b>系数</b>是 $0$。这是同一个问题，只是少了一个变量，所以用归纳假设。②只管一个变量，这里不够用</span></td><td>$px+qy$ is $0$ for all $x,y$, so $p=q=0$. Same for $r=s=0$<span class="zhn">有两个变量，用“两个变量”的结论</span></td></tr>
 <tr><td>5. So $f=\sum_i 0\cdot x_n^i=0$. $\ \square$<span class="zhn">证完</span></td><td>$f=0$</td></tr></tbody></table></div>
 
 +++
