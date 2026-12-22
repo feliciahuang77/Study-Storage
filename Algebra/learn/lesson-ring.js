@@ -527,34 +527,61 @@ Take the field $\mathbb{F}_2=\{0,1\}$ and $f=x^2+x$. Then $f(0)=0$ and $f(1)=1+1
 !! Over an **infinite** field the difference disappears: $f$ is the zero polynomial if and only if $f(a)=0$ for all $a\in k^n$. (1.1.8)
 // 域有无穷多个元素时，“处处为 $0$”就等于“系数全是 $0$”。
 
-### Why is this true? The idea first // 为什么成立？先讲思路
+### Finite field: build a counterexample // 有限域：自己造一个反例
 
-**A polynomial has a budget of zeros.** A non-zero polynomial of degree $m$ can be $0$ at most $m$ times. An infinite field asks infinitely many questions. Whoever answers $0$ to all of them has broken every budget, so it can only be the zero polynomial.
-// 把多项式想成有“归零限额”的人：$m$ 次的，最多只能归零 $m$ 次。域里有无穷多个点，每个点都是 $0$，多大的限额都不够用，所以它只能是零多项式。
+We want a polynomial that is $0$ at every point, but not the zero polynomial. **Give every point its own factor.** The factor $x-c$ is $0$ at $x=c$, and one factor $0$ makes the whole product $0$.
+// 目标：处处为 $0$，却不是零多项式。办法：**给每个点配一个因子**。$x-c$ 管住点 $c$，只要有一个因子是 $0$，整个乘积就是 $0$。
 
-**Why does it fail over a finite field?** $\mathbb{F}_2$ asks only two questions, $0$ and $1$. The polynomial $x^2+x$ has a budget of $2$, and that is just enough.
-// 有限域为什么不行？$\mathbb{F}_2$ 只有两个点，而 $x^2+x$ 的限额正好是 $2$，刚好够它蒙混过关。
+$$g=\prod_{c\in k}(x-c)$$
 
-+++ But $x-1$ has a root too. Why must the coefficients be $0$? // 可是 $x-1$ 也有根啊，为什么系数一定是 $0$？
+$\prod$ means: multiply over all elements $c$ of the field $k$.
+// $\prod$ 是连乘号：把域里的每个元素 $c$ 都取一遍，全部乘起来。
 
-**“$0$ somewhere” is not “$0$ everywhere”.** Many polynomials have some roots, and their coefficients are not $0$. The statement is only about polynomials that are $0$ at **every** point.
-// “在某些点为 $0$”和“在每个点都为 $0$”是两回事。有几个根很正常，系数不用是 $0$。这个定理只说**每个点**都为 $0$ 的多项式。
+<div class="scrollx"><table class="map"><thead><tr><th>Field 域</th><th>Product 乘积</th><th>Multiplied out 乘开</th></tr></thead><tbody>
+<tr><td>$\mathbb{F}_2$</td><td>$x(x-1)$</td><td>$x^2+x$, because $-1=1$</td></tr>
+<tr><td>$\mathbb{F}_3$</td><td>$x(x-1)(x-2)$</td><td>$x^3+2x$</td></tr>
+<tr><td>$q$ elements 共 $q$ 个元素</td><td>$q$ factors 共 $q$ 个因子</td><td>$x^q+\dots$, leading coefficient $1$ 首项系数是 $1$</td></tr></tbody></table></div>
+
+1. **$g$ is the zero function.** Put in any $a\in k$. The factor $x-a$ is there, and it becomes $a-a=0$. // $g$ 是零函数：代入任何 $a$，里面都有 $x-a$，它变成 $0$。
+2. **$g$ is not the zero polynomial.** The coefficient of $x^q$ is $1$. // $g$ 不是零多项式：最高次项的系数是 $1$。
+
+!! Over **every** finite field, $\prod_{c\in k}(x-c)$ is $0$ everywhere but not the zero polynomial.
+// 所以在**任何**有限域上，这个定理都不成立，反例就是“$x$ 减去每个元素，再全部乘起来”。
+
+### Infinite field: the trick cannot work // 无限域：这一招为什么行不通
+
+Try the same over $\mathbb{R}$. You would need one factor for every number, so **infinitely many factors**. That is not a polynomial, because a polynomial has a finite degree. If you stop after $m$ factors, only $m$ points are covered, and all others are still free.
+// 在 $\mathbb{R}$ 上照做，每个数都要配一个因子，就要乘**无穷多个**。可多项式的次数是有限的，乘不完。乘到第 $m$ 个停下来，只管住 $m$ 个点，剩下无穷多个点还是漏的。
+
+<div data-w="cover"></div>
+
+### From the trick to the proof // 从这一招到证明
+
+One question is left. This product is only **one** way to build such a polynomial. Could a cleverer polynomial be $0$ at more points than its degree?
+// 还差一步：连乘只是**一种**造法。会不会有更巧妙的多项式，次数不高，却在更多的点上为 $0$？
+
+No, because **every root forces a factor**. If $f(a)=0$, then $f=(x-a)\,q$, and $q$ has one degree less. So whoever is $0$ at $m+1$ points needs $m+1$ factors, and degree $m$ is not enough. This is the statement “at most $m$ roots” (1.5.3, lesson 5).
+// 不会，因为**每个根都逼出一个因子**：$f(a)=0$ 时一定有 $f=(x-a)\,q$，次数少 $1$。想在 $m+1$ 个点为 $0$，就得有 $m+1$ 个因子，$m$ 次不够用。这就是第 5 课的“最多 $m$ 个根”。
+
+So over an infinite field: $0$ at all points means more roots than any degree allows. Only the zero polynomial can do that. The full proof below says exactly this.
+// 所以在无限域上，处处为 $0$ 就是根比任何次数都多，只有零多项式做得到。下面的完整证明，说的就是这件事。
+
++++ “$0$ at some points” is not “$0$ everywhere” // “有几个根”不等于“处处为 $0$”
+
+Many polynomials have some roots, and their coefficients are not $0$. The theorem is only about polynomials that are $0$ at **every** point.
+// 有几个根很正常，系数不用是 $0$。定理只说**每个点**都为 $0$ 的多项式。
 
 <div class="scrollx"><table class="map"><thead><tr><th>Over $\mathbb{R}$ 在 $\mathbb{R}$ 上</th><th>$0$ at 在哪里为 $0$</th><th>$0$ everywhere? 处处为 $0$？</th></tr></thead><tbody>
 <tr><td>$x-1$</td><td>only $x=1$ 只有一个点</td><td>no: at $x=2$ it is $1$ 不是</td></tr>
-<tr><td>$(x-1)(x-2)=x^2-3x+2$</td><td>$x=1,\ x=2$ 两个点</td><td>no: at $x=3$ it is $2$ 不是</td></tr>
+<tr><td>$x^2-3x+2$</td><td>$x=1,\ x=2$ 两个点</td><td>no: at $x=3$ it is $2$ 不是</td></tr>
 <tr><td>$0x^2+0x+0$</td><td>all $x$ 所有点</td><td>yes 是</td></tr></tbody></table></div>
-
-Subtraction can make $0$ at a few points. To get $0$ at one more point you need one more factor $x-a$. For infinitely many points you would need infinitely many factors, and a polynomial has only finitely many. Only “all coefficients $0$” is left.
-// 减法能让它在几个点上为 $0$。每多管一个点，就要多乘一个 $x-a$。要管住无穷多个点，就得乘无穷多个，可多项式只有有限次。剩下的唯一可能就是系数全为 $0$。
-
-**In a finite field finitely many factors are enough.** $\mathbb{F}_2$ has only the points $0$ and $1$. So $x(x-1)$ is $0$ everywhere, and it is $x^2+x$, because $-1=1$. It is not that the field turns non-zero numbers into $0$. There are simply too few points.
-// 有限域只有有限个点，有限个因子就能全部管住。$\mathbb{F}_2$ 只有 $0$ 和 $1$，用 $x(x-1)$ 就够了，它就是 $x^2+x$（因为 $-1=1$）。所以关键不是“非零的数变成了 $0$”，而是点太少。
 
 +++
 
-**Several variables: cut into slices.** To test $f(x,y)$, hold $x$ still and let only $y$ move. Each slice is a polynomial in one variable, and there we already know the answer.
-// 多个变量就“切片”：先按住 $x$ 不动，只让 $y$ 变。每一片都只有一个变量，就回到了会做的情况。
+### Several variables: cut into slices // 多个变量：切片
+
+To test $f(x,y)$, hold $x$ still and let only $y$ move. Each slice is a polynomial in one variable, and there we already know the answer.
+// 先按住 $x$ 不动，只让 $y$ 变。每一片都只有一个变量，就回到了会做的情况。
 
 <div data-w="slice"></div>
 
@@ -582,7 +609,7 @@ Let $f\in k[x]$ with $f(a)=0$ for all $a\in k$. Suppose $f$ is **not** the zero 
 // 用反证法：假设 $f$ 处处为 $0$，却不是零多项式。
 
 1. Then $f$ has a degree $m\ge0$. // 非零，所以有次数 $m$。
-2. By 1.5.3, $f$ has at most $m$ roots. This is the budget. // $m$ 次非零多项式最多 $m$ 个根（第 5 课用归纳法证明）。
+2. By 1.5.3, $f$ has at most $m$ roots, because every root costs one factor. // $m$ 次非零多项式最多 $m$ 个根（第 5 课用归纳法证明）。
 3. But every $a\in k$ is a root, and $k$ is infinite. So $f$ has infinitely many roots. // 可现在每个点都是根，有无穷多个。
 4. Infinitely many is more than $m$. Contradiction, so $f$ is the zero polynomial. // 矛盾，所以 $f$ 是零多项式。
 
@@ -664,8 +691,8 @@ be $0$ at every point. We show $p=q=r=s=0$.
 
 +++
 
-**In the exam:** “One direction is trivial. For the other: in one variable, a non-zero polynomial has only finitely many roots, but the field is infinite. For more variables I use induction: I fix all variables except the last one.”
-// 口试就说这三句：一边显然；一个变量时根只有有限个，域却无限；多个变量用归纳法，固定其他变量，只看最后一个。
+**In the exam:** “One direction is trivial. Over a finite field the other one fails: take the product of all $x-c$. Over an infinite field: in one variable, a non-zero polynomial has only finitely many roots, but the field is infinite. For more variables I use induction: I fix all variables except the last one.”
+// 口试就说这四句：一边显然；有限域上有反例，就是所有 $x-c$ 的乘积；无限域上，一个变量时根只有有限个，域却无限；多个变量用归纳法，固定其他变量，只看最后一个。
 
 ### The big picture // 宏观视角
 

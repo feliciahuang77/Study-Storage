@@ -379,6 +379,23 @@ W.peel = box => {
   draw();
 };
 
+/* ---------- 给每个点配一个因子：有限域能配完，实数配不完 ---------- */
+W.cover = box => {
+  const F = [2, 3, 5, 0], N = ['\\mathbb{F}_2', '\\mathbb{F}_3', '\\mathbb{F}_5', '\\mathbb{R}']; let k = 1;
+  function draw(i = 0) {
+    const p = F[k], n = p || 6, md = v => p ? (v % p + p) % p : v, pts = [...Array(n).keys()];
+    let c = [1]; for (let r = 0; r < i; r++) { const d = [...c, 0]; c.forEach((v, j) => { d[j + 1] -= r * v; }); c = d.map(md); }   // 系数，最高次在前
+    const val = x => md(pts.slice(0, i).reduce((a, r) => a * (x - r), 1)), deg = c.length - 1;
+    const poly = c.map((v, j) => { const e = deg - j, a = Math.abs(v); return v ? (v < 0 ? '-' : '+') + (a === 1 && e ? '' : a) + (e ? 'x' + (e > 1 ? `^{${e}}` : '') : '') : ''; }).join('').replace(/^\+/, '');
+    const fac = pts.slice(0, i).map(r => r ? `(x-${r})` : 'x').join(''), all = p && i === n;
+    box.innerHTML = `${btns(N.map(x => tex(x)), k, 'e')}<p>${i ? tex(`g=${fac}`) + (i > 1 ? ' ' + tex(`=${poly}`) : '') : `Start with ${tex('g=1')}.${zh('从 1 开始，一个因子都还没乘。')}`}</p>
+    <div class="scrollx"><table class="tb"><tr><th>${tex('x')}</th>${pts.map(x => `<th>${x}</th>`).join('')}${p ? '' : '<th>…</th>'}</tr><tr><th>${tex('g(x)')}</th>${pts.map(x => `<td class="${val(x) ? '' : 'z'}">${val(x)}</td>`).join('')}${p ? '' : '<td>…</td>'}</tr></table></div>
+    <div class="out ${all ? 'zero' : ''}" role="status">${all ? `All ${n} points are ${tex('0')}, but the leading coefficient is ${tex('1')}. Counterexample found.${zh(`${n} 个点全是 0，可首项系数是 1，不是零多项式。反例造好了。`)}` : p ? `${i} of ${n} points covered.${zh(`${n} 个点里管住了 ${i} 个，再乘下一个因子。`)}` : `${i} point${i === 1 ? '' : 's'} covered, infinitely many are still free.${zh(`管住了 ${i} 个点，还剩无穷多个。不管乘多少个都一样，永远乘不完。`)}`}</div><div class="row go"></div>`;
+    stepper(box, i, n + 1, draw); $$('[data-e]', box).forEach(b => b.onclick = () => { k = +b.dataset.e; draw(); keep(box, `[data-e="${k}"]`); });
+  }
+  draw();
+};
+
 /* ---------- 切片：固定 x，剩下 y 的多项式 ---------- */
 W.slice = box => {
   let a = 1;
