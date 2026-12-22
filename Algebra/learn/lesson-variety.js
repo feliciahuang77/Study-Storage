@@ -33,7 +33,7 @@ The parabola: walk with $x=t,\ y=t^2$, or test with $y-x^2=0$.
 !! $V$ turns equations into points. $I$ turns points into equations. Both turn "bigger" into "smaller".
 // $V$ 把方程变成点，$I$ 把点变成方程，而且大小关系都会反过来。`}});
 
-window.LESSONS['l-variety'] = {concept:'variety', zh:'仿射簇', en:'Affine varieties', minutes:22,
+window.LESSONS['l-variety'] = {concept:'variety', zh:'仿射簇', en:'Affine varieties', minutes:24,
   goal:T`After this lesson you can recognise a variety, draw simple ones, and prove that unions are varieties. // 学完能认出簇，画简单的簇，并证明两个簇的并还是簇。`,
   steps:[
   {name:'Plain words 说人话', lvl:'must', min:4, html:T`
@@ -71,7 +71,28 @@ Choose $f$ and $g$. Then switch between "both" and "at least one".
 
 !! Comma means **and** (intersection). Product means **or** (union): $V(f)\cup V(g)=V(f\cdot g)$.
 // 逗号是“并且”，得到交集；乘号是“或者”，得到并集。`},
-  {name:'Definition 定义与例子', lvl:'must', min:6, html:T`
+  {name:'Definition 定义与例子', lvl:'must', min:8, html:T`
+### Three words: affine space, affine variety, variety // 三个词分清楚
+
+The space is the **whole paper**. A variety is the **drawing** on it.
+// 仿射空间是**整张纸**，仿射簇是纸上**由方程画出来的图形**。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Word 词</th><th>Definition 定义</th><th>Example 例子</th></tr></thead><tbody>
+<tr><td><b>affine space</b> 仿射空间</td><td>$k^n=\{(a_1,\dots,a_n):\ a_1,\dots,a_n\in k\}$<span class="zhn">所有的点，每个点是 $n$ 个数。没有任何方程</span></td><td>$\mathbb{R}^1$ affine line 仿射直线<br>$\mathbb{R}^2$ affine plane 仿射平面</td></tr>
+<tr class="hit"><td><b>affine variety</b> 仿射簇</td><td>$V(f_1,\dots,f_s)=\{a\in k^n:\ f_i(a)=0\text{ for all }i\}$<span class="zhn">仿射空间里，满足全部方程的那些点</span></td><td>the circle $V(x^2+y^2-4)\subseteq\mathbb{R}^2$</td></tr>
+<tr><td><b>variety</b> 簇</td><td>in this course: short for affine variety<span class="zhn">这门课里就是仿射簇的简称</span></td><td>the same circle 同一个圆</td></tr></tbody></table></div>
+
+**So $V\subseteq k^n$ always.** The space itself is a variety too: $k^n=V(0)$, because $0=0$ is true at every point.
+// 簇总是空间的子集。整个空间自己也是簇：方程 $0=0$ 处处成立，没有去掉任何点。
+
++++ What does “affine” mean? // “affine（仿射）”是什么意思？
+
+- **Points, not arrows.** $k^n$ is the same set as the vector space in linear algebra. “Affine” says: look at its elements as **points**, and no point is special, not even the origin. // 集合和线性代数里的 $k^n$ 一样，只是现在把元素看成**点**，不看成从原点出发的箭头，原点也不特殊。
+- **A variety need not contain the origin.** The circle $x^2+y^2=4$ does not, and it is not a subspace. // 所以簇可以不过原点，比如这个圆。子空间一定要过原点。
+- **Why say it at all?** Outside this course there are also **projective** varieties, which have extra points at infinity. “Affine” means: without them. // 别的课里还有射影簇，多了无穷远点。说“仿射”就是没有这些点。有的书还要求簇“不可约”（不能拆成两个更小的簇），这里不要求。
+
++++
+
 ### Read the definition // 逐段读定义
 
 <blockquote class="en"><b>Definition 1.2.1.</b> For finitely many $f_1,\dots,f_s\in k[x_1,\dots,x_n]$ the set $V_k(f_1,\dots,f_s)=\{(a_1,\dots,a_n)\in k^n: f_i(a_1,\dots,a_n)=0$ for all $i\}$ is called the <b>affine variety</b> defined by $f_1,\dots,f_s$.</blockquote>
