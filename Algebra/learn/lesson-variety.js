@@ -627,13 +627,44 @@ You know both descriptions from linear algebra. $\{x: Ax=b\}$ is implicit, $\{Ut
 So $y^2-x^3=0$.
 // 于是得到方程。
 
-**Why it always works: count, as in linear algebra.** Let $x=p(t),\ y=q(t)$ have degree at most $d$, with $d\ge1$.
-// 为什么总能成功？像线性代数那样数个数：向量比维数多，就一定线性相关。
+**But what if no two powers are equal?** Then we must combine several products. Take $x=t^2,\ y=t^2+t$.
+// 如果凑不出两个一样的，就要把几个乘积加加减减。换一个例子看。
 
-1. Take all $x^ay^b$ with $0\le a,b\le N$. These are $(N+1)^2$ products. // 一共 $(N+1)^2$ 个乘积，相当于“向量”。
-2. Each one is a polynomial in $t$ of degree at most $2dN$. Such polynomials form a space of dimension $2dN+1$. // 它们都在一个 $2dN+1$ 维的空间里。
-3. For $N=2d$: $(2d+1)^2>4d^2+1$. More vectors than dimensions, so some combination, not all coefficients $0$, gives $0$. // 向量比维数多，所以有一个系数不全为 $0$ 的组合等于 $0$。
-4. This combination is a non-zero polynomial $f(x,y)$ with $f(p(t),q(t))=0$ for all $t$. // 这个组合就是要找的方程。
+**Step 1: write every product as a row of numbers.** The numbers are the coefficients of $1,t,t^2,t^3,t^4$. For example $y=t+t^2$ is the row $0,1,1,0,0$.
+// 第一步：每个乘积写成一行数字，就是它在 $1,t,t^2,t^3,t^4$ 前面的系数。
+
+<div class="scrollx"><table class="map"><thead><tr><th></th><th>$1$</th><th>$t$</th><th>$t^2$</th><th>$t^3$</th><th>$t^4$</th></tr></thead><tbody>
+<tr><td>$1$</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>$x$</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>$y$</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>$x^2$</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>$xy$</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>$y^2$</td><td>0</td><td>0</td><td>1</td><td>2</td><td>1</td></tr></tbody></table></div>
+
+**Step 2: count.** There are $6$ rows, but only $5$ columns. In linear algebra: $6$ vectors in a space of dimension $5$ are always **linearly dependent**. So some combination of the rows is $0$, and not all of its coefficients are $0$.
+// 第二步：数一数。$6$ 行，只有 $5$ 列。$5$ 维空间里放 $6$ 个向量，一定线性相关，就像平面上任意 $3$ 个箭头一定线性相关。所以一定有一种加减方法，让结果全是 $0$。
+
+**Step 3: read off the equation.** Here the combination is
+$$y^2-2xy+x^2-x=0.$$
+// 第三步：把这个组合写出来，就是要找的方程。
+
+Check: $y-x=t$, so $(y-x)^2=t^2=x$. This is the same equation.
+// 检查：$y-x=t$，平方得 $t^2$，正好是 $x$，展开就是上面的方程。
+
+!! More products than powers of $t$: then an equation between $x$ and $y$ must exist.
+// 一句话：乘积的个数比 $t$ 的幂次个数多，就一定有方程。
+
++++
+
++++ Extra: the same count for every parametrization // 补充：一般情况的证明，同样是数行和列
+
+Let $x=p(t),\ y=q(t)$ be polynomials of degree at most $d$, with $d\ge1$. In the example $d=2$.
+// $d$ 是最高次数，上面的例子里 $d=2$。
+
+1. **Rows:** take all products $x^ay^b$ with $a+b\le N$. There are $\frac{(N+1)(N+2)}2$ of them. For $N=2$ these are the $6$ rows above. // 行：所有总次数不超过 $N$ 的乘积。$N=2$ 时就是上面的 $6$ 行。
+2. **Columns:** each product has degree at most $dN$ in $t$. So the columns are $1,t,\dots,t^{dN}$, that is $dN+1$ columns. For $d=N=2$ these are the $5$ columns above. // 列：$t$ 的次数最多是 $dN$，所以有 $dN+1$ 列。
+3. **More rows than columns:** choose $N=2d$. Then there are $(2d+1)(d+1)=2d^2+3d+1$ rows and only $2d^2+1$ columns. // 取 $N=2d$，行数就比列数多 $3d$。
+4. So the rows are linearly dependent: some combination, not all coefficients $0$, is $0$. This combination is a polynomial $f\neq0$ with $f(p(t),q(t))=0$ for all $t$. // 行线性相关，系数不全为 $0$ 的那个组合就是方程 $f$。
 
 With fractions, multiply by the common denominator first. In practice elimination finds the equation (chapter 4).
 // 坐标是分式时，先乘公分母，数法一样。实际计算用消元，第 4 章会讲。
