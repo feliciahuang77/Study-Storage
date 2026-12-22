@@ -315,6 +315,17 @@ The intersection is easy: write all equations together. The union needs one idea
 **The idea.** A comma means “and”, a product means “or”: $u\,v=0$ says $u=0$ or $v=0$. So for a union multiply the equations.
 // 思路：逗号是“并且”，乘积是“或者”，因为两数相乘为 $0$，必有一个是 $0$。所以要写“在 $V$ 里或在 $W$ 里”，就把方程两两相乘。
 
+**Smallest example.** $V(x)$ is the $y$-axis, $V(y)$ is the $x$-axis. Multiply: $V(xy)$ is both axes together.
+// 最小的例子：$x=0$ 是 $y$ 轴，$y=0$ 是 $x$ 轴。相乘得 $xy=0$，就是两条轴合在一起。代入点看看：
+
+<div class="scrollx"><table class="map"><thead><tr><th>Point 点</th><th>$x$</th><th>$y$</th><th>$xy$</th><th>On one of the axes? 在某条轴上？</th></tr></thead><tbody>
+<tr><td>$(0,5)$</td><td>$0$</td><td>$5$</td><td>$0$</td><td>yes, on $V(x)$ 在</td></tr>
+<tr><td>$(3,0)$</td><td>$3$</td><td>$0$</td><td>$0$</td><td>yes, on $V(y)$ 在</td></tr>
+<tr><td>$(3,5)$</td><td>$3$</td><td>$5$</td><td>$15$</td><td>no 不在</td></tr></tbody></table></div>
+
+**Several equations: multiply each one with each one.** The origin is $V(x,y)$, the line $x=1$ is $V(x-1)$. Their union is $V\big(x(x-1),\ y(x-1)\big)$.
+// 有多个方程时，要**每个都和对方的每个相乘**。原点要两个方程 $x=0,\ y=0$，直线只要一个 $x-1=0$，所以有 $2\cdot1=2$ 个乘积。
+
 <div data-w="union"></div>
 
 <div class="derive" data-d="v1"></div>
