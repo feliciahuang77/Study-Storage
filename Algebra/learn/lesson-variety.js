@@ -477,7 +477,7 @@ A non-zero polynomial in one variable has at most as many roots as its degree. S
     ['v-3',T`Why is $\mathbb{R}\setminus\{0\}$ not a variety in $\mathbb{R}$? // 为什么不是簇？`,T`A polynomial that vanishes there has infinitely many roots, so it is $0$ everywhere, also at $0$. // 根太多，只能是零多项式。`],
     ['v-4',T`$V\subseteq W$. What about $I(V)$ and $I(W)$? // 理想的大小关系？`,T`$I(V)\supseteq I(W)$. The direction is reversed. // 反过来。`]]};
 
-window.LESSONS['l-param'] = {concept:'param', zh:'参数化与隐式化', en:'Two ways to describe a shape', minutes:16,
+window.LESSONS['l-param'] = {concept:'param', zh:'参数化与隐式化', en:'Two ways to describe a shape', minutes:18,
   goal:T`After this lesson you can go from a parametrization to an equation, and derive the famous one for the circle. // 学完能从参数式求方程，并能推导圆的有理参数化。`,
   steps:[
   {name:'Plain words 说人话', lvl:'use', min:4, html:T`
@@ -546,14 +546,40 @@ A line through $(-1,0)$ hits the circle in exactly one more point. Change its sl
 // 过 $(-1,0)$ 的直线，和圆恰好还有一个交点。改变斜率 $t$ 看看。
 
 <div data-w="slope"></div>`},
-  {name:'Derive 推导圆', lvl:'use', min:4, html:T`
-### The circle with fractions only // 只用分数走遍圆
+  {name:'Derive 推导圆', lvl:'use', min:6, html:T`
+### What are we doing here? // 这一节在干嘛？
 
-You know $x=\cos\varphi,\ y=\sin\varphi$. But these are not polynomials. The lines through $(-1,0)$ give a version without sine and cosine.
-// 三角函数不是多项式。用过 $(-1,0)$ 的直线，可以得到不含三角函数的写法。
+**The task.** We have the equation of the circle, $x^2+y^2=1$. We want a walk along it: put in $t$, get a point.
+// 任务：已经有圆的方程，现在要给它找一个参数式，也就是代入一个 $t$，就直接得到圆上一个点。
 
-**The idea.** A line meets a circle in two points. One of them is always $(-1,0)$. So for each slope there is exactly one new point, and we find it with a **linear** equation.
-// 思路：直线和圆有两个交点，其中一个永远是 $(-1,0)$。一个根已经知道，另一个只要解一次方程。
+**The rule.** Only $+,-,\cdot$ and division are allowed. $(\cos t,\ \sin t)$ also walks along the circle, but sine and cosine are not polynomials, so our algebra tools cannot use them.
+// 要求：只许用加减乘除。$(\cos t,\sin t)$ 也能走遍圆，但三角函数不是多项式，Gröbner 基、消元这些工具都用不上。
+
+**The result.** We will find
+$$x=\frac{1-t^2}{1+t^2},\qquad y=\frac{2t}{1+t^2}.$$
+// 结果就是这两个分式。这一节只做一件事：说明它们是怎么来的。
+
+### First with one number: slope $\tfrac12$ // 先用一个数字做一遍：斜率 $\tfrac12$
+
+Stand at the point $(-1,0)$ of the circle and draw a line with slope $\tfrac12$. It hits the circle in one more point. Which one?
+// 站在圆上的 $(-1,0)$，朝斜率 $\tfrac12$ 的方向画一条直线，它会再碰到圆一次。求这个点。
+
+1. The line: $y=\tfrac12(x+1)$. // 过 $(-1,0)$、斜率 $\tfrac12$ 的直线。
+2. Put it into $x^2+y^2=1$: $\ x^2+\tfrac14(x+1)^2=1$. // 代进圆的方程。
+3. Times $4$: $\ 5x^2+2x-3=0$, that is $(x+1)(5x-3)=0$. // 乘 $4$，整理，分解。
+4. $x=-1$ is where we stand. The new point has $x=\tfrac35$, and $y=\tfrac12\cdot\tfrac85=\tfrac45$. // $x=-1$ 是出发点，另一个才是新的点：$(\tfrac35,\tfrac45)$。
+
+**Another slope gives another point.** Turn the line and the point moves along the circle:
+// 换一个斜率，就得到另一个点。转动直线，点就沿着圆走。所以斜率可以当作 $t$。
+
+<div data-w="slope"></div>
+
+<div class="scrollx"><table class="map"><thead><tr><th>slope $t$ 斜率</th><th>$-1$</th><th>$0$</th><th>$\tfrac12$</th><th>$1$</th><th>$2$</th></tr></thead><tbody><tr><td>point 点</td><td>$(0,-1)$</td><td>$(1,0)$</td><td>$(\tfrac35,\tfrac45)$</td><td>$(0,1)$</td><td>$(-\tfrac35,\tfrac45)$</td></tr></tbody></table></div>
+
+### Now with the letter $t$ // 再把 $\tfrac12$ 换成字母 $t$
+
+The same four steps, with $t$ in place of $\tfrac12$. One solution, $x=-1$, is always known. So the other one needs only a **linear** equation, and no root sign appears.
+// 步骤完全一样。因为 $x=-1$ 这个解永远知道，另一个解只要解一次方程，不会出现根号，所以结果是分式。先自己试一试：
 
 <div class="derive" data-d="c1"></div>
 
