@@ -653,8 +653,8 @@ In general $f=g_N(x)\,y^N+\dots+g_1(x)\,y+g_0(x)$. The coefficients $g_i$ are po
 <tr><td>1. Sort by $x_n$: $f=\sum_i g_i\,x_n^i$ with $g_i\in k[x_1,\dots,x_{n-1}]$<span class="zhn">按最后一个变量整理</span></td><td>$f=(A\,xy)\,z^2+(B\,x)\,z+(C\,y)$<span class="zhn">$g_2=Axy,\ g_1=Bx,\ g_0=Cy$</span></td></tr>
 <tr><td>2. Let $a'\in k^{n-1}$ be arbitrary. Then $h=\sum_i g_i(a')\,x_n^i\in k[x_n]$ and $h(c)=f(a',c)=0$ for all $c\in k$<span class="zhn">任取一个点 $a'$，按住前 $n-1$ 个变量，得到只含 $x_n$ 的 $h$。再把任意数 $c$ 代入 $x_n$：$h(c)$ 就是 $f$ 在点 $(a',c)$ 的值，而 $f$ 处处为 $0$，所以 $h(c)=0$</span></td><td>$x=a,\ y=b$: $\ h=(Aab)\,z^2+(Ba)\,z+(Cb)$. Put in $z=c$: $\ h(c)=f(a,b,c)=0$<span class="zhn">$a,b$ 按住不动，$c$ 取遍所有数</span></td></tr>
 <tr><td>3. By ②, $h$ is the zero polynomial: $g_i(a')=0$ for all $i$<span class="zhn">一个变量，系数全是 $0$</span></td><td>$Aab=0,\ \ Ba=0,\ \ Cb=0$</td></tr>
-<tr class="hit"><td>4. $a'$ was arbitrary, so $g_i$ is $0$ everywhere. By the hypothesis $g_i=0$<span class="zhn">到这里只知道 $g_i$ 的<b>值</b>处处为 $0$，还不知道<b>系数</b>是 $0$。这是同一个问题，只是少了一个变量，所以用归纳假设。②只管一个变量，这里不够用</span></td><td>$Axy$ is $0$ for all $x,y$, so $A=0$. In the same way $B=0$ and $C=0$<span class="zhn">只剩 $x,y$ 两个变量，用“两个变量”的结论</span></td></tr>
-<tr><td>5. So $f=\sum_i 0\cdot x_n^i=0$. $\ \square$<span class="zhn">证完</span></td><td>$f=0$</td></tr></tbody></table></div>
+<tr class="hit"><td>4. $a'$ was arbitrary, so $g_i$ is $0$ everywhere. By the hypothesis $g_i=0$<span class="zhn">到这里只知道 $g_i$ 的<b>值</b>处处为 $0$，还不知道<b>系数</b>是 $0$。$g_i$ 只有 $n-1$ 个变量，所以用归纳假设。②只管一个变量，这里不够用</span></td><td>$Axy$ is $0$ for all $x,y$, so $A=0$. In the same way $B=0$ and $C=0$<span class="zhn">只剩 $x,y$ 两个变量，用“两个变量”的结论</span></td></tr>
+<tr><td>5. So $f=\sum_i 0\cdot x_n^i=0$: the claim holds for $n$ variables. $\ \square$<span class="zhn">$f$ 的系数全没了，所以 $n$ 个变量也成立，证完</span></td><td>$f=0$</td></tr></tbody></table></div>
 
 +++
 
