@@ -477,7 +477,7 @@ A non-zero polynomial in one variable has at most as many roots as its degree. S
     ['v-3',T`Why is $\mathbb{R}\setminus\{0\}$ not a variety in $\mathbb{R}$? // 为什么不是簇？`,T`A polynomial that vanishes there has infinitely many roots, so it is $0$ everywhere, also at $0$. // 根太多，只能是零多项式。`],
     ['v-4',T`$V\subseteq W$. What about $I(V)$ and $I(W)$? // 理想的大小关系？`,T`$I(V)\supseteq I(W)$. The direction is reversed. // 反过来。`]]};
 
-window.LESSONS['l-param'] = {concept:'param', zh:'参数化与隐式化', en:'Two ways to describe a shape', minutes:12,
+window.LESSONS['l-param'] = {concept:'param', zh:'参数化与隐式化', en:'Two ways to describe a shape', minutes:16,
   goal:T`After this lesson you can go from a parametrization to an equation, and derive the famous one for the circle. // 学完能从参数式求方程，并能推导圆的有理参数化。`,
   steps:[
   {name:'Plain words 说人话', lvl:'use', min:4, html:T`
@@ -485,6 +485,32 @@ window.LESSONS['l-param'] = {concept:'param', zh:'参数化与隐式化', en:'Tw
 Two ways to describe the same curve. One is a recipe for walking along it. The other is a test for being on it.
 // 同一条曲线的两种说法：一种是“怎么走”，一种是“怎么检查在不在上面”。
 => **Parametric:** $x=p_1(t),\ y=p_2(t)$. **Implicit:** $f(x,y)=0$. // 参数表示和隐式表示。
+
+### See the walk: $t$ is the time // 怎么看出“怎么走”：把 $t$ 当成时间
+
+Put in $t=-2,-1,0,1,2$ one after another. Each $t$ gives one point. Connect them in this order: that is the walk.
+// 把 $t$ 当成钟表上的时间。每个时刻算出一个点，按时间顺序连起来，就是走过的路。
+
+<div data-w="walk"></div>
+
+### Which one is easier to draw? // 哪种画起来更容易？
+
+<div class="scrollx"><table class="map"><thead><tr><th>Curve 曲线</th><th>From the equation 用方程画</th><th>From the parameter 用参数式画</th></tr></thead><tbody>
+<tr><td>the loop above<br>上面打圈的曲线</td><td>$y^2=x^3+x^2$: choose $x$, compute $x^3+x^2$, take $\pm$ the root, and decide which points belong together<br>选一个 $x$，再开平方，得到正负两个 $y$，还要自己猜怎么连</td><td><b>easier</b>: put in $t$, get one point, connect in order<br><b>更容易</b>：代入 $t$ 直接得到点，按顺序连</td></tr>
+<tr><td>the parabola $y=(x-1)^2$<br>抛物线</td><td><b>easy</b>: the equation already says $y=\dots$<br><b>也容易</b>：方程已经写成 $y=\dots$，选 $x$ 就得到 $y$</td><td>easy<br>容易</td></tr></tbody></table></div>
+
+### Why is $f(x,y)=0$ called implicit? // 为什么只有 $x,y$ 的方程叫“隐式”？
+
+Implicit means "not said openly". $x^2+y^2=1$ does not tell you any point. It only gives a condition, and you must find the points yourself.
+// 隐式就是“没有直接说出来”。这个方程没有告诉你任何一个点，只给了一个条件，点要你自己去解出来，它们“藏”在方程里。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Form 写法</th><th>Example 例子</th><th>What it tells you 它告诉你什么</th></tr></thead><tbody>
+<tr><td><b>explicit</b> 显式</td><td>$y=x^2$</td><td>$y$ directly, for each $x$<br>给 $x$，直接得到 $y$</td></tr>
+<tr><td><b>implicit</b> 隐式</td><td>$x^2+y^2-1=0$</td><td>only a test: is this point on it?<br>只能检查一个点在不在上面</td></tr>
+<tr><td><b>parametric</b> 参数式</td><td>$x=t+1,\ y=t^2$</td><td>$x$ and $y$ directly, for each $t$<br>给 $t$，$x$ 和 $y$ 都直接得到</td></tr></tbody></table></div>
+
+So the name does not come from the letters $x$ and $y$. It comes from the form "something $=0$", which is not solved for $x$ or $y$.
+// 所以叫隐式，不是因为用了 $x,y$ 这两个字母，而是因为写成“某个式子 $=0$”，没有解出 $x$ 或 $y$。
 
 === What is it for? // 有什么用？
 To draw or to steer something, you want the recipe. To test a point or to intersect two curves, you want the equation. So we must be able to change between them.

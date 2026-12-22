@@ -545,4 +545,21 @@ W.arm = box => {
   };
   box.oninput = e => { if (e.target.dataset.v === 'z') z = +e.target.value; else w = +e.target.value; draw(); }; draw();
 };
+
+/* ---------- 参数式 = 按时间走路 ---------- */
+W.walk = box => {
+  const C = [['parabola 抛物线', 'x=t+1,\\ \\ y=t^2', t => [t + 1, t * t], 'y=(x-1)^2', ([x, y]) => `${y}=(${x}-1)^2`], ['loop 打圈', 'x=t^2-1,\\ \\ y=t^3-t', t => [t * t - 1, t * t * t - t], 'y^2=x^3+x^2', ([x, y]) => `${y}^2=${x}^3+${x}^2`]];
+  let k = 0, t = -2; const V = 7, r = n => +n.toFixed(3), n = v => v < 0 ? `(${v})` : `${v}`;
+  box.innerHTML = `<div class="ch"></div><div class="two"><div class="pic"></div><div><label>${tex('t')} = <b data-n></b><input type="range" min="-2" max="2" step="0.5" value="-2" aria-label="time t" style="width:100%"></label><div class="out" role="status" style="margin-top:12px"></div></div></div>`;
+  const draw = foc => {
+    const c = C[k], [x, y] = c[2](t).map(r), ts = []; for (let s = -2; s <= t + 1e-9; s += .05) ts.push(c[2](s));
+    $('.ch', box).innerHTML = btns(C.map(q => q[0]), k, 'e');
+    $('.pic', box).innerHTML = plane(V, (X, Y) => path('M' + ts.map(q => `${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join('L'), 'f') + [-2, -1, 0, 1, 2].filter(s => s <= t).map(s => { const q = c[2](s); return dot(X(q[0]), Y(q[1]), 5); }).join('') + dot(X(x), Y(y), 11), 'Path walked up to time t');
+    $('[data-n]', box).textContent = String(t).replace('-', '−');
+    $('.out', box).innerHTML = `<p>${tex(c[1])}</p><p>${tex(`t=${t}:`)}</p><p>${tex(`(x,y)=(${x},\\,${y})`)}</p><p class="small">Test with the equation ${tex(c[3])}: ${tex(c[4]([n(x), n(y)]))} ✓</p>${zh(t >= 2 ? (k ? '走完了：t = −1 和 t = 1 都经过原点，所以打了一个圈。' : '走完了：从左上下来，到最低点，再往右上走。') : '往右拖，让时间往前走，看点往哪边移动。')}`;
+    keep(box, foc);
+  };
+  box.oninput = e => { t = +e.target.value; draw(); };
+  box.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { k = +b.dataset.e; t = -2; $('input', box).value = -2; draw(`[data-e="${k}"]`); } }; draw();
+};
 }
