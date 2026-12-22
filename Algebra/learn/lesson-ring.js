@@ -675,28 +675,6 @@ So let $f$ have $n$ variables and be $0$ everywhere. On the right is the same st
 
 +++
 
-+++ Why do we need an infinite field? Can't we just say: all coefficients must be $0$? // 补充：为什么需要无限域？不能直接说系数都要是 $0$ 吗？
-
-**What we are given.** We only know that the **value** is $0$ at every point. We do not know yet that the terms cancel as letters. The step from values to coefficients is exactly what needs many points.
-// 题目只告诉我们代入每个点，**得数**是 $0$，并没有说字母已经互相约掉。从“得数是 $0$”推到“系数是 $0$”，靠的就是点够多。
-
-**Solve it like equations.** Let $f=ax^2+bx+c$ with unknown $a,b,c$. Each point gives one equation.
-// 用解方程来看：三个系数是未知数，每代入一个点，就得到一个方程。
-
-<div class="scrollx"><table class="map"><thead><tr><th></th><th>$\mathbb{R}$, infinitely many points 无穷多个点</th><th>$\mathbb{F}_2$, only $0$ and $1$ 只有两个点</th></tr></thead><tbody>
-<tr><td>$x=0$</td><td>$c=0$</td><td>$c=0$</td></tr>
-<tr><td>$x=1$</td><td>$a+b=0$</td><td>$a+b=0$</td></tr>
-<tr><td>$x=-1$</td><td>$a-b=0$</td><td>no new point: $-1=1$<span class="zhn">没有新的点了</span></td></tr>
-<tr><td>result 结论</td><td>$a=b=c=0$</td><td>$a=b=1,\ c=0$ is also possible<span class="zhn">还剩一个非零解，就是 $x^2+x$</span></td></tr></tbody></table></div>
-
-Three unknowns need three points. A polynomial can have any degree, so no finite number of points is enough for all of them. An infinite field always has enough.
-// 三个未知系数要三个点。次数可以任意高，未知系数也就任意多，所以只有无限域才保证点永远够用。
-
-In $x^2+x$ the two terms are different and do not cancel as letters. But at $x=1$ the values are $1+1=0$ in $\mathbb{F}_2$.
-// $x^2$ 和 $x$ 不是同类项，字母上约不掉；可是在 $\mathbb{F}_2$ 里代入 $1$，得数 $1+1=0$ 照样抵消了。
-
-+++
-
 +++ Board version: the formal proof for $n$ variables // 板书写法（补充）：$n$ 个变量的正式证明
 
 **Claim.** Let $k$ be infinite and $f\in k[x_1,\dots,x_n]$ with $f(a)=0$ for all $a\in k^n$. Then $f$ is the zero polynomial.
