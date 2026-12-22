@@ -42,7 +42,7 @@ $k[x]$ means: all polynomials in $x$ with coefficients in $k$. For example $\tfr
 !! One variable is easy: every ideal has a single generator, the gcd. Several variables are hard, and that is why the course needs Gröbner bases.
 // 一个变量很简单，每个理想只要一个生成元。多个变量就难了，所以后面才需要 Gröbner 基。`}});
 
-window.LESSONS['l-field'] = {concept:'field', zh:'群、环、域', en:'Group, ring, field', minutes:19,
+window.LESSONS['l-field'] = {concept:'field', zh:'群、环、域', en:'Group, ring, field', minutes:31,
   goal:T`After this lesson you can tell group, ring and field apart with one question: what can you undo? // 学完只用一个问题就能分清群、环、域：什么能撤销？`,
   steps:[
   {name:'Tell them apart 一眼分清', lvl:'must', min:4, html:T`
@@ -305,7 +305,83 @@ In general: multiply $(x-a)$ over **all** elements $a$ and add $1$. This needs f
 
 +++
 
-<p><button class="btn main" id="addCards">加入复习并开始</button></p>`}],
+<p><button class="btn main" id="addCards">加入复习并开始</button></p>`},
+  {name:'Tricky ones 易错题', lvl:'use', min:12, html:T`
+These questions come from real mix-ups. You do not have to do them all at once: one group per day is enough.
+// 这些题都来自你问过的、容易混的地方。不用一次做完，一天一组就够。做错的会自动进“错题”。
+
+### Which condition fails? // 差了哪一条？
+
+<div class="quiz" data-q="x1"></div>
+
+<div class="quiz" data-q="x2"></div>
+
+<div class="quiz" data-q="x3"></div>
+
+<div class="quiz" data-q="x4"></div>
+
+<div class="quiz" data-q="x5"></div>
+
+<div class="quiz" data-q="x6"></div>
+
+### Which inverse? // 哪一种逆元？
+
+<div class="quiz" data-q="x7"></div>
+
+<div class="quiz" data-q="x8"></div>
+
+<div class="quiz" data-q="x9"></div>
+
+<div class="quiz" data-q="x10"></div>
+
+<div class="quiz" data-q="x11"></div>
+
+<div class="quiz" data-q="x12"></div>
+
+### Which law? // 用了哪条规则？
+
+<div class="quiz" data-q="x13"></div>
+
+<div class="quiz" data-q="x14"></div>
+
+<div class="quiz" data-q="x15"></div>
+
+### $k$ and $k[x]$ // $k$ 和 $k[x]$
+
+<div class="quiz" data-q="x16"></div>
+
+<div class="quiz" data-q="x17"></div>
+
+### Finite fields and roots // 有限域和根
+
+<div class="quiz" data-q="x18"></div>
+
+<div class="quiz" data-q="x19"></div>
+
+### Say it aloud // 说出来
+
++++ Are the natural numbers a ring? // 自然数是环吗？
+
+No. In a ring the addition must be a group. But $3$ has no inverse for $+$, because $-3$ is not a natural number.
+// 不是。环的加法必须先是群，而 $3$ 没有加法逆元。注意说清楚是**加法**逆元。
+
++++
+
++++ A ring does not need inverses. True or false? // “环不需要逆元”，对吗？
+
+Only half true. It does not need inverses for $\cdot$. It does need inverses for $+$, because $(R,+)$ is an abelian group.
+// 只对了一半：不要求乘法逆元，但加法逆元必须有。
+
++++
+
++++ Why do we take a field $k$ and not just a ring? // 为什么系数要取自域？
+
+Because we divide by leading coefficients, in Gaussian elimination and in polynomial division. In $\mathbb{Z}[x]$ you cannot even divide $x^2$ by $2x$.
+// 高斯消元和多项式除法都要除以首项系数。
+
++++
+
+<p><a class="btn" href="#mistakes">看错题</a></p>`}],
   cards:[['f-1',T`What is a field? // 域是什么？`,T`A commutative ring with $1\neq0$ where every non-zero element has an inverse. // 除了 $0$，谁都能当除数。`],
     ['f-4',T`Group, ring, field: which steps can you undo? // 群、环、域，各能撤销什么？`,T`Group: the one operation. Ring: $+$ but not always $\cdot$. Field: $+$ and $\cdot$ (except multiplying by $0$). // 一种；只有加法；两种都能。`],
     ['f-5',T`One example each: a group, a ring that is not a field, a field. // 各举一例`,T`Rotations of a square; $\mathbb{Z}$; $\mathbb{Q}$. // 正方形的旋转、整数、有理数。`],
@@ -641,6 +717,7 @@ It is also Gaussian elimination in disguise: in both cases you subtract multiple
 
 <div class="quiz" data-q="g4"></div>
 
+
 ### Oral questions // 口试问答
 
 +++ Why does the Euclidean algorithm stop? // 辗转相除为什么会停？
@@ -671,6 +748,25 @@ Compute $h=\gcd(f_1,\dots,f_s)$. Then divide $f$ by $h$. $f$ is in the ideal if 
 Object.assign(window.QUIZ, {
   'f1':{type:'num', q:T`Modulo $7$, which number is the inverse of $3$ **for multiplication**? // 模 $7$ 时，$3$ 的**乘法**逆元是几？`, ans:[5], why:T`Inverse means: back to the neutral element. For $\cdot$ this is $1$: $3\cdot5=15\equiv1\pmod 7$, so the answer is $5$. For $+$ it is $0$: $3+4=7\equiv0\pmod 7$, so $4$ is the inverse for $+$. // 逆元就是“和它一起算，回到单位元”。乘法的单位元是 $1$（乘 $1$ 不变），所以乘法逆元是 $5$。加法的单位元是 $0$（加 $0$ 不变），所以加法逆元是 $4$。`, hint:T`Find $b$ such that $3b$ leaves the remainder $1$ on division by $7$. // 找 $b$，使 $3b$ 除以 $7$ 余 $1$。`},
   'f2':{type:'mc', q:T`Which one is a field? // 哪个是域？`, opts:[T`$\mathbb{Z}$`,T`$\mathbb{Q}$`,T`$\mathbb{Q}[x]$`,T`a clock with $4$ hours // 4 小时的钟`], ans:1, why:T`In the others $2$, $x$ and $2$ have no inverse. // 其他三个里分别是 $2$、$x$、$2$ 没有逆元。`, hint:T`Can you divide by every non-zero element? // 每个非零元素都能当除数吗？`},
+  'x1':{type:'mc', q:T`$\{0,1,2,3,\dots\}$ with $+$ is not a group. Which condition fails? // 自然数的加法差了哪一条？`, opts:[T`closed // 封闭`,T`neutral element // 单位元`,T`inverses // 逆元`], ans:2, why:T`$3+{?}=0$ has no answer in the set. The other conditions hold, with neutral element $0$. // $3$ 加哪个自然数都得不到 $0$。其他三条都满足。`, hint:T`Ask with $+$ only: is there a number with $3+{?}=0$? // 只用加法来问。`},
+  'x2':{type:'mc', q:T`The odd whole numbers with $+$. Which condition fails? // 奇数的加法，差了哪一条？`, opts:[T`closed // 封闭`,T`associative // 结合律`,T`none, it is a group // 都满足，是群`], ans:0, why:T`$1+1=2$ is not odd. // $1+1=2$ 不是奇数，跑出去了。这才是真正的不封闭。`, hint:T`Add two odd numbers. // 随便加两个奇数。`},
+  'x3':{type:'mc', q:T`The even whole numbers with $+$: // 偶数（含负数和 $0$）的加法：`, opts:[T`abelian group // 阿贝尔群`,T`not closed // 不封闭`,T`no inverses // 没有逆元`], ans:0, why:T`Even plus even is even, $0$ is even, and $-4$ undoes $4$. The order does not matter, so it is abelian. // 四条都满足，还能换顺序。`, hint:T`Check the four conditions one by one. // 四条逐条检查。`},
+  'x4':{type:'mc', q:T`$\mathbb{Z}$ with $\cdot$ only. Which condition fails? // 整数只看乘法，差了哪一条？`, opts:[T`closed // 封闭`,T`neutral element // 单位元`,T`inverses // 逆元`], ans:2, why:T`The neutral element is $1$. But $2\cdot{?}=1$ has no answer in $\mathbb{Z}$. // 单位元是 $1$，这一条有。可 $2$ 乘哪个整数都得不到 $1$。`, hint:T`First find the neutral element for $\cdot$. // 先想乘法的单位元是几。`},
+  'x5':{type:'mc', q:T`$\mathbb{Z}$ with $-$ as the operation. Is it a group? // 把减法当成运算，整数是群吗？`, opts:[T`yes // 是`,T`no, it is not closed // 不是，不封闭`,T`no, it is not associative // 不是，不满足结合律`], ans:2, why:T`$(5-3)-1=1$, but $5-(3-1)=3$. It is closed. // 整数减整数还是整数，所以封闭；但括号一挪，结果就变。`, hint:T`Compare $(5-3)-1$ and $5-(3-1)$. // 比较这两个结果。`},
+  'x6':{type:'mc', q:T`$\mathbb{Q}\setminus\{0\}$ with $\cdot$: // 去掉 $0$ 的有理数，只看乘法：`, opts:[T`not a group, because $0$ is missing // 不是群，因为没有 $0$`,T`abelian group // 阿贝尔群`,T`group, but not abelian // 是群，但不是阿贝尔群`], ans:1, why:T`The neutral element for $\cdot$ is $1$, not $0$. And $\tfrac ab$ has the inverse $\tfrac ba$. // 乘法的单位元是 $1$，所以不需要 $0$。上下颠倒就是逆元。`, hint:T`Which number is neutral for $\cdot$? // 乘法的单位元是几？`},
+  'x7':{type:'num', q:T`Modulo $11$: the inverse of $4$ for $+$? // 模 $11$ 时，$4$ 的**加法**逆元是几？`, ans:[7], why:T`$4+7=11\equiv0$. For $+$ we go back to $0$. // 加法要回到 $0$。`, hint:T`$4+{?}\equiv0\pmod{11}$`},
+  'x8':{type:'num', q:T`Modulo $11$: the inverse of $4$ for $\cdot$? // 模 $11$ 时，$4$ 的**乘法**逆元是几？`, ans:[3], why:T`$4\cdot3=12\equiv1$. For $\cdot$ we go back to $1$. // 乘法要回到 $1$。`, hint:T`$4\cdot{?}\equiv1\pmod{11}$`},
+  'x9':{type:'num', q:T`Modulo $8$: which of $1,\dots,7$ have an inverse for $\cdot$? List them all. // 模 $8$ 时，哪些数有乘法逆元？全部写出来。`, ans:[1, 3, 5, 7], why:T`$1\cdot1$, $3\cdot3=9$, $5\cdot5=25$, $7\cdot7=49$ are all $\equiv1$. The even numbers only reach even remainders. So $\mathbb{Z}/8\mathbb{Z}$ is a ring, not a field. // 偶数乘谁余数都是偶数，得不到 $1$。`, hint:T`Can an even number times something leave the remainder $1$? // 偶数的倍数除以 $8$，能余 $1$ 吗？`},
+  'x10':{type:'mc', q:T`Which inverses must a **ring** have? // **环**必须有哪种逆元？`, opts:[T`only for $+$ // 只要加法的`,T`only for $\cdot$ // 只要乘法的`,T`for both // 两种都要`,T`none // 都不要`], ans:0, why:T`The addition of a ring is an abelian group, and a group has inverses. For $\cdot$ they are optional. // 环的加法是阿贝尔群，所以加法逆元必须有。乘法逆元是域才要求的。`, hint:T`What kind of structure is a ring if you look only at $+$? // 环只看加法是什么？`},
+  'x11':{type:'mc', q:T`Which one is a field? // 哪个是域？`, opts:[T`$\mathbb{Z}/9\mathbb{Z}$`,T`$\mathbb{Z}/11\mathbb{Z}$`,T`$\mathbb{Z}/15\mathbb{Z}$`], ans:1, why:T`$11$ is prime. But $3\cdot3\equiv0\pmod 9$ and $3\cdot5\equiv0\pmod{15}$. // $11$ 是素数。$9$ 不是素数，别被“奇数”骗了。`, hint:T`$\mathbb{Z}/n\mathbb{Z}$ is a field if and only if $n$ is … // $n$ 是什么数的时候才是域？`},
+  'x12':{type:'num', q:T`$\mathbb{F}_2=\{0,1\}$ is the smallest field. What is $-1$ in it, $0$ or $1$? // 最小的域只有 $0$ 和 $1$。里面的 $-1$ 是几？`, ans:[1], why:T`$1+1=2\equiv0$, so $1$ undoes itself: $-1=1$. // $1$ 加自己就回到 $0$，所以它是自己的加法逆元。`, hint:T`$1+{?}\equiv0\pmod 2$`},
+  'x13':{type:'mc', q:T`$4x+5x=(4+5)x$ // 这一步用了什么？`, opts:[T`associative law // 结合律`,T`distributive law // 分配律`,T`commutative law // 交换律`], ans:1, why:T`It connects $+$ and $\cdot$. This is factoring out. // 它把加法和乘法连起来，也就是提公因式。`, hint:T`How many different operations appear? // 出现了几种运算？`},
+  'x14':{type:'mc', q:T`$(-2)+(2+x)=((-2)+2)+x$ // 这一步用了什么？`, opts:[T`associative law // 结合律`,T`distributive law // 分配律`,T`commutative law // 交换律`], ans:0, why:T`Only the brackets moved. The order $-2,\ 2,\ x$ stayed the same. // 只挪了括号，三个数的顺序没变。`, hint:T`Did the order change, or the brackets? // 变的是顺序还是括号？`},
+  'x15':{type:'mc', q:T`The $2\times2$ matrices with $+$ and $\cdot$ are: // $2\times2$ 矩阵是：`, opts:[T`not a ring // 不是环`,T`a ring, but not a commutative one // 是环，但不是交换环`,T`a commutative ring // 交换环`], ans:1, why:T`The addition is commutative, but $AB\neq BA$ in general. In our course all rings are commutative, for example $k[x_1,\dots,x_n]$. // 加法能交换，乘法不一定。我们课上用的都是交换环。`, hint:T`The word “commutative ring” speaks about the multiplication. // “交换环”说的是乘法。`},
+  'x16':{type:'mc', q:T`Where does $\sqrt3\,x+\tfrac12$ lie? // 它在哪里？`, opts:[T`in $\mathbb{Q}[x]$ and in $\mathbb{R}[x]$ // 两个里都在`,T`in $\mathbb{R}[x]$, not in $\mathbb{Q}[x]$ // 只在 $\mathbb{R}[x]$ 里`,T`in $\mathbb{Q}[x]$, not in $\mathbb{R}[x]$ // 只在 $\mathbb{Q}[x]$ 里`], ans:1, why:T`Look only at the coefficients: $\sqrt3$ is not a fraction. // 只看系数，$\sqrt3$ 不是分数。`, hint:T`$k[x]$: the coefficients come from $k$. // $k$ 管的是系数。`},
+  'x17':{type:'mc', q:T`Which one has an inverse for $\cdot$ in $\mathbb{Q}[x]$? // 哪个在 $\mathbb{Q}[x]$ 里有乘法逆元？`, opts:[T`$x$`,T`$x+1$`,T`$5$`], ans:2, why:T`$5\cdot\tfrac15=1$. Degrees add up when you multiply, so only non-zero constants can reach the constant $1$. // 相乘时次数相加，所以只有非零常数才能乘出 $1$。这也说明 $k[x]$ 不是域。`, hint:T`What happens to the degree when you multiply? // 相乘时次数怎么变？`},
+  'x18':{type:'num', q:T`In $\mathbb{F}_5$ let $f=x(x-1)(x-2)(x-3)(x-4)+1$. What is $f(3)$? // $f(3)$ 是多少？`, ans:[1], why:T`The factor $x-3$ becomes $0$, so the product is $0$. The same happens for every element, so $f$ has no root. // $x-3$ 变成 $0$，整个乘积就是 $0$。每个元素都这样，所以 $f$ 没有根。`, hint:T`Which factor becomes $0$? // 哪个括号变成 $0$？`},
+  'x19':{type:'num', q:T`Find all roots of $x^2+1$ in $\mathbb{F}_5$. // 求 $x^2+1$ 在 $\mathbb{F}_5$ 里的所有根。`, ans:[2, 3], why:T`$2^2+1=5\equiv0$ and $3^2+1=10\equiv0$. Over $\mathbb{R}$ there is no root. It depends on the field. // 在 $\mathbb{R}$ 里没有根，在 $\mathbb{F}_5$ 里有两个。有没有根要看在哪个域里。`, hint:T`There are only five candidates: $0,1,2,3,4$. // 只有五个数，全试一遍。`},
   'f5':{type:'mc', q:T`Why is $\{1,2,3,\dots\}$ with $+$ not a group? // 正整数的加法为什么不是群？`, opts:[T`It is not closed. // 不封闭。`,T`It is not associative. // 不满足结合律。`,T`It has no neutral element. // 没有单位元。`], ans:2, why:T`$0$ is missing, so there are no inverses either. It **is** closed: positive plus positive is positive. $2-5=-3$ leaves the set, but that is subtraction, and the operation here is $+$. // 缺 $0$，所以也谈不上逆元。它**是**封闭的：正数加正数还是正数。$2-5$ 会跑出去，但那是减法，说明的是没有逆元，不是不封闭。`, hint:T`Look only at $+$. Can the sum of two positive numbers leave the set? Which number changes nothing when you add it? // 只看加法。两个正整数相加会跑出去吗？加上哪个数不会改变结果？`},
   'f4':{type:'mc', q:T`Which sentence is wrong? // 哪句话是错的？`, opts:[T`Every field is a commutative ring. // 域都是交换环。`,T`Every commutative ring is a field. // 交换环都是域。`,T`A ring with only its $+$ is an abelian group. // 环只看加法是阿贝尔群。`], ans:1, why:T`$\mathbb{Z}$ is a commutative ring, but $2$ has no inverse. // 整数就是反例。`, hint:T`Think of $\mathbb{Z}$. // 想想整数。`},
   'f3':{type:'mc', q:T`Which field is algebraically closed? // 哪个是代数闭域？`, opts:[T`$\mathbb{Q}$`,T`$\mathbb{R}$`,T`$\mathbb{C}$`], ans:2, why:T`$x^2+1$ has no root in $\mathbb{Q}$ or $\mathbb{R}$. // 前两个里 $x^2+1$ 没有根。`, hint:T`Test $x^2+1$. // 用 $x^2+1$ 检验。`},
