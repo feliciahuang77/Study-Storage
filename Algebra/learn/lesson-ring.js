@@ -392,7 +392,7 @@ Because we divide by leading coefficients, in Gaussian elimination and in polyno
     ['f-2',T`A ring that is not a field? // 举一个不是域的环`,T`$\mathbb{Z}$: $2$ has no inverse. Also $k[x]$: $x$ has no inverse.`],
     ['f-3',T`Algebraically closed means … // 代数闭是什么意思？`,T`Every non-constant polynomial in $k[x]$ has a root in $k$. Example: $\mathbb{C}$. // $\mathbb{R}$ 不是，因为 $x^2+1$。`]]};
 
-window.LESSONS['l-poly'] = {concept:'poly', zh:'多项式和单项式', en:'Polynomials and monomials', minutes:8,
+window.LESSONS['l-poly'] = {concept:'poly', zh:'多项式和单项式', en:'Polynomials and monomials', minutes:14,
   goal:T`After this lesson you can read $\sum_\alpha c_\alpha x^\alpha$ without fear. // 学完看到 $\sum_\alpha c_\alpha x^\alpha$ 不再发怵。`,
   steps:[
   {name:'Plain words 说人话', lvl:'use', min:3, html:T`
@@ -433,7 +433,7 @@ Each cell is one monomial. Click cells to put them in or take them out. This gri
 // 每个格子就是一个单项式，点一下放进去，再点一下拿出来。这张格子图后面会一直用到。
 
 <div data-w="build"></div>`},
-  {name:'Definition 正式定义', lvl:'use', min:3, html:T`
+  {name:'Definition 正式定义', lvl:'use', min:9, html:T`
 <blockquote class="en"><b>Definition 1.1.2.</b> A polynomial $f$ in $x_1,\dots,x_n$ with coefficients in $k$ is a formal expression $f=\sum_\alpha c_\alpha x^\alpha$ with $\alpha\in\mathbb{Z}^n_{\ge0}$ and $c_\alpha\in k$, where $c_\alpha\neq0$ for only finitely many $\alpha$. The set of all these is $k[x_1,\dots,x_n]$.</blockquote>
 
 <div class="scrollx"><table class="map"><thead><tr><th>In the definition 定义里</th><th>$3x^2y-5y+1$</th><th>Meaning 意思</th></tr></thead><tbody>
@@ -450,7 +450,80 @@ Take the field $\mathbb{F}_2=\{0,1\}$ and $f=x^2+x$. Then $f(0)=0$ and $f(1)=1+1
 !! Over an **infinite** field the difference disappears: $f$ is the zero polynomial if and only if $f(a)=0$ for all $a\in k^n$. (1.1.8)
 // 域有无穷多个元素时，“处处为 $0$”就等于“系数全是 $0$”。
 
+### Why is this true? The idea first // 为什么成立？先讲思路
+
+**A polynomial has a budget of zeros.** A non-zero polynomial of degree $m$ can be $0$ at most $m$ times. An infinite field asks infinitely many questions. Whoever answers $0$ to all of them has broken every budget, so it can only be the zero polynomial.
+// 把多项式想成有“归零限额”的人：$m$ 次的，最多只能归零 $m$ 次。域里有无穷多个点，每个点都是 $0$，多大的限额都不够用，所以它只能是零多项式。
+
+**Why does it fail over a finite field?** $\mathbb{F}_2$ asks only two questions, $0$ and $1$. The polynomial $x^2+x$ has a budget of $2$, and that is just enough.
+// 有限域为什么不行？$\mathbb{F}_2$ 只有两个点，而 $x^2+x$ 的限额正好是 $2$，刚好够它蒙混过关。
+
+**Several variables: cut into slices.** To test $f(x,y)$, hold $x$ still and let only $y$ move. Each slice is a polynomial in one variable, and there we already know the answer.
+// 多个变量就“切片”：先按住 $x$ 不动，只让 $y$ 变。每一片都只有一个变量，就回到了会做的情况。
+
+### Which direction is which? // 哪边是必要性，哪边是充分性？
+
+<div class="scrollx"><table class="map"><thead><tr><th>Direction 方向</th><th>You show 要证</th><th>How hard 难度</th></tr></thead><tbody>
+<tr><td>“$\Rightarrow$” necessary 必要性</td><td>$f$ is the zero polynomial, so $f(a)=0$ for all $a$<span class="zhn">系数全是 $0$，所以处处为 $0$</span></td><td>one line 一行；any field 任何域都对</td></tr>
+<tr><td>“$\Leftarrow$” sufficient 充分性</td><td>$f(a)=0$ for all $a$, so $f$ is the zero polynomial<span class="zhn">处处为 $0$，所以系数全是 $0$</span></td><td>the real work 真正要证的；needs an infinite field 需要无限域</td></tr></tbody></table></div>
+
+Try it yourself first, then open the full proof.
+// 先自己试试，再点开完整过程。
+
 <div class="derive" data-d="p1"></div>
+
++++ Full proof, part 1: “$\Rightarrow$” // 完整证明①：必要性
+
+Let $f$ be the zero polynomial, so every coefficient $c_\alpha$ is $0$. For any $a\in k^n$ we get $f(a)=\sum_\alpha 0\cdot a^\alpha=0$.
+// 系数全是 $0$，代入任何点，每一项都是 $0$，加起来还是 $0$。
+
++++
+
++++ Full proof, part 2: “$\Leftarrow$” for one variable // 完整证明②：充分性，一个变量
+
+Let $f\in k[x]$ with $f(a)=0$ for all $a\in k$. Suppose $f$ is **not** the zero polynomial.
+// 用反证法：假设 $f$ 处处为 $0$，却不是零多项式。
+
+1. Then $f$ has a degree $m\ge0$. // 非零，所以有次数 $m$。
+2. By 1.5.3, $f$ has at most $m$ roots. This is the budget. // $m$ 次非零多项式最多 $m$ 个根（第 5 课用归纳法证明）。
+3. But every $a\in k$ is a root, and $k$ is infinite. So $f$ has infinitely many roots. // 可现在每个点都是根，有无穷多个。
+4. Infinitely many is more than $m$. Contradiction, so $f$ is the zero polynomial. // 矛盾，所以 $f$ 是零多项式。
+
++++
+
++++ Full proof, part 3: “$\Leftarrow$” for two variables // 完整证明③：充分性，两个变量
+
+Let $f(x,y)=0$ for all $x,y\in k$. **Sort $f$ by powers of $y$.** For example:
+// 先按 $y$ 的幂整理，系数里只剩 $x$。例如：
+
+$$3x^2y+xy-5y+x=(3x^2+x-5)\,y+x$$
+
+In general $f=g_N(x)\,y^N+\dots+g_1(x)\,y+g_0(x)$. The coefficients $g_i$ are polynomials in $x$ alone.
+// 一般写成这样，每个 $g_i$ 都是只含 $x$ 的多项式。
+
+1. Fix any number $a$ for $x$. Then $f(a,y)$ is a polynomial in $y$ only, with coefficients $g_i(a)$. // 按住 $x=a$，得到一片，系数是一个个数 $g_i(a)$。
+2. It is $0$ for every $y$. By part 2 all its coefficients are $0$: $g_i(a)=0$. // 这一片处处为 $0$，由②，系数 $g_i(a)$ 全是 $0$。
+3. This works for **every** $a\in k$. So each $g_i$ is $0$ everywhere. // $a$ 是随便取的，所以每个 $g_i$ 也处处为 $0$。
+4. Each $g_i$ has only one variable. By part 2 again, $g_i$ is the zero polynomial. // $g_i$ 只有一个变量，再用一次②，它是零多项式。
+5. All $g_i$ are zero, so $f$ is the zero polynomial. // 系数全没了，$f$ 就是零多项式。
+
++++
+
++++ Full proof, part 4: “$\Leftarrow$” for $n$ variables // 完整证明④：充分性，$n$ 个变量
+
+Induction on the number of variables $n$. The base case $n=1$ is part 2.
+// 对变量个数做归纳，起点 $n=1$ 就是②。
+
+1. Hypothesis: the statement is true for $n-1$ variables. // 假设 $n-1$ 个变量时成立。
+2. Sort by the last variable: $f=\sum_{i=0}^N g_i(x_1,\dots,x_{n-1})\,x_n^i$. // 按最后一个变量整理。
+3. Fix $a_1,\dots,a_{n-1}$. The slice $f(a_1,\dots,a_{n-1},x_n)$ is $0$ for every $x_n$, so by part 2 all $g_i(a_1,\dots,a_{n-1})=0$. // 按住前面的，只让 $x_n$ 变，用②。
+4. This holds for all $a_1,\dots,a_{n-1}$. So each $g_i$ is $0$ everywhere, and it has only $n-1$ variables. // 每个 $g_i$ 都处处为 $0$，而且少了一个变量。
+5. By the hypothesis every $g_i$ is the zero polynomial, and so is $f$. // 用归纳假设，$g_i$ 都是零多项式，$f$ 也是。
+
++++
+
+**In the exam:** “One direction is trivial. For the other: in one variable, a non-zero polynomial has only finitely many roots, but the field is infinite. For more variables I use induction: I fix all variables except the last one.”
+// 口试就说这三句：一边显然；一个变量时根只有有限个，域却无限；多个变量用归纳法，固定其他变量，只看最后一个。
 
 ### The big picture // 宏观视角
 
