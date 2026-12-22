@@ -44,4 +44,29 @@ window.SYMBOLS = [
   [T`\mathrm{Res}(f,g)`, 'the resultant of f and g', 'f、g 的结式', T`\mathrm{Res}(f,g)=0`, 'the resultant of f and g equals zero'],
   [T`\ker A`, 'the kernel of A', 'A 的核，零空间', T`v\in\ker A`, 'v is in the kernel of A'],
   [T`\alpha,\beta,\gamma,\lambda,\mu`, 'alpha, beta, gamma, lambda, mu', '希腊字母', T`Av=\lambda v`, 'A v equals lambda v']]]];
+
+/* 名字怎么读：[名字, 要单独听的词, 语音, 近似读音（大写的音节重读）, 中文说明, 例句] */
+window.NAMES = [
+['Theorems and algorithms 定理和算法的名字', [
+  ['Gröbner basis', 'Gröbner', 'de-DE', 'GRÖB-ner', 'Gröbner 基。ö 的发音：嘴唇像发“乌”那样收圆，舌头发“诶”。发不出来就读 GRUB-ner，也听得懂', 'G is a Gröbner basis of the ideal I'],
+  ['Buchberger’s algorithm', 'Buchberger', 'de-DE', 'BOOKH-bair-ger', 'Buchberger 算法。Buch 就是德语的“书”，ch 像中文的“喝”，从喉咙出气；berger 的 g 发硬音', 'Buchberger’s algorithm computes a Gröbner basis'],
+  ['Hilbert’s basis theorem', 'Hilbert', 'de-DE', 'HIL-bert', '希尔伯特基定理。theorem 读 THEER-um', 'By Hilbert’s basis theorem, every polynomial ideal is finitely generated'],
+  ['Hilbert’s Nullstellensatz', 'Nullstellensatz', 'de-DE', 'NOOL-shtel-en-zats', '零点定理。拆开读：Null（零）+ stellen（位置）+ satz（定理）。st 读 sht，z 读 ts，词头的 s 读 z', 'We use Hilbert’s Nullstellensatz over the complex numbers'],
+  ['Dickson’s lemma', 'Dickson', 'en-US', 'DIK-sun', 'Dickson 引理。lemma 读 LEM-uh', 'By Dickson’s lemma, finitely many monomials are enough'],
+  ['Sylvester matrix', 'Sylvester', 'en-US', 'sil-VES-ter', 'Sylvester 矩阵。matrix 读 MAY-triks，复数 matrices 读 MAY-tri-seez', 'The resultant is the determinant of the Sylvester matrix'],
+  ['Zariski closure', 'Zariski', 'en-US', 'zuh-RIS-kee', 'Zariski 闭包。closure 读 KLOH-zher', 'The Zariski closure is the smallest variety that contains S'],
+  ['Euclidean algorithm', 'Euclidean', 'en-US', 'yoo-KLID-ee-un', '欧几里得算法。人名 Euclid 读 YOO-klid', 'The Euclidean algorithm computes the greatest common divisor'],
+  ['Gaussian elimination', 'Gaussian', 'en-US', 'GOW-see-un', '高斯消元。gow 和 now 押韵', 'Gaussian elimination solves linear systems'],
+  ['Bézout’s identity', 'Bézout', 'fr-FR', 'bay-ZOO', 'Bézout 等式。法国人名，最后的 t 不发音', 'Bézout’s identity says that the g c d is a combination of f and g'],
+  ['Cramer’s rule', 'Cramer', 'en-US', 'KRAY-mer', '克莱姆法则', 'Cramer’s rule solves a linear system with determinants'],
+  ['Vandermonde determinant', 'Vandermonde', 'en-US', 'VAN-der-mond', '范德蒙德行列式', 'This is a Vandermonde determinant'],
+  ['Lagrange multipliers', 'Lagrange', 'fr-FR', 'luh-GRAHNZH', '拉格朗日乘数。结尾的音像 vision 里的 s', 'We find the maximum with Lagrange multipliers']]],
+['Difficult words 难读的术语', [
+  ['ideal', 'ideal', 'en-US', 'eye-DEE-ul', '理想', 'I is an ideal'],
+  ['variety', 'variety', 'en-US', 'vuh-RYE-uh-tee', '簇', 'V is an affine variety'],
+  ['affine', 'affine', 'en-US', 'uh-FYNE', '仿射。fyne 和 fine 同音', 'We work in affine space'],
+  ['polynomial, monomial', 'polynomial', 'en-US', 'pol-ee-NOH-mee-ul, mon-OH-mee-ul', '多项式，单项式', 'A polynomial is a sum of monomials with coefficients'],
+  ['resultant', 'resultant', 'en-US', 'ri-ZUL-tunt', '结式', 'The resultant is zero'],
+  ['lexicographic', 'lexicographic', 'en-US', 'lek-si-kuh-GRAF-ik', '字典序的，简称 lex', 'We use the lexicographic order'],
+  ['algebraically closed', 'algebraically', 'en-US', 'al-juh-BRAY-ik-lee KLOHZD', '代数闭的', 'The field C is algebraically closed']]]];
 }

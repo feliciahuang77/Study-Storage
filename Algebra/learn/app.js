@@ -341,10 +341,12 @@ function mistakes() {
 /* ---------- 符号怎么读：用浏览器自带的英文语音 ---------- */
 const canSay = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 function symbols() {
-  const btn = t => canSay ? `<button class="btn say" data-say="${t}" aria-label="听读音：${t}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>` : '';
-  $('#app').innerHTML = `<article class="step"><h1>How to say it <small lang="zh">符号怎么读</small></h1><p>口试时要把式子说出来。左边是符号，中间是英文读法，右边是放进句子里怎么读。${canSay ? '点喇叭可以听读音。' : ''}分号隔开的几种说法都可以。</p>
+  const btn = (t, l = 'en-US') => canSay ? `<button class="btn say" data-l="${l}" data-say="${t}" aria-label="听读音：${t}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>` : '';
+  $('#app').innerHTML = `<article class="step"><h1>How to say it <small lang="zh">名字和符号怎么读</small></h1><p>口试时要把名字和式子说出来。先是定理名字，后面是符号。中间是读法，右边是放进句子里怎么读。${canSay ? '点喇叭可以听读音。' : ''}</p><p class="small">读音用英语拼法近似写出，<b>大写的音节重读</b>。德语的人名用德语发音读，在德国口试也完全合适。</p>
+  ${NAMES.map(([t, a]) => `<h2>${t}</h2><div class="scrollx"><table class="map sayt nm"><thead><tr><th>Name 名字</th><th>Say 读作</th><th>Example 例句</th></tr></thead><tbody>${a.map(([n, w, l, r, z, x]) => `<tr><td><b class="en">${n}</b></td><td><div class="sayl"><b class="en">${r}</b>${btn(w, l)}</div><span class="zhn" lang="zh">${z}</span></td><td><div class="sayl"><span class="en">${x}</span>${btn(x)}</div></td></tr>`).join('')}</tbody></table></div>`).join('')}
+  <p class="small">下面的符号，分号隔开的几种说法都可以。</p>
   ${SYMBOLS.map(([t, a]) => `<h2>${t}</h2><div class="scrollx"><table class="map sayt"><thead><tr><th>Symbol 符号</th><th>Say 读作</th><th>Example 例子</th></tr></thead><tbody>${a.map(([s, r, z, e, x]) => `<tr><td>${tex(s)}</td><td><b class="en">${r}</b><span class="zhn" lang="zh">${z}</span></td><td>${tex(e)}<div class="sayl"><span class="en">${x}</span>${btn(x)}</div></td></tr>`).join('')}</tbody></table></div>`).join('')}</article>`;
-  $$('[data-say]').forEach(b => b.onclick = () => { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = 'en-US'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); });
+  $$('[data-say]').forEach(b => b.onclick = () => { const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = b.dataset.l; const vo = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-') === u.lang); if (vo) u.voice = vo; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); });
 }
 
 function route() {
