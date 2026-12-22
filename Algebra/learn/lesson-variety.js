@@ -92,6 +92,16 @@ The space is the **whole paper**. A variety is the **drawing** on it.
 **So $V\subseteq k^n$ always.** The space itself is a variety too: $k^n=V(0)$, because $0=0$ is true at every point.
 // 簇总是空间的子集。整个空间自己也是簇：方程 $0=0$ 处处成立，没有去掉任何点。
 
+**Which space belongs to $k[x_1,\dots,x_n]$?** Always $k^n$: one coordinate for each variable. The degree and the number of factors do not matter.
+// 多项式环 $k[x_1,\dots,x_n]$ 对应的仿射空间就是 $k^n$：几个**变量**，就要几个坐标。和次数、因式个数、方程个数都无关。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Polynomial 多项式</th><th>Ring 多项式环</th><th>Space 仿射空间</th><th>Variety 簇</th></tr></thead><tbody>
+<tr><td>$x^2-4=(x-2)(x+2)$</td><td>$\mathbb{R}[x]$, $1$ variable</td><td>$\mathbb{R}^1$</td><td>two points: $2$ and $-2$ 两个点</td></tr>
+<tr><td>the same 同一个式子</td><td>$\mathbb{R}[x,y]$, $2$ variables</td><td>$\mathbb{R}^2$</td><td>two lines: $x=2$ and $x=-2$<span class="zhn">两条竖直线，因为 $y$ 可以随便取</span></td></tr></tbody></table></div>
+
+So first say which ring you work in. The space depends on it, even if a variable does not appear in the polynomial.
+// 所以要先说清楚在哪个环里。变量没在式子里出现，也算一个坐标。
+
 +++ Affine space and linear space: what is the difference? // 仿射空间和线性空间有什么区别？
 
 **The same lists of numbers, used in two ways.** In a linear space (= vector space) $(2,3)$ is an **arrow**: go $2$ right and $3$ up. In an affine space $(2,3)$ is a **point**: the position $2$ right, $3$ up. Both spaces are the same set $k^n$. The difference is what you may do with the elements.
