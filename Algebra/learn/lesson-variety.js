@@ -114,6 +114,18 @@ So first say which ring you work in. The space depends on it, even if a variable
 <tr><td>example 例子</td><td>$(1,1)+(2,3)=(3,4)$, three arrows 三个箭头</td><td>start at the point $(1,1)$, walk $(2,3)$, arrive at the point $(3,4)$<span class="zhn">从点 $(1,1)$ 出发，走 $(2,3)$，到达点 $(3,4)$</span></td></tr>
 <tr><td>typical subset 里面的典型对象</td><td>linear subspace, always contains $0$: $x-y=0$<span class="zhn">线性子空间，一定过原点：它自己也是向量空间，$v$ 在里面，$0\cdot v=0$ 也得在里面</span></td><td>affine variety, need not contain $0$: $x-y=1$, or a circle<span class="zhn">仿射簇，可以不过原点</span></td></tr></tbody></table></div>
 
+**Definition: linear subspace.** A subset $U\subseteq k^n$ is a linear subspace if it passes three tests:
+// **线性子空间的定义**：$k^n$ 的一个子集 $U$，自己也能当向量空间用。检查三条，全部通过才算：
+
+<div class="scrollx"><table class="map"><thead><tr><th>Test 检查</th><th>$x-y=0$</th><th>$x-y=1$</th></tr></thead><tbody>
+<tr><td>$0\in U$<span class="zhn">含原点</span></td><td>yes: $0-0=0$</td><td>no: $0-0\neq1$</td></tr>
+<tr><td>$u,v\in U\Rightarrow u+v\in U$<span class="zhn">里面两个向量相加，还在里面</span></td><td>yes: $(1,1)+(2,2)=(3,3)$</td><td>no: $(1,0)+(2,1)=(3,1)$, and $3-1=2$</td></tr>
+<tr><td>$u\in U,\ \lambda\in k\Rightarrow\lambda u\in U$<span class="zhn">里面的向量乘任意数，还在里面</span></td><td>yes: $5\cdot(1,1)=(5,5)$</td><td>no: $2\cdot(1,0)=(2,0)$, and $2-0=2$</td></tr>
+<tr class="hit"><td>linear subspace? 是子空间吗</td><td>yes 是</td><td>no 不是</td></tr></tbody></table></div>
+
+The numbers in the “yes” column are examples. In general: if $u_1=u_2$ and $v_1=v_2$, then $u_1+v_1=u_2+v_2$ and $\lambda u_1=\lambda u_2$.
+// “是”那一列的数字只是例子。一般的理由：$u$ 和 $v$ 的两个坐标都相等，相加或乘 $\lambda$ 之后还是相等。
+
 **See what you may do.** Choose an operation:
 // 能做什么，点一个运算看图：
 
