@@ -195,8 +195,16 @@ $$\ker\begin{pmatrix}1&-1&0\\0&1&-1\end{pmatrix}=V(x-y,\ y-z)$$
 <tr><td>lives in 住在哪里</td><td>$k^n$, $n=$ number of columns 列数</td><td>$k^n$, $n=$ number of variables 变量数</td></tr>
 <tr><td>contains $0$? 含原点？</td><td>always 一定</td><td>not always 不一定</td></tr>
 <tr><td>can be empty? 会是空集？</td><td>no 不会</td><td>yes: $V(x^2+1)$ over $\mathbb{R}$ 会</td></tr>
-<tr><td>dimension 维数</td><td>$n-\operatorname{rank}A$</td><td>usually smaller with more equations, but no simple formula<span class="zhn">方程越多通常越小，没有这么简单的公式</span></td></tr>
+<tr><td>dimension 维数</td><td>$n-\operatorname{rank}A$</td><td>counting equations is not enough, see below<span class="zhn">只数方程个数算不出来，看下面的例子</span></td></tr>
 <tr><td>method 算法</td><td>Gauss elimination 高斯消元</td><td>Gröbner basis</td></tr></tbody></table></div>
+
+**Why counting is not enough.** For linear equations, each useful one lowers the dimension by exactly $1$. For polynomials this can fail, here in $\mathbb{R}^3$:
+// 一次方程：每个有用的方程正好减少 $1$ 维。多项式方程不一定，下面都在 $\mathbb{R}^3$ 里，从 $3$ 维开始减：
+
+<div class="scrollx"><table class="map"><thead><tr><th>Equations 方程</th><th>Number 个数</th><th>Points 图形</th><th>Dimension 维数</th></tr></thead><tbody>
+<tr><td>$x^2+y^2+z^2-1=0$</td><td>$1$</td><td>sphere 球面</td><td>$2=3-1$, as expected 和预想一样</td></tr>
+<tr><td>$x^2+y^2+z^2=0$</td><td>$1$</td><td>only $(0,0,0)$ 一个点</td><td>$0$: one equation removed $3$<span class="zhn">一个方程减了 $3$ 维，因为平方和为 $0$ 时每个数都得是 $0$</span></td></tr>
+<tr><td>$xz=0,\ yz=0$</td><td>$2$</td><td>plane $z=0$ and the $z$-axis 平面加一条直线</td><td>$2$: two equations removed only $1$<span class="zhn">两个方程只减了 $1$ 维，因为 $z=0$ 时两个同时成立</span></td></tr></tbody></table></div>
 
 !! A variety generalises the null space from linear to polynomial equations.
 // 簇是零空间从一次方程到多项式方程的推广，Gröbner 基是高斯消元的推广。
