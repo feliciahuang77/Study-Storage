@@ -268,6 +268,15 @@ function chapter(id) {
 }
 
 /* ---------- 分步课 ---------- */
+// 每课最底下可折叠的背景趣事
+function story(id) {
+  const t = (window.STORIES || {})[id]; if (!t) return '';
+  const P = window.PORTRAITS || {}, fig = k => {
+    const [n, d] = WHO[k], p = P[k];
+    return p ? `<figure><img src="people/${p.file}" alt="${n}" width="${p.w}" height="${p.h}" loading="lazy"><figcaption><b>${n}</b>${d}<a href="${p.page}" target="_blank" rel="noopener">图：${p.by}，${p.lic}</a></figcaption></figure>` : '';
+  }, figs = t.who.map(fig).join('');
+  return `<details class="story"><summary><span class="stag">背景趣事 Story</span> ${R(t.t)}</summary><div class="sbody${figs ? '' : ' nofig'}">${figs ? `<div class="sfig">${figs}</div>` : ''}<div><p class="en">${t.en}</p>${t.s.map(x => `<p>${R(x)}</p>`).join('')}<p class="slink"><b>和这一课的关系：</b>${R(t.link)}</p><p class="small">出处：${t.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('、')}</p></div></div></details>`;
+}
 function lesson(id, i) {
   const l = L[id], done = n => S.steps[id + n];
   if (i == null) { i = l.steps.findIndex((_, n) => !done(n)); if (i < 0) i = 0; }
@@ -276,7 +285,7 @@ function lesson(id, i) {
   <nav class="steps" aria-label="步骤">${l.steps.map((t, n) => `<button data-s="${n}" class="${done(n) ? 'done' : ''}" ${n === i ? 'aria-current="step"' : ''}>${done(n) ? '✓ ' : ''}${t.name}</button>`).join('')}</nav>
   <article class="step"><p class="small">${l.en} <span lang="zh">${l.zh}</span> · 全课约 ${l.minutes} 分钟，这一步约 ${s.min} 分钟</p>
   <h1>${s.name.replace(/([\u4e00-\u9fff].*)$/, '<small lang="zh">$1</small>')}</h1>${s.lvl ? `<p><span class="lv ${s.lvl}">${LV[s.lvl]}</span></p>` : ''}${i ? '' : `<p class="small">${R(l.goal)}</p>`}${MD(s.html)}
-  <div class="row" style="margin-top:36px">${i ? '<button class="btn" data-prev>上一步</button>' : ''}<button class="btn main" data-next>${i < l.steps.length - 1 ? '懂了，下一步：' + l.steps[i + 1].name : nx ? '完成，下一课：' + L[nx].zh : '完成这一章'}</button></div></article>`;
+  <div class="row" style="margin-top:36px">${i ? '<button class="btn" data-prev>上一步</button>' : ''}<button class="btn main" data-next>${i < l.steps.length - 1 ? '懂了，下一步：' + l.steps[i + 1].name : nx ? '完成，下一课：' + L[nx].zh : '完成这一章'}</button></div></article>${story(id)}`;
   const zh = $('[data-nozh]'), paintZh = () => { document.body.classList.toggle('nozh', !!S.nozh); zh.textContent = S.nozh ? '显示中文注释' : '隐藏中文注释'; };
   zh.onclick = () => { S.nozh = !S.nozh; save(); paintZh(); }; paintZh();
   const go = n => { lesson(id, n); scrollTo(0, 0); };
