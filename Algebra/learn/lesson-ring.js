@@ -392,6 +392,18 @@ Modulo $7$ every number appears once, so $1$ appears: $3\cdot5=15\equiv1$. Modul
 
 ### $k$ and $k[x]$ // $k$ 和 $k[x]$
 
+**How to read it.** In front of the bracket: where the **coefficients** come from. Inside the bracket: the **variables**. The whole symbol is the set of all such polynomials.
+// 读法：方括号前面是**系数**从哪里取，方括号里面是**变量**，整个记号就是所有这样的多项式。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Symbol 记号</th><th>Coefficients 系数</th><th>Example 例子</th></tr></thead><tbody>
+<tr><td>$\mathbb{Q}[x]$</td><td>fractions 分数（有理数）</td><td>$\tfrac12x^2-3$</td></tr>
+<tr><td>$\mathbb{F}_5[x]$</td><td>$0,1,2,3,4$</td><td>$4x+2$</td></tr>
+<tr><td>$k[x]$</td><td>any field $k$ 任意一个域</td><td>covers all rows above<span class="zhn">上面几种的统称</span></td></tr>
+<tr><td>$k[x,y]$</td><td>any field $k$ 任意一个域</td><td>$xy+2$, two variables 两个变量</td></tr></tbody></table></div>
+
+A number alone, such as $5$, is a polynomial too: a constant one.
+// 单独一个数，比如 $5$，也算多项式，叫常数多项式。
+
 <div class="quiz" data-q="x16"></div>
 
 <div class="quiz" data-q="x17"></div>
