@@ -33,7 +33,7 @@ The parabola: walk with $x=t,\ y=t^2$, or test with $y-x^2=0$.
 !! $V$ turns equations into points. $I$ turns points into equations. Both turn "bigger" into "smaller".
 // $V$ 把方程变成点，$I$ 把点变成方程，而且大小关系都会反过来。`}});
 
-window.LESSONS['l-variety'] = {concept:'variety', zh:'仿射簇', en:'Affine varieties', minutes:14,
+window.LESSONS['l-variety'] = {concept:'variety', zh:'仿射簇', en:'Affine varieties', minutes:20,
   goal:T`After this lesson you can recognise a variety, draw simple ones, and prove that unions are varieties. // 学完能认出簇，画简单的簇，并证明两个簇的并还是簇。`,
   steps:[
   {name:'Plain words 说人话', lvl:'must', min:4, html:T`
@@ -93,13 +93,55 @@ Choose $f$ and $g$. Then switch between "both" and "at least one".
 
 **The half plane $y\ge0$.** The same reason, applied to all vertical lines. Polynomial equations cannot say "greater than".
 // 半平面也不是：多项式方程说不出“大于”。`},
-  {name:'Why 证明', lvl:'must', min:3, html:T`
+  {name:'Why 证明', lvl:'must', min:9, html:T`
 ### Union and intersection (Lemma 1.2.3) // 并与交
 
 The intersection is easy: write all equations together. The union needs one idea.
 // 交集很简单，把方程全写在一起。并集需要一个小主意。
 
+**The idea.** A comma means “and”, a product means “or”: $u\,v=0$ says $u=0$ or $v=0$. So for a union multiply the equations.
+// 思路：逗号是“并且”，乘积是“或者”，因为两数相乘为 $0$，必有一个是 $0$。所以要写“在 $V$ 里或在 $W$ 里”，就把方程两两相乘。
+
+<div data-w="union"></div>
+
 <div class="derive" data-d="v1"></div>
+
++++ Tools in this proof // 用到的方法
+
+- **Equal sets need two inclusions**, “$\subseteq$” and “$\supseteq$”. // 集合相等，证两次包含。
+- **To show “$A$ or $B$”, assume that $A$ fails and show $B$.** // 要证“或”，就假设第一个不成立，去证第二个。
+- **In a field $u\,v=0$ and $u\neq0$ give $v=0$.** // 域里可以除掉非零的数。
+
++++
+
++++ Full proof: intersection // 完整证明：交集
+
+Let $V=V(f_1,\dots,f_s)$ and $W=V(g_1,\dots,g_t)$. A point $a$ is in $V\cap W$ if and only if all $f_i(a)=0$ **and** all $g_j(a)=0$. That is the definition of $V(f_1,\dots,f_s,g_1,\dots,g_t)$.
+// 在交集里，就是两组方程都满足，也就是把方程全部写在一起。
+
++++
+
++++ Full proof: union // 完整证明：并集
+
+We show $V\cup W=V(f_ig_j:\ i=1,\dots,s,\ j=1,\dots,t)$. Call the right side $U$.
+// 要证并集等于右边的 $U$，它由所有乘积 $f_ig_j$ 定义。
+
+**“$\subseteq$”.** Let $a\in V\cup W$.
+// 先证：并集里的点都满足所有乘积方程。
+
+1. If $a\in V$, all $f_i(a)=0$. So every product $f_i(a)g_j(a)$ is $0$. // 第一个因子全是 $0$。
+2. If $a\in W$, all $g_j(a)=0$. Again every product is $0$. // 第二个因子全是 $0$。
+3. In both cases $a\in U$. // 两种情况都在 $U$ 里。
+
+**“$\supseteq$”.** Let $a\in U$, so all products $f_i(a)g_j(a)$ are $0$. We must show $a\in V$ or $a\in W$.
+// 反过来：所有乘积都是 $0$，要证它在 $V$ 里或在 $W$ 里。
+
+1. If $a\in V$, we are done. So let $a\notin V$. // 在 $V$ 里就完了，所以假设不在。
+2. Then one of the equations fails: there is an $i$ with $f_i(a)\neq0$. Keep this $i$. // 至少有一个 $f_i(a)\neq0$，把这个 $i$ 固定下来。
+3. For every $j$: $f_i(a)\,g_j(a)=0$. Divide by $f_i(a)\neq0$: $g_j(a)=0$. // 除掉这个非零数。
+4. All $g_j(a)=0$, so $a\in W$. // 于是 $a$ 在 $W$ 里。
+
++++
 
 **Use it.** $V(xz,\ yz)$: both equations have the factor $z$. By the lemma this is $V(z)\cup V(x,y)$, a plane and a line.
 // 用一下：$xz,\ yz$ 都有因子 $z$，所以是平面 $z=0$ 和 $z$ 轴的并。
@@ -110,7 +152,27 @@ If $V\subseteq W$, every polynomial that is $0$ on $W$ is also $0$ on $V$. So $I
 // 点少了，要求就松了，能在上面为 $0$ 的多项式反而更多。
 
 !! $V\subseteq W\iff I(V)\supseteq I(W)$, and $V=W\iff I(V)=I(W)$. (1.4.11)
-// 方向相反。簇由它的理想唯一决定。`},
+// 方向相反。簇由它的理想唯一决定。
+
++++ Full proof, both directions // 完整证明：两个方向
+
+**The idea.** A rule for the whole school is also a rule for each class. So the smaller group obeys more rules.
+// 思路：全校都遵守的规定，每个班当然也遵守。班级小，遵守的规定反而更多。点是学生，多项式是规定。
+
+**“$\Rightarrow$”.** Let $V\subseteq W$ and take $f\in I(W)$. Then $f$ is $0$ on all of $W$, so also on the smaller set $V$. Hence $f\in I(V)$.
+// 在大的集合上处处为 $0$，在小的集合上当然也是。
+
+**“$\Leftarrow$”.** Let $I(W)\subseteq I(V)$ and write $W=V(g_1,\dots,g_t)$.
+// 反方向：这里要用到 $W$ 是由方程定义的。
+
+1. Each $g_j$ is $0$ on $W$, so $g_j\in I(W)\subseteq I(V)$. // 定义 $W$ 的方程，也在 $I(V)$ 里。
+2. So each $g_j$ is $0$ on $V$. // 所以它们在 $V$ 上也为 $0$。
+3. Every point of $V$ satisfies all equations of $W$. Hence $V\subseteq W$. // $V$ 的每个点都满足 $W$ 的方程。
+
+**Equality.** $V=W$ means $V\subseteq W$ and $W\subseteq V$. Use the first part twice.
+// 相等就是两个方向各用一次。
+
++++`},
   {name:'Practice 练习与口试', lvl:'must', min:3, html:T`
 <div class="quiz" data-q="v1"></div>
 
@@ -183,7 +245,22 @@ A line through $(-1,0)$ hits the circle in exactly one more point. Change its sl
 You know $x=\cos\varphi,\ y=\sin\varphi$. But these are not polynomials. The lines through $(-1,0)$ give a version without sine and cosine.
 // 三角函数不是多项式。用过 $(-1,0)$ 的直线，可以得到不含三角函数的写法。
 
+**The idea.** A line meets a circle in two points. One of them is always $(-1,0)$. So for each slope there is exactly one new point, and we find it with a **linear** equation.
+// 思路：直线和圆有两个交点，其中一个永远是 $(-1,0)$。一个根已经知道，另一个只要解一次方程。
+
 <div class="derive" data-d="c1"></div>
+
++++ Full proof: every point except $(-1,0)$ is reached exactly once // 完整证明：除 $(-1,0)$ 外，每个点恰好走到一次
+
+Let $\varphi(t)=\left(\frac{1-t^2}{1+t^2},\ \frac{2t}{1+t^2}\right)$ for $t\in\mathbb{R}$. The denominator is never $0$, because $1+t^2\ge1$.
+// 在实数里分母至少是 $1$，不会出问题。
+
+1. **On the circle:** $(1-t^2)^2+(2t)^2=1-2t^2+t^4+4t^2=(1+t^2)^2$. Divide by $(1+t^2)^2$. // 验证在圆上。
+2. **Never $(-1,0)$:** $\frac{1-t^2}{1+t^2}=-1$ would give $1-t^2=-1-t^2$, so $1=-1$. // 走不到 $(-1,0)$。
+3. **Every other point is reached:** let $(x,y)$ be on the circle, $(x,y)\neq(-1,0)$. Then $x\neq-1$, because $x=-1$ forces $y=0$. Put $t=\frac{y}{x+1}$, the slope of the line to $(-1,0)$. The line has only one second point on the circle, so $\varphi(t)=(x,y)$. // 任给一个点，连到 $(-1,0)$ 的斜率就是它的 $t$。
+4. **Only once:** the slope $t=\frac{y}{x+1}$ is determined by the point. // 斜率由点唯一决定，所以不会重复。
+
++++
 
 **A gift.** For $t=\tfrac12$ the point is $(\tfrac35,\tfrac45)$, and this is $3^2+4^2=5^2$. Every rational slope gives such a triple.
 // 附赠：$t=\tfrac12$ 得到 $(\tfrac35,\tfrac45)$，就是勾股数 $3,4,5$。每个有理数斜率都能造出一组勾股数。

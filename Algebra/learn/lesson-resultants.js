@@ -86,7 +86,7 @@ window.LESSONS = window.LESSONS || {};
 
 /* ============ 第 1 课 ============ */
 window.LESSONS['res-1'] = {
-  concept:'resultant', zh:'它们有公共根吗', en:'Do they share a root?', de:'Resultante', minutes:20,
+  concept:'resultant', zh:'它们有公共根吗', en:'Do they share a root?', de:'Resultante', minutes:26,
   goal:T`After this lesson you can build the definition of the resultant yourself, starting from one small example. // 学完能从一个小例子出发，自己一步步搭出结式的定义。`,
   steps:[
   {name:'Examples 例子', lvl:'must', min:3, html:T`
@@ -283,13 +283,95 @@ The rule is the same. The two determinants differ at most by the sign $(-1)^{\el
 
 +++`},
 
-  {name:'Why it works 为什么', lvl:'must', min:4, html:T`
+  {name:'Why it works 为什么', lvl:'must', min:10, html:T`
 This is the proof you should be able to give at the whiteboard. Take paper, try first, then open one hint at a time.
 // 这是口试最可能要你讲的证明。先自己写，卡住了再点一条提示。
+
+### The idea first // 先讲思路
+
+**Two gears.** How far must two gears turn until both are back at the start? With $6$ and $4$ teeth it is $12$, less than $6\cdot4=24$, because they share the factor $2$. With $5$ and $4$ teeth you need the full $20$. Polynomials do the same: $f$ and $g$ meet early, at a small common multiple, exactly when they share a factor.
+// 像两个齿轮：$6$ 齿和 $4$ 齿，转过 $12$ 个齿就同时回到起点，比 $24$ 早，因为有公因数 $2$。$5$ 齿和 $4$ 齿没有公因数，只能转满 $20$。多项式也一样：有公因式，才会提前碰头，也就是用小的倍数就能让 $Af+Bg=0$。
+
+**Three links of a chain:**
+// 整个证明是三个环节连起来的：
+
+<ul class="chain"><li>common factor<span class="zhn">有公因式</span></li><li>small multiples cancel<span class="zhn">小倍数能抵消</span></li><li>$\mathrm{Res}(f,g)=0$<span class="zhn">结式为 $0$</span></li></ul>
+
+Part 1 is about divisibility. Part 2 is only linear algebra.
+// 第一个 $\iff$ 用整除，第二个 $\iff$ 只用线性代数。
 
 <div class="derive" data-d="d2"></div>
 
 <div class="derive" data-d="d3"></div>
+
++++ Tools in this proof, explained // 用到的方法和定理，逐个解释
+
+**Bézout.** If $\gcd(f,g)=1$, then $Cf+Dg=1$ for some polynomials $C,D$. Whole numbers: $\gcd(5,3)=1$ and $2\cdot5-3\cdot3=1$. You find $C,D$ by reading the Euclidean algorithm backwards.
+// Bézout 等式：互素就能凑出 $1$，把辗转相除倒着写就得到 $C,D$。
+
+**Contrapositive.** Instead of “cancel $\Rightarrow$ common factor” we show “no common factor $\Rightarrow$ cannot cancel”. That is the same statement. It is easier because “no common factor” gives us the equation $Cf+Dg=1$.
+// 逆否命题：改证“没有公因式，就不能抵消”。这样手里多了一个等式可用。
+
+**Homogeneous system.** A system $Mv=0$ always has the solution $v=0$. For a square matrix $M$ there is a solution $v\neq0$ if and only if $\det M=0$.
+// 齐次线性方程组：右边全是 $0$，零解总是有。方阵时，有非零解等价于行列式为 $0$。
+
++++
+
++++ Full proof of part 1, both directions // 第一部分的完整证明：两个方向
+
+Let $\deg f=\ell\ge1$ and $\deg g=m\ge1$. “Small multiples cancel” means: there are $A,B$, not both $0$, with $Af+Bg=0$, $\deg A<m$ and $\deg B<\ell$.
+// 先说清楚“小倍数能抵消”是什么意思：$A,B$ 不全为 $0$，而且次数都比对方小。
+
+**“$\Rightarrow$”: a common factor makes cancelling possible.** Let $h$ divide $f$ and $g$ with $\deg h\ge1$.
+// 必要性：有公因式就能抵消。
+
+1. Put $A=-g/h$ and $B=f/h$. Both are polynomials and not $0$. // 互相补上对方缺的部分。
+2. $Af+Bg=-\frac{gf}{h}+\frac{fg}{h}=0$. // 正好抵消。
+3. $\deg A=m-\deg h<m$ and $\deg B=\ell-\deg h<\ell$. // 除以 $h$ 以后次数确实变小了。
+
+**“$\Leftarrow$”, contrapositive.** Let $\gcd(f,g)=1$, and let $Af+Bg=0$ with $\deg A<m,\ \deg B<\ell$. We show $A=B=0$.
+// 充分性用逆否命题：没有公因式时，满足次数限制的只有 $A=B=0$。
+
+1. By Bézout $Cf+Dg=1$. // 凑出 $1$。
+2. $A=A\cdot1=A(Cf+Dg)=C(Af)+ADg$. // 把 $A$ 乘上 $1$。
+3. Use $Af=-Bg$: $A=-CBg+ADg=(AD-CB)\,g$. // 换掉 $Af$，提出 $g$。
+4. So $A$ is a multiple of $g$. If $A\neq0$, then $\deg A\ge m$. That is not allowed, so $A=0$. // $g$ 的非零倍数次数至少是 $m$，矛盾。
+5. Then $Bg=0$ and $g\neq0$, so $B=0$. // 剩下 $Bg=0$，所以 $B$ 也是 $0$。
+
++++
+
++++ Full proof of part 2, with the smallest matrix // 第二部分的完整证明，配最小的矩阵
+
+**General.** Let $A$ have the unknown coefficients $u_1,\dots,u_m$ and $B$ the unknowns $v_1,\dots,v_\ell$.
+// 把 $A,B$ 的系数当成未知数。
+
+1. $Af+Bg$ has degree at most $\ell+m-1$. So it has $\ell+m$ coefficients. // 一共 $\ell+m$ 个系数。
+2. $Af+Bg=0$ says that all $\ell+m$ coefficients are $0$. These are $\ell+m$ linear equations for $\ell+m$ unknowns. // 每个系数为 $0$ 就是一个方程。
+3. The matrix is $\mathrm{Syl}(f,g)$: its columns are $x^{m-1}f,\dots,f,\ x^{\ell-1}g,\dots,g$. // 每一列就是移位后的 $f$ 或 $g$。
+4. $(A,B)\neq(0,0)$ means that the vector of unknowns is not $0$. // 不全为 $0$，就是非零解。
+5. A non-zero solution exists $\iff\det\mathrm{Syl}(f,g)=0\iff\mathrm{Res}(f,g)=0$. // 方阵的结论，再用结式的定义。
+
+**Smallest case.** $f=x-a,\ g=x-b$. Here $A=u$ and $B=v$ are numbers, and $u(x-a)+v(x-b)=0$ gives
+$$\begin{pmatrix}1&1\\-a&-b\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix},\qquad\det=a-b.$$
+// 最小的例子：两个一次式。行列式是 $a-b$，等于 $0$ 当且仅当 $a=b$，也就是同一个根。
+
++++
+
++++ Full proof: over $\mathbb{C}$, common factor means common root (3.2.11) // 完整证明：复数上，公因式就是公共根
+
+Tool: the **fundamental theorem of algebra**. Every non-constant polynomial with complex coefficients has a complex root.
+// 用到代数基本定理：复系数的非常数多项式一定有复数根。
+
+**“$\Leftarrow$”.** If $f(a)=g(a)=0$, then $x-a$ divides both. It is a common factor. This works over every field.
+// 有公共根 $a$，就有公因式 $x-a$。这个方向哪个域都行。
+
+**“$\Rightarrow$”.** Let $h$ be a common factor of degree at least $1$. Over $\mathbb{C}$ it has a root $a$. Then $f(a)=h(a)\cdot(\dots)=0$, and $g(a)=0$ in the same way.
+// 公因式 $h$ 在复数里有根，这个根就是两者的公共根。
+
+Over $\mathbb{R}$ this direction fails: $f=g=x^2+1$ has a common factor but no real root.
+// 实数上这个方向不成立：公因式 $x^2+1$ 没有实根。
+
++++
 
 ### Exam level: the same proof with a linear map // 口试层：用线性映射再说一遍
 
@@ -512,6 +594,19 @@ We may cancel only if $a_1,a_2,b$ are different. The general case follows by a l
 
 +++
 
++++ Tool: what is a Vandermonde matrix? // 工具：Vandermonde 矩阵是什么？
+
+Each row contains the powers of one number: $(t^2,t,1)$. Multiply this row by a column of coefficients $(p,q,r)^T$ and you get $pt^2+qt+r$. So the matrix **puts numbers into a polynomial**.
+// 每一行是一个数的各次幂。乘上系数列，就等于把这个数代进多项式。
+
+**Its determinant is not $0$ if the numbers are different.** Suppose it were $0$. Then some column $(p,q,r)^T\neq0$ is sent to $0$. So $pt^2+qt+r$ is a non-zero polynomial of degree at most $2$ with **three** roots. That contradicts [[#l-induction|“at most degree many roots” (1.5.3)]].
+// 数互不相同时，行列式不为 $0$。否则就有一个次数不超过 $2$ 的非零多项式有三个根，和“根的个数不超过次数”矛盾。你看，1.5.3 在这里又用上了。
+
+**Formula for three rows:** $\det=(t_1-t_2)(t_1-t_3)(t_2-t_3)$ for rows $(t_i^2,t_i,1)$. It is the product of all differences.
+// 公式：所有差的乘积。两个数相等时有两行一样，行列式当然是 $0$。
+
++++
+
 <div class="quiz" data-q="r-d1"></div>`},
 
   {name:'Discriminant 判别式', lvl:'must', min:3, html:T`
@@ -523,6 +618,19 @@ At a double root the curve only touches the axis. The value **and** the slope ar
 
 !! $f$ has a multiple root (over $\mathbb{C}$) $\iff\mathrm{Res}(f,f')=0$.
 // 有重根 $\iff f$ 和 $f'$ 的结式为 $0$。
+
++++ Full proof: double root means $f$ and $f'$ share a root // 完整证明：重根等价于 $f$ 和导数有公共根
+
+Let $f\in\mathbb{C}[x]$ have degree at least $2$, and let $a$ be a root. Write $f=(x-a)\,q$. A **multiple root** means that $x-a$ divides $q$ once more.
+// 先剥一层。重根的意思是剩下的 $q$ 里还有一个 $x-a$。
+
+1. Product rule: $f'=q+(x-a)\,q'$. // 乘积求导。
+2. Put in $x=a$: $f'(a)=q(a)+0=q(a)$. // 代入 $a$，后一项消失。
+3. **“$\Rightarrow$”:** if $a$ is a multiple root, then $q(a)=0$, so $f'(a)=0$. // 是重根，导数就为 $0$。
+4. **“$\Leftarrow$”:** if $f'(a)=0$, then $q(a)=0$, so $x-a$ divides $q$, and $(x-a)^2$ divides $f$. // 导数为 $0$，就还能再剥一层。
+5. So $f$ has a multiple root $\iff f$ and $f'$ have a common root $\iff\mathrm{Res}(f,f')=0$. // 最后一步是第 1 课的定理。
+
++++
 
 ### The quadratic // 二次式：和中学公式对上
 
@@ -666,6 +774,17 @@ All terms with $x$ cancel. Check: $(-x+(y-3))(x+(y-3))=(y-3)^2-x^2$.
 
 +++
 
++++ Tool: what is the adjugate matrix? // 工具：伴随矩阵是什么？
+
+It is “the inverse without division”. For a $2\times2$ matrix:
+$$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}.$$
+// 伴随矩阵就是“不做除法的逆矩阵”。乘起来得到行列式倍的单位矩阵。
+
+The inverse would be the second matrix divided by $\det$. We do not divide, because $\det$ is a polynomial in $y$ and may be $0$ somewhere. In general the entries are smaller determinants with signs.
+// 不除，是因为行列式是 $y$ 的多项式，在某些地方可能为 $0$。更大的矩阵也一样，每个位置是一个带正负号的小行列式。
+
++++
+
 +++ Exam level: where do $A$ and $B$ come from? // 口试层：$A,B$ 从哪来？
 
 Let $S=\mathrm{Syl}(f,g;x)$ and let $S^\#$ be its adjugate matrix. Linear algebra says $S\,S^\#=\det(S)\cdot\mathrm{id}$.
@@ -697,6 +816,19 @@ Why? At $y=0$ both leading coefficients are $0$. This breaks the condition $a_0\
 
 !! If at $y=c$ at least one of the two leading coefficients is not $0$ and $r(c)=0$, then a common complex $x$ exists. If both are $0$, check by hand.
 // 至少一个首项系数不为 $0$，就能放心，复数范围内一定有 $x$。两个都是 $0$，必须代回去检查。
+
++++ Full proof // 完整证明
+
+Let $y=c$ with $r(c)=0$. Say the leading coefficient of $f$ is $a_0(c)\neq0$. Write $f_c,g_c$ for the polynomials in $x$ after putting in $y=c$, and $m$ for the $x$-degree of $g$ before that.
+// 不妨设 $f$ 的首项系数在 $c$ 处不为 $0$，另一种情形对称。
+
+1. If $g_c$ also keeps its degree, then $\mathrm{Res}(f_c,g_c)=r(c)=0$, and there is a common root over $\mathbb{C}$. // 两个次数都没掉，直接用定理。
+2. If $g_c=0$, any root of $f_c$ is a common root. // $g$ 整个变成 $0$，随便取 $f_c$ 的一个根。
+3. If the degree of $g_c\neq0$ falls to $m'<m$, the first row of the matrix is $(a_0(c),0,\dots,0)$. Expand along it, again and again: $r(c)=a_0(c)^{m-m'}\,D$, where $D$ is the determinant for the true degrees. // 次数掉了，第一行只剩一个数，按行展开，每次提出一个 $a_0(c)$。
+4. Since $a_0(c)\neq0$, we get $D=0$. If $m'\ge1$, then $D=\mathrm{Res}(f_c,g_c)=0$ gives a common root. // 除掉非零的数，回到真正的结式。
+5. If $m'=0$, then $g_c=b\neq0$ is a number and $D=b^{\ell}\neq0$. That cannot happen. // 剩下常数的情形，行列式不为 $0$，和 $D=0$ 矛盾。
+
++++
 
 ### Trap 2. The common root is complex // 公共根是复数
 

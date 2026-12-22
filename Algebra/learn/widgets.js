@@ -361,4 +361,69 @@ W.buch = (box, d) => {
   }
   draw();
 };
+
+/* ---------- 证明用的图：剥因式，每个根去掉一次 ---------- */
+W.peel = box => {
+  const E = [['x^3-7x+6', [1, 2, -3], '1'], ['x^3-3x+2', [1, 1, -2], '1'], ['x^3-1', [1], 'x^2+x+1'], ['x^2+1', [], 'x^2+1']], MID = {'0,1': 'x^2+x-6', '0,2': 'x+3', '1,1': 'x^2+x-2', '1,2': 'x+2', '2,1': 'x^2+x+1'};
+  const F = [x => x ** 3 - 7 * x + 6, x => x ** 3 - 3 * x + 2, x => x ** 3 - 1, x => x * x + 1], fac = r => `(x${r > 0 ? '-' : '+'}${Math.abs(r)})`; let k = 0;
+  function draw(i = 0) {
+    const [f, R, last] = E[k], d = k === 3 ? 2 : 3, q = i ? MID[`${k},${i}`] || last : f, left = d - i, out = R.slice(0, i), end = i === R.length;
+    let p = ''; for (let x = -4; x <= 4.001; x += .05) { const y = 200 - F[k](x) * 14; p += (p ? 'L' : 'M') + (200 + x * 50).toFixed(1) + ' ' + Math.max(-20, Math.min(420, y)).toFixed(1); }
+    const seen = [...new Set(out)], again = i > 1 && out.slice(0, -1).includes(out[i - 1]);
+    const pic = `<svg viewBox="0 0 400 400" role="img" aria-label="Graph of the polynomial with the roots found so far"><g stroke="var(--mut)" stroke-width="1.5"><path d="M0 200H400"/>${[-3, -2, -1, 0, 1, 2, 3].map(x => `<path d="M${200 + 50 * x} 194v12"/>`).join('')}</g><g font-size="15" fill="var(--mut)" text-anchor="middle">${[-3, -2, -1, 0, 1, 2, 3].map(x => `<text x="${200 + 50 * x}" y="226">${x}</text>`).join('')}</g>${path(p, 'f')}${seen.map(r => dot(200 + 50 * r, 200)).join('')}</svg>`;
+    const say = !i && !R.length ? `No real root, so nothing can be peeled off. ${tex('0\\le2')} is fine.${zh('没有实根，一层也剥不下来。根的个数 0 不超过 2，结论照样成立。')}` : !i ? `Degree ${d}: at most ${d} layers. Find a root and press the button.${zh(`${d} 次，最多 ${d} 层。点“下一步”剥第一层。`)}`
+      : `${again ? `The root ${tex(String(out[i - 1]))} came a second time. It costs a layer, but it is not a new root.` : `Root ${tex(String(out[i - 1]))} found: divide by ${tex(fac(out[i - 1]))}.`} The degree falls from ${left + 1} to ${left}.${zh(again ? '同一个根又出现一次：用掉一层，却没有多出新的根。所以不同的根可能比次数少。' : `找到一个根，剥掉一层，次数从 ${left + 1} 变成 ${left}。`)}${end ? (left ? `<p>${tex(last)} has no real root, so we stop.${zh('剩下的没有实根，剥不动了。')}</p>` : `<p>Nothing is left but a constant. A constant ${tex('\\neq0')} has no root.${zh('只剩非零常数，不会再有根了。')}</p>`) : ''}`;
+    box.innerHTML = `${btns(E.map(e => tex(e[0])), k, 'e')}<div class="two"><div class="pic">${pic}</div><div><p>${tex(`${f}=${i ? out.map(fac).join('') + (q === '1' ? '' : `\\,(${q})`) : f}`)}</p><div class="blks"><div>${Array.from({length: d}, (_, j) => `<span class="blk f ${j < i ? 'sh' : ''}">${j < i ? tex(fac(out[j]).slice(1, -1)) : '?'}</span>`).join('')}</div></div><div class="out" role="status">${say}<p>Different roots: <b>${seen.length}</b> ${tex('\\le')} degree <b>${d}</b></p></div></div></div><div class="row go"></div>`;
+    stepper(box, i, R.length + 1, draw); $$('[data-e]', box).forEach(b => b.onclick = () => { k = +b.dataset.e; draw(); keep(box, `[data-e="${k}"]`); });
+  }
+  draw();
+};
+
+/* ---------- 切片：固定 x，剩下 y 的多项式 ---------- */
+W.slice = box => {
+  let a = 1;
+  box.innerHTML = `<p>${tex('f=(x-1)\\,y^2+(x^2-x)\\,y')}</p><div class="two"><div><label>Hold ${tex('x')} still 固定 ${tex('x')}<input type="range" min="-2" max="3" step="1" value="1"></label><p class="cut"></p></div><div class="out" role="status"></div></div>`;
+  const draw = () => {
+    const c = a - 1, d = a * a - a, t = (n, m, first) => n ? (n < 0 ? '-' : first ? '' : '+') + (Math.abs(n) === 1 ? '' : Math.abs(n)) + m : '', s = t(c, 'y^2', true) + t(d, 'y', !c) || '0';
+    $('.cut', box).innerHTML = tex(`x=${a}:\\quad f(${a},y)=${s}`); $('.out', box).className = 'out ' + (c || d ? '' : 'zero');
+    $('.out', box).innerHTML = c || d ? `This slice is a polynomial in ${tex('y')} only, and it is not the zero polynomial.${zh('这一片只剩变量 y，而且不是零多项式，所以 f 不可能处处为 0。')}` : `This slice is ${tex('0')}, but the others are not. **One** zero slice proves nothing.${zh('这一片全是 0，其他片却不是。只有一片为 0 说明不了什么。')}`.replace(/\*\*(.+?)\*\*/, '<b>$1</b>');
+    $('.out', box).innerHTML += `<p>For ${tex('f=0')} everywhere, the coefficients ${tex('x-1')} and ${tex('x^2-x')} would have to be ${tex('0')} for <b>every</b> ${tex('x')}. They have at most 1 and 2 roots.${zh('要处处为 0，每一片的系数都得是 0，也就是 x−1 和 x²−x 对所有 x 都为 0。可它们最多只有 1 个和 2 个根。')}</p>`;
+  };
+  $('input', box).oninput = e => { a = +e.target.value; draw(); }; draw();
+};
+
+/* ---------- 并集：两个方程相乘 ---------- */
+W.union = box => {
+  const f = ([x, y]) => x * x + y * y - 5, g = ([x]) => x - 3; let k = 0;
+  const PT = [[1, 2], [3, 0], [3, 3], [-1, 0]], circ = curve((x, y) => x * x + y * y - 5);
+  function draw(foc) {
+    const p = PT[k], u = f(p), v = g(p), z = !(u * v);
+    box.innerHTML = `<p><span class="cf">${tex('f=x^2+y^2-5')}</span>, <span class="cg">${tex('g=x-3')}</span></p>${btns(PT.map(q => tex(`(${q})`)), k, 'e')}<div class="two"><div class="pic">${plane(4, (X, Y) => path(circ, 'f') + path(`M${X(3)} 0V400`, 'g') + dot(X(p[0]), Y(p[1])), 'Circle, vertical line and the chosen point')}</div><div class="out ${z ? 'zero' : ''}" role="status"><p>${tex(`f=${u},\\quad g=${v}`)}</p><p>${tex(`f\\cdot g=${u * v || 0}`)}</p>${z ? `The product is ${tex('0')}, because one factor is ${tex('0')}. The point is on ${u ? 'the line' : 'the circle'}.${zh(`乘积为 0，因为其中一个因子是 0。这个点在${u ? '直线' : '圆'}上，所以在并集里。`)}` : `Both factors are not ${tex('0')}, so the product is not ${tex('0')}. The point is on neither.${zh('两个因子都不是 0，乘积也就不是 0。点既不在圆上，也不在直线上。')}`}</div></div>`;
+    keep(box, foc);
+  }
+  box.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { k = +b.dataset.e; draw(`[data-e="${k}"]`); } }; draw();
+};
+
+/* ---------- Dickson：一盏灯照亮右上方，剩下有限条 ---------- */
+W.dickson = box => {
+  let p = [2, 1];
+  const m = ([a, b]) => P.tex([{e: [a, b], n: 1, d: 1}], 'lex', ['x', 'y']);
+  function draw(foc) {
+    const [a, b] = p;
+    box.innerHTML = `<p>Click a cell to move the first lamp.${zh('点一个格子，把第一盏灯放过去。')}</p><div class="two"><div>${lattice(5, 5, (x, y) => x === a && y === b ? 'gen' : x >= a && y >= b ? 'in' : x < a ? 'cF' : 'cG', {click: 1})}</div><div class="out" role="status"><p>The lamp ${tex(m(p))} lights the yellow part, to infinity.${zh('黄色部分全被照亮，一直到无穷远。')}</p><p><span class="cf">${a} dark column${a === 1 ? '' : 's'}</span> on the left, <span class="cg">${b} dark row${b === 1 ? '' : 's'}</span> below.${zh(`左边还有 ${a} 列，下面还有 ${b} 行没照到。`)}</p><p>In one column the lowest lamp lights everything above it. So each needs at most one lamp: ${tex(`1+${a}+${b}=${1 + a + b}`)} at most.${zh(`一列里最低的灯照亮上面全部，一行里最左的灯照亮右边全部，所以每条最多一盏，总共不超过 ${1 + a + b} 盏。`)}</p></div></div>`;
+    keep(box, foc);
+  }
+  cells(box, k => { p = k.split(',').map(Number); draw(`[data-c="${k}"]`); }); draw();
+};
+
+/* ---------- Buchberger 会停：只能点楼梯外面的格子 ---------- */
+W.climb = box => {
+  let S = [[3, 0], [2, 1]], msg = 0; const inn = (a, b) => S.some(p => p[0] <= a && p[1] <= b);
+  function draw(foc) {
+    const c = corners(S), fin = c.some(p => !p[1]) && c.some(p => !p[0]), all = inn(0, 0); let left = 0; if (fin) for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) left += !inn(a, b);
+    box.innerHTML = `<p><b>Can you play forever?</b> Each new leading term must be a white cell.${zh('你能一直玩下去吗？新的首项只能选白格子，也就是楼梯外面的。')}</p><div class="two"><div>${lattice(5, 5, (a, b) => c.some(p => p[0] === a && p[1] === b) ? 'gen' : inn(a, b) ? 'in' : '', {click: 1})}</div><div class="out" role="status">${msg ? `<p>This cell is covered already. A remainder never lands here.${zh('这个格子已经被盖住了，余数的首项不会落在这里。')}</p>` : ''}<p>Steps so far: <b>${S.length - 2}</b>${zh(`已经加了 ${S.length - 2} 个。`)}</p>${all ? `The staircase covers everything. The game is over.${zh('整个平面都盖住了，游戏结束。')}` : fin ? `Only <b>${left}</b> white cell${left > 1 ? 's' : ''} left in the whole infinite grid. So at most ${left} more step${left > 1 ? 's' : ''}.${zh(`整个无穷大的格子图里只剩 ${left} 个白格子，所以最多再走 ${left} 步。`)}` : `There are still infinitely many white cells. Any choice leaves only finitely many rows and columns, so the end comes anyway.${zh('现在还有无穷多个白格子，但不管怎么选，剩下的总是有限条行和列，迟早会选完。')}`}</div></div><div class="row"><button class="btn" data-clr>Again 重来</button></div>`;
+    $('[data-clr]', box).onclick = () => { S = [[3, 0], [2, 1]]; msg = 0; draw('[data-clr]'); }; keep(box, foc);
+  }
+  cells(box, k => { const p = k.split(',').map(Number); msg = inn(...p) ? 1 : 0; if (!msg) S.push(p); draw(`[data-c="${k}"]`); }); draw();
+};
 }

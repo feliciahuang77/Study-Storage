@@ -150,6 +150,38 @@ In Gaussian elimination you also choose an order without noticing: the order of 
 
 <div class="derive" data-d="o1"></div>
 
++++ Full proof: well-ordering means no infinite descent (2.1.4) // 完整证明：良序等价于“不能无限下降”
+
+**The idea.** You walk down a staircase. If every group of steps has a lowest one, you must arrive somewhere. If you never arrive, the steps you used have no lowest one.
+// 思路：下楼梯。如果随便哪一堆台阶都有最低的一级，你就一定会走到底；如果永远走不到底，你踩过的那些台阶就没有最低的。
+
+**“$\Rightarrow$”.** Let the order be a well-ordering. Suppose there were an infinite chain $a_1\succ a_2\succ a_3\succ\cdots$
+// 反证法：假设有一条无限下降的链。
+
+1. The set $\{a_1,a_2,a_3,\dots\}$ has a smallest element, say $a_N$. // 良序：这堆里有最小的。
+2. But $a_{N+1}\prec a_N$ is in the set too. Contradiction. // 下一个更小，矛盾。
+
+**“$\Leftarrow$”, contrapositive.** Suppose the order is not a well-ordering. We build an infinite chain.
+// 逆否命题：假设不是良序，造出一条无限下降的链。
+
+1. There is a non-empty set $M$ without a smallest element. Choose any $a_1\in M$. // 有一堆没有最小的，先随便挑一个。
+2. $a_1$ is not the smallest, and the order is total. So there is $a_2\in M$ with $a_2\prec a_1$. // 它不是最小，就还有更小的。
+3. $a_2$ is not the smallest either, and so on. This never ends. // 一直重复，永远不停。
+
++++
+
++++ Full proof: lex is a well-ordering // 完整证明：lex 是良序
+
+By the proof above it is enough to show: a chain $\alpha_1\succ\alpha_2\succ\cdots$ in lex must stop. Suppose it does not.
+// 只要证 lex 里没有无限下降链。用反证法，假设有一条。
+
+1. Look at the **first** entries. In lex they can never go up. They are non-negative whole numbers, so from some point on they stay the same. // 第一个数只会变小或不变，又是非负整数，所以迟早不再变。
+2. After that point the **second** entries decide. In the same way they become constant. // 之后轮到第二个数，同样迟早不变。
+3. Continue. After $n$ rounds all entries are constant. // 每个位置轮一遍，最后全都不变。
+4. But then two neighbours in the chain are equal, not $\succ$. Contradiction. // 相邻两个相等，和严格下降矛盾。
+
++++
+
 ### Oral questions // 口试问答
 
 +++ What is a monomial order and why do we need the well-ordering? // 什么是单项式序？为什么要良序？
@@ -177,7 +209,7 @@ Lex. There, a monomial with $x$ is larger than every monomial without $x$. So a 
     ['o-4',T`LM, LC, LT: the difference? // 区别？`,T`LM is the monomial, LC its coefficient, LT $=$ LC $\cdot$ LM.`]]};
 
 /* ===== 多元除法 ===== */
-window.LESSONS['l-division'] = {concept:'division', zh:'多元除法', en:'Division by several polynomials', minutes:12,
+window.LESSONS['l-division'] = {concept:'division', zh:'多元除法', en:'Division by several polynomials', minutes:14,
   goal:T`After this lesson you can carry out the division algorithm and explain what goes wrong with bad divisors. // 学完会做多元除法，并能说清哪里会出问题。`,
   steps:[
   {name:'Plain words 说人话', lvl:'must', min:5, html:T`
@@ -236,6 +268,30 @@ It does **not** promise that $r$ is unique. That is the gap which Gröbner bases
 
 <div class="derive" data-d="d1"></div>
 
++++ Full proof of all three promises // 三条保证的完整证明
+
+**The idea.** Think of three boxes: “still to do” $p$, “rest” $r$, and “used divisors” $a_i$. Each step only moves things from the first box to the others.
+// 思路：三个盒子，待处理的 $p$，余数 $r$，用掉的倍数 $a_i$。每一步只是把东西从第一个盒子搬到别的盒子，总量不变。
+
+**Promise 1: the equation.** At all times $f=a_1f_1+\dots+a_sf_s+p+r$.
+// 第一条：等式始终成立。
+
+1. At the start $p=f$ and everything else is $0$. // 开始时成立。
+2. If we divide by $f_i$, then $a_i$ grows by $T$ and $p$ shrinks by $T\,f_i$. The sum is the same. // 除的时候，一边加一边减。
+3. If we move $\mathrm{LT}(p)$ to $r$, the sum is the same. // 搬进余数，总和也不变。
+4. At the end $p=0$. That is the promised equation. // 结束时 $p=0$。
+
+**Promise 2: the remainder.** A term goes to $r$ only when no $\mathrm{LT}(f_i)$ divides it. So this is true for every term of $r$.
+// 第二条：只有除不动的项才会进余数。
+
+**Promise 3: nothing bigger than $f$.** $\mathrm{LT}(p)$ starts at $\mathrm{LT}(f)$ and only gets smaller. Each new term $T$ of $a_i$ satisfies $\mathrm{LT}(T\,f_i)=\mathrm{LT}(p)$. So every $a_if_i$ stays at or below $\mathrm{mdeg}(f)$.
+// 第三条：$p$ 的首项从 $f$ 的首项开始，一直变小，所以搬走的东西都不会比 $f$ 大。
+
+**It stops.** $\mathrm{LT}(p)$ falls strictly in every step, and in a well-ordering this cannot go on forever.
+// 会停：首项严格变小，良序不允许无限下降。
+
++++
+
 ### The big picture // 宏观视角
 
 Reducing a vector by the rows of a matrix works the same way: subtract multiples to kill the pivot entries. If the rows are in echelon form, the result is unique. If not, it depends on the order. Gröbner bases are the echelon form.
@@ -272,7 +328,7 @@ Not necessarily. $xy^2-x$ divided by $(xy-1,\ y^2-1)$ gives $-x+y$, but $xy^2-x=
     ['d-2',T`Remainder $0$ and remainder not $0$: what do they tell you? // 各说明什么？`,T`$0$: $f$ is in the ideal. Not $0$: nothing, unless the divisors form a Gröbner basis. // 不是 $0$ 时一般说明不了什么。`]]};
 
 /* ===== 单项式理想 ===== */
-window.LESSONS['l-monideal'] = {concept:'monideal', zh:'单项式理想和 Dickson 引理', en:'Monomial ideals and Dickson’s lemma', minutes:10,
+window.LESSONS['l-monideal'] = {concept:'monideal', zh:'单项式理想和 Dickson 引理', en:'Monomial ideals and Dickson’s lemma', minutes:16,
   goal:T`After this lesson you can draw a monomial ideal as a staircase and explain Dickson's lemma with the picture. // 学完会把单项式理想画成楼梯，并能看图讲清 Dickson 引理。`,
   steps:[
   {name:'Plain words 说人话', lvl:'use', min:4, html:T`
@@ -302,15 +358,65 @@ Click cells to add generators. Then click a cell inside the yellow area: is it a
 // 点格子加生成元。再点一个已经是黄色的格子，看它会不会成为新的拐角。
 
 <div data-w="stairs"></div>`},
-  {name:'Why 为什么有限', lvl:'use', min:3, html:T`
+  {name:'Why 为什么有限', lvl:'use', min:8, html:T`
 ### "Divisible" is a direction in the grid // “整除”就是图上的方向
 
 $x^\alpha$ divides $x^\beta$ exactly when $\beta_i\ge\alpha_i$ in **every** coordinate: $\beta$ is to the right **and** above.
 // 整除就是每个指数都不小于，也就是在右边并且在上边。$x^2y$ 不整除 $xy^5$，因为 $x$ 的指数不够。
 
++++ Full proof: which monomials are in the ideal? (2.3.5) // 完整证明：哪些单项式在理想里？
+
+Claim: $x^\beta\in\langle x^\alpha:\alpha\in A\rangle$ if and only if some $x^\alpha$ with $\alpha\in A$ divides $x^\beta$.
+// 要证：在理想里，等价于被某个生成元整除。
+
+**“$\Leftarrow$”.** If $x^\beta=x^\gamma x^\alpha$, it is a multiple of a generator. So it is in the ideal.
+// 容易的方向：倍数当然在里面。
+
+**“$\Rightarrow$”.** Let $x^\beta=\sum h_\alpha x^\alpha$, a finite sum.
+// 难的方向：把它写成组合，再看里面的项。
+
+1. Multiply out the right side. Every monomial that appears is a multiple of some $x^\alpha$. // 全部乘开，每一项都是某个生成元的倍数。
+2. $x^\beta$ must appear there, because both sides are equal. // 左边的 $x^\beta$ 必须在右边出现。
+3. So $x^\beta$ is a multiple of some $x^\alpha$. // 所以它被某个生成元整除。
+
++++
+
 ### Dickson's lemma with a picture // 看图证明 Dickson 引理
 
+**The idea.** Put one lamp in the grid. It lights everything to the right and above. Only a few columns and rows stay dark, and each of them needs at most one more lamp.
+// 思路：在格子里放一盏灯，照亮右上方所有格子。剩下的只有几列和几行是暗的，每条最多再补一盏灯。
+
+<div data-w="dickson"></div>
+
 <div class="derive" data-d="m1"></div>
+
++++ Full proof for $n$ variables // 完整证明：任意多个变量
+
+Let $A$ be a set of exponent vectors. We show: finitely many $\alpha\in A$ are enough to generate $\langle x^\alpha:\alpha\in A\rangle$. We use **induction on the number $n$ of variables**.
+// 对变量个数做归纳。要证：从给定的生成元里挑有限个就够。
+
+1. **Base case $n=1$.** $A$ is a set of non-negative whole numbers. Take the smallest one $a$. Then $x^a$ divides all others. // 一个变量：次数最小的那个整除其他所有。（$A$ 是空集时没什么要证。）
+2. **Hypothesis.** The lemma is true for $n-1$ variables. // 假设少一个变量时成立。
+3. **Step.** Choose any $\alpha\in A$. It covers all $\beta$ with $\beta_i\ge\alpha_i$ for every $i$. // 随便挑一个，它盖住右上方。
+4. A vector $\beta\in A$ that is not covered has some position $i$ with $\beta_i<\alpha_i$. So $\beta_i=c$ with $c\in\{0,\dots,\alpha_i-1\}$. // 没盖住的，至少有一个坐标太小。
+5. There are only $\alpha_1+\dots+\alpha_n$ such pairs $(i,c)$. Each pair is a “slice” where one coordinate is fixed. // 这样的“切片”只有有限个，每个切片里有一个坐标固定。
+6. In one slice only $n-1$ coordinates are free. By the hypothesis finitely many vectors of $A$ in this slice cover all others in it. // 切片里只剩 $n-1$ 个变量，用归纳假设。
+7. Together: $\alpha$, and finitely many from each of finitely many slices. That is finite. // 有限个切片，每个有限个，总数有限。
+
++++
+
++++ Use it: why is it enough that $1$ is the smallest monomial? (2.3.9) // 用一下：为什么只要检查 $1$ 最小？
+
+Let $\succ$ be total and compatible, and let $1$ be the smallest monomial. Claim: it is a well-ordering.
+// 前两个条件成立，而且 $1$ 最小，要证是良序。
+
+1. Take a non-empty set $M$ of monomials. By Dickson, finitely many $m_1,\dots,m_s\in M$ generate the ideal $\langle M\rangle$. // 用 Dickson 引理挑出有限个。
+2. Let $m_1$ be the smallest of these finitely many. // 有限个里一定有最小的。
+3. Any $m\in M$ is $m=u\,m_i$ for some $i$ and some monomial $u$. // 任何一个都是某个 $m_i$ 的倍数。
+4. $u\succeq1$, so by compatibility $m=u\,m_i\succeq m_i\succeq m_1$. // 乘上不小于 $1$ 的，不会变小。
+5. So $m_1$ is the smallest element of $M$. // 所以 $m_1$ 就是最小的。
+
++++
 
 ### The big picture // 宏观视角
 
@@ -345,7 +451,7 @@ For every set $A$ of exponent vectors there is a finite subset $B\subseteq A$ th
     ['m-2',T`Dickson's lemma? // Dickson 引理？`,T`Every monomial ideal is generated by finitely many of its given generators. The staircase has finitely many corners. // 拐角有限。`]]};
 
 /* ===== Gröbner 基 ===== */
-window.LESSONS['l-groebner'] = {concept:'groebner', zh:'希尔伯特基定理和 Gröbner 基', en:'Hilbert’s theorem and Gröbner bases', minutes:16,
+window.LESSONS['l-groebner'] = {concept:'groebner', zh:'希尔伯特基定理和 Gröbner 基', en:'Hilbert’s theorem and Gröbner bases', minutes:22,
   goal:T`After this lesson you can define a Gröbner basis, say what it is good for, and prove Hilbert's basis theorem. // 学完能定义 Gröbner 基、说出用处，并证明希尔伯特基定理。`,
   steps:[
   {name:'Plain words 说人话', lvl:'must', min:5, html:T`
@@ -396,7 +502,39 @@ A Gröbner basis always belongs to a chosen monomial order. For another order th
 In plain words: no matter how many equations you write down, finitely many of their consequences already say everything. The proof gives a Gröbner basis for free.
 // 人话：不管写下多少个方程，哪怕无穷多个，有限个就足够说清楚。证明过程顺便就造出了 Gröbner 基。
 
+### The idea of the proof // 证明思路
+
+**A wanted poster.** You cannot catch infinitely many people one by one. But the leading terms make a staircase, and a staircase has finitely many corners. One polynomial for each corner is enough: if anything were left over, it would have to stand on the staircase and outside of it at the same time.
+// 思路：理想里有无穷多个多项式，没法一个个管。但它们的首项排成楼梯，楼梯只有有限个拐角。每个拐角派一个代表就够了。如果还有剩的，它的首项既要在楼梯里，又要在楼梯外，不可能。
+
 <div class="derive" data-d="b1"></div>
+
++++ Tools in this proof // 用到的定理
+
+- **Dickson's lemma:** a monomial ideal needs only finitely many of its given generators. // 单项式理想只要有限个生成元。
+- **Division with remainder:** no term of $r$ is divisible by any $\mathrm{LT}(g_i)$. // 余数的每一项都除不动。
+- **Monomials in a monomial ideal** are exactly the multiples of the generators. // 单项式在里面，等价于被某个生成元整除。
+
++++
+
++++ Full proof // 完整证明
+
+Let $I\neq\{0\}$ be an ideal. (The ideal $\{0\}$ is generated by $0$.) Fix a monomial order.
+// 零理想显然。先选定一个单项式序。
+
+1. $\langle\mathrm{LT}(I)\rangle$ is a monomial ideal: its generators are the leading terms of all $f\in I,\ f\neq0$. // 所有首项生成一个单项式理想。系数不影响，因为可以除掉。
+2. By Dickson's lemma finitely many of these leading terms are enough: $\langle\mathrm{LT}(I)\rangle=\langle\mathrm{LT}(g_1),\dots,\mathrm{LT}(g_s)\rangle$ with $g_1,\dots,g_s\in I$. // 有限个就够，每个都是某个 $g_i\in I$ 的首项。
+3. “$\supseteq$”: all $g_i$ are in $I$, so $\langle g_1,\dots,g_s\rangle\subseteq I$. // 生成元在里面，生成的理想也在里面。
+4. “$\subseteq$”: let $f\in I$. Divide: $f=a_1g_1+\dots+a_sg_s+r$. // 任取一个，做除法。
+5. $r=f-a_1g_1-\dots-a_sg_s\in I$. // 余数也在理想里。
+6. Suppose $r\neq0$. Then $\mathrm{LT}(r)\in\langle\mathrm{LT}(I)\rangle$, so some $\mathrm{LT}(g_i)$ divides $\mathrm{LT}(r)$. // 假设不为 $0$，首项就在楼梯里，被某个拐角整除。
+7. But no term of a remainder is divisible by any $\mathrm{LT}(g_i)$. Contradiction. // 和余数的性质矛盾。
+8. So $r=0$ and $f\in\langle g_1,\dots,g_s\rangle$. // 证完。
+
+Step 2 also says that $g_1,\dots,g_s$ is a **Gröbner basis**. So every ideal $\neq\{0\}$ has one.
+// 第 2 步顺便说明了：每个非零理想都有 Gröbner 基。
+
++++
 
 ### Chains must stop (2.4.7) // 升链一定会停
 
@@ -404,11 +542,44 @@ If ideals grow, $I_1\subseteq I_2\subseteq I_3\subseteq\cdots$, then from some p
 // 理想一个比一个大，不可能永远变大，到某一步以后就不动了。
 
 Why? The union of all of them is an ideal. It has finitely many generators, and these already lie in one $I_N$. So nothing new comes after $I_N$.
-// 全部并起来还是理想，只有有限个生成元，它们早就都落在某个 $I_N$ 里了，后面不会再有新东西。`},
-  {name:'Why 余数唯一', lvl:'must', min:3, html:T`
+// 全部并起来还是理想，只有有限个生成元，它们早就都落在某个 $I_N$ 里了，后面不会再有新东西。
+
++++ Full proof // 完整证明
+
+Let $I=I_1\cup I_2\cup I_3\cup\cdots$
+// 把整条链并起来，叫 $I$。
+
+1. **$I$ is an ideal.** $0\in I$. If $f\in I_s$ and $g\in I_t$, both are in the larger of the two, so $f+g$ is too. If $f\in I_s$, then $hf\in I_s\subseteq I$. // 一般的并集不是理想，这里可以，是因为一个套一个，总能放进较大的那个里。
+2. By Hilbert's theorem $I=\langle f_1,\dots,f_s\rangle$. // 有限生成。
+3. Each $f_i$ lies in some $I_{N_i}$. Let $N$ be the largest of $N_1,\dots,N_s$. // 每个生成元都在某一步出现，取最晚的那步。因为只有有限个，最晚的一步存在。
+4. Then all $f_i\in I_N$, so $I\subseteq I_N$. Also $I_N\subseteq I$. // 从这步起，所有生成元都到齐了。
+5. For $j\ge N$: $I=I_N\subseteq I_j\subseteq I$, so $I_j=I$. // 之后全都相等。
+
++++`},
+  {name:'Why 余数唯一', lvl:'must', min:5, html:T`
 ### The remainder is unique // 余数唯一
 
+**The idea.** Two remainders of the same $f$ differ by a member of $I$. If they were different, the leading term of the difference would be divisible by a corner. But remainders contain only terms that no corner divides.
+// 思路：两个余数的差在理想里。如果不相等，差的首项就被某个拐角整除。可是余数里全是除不动的项，矛盾。
+
 <div class="derive" data-d="b2"></div>
+
++++ Full proof: $f\in I$ if and only if the remainder is $0$ // 完整证明：在理想里，等价于余数为 $0$
+
+Let $G=\{g_1,\dots,g_s\}$ be a Gröbner basis of $I$ and $f=a_1g_1+\dots+a_sg_s+r$.
+// 设 $G$ 是 Gröbner 基，$r$ 是除法的余数。
+
+**“$\Leftarrow$” (sufficient, true for any generators).** If $r=0$, then $f$ is a combination of the $g_i$, so $f\in I$.
+// 充分性：余数为 $0$，等式本身就说明 $f$ 在理想里。这个方向不需要 Gröbner 基。
+
+**“$\Rightarrow$” (necessary, needs the Gröbner basis).** Let $f\in I$.
+// 必要性：这里才用到 Gröbner 基。
+
+1. $r=f-\sum a_ig_i\in I$. // 余数也在理想里。
+2. If $r\neq0$, then $\mathrm{LT}(r)\in\langle\mathrm{LT}(I)\rangle=\langle\mathrm{LT}(g_1),\dots,\mathrm{LT}(g_s)\rangle$. // Gröbner 基的定义。
+3. So some $\mathrm{LT}(g_i)$ divides $\mathrm{LT}(r)$. That is not allowed for a remainder. So $r=0$. // 和余数的性质矛盾。
+
++++
 
 ### So membership can be decided // 所以成员问题能判定
 
@@ -465,7 +636,7 @@ Every ideal is finitely generated. By Dickson's lemma, finitely many leading ter
     ['b-5',T`What does ACC mean? // 升链条件是什么？`,T`Every ascending chain of ideals $I_1\subseteq I_2\subseteq\cdots$ becomes constant. // 不可能一直变大。`]]};
 
 /* ===== S-多项式 ===== */
-window.LESSONS['l-spair'] = {concept:'spair', zh:'S-多项式和 S-对判别法', en:'S-polynomials and the test', minutes:14,
+window.LESSONS['l-spair'] = {concept:'spair', zh:'S-多项式和 S-对判别法', en:'S-polynomials and the test', minutes:21,
   goal:T`After this lesson you can compute an S-polynomial and test by hand whether a set is a Gröbner basis. // 学完会算 S-多项式，并能手工检验一组生成元是不是 Gröbner 基。`,
   steps:[
   {name:'Plain words 说人话', lvl:'must', min:5, html:T`
@@ -521,9 +692,9 @@ Remainder $0$ for the only pair, so $G$ is a Gröbner basis.
 
 **Shortcut.** If the leading monomials have no common variable, the remainder is always $0$. Here $x$ and $y$ have nothing in common, so we could have skipped the calculation.
 // 省力规则：两个首项没有公共变量时，余数一定是 $0$，不用算。这条讲义里没有，课本第 2 章里有。`},
-  {name:'Why 证明思路', lvl:'use', min:3, html:T`
-The full proof (script, pages 44–45) is long. For the exam know the idea in three steps.
-// 完整证明很长，口试时能讲清三步思路就很好。
+  {name:'Why 证明思路', lvl:'use', min:10, html:T`
+The full proof (script, pages 44–45) is long. Learn the idea first. The full proof is in the boxes below.
+// 完整证明很长，先弄懂思路。每一步的细节都在下面的折叠框里。
 
 ### Direction 1: Gröbner basis, so remainders are $0$ // 容易的方向
 
@@ -532,6 +703,9 @@ $S(g_i,g_j)$ is a combination of $g_i$ and $g_j$, so it is in $I$. For a Gröbne
 
 ### Direction 2: all remainders are $0$, so Gröbner basis // 难的方向
 
+**The idea: the smallest scaffold.** To build $f$ you may use a scaffold that is higher than $f$: big terms that cancel at the end. Choose the way with the lowest scaffold. If it is still higher than $f$, the top parts cancel. S-polynomials are exactly such cancellations, and they can be built with lower scaffolds. So you could go lower, but you had already chosen the lowest.
+// 思路：搭脚手架。用 $g_i$ 拼出 $f$ 时，可能先用到比 $f$ 更高的项，最后再抵消，就像脚手架比房子高。挑脚手架最矮的那种拼法。如果它还是比 $f$ 高，顶上那层一定互相抵消了，而每次抵消都是 S-多项式，条件说它能用更矮的办法拼出来。于是还能更矮，和“最矮”矛盾。所以脚手架和房子一样高，$f$ 的首项就是某个 $h_ig_i$ 的首项。
+
 <div class="derive" data-d="s1"></div>
 
 ### The key lemma in a tiny case // 关键引理的最小例子
@@ -539,6 +713,35 @@ $S(g_i,g_j)$ is a combination of $g_i$ and $g_j$, so it is in $I$. For a Gröbne
 If polynomials with the same leading monomial are added and the leading monomials cancel, the sum is made of S-polynomials (2.5.4). Take $f_1=x^2+x,\ f_2=x^2+y,\ f_3=x^2+1$ and $f=f_1+f_2-2f_3$. Then
 $$f=(f_1-f_3)+(f_2-f_3)=S(f_1,f_3)+S(f_2,f_3).$$
 // 系数加起来是 $1+1-2=0$，所以能重新分组成两两之差。每个差就是一个 S-多项式。
+
++++ Full proof of the key lemma (2.5.4) // 关键引理的完整证明
+
+Let $f_1,\dots,f_s$ all have the same multidegree $\delta$, and let $f=c_1f_1+\dots+c_sf_s$ with numbers $c_i$ and $\mathrm{mdeg}(f)\prec\delta$. Claim: $f$ is a combination of the $S(f_i,f_s)$ with numbers from $k$.
+// 首项同样高的一组多项式，相加后首项抵消了。要证：和可以写成 S-多项式的组合。
+
+1. Scale so that every leading coefficient is $1$: divide $f_i$ by $\mathrm{LC}(f_i)$ and multiply $c_i$ by it. S-polynomials do not change. // 先把首项系数都化成 $1$。
+2. The leading monomials are equal, so $S(f_i,f_j)=f_i-f_j$. In it $x^\delta$ cancels. // 首项一样，S-多项式就是直接相减。
+3. The coefficient of $x^\delta$ in $f$ is $c_1+\dots+c_s$. It must be $0$. So $c_s=-(c_1+\dots+c_{s-1})$. // $x^\delta$ 的系数之和为 $0$。
+4. Put this in: $f=\sum_{i<s}c_if_i-\sum_{i<s}c_i\,f_s=\sum_{i<s}c_i(f_i-f_s)=\sum_{i<s}c_i\,S(f_i,f_s)$. // 代进去重新分组，每个都和最后一个配对。
+
++++
+
++++ Full proof of direction 2 // 难的方向：完整证明
+
+Let all remainders of $S(g_i,g_j)$ be $0$. Let $f\in I,\ f\neq0$. We show that some $\mathrm{LT}(g_i)$ divides $\mathrm{LT}(f)$.
+// 假设所有 S-多项式的余数都是 $0$。任取非零的 $f\in I$，要证它的首项被某个 $\mathrm{LT}(g_i)$ 整除。
+
+1. Write $f=h_1g_1+\dots+h_sg_s$. Let $\delta$ be the largest of the $\mathrm{mdeg}(h_ig_i)$. That is the height of the scaffold. // $\delta$ 就是脚手架的高度。
+2. Among all ways to write $f$ choose one with the smallest $\delta$. It exists because the order is a well-ordering. // 良序保证“最矮的”存在。
+3. Always $\mathrm{mdeg}(f)\preceq\delta$. **Case A:** $\mathrm{mdeg}(f)=\delta$. Then $\mathrm{LM}(f)=\mathrm{LM}(h_i)\,\mathrm{LM}(g_i)$ for some $i$, so $\mathrm{LT}(g_i)$ divides $\mathrm{LT}(f)$. Done. // 情形 A：一样高，直接完成。
+4. **Case B:** $\mathrm{mdeg}(f)\prec\delta$. Take only the $i$ with $\mathrm{mdeg}(h_ig_i)=\delta$, and from these $h_i$ only the leading terms: $F=\sum\mathrm{LT}(h_i)\,g_i$. // 情形 B：只看最高的那一层，叫 $F$。
+5. All other parts of $f$ are below $\delta$, and $f$ is below $\delta$. So $F$ is below $\delta$ too. // 其他部分和总和都低于 $\delta$，所以 $F$ 也低于 $\delta$，说明顶层抵消了。
+6. By the lemma $F$ is a combination of S-polynomials of the $\mathrm{LT}(h_i)\,g_i$. Each of these is a number times $x^\gamma\,S(g_i,g_j)$ for some monomial $x^\gamma$, and it is below $\delta$. // 用引理。乘了单项式以后的 S-多项式，等于原来的 S-多项式乘一个单项式。
+7. By assumption, division gives $S(g_i,g_j)=\sum_t a_tg_t$ with every $\mathrm{mdeg}(a_tg_t)\preceq\mathrm{mdeg}(S(g_i,g_j))$. After multiplying by $x^\gamma$ every part is still below $\delta$. // 余数为 $0$，除法又保证中间不冒出更大的项。
+8. Replace $F$ in $f$ by this. Now $f$ is written with all parts below $\delta$. That contradicts step 2. // 得到更矮的拼法，矛盾。
+9. So case B is impossible, and case A gives the claim for every $f$. By definition $G$ is a Gröbner basis. // 只剩情形 A，证完。
+
++++
 
 ### The big picture // 宏观视角
 
@@ -580,7 +783,7 @@ Every cancellation of several leading terms can be written as a sum of cancellat
     ['s-3',T`Compute $S(x^2+y,\ xy+1)$ in grlex. // 算一个`,T`$L=x^2y$: $\ y(x^2+y)-x(xy+1)=y^2-x$.`]]};
 
 /* ===== Buchberger ===== */
-window.LESSONS['l-buchberger'] = {concept:'buchberger', zh:'Buchberger 算法和约化基', en:'Buchberger’s algorithm', minutes:16,
+window.LESSONS['l-buchberger'] = {concept:'buchberger', zh:'Buchberger 算法和约化基', en:'Buchberger’s algorithm', minutes:20,
   goal:T`After this lesson you can run Buchberger's algorithm on the lecture example and explain why it stops. // 学完能完整走一遍课堂例子，并说清算法为什么会停。`,
   steps:[
   {name:'Plain words 说人话', lvl:'must', min:5, html:T`
@@ -652,8 +855,50 @@ $\{x^2+xy,\ xy\}$ is a minimal Gröbner basis (grlex). But the term $xy$ in the 
 // 极小只管首项，约化管每一项。
 
 +++`},
-  {name:'Why 为什么会停', lvl:'must', min:3, html:T`
+  {name:'Why 为什么会停', lvl:'must', min:7, html:T`
+**The idea.** Every new polynomial pushes the staircase out by at least one cell. A staircase that must grow every time cannot grow forever.
+// 思路：每补进一个多项式，楼梯至少多盖一个格子。每次都必须长大的楼梯，不可能一直长下去。
+
+<div data-w="climb"></div>
+
 <div class="derive" data-d="k1"></div>
+
++++ Full proof: it stops, and the result is correct // 完整证明：会停，而且结果正确
+
+Start with $G=\{f_1,\dots,f_s\}$ and $I=\langle f_1,\dots,f_s\rangle$.
+// 从原来的生成元开始。
+
+**The ideal never changes.**
+// 第一点：理想始终不变。
+
+1. $S(g_i,g_j)$ is a combination of members of $G$, so it is in $I$. // S-多项式在理想里。
+2. Its remainder $r$ differs from it by another combination, so $r\in I$. // 余数也在理想里。
+3. So adding $r$ to $G$ does not change $\langle G\rangle=I$. // 加进来的都是本来就有的东西。
+
+**It stops.**
+// 第二点：会停。
+
+1. Let $r\neq0$ be added. No $\mathrm{LT}(g)$ with $g\in G$ divides $\mathrm{LT}(r)$. So $\mathrm{LT}(r)\notin\langle\mathrm{LT}(G)\rangle$. // 新首项在旧楼梯外面。
+2. So $\langle\mathrm{LT}(G)\rangle\subsetneq\langle\mathrm{LT}(G\cup\{r\})\rangle$: strictly bigger. // 楼梯严格变大。
+3. An infinite run would give an infinite strictly ascending chain of ideals. That contradicts ACC (2.4.7). // 一直不停就和升链条件矛盾。
+
+**The result is a Gröbner basis.** When it stops, all remainders of S-polynomials are $0$. By the S-pair criterion $G$ is a Gröbner basis of $I$.
+// 第三点：停下来时，所有 S-多项式的余数都是 $0$，由 S-对判别法，它就是 Gröbner 基。
+
++++
+
++++ Full proof: the reduced Gröbner basis is unique (2.6.8) // 完整证明：约化 Gröbner 基唯一
+
+Let $G$ and $H$ be two reduced Gröbner bases of $I$ for the same order.
+// 假设有两组约化基。
+
+1. **Same leading terms.** Both sets of leading monomials are the corners of the same staircase $\langle\mathrm{LT}(I)\rangle$. There are no extra ones, because in a reduced basis no leading term divides another. // 首项都是同一个楼梯的拐角，而且没有多余的，所以完全一样。
+2. Take $g\in G$ and the $h\in H$ with the same leading term. Then $g-h\in I$, and the leading terms cancel. // 配成一对，相减，首项抵消。
+3. Every other term of $g$ and of $h$ is divisible by no corner. For its own corner the reason is that a smaller term cannot be a multiple of a larger one. // 约化的意思就是其他项都不被拐角整除。自己的首项也除不动它们，因为它们更小。
+4. So no term of $g-h$ is divisible by a corner. If $g-h\neq0$, its leading term would have to be. Contradiction. // $g-h$ 在理想里，不为 $0$ 时首项一定被拐角整除，矛盾。
+5. So $g=h$, and this holds for every pair. // 每一对都相等。
+
++++
 
 ### The big picture // 宏观视角
 
@@ -767,13 +1012,37 @@ The second one has no $t$: it is the implicit equation $y=(x-1)^2$.
 
 !! The variable you want to eliminate must be the largest one in lex.
 // 想消谁，就把谁排在最前面。`},
-  {name:'Why 消元定理', lvl:'must', min:4, html:T`
+  {name:'Why 消元定理', lvl:'must', min:6, html:T`
 <blockquote class="en"><b>Theorem 3.1.4 (Elimination theorem).</b> Let $G$ be a Gröbner basis of $I\neq\{0\}$ with respect to lex. Then $G_\ell:=G\cap k[x_{\ell+1},\dots,x_n]$ is a Gröbner basis of $I_\ell$.</blockquote>
 
 In plain words: compute one Gröbner basis and throw away everything that contains $x_1,\dots,x_\ell$. What is left describes **all** consequences without these variables, not only some of them.
 // 人话：算一次 Gröbner 基，把含有前几个变量的扔掉，剩下的就足够描述**全部**不含它们的推论，一个不漏。
 
+**The idea.** In lex the variable $x_1$ is the boss: any monomial with $x_1$ beats every monomial without it. So look at the first term only. If the boss is not even in the first term, he is nowhere in the polynomial.
+// 思路：在 lex 里，$x_1$ 是老大，含有它的项一定排在前面。所以只看首项：首项里没有老大，整个多项式里就都没有。
+
 <div class="derive" data-d="e1"></div>
+
++++ Full proof // 完整证明
+
+Write $R_\ell=k[x_{\ell+1},\dots,x_n]$. So $I_\ell=I\cap R_\ell$ and $G_\ell=G\cap R_\ell$. We must show $\langle\mathrm{LT}(G_\ell)\rangle=\langle\mathrm{LT}(I_\ell)\rangle$.
+// $R_\ell$ 是不含前 $\ell$ 个变量的多项式。按定义，要证两个楼梯相等。（$I_\ell=\{0\}$ 时约定空集是它的 Gröbner 基。）
+
+**“$\subseteq$”.** $G\subseteq I$, so $G_\ell\subseteq I_\ell$. The leading terms follow.
+// 容易的方向：$G$ 本来就在 $I$ 里。
+
+**“$\supseteq$”.** Let $f\in I_\ell,\ f\neq0$.
+// 难的方向：任取 $f$，在 $G_\ell$ 里找一个首项能整除它的。
+
+1. $f\in I$ and $G$ is a Gröbner basis of $I$. So some $g\in G$ has $\mathrm{LT}(g)\mid\mathrm{LT}(f)$. // 先在 $G$ 里找到 $g$。
+2. $\mathrm{LT}(f)$ contains none of $x_1,\dots,x_\ell$. A divisor of it contains none either. So $\mathrm{LT}(g)\in R_\ell$. // 因子里不会冒出新的变量。
+3. Suppose another term of $g$ contained one of $x_1,\dots,x_\ell$. In lex it would be larger than $\mathrm{LT}(g)$. That is impossible. // 如果后面的项含有老大，它就应该排在首项前面，矛盾。
+4. So $g\in R_\ell$, which means $g\in G_\ell$. // 所以 $g$ 留在了 $G_\ell$ 里，证完。
+
+**Where did we use lex?** Only in step 3. For grlex it fails: in $y^2+x$ the leading term $y^2$ has no $x$, but the polynomial has.
+// 只有第 3 步用到 lex。换成 grlex 就不对：$y^2+x$ 的首项没有 $x$，后面却有。
+
++++
 
 ### Does every shadow come from a point? // 每个影子都对应真正的点吗？
 

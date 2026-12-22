@@ -156,6 +156,27 @@ On a clock with $5$ hours, $3\cdot2=6$ is the same as $1$, written $6\equiv1\pmo
 !! $\mathbb{Z}/n\mathbb{Z}$ is a field if and only if $n$ is prime. For a prime $p$ it is called $\mathbb{F}_p$.
 // $n$ 是素数时才是域，记作 $\mathbb{F}_p$。其他情况只是环。
 
++++ Full proof, both directions // 完整证明：两个方向
+
+**The idea.** For a prime $p$, no $a\not\equiv0$ shares a factor with $p$, so $1$ can be mixed from $a$ and $p$. If $n=a\cdot b$, then two non-zero numbers multiply to $0$, and that is forbidden in a field.
+// 思路：$p$ 是素数时，$a$ 和 $p$ 没有公因数，能凑出 $1$，凑的系数就是逆元。$n=ab$ 时，两个非零数乘出 $0$，域里不允许。
+
+**“$\Leftarrow$”: $n=p$ prime.** Let $a\not\equiv0\pmod p$.
+// 充分性：$n$ 是素数，要给每个非零的 $a$ 找到逆元。
+
+1. $\gcd(a,p)=1$, because the only divisors of $p$ are $1$ and $p$, and $p$ does not divide $a$. // $p$ 只有因数 $1$ 和 $p$。
+2. So $u\,a+v\,p=1$ for some integers $u,v$ (Euclidean algorithm read backwards). // 辗转相除倒着写。
+3. Modulo $p$ the second part is $0$: $u\,a\equiv1$. So $u$ is the inverse of $a$. // 模 $p$ 以后只剩 $ua\equiv1$。
+
+**“$\Rightarrow$”: contrapositive.** Let $n=a\,b$ with $1<a,b<n$. We show that $\mathbb{Z}/n\mathbb{Z}$ is not a field.
+// 必要性用逆否命题：$n$ 不是素数，就不是域。（$n=1$ 时 $1\equiv0$，也不是域。）
+
+1. $a\,b=n\equiv0$, but $a\not\equiv0$ and $b\not\equiv0$. // 两个非零数乘出 $0$。
+2. Suppose $a$ had an inverse $c$. Then $b\equiv(c\,a)\,b=c\,(a\,b)\equiv0$. // 假设 $a$ 有逆元，两边乘上它。
+3. But $b\not\equiv0$. Contradiction, so $a$ has no inverse. // 矛盾，所以 $a$ 没有逆元。
+
++++
+
 Why not for $n=6$? There $2\cdot3=6\equiv0$. If $2$ had an inverse, multiplying by it would give $3\equiv0$, which is false.
 // 模 $6$ 时，$2\cdot3=6\equiv0$，所以 $2$ 和 $3$ 都没有逆元。`},
   {name:'Definition 正式定义', lvl:'must', min:6, html:T`
@@ -461,6 +482,8 @@ Take the field $\mathbb{F}_2=\{0,1\}$ and $f=x^2+x$. Then $f(0)=0$ and $f(1)=1+1
 **Several variables: cut into slices.** To test $f(x,y)$, hold $x$ still and let only $y$ move. Each slice is a polynomial in one variable, and there we already know the answer.
 // 多个变量就“切片”：先按住 $x$ 不动，只让 $y$ 变。每一片都只有一个变量，就回到了会做的情况。
 
+<div data-w="slice"></div>
+
 ### Which direction is which? // 哪边是必要性，哪边是充分性？
 
 <div class="scrollx"><table class="map"><thead><tr><th>Direction 方向</th><th>You show 要证</th><th>How hard 难度</th></tr></thead><tbody>
@@ -663,9 +686,43 @@ You do not have to compare infinitely many elements. Check only the **generators
 !! $\langle f_1,\dots,f_s\rangle\subseteq I$ if and only if $f_1,\dots,f_s\in I$.
 // 生成元都在里面，整个理想就在里面。
 
+**The idea.** If every ingredient is in the kitchen, then every dish cooked from them stays in the kitchen too. So look only at the ingredients.
+// 思路：原料都在厨房里，用它们做出来的菜也都在厨房里。所以只要检查原料，也就是生成元。
+
++++ Full proof, both directions // 完整证明：两个方向
+
+**“$\Rightarrow$” (necessary).** Let $\langle f_1,\dots,f_s\rangle\subseteq I$. Each $f_i=1\cdot f_i$ lies in $\langle f_1,\dots,f_s\rangle$, so it lies in $I$.
+// 必要性：每个 $f_i$ 本身就在左边，左边又包含在 $I$ 里，所以 $f_i\in I$。
+
+**“$\Leftarrow$” (sufficient).** Let $f_1,\dots,f_s\in I$. Take any member of the left side, $f=h_1f_1+\dots+h_sf_s$.
+// 充分性：左边随便取一个元素，写成这个样子。
+
+1. By rule (c), each $h_if_i$ is in $I$. // 理想的规则：乘谁都不出去。
+2. By rule (b), the sum is in $I$. // 相加也不出去。
+3. So $f\in I$. Since $f$ was arbitrary, the whole left side lies in $I$. // $f$ 是随便取的，所以左边整个都在 $I$ 里。
+
++++
+
+**Method: equal sets need two inclusions.** To show $A=B$, show $A\subseteq B$ and $B\subseteq A$.
+// 方法：证明两个集合相等，要证两次包含，缺一个方向就只证了一半。
+
 <div class="derive" data-d="i1"></div>
 
-<div class="derive" data-d="i2"></div>`},
+<div class="derive" data-d="i2"></div>
+
++++ Full proof with an example next to it // 完整证明，旁边配例子
+
+Let $J=\langle f_1,\dots,f_s\rangle$ be the set of all $h_1f_1+\dots+h_sf_s$. For the example think of $f_1=x$ and $f_2=y$.
+// $J$ 就是所有这种组合。例子里取 $f_1=x,\ f_2=y$。
+
+1. **Zero.** $0=0\cdot f_1+\dots+0\cdot f_s\in J$. // 乘数全取 $0$。
+2. **Sums.** Let $f=\sum h_if_i$ and $g=\sum p_if_i$. Then $f+g=\sum(h_i+p_i)f_i\in J$. Example: $(2x+y)+(x-3y)=3x-2y$. // 两个配方的乘数对应相加。
+3. **Multiples.** Let $h$ be any polynomial. Then $hf=\sum(hh_i)f_i\in J$. Example: $x\cdot(2x+y)=(2x)\cdot x+x\cdot y$. // 每个乘数都再乘 $h$。
+
+**It is even the smallest one.** Every ideal that contains $f_1,\dots,f_s$ contains all of $J$. This is exactly the statement about generators above.
+// 它还是包含这些 $f_i$ 的**最小**理想，理由就是上面“只看生成元”的那条。
+
++++`},
   {name:'Practice 练习与口试', lvl:'must', min:3, html:T`
 <div class="quiz" data-q="i1"></div>
 
@@ -713,7 +770,7 @@ No. It is only a generating set. Independence is not required and the representa
     ['i-3',T`How do you show $f\notin\langle f_1,\dots,f_s\rangle$ quickly? // 怎么快速证明不在里面？`,T`Find a point where all $f_i=0$ but $f\neq0$. // 找一个点。找不到时要用 Gröbner 基。`],
     ['i-4',T`Example with $\langle f\rangle\neq I(V(f))$? // 来回一趟变大的例子？`,T`$f=x^2$: $V(f)=\{0\}$ and $I(V(f))=\langle x\rangle$, but $x\notin\langle x^2\rangle$.`]]};
 
-window.LESSONS['l-gcd'] = {concept:'gcd', zh:'带余除法和最大公因式', en:'Division and the gcd', minutes:14,
+window.LESSONS['l-gcd'] = {concept:'gcd', zh:'带余除法和最大公因式', en:'Division and the gcd', minutes:22,
   goal:T`After this lesson you can run the Euclidean algorithm and say why one generator is enough in $k[x]$. // 学完会做辗转相除，并能说明一个变量时为什么只需要一个生成元。`,
   steps:[
   {name:'Plain words 说人话', lvl:'must', min:4, html:T`
@@ -758,6 +815,37 @@ So $x^3+2x^2-5=(x^2+3x+3)(x-1)-2$. Check with $x=1$: $1+2-5=-2$.
 !! The remainder of $f$ on division by $x-a$ is $f(a)$. So $x-a$ divides $f$ if and only if $a$ is a root.
 // 除以 $x-a$ 的余数就是 $f(a)$。所以“有根 $a$”和“有因子 $x-a$”是一回事。
 
++++ Full proof: quotient and remainder exist and are unique (1.5.2) // 完整证明：商和余数存在，而且唯一
+
+**The idea.** Exists: keep subtracting, and the degree keeps falling, so it must end. Unique: two different answers would differ by a multiple of $g$, and that is too big to be a difference of remainders.
+// 思路：一直减，次数一直降，总会停，所以存在。如果有两个答案，它们的差是 $g$ 的倍数，次数太高，不可能是两个余数的差，所以唯一。
+
+**Existence.** Start with $q=0$ and $r=f$, so $f=q\,g+r$.
+// 存在性：开始时等式显然成立，接下来每一步都保持它成立。
+
+1. If $\deg r<\deg g$, stop. // 余数够小就停。
+2. Otherwise put $T=\mathrm{LT}(r)/\mathrm{LT}(g)$. Here we divide by a coefficient, so $k$ must be a field. // 首项相除，这里要用到域。
+3. Replace $q$ by $q+T$ and $r$ by $r-T\,g$. Still $f=q\,g+r$, because we moved $T\,g$ from one part to the other. // 只是把 $Tg$ 从余数搬到商，总和不变。
+4. The leading terms of $r$ and $T\,g$ cancel, so $\deg r$ gets smaller. This can happen only finitely often. // 首项抵消，次数变小，所以有限步停。
+
+**Uniqueness.** Let $f=q\,g+r=Q\,g+R$ with $\deg r,\deg R<\deg g$.
+// 唯一性：假设有两组答案。
+
+1. Subtract: $(Q-q)\,g=r-R$. // 两式相减。
+2. If $Q\neq q$, the left side has degree at least $\deg g$. // 左边是 $g$ 的非零倍数。
+3. The right side has degree smaller than $\deg g$. Contradiction. // 右边是两个余数的差，次数小。
+4. So $Q=q$, and then $R=r$. // 所以商相同，余数也相同。
+
++++
+
++++ Full proof: remainder on division by $x-a$ // 完整证明：除以 $x-a$ 的余数是 $f(a)$
+
+1. Divide: $f=(x-a)\,q+r$ with $\deg r<1$. So $r$ is a constant. // 除式是一次的，余数只能是常数。
+2. Put in $x=a$: $f(a)=(a-a)\,q(a)+r=r$. // 代入 $a$，前一项变成 $0$。
+3. So $x-a$ divides $f\iff r=0\iff f(a)=0$. // 除得尽，等价于 $a$ 是根。
+
++++
+
 ### How to find the gcd // 怎么求最大公因式
 
 1. Divide $f$ by $g$.
@@ -774,18 +862,80 @@ Read the divisions backwards. From $x^3-1=x(x^2-1)+(x-1)$ we get
 $$x-1=1\cdot(x^3-1)+(-x)\cdot(x^2-1).$$
 This is the form $Af+Bg=\gcd(f,g)$. The proof about resultants uses it with $\gcd=1$.
 // 把除法倒过来写，就得到 $Af+Bg=\gcd$。结式那一章的证明用的就是 $\gcd=1$ 的情形。`},
-  {name:'Why 为什么', lvl:'must', min:3, html:T`
+  {name:'Why 为什么', lvl:'must', min:9, html:T`
 ### Every ideal of $k[x]$ has one generator (1.5.4) // $k[x]$ 里每个理想只需一个生成元
 
 Such an ideal is called a **principal ideal**. This proof is short and a likely exam question.
 // 由一个元素生成的理想叫主理想。这个证明很短，很适合口试问。
 
+**The idea.** Take the smallest non-zero member $g$ as a ruler and measure every other member with it. If something were left over, the rest would be a member smaller than the smallest one. That cannot be.
+// 思路：把理想里最小的非零成员当尺子，去量其他成员。如果量不尽，剩下的那一截也在理想里，却比最小的还小，不可能。
+
+**The same with whole numbers.** Take all sums $6u+4v$: they are $\dots,-2,0,2,4,\dots$ The smallest positive one is $2$, and every other one is a multiple of $2$. Also $2=\gcd(6,4)$.
+// 先看整数：$6u+4v$ 能凑出的数，最小的正数是 $2$，其他都是 $2$ 的倍数，而且 $2$ 正好是 $\gcd(6,4)$。
+
 <div class="derive" data-d="g1"></div>
+
++++ Tools in this proof // 用到的方法和定理
+
+- **Choose the smallest.** Degrees are $0,1,2,\dots$, and every non-empty set of such numbers has a smallest element. // 次数是非负整数，非空的一堆里一定有最小的。
+- **Division with remainder** (1.5.2). // 带余除法。
+- **Contradiction.** Assume $r\neq0$ and find something impossible. // 反证法。
+
++++
+
++++ Full proof // 完整证明
+
+Let $I\subseteq k[x]$ be an ideal. If $I=\{0\}$, then $I=\langle0\rangle$. Now let $I\neq\{0\}$.
+// 零理想由 $0$ 生成。下面看非零的理想。
+
+1. Among all non-zero members choose $g$ of smallest degree. // 挑一个次数最小的非零成员。
+2. “$\supseteq$”: $g\in I$, so all multiples of $g$ are in $I$: $\langle g\rangle\subseteq I$. // $g$ 在里面，倍数也都在里面。
+3. “$\subseteq$”: take any $f\in I$ and divide: $f=q\,g+r$ with $\deg r<\deg g$. // 任取一个成员，除以 $g$。
+4. $r=f-q\,g$ is in $I$, because $f\in I$ and $q\,g\in I$. // 余数也是成员。
+5. If $r\neq0$, it is a non-zero member with smaller degree than $g$. That contradicts step 1. // 比最小的还小，矛盾。
+6. So $r=0$ and $f=q\,g\in\langle g\rangle$. // 所以每个成员都是 $g$ 的倍数。
+
++++
+
++++ Full proof: $\langle f,g\rangle=\langle\gcd(f,g)\rangle$ (1.5.7) // 完整证明：两个生成元换成一个
+
+Let $f,g$ not both be $0$. By the proof above, $\langle f,g\rangle=\langle h\rangle$ for some $h\neq0$. We show that $h$ is a greatest common divisor.
+// 由上面的结论，理想由一个 $h$ 生成。要证 $h$ 就是最大公因式。
+
+1. $h$ is a **common divisor**: $f$ and $g$ are in $\langle h\rangle$, so both are multiples of $h$. // $f,g$ 都是 $h$ 的倍数。
+2. $h\in\langle f,g\rangle$, so $h=A\,f+B\,g$ for some $A,B$. // $h$ 能写成组合。
+3. $h$ is the **greatest**: let $p$ divide $f$ and $g$. Then $p$ divides $A\,f+B\,g=h$. // 任何公因式都整除 $h$，所以 $h$ 最大。
+
++++
+
++++ Full proof: $\gcd(f,g)=\gcd(g,r)$ // 完整证明：为什么可以换成余数
+
+Let $f=q\,g+r$. We show that both pairs have the **same** common divisors.
+// 证明两对的公因式完全一样，最大的当然也一样。
+
+1. If $p$ divides $f$ and $g$, then it divides $r=f-q\,g$. So it divides $g$ and $r$. // 从左到右。
+2. If $p$ divides $g$ and $r$, then it divides $f=q\,g+r$. So it divides $f$ and $g$. // 从右到左。
+
++++
 
 ### Two variables: it breaks // 两个变量就不行了
 
 $\langle x,y\rangle$ in $k[x,y]$ has no single generator. A generator $h$ would divide $x$ and $y$, so $h$ would be a constant, and then the ideal would contain $1$. But every member of $\langle x,y\rangle$ is $0$ at $(0,0)$.
 // 如果只有一个生成元 $h$，它要同时整除 $x$ 和 $y$，只能是常数，于是 $1$ 也在理想里。但理想里的东西在原点都为 $0$，矛盾。
+
++++ Full proof // 完整证明
+
+Suppose $\langle x,y\rangle=\langle h\rangle$ for one polynomial $h$. We look for a contradiction.
+// 反证法：假设只要一个生成元 $h$。
+
+1. $x\in\langle h\rangle$, so $x=a\,h$. The degree of $h$ in $y$ must be $0$, because $x$ contains no $y$. // $h$ 整除 $x$，所以 $h$ 里没有 $y$。
+2. $y\in\langle h\rangle$, so $y=b\,h$. In the same way $h$ contains no $x$. // $h$ 整除 $y$，所以 $h$ 里没有 $x$。
+3. So $h$ is a constant, and $h\neq0$ because $x\neq0$. // $h$ 只能是非零常数。
+4. Then $1=\tfrac1h\cdot h$ is in the ideal, so $1=u\,x+v\,y$ for some $u,v$. // 于是 $1$ 在理想里。
+5. Put in $x=0,\ y=0$: $1=0$. Contradiction. // 代入原点得 $1=0$，矛盾。
+
++++
 
 ### The big picture // 宏观视角
 
@@ -831,7 +981,7 @@ Compute $h=\gcd(f_1,\dots,f_s)$. Then divide $f$ by $h$. $f$ is in the ideal if 
     ['g-3',T`Every ideal in $k[x]$ is principal: the idea of the proof? // 证明思路？`,T`Take $g\in I$ of smallest degree and divide. The remainder is in $I$ and smaller, so it is $0$. // 挑最小的，去除，余数只能是 $0$。`],
     ['g-4',T`An ideal that is not principal? // 不是主理想的例子？`,T`$\langle x,y\rangle\subseteq k[x,y]$.`]]};
 
-window.LESSONS['l-induction'] = {concept:'induction', zh:'数学归纳法', en:'Proof by induction', minutes:16,
+window.LESSONS['l-induction'] = {concept:'induction', zh:'数学归纳法', en:'Proof by induction', minutes:26,
   goal:T`After this lesson you can write an induction proof in four lines, and prove that a polynomial has at most as many roots as its degree. // 学完能用四行写出归纳证明，并证明“根的个数不超过次数”。`,
   steps:[
   {name:'Plain words 说人话', lvl:'must', min:4, html:T`
@@ -897,13 +1047,66 @@ In ideal language: $x^n-1\in\langle x-1\rangle$ for all $n\ge1$.
 
 **Only examples.** $n^2+n+41$ is a prime number for $n=0,1,\dots,39$. For $n=40$ it is $41^2$. Forty good examples prove nothing.
 // 只验证例子：前 $40$ 个数代进去都是素数，$n=40$ 时却等于 $41^2$。例子再多也不是证明。`},
-  {name:'In algebra 用在这门课里', lvl:'must', min:4, html:T`
+  {name:'In algebra 用在这门课里', lvl:'must', min:8, html:T`
 ### Induction on the degree (1.5.3) // 对次数做归纳
 
 **Statement.** A polynomial $f\neq0$ in $k[x]$ of degree $m$ has at most $m$ roots in $k$. For example, a polynomial of degree $2$ cannot have three roots.
 // $m$ 次非零多项式最多有 $m$ 个根。这里 $n$ 换成了次数 $m$，方法完全一样。
 
+### The idea first // 先讲思路
+
+**Peel an onion.** Every root lets you peel off one factor $x-a$. Each time the degree drops by exactly $1$. With degree $m$ you can peel at most $m$ times, so there are at most $m$ roots.
+// 像剥洋葱：每找到一个根 $a$，就能剥掉一层 $x-a$，次数正好降 $1$。一共只有 $m$ 层，所以最多 $m$ 个根。
+
+<div data-w="peel"></div>
+
+Peel once, and the rest is the same question with a smaller degree. That is why the proof is an induction.
+// 剥一层以后，剩下的是同一个问题，只是次数小了 $1$，所以自然要用归纳法。
+
 <div class="derive" data-d="n1"></div>
+
++++ Three tools you need first // 先弄懂三个工具
+
+**Tool 1: root means factor.** If $f(a)=0$, then $f=(x-a)\,q$. Reason: divide by $x-a$. The remainder is a constant $r$, and putting in $x=a$ gives $0=f(a)=0\cdot q(a)+r$, so $r=0$.
+// 工具一：有根就有因式。除以 $x-a$，余数是常数，代入 $a$ 发现余数是 $0$。
+
+**Tool 2: degrees add up.** $\deg\big((x-a)\,q\big)=1+\deg q$. So $\deg q=m-1$.
+// 工具二：相乘时次数相加，所以 $q$ 的次数正好少 $1$。
+
+**Tool 3: in a field a product is $0$ only if a factor is $0$.** Let $u\,v=0$ and $u\neq0$. Multiply by $u^{-1}$: $v=u^{-1}u\,v=0$.
+// 工具三：域里两个数乘出 $0$，必有一个是 $0$。因为非零的那个可以除掉。
+
++++
+
++++ Full proof // 完整证明
+
+We use induction on the degree $m$ of $f\neq0$.
+// 对次数 $m$ 做归纳。
+
+1. **Base case $m=0$.** $f$ is a constant $c\neq0$. It is never $0$, so it has $0$ roots, and $0\le0$. // 起点：非零常数没有根。
+2. **Hypothesis.** Every non-zero polynomial of degree $m-1$ has at most $m-1$ roots. // 假设 $m-1$ 次时成立。
+3. **Step.** Let $\deg f=m\ge1$. If $f$ has no root, we are done, because $0\le m$. // 没有根，结论显然成立。
+4. Otherwise choose a root $a$. By tools 1 and 2, $f=(x-a)\,q$ with $\deg q=m-1$. // 有根就剥一层。
+5. Let $b\neq a$ be any other root. Then $0=f(b)=(b-a)\,q(b)$, and $b-a\neq0$. By tool 3, $q(b)=0$. // 其他的根代进去，$b-a$ 不是 $0$，只能是 $q(b)=0$。
+6. So every other root of $f$ is a root of $q$. By the hypothesis there are at most $m-1$ of them. // 其他的根全是 $q$ 的根，最多 $m-1$ 个。
+7. Together with $a$: at most $(m-1)+1=m$ roots. // 加上 $a$ 自己，最多 $m$ 个。
+
++++
+
++++ The lecturer's version, line by line // 老师的写法，逐句对照
+
+<div class="scrollx"><table class="map"><thead><tr><th>In the lecture notes 讲义写的</th><th>What it means 意思</th></tr></thead><tbody>
+<tr><td>Induction on $m:=\deg f$. For $m=0$ this is clear.</td><td>steps 1 and 2<span class="zhn">“显然”是因为非零常数没有根</span></td></tr>
+<tr><td>If $f$ has no roots in $k$, we are done, because $0\le m$.</td><td>step 3<span class="zhn">没有根时，根的个数是 $0$</span></td></tr>
+<tr><td>Use long division: $f=(x-a)q+r$ with $r\in k$. Since $f(a)=0$, $r=0$.</td><td>tool 1<span class="zhn">老师在这里现场证明了“有根就有因式”</span></td></tr>
+<tr><td>$q$ is a polynomial of degree $m-1$. By induction it has at most $m-1$ roots.</td><td>tool 2 and step 6<span class="zhn">对 $q$ 用归纳假设</span></td></tr>
+<tr><td>So $f$ has at most $m$ roots (the root $a$ and the roots of $q$).</td><td>steps 5 and 7<span class="zhn">第 5 步老师没写出来：为什么其他的根一定是 $q$ 的根</span></td></tr></tbody></table></div>
+
++++
+
+**“At most”, not “exactly”.** $x^2+1$ has degree $2$ and no real root. $(x-2)^2$ has degree $2$ and only one root.
+// 是“最多”，不是“正好”：可能没有根，也可能同一个根剥两次。
+
 
 **Where do we need the field?** From $(b-a)\,q(b)=0$ and $b\neq a$ we conclude $q(b)=0$. Modulo $6$ this fails, because $2\cdot3\equiv0$. There $x^2+x$ has degree $2$ but **four** roots: $0,2,3,5$.
 // 域用在哪？由乘积为 $0$ 推出其中一个是 $0$。模 $6$ 不是域，$2\cdot3\equiv0$，于是二次的 $x^2+x$ 竟然有四个根。
@@ -953,7 +1156,59 @@ Induction on $m$. A non-zero constant has no root. If $a$ is a root of $f$, then
 
 +++
 
-<p><button class="btn main" id="addCards">加入复习并开始</button></p>`}],
+<p><button class="btn main" id="addCards">加入复习并开始</button></p>`},
+  {name:'Proof toolbox 证明工具箱', lvl:'must', min:6, html:T`
+Almost every proof in this course uses one of these eight tricks. Learn to recognise them, and long proofs become short.
+// 这门课的证明，翻来覆去就是下面八招。认出是哪一招，长证明就变短了。
+
+### Direct, or by a detour // 正面证，或者绕一下
+
+**1. Contradiction.** Assume the opposite, calculate, and reach something impossible. Example: if a non-zero polynomial were $0$ at infinitely many points, it would have too many roots.
+// 反证法：假设结论不对，一路推，推出不可能的事。标志句：“Suppose not.”
+
+**2. Contrapositive.** Instead of “$A$ implies $B$” show “not $B$ implies not $A$”. Both say the same. Example: “if it rains, the street is wet” is the same as “if the street is dry, it does not rain”.
+// 逆否命题：要证 $A\Rightarrow B$，改证“$B$ 不成立时 $A$ 也不成立”。“下雨地就湿”等于“地没湿就没下雨”。
+
+**3. “$A$ or $B$”: assume $A$ fails, show $B$.** Example: to show that a point is in $V$ or in $W$, assume it is not in $V$.
+// 要证“$A$ 或 $B$”，就假设 $A$ 不成立，去证 $B$。
+
+### Two halves // 要证两半的
+
+**4. “If and only if”: two directions.** “$\Rightarrow$” and “$\Leftarrow$” are two separate proofs. Usually one is easy.
+// 当且仅当，要证两个方向，通常一个容易一个难。先说容易的，能稳住口试节奏。
+
+**5. Equal sets: two inclusions.** For $A=B$ show $A\subseteq B$ and $B\subseteq A$.
+// 集合相等，证两次包含。
+
+### Smallest and next // 最小的和下一个
+
+**6. Choose the smallest.** Take a member of smallest degree, or a way of writing with the smallest leading term. Then show: if it did not work, there would be a smaller one.
+// 挑最小的：假如不行，就能造出更小的，矛盾。
+
+**7. Induction.** Reduce the question to the same question with degree $m-1$ or with one variable less.
+// 归纳法：化成同一个问题，只是次数少 $1$ 或者变量少一个。
+
+**8. Never decreasing forever.** A strictly falling sequence of non-negative whole numbers must stop. The same holds for monomials in a monomial order. This shows that algorithms stop.
+// 一直严格变小，就一定会停。证明算法会停，用的都是它。
+
+### Where you meet them // 在哪里用到
+
+<div class="scrollx"><table class="map"><thead><tr><th>Theorem 定理</th><th>Tricks 用到的招</th></tr></thead><tbody>
+<tr><td><a href="#l-gcd">Every ideal of $k[x]$ has one generator</a> 只需一个生成元</td><td>5, 6, 1</td></tr>
+<tr><td><a href="#l-poly">Zero everywhere means zero polynomial</a> 处处为 $0$ 就是零多项式</td><td>4, 1, 7</td></tr>
+<tr><td><a href="#l-variety">A union of varieties is a variety</a> 并集是簇</td><td>5, 3</td></tr>
+<tr><td><a href="#l-monideal">Dickson's lemma</a> Dickson 引理</td><td>7</td></tr>
+<tr><td><a href="#l-groebner">Hilbert's basis theorem</a> 希尔伯特基定理</td><td>5, 1</td></tr>
+<tr><td><a href="#l-spair">S-pair criterion</a> S-对判别法</td><td>4, 6, 1</td></tr>
+<tr><td><a href="#l-buchberger">Buchberger's algorithm stops</a> 算法会停</td><td>8</td></tr>
+<tr><td><a href="#res-1">Common factor and resultant</a> 公因式和结式</td><td>4, 2</td></tr></tbody></table></div>
+
+### How to give a proof in the oral exam // 口试时怎么讲证明
+
+1. Say what is to be shown. // 先说要证什么。
+2. Say the idea in one sentence. // 用一句话说思路。
+3. Name the trick: “I use induction on the degree.” // 说明用哪一招。
+4. Then write the steps. If you get stuck, go back to the idea. // 再写步骤。卡住了，就回到思路。`}],
   derive:{n1:{title:T`Proof // 证明`, hints:[
       T`Base case $m=0$: $f$ is a non-zero constant, so it has no root. $0\le0$. // 起点：非零常数没有根。`,
       T`Hypothesis: the statement is true for degree $m-1$. Let $\deg f=m\ge1$. If $f$ has no root, we are done. // 假设 $m-1$ 次成立。没有根就不用证了。`,
