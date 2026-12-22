@@ -667,7 +667,7 @@ The example is $f=(A\,xy)\,z^2+(B\,x)\,z+(C\,y)$, so $n=3$ and the last variable
 <tr><td>$k[x_1,\dots,x_{n-1}]$</td><td>all polynomials in the first $n-1$ variables<span class="zhn">只含前 $n-1$ 个变量的所有多项式，没有 $x_n$</span></td><td>$k[x,y]$</td></tr>
 <tr><td>$g_i\in k[x_1,\dots,x_{n-1}]$</td><td>the coefficient of $x_n^i$, itself a polynomial<span class="zhn">$x_n^i$ 前面的系数，它自己也是多项式</span></td><td>$g_2=Axy,\ g_1=Bx,\ g_0=Cy$</td></tr>
 <tr><td>$\sum_i g_i\,x_n^i$</td><td>add the terms for $i=0,1,2,\dots$<span class="zhn">让 $i$ 依次取 $0,1,2,\dots$，把各项加起来</span></td><td>$g_0+g_1z+g_2z^2$</td></tr>
-<tr><td>$a'\in k^{n-1}$</td><td>a point: a list of $n-1$ numbers. The dash is only part of the name, not a derivative<span class="zhn">一个点，也就是 $n-1$ 个数。撇号只是名字的一部分，不是求导</span></td><td>$a'=(a,b)$</td></tr>
+<tr><td>$a'\in k^{n-1}$</td><td>a point $a'=(a_1,\dots,a_{n-1})$: the numbers we <b>put in</b> for $x_1,\dots,x_{n-1}$. Not coefficients, and the dash is not a derivative<span class="zhn">一个点，就是<b>代入</b>前 $n-1$ 个变量的那组数。不是系数，撇号也不是求导</span></td><td>$a'=(a,b)$, put in $x=a,\ y=b$<span class="zhn">系数是 $A,B,C$</span></td></tr>
 <tr><td>$g_i(a')$</td><td>put the numbers into $g_i$. The result is a number<span class="zhn">把数代进 $g_i$，得到一个数</span></td><td>$g_2(a,b)=Aab$</td></tr>
 <tr><td>$g_i(a')=0$ for all $a'$</td><td>the <b>values</b> of $g_i$ are $0$ everywhere<span class="zhn">说的是<b>值</b>：处处为 $0$</span></td><td>$Aab=0$ for all $a,b$</td></tr>
 <tr><td>$g_i=0$</td><td>$g_i$ is the zero polynomial, its <b>coefficients</b> are $0$<span class="zhn">说的是<b>系数</b>：零多项式</span></td><td>$A=0$</td></tr>
