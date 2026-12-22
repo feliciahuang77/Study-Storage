@@ -743,6 +743,33 @@ Let all remainders of $S(g_i,g_j)$ be $0$. Let $f\in I,\ f\neq0$. We show that s
 
 +++
 
++++ Board version: steps 4 to 8 in formulas // 板书写法（补充）：第 4 到 8 步的公式
+
+Let $M=\{i:\ \mathrm{mdeg}(h_ig_i)=\delta\}$ be the indices of the top layer. Split $f$:
+// $M$ 是最高那一层的编号。先把 $f$ 拆成顶层和其余部分。
+
+$$f=\underbrace{\sum_{i\in M}\mathrm{LT}(h_i)\,g_i}_{F}$$ $$+\underbrace{\sum_{i\in M}(h_i-\mathrm{LT}(h_i))\,g_i+\sum_{j\notin M}h_jg_j}_{\text{all}\ \prec\ \delta}$$
+
+By the lemma, with numbers $c_{ij}\in k$:
+// 对 $F$ 用关键引理。
+
+$$F=\sum_{i,j\in M}c_{ij}\,S\big(\mathrm{LT}(h_i)g_i,\ \mathrm{LT}(h_j)g_j\big)$$
+
+Both polynomials have the leading monomial $x^\delta$. So
+// 两个首项都是 $x^\delta$，代入 S-多项式的公式。
+
+$$S\big(\mathrm{LT}(h_i)g_i,\mathrm{LT}(h_j)g_j\big)$$ $$=\frac{x^\delta}{\mathrm{LT}(g_i)}g_i-\frac{x^\delta}{\mathrm{LT}(g_j)}g_j$$ $$=x^{\gamma_{ij}}\,S(g_i,g_j),\quad x^{\gamma_{ij}}=\frac{x^\delta}{L_{ij}}$$
+
+with $L_{ij}=\mathrm{lcm}(\mathrm{LM}(g_i),\mathrm{LM}(g_j))$. Remainder $0$ gives $S(g_i,g_j)=\sum_t a_{ijt}\,g_t$. Put it in:
+// $L_{ij}$ 是两个首项的最小公倍式。余数为 $0$，所以能换成 $g_t$ 的组合，再代回去。
+
+$$F=\sum_{i,j\in M}\sum_{t=1}^s c_{ij}\,x^{\gamma_{ij}}a_{ijt}\,g_t$$
+
+Every part has multidegree $\prec\delta$. This contradicts the choice of $\delta$. $\ \square$
+// 每一部分都低于 $\delta$，和“$\delta$ 最小”矛盾。
+
++++
+
 ### The big picture // 宏观视角
 
 An infinite condition becomes a finite test. This is the step that makes the theory computable. Compare with linear algebra: to see whether rows are in echelon form you look at the pivots, not at all linear combinations.

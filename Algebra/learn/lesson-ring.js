@@ -574,12 +574,19 @@ be $0$ at every point. We show $p=q=r=s=0$.
 
 +++
 
-+++ The same in symbols, for writing on the board // 同样的过程写成符号，口试写板书用
++++ Board version: the formal proof for $n$ variables // 板书写法（补充）：$n$ 个变量的正式证明
 
-1. $n=1$ is part 2. Suppose the statement is true for $n-1$ variables. // 起点和假设。
-2. Sort by the last variable: $f=g_N\,x_n^N+\dots+g_1\,x_n+g_0$, where each $g_i$ contains only $x_1,\dots,x_{n-1}$. // 按最后一个变量整理。例子里 $g_1=px+qy,\ g_0=rx+s$。
-3. Hold $x_1,\dots,x_{n-1}$ still and move $x_n$. By part 2 every $g_i$ is $0$ there. // 就是例子的第一轮。
-4. The point was arbitrary, so each $g_i$ is $0$ everywhere. By the hypothesis it is the zero polynomial. So $f$ is too. // $g_i$ 少一个变量，用归纳假设。后面几轮都藏在这句话里。
+**Claim.** Let $k$ be infinite and $f\in k[x_1,\dots,x_n]$ with $f(a)=0$ for all $a\in k^n$. Then $f$ is the zero polynomial.
+// 板书先写清楚要证什么。
+
+**Proof** by induction on $n$. The base case $n=1$ is part 2. Let $n\ge2$, and let the claim be true for $n-1$ variables.
+// 对变量个数归纳，写明起点和假设。
+
+1. Sort by the last variable: $f=\sum_{i=0}^N g_i(x_1,\dots,x_{n-1})\,x_n^i$ with $g_i\in k[x_1,\dots,x_{n-1}]$. // 按最后一个变量整理。例子里 $g_1=px+qy,\ g_0=rx+s$。
+2. Fix $a'=(a_1,\dots,a_{n-1})\in k^{n-1}$. Then $f(a',x_n)=\sum_{i=0}^N g_i(a')\,x_n^i\in k[x_n]$ is $0$ for every $x_n\in k$. // 按住前面的，得到只含 $x_n$ 的多项式。对应例子的第一轮。
+3. By the case $n=1$: $g_i(a')=0$ for $i=0,\dots,N$. // 用一个变量的结论，系数全为 $0$。
+4. $a'$ was arbitrary, so $g_i(a')=0$ for all $a'\in k^{n-1}$. By the hypothesis $g_0,\dots,g_N$ are zero polynomials. // $g_i$ 少一个变量，用归纳假设。例子的后面几轮都藏在这一句里。
+5. Hence $f=\sum_{i=0}^N 0\cdot x_n^i=0$. $\ \square$ // 所以 $f$ 是零多项式，证完。
 
 +++
 

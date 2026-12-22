@@ -594,6 +594,31 @@ We may cancel only if $a_1,a_2,b$ are different. The general case follows by a l
 
 +++
 
++++ Board version: the proof for any degrees // 板书写法（补充）：任意次数的证明
+
+Let $f=(x-a_1)\cdots(x-a_\ell)$ and $g=(x-b_1)\cdots(x-b_m)$, first with all $a_i,b_j$ different. Write $v(t)=(t^{\ell+m-1},\dots,t,1)$.
+// 先假设所有的根互不相同。$v(t)$ 是 $t$ 的各次幂排成的一行。
+
+1. The columns of $\mathrm{Syl}(f,g)$ are $x^{m-1}f,\dots,f,x^{\ell-1}g,\dots,g$. So $v(t)\,\mathrm{Syl}(f,g)=(t^{m-1}f(t),\dots,f(t),\ t^{\ell-1}g(t),\dots,g(t))$. // 左乘 $v(t)$，就是把 $t$ 代进每一列。
+2. Let $W$ be the matrix with the rows $v(b_1),\dots,v(b_m),v(a_1),\dots,v(a_\ell)$. Because $g(b_j)=0$ and $f(a_i)=0$, the product has two blocks: // 每行代入一个根，一半的格子变成 $0$，乘积分成两块。
+
+$$W\cdot\mathrm{Syl}(f,g)=\begin{pmatrix}P&0\\0&Q\end{pmatrix}$$
+
+Row $j$ of $P$ is $f(b_j)\cdot(b_j^{m-1},\dots,1)$. Row $i$ of $Q$ is $g(a_i)\cdot(a_i^{\ell-1},\dots,1)$. Write $\Delta(t_1,\dots,t_r)=\prod_{i<j}(t_i-t_j)$ for the Vandermonde determinant. Take determinants:
+// 每行提出一个公因子，剩下的又是 Vandermonde 行列式，记作 $\Delta$。两边取行列式：
+
+$$\Delta(b)\,\Delta(a)\prod_{i,j}(b_j-a_i)\cdot\mathrm{Res}(f,g)$$ $$=\prod_j f(b_j)\,\Delta(b)\cdot\prod_i g(a_i)\,\Delta(a)$$
+
+Since $\prod_j f(b_j)=\prod_{i,j}(b_j-a_i)$ and nothing here is $0$, we cancel:
+// 左边和右边有相同的因子，而且都不为 $0$，可以约掉。
+
+$$\mathrm{Res}(f,g)=\prod_i g(a_i)=\prod_{i,j}(a_i-b_j).\ \square$$
+
+If some roots are equal, take a limit: both sides are polynomials in $a_1,\dots,a_\ell,b_1,\dots,b_m$.
+// 有相等的根时取极限，因为两边都是这些根的多项式，都是连续的。
+
++++
+
 +++ Tool: what is a Vandermonde matrix? // 工具：Vandermonde 矩阵是什么？
 
 Each row contains the powers of one number: $(t^2,t,1)$. Multiply this row by a column of coefficients $(p,q,r)^T$ and you get $pt^2+qt+r$. So the matrix **puts numbers into a polynomial**.
