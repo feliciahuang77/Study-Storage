@@ -520,6 +520,24 @@ Take the field $\mathbb{F}_2=\{0,1\}$ and $f=x^2+x$. Then $f(0)=0$ and $f(1)=1+1
 **Why does it fail over a finite field?** $\mathbb{F}_2$ asks only two questions, $0$ and $1$. The polynomial $x^2+x$ has a budget of $2$, and that is just enough.
 // 有限域为什么不行？$\mathbb{F}_2$ 只有两个点，而 $x^2+x$ 的限额正好是 $2$，刚好够它蒙混过关。
 
++++ But $x-1$ has a root too. Why must the coefficients be $0$? // 可是 $x-1$ 也有根啊，为什么系数一定是 $0$？
+
+**“$0$ somewhere” is not “$0$ everywhere”.** Many polynomials have some roots, and their coefficients are not $0$. The statement is only about polynomials that are $0$ at **every** point.
+// “在某些点为 $0$”和“在每个点都为 $0$”是两回事。有几个根很正常，系数不用是 $0$。这个定理只说**每个点**都为 $0$ 的多项式。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Over $\mathbb{R}$ 在 $\mathbb{R}$ 上</th><th>$0$ at 在哪里为 $0$</th><th>$0$ everywhere? 处处为 $0$？</th></tr></thead><tbody>
+<tr><td>$x-1$</td><td>only $x=1$ 只有一个点</td><td>no: at $x=2$ it is $1$ 不是</td></tr>
+<tr><td>$(x-1)(x-2)=x^2-3x+2$</td><td>$x=1,\ x=2$ 两个点</td><td>no: at $x=3$ it is $2$ 不是</td></tr>
+<tr><td>$0x^2+0x+0$</td><td>all $x$ 所有点</td><td>yes 是</td></tr></tbody></table></div>
+
+Subtraction can make $0$ at a few points. To get $0$ at one more point you need one more factor $x-a$. For infinitely many points you would need infinitely many factors, and a polynomial has only finitely many. Only “all coefficients $0$” is left.
+// 减法能让它在几个点上为 $0$。每多管一个点，就要多乘一个 $x-a$。要管住无穷多个点，就得乘无穷多个，可多项式只有有限次。剩下的唯一可能就是系数全为 $0$。
+
+**In a finite field finitely many factors are enough.** $\mathbb{F}_2$ has only the points $0$ and $1$. So $x(x-1)$ is $0$ everywhere, and it is $x^2+x$, because $-1=1$. It is not that the field turns non-zero numbers into $0$. There are simply too few points.
+// 有限域只有有限个点，有限个因子就能全部管住。$\mathbb{F}_2$ 只有 $0$ 和 $1$，用 $x(x-1)$ 就够了，它就是 $x^2+x$（因为 $-1=1$）。所以关键不是“非零的数变成了 $0$”，而是点太少。
+
++++
+
 **Several variables: cut into slices.** To test $f(x,y)$, hold $x$ still and let only $y$ move. Each slice is a polynomial in one variable, and there we already know the answer.
 // 多个变量就“切片”：先按住 $x$ 不动，只让 $y$ 变。每一片都只有一个变量，就回到了会做的情况。
 
