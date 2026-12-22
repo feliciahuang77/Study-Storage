@@ -99,6 +99,13 @@ The space is the **whole paper**. A variety is the **drawing** on it.
 <tr><td>$x^2-4=(x-2)(x+2)$</td><td>$\mathbb{R}[x]$, $1$ variable</td><td>$\mathbb{R}^1$</td><td>two points: $2$ and $-2$ 两个点</td></tr>
 <tr><td>the same 同一个式子</td><td>$\mathbb{R}[x,y]$, $2$ variables</td><td>$\mathbb{R}^2$</td><td>two lines: $x=2$ and $x=-2$<span class="zhn">两条竖直线，因为 $y$ 可以随便取</span></td></tr></tbody></table></div>
 
+**The ring is not the domain. The space is.** A polynomial $f\in\mathbb{R}[x,y]$ gives a function $f:\mathbb{R}^2\to\mathbb{R}$, for example $f=x^2-4$ sends the point $(3,7)$ to $5$.
+// **定义域是仿射空间，不是多项式环。** 多项式环装的是所有的**式子**，仿射空间装的是可以代进去的**点**。
+
+- ring $\mathbb{R}[x,y]$: all polynomials in $x,y$, like $x^2-4$ or $xy+1$ // 多项式环：里面的元素是式子
+- space $\mathbb{R}^2$: all points you can put in, like $(3,7)$. This is the domain // 仿射空间：里面的元素是点，这才是定义域
+- $\mathbb{R}$: the values, like $5$ // 算出来的值住在这里
+
 So first say which ring you work in. The space depends on it, even if a variable does not appear in the polynomial.
 // 所以要先说清楚在哪个环里。变量没在式子里出现，也算一个坐标。
 
