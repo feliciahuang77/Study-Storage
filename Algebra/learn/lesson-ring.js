@@ -599,14 +599,8 @@ To test $f(x,y)$, hold $x$ still and let only $y$ move. Each slice is a polynomi
 <tr><td>③ “$\Leftarrow$”, $2$ variables<br><b>optional</b> 可省略</td><td>the step from $1$ to $2$<span class="zhn">从 $1$ 个推到 $2$ 个，看清楚做法</span></td><td>slices, and ② twice<span class="zhn">切片，用两次②</span></td></tr>
 <tr><td>④ “$\Leftarrow$”, $n$ variables</td><td>the step from $n-1$ to $n$<span class="zhn">从 $n-1$ 个推到 $n$ 个，归纳法</span></td><td>slices, ②, and the case $n-1$<span class="zhn">切片，用一次②，再用归纳假设</span></td></tr></tbody></table></div>
 
-**The complete proof is ① + ② + ④.** Induction needs one start, $n=1$, and one step, from $n-1$ to $n$. So ③ can be left out.
-// **完整的证明是①+②+④。**归纳法只要一个起点 $n=1$，再加一步“从 $n-1$ 到 $n$”，所以③可以省略。
-
-Only ② needs the infinite field directly. ③ and ④ use it through ②.
-// 只有②直接用到“域无限”，③和④是通过②间接用到的。
-
-Try ② yourself first, then open the parts in order.
-// 先自己试试②，再按顺序点开①到④。后面标“补充”的可以以后再看。
+**The complete proof is ① + ② + ④.** Try ② yourself first.
+// 完整的证明是①+②+④，③可以省略。先自己试试②。
 
 <div class="derive" data-d="p1"></div>
 
@@ -631,8 +625,8 @@ Let $f\in k[x]$ with $f(a)=0$ for all $a\in k$. Suppose $f$ is **not** the zero 
 
 +++ Part 3 (optional): “$\Leftarrow$” for two variables // ③（可省略）：充分性，两个变量，帮助理解
 
-**You may skip this part in the exam.** Induction needs only the start $n=1$ (part 2) and the step from $n-1$ to $n$ (part 4). The case $n=2$ is that step for $n=2$, so part 4 already contains it. It is here only to show the idea with few letters.
-// **这一部分考试时可以省略。**归纳法只需要起点 $n=1$（②）和“从 $n-1$ 到 $n$”（④）。$n=2$ 就是④里取 $n=2$，已经包含在内。放在这里，只是用较少的字母先看懂做法。
+This is part 4 with $n=2$. You can skip it.
+// 这就是④里取 $n=2$，可以跳过。
 
 Let $f(x,y)=0$ for all $x,y\in k$. **Sort $f$ by powers of $y$.** For example:
 // 先按 $y$ 的幂整理，系数里只剩 $x$。例如：
@@ -650,47 +644,17 @@ In general $f=g_N(x)\,y^N+\dots+g_1(x)\,y+g_0(x)$. The coefficients $g_i$ are po
 
 +++
 
-+++ Full proof, part 4: “$\Leftarrow$” from $n-1$ to $n$ variables // 完整证明④：充分性，从 $n-1$ 个变量推到 $n$ 个
++++ Full proof, part 4: “$\Leftarrow$” from $n-1$ to $n$ variables // 完整证明④：充分性，从 $n-1$ 个变量推到 $n$ 个（可直接写在板书上）
 
-This is **induction** on the number of variables. Write $P(n)$ for the sentence: “A polynomial in $n$ variables that is $0$ everywhere is the zero polynomial.”
-// 对变量个数用**归纳法**。把要证的这句话记作 $P(n)$：“$n$ 个变量的多项式，如果处处为 $0$，就是零多项式。”
+**Induction on $n$.** Start $n=1$: part ②. Hypothesis: a polynomial in $n-1$ variables that is $0$ everywhere is the zero polynomial. Now let $f\in k[x_1,\dots,x_n]$ be $0$ everywhere, $n\ge2$.
+// 对变量个数归纳。起点是②。假设：$n-1$ 个变量的多项式，如果处处为 $0$，就是零多项式。现在设 $f$ 有 $n$ 个变量，处处为 $0$。
 
-- **Start:** $P(1)$ is part 2. // 起点：$P(1)$ 就是②，已经证过。
-- **We may use:** $P(n-1)$, for some $n\ge2$. // 归纳假设：$n-1$ 个变量时已经成立，可以直接用。
-- **We must show:** $P(n)$. // 要证：$n$ 个变量时也成立。
-
-**Careful: we do not assume that any coefficient is $0$.** $n$ counts **variables**, not terms. We assume a **rule**: “if a polynomial in $n-1$ variables is $0$ everywhere, then its coefficients are $0$.” To use it on $g_i$, we must first show that $g_i$ is $0$ everywhere (steps 2 to 4). Only then does the rule give coefficients $0$ (step 5).
-// **注意：我们没有假设任何系数是 $0$。**$n$ 数的是**变量**个数，不是项数。假设的是一条**规则**：“$n-1$ 个变量的多项式，**如果**处处为 $0$，**那么**系数全是 $0$”。想对 $g_i$ 用它，要先证明 $g_i$ 处处为 $0$（第 2 到 4 步），然后规则才给出系数是 $0$（第 5 步）。
-
-So let $f$ have $n$ variables and be $0$ everywhere. On the right is the same step for $n=3$, with unknown numbers $p,q,r,s$.
-// 设 $f$ 有 $n$ 个变量，处处为 $0$。右边一列是 $n=3$ 的例子，$p,q,r,s$ 是未知的系数。
-
-<div class="scrollx"><table class="map"><thead><tr><th>Step 步骤</th><th>$n$ variables 一般情况</th><th>Example 例子 $n=3$</th></tr></thead><tbody>
-<tr><td>1. Sort by the last variable<span class="zhn">按最后一个变量整理</span></td><td>$f=g_N\,x_n^N+\dots+g_1\,x_n+g_0$<span class="zhn">每个 $g_i$ 只含前 $n-1$ 个变量</span></td><td>$f=(px+qy)\,z+(rx+s)$<span class="zhn">$g_1=px+qy,\ g_0=rx+s$，只含 $x,y$</span></td></tr>
-<tr><td>2. Fix the first $n-1$ variables<span class="zhn">按住前 $n-1$ 个</span></td><td>only $x_n$ moves, the $g_i$ become numbers<span class="zhn">只有 $x_n$ 在变，$g_i$ 变成一个个数</span></td><td>$x=a,\ y=b$: only $z$ moves<span class="zhn">$(pa+qb)\,z+(ra+s)$</span></td></tr>
-<tr><td>3. Use $P(1)$<span class="zhn">用②</span></td><td>$0$ for every $x_n$, so all these numbers are $0$<span class="zhn">一个变量，处处为 $0$，所以系数都是 $0$</span></td><td>$pa+qb=0$ and $ra+s=0$</td></tr>
-<tr><td>4. The fixed point was arbitrary<span class="zhn">按住的点是任意的</span></td><td>so each $g_i$ is $0$ <b>everywhere</b><span class="zhn">所以每个 $g_i$ 自己也处处为 $0$</span></td><td>true for all $a,b$<span class="zhn">对所有 $a,b$ 都对</span></td></tr>
-<tr class="hit"><td>5. Use $P(n-1)$<span class="zhn">用归纳假设</span></td><td>$g_i$ has $n-1$ variables <b>and</b> is $0$ everywhere (step 4), so it is the zero polynomial<span class="zhn">$g_i$ 只有 $n-1$ 个变量，<b>并且</b>第 4 步已证它处处为 $0$，所以它是零多项式</span></td><td>$P(2)$ gives $p=q=0$ and $r=s=0$</td></tr>
-<tr><td>6. Put it back<span class="zhn">代回去</span></td><td>all $g_i=0$, so $f$ is the zero polynomial<span class="zhn">$f$ 是零多项式，$P(n)$ 成立</span></td><td>$f=0$</td></tr></tbody></table></div>
-
-**Why this is enough.** $P(1)$ gives $P(2)$, $P(2)$ gives $P(3)$, and so on. Like dominoes, every $n$ is reached.
-// 为什么这样就够了：$P(1)$ 推出 $P(2)$，$P(2)$ 推出 $P(3)$，像多米诺骨牌，每个 $n$ 都会轮到。③ 就是其中的第一次：从 $1$ 到 $2$。
-
-+++
-
-+++ Board version: the formal proof for $n$ variables // 板书写法（补充）：$n$ 个变量的正式证明
-
-**Claim.** Let $k$ be infinite and $f\in k[x_1,\dots,x_n]$ with $f(a)=0$ for all $a\in k^n$. Then $f$ is the zero polynomial.
-// 板书先写清楚要证什么。
-
-**Proof** by induction on $n$. The base case $n=1$ is part 2. Let $n\ge2$, and let the claim be true for $n-1$ variables.
-// 对变量个数归纳，写明起点和假设。
-
-1. Sort by the last variable: $f=\sum_{i=0}^N g_i(x_1,\dots,x_{n-1})\,x_n^i$ with $g_i\in k[x_1,\dots,x_{n-1}]$. // 按最后一个变量整理。④的例子里 $g_1=px+qy,\ g_0=rx+s$。
-2. Fix $a'=(a_1,\dots,a_{n-1})\in k^{n-1}$. Then $f(a',x_n)=\sum_{i=0}^N g_i(a')\,x_n^i\in k[x_n]$ is $0$ for every $x_n\in k$. // 按住前面的，得到只含 $x_n$ 的多项式。
-3. By the case $n=1$: $g_i(a')=0$ for $i=0,\dots,N$. // 用一个变量的结论，系数全为 $0$。
-4. $a'$ was arbitrary, so $g_i(a')=0$ for all $a'\in k^{n-1}$. By the hypothesis $g_0,\dots,g_N$ are zero polynomials. // $g_i$ 少一个变量，用归纳假设。
-5. Hence $f=\sum_{i=0}^N 0\cdot x_n^i=0$. $\ \square$ // 所以 $f$ 是零多项式，证完。
+<div class="scrollx"><table class="map"><thead><tr><th>Proof 证明</th><th>Example 例子 $n=3$</th></tr></thead><tbody>
+<tr><td>1. Sort by $x_n$: $f=\sum_i g_i\,x_n^i$ with $g_i\in k[x_1,\dots,x_{n-1}]$<span class="zhn">按最后一个变量整理</span></td><td>$(px+qy)\,z+(rx+s)$</td></tr>
+<tr><td>2. Fix $a'\in k^{n-1}$: $\ \sum_i g_i(a')\,x_n^i=0$ for every $x_n$<span class="zhn">按住前 $n-1$ 个变量</span></td><td>$(pa+qb)\,z+(ra+s)=0$ for every $z$</td></tr>
+<tr><td>3. By ②: $g_i(a')=0$ for all $i$<span class="zhn">一个变量，系数全是 $0$</span></td><td>$pa+qb=0,\ ra+s=0$</td></tr>
+<tr class="hit"><td>4. $a'$ was arbitrary, so $g_i$ is $0$ everywhere. By the hypothesis $g_i=0$<span class="zhn">$g_i$ 处处为 $0$，又只有 $n-1$ 个变量，用归纳假设</span></td><td>$p=q=0,\ r=s=0$</td></tr>
+<tr><td>5. So $f=\sum_i 0\cdot x_n^i=0$. $\ \square$<span class="zhn">证完</span></td><td>$f=0$</td></tr></tbody></table></div>
 
 +++
 
@@ -1481,7 +1445,7 @@ Object.assign(window.QUIZ, {
   'p10':{type:'num', q:T`$f\in\mathbb{R}[x]$ has degree at most $4$, or is the zero polynomial. At how many different points must you see the value $0$ to be sure that $f$ is the zero polynomial? // $f$ 最高 $4$ 次。至少在几个不同的点看到得数 $0$，才能断定它是零多项式？`, ans:[5], why:T`A non-zero $f$ has at most $4$ roots. So $4$ zeros are still possible, but $5$ are not. // 非零的话最多 $4$ 个根。看到 $4$ 个还不能断定，看到第 $5$ 个就只能是零多项式。`, hint:T`How many roots can a non-zero polynomial of degree $4$ have at most? // 非零的 $4$ 次多项式最多几个根？`},
   'p11':{type:'mc', q:T`Compare: ① all coefficients are $0$, ② $f(a)=0$ for all $a$. What fails over a finite field? // ①是系数全为 $0$，②是处处为 $0$。在有限域上，哪个方向会出错？`, opts:[T`only ① $\Rightarrow$ ② // 只有 ①推②`,T`only ② $\Rightarrow$ ① // 只有 ②推①`,T`both directions // 两个方向都错`], ans:1, why:T`① $\Rightarrow$ ② is always true: every term is $0$. ② $\Rightarrow$ ① fails for $x^2+x$ over $\mathbb{F}_2$. // ①推② 在任何域上都对，每一项都是 $0$。②推① 的反例就是 $x^2+x$。`, hint:T`Which of ① and ② is true for $x^2+x$ over $\mathbb{F}_2$? // $\mathbb{F}_2$ 上的 $x^2+x$ 满足①还是②？`},
   'p12':{type:'num', q:T`Let $f(x,y)=2xy+y-6x-3$ over $\mathbb{R}$. Sort by $y$, then find the $x$ for which the slice $f(x,y)$ is $0$ for **every** $y$. // 先按 $y$ 整理，再找：$x$ 按在哪里时，这一片对**所有** $y$ 都是 $0$？`, ans:[-.5], why:T`$f=(2x+1)\,y-(6x+3)$. Both coefficients must be $0$: $2x+1=0$ and $6x+3=0$, so $x=-\tfrac12$. Only **one** slice is $0$, so $f$ is not the zero polynomial. The proof needs **all** slices. // 两个系数都要是 $0$，得 $x=-\tfrac12$。只有**一片**为 $0$，所以 $f$ 不是零多项式。证明里要求**每一片**都为 $0$。`, hint:T`Write $f=g_1(x)\,y+g_0(x)$. A slice is $0$ for every $y$ when both $g_1(x)$ and $g_0(x)$ are $0$. // 写成 $g_1(x)\,y+g_0(x)$，这一片处处为 $0$，两个系数就都得是 $0$。`},
-  'p13':{type:'mc', q:T`Step from $n-1$ to $n$: to what do we apply the induction hypothesis $P(n-1)$? // 从 $n-1$ 推到 $n$ 时，归纳假设用在谁身上？`, opts:[T`to $f$ itself // 用在 $f$ 自己身上`,T`to the slice $f(a',x_n)$ // 用在切出来的那一片上`,T`to the coefficients $g_i(x_1,\dots,x_{n-1})$ // 用在系数 $g_i$ 上`], ans:2, why:T`The $g_i$ have $n-1$ variables, so $P(n-1)$ fits. The slice has one variable, there we use $P(1)$. $f$ has $n$ variables, that is what we want to prove. // $g_i$ 正好有 $n-1$ 个变量。切片只有一个变量，用的是 $P(1)$。$f$ 有 $n$ 个变量，那是要证的，不能先用。`, hint:T`Count the variables of each one. Which has $n-1$? // 数一数各有几个变量，谁正好是 $n-1$ 个？`},
+  'p13':{type:'mc', q:T`Step from $n-1$ to $n$: to what do we apply the induction hypothesis (the case of $n-1$ variables)? // 从 $n-1$ 推到 $n$ 时，归纳假设用在谁身上？`, opts:[T`to $f$ itself // 用在 $f$ 自己身上`,T`to the slice $f(a',x_n)$ // 用在切出来的那一片上`,T`to the coefficients $g_i(x_1,\dots,x_{n-1})$ // 用在系数 $g_i$ 上`], ans:2, why:T`The $g_i$ have $n-1$ variables, so the hypothesis fits. The slice has one variable, there we use part ②. $f$ has $n$ variables, that is what we want to prove. // $g_i$ 正好有 $n-1$ 个变量。切片只有一个变量，用的是②。$f$ 有 $n$ 个变量，那是要证的，不能先用。`, hint:T`Count the variables of each one. Which has $n-1$? // 数一数各有几个变量，谁正好是 $n-1$ 个？`},
   'p14':{type:'mc', q:T`Both $\mathbb{R}^2$ and $\mathbb{R}[x]$ are vector spaces. What does $\mathbb{R}[x]$ have in addition? // 两个都是向量空间，$\mathbb{R}[x]$ 多了什么？`, opts:[T`You can multiply two elements and get an element of the same set. // 两个元素相乘，结果还在里面。`,T`You can multiply an element by a number. // 可以乘一个数。`,T`You can add two elements. // 可以相加。`], ans:0, why:T`$x\cdot(x+1)=x^2+x$ is again in $\mathbb{R}[x]$. This product makes it a ring. The dot product in $\mathbb{R}^2$ gives a number, not a vector. // 这个乘法让它成为环。$\mathbb{R}^2$ 的点积得到的是数，不是向量。`, hint:T`Which two operations does every vector space have already? // 哪两种运算是所有向量空间本来就有的？`},
   'i1':{type:'mc', q:T`Which polynomial lies in $\langle x-1,\ y-2\rangle$? // 哪个在这个理想里？`, opts:[T`$x+y-4$`,T`$xy-1$`,T`$x^2+y-3$`,T`$x$`], ans:2, why:T`$x^2+y-3=(x+1)(x-1)+(y-2)$. The others are not $0$ at $(1,2)$. // 其他的代入 $(1,2)$ 都不是 $0$。`, hint:T`Put in the point $(1,2)$ first. // 先代入 $(1,2)$，排除不是 $0$ 的。`},
   'i2':{type:'mc', q:T`Which set is an ideal of $k[x]$? // 哪个是理想？`, opts:[T`all polynomials of degree at most $3$ // 次数不超过 $3$ 的`,T`all polynomials with $f(2)=0$ // 满足 $f(2)=0$ 的`,T`all polynomials with $f(2)=1$ // 满足 $f(2)=1$ 的`], ans:1, why:T`If $f(2)=0$, then $(hf)(2)=h(2)\cdot0=0$. The first breaks with $x\cdot x^3$, the third does not contain $0$. // 第一个乘 $x$ 会出去，第三个连 $0$ 都没有。`, hint:T`Test: is $0$ in it? Can you multiply by $x$? // 先看有没有 $0$，再乘一个 $x$ 试试。`},
