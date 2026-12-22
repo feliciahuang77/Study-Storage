@@ -82,6 +82,13 @@ The space is the **whole paper**. A variety is the **drawing** on it.
 <tr class="hit"><td><b>affine variety</b> 仿射簇</td><td>$V(f_1,\dots,f_s)=\{a\in k^n:\ f_i(a)=0\text{ for all }i\}$<span class="zhn">仿射空间里，满足全部方程的那些点</span></td><td>the circle $V(x^2+y^2-4)\subseteq\mathbb{R}^2$</td></tr>
 <tr><td><b>variety</b> 簇</td><td>in this course: short for affine variety<span class="zhn">这门课里就是仿射簇的简称</span></td><td>the same circle 同一个圆</td></tr></tbody></table></div>
 
+**Both are sets of points. The difference is the test.** The space takes **every** point. The variety takes only the points that pass the equations.
+// 都是点集，区别是**有没有筛选**：空间收下所有点，簇只收下满足方程的点。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Point 点</th><th>In the space $\mathbb{R}^2$? 在空间里？</th><th>In the variety $V(x^2+y^2-4)$? 在簇里？</th></tr></thead><tbody>
+<tr><td>$(2,0)$</td><td>yes 在</td><td>yes 在: $4+0-4=0$</td></tr>
+<tr><td>$(1,1)$</td><td>yes 在</td><td>no 不在: $1+1-4=-2\neq0$</td></tr></tbody></table></div>
+
 **So $V\subseteq k^n$ always.** The space itself is a variety too: $k^n=V(0)$, because $0=0$ is true at every point.
 // 簇总是空间的子集。整个空间自己也是簇：方程 $0=0$ 处处成立，没有去掉任何点。
 
