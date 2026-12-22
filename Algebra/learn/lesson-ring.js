@@ -1289,6 +1289,22 @@ Prove $1+3+\dots+(2n-1)=n^2$ for all $n\ge1$.
 No. You assume it for **one** $n$ and prove it for the **next** one. You prove the arrow $P(n)\Rightarrow P(n+1)$, not $P(n)$ itself. The base case starts the chain.
 // 不是。假设的是某一个 $n$，证明的是下一个 $n+1$。你证明的是“能碰倒下一块”，至于第一块倒没倒，由起点负责。
 
+### From $n$ to $n+1$, or from $n-1$ to $n$? // 用 $n$ 证 $n+1$，还是用 $n-1$ 证 $n$？
+
+**Both are correct.** Only the name of the two neighbouring dominoes changes. Choose the one that is easier to write.
+// 两种都对，只是给相邻两块骨牌起的名字不同。哪种好写就用哪种。
+
+<div class="scrollx"><table class="map"><thead><tr><th>Assume 假设</th><th>Prove 证明</th><th>Use it when 什么时候用</th><th>Example 例子</th></tr></thead><tbody>
+<tr><td>$P(n)$, $n\ge1$</td><td>$P(n+1)$</td><td>you **add** something: the next term of a sum<span class="zhn">往上加一项，常见于求和公式</span></td><td>$1+3+\dots+(2n-1)=n^2$</td></tr>
+<tr class="hit"><td>$P(n-1)$, $n\ge2$</td><td>$P(n)$</td><td>you **take away** something: one root, one variable<span class="zhn">手里有大小为 $n$ 的对象，拆掉一块变小</span></td><td>roots of a polynomial (1.5.3), zero function (1.1), Dickson's lemma (2.3)</td></tr>
+<tr><td>$P(j)$ for **all** $j<n$ from the start on<span class="zhn">比 $n$ 小的全部成立</span></td><td>$P(n)$</td><td>the smaller piece may be much smaller, not just by $1$<span class="zhn">拆完不一定刚好小 $1$，叫强归纳</span></td><td>every $n\ge2$ is a product of primes: $12=3\cdot4$ uses $3$ and $4$, not $11$</td></tr></tbody></table></div>
+
+The German script writes most of its inductions in the second form: “let $n\ge2$ and let the claim be verified for $n-1$”. This fits, because its proofs remove a root or a variable.
+// 德语讲义里的归纳大多用第二种写法，因为那些证明都是拆掉一个根或一个变量。口试时照这个写最稳妥。
+
+!! Check that the first step reaches the start. Base case $n=1$ and step from $n-1$ to $n$ for $n\ge2$: the first arrow is $P(1)\Rightarrow P(2)$. No gap.
+// 起点和递推要接得上：起点是 $n=1$，递推就要从 $n\ge2$ 开始，这样第一步正好是 $P(1)\Rightarrow P(2)$，中间不缺。
+
 ### Second example: $x-1$ divides $x^n-1$ // 第二个例子：$x-1$ 整除 $x^n-1$
 
 1. Base case $n=1$: $x-1$ divides $x-1$. // 起点成立。
