@@ -506,6 +506,21 @@ Each cell is one monomial. Click cells to put them in or take them out. This gri
 
 ### A polynomial is not a function // 多项式不是函数
 
+Two words that sound alike. One looks at the **coefficients**, the other at the **values**.
+// 两个词听起来很像：一个看**系数**，一个看代入后的**得数**。
+
+<blockquote class="en"><b>Zero polynomial</b> 零多项式: the polynomial whose coefficients are <b>all</b> $0$, for example $0x^2+0x+0$. We write it as $0$.
+<br><b>Zero function</b> 零函数: the function that gives $0$ at <b>every</b> point $a\in k^n$, that is $f(a)=0$ for all $a$.</blockquote>
+
+<div class="scrollx"><table class="map"><thead><tr><th>Polynomial 多项式</th><th>Zero polynomial? 零多项式？</th><th>Zero function? 零函数？</th></tr></thead><tbody>
+<tr><td>$0x^2+0x+0$</td><td>yes 是</td><td>yes 是</td></tr>
+<tr><td>$x-1$ over $\mathbb{R}$</td><td>no, coefficients $1,-1$ 不是</td><td>no, at $x=2$ it is $1$ 不是</td></tr>
+<tr><td>$5$ over $\mathbb{R}$</td><td>no, a constant but not $0$ 不是，是非零常数</td><td>no 不是</td></tr>
+<tr class="hit"><td>$x^2+x$ over $\mathbb{F}_2$</td><td>no, coefficients $1,1,0$ 不是</td><td><b>yes</b> 是</td></tr></tbody></table></div>
+
+The last row is the surprise. Here it is step by step.
+// 最后一行最特别，下面算给你看。
+
 Take the field $\mathbb{F}_2=\{0,1\}$ and $f=x^2+x$. Then $f(0)=0$ and $f(1)=1+1=0$. The function is always $0$, but the polynomial is not the zero polynomial: its coefficients are $1,1,0$.
 // 在只有 $0,1$ 的域里，$x^2+x$ 代入谁都是 $0$，可它本身不是零多项式，因为系数不全是 $0$。
 
