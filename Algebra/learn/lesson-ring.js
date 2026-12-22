@@ -359,6 +359,29 @@ These questions come from real mix-ups. You do not have to do them all at once: 
 
 <div class="quiz" data-q="x12"></div>
 
++++ Why must $n$ be prime, and what is wrong with getting $0$? // 为什么一定要是素数？乘出 $0$ 有什么问题？
+
+**$0$ itself is allowed.** Every field contains $0$, and $0\cdot b=0$ is normal. The problem is **two non-zero numbers** with product $0$.
+// $0$ 可以有，每个域里都有 $0$。不允许的是：两个都不是 $0$ 的数，乘出来却是 $0$。
+
+**Solve $3x=1$.** In a field you must be able to divide by $3$, so this must have a solution. Try all $x$:
+// 用解方程来看：域里必须能除以 $3$，所以 $3x=1$ 一定要有解。把 $x$ 全部试一遍：
+
+<div class="scrollx"><table><thead><tr><th>$x$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>$5$</th><th>$6$</th><th>$7$</th><th>$8$</th></tr></thead><tbody>
+<tr><td>$3x$ mod $7$</td><td>$0$</td><td>$3$</td><td>$6$</td><td>$2$</td><td>$5$</td><td class="z">$1$</td><td>$4$</td><td></td><td></td></tr>
+<tr><td>$3x$ mod $9$</td><td>$0$</td><td>$3$</td><td>$6$</td><td>$0$</td><td>$3$</td><td>$6$</td><td>$0$</td><td>$3$</td><td>$6$</td></tr></tbody></table></div>
+
+Modulo $7$ every number appears once, so $1$ appears: $3\cdot5=15\equiv1$. Modulo $9$ the row returns to $0$ too early and repeats $0,3,6$. It never reaches $1$, so $3$ has no inverse.
+// 模 $7$ 时每个数正好出现一次，当然会碰到 $1$。模 $9$ 时，$3\cdot3$ 提前回到 $0$，后面只会重复 $0,3,6$，永远碰不到 $1$，所以 $3$ 没有逆元。
+
+**Why does a prime prevent this?** If $a\cdot b\equiv0\pmod p$, then $p$ divides $a\cdot b$. A prime cannot be split between two factors, so it divides $a$ or $b$. So one of them was already $0$.
+// 素数为什么不会这样？$p$ 整除 $ab$ 时，素数拆不开，只能整个落在 $a$ 或 $b$ 里，也就是其中一个本来就是 $0$。而 $9=3\cdot3$ 可以拆成两半，一人拿一个 $3$。
+
+**What goes wrong with $3\cdot3\equiv0$?** If you could divide by $3$, you would get $3\equiv0$. That is false modulo $9$.
+// 假如还能除以 $3$，两边一除就得到 $3\equiv0$，可模 $9$ 时 $3$ 不是 $0$。所以“乘出 $0$”和“能除”不能同时成立。
+
++++
+
 ### Which law? // 用了哪条规则？
 
 <div class="quiz" data-q="x13"></div>
@@ -1304,7 +1327,7 @@ Object.assign(window.QUIZ, {
   'x8':{type:'num', q:T`Modulo $11$: the inverse of $4$ for $\cdot$? // 模 $11$ 时，$4$ 的**乘法**逆元是几？`, ans:[3], why:T`$4\cdot3=12\equiv1$. For $\cdot$ we go back to $1$. // 乘法要回到 $1$。`, hint:T`$4\cdot{?}\equiv1\pmod{11}$`},
   'x9':{type:'num', q:T`Modulo $8$: which of $1,\dots,7$ have an inverse for $\cdot$? List them all. // 模 $8$ 时，哪些数有乘法逆元？全部写出来。`, ans:[1, 3, 5, 7], why:T`$1\cdot1$, $3\cdot3=9$, $5\cdot5=25$, $7\cdot7=49$ are all $\equiv1$. The even numbers only reach even remainders. So $\mathbb{Z}/8\mathbb{Z}$ is a ring, not a field. // 偶数乘谁余数都是偶数，得不到 $1$。`, hint:T`Can an even number times something leave the remainder $1$? // 偶数的倍数除以 $8$，能余 $1$ 吗？`},
   'x10':{type:'mc', q:T`Which inverses must a **ring** have? // **环**必须有哪种逆元？`, opts:[T`only for $+$ // 只要加法的`,T`only for $\cdot$ // 只要乘法的`,T`for both // 两种都要`,T`none // 都不要`], ans:0, why:T`The addition of a ring is an abelian group, and a group has inverses. For $\cdot$ they are optional. // 环的加法是阿贝尔群，所以加法逆元必须有。乘法逆元是域才要求的。`, hint:T`What kind of structure is a ring if you look only at $+$? // 环只看加法是什么？`},
-  'x11':{type:'mc', q:T`Which one is a field? // 哪个是域？`, opts:[T`$\mathbb{Z}/9\mathbb{Z}$`,T`$\mathbb{Z}/11\mathbb{Z}$`,T`$\mathbb{Z}/15\mathbb{Z}$`], ans:1, why:T`$11$ is prime. But $3\cdot3\equiv0\pmod 9$ and $3\cdot5\equiv0\pmod{15}$. // $11$ 是素数。$9$ 不是素数，别被“奇数”骗了。`, hint:T`$\mathbb{Z}/n\mathbb{Z}$ is a field if and only if $n$ is … // $n$ 是什么数的时候才是域？`},
+  'x11':{type:'mc', q:T`Which one is a field? // 哪个是域？`, opts:[T`$\mathbb{Z}/9\mathbb{Z}$`,T`$\mathbb{Z}/11\mathbb{Z}$`,T`$\mathbb{Z}/15\mathbb{Z}$`], ans:1, why:T`$11$ is prime. But $3\cdot3\equiv0\pmod 9$ and $3\cdot5\equiv0\pmod{15}$: two non-zero numbers give $0$, so you cannot divide by them. // $11$ 是素数。$9$ 和 $15$ 能拆开，两个非零的数乘出了 $0$，它们就没有逆元。别被“奇数”骗了。`, hint:T`$\mathbb{Z}/n\mathbb{Z}$ is a field if and only if $n$ is … // $n$ 是什么数的时候才是域？`},
   'x12':{type:'num', q:T`$\mathbb{F}_2=\{0,1\}$ is the smallest field. What is $-1$ in it, $0$ or $1$? // 最小的域只有 $0$ 和 $1$。里面的 $-1$ 是几？`, ans:[1], why:T`$1+1=2\equiv0$, so $1$ undoes itself: $-1=1$. // $1$ 加自己就回到 $0$，所以它是自己的加法逆元。`, hint:T`$1+{?}\equiv0\pmod 2$`},
   'x13':{type:'mc', q:T`$4x+5x=(4+5)x$ // 这一步用了什么？`, opts:[T`associative law // 结合律`,T`distributive law // 分配律`,T`commutative law // 交换律`], ans:1, why:T`It connects $+$ and $\cdot$. This is factoring out. // 它把加法和乘法连起来，也就是提公因式。`, hint:T`How many different operations appear? // 出现了几种运算？`},
   'x14':{type:'mc', q:T`$(-2)+(2+x)=((-2)+2)+x$ // 这一步用了什么？`, opts:[T`associative law // 结合律`,T`distributive law // 分配律`,T`commutative law // 交换律`], ans:0, why:T`Only the brackets moved. The order $-2,\ 2,\ x$ stayed the same. // 只挪了括号，三个数的顺序没变。`, hint:T`Did the order change, or the brackets? // 变的是顺序还是括号？`},
