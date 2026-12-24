@@ -295,6 +295,53 @@ body.only-zh .en{display:none}
 
 @media (max-width:560px){.pfwrap{grid-template-columns:minmax(0,1fr)!important}body{font-size:16px}th,td{padding:7px 9px}main h2{font-size:24px}main h3{font-size:19px}.brand span{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Part F · final prep: timer, mock test, drills, plan */
+.mtimer{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);font-family:var(--sans)}
+.mtimer .mt-l{font-size:12px;font-weight:700;color:var(--muted)}
+.mtimer .mt-t{font:700 22px var(--mono);min-width:4.2em;color:var(--ink)}
+.mtimer.run .mt-t{color:var(--leads-bar)} .mtimer.done .mt-t{color:var(--warn-bar)}
+.mtimer button{font:600 13px var(--sans);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;min-height:34px;cursor:pointer}
+.mtimer .mt-s{font-size:12.5px;color:var(--muted);flex-basis:100%}
+@media (min-width:700px){.mtimer .mt-s{flex-basis:auto}}
+@media (max-width:960px){.mtimer{top:calc(env(safe-area-inset-top,0px) + 100px);padding:6px 10px;gap:6px}.mtimer .mt-t{font-size:19px}.mtimer .mt-s{font-size:11.5px}}
+.mq{margin:22px 0 8px}
+.mqh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-family:var(--sans);border-bottom:2px solid var(--accent-soft);padding-bottom:4px}
+.mqh b{font-size:15.5px} .mqh .zh-inline{display:inline;margin:0;color:var(--muted);font-size:14px}
+.mqh .mqp{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--accent)}
+.task .mpts{color:var(--muted);font-weight:600;margin-left:2px}
+.task .mscore{float:right;font-weight:600;font-size:12.5px;color:var(--muted)}
+.mscore input{width:3.6em;font:600 14px var(--mono);padding:3px 4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center}
+.scheme{margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--int-bg);font-size:14.5px;line-height:1.7}
+.scheme>.sh,.msum>.sh{display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--int-bar);margin-bottom:2px}
+.msum{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 16px;margin:18px 0}
+.msum .mtot{font-family:var(--sans);font-size:16px;margin:4px 0 8px}
+.mtab td{padding:5px 10px;font-size:14px} .mtab .mm{font-family:var(--mono);white-space:nowrap}
+.mtab tr.low td{background:var(--warn-bg)}
+.mtab .bar{display:inline-block;width:80px;height:8px;border-radius:4px;background:var(--line);vertical-align:middle;overflow:hidden}
+.mtab .bar i{display:block;height:100%;background:var(--leads-bar)} .mtab tr.low .bar i{background:var(--warn-bar)}
+.mweak{margin:4px 0;padding-left:1.3em} .mnote{color:var(--muted);font-size:14px}
+.drill{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:14px 0;overflow:hidden}
+.dtabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.dtabs button{font:600 12.5px var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 11px;min-height:32px;cursor:pointer}
+.dtabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.dbox{padding:12px 16px}
+.dq{margin:0 0 10px}
+.dins{display:flex;flex-wrap:wrap;gap:8px 16px}
+.dins label{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px}
+.dins input{width:6em;font:600 15px var(--mono);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.dins input.ok{border-color:var(--leads-bar);background:var(--leads-bg)} .dins input.bad{border-color:var(--warn-bar);background:var(--warn-bg)}
+.dres{font-family:var(--sans);font-size:14px;min-height:1.2em;margin:6px 0} .dres.good{color:var(--leads-bar)} .dres.bad{color:var(--warn-bar)}
+.dstat{font-size:12.5px;color:var(--muted);font-family:var(--sans);margin:8px 0 0}
+#dstepsBody .tablewrap td,#dstepsBody .tablewrap th{font-size:13.5px;padding:4px 8px}
+.didea{color:var(--muted);font-weight:500;font-size:.92em}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.pcol{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 14px}
+.pcol>b{font-family:var(--sans);font-size:14px;color:var(--accent)}
+.pcol ul{list-style:none;margin:6px 0 0;padding:0}
+.pcol li{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14.5px;line-height:1.55}
+.pcol li input{margin-top:4px;flex:none;width:16px;height:16px}
+.pcol li.done label{color:var(--muted);text-decoration:line-through}
 /* 📝 notes + ask AI */
 mark.anote{background:rgba(255,214,0,.38); color:inherit; border-radius:3px; padding:0 1px; cursor:pointer; box-decoration-break:clone; -webkit-box-decoration-break:clone}
 mark.anote.flash{background:rgba(255,170,0,.75); transition:background .4s}
@@ -437,6 +484,13 @@ html.notes-off mark.anote{background:none!important;cursor:auto;padding:0}
 <a class="t3" href="#ex3"><span class="n">E3</span>Exercise 3 · DES</a>
 <a class="t3" href="#ex4"><span class="n">E4</span>Exercise 4 · AES</a>
 <a class="t3" href="#ex5"><span class="n">E5</span>Exercise 5 · Hash foundations</a>
+<a class="t2" href="#prep">Exam preparation: mock test, hands-on drills, compare &amp; derive</a>
+<a class="t3" href="#prep-advice"><span class="n">F.1</span>The five tips, and where this page covers them</a>
+<a class="t3" href="#prep-mock"><span class="n">F.2</span>Mock test A · 60 minutes, 60 points</a>
+<a class="t3" href="#prep-drill"><span class="n">F.3</span>Hands-on drill machine</a>
+<a class="t3" href="#prep-compare"><span class="n">F.4</span>Compare the constructions</a>
+<a class="t3" href="#prep-derive"><span class="n">F.5</span>Derive it yourself</a>
+<a class="t3" href="#prep-plan"><span class="n">F.6</span>Revision plan and questions to ask early</a>
 <a class="t2" href="#glossary">Glossary</a>
 <a class="t2" href="#checklist">Before the exam</a></nav></details>
 </header>
@@ -512,6 +566,13 @@ html.notes-off mark.anote{background:none!important;cursor:auto;padding:0}
 <a class="t3" href="#ex3"><span class="n">E3</span>Exercise 3 · DES</a>
 <a class="t3" href="#ex4"><span class="n">E4</span>Exercise 4 · AES</a>
 <a class="t3" href="#ex5"><span class="n">E5</span>Exercise 5 · Hash foundations</a>
+<a class="t2" href="#prep">Exam preparation: mock test, hands-on drills, compare &amp; derive</a>
+<a class="t3" href="#prep-advice"><span class="n">F.1</span>The five tips, and where this page covers them</a>
+<a class="t3" href="#prep-mock"><span class="n">F.2</span>Mock test A · 60 minutes, 60 points</a>
+<a class="t3" href="#prep-drill"><span class="n">F.3</span>Hands-on drill machine</a>
+<a class="t3" href="#prep-compare"><span class="n">F.4</span>Compare the constructions</a>
+<a class="t3" href="#prep-derive"><span class="n">F.5</span>Derive it yourself</a>
+<a class="t3" href="#prep-plan"><span class="n">F.6</span>Revision plan and questions to ask early</a>
 <a class="t2" href="#glossary">Glossary</a>
 <a class="t2" href="#checklist">Before the exam</a></nav></aside>
   <main>
@@ -543,6 +604,7 @@ html.notes-off mark.anote{background:none!important;cursor:auto;padding:0}
   <a class="card" href="#ch4"><span class="no">PART IV · CHAPTER 4</span><b>Public Key &amp; RSA</b><span>公钥入门、欧几里得、逆元、欧拉定理、RSA、快速幂、攻击，全部带证明</span><small>4.0 – 4.9</small></a>
   <a class="card" href="#ch5"><span class="no">PART V · CHAPTER 4</span><b>DH, ElGamal &amp; ECC</b><span>每步取模的快速幂、DH 与中间人、DLP/CDH/DDH、ElGamal 与重用攻击、椭圆曲线、韦达推导点加法、ECDLP</span><small>5.1 – 5.11</small></a>
   <a class="card" href="#ex"><span class="no">PART E · EXERCISES</span><b>Exercises with Reasoning</b><span>练习精讲：Exercise 1–5 每题配解题思路，答案折叠</span><small>E1 – E5</small></a>
+  <a class="card" href="#prep"><span class="no">PART F · FINAL PREP</span><b>Mock Test &amp; Hands-on Drills</b><span>备考：计时一小时的自拟模拟卷、给定参数手算练习机、跨章节构造对比与推导、复习计划</span><small>F.1 – F.6</small></a>
   <a class="card" href="#glossary"><span class="no">REVIEW TOOLS</span><b>Glossary &amp; Checklist</b><span>英中术语表（可搜索）与考前必记清单</span><small>可勾选进度，自动保存在本机</small></a>
 </div>
 
@@ -2188,6 +2250,257 @@ So 1 = 7·15 − 4·26 and <b>15⁻¹ ≡ 7 (mod 26)</b>. Read the same equation
 <div class="task"><span class="th">Task 2.3 · PR vs. 2PR</span><p class="q">Describe the implications between preimage and 2nd preimage resistance and prove each.<span class="zh-inline">说明原像抗性和第二原像抗性之间的蕴含关系，并逐一证明。</span></p><div class="think"><span class="tt">解题思路 · How to think <span class="see">复习：<a href="#ch3-hash">3.1</a></span></span><ol><li>一般情况下两个方向都<b>不</b>成立，各需要一个反例。</li><li>反例构造思路：PR ⇏ 2PR —— 让 h 忽略一位，翻转这一位就是第二原像；2PR ⇏ PR —— 让一半输出直接“暴露”输入（1 ‖ x）。</li><li>每个反例都要证两件事：它满足前一个性质，又违反后一个性质。</li></ol></div><details class="ans"><summary>查看答案 · Answer</summary><div><p><b>(i) PR ⇏ 2PR.</b> 设 g 是 PR，定义 h(x₁…xₜ) := g(x₁…xₜ₋₁)（忽略最后一位）。h 是 PR：找到 h 的原像 x，前 t−1 位就是 g 的原像，与 g 是 PR 矛盾。h 不是 2PR：翻转 x 的最后一位得到 x′ ≠ x，h(x′) = h(x)。∎</p><p><b>(ii) 2PR ⇏ PR.</b> 设 g 是 CR（n 位输出），定义 h(x) := 1 ‖ x（若 |x| = n），否则 0 ‖ g(x)。h 是 CR：碰撞的两个输出首位相同；首位是 1 则 x = x′，矛盾；首位是 0 则是 g 的碰撞，不可行。由 2.2，h 也是 2PR。h 不是 PR：一半输出 y = 1 ‖ z 的原像直接就是 z。∎</p><p>补充：反例之所以成立，是因为 1 ‖ x 那一支<b>不压缩</b>。对强压缩的函数（如长输入上的 SHA-256），2PR ⇒ PR 实际成立：随机取 x，让原像算法对 h(x) 求原像，它看不出你选的是哪一个，大概率返回 x′ ≠ x。</p></div></details></div>
 <div class="task"><span class="th">Task 2.4 · Does CR imply PR?</span><p class="q">Does collision resistance imply preimage resistance? Prove it.<span class="zh-inline">抗碰撞能推出原像抗性吗？</span></p><div class="think"><span class="tt">解题思路 · How to think <span class="see">复习：<a href="#ch3-hash">3.1</a></span></span><ol><li>直接复用 2.3 (ii) 的反例：它是 CR 但不是 PR。</li><li>再给一个更直观的例子：固定长度输入上的恒等函数。</li></ol></div><details class="ans"><summary>查看答案 · Answer</summary><div><p><b>No, CR ⇏ PR</b>（一般情况下）。反例：2.3 (ii) 的 h 是 CR，但 1 ‖ z 的原像就是 z。更简单（但不压缩）的例子：h(x) = x，完全没有碰撞，却一眼就能求逆。∎</p><div class="tablewrap"><table><tr><th>Statement</th><th>Holds?</th></tr><tr><td>CR ⇒ 2PR</td><td>always (2.2)</td></tr><tr><td>PR ⇒ 2PR, PR ⇒ CR</td><td>no (2.3 i)</td></tr><tr><td>2PR ⇒ PR, CR ⇒ PR</td><td>not in general (2.3 ii); yes for strongly compressing h</td></tr></table></div><p>CR 是三者中最强的，但严格来说 PR 要单独要求。</p></div></details></div>
 </div>
+
+<!-- ======================= PART F ======================= -->
+<h2 id="prep"><span class="pt">Part F · Final prep</span>Exam preparation: mock test, hands-on drills, compare &amp; derive<span class="hzh">备考：模拟卷、手算练习、对比与推导</span></h2>
+<p class="partnote">Built from a senior student's study advice (forwarded 12.24). The real exam format and point split are <b>not known</b>: everything below is self-made practice, not an official sample.</p>
+<div class="zh"><span class="tag">读法</span>学长的五条建议各对应这一部分的一个小节：F.1 先看建议和网页现有内容怎么对上；F.2 是计时一小时的自拟模拟卷；F.3 是能无限出题的手算练习机；F.4 和 F.5 练“理解构造、自己推公式”；F.6 是复习节奏和该趁早去问的问题。</div>
+<h3 id="prep-advice"><span class="num">F.1</span>The five tips, and where this page covers them <span class="hzh">学长的五条建议：网页里对应什么</span></h3>
+<p class="en">Each tip is turned into something you can do on this page. The right column says what was added for it in Part F.</p>
+<div class="tablewrap"><table><tr><th>Tip 建议</th><th>Why it works 为什么有效</th><th>Already on the page 已有</th><th>Added in Part F 新增</th></tr><tr><td><b>Mock practice tests</b>, timed ≈ 1 h<span class='zh-inline'>计时一小时的模拟卷</span></td><td>Retrieval under time pressure shows what you can actually produce, not what you recognise when reading. Points lost show the weak areas.<span class='zh-inline'>限时“自己写出来”才暴露真实水平；丢分的地方就是要重点复习的地方。</span></td><td>Part E (Exercise 1–5 with reasoning), folded Q&amp;A after every section</td><td><a href="#prep-mock">F.2</a> a 60-minute, 60-point mock test with a timer, folded model answers, a marking scheme and a self-score box that lists your weak sections</td></tr><tr><td><b>Hands-on crypto practice</b> with given parameters<span class='zh-inline'>给定参数手算加解密</span></td><td>Exam arithmetic (mod inverses, square-and-multiply, EC point addition) only becomes fast and error-free by doing many small cases.<span class='zh-inline'>手算熟练靠量：模逆、快速幂、点加法要做到又快又不出错。</span></td><td>worked examples in <a href="#ch4-rsa">4.5</a>, <a href="#ch4-sqm">4.7</a>, <a href="#ch5-dh">5.2</a>, <a href="#ch5-elgamal">5.5</a>, <a href="#ch5-curve">5.8</a></td><td><a href="#prep-drill">F.3</a> a drill machine: fresh small parameters for inverse, fast exponentiation, RSA, DH, ElGamal, EC points and GF(2⁸); checks your answer and shows every step</td></tr><tr><td><b>Theory over memorisation</b> (e.g. MD vs Keccak)<span class='zh-inline'>理解构造，不背公式</span></td><td>If you know why a construction looks the way it does, you can rebuild the formula and answer questions you have never seen. The lecturer: “There is no exam pattern.”<span class='zh-inline'>理解了“为什么这样设计”，公式能自己推，没见过的题也能答。</span></td><td>⚙ 为什么这样设计 boxes, Socratic guides in Part V</td><td><a href="#prep-compare">F.4</a> side-by-side comparisons across chapters; <a href="#prep-derive">F.5</a> “derive it yourself” cards with folded derivations</td></tr><tr><td><b>Start early</b>: everything is examinable<span class='zh-inline'>尽早开始，所有内容都可能考</span></td><td>Spaced passes beat one cram: each pass is shorter and catches what the last one missed.<span class='zh-inline'>分几轮间隔复习，比考前突击记得牢。</span></td><td>before-the-exam checklist at the end</td><td><a href="#prep-plan">F.6</a> a three-pass plan with checkboxes that stay ticked in this browser</td></tr><tr><td><b>Ask for help early</b> (professor, Fabian, classmates)<span class='zh-inline'>有问题趁早问</span></td><td>Questions about exam rules or unclear lecture points take time to get answered.<span class='zh-inline'>考试规则和没讲清的地方，越早问越有时间消化。</span></td><td>📝 notes on any selected text (ask ChatGPT / Claude)</td><td><a href="#prep-plan">F.6</a> a list of concrete questions worth asking now</td></tr></table></div>
+<div class="callout warn"><span class="ct">! 先说清楚</span>模拟卷的题型、分值和难度都是按课件、练习和课上强调的内容<b>自拟</b>的，不代表真实考试。真实考试允许带什么（计算器、公式表）、题目占比，请按 F.6 的问题清单去问老师或 Fabian。</div>
+<h3 id="prep-mock"><span class="num">F.2</span>Mock test A · 60 minutes, 60 points <span class="hzh">模拟卷 A：60 分钟 60 分（自拟）</span></h3>
+<p class="en">Rules for yourself: paper and pen, no notes, a simple calculator for the arithmetic. Start the timer, answer everything, then open the model answers, mark yourself with the scheme and enter your points. The summary lists the sections to revise.</p>
+<div class="zh"><span class="tag">怎么做</span>先计时做完全部题目再看答案。每题答案里有“评分要点”，照着给自己打分，把分数填进题目右上角的框里。最下面会按章节算出得分率，低于 60% 的小节会列出来，链接直接跳回复习。分数只保存在这个浏览器里。</div>
+<div id="mock-a">
+<div class="mtimer" id="mtimer"><span class="mt-l">⏱ 计时</span><b class="mt-t" id="mtT">60:00</b><button type="button" data-t="start">开始</button><button type="button" data-t="pause">暂停</button><button type="button" data-t="reset">重置</button><span class="mt-s" id="mtS">还没开始</span></div>
+<div class="xbar"><button data-expand="open" data-sel="#mock-a details.ans">全部展开答案</button><button data-expand="close" data-sel="#mock-a details.ans">全部收起</button></div>
+<div class="mq" id="q1" data-secs="ch1-goals,ch1-attacks,ch6-deny,ch6-cert"><div class="mqh"><b>Q1 · Security goals, MAC vs. signature</b><span class="zh-inline">安全目标、MAC 与签名</span><span class="mqp">6 分</span></div>
+<div class="task"><span class="th">a) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q1a" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">For each scenario name the attack, say whether it is active or passive, and which security goal it threatens: (i) an eavesdropper on encrypted VoIP traffic infers who is talking to whom from packet sizes and timing; (ii) an attacker re-sends a recorded, correctly MACed “transfer 100 €” message; (iii) a botnet floods a hospital's web server.<span class="zh-inline">每个场景：叫什么攻击、主动还是被动、威胁哪个安全目标。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class="tablewrap"><table><tr><th></th><th>Attack</th><th>Type</th><th>Goal</th></tr><tr><td>(i)</td><td>traffic analysis</td><td>passive</td><td>confidentiality（元数据泄露）</td></tr><tr><td>(ii)</td><td>replay</td><td>active</td><td>integrity / authenticity（同一笔交易被执行两次）</td></tr><tr><td>(iii)</td><td>denial of service</td><td>active</td><td>availability</td></tr></table></div><div class="scheme"><span class="sh">评分要点 · Marking</span>每行 1 分：攻击名 + 主动/被动 + 目标三项都对才给满分，缺一项给 ½。</div></div></details></div>
+<div class="task"><span class="th">b) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q1b" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">Alice and Bob share a MAC key. Why can't a valid MAC prove to a judge that Alice wrote a message, while an RSA signature can? What does a certificate add on top of the signature?<span class="zh-inline">为什么 MAC 不能向法官证明消息是 Alice 写的，签名却可以？证书又额外解决什么问题？</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><p>MAC：Alice 和 Bob <b>持有同一个密钥</b>，Bob 自己也能算出同样的 MAC，所以第三方无法分辨是谁生成的 → 没有不可否认性。签名：只有 Alice 有私钥 d，任何人用公钥 e 都能验证，但只有 Alice 能生成 → 可以向第三方证明。</p><p>证书：CA 用自己的私钥签名“这个公钥属于 Alice”这一<b>绑定</b>（姓名 + 公钥 + 有效期等）。没有证书，攻击者可以把自己的公钥冒充成 Alice 的（中间人）。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>共享密钥 → Bob 也能伪造（1 分）；只有私钥持有者能签、任何人能验（1 分）；证书 = CA 对“身份 ↔ 公钥”的签名，防公钥被冒充（1 分）。</div></div></details></div>
+</div>
+<div class="mq" id="q2" data-secs="ch2-des,ch2-3des,ch2-modes"><div class="mqh"><b>Q2 · Block ciphers: Feistel, 2DES, CBC</b><span class="zh-inline">分组密码</span><span class="mqp">10 分</span></div>
+<div class="task"><span class="th">a) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q2a" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">Write one Feistel round as formulas and show that applying the same round function with the same round key (halves swapped) undoes it. Why does DES therefore not need an invertible f?<span class="zh-inline">写出一轮 Feistel 的公式，证明同样的轮函数和轮密钥能把它还原。为什么 DES 的 f 不需要可逆？</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class='formula'>Lᵢ = Rᵢ₋₁, &nbsp; Rᵢ = Lᵢ₋₁ ⊕ f(Rᵢ₋₁, kᵢ)<br>Rᵢ₋₁ = Lᵢ, &nbsp; Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, kᵢ) = Lᵢ₋₁ ⊕ f(Rᵢ₋₁,kᵢ) ⊕ f(Rᵢ₋₁,kᵢ)</div><p>f 的值只被<b>异或两次</b>，两次抵消；从来不需要从 f 的输出反推输入，所以 f 可以是不可逆的（DES 的 S 盒 6→4 位就不可逆）。解密 = 同一电路、轮密钥倒序。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>公式 1 分；还原的推导（f 异或两次抵消）1 分；结论“只用 f 的正向计算”1 分。</div></div></details></div>
+<div class="task"><span class="th">b) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q2b" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">Explain the meet-in-the-middle attack on 2DES and its cost compared with brute force. Why is 3DES built as E–D–E?<span class="zh-inline">说明对 2DES 的中间相遇攻击及代价，并说明 3DES 为什么用 E–D–E。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><p>已知一对 (m, c)。对所有 2⁵⁶ 个 k₁ 算 E<sub>k1</sub>(m) 存表；对所有 2⁵⁶ 个 k₂ 算 D<sub>k2</sub>(c) 查表，相等即候选，再用第二对筛掉假匹配。代价约 2⁵⁶ + 2⁵⁶ = <b>2⁵⁷</b>（加 2⁵⁶ 条存储），而不是 2¹¹²。</p><p>EDE：k₁ = k₂ 时前两步抵消，等于单 DES，<b>向后兼容</b>；中间相遇最多切成 1 + 2 层，仍需穷举 112 位。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>两边分别算 + 查表 1 分；2⁵⁷ 对 2¹¹² 1 分；EDE 的兼容性理由 1 分。</div></div></details></div>
+<div class="task"><span class="th">c) <span class="mpts">[4 P]</span><label class="mscore">得分 <input type="number" min="0" max="4" step="0.5" data-k="q2c" data-max="4" inputmode="decimal"> / 4</label></span><p class="q">A toy 3-bit block cipher is given by the table below. Encrypt m = 101 101 011 in CBC mode with IV = 100. Then give the ECB ciphertext and say what it reveals.<div class="tablewrap"><table><tr><th>x</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr><tr><td>E<sub>k</sub>(x)</td><td>110</td><td>011</td><td>000</td><td>111</td><td>101</td><td>001</td><td>100</td><td>010</td></tr></table></div><span class="zh-inline">用 CBC（IV = 100）加密，再写出 ECB 结果并说明 ECB 暴露了什么。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class="tablewrap"><table><tr><th>i</th><th>1</th><th>2</th><th>3</th></tr><tr><td>mᵢ</td><td>101</td><td>101</td><td>011</td></tr><tr><td>⊕ cᵢ₋₁</td><td>100 (IV)</td><td>011</td><td>100</td></tr><tr><td>= input</td><td>001</td><td>110</td><td>111</td></tr><tr><td>cᵢ = E(input)</td><td>011</td><td>100</td><td>010</td></tr></table></div><p><b>CBC: c = <mark>011 100 010</mark></b>。ECB：E(101), E(101), E(011) = <b>001 001 111</b>：前两块密文相同，暴露了“明文前两块相同”。CBC 把上一块密文混进来，相同明文块得到不同密文。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>CBC 每块 1 分（共 3 分，异或对象必须是上一块<b>密文</b>）；ECB 结果 + 指出重复模式 1 分。</div></div></details></div>
+</div>
+<div class="mq" id="q3" data-secs="ch2-aes"><div class="mqh"><b>Q3 · AES and GF(2⁸)</b><span class="zh-inline">AES 与 GF(2⁸)</span><span class="mqp">6 分</span></div>
+<div class="task"><span class="th">a) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q3a" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">In MixColumns compute 02·D4 ⊕ 03·BF ⊕ 01·5D ⊕ 01·30 in GF(2⁸) with the AES polynomial 0x11B. Show the xtime steps.<span class="zh-inline">在 GF(2⁸) 中计算 MixColumns 的这一项，写出 xtime 步骤。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class='formula'>02·D4: 1101 0100 ≪ 1 = 1 1010 1000 → MSB 溢出 → A8 ⊕ 1B = <b>B3</b><br>02·BF: 1011 1111 ≪ 1 → 7E ⊕ 1B = 65; &nbsp;03·BF = 65 ⊕ BF = <b>DA</b><br>B3 ⊕ DA ⊕ 5D ⊕ 30 = 69 ⊕ 5D ⊕ 30 = 34 ⊕ 30 = <b>04</b></div><div class="scheme"><span class="sh">评分要点 · Marking</span>02·D4 正确 1 分（必须有约简 ⊕ 1B）；03·BF = 02·BF ⊕ BF 正确 1 分；最后异或 = 04 1 分。</div></div></details></div>
+<div class="task"><span class="th">b) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q3b" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">Why must the AES S-box be invertible while the DES S-boxes need not be? Why is MixColumns left out of the last AES round?<span class="zh-inline">为什么 AES 的 S 盒必须可逆而 DES 的不需要？AES 最后一轮为什么没有 MixColumns？</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><p>AES 是 SPN：解密要把每一层倒着做一遍，所以每层（包括 S 盒）都必须可逆。DES 是 Feistel：S 盒在 f 里，f 从不需要求逆（见 Q2a）。</p><p>最后一轮的 MixColumns 是线性的、紧跟着它的只有一次密钥加，它不增加安全性；去掉以后，解密可以写成和加密同样顺序的“等价逆密码”，同一套硬件结构就能用于解密。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>SPN 每层要逆 / Feistel 不需要 2 分；最后一轮的理由（不增强安全 + 解密结构对称）1 分。</div></div></details></div>
+</div>
+<div class="mq" id="q4" data-secs="ch3-md,ch3-sha3,ch3-hmac,ch3-bday,ch3-replay"><div class="mqh"><b>Q4 · Hash functions, MACs, replay</b><span class="zh-inline">哈希、MAC 与重放</span><span class="mqp">10 分</span></div>
+<div class="task"><span class="th">a) <span class="mpts">[4 P]</span><label class="mscore">得分 <input type="number" min="0" max="4" step="0.5" data-k="q4a" data-max="4" inputmode="decimal"> / 4</label></span><p class="q">Someone builds a MAC as t = H(K ‖ m). Explain why this is insecure with SHA-256 but considered fine with SHA3-256. Base your answer on the two constructions (Merkle–Damgård vs. sponge).<span class="zh-inline">t = H(K‖m)：为什么用 SHA-256 不安全，用 SHA3-256 却可以？从两种构造来解释。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><p><b>SHA-256（Merkle–Damgård）</b>：哈希值 = 最后一个链接值 = 完整的内部状态。攻击者从 t 出发继续调用压缩函数处理 pad ‖ m′，得到 H(K ‖ m ‖ pad ‖ m′) 的合法标签，不需要 K（长度扩展）。</p><p><b>SHA3-256（海绵）</b>：状态 1600 位，只输出 r 部分的 256 位，容量 c = 512 位<b>从不输出</b>。攻击者拿不到完整状态，无法“接着算”，所以前缀 MAC 是安全的（KMAC 就是这样设计的）。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>MD：输出 = 完整状态，能续算（2 分）；海绵：容量部分隐藏，不能续算（2 分）。只说“SHA-3 更新所以更安全”不给分。</div></div></details></div>
+<div class="task"><span class="th">b) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q4b" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">A system uses a 64-bit hash as a fingerprint. Roughly how many random messages give a 50 % chance that two of them collide? What does this tell you about choosing the output length n?<span class="zh-inline">64 位指纹，大约多少条随机消息就有一半概率出现碰撞？对选择输出长度 n 有什么启示？</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class='formula'>k ≈ 1.18 · √N = 1.18 · 2³² ≈ 5 · 10⁹ messages</div><p>生日界只有 2ⁿᐟ²，所以 n 位哈希最多提供 n/2 位抗碰撞安全。要 128 位安全，输出至少 256 位（SHA-256、SHA3-256）。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>公式或 2³² 量级 1 分；数值约 5·10⁹ 1 分；“n 取安全级别的两倍”1 分。</div></div></details></div>
+<div class="task"><span class="th">c) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q4c" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">A door controller accepts “open” commands protected by a MAC. Design a fix against replay that needs neither synchronised clocks nor a counter stored across reboots, and say who chooses which value.<span class="zh-inline">门禁接受带 MAC 的“开门”命令。设计一个防重放方案：不需要同步时钟，也不需要跨重启保存计数器。谁选什么值？</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><p>挑战–应答：<b>门禁（验证方）</b>每次生成新的随机 nonce N 发给钥匙；钥匙回复 MAC<sub>K</sub>(“open” ‖ N)。门禁只接受包含它刚发出的、还没用过的 N 的回复。录下来的旧回复带的是旧 nonce，被拒。门禁只需记住当前这一个 N，重启丢了也无妨。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>nonce 由验证方选（1 分）；nonce 进入 MAC 输入（1 分）；说明为什么旧消息被拒、不需要时钟/持久计数器（1 分）。</div></div></details></div>
+</div>
+<div class="mq" id="q5" data-secs="ch4-ext,ch4-rsa,ch4-sqm,ch6-forgery"><div class="mqh"><b>Q5 · RSA by hand</b><span class="zh-inline">RSA 手算</span><span class="mqp">12 分</span></div>
+<div class="task"><span class="th">a) <span class="mpts">[2 P]</span><label class="mscore">得分 <input type="number" min="0" max="2" step="0.5" data-k="q5a" data-max="2" inputmode="decimal"> / 2</label></span><p class="q">p = 11, q = 17, e = 7. Compute n and φ(n), and check that e is a valid public exponent.<span class="zh-inline">求 n、φ(n)，并检查 e 是否合法。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class='formula'>n = 187, &nbsp; φ(n) = 10 · 16 = 160, &nbsp; gcd(7, 160) = 1 ✓</div><div class="scheme"><span class="sh">评分要点 · Marking</span>n 和 φ 各 ½；检查 gcd = 1 1 分。</div></div></details></div>
+<div class="task"><span class="th">b) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q5b" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">Compute d with the extended Euclidean algorithm.<span class="zh-inline">用扩展欧几里得算法求 d。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class='formula'>160 = 22 · 7 + 6<br>7 = 1 · 6 + 1<br>1 = 7 − 6 = 7 − (160 − 22·7) = 23 · 7 − 1 · 160 &nbsp;⇒&nbsp; <b>d = 23</b> &nbsp;(7 · 23 = 161 ≡ 1)</div><div class="scheme"><span class="sh">评分要点 · Marking</span>除法链 1 分；回代 1 分；d = 23 且验算 1 分。</div></div></details></div>
+<div class="task"><span class="th">c) <span class="mpts">[2 P]</span><label class="mscore">得分 <input type="number" min="0" max="2" step="0.5" data-k="q5c" data-max="2" inputmode="decimal"> / 2</label></span><p class="q">Encrypt m = 8.<span class="zh-inline">加密 m = 8。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class='formula'>8² = 64, &nbsp;8⁴ = 64² = 4096 ≡ 169, &nbsp;8⁷ = 8⁴·8²·8 ≡ 169·64·8 ≡ 157·8 = 1256 ≡ <b>134</b></div><div class="scheme"><span class="sh">评分要点 · Marking</span>中间每步取模 1 分；c = 134 1 分。</div></div></details></div>
+<div class="task"><span class="th">d) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q5d" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">Decrypt c = 134 with square-and-multiply. List every step.<span class="zh-inline">用快速幂解密 c = 134，写出每一步。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class="tablewrap"><table><tr><th>bit of d = 10111₂</th><th>1</th><th>0</th><th>1</th><th>1</th><th>1</th></tr><tr><td>SQ</td><td>—</td><td>134² ≡ 4</td><td>4² = 16</td><td>87² ≡ 89</td><td>145² ≡ 81</td></tr><tr><td>MUL by 134</td><td>134</td><td>—</td><td>16·134 ≡ 87</td><td>89·134 ≡ 145</td><td>81·134 ≡ <b>8</b></td></tr></table></div><p>4 次平方 + 3 次乘法，结果 m = 8 ✓。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>二进制 10111 1 分；步骤正确（每步取模）1 分；结果 8 1 分。</div></div></details></div>
+<div class="task"><span class="th">e) <span class="mpts">[2 P]</span><label class="mscore">得分 <input type="number" min="0" max="2" step="0.5" data-k="q5e" data-max="2" inputmode="decimal"> / 2</label></span><p class="q">Textbook RSA signatures: you see s₂ = 162 (signature of 2) and s₃ = 181 (signature of 3). Forge a signature on 6 without d, and name a defence.<span class="zh-inline">已知 2 和 3 的签名，不用私钥伪造 6 的签名，并给出防御。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class='formula'>s₆ = s₂ · s₃ mod n = 162 · 181 = 29322 ≡ <b>150</b> &nbsp;（验证：150⁷ ≡ 6 mod 187）</div><p>原因：(2ᵈ)(3ᵈ) = 6ᵈ（乘法同态）。防御：<b>先哈希再签</b>（hash-then-sign，带填充如 PSS），H(2)·H(3) 不等于 H(6) 的结构。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>利用乘法性得到 150 1 分；防御 1 分。</div></div></details></div>
+</div>
+<div class="mq" id="q6" data-secs="ch5-dh,ch5-mitm,ch5-elgamal,ch5-reuse"><div class="mqh"><b>Q6 · Diffie–Hellman and ElGamal</b><span class="zh-inline">DH 与 ElGamal</span><span class="mqp">10 分</span></div>
+<div class="task"><span class="th">a) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q6a" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">p = 23, g = 5. Alice picks a = 6, Bob picks b = 15. Compute A, B and the shared key from both sides.<span class="zh-inline">p = 23，g = 5，a = 6，b = 15：求 A、B，并从两边算出共享密钥。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class='formula'>A = 5⁶ mod 23 = <b>8</b> &nbsp;(5² = 2, 5⁴ = 4, 5⁶ = 8)<br>B = 5¹⁵ mod 23 = <b>19</b><br>K = B<sup>a</sup> = 19⁶ ≡ <b>2</b> &nbsp;and&nbsp; K = A<sup>b</sup> = 8¹⁵ ≡ <b>2</b> ✓</div><div class="scheme"><span class="sh">评分要点 · Marking</span>A、B 各 1 分；K 两边一致 1 分。</div></div></details></div>
+<div class="task"><span class="th">b) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q6b" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">Describe the man-in-the-middle attack on this exchange and how certificates / signatures prevent it.<span class="zh-inline">描述对这个交换的中间人攻击，以及证书 / 签名怎样阻止它。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><p>Eve 截住 A，换成自己的 gᵉ 发给 Bob；截住 B，换成 gᵉ′ 发给 Alice。于是 Alice–Eve 一把密钥、Eve–Bob 一把密钥，Eve 解密再转发，双方都察觉不到。原因：DH 的值<b>没有认证</b>。修复：双方对自己的 A、B 签名，签名公钥由证书绑定到身份，Eve 无法为替换后的值生成合法签名。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>两把密钥的过程 1 分；根本原因“未认证” 1 分；签名 + 证书的修复 1 分。</div></div></details></div>
+<div class="task"><span class="th">c) <span class="mpts">[4 P]</span><label class="mscore">得分 <input type="number" min="0" max="4" step="0.5" data-k="q6c" data-max="4" inputmode="decimal"> / 4</label></span><p class="q">ElGamal with the same group: private key x = 6, public y = gˣ = 8. Encrypt m = 10 with r = 3, then decrypt.<span class="zh-inline">ElGamal：x = 6，y = 8。用 r = 3 加密 m = 10，再解密。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class='formula'>a = gʳ = 5³ = 125 ≡ <b>10</b>, &nbsp; K = yʳ = 8³ = 512 ≡ 6, &nbsp; c = m · K = 60 ≡ <b>14</b> &nbsp;→ ciphertext (10, 14)<br>decrypt: K = aˣ = 10⁶ ≡ 6, &nbsp; K⁻¹ = 4 (6·4 = 24 ≡ 1), &nbsp; m = 14 · 4 = 56 ≡ <b>10</b> ✓</div><p>注意：同一个 m 换一个 r 密文就不同（概率加密）；r 绝不能重用，否则 m₂ = c₂ · c₁⁻¹ · m₁。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>a 1 分；c 1 分；解密时求 K 和 K⁻¹ 1 分；得到 10 1 分。</div></div></details></div>
+</div>
+<div class="mq" id="q7" data-secs="ch5-curve,ch5-group,ch5-ecc"><div class="mqh"><b>Q7 · Elliptic curves</b><span class="zh-inline">椭圆曲线</span><span class="mqp">6 分</span></div>
+<div class="task"><span class="th">a) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q7a" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">On E: y² = x³ + 2x + 2 over ℤ₁₇ compute 2P for P = (7, 6).<span class="zh-inline">在 y² = x³ + 2x + 2 (mod 17) 上计算 P = (7, 6) 的 2P。</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><div class='formula'>λ = (3x₁² + a) / (2y₁) = (3·49 + 2) / 12 = 149 / 12 ≡ 13 · 12⁻¹ = 13 · 10 = 130 ≡ <b>11</b><br>x₃ = λ² − 2x₁ = 121 − 14 = 107 ≡ <b>5</b><br>y₃ = λ(x₁ − x₃) − y₁ = 11 · 2 − 6 = <b>16</b> &nbsp;⇒&nbsp; 2P = (5, 16)</div><p>验算：16² = 256 ≡ 1，5³ + 10 + 2 = 137 ≡ 1 ✓。12⁻¹ ≡ 10 因为 120 = 7·17 + 1。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>倍点斜率公式 1 分；模逆 12⁻¹ = 10 1 分；(5, 16) 1 分。</div></div></details></div>
+<div class="task"><span class="th">b) <span class="mpts">[3 P]</span><label class="mscore">得分 <input type="number" min="0" max="3" step="0.5" data-k="q7b" data-max="3" inputmode="decimal"> / 3</label></span><p class="q">This curve has 19 points (including 𝒪). Why is every point other than 𝒪 a generator? Why does ECC reach 128-bit security with 256-bit keys while RSA needs about 3072 bits?<span class="zh-inline">这条曲线有 19 个点，为什么除 𝒪 外每个点都是生成元？为什么 ECC 256 位密钥就有 128 位安全，RSA 却要约 3072 位？</span></p><details class="ans"><summary>查看答案 · Model answer</summary><div><p>19 是素数。由 Lagrange 定理，点的阶整除群的阶 19，所以只能是 1（只有 𝒪）或 19：每个其他点生成整个群。</p><p>ECDLP 目前只有通用攻击（如 Pollard ρ），代价约 √n = 2¹²⁸（n ≈ 2²⁵⁶）。RSA 的因数分解有亚指数算法（数域筛），所以密钥必须大得多。</p><div class="scheme"><span class="sh">评分要点 · Marking</span>Lagrange + 19 是素数 1.5 分；通用攻击 √n vs 亚指数分解 1.5 分。</div></div></details></div>
+</div>
+</div>
+<div class="msum" id="msum"><span class="sh">自评结果 · Your score</span><div id="msumBody">填入每小题的得分后，这里会显示总分、各题得分率和需要优先复习的小节。</div><div class="xbar"><button type="button" id="mclear">清空分数</button></div></div>
+<h3 id="prep-drill"><span class="num">F.3</span>Hands-on drill machine <span class="hzh">手算练习机：给定参数加解密，无限出题</span></h3>
+<p class="en">Pick a topic and press “New problem”. Parameters are small enough for pen and paper. Type your answers, press “Check”, and open “Steps” to see the full solution in the same layout as the worked examples above.</p>
+<div class="zh"><span class="tag">怎么用</span>每种题型对应考试里最常见的手算：模逆（扩展欧几里得）、快速幂、RSA 全流程、DH、ElGamal、椭圆曲线点加 / 倍点、GF(2⁸) 乘 02 / 03。先在纸上算，再填答案检查；错了就点“看步骤”对照哪一步出错。每天做几道，速度和准确率都会上来。</div>
+<div class="drill" id="drill">
+<div class="dtabs" role="tablist"></div>
+<div class="dbox"><p class="dq" id="dq"></p><div class="dins" id="dins"></div>
+<div class="xbar"><button type="button" id="dnew">换一题 New problem</button><button type="button" id="dchk">检查 Check</button></div>
+<p class="dres" id="dres" aria-live="polite"></p>
+<details class="ans" id="dsteps"><summary>看步骤 · Steps</summary><div id="dstepsBody"></div></details>
+<p class="dstat" id="dstat"></p></div>
+</div>
+<h3 id="prep-compare"><span class="num">F.4</span>Compare the constructions <span class="hzh">跨章节构造对比：理解差别，而不是背细节</span></h3>
+<p class="en">Exam questions that go beyond the exercises usually ask you to compare two designs or to transfer an idea. Each table puts two or three constructions side by side; the last row says what you should be able to explain without notes.</p>
+<div class="callout key"><span class="ct">★ 学长的例子：MD5 轮函数不用背</span>MD5 的四个布尔函数、64 个常数、移位量都<b>不需要记</b>（见 3.3 只作了解）。要会的是：Merkle–Damgård 怎样把压缩函数链起来、为什么要长度填充、为什么输出就是内部状态、这导致什么攻击，以及海绵结构怎样从根上避免它。</div>
+<h4>Merkle–Damgård (MD5, SHA-1, SHA-2) vs. sponge (SHA-3 / Keccak) <span class="hzh">两种哈希构造</span></h4>
+<div class="tablewrap"><table><tr><th></th><th>Merkle–Damgård</th><th>Sponge (Keccak)</th></tr><tr><td>Core primitive 核心部件</td><td>compression function f: (chaining value, block) → chaining value</td><td>fixed permutation f = Keccak-f[1600] on a 1600-bit state</td></tr><tr><td>How input enters 输入方式</td><td>each padded block is an input of f</td><td>each r-bit block is XORed into the r part of the state, then f</td></tr><tr><td>Output 输出</td><td>the last chaining value = <b>the whole internal state</b></td><td>r bits squeezed per call; the c capacity bits are <b>never output</b></td></tr><tr><td>Padding 填充</td><td>1, zeros, <b>message length</b> (MD strengthening, needed for the proof)</td><td>multi-rate padding 10*1, no length field needed</td></tr><tr><td>Security argument 安全性来源</td><td>f collision-resistant ⇒ h collision-resistant (Theorem 3.3)</td><td>capacity c: generic attacks cost ≈ 2<sup>c/2</sup>; choose c = 2d</td></tr><tr><td>Length extension 长度扩展</td><td><b>yes</b>: continue from H(m) ⇒ H(K‖m) is not a MAC</td><td><b>no</b>: hidden capacity ⇒ H(K‖m) works (KMAC)</td></tr><tr><td>Output length 输出长度</td><td>fixed (128 / 160 / 256 / 512)</td><td>any length (SHAKE: keep squeezing)</td></tr><tr><td>Explain without notes 必会</td><td>draw the chain, say why length padding, derive the length-extension attack</td><td>draw absorb / squeeze, say why c decides security and why there is no length extension</td></tr></table></div>
+<h4>Feistel (DES) vs. SPN (AES) <span class="hzh">两种分组密码结构</span></h4>
+<div class="tablewrap"><table><tr><th></th><th>Feistel network (DES)</th><th>Substitution–permutation network (AES)</th></tr><tr><td>Per round 每轮处理</td><td>half of the block: R goes through f, result XORed onto L</td><td>the whole block: SubBytes, ShiftRows, MixColumns, AddRoundKey</td></tr><tr><td>Round function invertible? f 要可逆吗</td><td>no (S-boxes 6→4 bit)</td><td>yes, every layer (S-box is a bijection)</td></tr><tr><td>Decryption 解密</td><td>same circuit, round keys reversed</td><td>inverse layers (InvS-box, InvMixColumns, right shifts), keys reversed</td></tr><tr><td>Rounds 轮数</td><td>16 (half the block per round ⇒ more rounds)</td><td>10 / 12 / 14</td></tr><tr><td>Non-linearity 非线性来源</td><td>8 different S-boxes</td><td>one S-box = inverse in GF(2⁸) + affine map</td></tr><tr><td>Explain without notes 必会</td><td>why one round undoes itself (Q2a)</td><td>why every layer must be invertible, why ShiftRows + MixColumns give full diffusion in 2 rounds</td></tr></table></div>
+<h4>Secret prefix vs. HMAC vs. CMAC <span class="hzh">三种 MAC 构造</span></h4>
+<div class="tablewrap"><table><tr><th></th><th>H(K ‖ m)</th><th>HMAC</th><th>CMAC</th></tr><tr><td>Built from 基于</td><td>hash</td><td>hash (any)</td><td>block cipher (AES)</td></tr><tr><td>Formula 公式</td><td>H(K ‖ m)</td><td>H((K⊕opad) ‖ H((K⊕ipad) ‖ m))</td><td>CBC over m with last block ⊕ K1 (full) or K2 (padded)</td></tr><tr><td>Weakness fixed 修复了什么</td><td>— (broken on MD hashes: length extension)</td><td>outer hash hides the inner state ⇒ no extension</td><td>last-block masking ⇒ no splicing of tags (plain CBC-MAC forgery)</td></tr><tr><td>Where it fits 适用</td><td>only with sponge hashes (KMAC)</td><td>software, TLS</td><td>devices with AES hardware only</td></tr></table></div>
+<h4>RSA vs. ElGamal vs. elliptic-curve schemes <span class="hzh">三类公钥方案</span></h4>
+<div class="tablewrap"><table><tr><th></th><th>RSA</th><th>ElGamal / DH over ℤₚ*</th><th>ECDH / EC-ElGamal / ECDSA</th></tr><tr><td>Hard problem 困难问题</td><td>factoring n = p·q (RSA problem)</td><td>discrete log, CDH / DDH</td><td>ECDLP</td></tr><tr><td>Best known attack 最好的攻击</td><td>number field sieve (sub-exponential)</td><td>index calculus (sub-exponential)</td><td>only generic √n (Pollard ρ)</td></tr><tr><td>Key for 128-bit security 128 位安全的密钥</td><td>≈ 3072 bit</td><td>≈ 3072 bit p</td><td>≈ 256 bit</td></tr><tr><td>Deterministic? 确定性</td><td>textbook yes ⇒ needs OAEP</td><td>no: fresh r per message</td><td>no: fresh ephemeral key</td></tr><tr><td>Ciphertext size 密文长度</td><td>one number mod n</td><td>two numbers (a, c): ×2 expansion</td><td>a point + data</td></tr><tr><td>Forward secrecy 前向保密</td><td>not if RSA transports the session key</td><td>yes with ephemeral DH</td><td>yes with ephemeral ECDH</td></tr></table></div>
+<h4>Which tool gives which guarantee <span class="hzh">哪种工具提供哪种保证</span></h4>
+<div class="tablewrap"><table><tr><th>Tool</th><th>Confidentiality</th><th>Integrity</th><th>Origin</th><th>Non-repudiation</th><th>Freshness</th></tr><tr><td>Encryption (AES-CBC/CTR)</td><td>✓</td><td>✗ (bit flipping)</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>Hash / MDC</td><td>✗</td><td>only via a safe channel</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>MAC (HMAC, CMAC)</td><td>✗</td><td>✓</td><td>✓ (shared key)</td><td>✗</td><td>✗</td></tr><tr><td>MAC + nonce / counter</td><td>✗</td><td>✓</td><td>✓</td><td>✗</td><td>✓</td></tr><tr><td>Signature + certificate</td><td>✗</td><td>✓</td><td>✓</td><td>✓</td><td>only with a nonce / timestamp</td></tr></table></div>
+<div class="qablock"><span class="qh">迁移题 · Transfer questions（点开看答案）</span>
+<details class="qa"><summary>如果 SHA-3 的容量 c 只取 64 位，输出仍是 256 位，安全吗？</summary><div>不安全。海绵的通用攻击代价约 2<sup>c/2</sup> = 2³²，与输出长度无关：攻击者在容量部分上找内部碰撞，再让后面的输入相同，就得到输出碰撞。所以规定 c = 2d。</div></details>
+<details class="qa"><summary>为什么 DES 用 16 轮而 AES-128 只用 10 轮？</summary><div>Feistel 每轮只改一半数据，两轮才相当于整块被处理一次；AES 每轮处理整个块，而且 ShiftRows + MixColumns 两轮就完全扩散。所以 AES 用更少的轮数达到更强的混合。</div></details>
+<details class="qa"><summary>ElGamal 的密文为什么是明文的两倍长？这算缺点吗？</summary><div>要同时发送 a = gʳ（让接收方算出 K）和 c = m·K。这是概率加密的代价：每次用新的 r，同一明文每次密文不同，不会泄露“两次发的是同一条消息”。实际中用混合加密，只加密短的会话密钥，所以长度不是问题。</div></details>
+<details class="qa"><summary>MAC + nonce 已经有完整性和新鲜性，为什么网上银行还要签名？</summary><div>MAC 的密钥银行也有，客户可以否认“这笔转账是我发的”，银行也可能伪造。签名只有客户能生成，可以向第三方（法院）证明，这就是不可否认性。</div></details>
+</div>
+<h3 id="prep-derive"><span class="num">F.5</span>Derive it yourself <span class="hzh">不背公式：自己推出来</span></h3>
+<p class="en">Each card names a formula you might be tempted to memorise and the one idea that produces it. Try to derive it on paper before opening the derivation.</p>
+<div class="qablock"><span class="qh">推导卡片 · Derivations（先自己推，再点开）</span>
+<details class="qa"><summary>生日界 k ≈ 1.18 √N <span class="didea">· 思路：从“两两不相同的概率”出发</span></summary><div>第 i 个人避开前面 i 个生日的概率是 1 − i/N。全部不同的概率 ∏(1 − i/N) ≈ e<sup>−k²/(2N)</sup>（用 1 − x ≈ e⁻ˣ 和 1 + … + (k−1) ≈ k²/2）。令它 = ½ 得 k² = 2 ln2 · N，k ≈ 1.18 √N。 <a href="#ch3-bday">复习 ↗</a></div></details>
+<details class="qa"><summary>2DES 中间相遇 ≈ 2⁵⁷ <span class="didea">· 思路：中间值从两头都能算</span></summary><div>z = E<sub>k1</sub>(m) = D<sub>k2</sub>(c)。两个密钥可以<b>分开</b>搜索：2⁵⁶ 次填表 + 2⁵⁶ 次查表，代价相加而不是相乘：2⁵⁷。 <a href="#ch2-3des">复习 ↗</a></div></details>
+<details class="qa"><summary>CBC-MAC 拼接伪造 M ‖ (P ⊕ T<sub>M</sub>) <span class="didea">· 思路：让第二块的加密输入变成 P</span></summary><div>第二块进入 E 的值是 T<sub>M</sub> ⊕ (P ⊕ T<sub>M</sub>) = P，所以输出是 E<sub>K</sub>(P) = T<sub>P</sub>。想清楚这一步，CMAC 为什么在最后一块加子密钥也就明白了。 <a href="#ch3-cmac">复习 ↗</a></div></details>
+<details class="qa"><summary>RSA 的 d = e⁻¹ mod φ(n) <span class="didea">· 思路：指数按 φ(n) 循环（欧拉定理）</span></summary><div>要 (mᵉ)ᵈ = m，即 m<sup>ed</sup> = m<sup>1</sup>。因为 m<sup>φ(n)</sup> ≡ 1，指数只看 mod φ(n)：需要 ed ≡ 1 (mod φ(n))。所以 d 是 e 在 mod φ(n) 下的逆，用扩展欧几里得求。 <a href="#ch4-correct">复习 ↗</a></div></details>
+<details class="qa"><summary>快速幂的步骤 <span class="didea">· 思路：读二进制位：平方 = 左移，乘 = 末位补 1</span></summary><div>当前指数 E，读下一位 b：平方后指数变 2E，b = 1 再乘底数变 2E + 1。读完所有位，指数正好是 d 的二进制值。次数：位数 − 1 次平方，1 的个数 − 1 次乘法。 <a href="#ch4-sqm">复习 ↗</a></div></details>
+<details class="qa"><summary>ElGamal 解密 m = c · (aˣ)⁻¹ <span class="didea">· 思路：和 DH 一样的共享值</span></summary><div>加密时 K = yʳ = g<sup>xr</sup>。接收方没有 r，但有 x 和 a = gʳ：aˣ = g<sup>rx</sup> = K。c = m·K，所以 m = c·K⁻¹。 <a href="#ch5-elgamal">复习 ↗</a></div></details>
+<details class="qa"><summary>椭圆曲线点加的 λ、x₃、y₃ <span class="didea">· 思路：过两点的直线和曲线的第三个交点</span></summary><div>直线 y = λx + ν 代入 y² = x³ + ax + b，得到三次方程，三个根 x₁, x₂, x₃。由 Vieta 定理三根之和 = λ²，所以 x₃ = λ² − x₁ − x₂；y₃ 取直线上该点再关于 x 轴对称：y₃ = λ(x₁ − x₃) − y₁。倍点时 λ 是切线斜率（隐函数求导 2y·y′ = 3x² + a）。 <a href="#ch5-vieta">复习 ↗</a></div></details>
+<details class="qa"><summary>HMAC 为什么要两层 <span class="didea">· 思路：修补长度扩展</span></summary><div>H(K‖m) 的问题是输出 = 内部状态，可以续算。外面再包一层 H(K₂ ‖ ·)：攻击者能续算的只是内层，外层输入以秘密 K₂ 开头，他算不出来。ipad / opad 只是让 K₁ ≠ K₂。 <a href="#ch3-hmac">复习 ↗</a></div></details>
+<details class="qa"><summary>乘法伪造 s₁ · s₂ = s(m₁m₂) <span class="didea">· 思路：RSA 是乘法同态</span></summary><div>(m₁ᵈ)(m₂ᵈ) = (m₁m₂)ᵈ mod n。所以签名的乘积就是乘积的签名。先哈希再签：H(m₁)·H(m₂) 不对应任何有意义的 H(m)，攻击失效。 <a href="#ch6-forgery">复习 ↗</a></div></details>
+</div>
+<h3 id="prep-plan"><span class="num">F.6</span>Revision plan and questions to ask early <span class="hzh">复习节奏与趁早要问的问题</span></h3>
+<p class="en">Three passes over everything, each shorter than the last. Ticks stay in this browser.</p>
+<div class="plan">
+<div class="pcol"><b>Pass 1 · Understand 理解</b><ul>
+<li><input type="checkbox" id="plan-1a" data-plan="1"><label for="plan-1a">Part I – II: read each section, answer its folded Q&amp;A without peeking<span class="zh-inline">第 1、2 章：读完每节，不看答案先答折叠问答</span></label></li>
+<li><input type="checkbox" id="plan-1b" data-plan="1"><label for="plan-1b">Part III: hash constructions and MACs; redo F.4 tables from memory<span class="zh-inline">第 3 章：哈希构造和 MAC；凭记忆重画 F.4 的表</span></label></li>
+<li><input type="checkbox" id="plan-1c" data-plan="1"><label for="plan-1c">Part IV – VI: number theory, RSA, DH / ElGamal, ECC, signatures; Socratic guides of Part V<span class="zh-inline">第 4 章全部：数论、RSA、DH/ElGamal、ECC、签名；做 Part V 的苏格拉底导读</span></label></li>
+<li><input type="checkbox" id="plan-1d" data-plan="1"><label for="plan-1d">F.5: derive every card on paper<span class="zh-inline">F.5：每张推导卡片在纸上推一遍</span></label></li>
+</ul></div>
+<div class="pcol"><b>Pass 2 · Practise 动手</b><ul>
+<li><input type="checkbox" id="plan-2a" data-plan="1"><label for="plan-2a">Part E: Exercise 1 – 5, cover the answers, compare with 解题思路<span class="zh-inline">Part E：练习 1–5，遮住答案做，再对照解题思路</span></label></li>
+<li><input type="checkbox" id="plan-2b" data-plan="1"><label for="plan-2b">F.3: 5 problems of each drill type without a mistake<span class="zh-inline">F.3：每种题型连续做对 5 道</span></label></li>
+<li><input type="checkbox" id="plan-2c" data-plan="1"><label for="plan-2c">Re-read the sections the drills sent you back to<span class="zh-inline">回看练习中出错对应的小节</span></label></li>
+</ul></div>
+<div class="pcol"><b>Pass 3 · Test 检验</b><ul>
+<li><input type="checkbox" id="plan-3a" data-plan="1"><label for="plan-3a">F.2: mock test A, timed 60 min, self-marked<span class="zh-inline">F.2：计时 60 分钟做模拟卷 A 并自评</span></label></li>
+<li><input type="checkbox" id="plan-3b" data-plan="1"><label for="plan-3b">Revise every section the score summary lists, then redo those mock questions<span class="zh-inline">复习自评列出的薄弱小节，再重做那几题</span></label></li>
+<li><input type="checkbox" id="plan-3c" data-plan="1"><label for="plan-3c">Final day: before-the-exam checklist at the end of this page<span class="zh-inline">考前一天：过一遍页面最后的考前清单</span></label></li>
+</ul></div>
+</div>
+<div class="callout int"><span class="ct">◆ 趁早去问 · Questions worth asking now</span><ul>
+<li><b>Exam format 考试形式</b>: written or oral, duration, are calculators or a formula sheet allowed? (决定手算要练到多熟)</li>
+<li><b>Depth of proofs 证明要求</b>: do we need to reproduce proofs (Euler's theorem in general, Merkle–Damgård, CR ⇒ 2PR) or only use the results?</li>
+<li><b>Exercise coverage 练习范围</b>: will exercise sheets after Exercise 5 (public key, signatures) be published, and are they representative?</li>
+<li><b>Open lecture points 课上未完</b>: the identity-misbinding problem of signed DH is fixed in the first January lecture; ask if something stays unclear.</li>
+<li><b>Slide errata 讲义笔误</b>: CMAC subkey line on slide 46 (see 3.7): confirm the standard formula K1 = (L ≪ 1) ⊕ R<sub>b</sub> is what is expected.</li>
+</ul><span class="zh-inline">问的时候带上具体例子（比如自己算的一道题），老师和助教更容易快速回答。用 📝 注释把没懂的句子标出来，问之前整理一遍。</span></div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id)}
+  function ld(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+  /* ---------- 60-minute timer ---------- */
+  var TK='ics-mock-timer',FULL=3600,T=ld(TK)||{run:false,left:FULL,end:0},iv=null;
+  var tEl=$('mtT'),sEl=$('mtS'),box=$('mtimer');
+  function left(){return T.run?Math.max(0,Math.round((T.end-Date.now())/1000)):T.left}
+  function draw(){var l=left(),m=Math.floor(l/60),s=l%60;tEl.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    box.classList.toggle('run',T.run);box.classList.toggle('done',l===0);
+    sEl.textContent=l===0?'时间到！先停笔，再对答案':T.run?'进行中，可以离开页面，回来会继续计时':(l===FULL?'还没开始':'已暂停');
+    if(T.run&&l===0){T.run=false;T.left=0;sv(TK,T);stop()}}
+  function stop(){if(iv){clearInterval(iv);iv=null}}
+  function go(){stop();iv=setInterval(draw,1000);draw()}
+  box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.t;
+    if(a==='start'&&!T.run&&left()>0){T.end=Date.now()+left()*1000;T.run=true;go()}
+    else if(a==='pause'&&T.run){T.left=left();T.run=false;stop()}
+    else if(a==='reset'){T={run:false,left:FULL,end:0};stop()}
+    sv(TK,T);draw()});
+  if(T.run)go();else draw();
+
+  /* ---------- self-scoring ---------- */
+  var SK='ics-mock1',S=ld(SK)||{};
+  var ins=[].slice.call(document.querySelectorAll('#mock-a input[data-k]'));
+  function secName(id){var h=$(id);if(!h)return id;var c=h.cloneNode(true);[].slice.call(c.querySelectorAll('.hzh')).forEach(function(x){x.remove()});var n=c.querySelector('.num');if(n)n.textContent=n.textContent+' ';return c.textContent.trim()}
+  function summary(){var tot=0,mx=0,rows='',weak=[],any=false;
+    [].slice.call(document.querySelectorAll('#mock-a .mq')).forEach(function(q){var got=0,max=0,full=0,done=0;
+      [].slice.call(q.querySelectorAll('input[data-k]')).forEach(function(i){var m=+i.dataset.max;full+=m;if(i.value!==''){done++;got+=Math.min(m,Math.max(0,+i.value||0));max+=m}});
+      var name=q.querySelector('.mqh b').textContent;
+      if(!done){rows+='<tr><td>'+name+'</td><td class="mm">—</td><td></td></tr>';return}
+      any=true;tot+=got;mx+=max;var p=Math.round(100*got/max);
+      rows+='<tr'+(p<60?' class="low"':'')+'><td>'+name+'</td><td class="mm">'+got+' / '+max+'</td><td><span class="bar"><i style="width:'+p+'%"></i></span> '+p+'%</td></tr>';
+      if(p<60)q.dataset.secs.split(',').forEach(function(s){if(weak.indexOf(s)<0)weak.push(s)})});
+    var b=$('msumBody');
+    if(!any){b.innerHTML='填入每小题的得分后，这里会显示总分、各题得分率和需要优先复习的小节。';return}
+    var h='<p class="mtot">总分 <b>'+tot+'</b> / '+mx+(mx<60?'（目前只评了 '+mx+' / 60 分的题）':'')+' · '+Math.round(100*tot/mx)+'%</p><div class="tablewrap"><table class="mtab">'+rows+'</table></div>';
+    h+=weak.length?'<p><b>优先复习（得分率低于 60% 的题对应的小节）：</b></p><ul class="mweak">'+weak.map(function(s){return '<li><a href="#'+s+'">'+secName(s)+'</a></li>'}).join('')+'</ul><p class="mnote">复习完这些小节，过几天再重做对应的题；F.3 里也有同类手算题可以多练。</p>':'<p>所有已评的题都在 60% 以上。下一步：过几天不看答案再做一次，确认不是“看过答案觉得会”。</p>';
+    b.innerHTML=h}
+  ins.forEach(function(i){if(S[i.dataset.k]!=null)i.value=S[i.dataset.k];
+    i.addEventListener('input',function(){var m=+i.dataset.max;if(i.value!==''&&+i.value>m)i.value=m;if(i.value==='')delete S[i.dataset.k];else S[i.dataset.k]=+i.value;sv(SK,S);summary()})});
+  $('mclear').addEventListener('click',function(){S={};sv(SK,S);ins.forEach(function(i){i.value=''});summary()});
+  summary();
+
+  /* ---------- revision plan ---------- */
+  var PK='ics-prep-plan',P=ld(PK)||{};
+  [].slice.call(document.querySelectorAll('input[data-plan]')).forEach(function(c){c.checked=!!P[c.id];c.closest('li').classList.toggle('done',c.checked);
+    c.addEventListener('change',function(){P[c.id]=c.checked;sv(PK,P);c.closest('li').classList.toggle('done',c.checked)})});
+
+  /* ---------- drill machine ---------- */
+  function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  function md(a,m){return((a%m)+m)%m}
+  function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
+  function pw(b,e,m){var r=1;b=md(b,m);while(e>0){if(e&1)r=r*b%m;b=b*b%m;e=Math.floor(e/2)}return r}
+  function isPrime(n){if(n<2)return false;for(var i=2;i*i<=n;i++)if(n%i===0)return false;return true}
+  function primes(a,b){var r=[];for(var i=a;i<=b;i++)if(isPrime(i))r.push(i);return r}
+  function prim(p){var f=[],n=p-1;for(var d=2;d<=n;d++)if(n%d===0){f.push(d);while(n%d===0)n/=d}
+    for(var g=2;g<p;g++){if(f.every(function(q){return pw(g,(p-1)/q,p)!==1}))return g}}
+  function prims(p){var f=[],n=p-1,r=[];for(var d=2;d<=n;d++)if(n%d===0){f.push(d);while(n%d===0)n/=d}
+    for(var g=2;g<p;g++)if(f.every(function(q){return pw(g,(p-1)/q,p)!==1}))r.push(g);return r}
+  function tb(head,rows){return '<div class="tablewrap"><table><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'}
+  // extended Euclid on (m, a): returns inverse of a mod m and an html table
+  function egcd(m,a){var rows=[],r0=m,r1=a,t0=0,t1=1;rows.push(['',r0,'',0]);rows.push(['',r1,'',1]);
+    while(r1!==0){var q=Math.floor(r0/r1),r2=r0-q*r1,t2=t0-q*t1;rows.push([q,r2,r0+' = '+q+' · '+r1+' + '+r2,t2]);r0=r1;r1=r2;t0=t1;t1=t2}
+    return {g:r0,inv:md(t0,m),t:t0,html:tb(['q','r','division 除法','t (coefficient of '+a+')'],rows.map(function(x){return [x[0],x[1],x[2],x[3]]}))}}
+  function invSteps(a,m){var e=egcd(m,a);return e.html+'<p>Last non-zero r = '+e.g+' = gcd. Its t = '+e.t+', so '+a+'⁻¹ ≡ '+e.t+(e.t<0?' + '+m:'')+' = <b>'+e.inv+'</b> (mod '+m+'). Check: '+a+' · '+e.inv+' = '+a*e.inv+' ≡ 1 ✓</p>'}
+  function sqmSteps(b,e,m){var bits=e.toString(2),r=b%m,rows=[['1 (first bit)','—','start: '+r]];
+    for(var i=1;i<bits.length;i++){var s=r*r%m,line='SQ: '+r+'² = '+r*r+' ≡ '+s;r=s;var mul='—';if(bits[i]==='1'){var t=r*b%m;mul='MUL: '+r+' · '+b+' = '+r*b+' ≡ '+t;r=t}rows.push([bits[i],line,mul])}
+    return '<p>'+e+' = '+bits+'₂ → read bits from left to right: square for every bit, multiply by '+b+' when the bit is 1.</p>'+tb(['bit','square 平方','multiply 乘'],rows)+'<p>Result '+b+'<sup>'+e+'</sup> mod '+m+' = <b>'+r+'</b> ('+(bits.length-1)+' squarings, '+(bits.split('1').length-2)+' multiplications)</p>'}
+  function xt(v){var s=v<<1,o=s>255;return {v:o?(s^0x11B):s,o:o,s:s&255}}
+  function hx(v){return (v<16?'0':'')+v.toString(16).toUpperCase()}
+  function bn(v){var s=v.toString(2);while(s.length<8)s='0'+s;return s.slice(0,4)+' '+s.slice(4)}
+  function ecPts(p,a,b){var r=[];for(var x=0;x<p;x++)for(var y=0;y<p;y++)if(md(y*y-(x*x*x+a*x+b),p)===0)r.push([x,y]);return r}
+
+  var G={
+    inv:{name:'模逆 Inverse',gen:function(){var m=R(25,190),a;do{a=R(3,m-2)}while(gcd(a,m)!==1);
+      return {q:'Compute '+a+'⁻¹ mod '+m+' with the extended Euclidean algorithm.<span class="zh-inline">用扩展欧几里得求模逆。</span>',f:[['x',a+'⁻¹ mod '+m+' =']],a:{x:egcd(m,a).inv},s:invSteps(a,m)}}},
+    sqm:{name:'快速幂 Square-and-multiply',gen:function(){var m=R(30,250),b=R(2,m-1),e=R(13,63);
+      return {q:'Compute '+b+'<sup>'+e+'</sup> mod '+m+' with square-and-multiply. Reduce after every step.<span class="zh-inline">用快速幂计算，每一步都取模。</span>',f:[['x','result =']],a:{x:pw(b,e,m)},s:sqmSteps(b,e,m)}}},
+    rsa:{name:'RSA',gen:function(){var P=primes(11,47),p=pick(P),q;do{q=pick(P)}while(q===p);var n=p*q,f=(p-1)*(q-1);
+      var es=[3,5,7,11,13,17].filter(function(e){return gcd(e,f)===1}),e=pick(es),d=egcd(f,e).inv,m=R(2,n-2),c=pw(m,e,n);
+      return {q:'RSA with p = '+p+', q = '+q+', e = '+e+'. Compute n, φ(n), the private exponent d, and encrypt m = '+m+'.<span class="zh-inline">求 n、φ(n)、d，并加密 m。解完可以用 d 解密验算。</span>',
+        f:[['n','n ='],['f','φ(n) ='],['d','d ='],['c','c = mᵉ mod n =']],a:{n:n,f:f,d:d,c:c},
+        s:'<p>n = '+p+' · '+q+' = <b>'+n+'</b>, φ(n) = '+(p-1)+' · '+(q-1)+' = <b>'+f+'</b>, gcd('+e+', '+f+') = 1 ✓</p><p><b>d = '+e+'⁻¹ mod '+f+'</b>:</p>'+invSteps(e,f)+'<p><b>Encrypt</b>:</p>'+sqmSteps(m,e,n)+'<p>Check: '+c+'<sup>'+d+'</sup> mod '+n+' = '+pw(c,d,n)+' = m ✓</p>'}}},
+    dh:{name:'Diffie–Hellman',gen:function(){var p=pick(primes(11,97)),g=pick(prims(p).slice(0,3)),a=R(2,p-2),b;do{b=R(2,p-2)}while(b===a);var A=pw(g,a,p),B=pw(g,b,p),K=pw(B,a,p);
+      return {q:'DH with p = '+p+', g = '+g+'. Alice picks a = '+a+', Bob picks b = '+b+'. Compute A, B and the shared key K.<span class="zh-inline">求双方公开值和共享密钥（两边都算一遍对比）。</span>',
+        f:[['A','A = gᵃ mod p ='],['B','B = gᵇ mod p ='],['K','K =']],a:{A:A,B:B,K:K},
+        s:'<p><b>A</b> = '+g+'<sup>'+a+'</sup> mod '+p+':</p>'+sqmSteps(g,a,p)+'<p><b>B</b> = '+g+'<sup>'+b+'</sup> mod '+p+':</p>'+sqmSteps(g,b,p)+'<p><b>K</b> = Bᵃ = '+B+'<sup>'+a+'</sup> ≡ '+K+' and Aᵇ = '+A+'<sup>'+b+'</sup> ≡ '+pw(A,b,p)+' ✓ (both are g<sup>ab</sup>)</p>'}}},
+    elg:{name:'ElGamal',gen:function(){var p=pick(primes(11,97)),g=prim(p),x=R(2,p-2),y=pw(g,x,p),m=R(2,p-1),r=R(2,p-2),c1=pw(g,r,p),K=pw(y,r,p),c2=m*K%p,Ki=egcd(p,K).inv;
+      return {q:'ElGamal over ℤ<sub>'+p+'</sub>* with g = '+g+'. Bob\'s private key x = '+x+', public key y = gˣ = '+y+'. Alice encrypts m = '+m+' with r = '+r+'. Compute the ciphertext (c₁, c₂), then the K⁻¹ Bob uses to decrypt.<span class="zh-inline">求密文，再求 Bob 解密时用的 K⁻¹，验证能还原 m。</span>',
+        f:[['c1','c₁ = gʳ ='],['c2','c₂ = m · yʳ ='],['ki','K⁻¹ = (c₁ˣ)⁻¹ =']],a:{c1:c1,c2:c2,ki:Ki},
+        s:'<p>c₁ = '+g+'<sup>'+r+'</sup> mod '+p+' = <b>'+c1+'</b>; &nbsp;K = yʳ = '+y+'<sup>'+r+'</sup> mod '+p+' = '+K+'; &nbsp;c₂ = '+m+' · '+K+' = '+m*K+' ≡ <b>'+c2+'</b></p><p><b>Decrypt</b>: K = c₁ˣ = '+c1+'<sup>'+x+'</sup> mod '+p+' = '+pw(c1,x,p)+' (same K, because g<sup>rx</sup> = g<sup>xr</sup>). Inverse:</p>'+invSteps(K,p)+'<p>m = c₂ · K⁻¹ = '+c2+' · '+Ki+' = '+c2*Ki+' ≡ '+(c2*Ki%p)+' ✓</p>'}}},
+    ec:{name:'椭圆曲线 EC point',gen:function(){var p,a,b,pts;
+      do{p=pick([11,13,17,19,23]);a=R(0,p-1);b=R(1,p-1);pts=ecPts(p,a,b)}while(md(4*a*a*a+27*b*b,p)===0||pts.length<6);
+      var dbl=Math.random()<.4,P,Q,lam,num,den,txt;
+      if(dbl){do{P=pick(pts)}while(P[1]===0);num=md(3*P[0]*P[0]+a,p);den=md(2*P[1],p);txt='λ = (3x₁² + a) / (2y₁) = (3·'+P[0]+'² + '+a+') / (2·'+P[1]+') ≡ '+num+' / '+den;Q=P}
+      else{do{P=pick(pts);Q=pick(pts)}while(P[0]===Q[0]);num=md(Q[1]-P[1],p);den=md(Q[0]-P[0],p);txt='λ = (y₂ − y₁) / (x₂ − x₁) = ('+Q[1]+' − '+P[1]+') / ('+Q[0]+' − '+P[0]+') ≡ '+num+' / '+den}
+      var di=egcd(p,den).inv;lam=num*di%p;var x3=md(lam*lam-P[0]-Q[0],p),y3=md(lam*(P[0]-x3)-P[1],p);
+      return {q:'On E: y² = x³ + '+a+'x + '+b+' over ℤ<sub>'+p+'</sub> compute '+(dbl?'2P for P = ('+P[0]+', '+P[1]+')':'P + Q for P = ('+P[0]+', '+P[1]+'), Q = ('+Q[0]+', '+Q[1]+')')+'.<span class="zh-inline">'+(dbl?'倍点：λ 用切线斜率。':'点加：λ 用割线斜率。')+'除法 = 乘模逆。</span>',
+        f:[['x','x₃ ='],['y','y₃ =']],a:{x:x3,y:y3},
+        s:'<p>'+txt+'</p><p>'+den+'⁻¹ mod '+p+':</p>'+invSteps(den,p)+'<div class="formula">λ = '+num+' · '+di+' = '+num*di+' ≡ <b>'+lam+'</b><br>x₃ = λ² − x₁ − x₂ = '+lam*lam+' − '+P[0]+' − '+Q[0]+' ≡ <b>'+x3+'</b><br>y₃ = λ(x₁ − x₃) − y₁ = '+lam+' · ('+P[0]+' − '+x3+') − '+P[1]+' ≡ <b>'+y3+'</b></div><p>Check: y₃² = '+y3*y3+' ≡ '+(y3*y3%p)+', x₃³ + '+a+'x₃ + '+b+' ≡ '+md(x3*x3*x3+a*x3+b,p)+' ✓ (the curve has '+(pts.length+1)+' points incl. 𝒪)</p>'}}},
+    gf:{name:'GF(2⁸) ×02 ×03',gen:function(){var v=R(1,255),k=pick([2,3]),x=xt(v),r=k===2?x.v:(x.v^v);
+      var s='<p>'+hx(v)+' = '+bn(v)+'. Multiply by 02 = shift left by one bit (xtime):</p><div class="formula">'+bn(v)+' ≪ 1 = '+(x.o?'1 ':'')+bn(x.s)+(x.o?'<br>the bit x⁸ fell out → reduce: ⊕ 1B (x⁸ = x⁴ + x³ + x + 1) → '+bn(x.v):' (no overflow, no reduction)')+' = <b>'+hx(x.v)+'</b>'+(k===3?'<br>03 · '+hx(v)+' = 02 · '+hx(v)+' ⊕ '+hx(v)+' = '+bn(x.v)+' ⊕ '+bn(v)+' = <b>'+hx(r)+'</b>':'')+'</div>';
+      return {q:'In GF(2⁸) with the AES polynomial x⁸ + x⁴ + x³ + x + 1 (0x11B), compute 0'+k+' · '+hx(v)+'. Answer in hex.<span class="zh-inline">MixColumns 里最常用的乘法，答案写十六进制。</span>',f:[['x','result (hex) =']],a:{x:r},hex:true,s:s}}}
+  };
+  var tabs=document.querySelector('#drill .dtabs'),cur='rsa',P0=null,ST=ld('ics-drill-stat')||{};
+  Object.keys(G).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=G[k].name;b.setAttribute('role','tab');tabs.appendChild(b)});
+  function stat(){var s=ST[cur]||{ok:0,n:0},all=0,ok=0;Object.keys(ST).forEach(function(k){all+=ST[k].n;ok+=ST[k].ok});
+    $('dstat').textContent='这一类：做对 '+s.ok+' / '+s.n+' 题 · 全部：'+ok+' / '+all+'（只记在这个浏览器）'}
+  function fresh(){P0=G[cur].gen();P0.checked=false;$('dq').innerHTML=P0.q;
+    $('dins').innerHTML=P0.f.map(function(f){return '<label><span>'+f[1]+'</span><input type="text" inputmode="'+(P0.hex?'text':'numeric')+'" autocomplete="off" data-f="'+f[0]+'"></label>'}).join('');
+    $('dres').textContent='';$('dres').className='dres';$('dsteps').open=false;$('dstepsBody').innerHTML=P0.s;
+    [].slice.call(tabs.children).forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.k===cur))});stat()}
+  function check(){var ok=0,tot=0,empty=0;
+    [].slice.call($('dins').querySelectorAll('input')).forEach(function(i){tot++;var t=i.value.trim().replace(/^0x/i,'');if(t===''){empty++;i.className='';return}
+      var v=P0.hex?parseInt(t,16):parseInt(t,10),good=v===P0.a[i.dataset.f];if(good)ok++;i.className=good?'ok':'bad'});
+    var r=$('dres');if(empty===tot){r.textContent='先填答案再检查。';r.className='dres';return}
+    if(!P0.checked){P0.checked=true;var s=ST[cur]||(ST[cur]={ok:0,n:0});s.n++;if(ok===tot)s.ok++;sv('ics-drill-stat',ST)}
+    if(ok===tot){r.textContent='✓ 全对！换一题继续，或者点开步骤对照写法。';r.className='dres good'}
+    else{r.textContent='✗ 对了 '+ok+' / '+tot+' 个。改完可以再检查，或点开“看步骤”找出哪一步出错。';r.className='dres bad'}
+    stat()}
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.k;fresh()});
+  $('dnew').addEventListener('click',fresh);$('dchk').addEventListener('click',check);
+  $('dins').addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+  fresh();
+})();
+
+</script>
 
 <!-- ======================= GLOSSARY ======================= -->
 <h2 id="glossary"><span class="pt">Review tools</span>Glossary<span class="hzh">术语表（英中对照）</span></h2>
