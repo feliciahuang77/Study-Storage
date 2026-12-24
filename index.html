@@ -253,7 +253,20 @@ function categoryOf(path) {
     const c = CATEGORIES.find(c => c.match.test(path));
     return c ? c.name : OTHER_CATEGORY;
 }
-const categoryRank = (name) => { const i = CATEGORIES.findIndex(c => c.name === name); return i < 0 ? CATEGORIES.length : i; };
+
+// 置顶分组：全仓库的游戏放第一位，各课程的目录页放第二位，默认展开；其余网页按上面的分类默认折叠。
+// 按「路径 + 标题」匹配。新游戏的文件名或标题里带 Game / 游戏 / 闯关 等字样就会自动进「游戏」。
+const PINNED = [
+    { name: '🎮 游戏 Games',    match: /\bgame\b|roguelike|\bquest\b|small-talk|\/learn\/|游戏|闯关|地牢|冥府/i },
+    { name: '🗂️ 目录 Contents', match: /(^|\/)index\.html?\b|目录/i },
+];
+const isPinned = (name) => PINNED.some(c => c.name === name);
+function groupOf(p) {
+    const c = PINNED.find(c => c.match.test(p.path + ' ' + p.title));
+    return c ? c.name : p.course;
+}
+const GROUP_ORDER = [...PINNED, ...CATEGORIES].map(c => c.name);
+const groupRank = (name) => { const i = GROUP_ORDER.indexOf(name); return i < 0 ? GROUP_ORDER.length : i; };
 
 // 根据关键字给卡片配图标；都不匹配时按文件名固定分配一个
 const ICON_RULES = [
@@ -375,7 +388,7 @@ function cardHTML(p, kw, base) {
             <div class="card-icon">${iconFor(p)}</div>
             <div class="card-body">
                 <div class="card-title">${highlight(p.title.replace(LEAD_EMOJI, ''), kw)}</div>
-                <div class="card-file">${highlight(p.name, kw)}</div>
+                <div class="card-file">${highlight(isPinned(p.category) ? p.course : p.name, kw)}</div>
             </div>
             <div class="card-arrow">›</div>
         </a>`;
@@ -383,7 +396,7 @@ function cardHTML(p, kw, base) {
 
 function render(base) {
     const kw = searchInput.value.trim().toLowerCase();
-    const shown = pages.filter(p => !kw || (p.title + ' ' + p.path + ' ' + p.category).toLowerCase().includes(kw));
+    const shown = pages.filter(p => !kw || (p.title + ' ' + p.path + ' ' + p.category + ' ' + p.course).toLowerCase().includes(kw));
     $('stats').textContent = pages.length ? `· 共 ${pages.length} 个网页` : '';
 
     if (!shown.length) {
@@ -391,23 +404,22 @@ function render(base) {
         return;
     }
 
-    // 按分类分组（德语 / 英语 / 数学 / 法律 / 软件安全 / ICS / 其他）
+    // 按分组显示（游戏 / 目录 / 德语 / 英语 / 数学 / 法律 / 软件安全 / ICS / 其他）
     const groups = new Map();
     shown.forEach(p => { const g = p.category; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); });
-    const keys = [...groups.keys()].sort((a, b) => categoryRank(a) - categoryRank(b));
+    const keys = [...groups.keys()].sort((a, b) => groupRank(a) - groupRank(b));
 
-    // 每个分类可折叠；收起状态记在本浏览器里。搜索时全部展开，方便看到结果
-    const collapsed = store.get('nav_collapsed', []);
+    // 每个分组可折叠，展开/收起记在本浏览器里；没动过的，置顶分组展开、其余收起。搜索时全部展开，方便看到结果
+    const saved = store.get('nav_open', {});
+    const isOpen = (k) => k in saved ? saved[k] : isPinned(k);
     listEl.innerHTML = keys.map(k => `
-        <details class="group" data-cat="${esc(k)}" ${kw || !collapsed.includes(k) ? 'open' : ''}>
+        <details class="group" data-cat="${esc(k)}" ${kw || isOpen(k) ? 'open' : ''}>
             <summary class="section-title"><span class="chev">›</span>${highlight(k, kw)} <span class="count">${groups.get(k).length}</span></summary>
             <div class="grid">${groups.get(k).map(p => cardHTML(p, kw, base)).join('')}</div>
         </details>
     `).join('');
     if (!kw) listEl.querySelectorAll('details.group').forEach(d => d.addEventListener('toggle', () => {
-        const set = new Set(store.get('nav_collapsed', []));
-        d.open ? set.delete(d.dataset.cat) : set.add(d.dataset.cat);
-        store.set('nav_collapsed', [...set]);
+        store.set('nav_open', { ...store.get('nav_open', {}), [d.dataset.cat]: d.open });
     }));
 }
 
@@ -468,7 +480,7 @@ async function showTree(tree, base) {
     pages = tree.map(t => {
         const parts = t.path.split('/');
         const name = parts.pop();
-        return { ...t, name, folder: parts.join('/'), category: categoryOf(t.path), title: prettyName(name) };
+        return { ...t, name, folder: parts.join('/'), course: categoryOf(t.path), title: prettyName(name) };
     });
     if (!pages.length) {
         listEl.innerHTML = `<div class="status"><span class="big">📂</span>仓库里还没有其他网页。<br>把 .html 文件上传到仓库，刷新就会出现在这里。</div>`;
@@ -476,10 +488,11 @@ async function showTree(tree, base) {
         return;
     }
     const isIndex = (p) => /(^|\/)index\.html?$/i.test(p.path) ? 0 : 1;   // 文件夹的目录页排在最前
-    const sortPages = () => pages.sort((a, b) => categoryRank(a.category) - categoryRank(b.category) || a.folder.localeCompare(b.folder, 'zh-CN') || isIndex(a) - isIndex(b) || a.title.localeCompare(b.title, 'zh-CN', { numeric: true }));
-    sortPages(); render(base); renderRecent(base);
+    const sortPages = () => pages.sort((a, b) => groupRank(a.category) - groupRank(b.category) || groupRank(a.course) - groupRank(b.course) || a.folder.localeCompare(b.folder, 'zh-CN') || isIndex(a) - isIndex(b) || a.title.localeCompare(b.title, 'zh-CN', { numeric: true }));
+    const arrange = () => { pages.forEach(p => { p.category = groupOf(p); }); sortPages(); };   // 分组要看标题，标题读到后再排一次
+    arrange(); render(base); renderRecent(base);
     await fillTitles(base);
-    sortPages(); render(base); renderRecent(base);
+    arrange(); render(base); renderRecent(base);
 }
 
 $('search-clear').onclick = () => { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); searchInput.focus(); };
