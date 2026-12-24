@@ -1,0 +1,24 @@
+.box.supp>.bh{cursor:pointer}
+.box.supp:not(.supp-open)>:not(.bh){display:none}
+body.supp-all .box.supp>:not(.bh){display:revert}
+body.soc-mode .box.supp.supp-open:not(.soc-open)>:not(.bh):not(.soc-think):not(.soc-reveal){display:none}
+.supp-tag{margin-left:8px;font-size:.72em;font-weight:600;padding:1px 7px;border-radius:10px;border:1px dashed currentColor;opacity:.75;white-space:nowrap}
+.box.supp:not(.supp-open)>.bh .supp-tag::after{content:" ▸ 点开"}
+body.supp-all .box.supp>.bh .supp-tag::after{content:""}
+.box.supp{opacity:.97}
+.idea.supp-idea>b:first-child{cursor:pointer}
+.idea.supp-idea:not(.supp-open)>:not(b:first-child){display:none}
+.idea.supp-idea:not(.supp-open)>b:first-child::after{content:"  ▸ 补充，点开";font-weight:400;font-size:.85em;opacity:.7}
+body.supp-all .idea.supp-idea>*{display:revert}
+body.supp-all .idea.supp-idea>b:first-child::after{content:""}
+#suppBtn[aria-pressed="true"]{outline:2px solid var(--accent,#e08a2c)}
+
+/* 🗂 sidebar */
+nav.toc a.tsec{color:var(--ink);font-weight:600;margin-top:6px}
+nav.toc a.tbox .dot{width:8px;height:8px}
+nav.toc a.tbox.tk-thm{color:var(--ink);font-weight:600}
+nav.toc a.tbox.tk-def{color:var(--ink);opacity:.85}
+nav.toc a.tbox.tk-minor{opacity:.5;font-size:11.5px}
+nav.toc a.tbox.tk-minor:hover{opacity:1}
+nav.toc a.tbox.tk-key{background:rgba(224,170,40,.14);border-left-color:#e0aa28;font-weight:700;opacity:1}
+nav.toc a.tbox.on{opacity:1}
