@@ -1,0 +1,191 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🛡️ Software Security 08 · Part II 辅导：SAST 复习与展示要求</title><style>
+:root{
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#ffffff; --soft:#f5f7fb;
+  --accent:#1f5fbf; --accent-soft:#e8f0fc; --warn:#b45309; --warn-soft:#fdf3e3;
+  --ok:#15803d; --ok-soft:#e8f6ec; --red:#b91c1c; --red-soft:#fdecec;
+  --code-bg:#0f1623; --code-ink:#e6edf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+    --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+    --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+    --code-bg:#0a0e16; --code-ink:#e6edf6;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+  --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+  --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.72}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+header.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:6px 0 6px}
+.subtitle{color:var(--muted);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+h2{font-size:21px;margin:38px 0 12px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.35;break-after:avoid}
+h3{font-size:17px;margin:24px 0 8px;break-after:avoid}
+h4{font-size:15.5px;margin:16px 0 6px;color:var(--accent);break-after:avoid}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent);word-break:break-all}
+.en{color:var(--muted);font-style:italic}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);break-inside:avoid}
+.box .t{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:4px;display:block}
+.box.orig{background:var(--soft)} .box.orig .t{color:var(--muted)}
+.box.note{background:var(--accent-soft);border-color:transparent} .box.note .t{color:var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:transparent} .box.warn .t{color:var(--warn)}
+.box.ok{background:var(--ok-soft);border-color:transparent} .box.ok .t{color:var(--ok)}
+.box.red{background:var(--red-soft);border-color:transparent} .box.red .t{color:var(--red)}
+.task{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:12px 16px 10px;margin:16px 0;break-inside:avoid}
+.task .tt{font-weight:700;font-size:16px;margin-bottom:4px}
+.task .tt span{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;break-inside:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+tr{break-inside:avoid}
+code{font-family:"JetBrains Mono","Consolas","DejaVu Sans Mono",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;break-inside:avoid}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.opt{list-style:none;padding-left:0}
+.opt li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0}
+.opt li.right{border-color:var(--ok);background:var(--ok-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr} h1{font-size:25px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft);break-inside:avoid}
+.card b{color:var(--accent)}
+footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--bg:#fff}
+  body{font-size:11pt;line-height:1.62}
+  main{max-width:none;padding:0}
+  .nav{display:none}
+  a{color:var(--accent);text-decoration:none}
+  h2{margin-top:26px}
+}
+
+:root{--ink:#2e2160;--muted:#7a6fa6;--line:rgba(120,100,200,.18);--soft:rgba(255,255,255,.72);
+ --accent:#6d56d6;--accent-soft:rgba(109,86,214,.10);--bgg:linear-gradient(160deg,#f6f3ff 0%,#ece5ff 55%,#f3e8ff 100%);--bg:#f3eeff;--code-bg:#1e1b4b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#f1f0ff;--muted:#a5a0c8;--line:rgba(255,255,255,.12);--soft:rgba(255,255,255,.06);
+ --accent:#a78bfa;--accent-soft:rgba(167,139,250,.15);--bgg:linear-gradient(160deg,#0f172a 0%,#1e1b4b 55%,#2e1065 100%);--bg:#1a1740;--code-bg:#0b0a24}}
+:root[data-theme="dark"]{--ink:#f1f0ff;--muted:#a5a0c8;--line:rgba(255,255,255,.12);--soft:rgba(255,255,255,.06);
+ --accent:#a78bfa;--accent-soft:rgba(167,139,250,.15);--bgg:linear-gradient(160deg,#0f172a 0%,#1e1b4b 55%,#2e1065 100%);--bg:#1a1740;--code-bg:#0b0a24}
+body{background:var(--bg);background-image:var(--bgg);background-attachment:fixed;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","WenQuanYi Zen Hei",Roboto,Arial,sans-serif}
+.topnav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+.topnav .in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.topnav .in::-webkit-scrollbar{display:none}
+.topnav a{flex:none;text-decoration:none;color:var(--muted);font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.topnav a.brand{color:var(--ink);font-weight:800;font-size:14px;padding-left:0}
+.topnav a.cur{background:var(--accent);color:#fff}
+.topnav a:not(.brand):not(.cur):hover{background:var(--accent-soft);color:var(--accent)}
+h1 .grad,.grad{background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.cover{border-bottom:none}
+.toc,.task,.card,.box.orig,table{background:var(--soft)}
+.task{border-left-color:var(--accent);box-shadow:0 4px 16px rgba(110,90,200,.08)}
+.task .tt span{background:var(--accent)}
+h2{border-left-color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+a.ccard{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 4px 16px rgba(110,90,200,.08);word-break:normal}
+a.ccard:hover{border-color:var(--accent)}
+a.ccard .n{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.05em}
+a.ccard .h{font-weight:700;margin:2px 0 4px;line-height:1.4}
+a.ccard .d{font-size:13px;color:var(--muted);line-height:1.5}
+a.ccard.mc{border-color:var(--accent);background:var(--accent-soft)}
+@media print{.topnav{display:none} body{background:#fff}}
+</style></head><body><nav class="topnav"><div class="in"><a class="brand" href="../">🛡️ Software Security</a><a class="" href="index.html">🏠 目录</a><a href="lecture/index.html">📖 讲义</a><a href="lecture/game/index.html">🎮 游戏</a><a class="" href="ex01-introduction.html">01 课程介绍</a><a class="" href="ex02-homework1-support.html">02 作业一辅导</a><a class="" href="ex03-homework2.html">03 作业二</a><a class="" href="ex04-owasp-top10.html">04 OWASP Top 10</a><a class="" href="ex05-project-part1.html">05 项目 Part I</a><a class="" href="ex06-pentest-tools.html">06 渗透测试工具</a><a class="" href="ex07-project-part2-sast.html">07 项目 Part II</a><a class="cur" href="ex08-sast-recap.html">08 SAST 复习</a><a class="" href="mc8-quiz-review.html">08 MC8 测验</a><a class="" href="ex09-project-part3-dast-sca.html">09 项目 Part III</a><a href="mc-review.html">✏️ MC 练习</a></div></nav><main>
+<header class="cover"><div class="kicker">Software Security · WS 2026/27 · 08</div>
+<h1><span class="grad">08</span> Part II 辅导：SAST 复习与展示要求</h1>
+<p class="subtitle">Recap for Project Part II — Part II 展示要求；静态分析与假阳性；工具一览；方法总览</p>
+<div class="meta"><span class="chip">课次 <b>2026-12-02</b></span><span class="chip">BTU Cottbus-Senftenberg</span><span class="chip">Lambers · Kosiol</span><span class="chip"><a href="pdf/ex08-sast-recap.pdf">PDF 版</a></span></div></header>
+<nav class="toc"><b>本章目录</b><ol><li>通知：下周的 Part II 展示</li><li>复习：静态分析与 SAST</li><li>怎样识别假阳性</li><li>自动静态分析能发现的问题</li><li>SAST 工具一览</li><li>方法总览</li><li>讲解：展示准备清单</li></ol></nav>
+<p>这次课的主要内容是为项目 Part II 做复习，外加一次选择题测验（<a href="mc8-quiz-review.html">MC8 解析</a>）和作业二 Task 2（单个 CWE）展示的继续。第 2–6 节的幻灯片都标着 “Repetition”，更完整的讲解在<a href="lecture/ch4-detecting-vulnerabilities.html#sast">讲义 IV.3</a>。</p>
+
+<h2>1. 通知：下周的 Part II 展示</h2>
+<div class="box warn"><span class="t">时间与形式</span>2026-12-09 的练习课是<b>线下</b>课，<b>9:00</b> 开始。展示前要在 Moodle 的<b>名单上登记</b>。</div>
+<div class="task"><div class="tt"><span>Task 1 + 2</span>工具选择与报告比较（合并展示）</div>
+<ul><li>希望全班覆盖多种不同的工具。</li>
+<li>希望简短<b>演示</b>至少一个工具，展示它的用法和能力。</li>
+<li>然后总结发现的<b>差异与共同点</b>。</li></ul></div>
+<div class="task"><div class="tt"><span>Task 3</span>报告分析</div>
+<ul><li>希望真阳性和假阳性的例子都有。</li>
+<li>先展示一条报告，再<b>论证</b>为什么它是真 / 假阳性。</li>
+<li>如果报告里有帮助你判断的信息，指出是哪些。</li></ul></div>
+<div class="task"><div class="tt"><span>Task 4</span>LLM 分析</div>
+<ul><li>说明用 LLM 分析了哪个（些）文件。</li>
+<li>总结工具报告与 LLM 报告的差异。</li></ul></div>
+<p>任务原文见 <a href="ex07-project-part2-sast.html">07 项目 Part II</a>。</p>
+
+<h2>2. 复习：静态分析与 SAST</h2>
+<div class="table-wrap"><table>
+<tr><th>人工静态分析 <span class="en">Human-based SA</span></th><th>自动静态分析 <span class="en">Automatic SA</span></th></tr>
+<tr><td>靠人<b>目视检查</b>开发产物，找出错误、违反开发标准之处和其他问题（IEEE 610.12-1990）</td><td>针对能<b>自动</b>检测的特定问题：违反编码规范、未捕获的运行时异常、冗余代码、变量使用不当、除以零、内存泄漏……</td></tr>
+<tr><td>→ 代码评审，讲义 IV.6</td><td>→ 用于安全漏洞就是 SAST，讲义 IV.3</td></tr>
+</table></div>
+<div class="box orig"><span class="t">定义 · SAST（OWASP ASVS 4.0.3）</span>Technologies designed to analyze application source code, byte code and binaries for coding and design conditions that are indicative of security vulnerabilities.</div>
+<ul>
+<li>SAST 在应用<b>不运行</b>的状态下，“由内而外”（inside out）地分析它。</li>
+<li>技术从基于<b>规则 / 模式</b>，到更彻底的<b>数据流</b>分析都有。</li>
+<li>大多数工具可以配置要检查哪些漏洞类型。</li>
+</ul>
+
+<h2>3. 怎样识别假阳性</h2>
+<p>课件列出 SAST 工具误报的三种原因 [Williams22]。右列是整理时补充的讲解，可以直接当作论证思路。</p>
+<div class="table-wrap"><table>
+<tr><th>工具可能……</th><th>讲解：你要在代码里找的证据</th></tr>
+<tr><td><b>认不出过滤器</b>：报了动态 SQL 查询，却没看到输入中的元字符已被过滤</td><td>找到输入到查询之间的校验、转义或参数化，并说明它对这个输入确实有效</td></tr>
+<tr><td><b>认不出不可能的路径</b>：<code>a=3, b=5 … if (a&lt;b) …</code></td><td>说明变量在这一点只能取哪些值，所以某个分支永远（不）执行。例子中 <code>a&lt;b</code> 恒为真，它的 else 分支到不了</td></tr>
+<tr><td><b>看不懂连接一定会被关闭</b>（由程序逻辑保证）</td><td>指出在哪里关闭，例如 <code>finally</code>、<code>with</code> 或框架的依赖清理</td></tr>
+</table></div>
+
+<h2>4. 自动静态分析能发现的问题</h2>
+<div class="table-wrap"><table>
+<tr><th>缺陷 [Zheng+06]</th><th>可能的后果</th></tr>
+<tr><td>可能使用空指针；（可能）把空指针传给函数；空指针解引用</td><td>应用崩溃</td></tr>
+<tr><td>可能的越界访问 <span class="en">Access out-of-bounds</span></td><td>缓冲区溢出攻击；拒绝服务</td></tr>
+<tr><td>可疑的 <code>;</code></td><td>数据畸形；跨站脚本（XSS）</td></tr>
+<tr><td>与 switch 表达式类型不匹配</td><td>崩溃，例如用户给了浮点数而不是布尔值</td></tr>
+<tr><td>可能除以 0</td><td>崩溃；拒绝服务</td></tr>
+<tr><td>无法识别的格式</td><td>格式化字符串漏洞；数据畸形</td></tr>
+<tr><td>错误的输出消息</td><td>可打印出系统信息的 XSS</td></tr>
+</table></div>
+
+<h2>5. SAST 工具一览</h2>
+<div class="table-wrap"><table>
+<tr><th>非商业</th><th>商业</th></tr>
+<tr><td>CodeQL、Horusec、Insider、Semgrep、ShiftLeft Scan、SonarQube、SpotBugs（配 FindSecurityBugs 插件）、Visual Code Grepper</td><td>CAST AIP、Kiuwan Code Security、Micro Focus Fortify、Parasoft Jtest、ShiftLeft SAST、Synopsys Coverity、WhiteSource SAST（原 Xanitizer，有免费试用）</td></tr>
+</table></div>
+<p>课件给的来源：<a href="https://owasp.org/www-project-benchmark/">OWASP Benchmark</a>、<a href="https://community.owasp.org/Source_Code_Analysis_Tools">OWASP Source Code Analysis Tools</a>。</p>
+
+<h2>6. 方法总览</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>生命周期阶段</th><th>静态 / 动态</th><th>自动 / 人工</th><th>黑盒 / 白盒</th><th>sound / complete</th></tr>
+<tr><td><b>渗透测试</b></td><td>部署</td><td>动态</td><td>通常人工，需要运行系统</td><td>通常黑盒</td><td>通常 complete，unsound</td></tr>
+<tr><td><b>SAST</b></td><td>编码</td><td>静态</td><td>自动，但需要人工分诊（triaging）</td><td>白盒</td><td>可能 sound，incomplete</td></tr>
+</table></div>
+<p>Part III 要比较四种方法，加上 DAST 和 SCA 的完整表见 <a href="ex09-project-part3-dast-sca.html">09 项目 Part III</a>。sound 与 complete 的含义见 <a href="mc8-quiz-review.html">MC8 解析</a>。</p>
+
+<h2>7. 讲解：展示准备清单</h2>
+<div class="box note"><span class="t">Task 3 一条告警的讲法</span>
+<ol><li>展示告警原文：工具、规则、文件与行号、严重度。</li>
+<li>展示对应代码，指出输入从哪里来、在哪里被使用。</li>
+<li>给出判断和理由。假阳性对照第 3 节的三种原因；真阳性给出 CWE 和利用结果。</li>
+<li>说明报告里哪条信息最有用，例如数据流路径、规则说明或 CWE 编号。</li></ol></div>
+
+<footer>根据 SW-SEC-2627-Ex-08 课件整理。标注“讲解 / 提示”的内容是整理时补充的说明，不属于原课件，请以课件与老师说明为准。<div class="nav"><a href="ex07-project-part2-sast.html">← 07 项目 Part II</a><a href="mc8-quiz-review.html">08 MC8 测验 →</a></div></footer>
+</main><script>try{document.querySelector(".topnav .cur").scrollIntoView({inline:"center",block:"nearest"})}catch(e){}</script></body></html>
