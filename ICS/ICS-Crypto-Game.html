@@ -653,6 +653,67 @@ svg.crow.hopin{animation:hopin .6s ease-out}
 .sponge .blocks i{font-style:normal;font-family:var(--f-mono);font-size:.75rem;padding:3px 6px;border-radius:6px;background:#2a1e18;border:1px solid #e0a94a;animation:absorb 2.8s ease-in-out infinite}
 @keyframes absorb{0%,60%,100%{transform:none}30%{transform:translateY(-14px);background:#5a3a6a}}
 @media (prefers-reduced-motion:reduce){.cube{transition:none}.sweep,.peek,.corr .walker.away,.cfly,.tfl,.twl,.torch,.vis{animation:none}}
+
+/* derivation levels */
+.xbins.x3{grid-template-columns:1fr 1fr 1fr}.xbins.x3 .xbin{min-height:110px;padding:6px}.xbins.x3 .xchip{font-size:.78rem;padding:4px 6px}
+@media(max-width:420px){.xbins.x3{grid-template-columns:1fr}.xbins.x3 .xbin{min-height:64px;flex-direction:row;flex-wrap:wrap}.xbins.x3 .xbin b{width:100%}}
+table.dtab td{text-align:left;padding:5px 8px;font-size:12.5px;white-space:nowrap}table.dtab th{text-align:right}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo2>div{border:1.5px solid var(--line2);border-radius:12px;padding:8px;background:rgba(0,0,0,.3);font-size:.82rem;line-height:1.55}.duo2 b{color:var(--gold2)}
+@media(max-width:380px){.duo2{grid-template-columns:1fr}}
+/* calculator */
+.calcw{margin:12px auto 0;max-width:440px;border:1.5px solid var(--line2);border-radius:14px;background:rgba(0,0,0,.35)}
+.calcw>summary{cursor:pointer;padding:10px 14px;font-weight:600;color:var(--gold2);list-style:none}.calcw>summary::-webkit-details-marker{display:none}
+.calcw textarea{display:block;width:calc(100% - 20px);margin:0 10px 10px;background:#0b0706;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;font:14px/1.5 var(--f-mono);resize:vertical}
+.calc{padding:0 10px 10px}.cdisp{background:#0b0706;border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:right;font-family:var(--f-mono);min-height:52px}
+.cexp{display:block;color:var(--dim);font-size:.85rem;min-height:1.2em;word-break:break-all}.cres{font-size:1.35rem;color:var(--soul)}.cres.err{color:var(--blood)}
+.ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.ckeys button{min-height:44px;border-radius:10px;background:linear-gradient(180deg,#3b2b21,#2a1e18);border:1.5px solid var(--line2);box-shadow:0 2px 0 #0a0605;font:600 1.05rem var(--f-mono);color:var(--ink)}
+.ckeys button.op{color:var(--gold2)}.ckeys button.eq{grid-column:span 5;background:linear-gradient(180deg,#245a4e,#173a33);border-color:var(--soul)}
+.ckeys button:active{transform:translateY(2px);box-shadow:none}.cnote{font-size:.72rem;color:var(--mute);margin-top:6px;text-align:center}
+/* mock exam */
+.exhome{margin-top:10px}
+.exbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:8px 4px;background:linear-gradient(180deg,var(--bg,#120c0a) 70%,transparent)}
+.extime{font:700 1.3rem var(--f-mono);color:var(--soul)}.extime.low{color:var(--blood);animation:exp 1s infinite}@keyframes exp{50%{opacity:.55}}
+.exn{color:var(--dim);font-size:.9rem}
+.exdots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:4px 0 10px}
+.exd{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line2);background:#1a1310;font:600 .8rem var(--f-mono);color:var(--dim);position:relative}
+.exd.done{background:#2c3a2a;color:var(--ink);border-color:#6a8a5a}.exd.cur{border-color:var(--gold2);box-shadow:0 0 8px rgba(255,217,138,.5);color:#fff}
+.exd.fl::after{content:"⚑";position:absolute;top:-8px;right:-4px;font-size:.75rem;color:var(--ember)}
+.exq{border:2px solid var(--c);border-radius:16px;padding:12px;background:rgba(0,0,0,.35)}.exq>small{color:var(--c);font-size:.78rem}
+.exqq{margin:6px 0 10px;line-height:1.65}.exqq code{font-family:var(--f-mono);background:#0b0706;padding:1px 5px;border-radius:5px;color:var(--gold2);word-break:break-all}
+.exqq .scroll{margin-top:8px}
+.exch{max-height:none}.exch button.sel{border-color:var(--gold2);background:#4a3418;color:#fff1cf}
+.exf{display:grid;gap:8px}.exf label{display:flex;align-items:center;gap:10px}.exf label span{min-width:56px;color:var(--gold);font-family:var(--f-mono);text-align:right}
+.exf input{flex:1;min-height:46px;border-radius:12px;background:#0b0706;border:1.5px solid var(--line2);color:var(--ink);font:600 1.15rem var(--f-mono);padding:0 12px;min-width:0}
+.exf input:focus{outline:none;border-color:var(--gold2)}
+.exnav{flex-wrap:wrap}.btn.on{border-color:var(--ember);color:var(--ember)}.btn[disabled]{opacity:.4}
+.exmodes{display:grid;gap:10px;margin-top:12px}
+.exm{display:block;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line2);background:linear-gradient(180deg,#2e2119,#1d1511)}
+.exm b{display:block;color:var(--gold2);font-size:1.05rem}.exm span{color:var(--dim);font-size:.85rem}
+button.exm:first-child{border-color:var(--gold)}
+.exrb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.exrb .btn{min-height:38px;padding:0 10px;font-size:.85rem;color:var(--c)}
+.exhist div{display:grid;grid-template-columns:70px 1fr auto;gap:8px;padding:6px 4px;border-bottom:1px solid var(--line);font-size:.88rem}.exhist b{color:var(--gold2)}
+.exres{text-align:center}.exsc b{display:block;font:400 3.2rem var(--f-brush);color:var(--gold2)}.exsc span{color:var(--dim)}
+.exrooms{display:grid;gap:6px}
+.exr{display:grid;grid-template-columns:100px 1fr 48px;align-items:center;gap:8px;font-size:.86rem}.exr span{color:var(--c)}.exr b{text-align:right;font-family:var(--f-mono);font-size:.8rem}
+.exr .bar{display:block;height:12px;border-radius:7px;background:#0b0706;border:1px solid var(--line);overflow:hidden;align-items:initial}
+.exr .bar i{display:block;height:100%;background:var(--c);border-radius:7px}.exr.weak b{color:var(--blood)}
+.exlist{display:grid;gap:8px}
+.exi{border:1.5px solid var(--line2);border-radius:12px;padding:8px 10px;background:rgba(0,0,0,.3)}.exi.ok{border-color:#3f6a5c}.exi.no{border-color:#7a2a30}
+.exi summary{cursor:pointer;font-weight:600}.exi summary small{color:var(--mute);font-weight:400;margin-left:6px}.exi.ok summary{color:var(--soul)}.exi.no summary{color:#ff8a94}
+.exi p{font-size:.88rem;line-height:1.6}.exsol{font-size:.88rem;line-height:1.65;background:#16120e;border-left:3px solid var(--soul);padding:6px 10px;border-radius:0 10px 10px 0;margin-bottom:8px}
+/* study plan */
+.pcd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px;border:1.5px solid var(--line2);border-radius:14px;background:rgba(0,0,0,.35)}
+.pcd input{background:#0b0706;color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:6px;font:inherit;margin-left:6px}
+.pcd b{font:400 1.6rem var(--f-brush);color:var(--gold2)}.pcd b.low{color:var(--ember)}.pcd span{color:var(--dim);font-size:.85rem}
+.ptoday{display:grid;gap:8px}.pt{border:2px solid var(--c);border-radius:14px;padding:10px;background:rgba(0,0,0,.3)}.pt b{color:var(--c)}.pt span{display:block;color:var(--dim);font-size:.82rem;margin:2px 0 6px}
+.pt .acts{justify-content:flex-start;margin:0}.pt .btn{min-height:40px;font-size:.85rem;padding:0 12px}
+.pask{display:grid;grid-template-columns:1fr auto;gap:8px}.pask textarea{grid-column:1/-1;background:#0b0706;color:var(--ink);border:1.5px solid var(--line2);border-radius:12px;padding:8px;font:inherit;resize:vertical}
+.pask select{background:#0b0706;color:var(--ink);border:1.5px solid var(--line2);border-radius:12px;padding:0 8px;min-height:46px;font:inherit}
+.plist{display:grid;gap:6px;margin-top:10px}.plist em{color:var(--mute);text-align:center}
+.pq{display:grid;grid-template-columns:40px 1fr 36px;gap:6px;align-items:start;padding:8px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25)}
+.pq p{margin:2px 0 0;line-height:1.5;white-space:pre-wrap;word-break:break-word}.pq small{color:var(--mute);font-size:.75rem}.pq.done p{text-decoration:line-through;color:var(--mute)}
+.pck,.pdel{min-height:40px;font-size:1.3rem;color:var(--gold2)}.pdel{color:var(--mute);font-size:1rem}
 </style>
 </head>
 <body>
@@ -859,7 +920,7 @@ function play(id, fresh) {
  const variant = fresh ? 1 : 0;
  const p = L.gen ? L.gen(variant) : {};
  p.L = L;
- const steps = buildSteps(L, p); steps.forEach(st => { if (st.k === 'ch' && !st.two && !st.keep) { const o = typeof st.o === 'function' ? st.o(p) : st.o; st._perm = shuf(o.map((_, j) => j)) } });
+ const steps = buildSteps(L, p); steps.forEach(st => { if ((st.k === 'ch' && !st.two || st.k === 'seq') && !st.keep) { const o = typeof st.o === 'function' ? st.o(p) : st.o; st._perm = shuf(o.map((_, j) => j)) } });
  G = { L, p, steps, i: 0, log: [], hints: 0, wrong: 0, sWrong: 0, showHint: false, input: '', seq: [], bits: '', tb: [], variant, done: false, fresh: false };
  render();
  mainEl.scrollTop = 0;
@@ -951,7 +1012,7 @@ function renderDock(st) {
   h = `<div class="ch ${st.two ? 'two' : ''}">${(st._perm || o.map((_, j) => j)).map(j => `<button data-c="${j}">${o[j]}</button>`).join('')}</div>`;
  } else if (k === 'seq') {
   const o = st.o;
-  h = `<div class="seqv">${G.seq.length ? G.seq.map(j => `<span>${o[j]}</span>`).join('') : `<em style="color:var(--mute);font-size:.9rem">${tt('按顺序点下面的选项', 'Tap the options below in order')}</em>`}</div><div class="ch two">${o.map((x, j) => `<button data-s="${j}" ${G.seq.includes(j) ? 'disabled style="opacity:.35"' : ''}>${x}</button>`).join('')}</div><div class="dockrow" style="margin-top:8px"><button class="btn" data-k="undo">${tt('撤销', 'Undo')}</button><button class="btn go" data-k="ok">${tt('确认', 'Check')}</button></div>`;
+  h = `<div class="seqv">${G.seq.length ? G.seq.map(j => `<span>${o[j]}</span>`).join('') : `<em style="color:var(--mute);font-size:.9rem">${tt('按顺序点下面的选项', 'Tap the options below in order')}</em>`}</div><div class="ch two">${(st._perm || o.map((_, j) => j)).map(j => `<button data-s="${j}" ${G.seq.includes(j) ? 'disabled style="opacity:.35"' : ''}>${o[j]}</button>`).join('')}</div><div class="dockrow" style="margin-top:8px"><button class="btn" data-k="undo">${tt('撤销', 'Undo')}</button><button class="btn go" data-k="ok">${tt('确认', 'Check')}</button></div>`;
  } else if (k === 'tap') {
   h = `<div class="tapnote">${st.n ? (G.tb.length ? tt(`已点：<b>${G.tb.join(' · ')}</b>（再点一次可取消）`, `Picked: <b>${G.tb.join(' · ')}</b> (tap again to undo)`) : tt(`在上面的图里依次点 ${st.n} 下`, `Tap ${st.n} times in the picture above`)) : st.note || tt('在上面的图里点选答案', 'Tap your answer in the picture above')}</div>`;
  } else if (k === 'lock') {
@@ -1060,7 +1121,7 @@ function submit(raw) {
 function route() {
  const h = location.hash.slice(1);
  closeModal();
- if (h === 'relics') relicsPage(); else if (h === 'clues') cluesPage(); else if (h === 'terms') termsPage(); else if (h === 'ach') achPage();
+ if (h === 'relics') relicsPage(); else if (h === 'clues') cluesPage(); else if (h === 'terms') termsPage(); else if (h === 'ach') achPage(); else if (h === 'exam') examPage(); else if (h === 'plan') planPage();
  else if (h.startsWith('r-')) realm(h.slice(2));
  else if (h.startsWith('l-')) play(h.slice(2));
  else home();
@@ -1207,6 +1268,9 @@ const ACH = [
  { id: 'banish5', ic: 'candle', n: ['驱影人', 'Shadow Chaser'], d: ['把偷看的蚀影赶走 5 次', 'Chase off the peeking Blot 5 times'] },
  { id: 'terms20', ic: 'feather', n: ['双语学徒', 'Bilingual Apprentice'], d: ['收集 20 个专有名词', 'Collect 20 technical terms'] },
  { id: 'termsall', ic: 'tablet', n: ['冥府辞典', 'Lexicon of the Crypta'], d: ['收集全部专有名词', 'Collect every technical term'] },
+ { id: 'exam1', ic: 'hourglass', n: ['掐表应考', 'Against the clock'], d: ['交一份模拟考卷', 'Hand in a mock exam'] },
+ { id: 'exam80', ic: 'seal', n: ['胸有成竹', 'Exam ready'], d: ['完整模拟考拿到 80% 以上', 'Score 80% or more on a full mock exam'] },
+ { id: 'ask3', ic: 'feather', n: ['不懂就问', 'Ask early'], d: ['在问题清单里记下 3 个问题', 'Write down 3 questions to ask'] },
  { id: 'relics', ic: 'chalice', n: ['收藏家', 'Collector'], d: ['集齐全部遗物', 'Collect every relic'] },
  { id: 'master', ic: 'crown', n: ['冥府之主', 'Master of the Crypta'], d: ['每一关都拿满 3 簇魂火', '3 flames on every level'] }
 ].concat(REALMS.map(r => r.id).map(r => ({ id: 'room_' + r, ic: 'door', room: r, n: null, d: null })));
@@ -1231,7 +1295,8 @@ function achCheck() {
   first: () => relicsN() >= 1, perfect: () => LV.some(l => S.stars[l.id] === 3), streak3: () => (st.streak || 0) >= 3,
   nohint10: () => Object.keys(st.nohint || {}).length >= 10, random5: () => (st.random || 0) >= 5, lens3: () => Object.keys(S.lens || {}).length >= 3,
   decrypt10: () => has('解密').filter(l => S.stars[l.id]).length >= 10, attacker: () => has('攻击').every(l => S.stars[l.id]),
-  keys3: () => keysN() >= 3, keys7: () => keysN() >= REALMS.length, letters10: () => Object.keys(S.letters || {}).length >= 10, letters: () => LV.every(l => (S.letters || {})[l.id]), relics: () => relicsN() >= LV.length, diary: () => REALMS.every(r => (S.chest || {})[r.id]), trial3: () => Object.keys(S.trial || {}).length >= 3, banish5: () => (st.banish || 0) >= 5, terms20: () => termsN() >= 20, termsall: () => termsN() >= TERMS.length, master: () => LV.every(l => S.stars[l.id] === 3)
+  keys3: () => keysN() >= 3, keys7: () => keysN() >= REALMS.length, letters10: () => Object.keys(S.letters || {}).length >= 10, letters: () => LV.every(l => (S.letters || {})[l.id]), relics: () => relicsN() >= LV.length, diary: () => REALMS.every(r => (S.chest || {})[r.id]), trial3: () => Object.keys(S.trial || {}).length >= 3, banish5: () => (st.banish || 0) >= 5, terms20: () => termsN() >= 20, termsall: () => termsN() >= TERMS.length, master: () => LV.every(l => S.stars[l.id] === 3),
+  exam1: () => (S.exams || []).length >= 1, exam80: () => (S.exams || []).some(e => e.mode === 'full' && e.ok / e.n >= .8), ask3: () => (S.asks || []).length >= 3
  };
  ACH.forEach(a => { if (got[a.id]) return; const ok = a.room ? lvIn(a.room).every(l => S.stars[l.id]) : test[a.id](); if (ok) { got[a.id] = Date.now(); fresh.push(a) } });
  if (fresh.length) persist();
@@ -1484,6 +1549,7 @@ function home() {
  <p class="rule">${tt('每间密室有四面墙，左右滑动或点箭头转身。<b>架子</b>上的物件是谜题，解开得到遗物；在场景里找<b>火柴</b>点亮蜡烛，烛光会照出藏起来的<b>铜钥匙</b>；钥匙开抽屉、<b>放大镜</b>照铭文、翻开<b>画框</b>，能找到 3 条<b>线索</b>；箱子上的<b>密码锁</b>藏着一页日记。过一半谜题、找齐 3 条线索就拿到房间<b>钥匙</b>，但开门前还得闯过<b>蚀影</b>的限时考验。文字里<span class="tdemo">发金光</span>的是专有名词：点一下听英文读音，并收进线索簿的“术语”页。', 'Each chamber has four walls: swipe or tap the arrows to turn. Objects on the <b>shelves</b> are puzzles that win relics. Find <b>matches</b> to light the candle, and its light shows where the <b>brass key</b> hides; the key opens the drawer, the <b>lens</b> reads the inscription, the <b>painting</b> tilts, giving 3 <b>clues</b>; the chest’s <b>combination lock</b> guards a diary page. Solve half the puzzles and find the 3 clues to earn the room’s <b>key</b>, then get past the <b>Blot</b>’s timed trial at the door. Words that <span class="tdemo">glow gold</span> are technical terms: tap one to hear it read aloud and keep it in the clue book’s Terms page.')}</p></details>
  <div class="stats"><div><b>${keysN()}/${REALMS.length}</b><span>${tt('房间钥匙', 'keys')}</span></div><div><b>${done}/${LV.length}</b><span>${tt('遗物', 'relics')}</span></div><div><b>${cluesN()}/${REALMS.length * 3}</b><span>${tt('线索', 'clues')}</span></div><div><b>${got}/${tot}</b><span>${tt('魂火', 'flames')}</span></div></div>
  <div class="ctl"><button class="btn" data-go="#relics">${ART.relic('chalice', 22)}${tt('遗物柜', 'Relics')}</button><button class="btn" data-go="#clues">${ART.relic('scroll', 22)}${tt('线索簿', 'Clue book')} <small>${tt('术语', 'terms')} ${termsN()}/${TERMS.length}</small></button><button class="btn" data-go="#ach">${ART.relic('crest', 22)}${tt('成就', 'Achievements')} ${achN}/${ACH.length}</button></div>
+ <div class="ctl exhome"><button class="btn go" data-go="#exam">${ART.relic('hourglass', 22)}${tt('模拟考场', 'Mock exam')}${SAVE.exam && !SAVE.exam.done ? ` <small>${tt('进行中', 'in progress')}</small>` : ''}</button><button class="btn" data-go="#plan">${ART.relic('clock', 22)}${tt('复习计划 · 问题清单', 'Study plan · questions')}${(SAVE.asks || []).filter(q => !q.done).length ? ` <small>${(SAVE.asks || []).filter(q => !q.done).length}</small>` : ''}</button></div>
  <h2 class="sect">${tt('冥府地图', 'Map of the Crypta')}</h2>
  <div class="path" id="mpath"><div class="wtok" id="wtok">${walkerSVG()}</div>${REALMS.map((r, j) => { const ls = lvIn(r.id), n = ls.filter(l => SAVE.stars[l.id]).length, open = roomOpen(r.id), key = keyOf(r.id), esc = lvIn(r.id).every(l => SAVE.stars[l.id]); return `<button class="room ${open ? '' : 'locked'} ${key ? 'haskey' : ''}" style="--c:${r.c}" data-room="${r.id}"><div class="dr">${ART.relic('door', 58)}${open ? '' : `<span class="pl">${ART.padlock()}</span>`}</div><div class="tx"><div class="no">${tt('第 ' + (j + 1) + ' 间', 'Chamber ' + (j + 1))}</div><h3>${rName(r)}</h3><div class="s">${rSub(r)}</div><div class="badges"><span>${ART.relic('star', 16)} ${n}/${ls.length}</span><span>${ART.relic('scroll', 16)} ${cluesOf(r.id).length}/3</span><span class="${key ? 'k on' : 'k'}">${ART.relic('key', 16)} ${key ? tt('钥匙到手', 'key won') : tt('未得钥匙', 'no key yet')}</span>${esc ? `<span class="k on">${tt('全通', 'cleared')}</span>` : ''}</div></div></button>${j < REALMS.length - 1 ? '<div class="step" aria-hidden="true"></div>' : ''}` }).join('')}</div>
  <div class="ctl" style="margin-top:18px"><button class="btn" id="rnd">${tt('随机挑一关', 'Random level')}</button>${bgmBtn()}<button class="btn" id="snd" aria-pressed="${sndOn()}">${sndOn() ? tt('🔔 音效：开', '🔔 Sound: on') : tt('🔕 音效：关', '🔕 Sound: off')}</button>${langBtn()}</div>
@@ -4440,6 +4506,445 @@ WHY.birthday = ['我的输出位数要是你想要强度的两倍，因为碰撞
 WHY.mdpad = ['我只会压一块定长的东西，所以把消息切块、一节一节链起来。最后一节塞一个 1 再补 0，是为了分得清消息在哪儿结束；车尾写上长度，是为了让不同长度的消息永远填不成同一列车，这样只要我的压缩函数不撞，整条链就不撞。', 'I can only compress one fixed-size block, so I cut the message into blocks and chain them. The 1 and the zeros mark where the message ends; the length at the tail keeps messages of different lengths from ever padding into the same train, so if my compression function never collides, neither does the chain.'];
 WHY.lenext = ['我把最后的心跳直接当答案交了出去，因为这样最快。可这也意味着：谁拿到答案，谁就能从那一拍接着跳。所以要盖章时，请用 HMAC 把我包两层，或者去找那块从不露出底层的海绵。', 'I hand out my last heartbeat as the answer because it is fastest. But whoever holds the answer can keep beating from there. So when you stamp something, wrap me twice with HMAC, or go to the sponge that never shows its lower half.'];
 WHY.sponge = ['我故意藏起 c 位：吸收时它们被搅进去，挤出时它们从不露面。你看到的只是表面，永远拼不回整个状态，所以没有长度扩展；c 越大，想撞我就越难。想要多长的输出，我就挤多久。', 'I hide c bits on purpose: they are stirred in while absorbing and never shown while squeezing. You only see the surface and can never rebuild the whole state, so there is no length extension; the larger c, the harder I am to collide. Need a longer output? I just keep squeezing.'];
+
+/* ===== Understand, don't memorise: compare constructions and rebuild the proofs yourself ===== */
+/* a sequence step whose lines arrive shuffled; the answer is the order of the chain */
+const chainStep = (tag, q, lines, w, h) => ({ k: 'seq', tag, q, o: lines, a: lines.map((_, j) => j), w, h });
+
+/* ---- Merkle–Damgård vs the sponge (Ex6 Task 1–3): sort the properties, then derive the numbers ---- */
+const MDS = [
+ ['cf', ['压缩函数一块块迭代链值', 'A compression function iterates a chaining value block by block'], 'M'],
+ ['len', ['填充的最后写入消息长度（MD 强化）', 'Padding ends with the message length (MD strengthening)'], 'M'],
+ ['ext', ['H(k‖m) 会被长度扩展', 'H(k‖m) can be length-extended'], 'M'],
+ ['ex', ['例子：MD5、SHA-1、SHA-256', 'Examples: MD5, SHA-1, SHA-256'], 'M'],
+ ['rc', ['状态分成速率 r 和容量 c', 'State split into rate r and capacity c'], 'S'],
+ ['abs', ['先吸收，再挤出', 'Absorb, then squeeze'], 'S'],
+ ['var', ['输出可以任意长（SHAKE）', 'Output of any length (SHAKE)'], 'S'],
+ ['perm', ['核心是一个固定置换 Keccak-f，不需要压缩函数', 'Built on a fixed permutation Keccak-f, no compression function'], 'S'],
+ ['pad', ['都要先填充到块长的整数倍', 'Both pad to a whole number of blocks'], 'B'],
+ ['iter', ['都按块依次处理消息', 'Both process the message block by block'], 'B']
+];
+lv({
+ id: 'mdsponge', realm: 'hash', name: '两座工坊：MD 与海绵', tags: ['概念', '推导'], blurb: '不背公式：比结构，再自己推出数字',
+ story: '井底有两座工坊。左边的老工坊用一台压缩机，一块接一块地把链值往前推；右边的新工坊泡着一块 1600 位的海绵，只露出表面。守井人说：看懂它们怎么造的，数字自己就出来了。',
+ brief: `<p>学长的建议：别死背 MD5 的轮函数，要懂<b>构造</b>。这一关先把 Merkle–Damgård（MD5、SHA-1、SHA-2）和海绵（Keccak / SHA-3）的特征分开，再从构造出发<b>推导</b>块数、r 和安全强度。</p>`,
+ gen(v) {
+  const L1 = v ? pick([300, 448, 447, 700, 1000, 1500, 2000]) : 1000;
+  const d = v ? pick([224, 256, 384, 512]) : 256;
+  return { val: () => 1, bin: {}, ans: Object.fromEntries(MDS.map(m => [m[0], m[2]])), L1, d };
+ },
+ steps: p => {
+  const nMD = Math.ceil((p.L1 + 65) / 512), c = 2 * p.d, r = 1600 - c, nS = Math.ceil((p.L1 + 4) / r);
+  return [
+   { k: 'act', tag: tt('分类', 'sort'), q: tt('把 10 张特征卡拖进“MD 结构”“海绵”或“两者都有”（也可以先点卡，再点格子）。', 'Drag the 10 feature cards into “Merkle–Damgård”, “Sponge” or “Both” (or tap a card, then a box).'), a: q => MDS.every(m => q.bin[m[0]] === m[2]), note: tt('全部放好后点确认', 'Place all of them, then check'), h: tt('问自己：它靠什么搅拌？MD 靠压缩函数把链值往前推；海绵靠一个固定置换，状态有一部分（c）永远不露面。', 'Ask what does the mixing: MD pushes a chaining value through a compression function; the sponge uses one fixed permutation and keeps part of its state (c) hidden.'), w: tt('MD：压缩函数 + 链值 + 长度填充，输出就是最后的链值，所以能被续写。海绵：r + c 的状态 + Keccak-f 置换，只读出 r 部分，c 藏着，所以不能续写，还能挤出任意长度。', 'MD: compression function + chaining value + length padding; the output is the last chaining value, so it can be continued. Sponge: an r + c state + the Keccak-f permutation; only r is read out and c stays hidden, so no continuation, and it can squeeze any length.'), show: () => tt('10 张卡都放对了', 'all 10 cards placed') },
+   { k: 'num', tag: tt('推导', 'derive'), q: tt(`SHA-256（MD 结构，块长 512 位，长度字段 64 位）。消息 L = ${p.L1} 位，要调用几次压缩函数？别背公式：填充至少要补 1 位“1”和 64 位长度。`, `SHA-256 (Merkle–Damgård, 512-bit blocks, 64-bit length field). The message is L = ${p.L1} bits. How many compression calls? Don’t recall a formula: padding adds at least one “1” bit and the 64-bit length.`), a: nMD, h: tt(`填充后总长至少 L + 1 + 64 = ${p.L1 + 65} 位，再向上凑到 512 的倍数。`, `After padding the length is at least L + 1 + 64 = ${p.L1 + 65} bits, rounded up to a multiple of 512.`), w: tt(`⌈(${p.L1} + 65) / 512⌉ = <b>${nMD}</b> 块，每块一次压缩函数。`, `⌈(${p.L1} + 65) / 512⌉ = <b>${nMD}</b> blocks, one compression call each.`) },
+   { k: 'num', tag: tt('推导', 'derive'), q: tt(`SHA3-${p.d} 输出 d = ${p.d} 位。为了让抗原像达到 d 位，规定容量 c = 2d。状态总共 1600 位，速率 r = ?`, `SHA3-${p.d} outputs d = ${p.d} bits. To reach d-bit preimage resistance the capacity is set to c = 2d. The state has 1600 bits. Rate r = ?`), a: r, h: tt(`b = r + c = 1600，c = 2 × ${p.d}。`, `b = r + c = 1600 and c = 2 × ${p.d}.`), w: tt(`c = ${c}，r = 1600 − ${c} = <b>${r}</b>。d 越大，c 越大，r 越小，所以 SHA3-512 比 SHA3-256 慢。`, `c = ${c}, r = 1600 − ${c} = <b>${r}</b>. Larger d means larger c and smaller r, which is why SHA3-512 is slower than SHA3-256.`) },
+   { k: 'num', tag: tt('推导', 'derive'), q: tt(`同一条 L = ${p.L1} 位的消息交给 SHA3-${p.d}（r = ${r}）。吸收阶段调用几次 Keccak-f？（域分隔符 01 加 pad10*1，至少多 4 位）`, `The same L = ${p.L1}-bit message goes into SHA3-${p.d} (r = ${r}). How many Keccak-f calls while absorbing? (Domain bits 01 plus pad10*1 add at least 4 bits.)`), a: nS, h: tt(`⌈(L + 4) / r⌉。`, `⌈(L + 4) / r⌉.`), w: tt(`⌈(${p.L1} + 4) / ${r}⌉ = <b>${nS}</b>。和上一题对比：两种结构都“填充 + 分块 + 每块调用一次核心函数”，只是核心函数和状态不同。`, `⌈(${p.L1} + 4) / ${r}⌉ = <b>${nS}</b>. Compare with the last answer: both constructions pad, split into blocks and call their core once per block; only the core and the state differ.`) },
+   { k: 'ch', tag: tt('为什么', 'why'), q: tt('为什么 SHA3(k‖m) 不会被长度扩展，而 SHA-256(k‖m) 会？', 'Why can SHA3(k‖m) not be length-extended while SHA-256(k‖m) can?'), o: [tt('SHA-256 的输出就是完整的内部链值，攻击者能接着算；SHA-3 只输出 r 部分，c 位永远不公开，拼不回整个状态', 'SHA-256’s output is the full internal chaining value, so an attacker can carry on; SHA-3 only outputs part of r and the c bits are never revealed, so the state cannot be rebuilt'), tt('SHA-3 的输出更长', 'SHA-3’s output is longer'), tt('SHA-3 不需要填充', 'SHA-3 needs no padding')], a: 0, h: tt('续写需要什么？需要拿到“算到一半”的完整状态。', 'What does continuing need? The complete half-way state.'), w: tt('长度扩展靠的是“输出 = 内部状态”。MD 结构正好如此；海绵把 c 位藏起来，输出只是状态的一小部分。修 MD 的办法：HMAC（套两层），或截断输出（SHA-512/256）。', 'Length extension relies on “output = internal state”. Merkle–Damgård is exactly that; the sponge hides c bits and outputs only a slice of the state. Fixes for MD: HMAC (two nested hashes) or a truncated output (SHA-512/256).') },
+   { k: 'ch', tag: tt('推导', 'derive'), q: tt(`SHA3-${p.d} 的抗碰撞强度大约是多少位？（通用界：min(d/2, c/2)）`, `About how many bits of collision resistance does SHA3-${p.d} have? (Generic bound: min(d/2, c/2).)`), o: [`${p.d / 2}`, `${p.d}`, `${c}`], a: 0, h: tt(`生日攻击给 d/2；海绵结构本身给 c/2 = ${c / 2}。取较小的。`, `The birthday attack gives d/2; the sponge itself gives c/2 = ${c / 2}. Take the smaller.`), w: tt(`min(${p.d}/2, ${c}/2) = <b>${p.d / 2}</b> 位。容量 c = 2d 就是为了让结构本身不成为短板。MD 那边的对应定理是：压缩函数抗碰撞 ⇒ 整个哈希抗碰撞（Ex6 Task 1a）。`, `min(${p.d}/2, ${c}/2) = <b>${p.d / 2}</b> bits. Setting c = 2d keeps the construction itself from being the weak spot. The MD counterpart: a collision-resistant compression function ⇒ a collision-resistant hash (Ex6 Task 1a).`) }
+  ];
+ },
+ vis(p, i) {
+  const n = 0;
+  if (i === 0 || (G && G.done)) {
+   const cards = MDS.filter(m => !p.bin[m[0]]).map(m => `<button class="xchip" data-drag="${m[0]}">${pickL(m[1])}</button>`).join('');
+   const box = (b, lab, c) => `<div class="xbin" data-drop="${b}" style="--c:${c}"><b>${lab}</b>${MDS.filter(m => p.bin[m[0]] === b).map(m => `<button class="xchip in ${i > n ? (m[2] === b ? 'ok' : 'no') : ''}" data-drag="${m[0]}">${pickL(m[1])}</button>`).join('')}</div>`;
+   return `<div class="xsort"><div class="xpool">${cards || `<em>${tt('都放好了', 'all placed')}</em>`}</div><div class="xbins x3">${box('M', tt('⚙ MD 结构', '⚙ Merkle–Damgård'), '#e8b452')}${box('S', tt('🧽 海绵', '🧽 Sponge'), '#5fdcc2')}${box('B', tt('两者都有', 'Both'), '#d98bd0')}</div></div>`;
+  }
+  return mdspPic(p, i);
+ },
+ wire(p, G, v) { const s = v.querySelector('.xsort'); if (s && G.i === 0) dnd(s, (id, b) => { p.bin[id] = b; tick(); rerender() }) },
+ after: p => tt(`<p>两种结构的共同点：填充 → 分块 → 每块调用一次核心函数。不同点：MD 的核心是压缩函数，输出就是最后的链值；海绵的核心是置换，状态的 c 部分永远不输出。记住构造，块数、r、安全强度和“能不能续写”都能当场推出来。</p>`, `<p>Shared: pad → split into blocks → call the core once per block. Different: MD’s core is a compression function and the output is the last chaining value; the sponge’s core is a permutation and the c part of the state is never output. Remember the construction and you can derive the block count, r, the security level and whether it can be extended on the spot.</p>`)
+});
+function mdspPic(p, i) {
+ const c = 2 * p.d, r = 1600 - c;
+ const md = `<svg viewBox="0 0 340 92" width="340" role="img" aria-label="${tt('MD 结构示意', 'Merkle–Damgård sketch')}"><text x="6" y="14" font-size="11" fill="#e8b452">${tt('MD 结构', 'Merkle–Damgård')}</text>${[0, 1, 2].map(j => `<rect x="${52 + j * 92}" y="40" width="44" height="30" rx="6" fill="#2a1e18" stroke="#e8b452"/><text x="${74 + j * 92}" y="60" text-anchor="middle" font-size="11" fill="#ffd98a">f</text><text x="${74 + j * 92}" y="30" text-anchor="middle" font-size="10" fill="#b9a585">m${j + 1}${j === 2 ? tt('+填充', '+pad') : ''}</text><path d="M${74 + j * 92} 33v5" stroke="#b9a585"/>`).join('')}<text x="18" y="60" font-size="10" fill="#b9a585">IV</text><path d="M34 55h16M96 55h46M188 55h46M280 55h18" stroke="#b9a585" stroke-width="1.6"/><text x="302" y="59" font-size="10" fill="#cf3d4a">H = ${tt('链值', 'CV')}</text><text x="170" y="86" text-anchor="middle" font-size="9.5" fill="#cf3d4a">${tt('输出 = 完整内部状态 → 能接着算', 'output = the whole internal state → can be continued')}</text></svg>`;
+ const sp = `<svg viewBox="0 0 340 104" width="340" role="img" aria-label="${tt('海绵结构示意', 'sponge sketch')}"><text x="6" y="14" font-size="11" fill="#5fdcc2">${tt('海绵', 'Sponge')} SHA3-${p.d}</text>${[0, 1, 2].map(j => `<rect x="${40 + j * 92}" y="24" width="56" height="26" rx="4" fill="#173a33" stroke="#5fdcc2"/><text x="${68 + j * 92}" y="41" text-anchor="middle" font-size="10" fill="#9fe8d8">r = ${r}</text><rect x="${40 + j * 92}" y="52" width="56" height="26" rx="4" fill="#1a1222" stroke="#8a6bb0"/><text x="${68 + j * 92}" y="69" text-anchor="middle" font-size="10" fill="#d6b8ff">c = ${c}</text>${j < 2 ? `<path d="M${96 + j * 92} 50h34" stroke="#b9a585" stroke-width="1.6"/><text x="${113 + j * 92}" y="46" text-anchor="middle" font-size="10" font-style="italic" fill="#b9a585">f</text>` : ''}`).join('')}<text x="170" y="96" text-anchor="middle" font-size="9.5" fill="#5fdcc2">${tt('只读出 r 的一部分，c 永远藏着 → 不能续写（f = Keccak-f 置换）', 'only part of r is read; c stays hidden → no continuation (f = Keccak-f)')}</text></svg>`;
+ return `<div style="text-align:center">${md}${sp}</div><div class="cap">${tt('看图推：分几块、r 多大、哪里会漏出状态', 'Read it off the picture: how many blocks, how big r is, and where the state leaks')}</div>`;
+}
+p_solve('mdsponge', (p, G) => { if (G.steps[G.i].k === 'act') p.bin = Object.assign({}, p.ans) });
+EN.mdsponge = { bi: 1, name: 'Two workshops: MD and the sponge', blurb: 'No formulas by heart: compare the constructions, then derive the numbers', story: 'Two workshops stand at the bottom of the well. The old one on the left pushes a chaining value through a compressor, block after block; the new one on the right soaks a 1600-bit sponge that only ever shows its surface. The well-keeper says: understand how they are built and the numbers follow.', brief: `<p>The senior student’s advice: don’t memorise MD5’s round functions, understand the <b>construction</b>. Sort the traits of Merkle–Damgård (MD5, SHA-1, SHA-2) and the sponge (Keccak / SHA-3), then <b>derive</b> block counts, r and the security level from the construction.</p>` };
+META.mdsponge = { relic: ['双坊图纸', 'Twin Workshop Plans'], ic: 'scroll', real: ['NIST 选 Keccak 当 SHA-3，正是因为它和 SHA-2 的构造完全不同：万一 MD 结构出了通用问题，还有一条完全不同的路。', 'NIST picked Keccak as SHA-3 precisely because its construction differs completely from SHA-2: if Merkle–Damgård ever has a generic problem, there is a completely different road.'], link: ['从构造推公式的习惯，下一间房的 RSA 也用得上。', 'Deriving formulas from the construction works for RSA in the next rooms too.'] };
+WHY.mdsponge = ['我们两座工坊做的是同一件事：把任意长的消息压成短摘要。老工坊把每一步的结果原样交出去，所以别人可以接着做；新工坊故意把一部分状态藏起来，所以没人能接着做。记住“谁把状态露出来了”，比记住任何一条轮函数都有用。', 'Both workshops do the same job: squeeze a message of any length into a short digest. The old one hands over its whole state at every step, so anyone can continue; the new one hides part of its state on purpose, so nobody can. Remembering “who exposes the state” is worth more than any round function by heart.'];
+
+/* ---- RSA: rebuild the correctness proof and the signature check yourself ---- */
+lv({
+ id: 'rsaderive', realm: 'rsa', before: 'rsatrap', name: '推导，不背：RSA 为什么对', tags: ['概念', '推导'], blurb: '把证明的每一行排回原位',
+ story: '金库的墙上刻着 RSA 的证明，可是石板被人打乱了。守库人说：能把它们排回去的人，考试时就不用背公式。',
+ brief: `<p>每一步都把一张石板放回证明里。顺序对了，结论 <code>cᵈ ≡ m (mod n)</code> 就自己出来了。</p>`,
+ gen(v) {
+  const sets = [[5, 11, 3], [5, 11, 7], [7, 11, 7], [3, 11, 7], [5, 13, 5], [7, 13, 5], [11, 13, 7]];
+  const [P, Q, e] = v ? pick(sets) : [5, 11, 3], f = (P - 1) * (Q - 1);
+  return { P, Q, e, f, d: inv(e, f), n: P * Q };
+ },
+ steps: p => {
+  const k = (p.e * p.d - 1) / p.f;
+  return [
+   chainStep(tt('证明', 'proof'), tt('把 RSA 解密正确性的证明按顺序排好（点选项，从第一行点到最后一行）。', 'Put the proof that RSA decryption is correct in order (tap the lines from first to last).'), [
+    tt('cᵈ = (mᵉ)ᵈ = mᵉᵈ (mod n)', 'cᵈ = (mᵉ)ᵈ = mᵉᵈ (mod n)'),
+    tt('d 是 e 模 φ(n) 的逆：ed = 1 + k·φ(n)', 'd inverts e mod φ(n): ed = 1 + k·φ(n)'),
+    tt('mᵉᵈ = m · (m^φ(n))ᵏ', 'mᵉᵈ = m · (m^φ(n))ᵏ'),
+    tt('欧拉定理：gcd(m, n) = 1 时 m^φ(n) ≡ 1', 'Euler: if gcd(m, n) = 1 then m^φ(n) ≡ 1'),
+    tt('所以 cᵈ ≡ m · 1ᵏ = m (mod n)', 'so cᵈ ≡ m · 1ᵏ = m (mod n)')
+   ], tt('先把密文代进去，再用 d 的定义拆指数，最后用欧拉定理把多余的部分变成 1。（m 和 n 不互素时用中国剩余定理分别看 mod p、mod q，结论一样。）', 'Substitute the ciphertext, split the exponent using the definition of d, then let Euler’s theorem turn the extra part into 1. (If m shares a factor with n, look mod p and mod q separately with CRT; the result is the same.)'), tt('第一行从“解密做了什么”开始：cᵈ 里的 c 是什么？', 'Start with what decryption does: what is c inside cᵈ?')),
+   { k: 'num', tag: tt('代数字', 'check'), q: tt(`代数字验证：p = ${p.P}，q = ${p.Q}，e = ${p.e}，d = ${p.d}，φ(n) = ${p.f}。证明里的 k = (ed − 1) / φ(n) 是多少？`, `Check with numbers: p = ${p.P}, q = ${p.Q}, e = ${p.e}, d = ${p.d}, φ(n) = ${p.f}. What is the k in the proof, (ed − 1) / φ(n)?`), a: k, h: tt(`ed = ${p.e} × ${p.d} = ${p.e * p.d}。`, `ed = ${p.e} × ${p.d} = ${p.e * p.d}.`), w: tt(`ed − 1 = ${p.e * p.d - 1} = <b>${k}</b> × ${p.f}。所以 mᵉᵈ = m · (m^${p.f})^${k}，括号里每一份都是 1。`, `ed − 1 = ${p.e * p.d - 1} = <b>${k}</b> × ${p.f}. So mᵉᵈ = m · (m^${p.f})^${k}, and each bracket is 1.`) },
+   { k: 'ch', tag: tt('为什么', 'why'), q: tt('为什么 d 要取 e 模 φ(n) 的逆，而不是模 n 的逆？', 'Why must d invert e mod φ(n) rather than mod n?'), o: [tt('因为指数是按 φ(n) 循环的（欧拉定理），所以指数只需要模 φ(n) 对上 1', 'Because exponents repeat with period φ(n) (Euler), so the exponent only has to equal 1 mod φ(n)'), tt('因为 n 太大，模 n 算不动', 'Because n is too big to work mod n'), tt('只是规定，没有原因', 'It is just a convention')], a: 0, h: tt('mᵗ 和 m^(t + φ(n)) 有什么关系？', 'How are mᵗ and m^(t + φ(n)) related?'), w: tt('底数模 n，指数模 φ(n)：m^(t + φ(n)) = mᵗ · m^φ(n) ≡ mᵗ。所以只要 ed ≡ 1 (mod φ(n))。这也是为什么知道 φ(n)（也就是会分解 n）就能算出 d。', 'Bases live mod n, exponents mod φ(n): m^(t + φ(n)) = mᵗ · m^φ(n) ≡ mᵗ. So ed ≡ 1 (mod φ(n)) is all that is needed, and it is also why knowing φ(n), i.e. factoring n, gives away d.') },
+   chainStep(tt('签名', 'signature'), tt('RSA 签名的验证为什么成立？按顺序排好。', 'Why does RSA signature verification work? Put it in order.'), [
+    tt('签名者：s = H(m)ᵈ mod n', 'Signer: s = H(m)ᵈ mod n'),
+    tt('验证者：算 sᵉ = H(m)ᵈᵉ mod n', 'Verifier: computes sᵉ = H(m)ᵈᵉ mod n'),
+    tt('de = 1 + k·φ(n)，同一个证明 ⇒ sᵉ ≡ H(m)', 'de = 1 + k·φ(n), the same proof ⇒ sᵉ ≡ H(m)'),
+    tt('和自己算的 H(m) 比较，相等就接受', 'Compare with H(m) computed locally; accept if equal')
+   ], tt('签名就是“用私钥做解密运算”，验证就是“用公钥做加密运算”，用的是同一个证明，只是 e、d 换了位置。', 'Signing is “the decryption operation with the private key” and verifying is “the encryption operation with the public key”: the same proof with e and d swapped.'), tt('谁有 d？谁只有 e？', 'Who holds d? Who only has e?')),
+   { k: 'ch', tag: tt('为什么', 'why'), q: tt('为什么要签 H(m)，而不是直接签 m？', 'Why sign H(m) instead of m itself?'), o: [tt('教科书 RSA 签名可乘：s₁·s₂ 就是 m₁·m₂ 的签名，能伪造；而且 m 可能比 n 长。签哈希同时解决这两点', 'Textbook RSA signatures multiply: s₁·s₂ signs m₁·m₂, so they can be forged; and m may be longer than n. Signing the hash fixes both'), tt('因为哈希比私钥更保密', 'Because the hash is more secret than the private key'), tt('因为直接签 m 算不出来', 'Because signing m directly cannot be computed')], a: 0, h: tt('试试 (m₁ᵈ)·(m₂ᵈ) = ?', 'Try (m₁ᵈ)·(m₂ᵈ) = ?'), w: tt('(m₁ᵈ)(m₂ᵈ) = (m₁m₂)ᵈ：拿到两个签名就能拼出第三个。先哈希（再加 PSS 这类填充）打破了这种代数结构，也让任意长的消息都能签。', '(m₁ᵈ)(m₂ᵈ) = (m₁m₂)ᵈ: two signatures give a third for free. Hashing first (plus padding such as PSS) breaks that algebra and lets messages of any length be signed.') }
+  ];
+ },
+ vis(p, i) {
+  const r = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
+  return `<div class="scroll"><table class="tb dtab">${r('n = pq', `${p.P} × ${p.Q} = ${p.n}`)}${r('φ(n)', `${p.P - 1} × ${p.Q - 1} = ${p.f}`)}${r('e, d', `${p.e}, ${p.d}`)}${r('ed', `${p.e * p.d} = 1 + ${(p.e * p.d - 1) / p.f} × ${p.f}`)}</table></div><div class="cap">${tt('证明用的都是这张卡上的东西：没有一条需要死记', 'The proof only uses what is on this card: nothing to memorise')}</div>`;
+ },
+ after: p => tt(`<p>RSA 的全部“公式”都能从两件事推出：ed ≡ 1 (mod φ(n)) 和欧拉定理。签名是同一个证明把 e、d 对调。</p>`, `<p>All of RSA’s “formulas” follow from two facts: ed ≡ 1 (mod φ(n)) and Euler’s theorem. Signatures are the same proof with e and d swapped.</p>`)
+});
+EN.rsaderive = { bi: 1, name: 'Derive, don’t memorise: why RSA works', blurb: 'Put each line of the proof back in place', story: 'The RSA proof is carved on the vault wall, but someone has shuffled the stone tablets. The keeper says: whoever can put them back never needs to memorise the formula for the exam.', brief: `<p>Each step puts tablets back into a proof. Get the order right and <code>cᵈ ≡ m (mod n)</code> falls out by itself.</p>` };
+META.rsaderive = { relic: ['复原的石板', 'Restored Tablets'], ic: 'tablet', real: ['真实 RSA 用 CRT 加速解密：分别算 mod p 和 mod q 再拼回来，指数只有一半长，约快 4 倍。', 'Real RSA decrypts with CRT: work mod p and mod q separately and recombine; the exponents are half as long, about 4× faster.'], link: ['接下来看看 e 选错、m 太大会出什么事。', 'Next: what goes wrong with a bad e or a too-large m.'] };
+WHY.rsaderive = ['我不想让你背 cᵈ ≡ m，我想让你每次都能自己把它推出来。整个 RSA 只靠两根柱子：d 是 e 模 φ(n) 的逆，加上欧拉定理。考场上忘了什么，就从这两根柱子往上搭。', 'I don’t want you to memorise cᵈ ≡ m; I want you to rebuild it every time. All of RSA stands on two pillars: d inverts e mod φ(n), and Euler’s theorem. If you forget something in the exam, build up from those two.'];
+p_solve('rsaderive', () => { });
+
+/* ---- DH and ElGamal: why both sides agree, and how decryption undoes the mask ---- */
+lv({
+ id: 'egderive', realm: 'dh', before: 'reuse', name: '推导，不背：DH 与 ElGamal', tags: ['概念', '推导', '解密'], blurb: '为什么两边算出同一个数，掩码怎么拿掉',
+ story: '火炉前放着两卷被撕乱的卷轴：一卷写着双焰交换，一卷写着 ElGamal 信封。把它们拼好，再亲手拆一封信。',
+ brief: `<p>DH 和 ElGamal 的核心只有一句：<b>指数可以交换顺序</b>，(gᵃ)ᵇ = (gᵇ)ᵃ。ElGamal 就是“用 DH 的共同秘密当掩码乘到 m 上”。</p>`,
+ gen(v) {
+  if (!v) return { p: 23, g: 5, x: 6, k: 3, m: 10 };
+  const P = pick([23, 29, 31, 37, 41, 43, 47]); return { p: P, g: pickGen(P), x: ri(2, P - 3), k: ri(2, P - 3), m: ri(2, P - 2) };
+ },
+ steps: p => {
+  const y = pw(p.g, p.x, p.p), c1 = pw(p.g, p.k, p.p), s = pw(y, p.k, p.p), c2 = p.m * s % p.p, si = inv(s, p.p);
+  p.y = y; p.c1 = c1; p.c2 = c2; p.s = s;
+  return [
+   chainStep('DH', tt('为什么 Alice 和 Bob 算出同一把钥匙？按顺序排好。', 'Why do Alice and Bob get the same key? Put it in order.'), [
+    tt('Alice 发 A = gᵃ，Bob 发 B = gᵇ（mod p）', 'Alice sends A = gᵃ, Bob sends B = gᵇ (mod p)'),
+    tt('Alice 算 Bᵃ = (gᵇ)ᵃ = gᵇᵃ', 'Alice computes Bᵃ = (gᵇ)ᵃ = gᵇᵃ'),
+    tt('Bob 算 Aᵇ = (gᵃ)ᵇ = gᵃᵇ', 'Bob computes Aᵇ = (gᵃ)ᵇ = gᵃᵇ'),
+    tt('ab = ba，所以两人得到同一个 K = gᵃᵇ', 'ab = ba, so both get the same K = gᵃᵇ')
+   ], tt('窃听者只看到 gᵃ 和 gᵇ。要算 gᵃᵇ 就得先从 gᵃ 求出 a，这就是离散对数难题。', 'An eavesdropper only sees gᵃ and gᵇ. Computing gᵃᵇ means first finding a from gᵃ: the discrete logarithm problem.'), tt('先交换，再各自求幂。', 'Exchange first, then each side exponentiates.')),
+   chainStep('ElGamal', tt('ElGamal 解密为什么能拿回 m？按顺序排好。', 'Why does ElGamal decryption give back m? Put it in order.'), [
+    tt('加密：c₁ = gᵏ，c₂ = m · yᵏ（y = gˣ 是公钥）', 'Encrypt: c₁ = gᵏ, c₂ = m · yᵏ (y = gˣ is the public key)'),
+    tt('解密者算 s = c₁ˣ = gᵏˣ', 'The receiver computes s = c₁ˣ = gᵏˣ'),
+    tt('gᵏˣ = (gˣ)ᵏ = yᵏ，正是加密时乘上的掩码', 'gᵏˣ = (gˣ)ᵏ = yᵏ, exactly the mask used when encrypting'),
+    tt('m = c₂ · s⁻¹ mod p', 'm = c₂ · s⁻¹ mod p')
+   ], tt('ElGamal = 一次性的 DH（发送方用临时的 k）+ 用共同秘密 yᵏ 当乘法掩码。解密就是重算掩码，再乘逆元除掉。', 'ElGamal = a one-off DH (the sender’s ephemeral k) + the shared secret yᵏ as a multiplicative mask. Decryption recomputes the mask and divides it out with an inverse.'), tt('掩码是什么？谁能不知道 k 也算出它？', 'What is the mask? Who can compute it without knowing k?')),
+   { k: 'num', tag: tt('动手', 'hands-on'), q: tt(`亲手拆一封：p = ${p.p}，私钥 x = ${p.x}，收到 (c₁, c₂) = (${c1}, ${c2})。先算掩码 s = c₁ˣ mod p。`, `Open one yourself: p = ${p.p}, private key x = ${p.x}, received (c₁, c₂) = (${c1}, ${c2}). First compute the mask s = c₁ˣ mod p.`), a: s, h: tt(`${c1}^${p.x} mod ${p.p}，用快速幂：先平方，再按二进制位相乘。`, `${c1}^${p.x} mod ${p.p} with square-and-multiply.`), w: tt(`s = ${c1}^${p.x} mod ${p.p} = <b>${s}</b>（等于 yᵏ = ${y}^${p.k}，验证一下）。`, `s = ${c1}^${p.x} mod ${p.p} = <b>${s}</b> (equal to yᵏ = ${y}^${p.k}: check it).`) },
+   { k: 'num', tag: tt('动手', 'hands-on'), q: tt(`s = ${s}。再求 m = c₂ · s⁻¹ mod ${p.p}。`, `s = ${s}. Now m = c₂ · s⁻¹ mod ${p.p}.`), a: p.m, h: tt(`先求 ${s} 模 ${p.p} 的逆（${s}·t ≡ 1），再乘 ${c2}。`, `Find the inverse of ${s} mod ${p.p} (${s}·t ≡ 1), then multiply by ${c2}.`), w: tt(`s⁻¹ = ${si}（${s} × ${si} = ${s * si} ≡ 1），m = ${c2} × ${si} mod ${p.p} = <b>${p.m}</b>。`, `s⁻¹ = ${si} (${s} × ${si} = ${s * si} ≡ 1), m = ${c2} × ${si} mod ${p.p} = <b>${p.m}</b>.`) },
+   { k: 'ch', tag: tt('为什么', 'why'), q: tt('为什么每封信都必须换一个新的 k？', 'Why must every message use a fresh k?'), o: [tt('同一个 k 掩码 yᵏ 也相同：c₂ / c₂′ = m / m′，知道一封就能解出另一封', 'The same k gives the same mask yᵏ: c₂ / c₂′ = m / m′, so knowing one message reveals the other'), tt('因为 k 用久了会变弱', 'Because k wears out over time'), tt('不换也没关系，私钥 x 没变就安全', 'It doesn’t matter; it is safe as long as x stays secret')], a: 0, h: tt('把两封信的 c₂ 相除看看。', 'Divide the two c₂ values.'), w: tt('和一次一密重用密钥是同一个错误：相同的掩码互相抵消。ECDSA 重用随机数更惨，私钥直接被算出来（PS3）。', 'The same mistake as reusing a one-time pad: identical masks cancel. Reusing the ECDSA nonce is worse: the private key itself falls out (PS3).') },
+   { k: 'ch', tag: tt('为什么', 'why'), q: tt('光有 DH，为什么挡不住中间人？怎么补？', 'Why can plain DH not stop a man in the middle, and how is it fixed?'), o: [tt('DH 只保证“和对面的人共享秘密”，不知道对面是谁；双方用长期私钥给 gᵃ、gᵇ 签名，并用 CA 证书证明公钥属于谁', 'DH only guarantees a shared secret with whoever is on the other end, not who that is; both sides sign gᵃ, gᵇ with long-term keys, and CA certificates show whose public key it is'), tt('把 p 选得更大就行', 'Just choose a larger p'), tt('改用 ElGamal 就自动防中间人', 'Switching to ElGamal stops it automatically')], a: 0, h: tt('中间人攻击破的是“认证”，不是离散对数。', 'A man in the middle breaks authentication, not the discrete log.'), w: tt('DH 本身不认证身份。加签名（认证 DH，如 TLS 里服务器签它的临时公钥）+ 证书链把公钥绑定到身份。还要把双方身份一起签进去，否则会有身份误绑定问题。', 'DH itself does not authenticate anyone. Add signatures (authenticated DH, like a TLS server signing its ephemeral key) and a certificate chain binding the key to an identity. The identities must also be signed in, or identity misbinding remains.') }
+  ];
+ },
+ vis(p, i) {
+  const r = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
+  if (i <= 1) return `<div class="duo2"><div><b>Alice</b><br>${tt('私', 'secret')} a<br>A = gᵃ</div><div class="mid">⇄<br><small>${tt('公开信道', 'public')}</small></div><div><b>Bob</b><br>${tt('私', 'secret')} b<br>B = gᵇ</div></div><div class="cap">${tt('指数可以交换：(gᵃ)ᵇ = (gᵇ)ᵃ', 'Exponents commute: (gᵃ)ᵇ = (gᵇ)ᵃ')}</div>`;
+  return `<div class="scroll"><table class="tb dtab">${r('p, g', `${p.p}, ${p.g}`)}${r(tt('私钥 x', 'private x'), p.x)}${r(tt('公钥 y = gˣ', 'public y = gˣ'), p.y)}${r('(c₁, c₂)', `(${p.c1}, ${p.c2})`)}${i >= 3 ? r('s = c₁ˣ', p.s) : ''}</table></div>${i === 2 || i === 3 ? `<div class="cap">${tt('卡住了？下面的计算器能算乘法和 mod', 'Stuck? The calculator below does multiplication and mod')}</div>${calcH()}` : ''}`;
+ },
+ wire(p, G, v) { bindCalc(v) },
+ after: p => tt(`<p>DH 的正确性 = 指数交换律；ElGamal = 临时 DH + 乘法掩码；安全性都靠离散对数难。k 必须每次新选；防中间人要靠签名和证书。</p>`, `<p>DH works because exponents commute; ElGamal = an ephemeral DH + a multiplicative mask; both rest on the hardness of discrete logs. k must be fresh every time; stopping a man in the middle takes signatures and certificates.</p>`)
+});
+EN.egderive = { bi: 1, name: 'Derive, don’t memorise: DH and ElGamal', blurb: 'Why both sides get the same number, and how the mask comes off', story: 'Two torn scrolls lie by the forge: one tells of the twin-flame exchange, the other of the ElGamal envelope. Piece them together, then open a letter yourself.', brief: `<p>The heart of DH and ElGamal is one line: <b>exponents can be swapped</b>, (gᵃ)ᵇ = (gᵇ)ᵃ. ElGamal just uses the DH shared secret as a mask multiplied onto m.</p>` };
+META.egderive = { relic: ['拼好的卷轴', 'Mended Scrolls'], ic: 'scroll', real: ['TLS 1.3 只允许临时的 (EC)DHE 交换，服务器用证书里的长期私钥给交换签名，这就是“认证 DH”。', 'TLS 1.3 allows only ephemeral (EC)DHE, with the server signing the exchange using the long-term key in its certificate: authenticated DH.'], link: ['接下来：同一个 k 用两次，会发生什么？', 'Next: what happens when the same k is used twice?'] };
+WHY.egderive = ['ElGamal 没有什么新魔法：它就是把一次 DH 塞进一个信封里。发信人临时选一个 k，等于和你做了一次 DH，共同的秘密 yᵏ 当掩码。你用私钥重算同一个掩码，除掉就好。看懂这一层，两个算法只需要记一个。', 'ElGamal has no new magic: it puts one DH exchange inside an envelope. The sender picks a temporary k, which is a DH exchange with you, and the shared secret yᵏ becomes the mask. You recompute the same mask with your private key and divide it out. See that, and you only have to remember one algorithm.'];
+p_solve('egderive', () => { });
+
+/* ===== Mock exam, study plan and question list (from a senior student's advice: mock tests, hands-on crypto, start early, ask early) ===== */
+
+/* ---- a small calculator with a mod key: + − × ÷ mod ( ), integers ---- */
+function calcH(open) {
+ const keys = ['7', '8', '9', '÷', 'C', '4', '5', '6', '×', '⌫', '1', '2', '3', '−', '(', '0', 'mod', '^', '+', ')'];
+ return `<details class="calcw" ${open ? 'open' : ''}><summary>🧮 ${tt('计算器（带 mod）', 'Calculator (with mod)')}</summary><div class="calc" data-calc><div class="cdisp"><span class="cexp"></span><b class="cres">0</b></div><div class="ckeys">${keys.map(k => `<button type="button" data-ck="${k}" class="${/[0-9]/.test(k) ? '' : 'op'}">${k}</button>`).join('')}<button type="button" data-ck="=" class="eq">=</button></div><div class="cnote">${tt('^ 是乘方，考试一般不能直接用，练习时拿来核对', '^ is a power; exams usually won’t let you, use it to check your work')}</div></div></details>`;
+}
+function calcEval(s) {
+ const t = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').match(/\d+|mod|[-+*/^()]/g) || [];
+ let i = 0;
+ const peek = () => t[i], take = () => t[i++];
+ const prim = () => { const x = take(); if (x === '(') { const v = sum(); take(); return v } if (x === '-') return -prim(); const n = Number(x); if (Number.isNaN(n)) throw 0; return n };
+ const pow = () => { let b = prim(); if (peek() === '^') { take(); const e = pow(); if (e < 0 || e > 4096) throw 0; b = b ** e } return b };
+ const prod = () => { let v = pow(); while (['*', '/', 'mod'].includes(peek())) { const o = take(), r = pow(); if (o === '*') v *= r; else if (o === '/') v /= r; else { if (!r) throw 0; v = ((v % r) + r) % r } } return v };
+ const sum = () => { let v = prod(); while (['+', '-'].includes(peek())) { const o = take(), r = prod(); v = o === '+' ? v + r : v - r } return v };
+ const v = sum(); if (i < t.length || !Number.isFinite(v)) throw 0; return v;
+}
+function bindCalc(root) {
+ (root || document).querySelectorAll('[data-calc]').forEach(c => {
+  if (c._b) return; c._b = 1; let ex = '';
+  const ce = c.querySelector('.cexp'), cr = c.querySelector('.cres');
+  const show = () => { ce.textContent = ex; try { const v = ex ? calcEval(ex) : 0; cr.textContent = Number.isInteger(v) ? (Math.abs(v) > 1e15 ? tt('太大了', 'too big') : String(v)) : String(+v.toFixed(6)); cr.classList.remove('err') } catch (e) { cr.textContent = '…' } };
+  c.querySelectorAll('[data-ck]').forEach(b => b.onclick = e => {
+   e.preventDefault(); const k = b.dataset.ck;
+   if (k === 'C') ex = ''; else if (k === '⌫') ex = ex.replace(/( mod |.)$/, ''); else if (k === '=') { try { const v = calcEval(ex); ex = Number.isInteger(v) ? String(v) : String(+v.toFixed(6)) } catch (er) { cr.textContent = tt('算式有误', 'bad input'); cr.classList.add('err'); return } } else ex += k === 'mod' ? ' mod ' : k;
+   tick(); show();
+  });
+ });
+}
+
+/* ---- the question bank: each entry makes fresh numbers, then words in the current language ---- */
+const EXQ = [];
+const exq = (id, r, kind, lv, t, mk, v) => EXQ.push({ id, r, kind, lv, t, mk, v });
+const EXQ_OF = id => EXQ.find(q => q.id === id);
+const isPr = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true };
+const num = (l) => ({ l, ty: 'num' }), txt = l => ({ l, ty: 'txt' }), hexf = l => ({ l, ty: 'hex' }), binf = (l, n) => ({ l, ty: 'bin', n });
+const chQ = (q, o, sol) => ({ q, o, a: [0], sol });
+
+/* classic */
+exq('caesar', 'classic', 'calc', 'caesar', ['凯撒解密', 'Caesar decryption'], () => { const w = pick(WORDS.filter(x => x.length <= 6)); return { w, k: ri(3, 23) } }, P => ({ q: tt(`凯撒密文 <code>${caesar(P.w, P.k)}</code>，密钥 k = ${P.k}。解出明文。`, `Caesar ciphertext <code>${caesar(P.w, P.k)}</code>, key k = ${P.k}. Recover the plaintext.`), f: [txt(tt('明文', 'plaintext'))], a: [P.w], sol: tt(`每个字母向前挪 ${P.k} 位（D(y) = y − k mod 26）：<b>${P.w}</b>。`, `Shift every letter back by ${P.k} (D(y) = y − k mod 26): <b>${P.w}</b>.`) }));
+exq('vig', 'classic', 'calc', 'vig', ['维吉尼亚加密', 'Vigenère encryption'], () => ({ w: pick(WORDS).slice(0, 4), key: pick(['IC', 'KEY', 'BTU', 'ASH', 'FOX']) }), P => ({ q: tt(`用维吉尼亚密码加密 <code>${P.w}</code>，关键词 <code>${P.key}</code>（A = 0）。`, `Encrypt <code>${P.w}</code> with the Vigenère cipher, keyword <code>${P.key}</code> (A = 0).`), f: [txt(tt('密文', 'ciphertext'))], a: [vig(P.w, P.key)], sol: tt(`关键词重复写到 ${P.w.length} 位：${P.w.split('').map((_, i) => P.key[i % P.key.length]).join('')}；逐位相加 mod 26：<b>${vig(P.w, P.key)}</b>。`, `Repeat the keyword to ${P.w.length} letters: ${P.w.split('').map((_, i) => P.key[i % P.key.length]).join('')}; add letter by letter mod 26: <b>${vig(P.w, P.key)}</b>.`) }));
+exq('affinv', 'classic', 'calc', 'affine', ['仿射密码的逆', 'Affine inverse'], () => ({ a: pick([3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25]) }), P => ({ q: tt(`仿射密码 E(x) = (${P.a}x + b) mod 26。解密要用 ${P.a}⁻¹ mod 26，它是多少？`, `Affine cipher E(x) = (${P.a}x + b) mod 26. Decryption needs ${P.a}⁻¹ mod 26. What is it?`), f: [num(`${P.a}⁻¹`)], a: [inv(P.a, 26)], sol: tt(`${P.a} × ${inv(P.a, 26)} = ${P.a * inv(P.a, 26)} = ${Math.floor(P.a * inv(P.a, 26) / 26)}·26 + 1，所以逆元是 <b>${inv(P.a, 26)}</b>。`, `${P.a} × ${inv(P.a, 26)} = ${P.a * inv(P.a, 26)} = ${Math.floor(P.a * inv(P.a, 26) / 26)}·26 + 1, so the inverse is <b>${inv(P.a, 26)}</b>.`) }));
+exq('otpreuse', 'classic', 'calc', 'otp', ['一次一密重用密钥', 'One-time pad key reuse'], () => { const M1 = bin(ri(65, 90), 8), M2 = bin(ri(65, 90), 8), K = bin(ri(1, 254), 8); return { M1, M2, K } }, P => { const C1 = xor(P.M1, P.K), C2 = xor(P.M2, P.K); return { q: tt(`同一个密钥 K 加密了两条消息：C₁ = <code>${C1}</code>，C₂ = <code>${C2}</code>。你知道 M₁ = <code>${P.M1}</code>。不求 K，直接求 M₂。`, `One key K encrypted two messages: C₁ = <code>${C1}</code>, C₂ = <code>${C2}</code>. You know M₁ = <code>${P.M1}</code>. Find M₂ without finding K.`), f: [binf('M₂', 8)], a: [P.M2], sol: tt(`C₁ ⊕ C₂ = M₁ ⊕ M₂ = ${xor(C1, C2)}，所以 M₂ = (C₁ ⊕ C₂) ⊕ M₁ = <b>${P.M2}</b>。密钥被消掉了。`, `C₁ ⊕ C₂ = M₁ ⊕ M₂ = ${xor(C1, C2)}, so M₂ = (C₁ ⊕ C₂) ⊕ M₁ = <b>${P.M2}</b>. The key cancels.`) } });
+const CIA_EX = [[['攻击者在传输途中改了转账金额', 'An attacker changes the transfer amount in transit'], 1], [['数据库里的用户密码被人拖库读走', 'User passwords are dumped from the database and read'], 0], [['DDoS 让网上银行一整天打不开', 'A DDoS takes online banking down for a day'], 2], [['有人冒充银行给你发邮件', 'Someone sends you email posing as your bank'], 3], [['下单的人事后说“我没下过这个单”', 'The buyer later says “I never placed that order”'], 4]];
+exq('cia', 'classic', 'concept', 'cia', ['安全目标', 'Security goals'], () => ({ j: ri(0, CIA_EX.length - 1) }), P => { const goals = [tt('机密性', 'confidentiality'), tt('完整性', 'integrity'), tt('可用性', 'availability'), tt('真实性', 'authenticity'), tt('不可否认性', 'non-repudiation')], [s, g] = CIA_EX[P.j]; return { q: tt(`“${pickL(s)}”主要破坏了哪个安全目标？`, `“${pickL(s)}”: which security goal does this mainly break?`), o: [goals[g]].concat(goals.filter((_, j) => j !== g).slice(0, 3)), a: [0], sol: tt(`破坏的是<b>${goals[g]}</b>。`, `It breaks <b>${goals[g]}</b>.`) } });
+exq('otpcond', 'classic', 'concept', 'otp', ['完美保密', 'Perfect secrecy'], () => ({}), () => chQ(tt('一次一密要做到完美保密，需要哪些条件？', 'What does a one-time pad need for perfect secrecy?'), [tt('密钥真随机、和明文一样长、只用一次', 'A truly random key, as long as the message, used only once'), tt('密钥至少 128 位，可以重复使用', 'A key of at least 128 bits that may be reused'), tt('算法保密就行', 'Keeping the algorithm secret'), tt('用 AES 生成密钥流', 'Generating the keystream with AES')], tt('Shannon：密钥至少和消息一样多、均匀随机、只用一次，密文才不透露任何信息。用 AES/ChaCha20 生成的密钥流只是计算安全。', 'Shannon: at least as much key as message, uniformly random and used once, so the ciphertext reveals nothing. Keystreams from AES/ChaCha20 are only computationally secure.')));
+
+/* DES */
+exq('sbox', 'des', 'calc', 'sbox', ['S 盒查表', 'S-box lookup'], () => ({ b: pick([1, 2]), x: ri(0, 63) }), P => { const S = P.b === 1 ? S1 : S2, xs = bin(P.x, 6), r = parseInt(xs[0] + xs[5], 2), c = parseInt(xs.slice(1, 5), 2); return { q: tt(`DES 的 S${P.b} 输入 <code>${xs}</code>。输出的 4 位是什么？`, `DES S${P.b} gets the input <code>${xs}</code>. What are the 4 output bits?`) + sboxTab(S, 'S' + P.b), f: [binf(tt('输出', 'output'), 4)], a: [bin(S[r][c], 4)], sol: tt(`行 = 首尾 ${xs[0]}${xs[5]} = ${r}，列 = 中间 ${xs.slice(1, 5)} = ${c}，查表得 ${S[r][c]} = <b>${bin(S[r][c], 4)}</b>。`, `Row = outer bits ${xs[0]}${xs[5]} = ${r}, column = middle ${xs.slice(1, 5)} = ${c}, table gives ${S[r][c]} = <b>${bin(S[r][c], 4)}</b>.`) } });
+exq('kshift', 'des', 'calc', 'keysched', ['密钥编排', 'Key schedule'], () => ({ r: ri(3, 15) }), P => { const c = SH.slice(0, P.r).reduce((a, b) => a + b, 0); return { q: tt(`DES 密钥编排：生成第 ${P.r} 轮轮密钥时，C 一共循环左移了几位？`, `DES key schedule: by the time round key ${P.r} is made, how far has C rotated left in total?`), f: [num(tt('位数', 'bits'))], a: [c], sol: tt(`第 1、2、9、16 轮移 1 位，其余移 2 位：${SH.slice(0, P.r).join(' + ')} = <b>${c}</b>。`, `Rounds 1, 2, 9, 16 shift by 1, the rest by 2: ${SH.slice(0, P.r).join(' + ')} = <b>${c}</b>.`) } });
+const MODES_EX = ['ecb', 'cbcE', 'cbcD', 'cfbE', 'ofbD'];
+function modeRun(mode, blocks, iv) {
+ const E = x => MEK[x], D = x => MDK[x]; let prev = iv; const out = [];
+ blocks.forEach(b => {
+  if (mode === 'ecb') out.push(E(b));
+  else if (mode === 'cbcE') { prev = E(b ^ prev); out.push(prev) }
+  else if (mode === 'cbcD') { out.push(D(b) ^ prev); prev = b }
+  else if (mode === 'cfbE') { const c = b ^ E(prev); out.push(c); prev = c }
+  else if (mode === 'ofbD') { prev = E(prev); out.push(b ^ prev) }
+ });
+ return out;
+}
+exq('modes', 'des', 'calc', 'modes1', ['分组模式计算', 'Block mode calculation'], () => ({ m: pick(MODES_EX), b: r4x3(), iv: ri(0, 7) }), P => {
+ const nm = { ecb: tt('ECB 加密', 'ECB encryption'), cbcE: tt('CBC 加密', 'CBC encryption'), cbcD: tt('CBC 解密', 'CBC decryption'), cfbE: tt('CFB 加密', 'CFB encryption'), ofbD: tt('OFB 解密', 'OFB decryption') }[P.m];
+ const out = modeRun(P.m, P.b, P.iv), dec = /D$/.test(P.m);
+ const rule = { ecb: 'cᵢ = E(mᵢ)', cbcE: 'cᵢ = E(mᵢ ⊕ cᵢ₋₁), c₀ = IV', cbcD: 'mᵢ = D(cᵢ) ⊕ cᵢ₋₁, c₀ = IV', cfbE: 'cᵢ = mᵢ ⊕ E(cᵢ₋₁), c₀ = IV', ofbD: 'oᵢ = E(oᵢ₋₁), o₀ = IV; mᵢ = cᵢ ⊕ oᵢ' }[P.m];
+ return { q: tt(`用 3 位玩具分组密码（下表 E_k）做 <b>${nm}</b>：${dec ? 'c' : 'm'} = <code>${j3(P.b)}</code>${P.m === 'ecb' ? '' : `，IV = <code>${b3(P.iv)}</code>`}。写出 ${dec ? '明文' : '密文'}（12 位，可以带空格）。`, `Use the 3-bit toy block cipher (E_k below) for <b>${nm}</b>: ${dec ? 'c' : 'm'} = <code>${j3(P.b)}</code>${P.m === 'ecb' ? '' : `, IV = <code>${b3(P.iv)}</code>`}. Write the ${dec ? 'plaintext' : 'ciphertext'} (12 bits, spaces allowed).`) + ekTable(), f: [binf(dec ? 'm' : 'c', 12)], a: [cat3(out)], sol: `${rule} → <b>${j3(out)}</b>` };
+});
+exq('mitm', 'des', 'concept', 'mitm', ['2DES 与中间相遇', '2DES and meet-in-the-middle'], () => ({}), () => chQ(tt('2DES 用两把 56 位密钥，为什么安全性只有约 2⁵⁷ 而不是 2¹¹²？', '2DES uses two 56-bit keys. Why is its security only about 2⁵⁷, not 2¹¹²?'), [tt('中间相遇：从明文端试遍 k₁ 存表，从密文端试遍 k₂ 查表，两次 2⁵⁶ 的工作', 'Meet-in-the-middle: try every k₁ from the plaintext side into a table and every k₂ from the ciphertext side, two lots of 2⁵⁶ work'), tt('因为两次 DES 等于一次 DES', 'Because two DES runs equal one'), tt('因为 S 盒被重复使用', 'Because the S-boxes are reused'), tt('因为密钥编排只移 28 位', 'Because the key schedule only shifts 28 bits')], tt('E(k₁, M) = D(k₂, C)：两边可以分开搜，2 × 2⁵⁶ = 2⁵⁷（外加存储）。所以用 3DES（E–D–E）。', 'E(k₁, M) = D(k₂, C): the two sides can be searched separately, 2 × 2⁵⁶ = 2⁵⁷ (plus memory). Hence 3DES (E–D–E).')));
+exq('feistel', 'des', 'concept', 'feistel', ['Feistel 结构', 'Feistel structure'], () => ({}), () => chQ(tt('DES 的 f 函数（6→4 的 S 盒）不可逆，为什么还能解密？', 'DES’s f (with 6→4 S-boxes) is not invertible. Why can DES still decrypt?'), [tt('Feistel 解密只要用同样的输入再算一次 f，再 XOR 一次就抵消了，从不需要反求 f', 'Feistel decryption recomputes f on the same input and XORs again, so f never has to be inverted'), tt('解密用另一套逆 S 盒', 'Decryption uses inverse S-boxes'), tt('因为 IP⁻¹ 会把 f 倒回去', 'Because IP⁻¹ undoes f'), tt('DES 其实不能解密，只能比较', 'DES cannot actually decrypt, only compare')], tt('Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, kᵢ)：f 的输入在解密时就摆在那里。轮密钥倒序用同一套结构。', 'Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, kᵢ): f’s input is right there on decryption. Same structure, round keys in reverse.')));
+exq('modeprop', 'des', 'concept', 'modes2', ['工作模式的性质', 'Properties of modes'], () => ({ j: ri(0, 2) }), P => [
+ chQ(tt('哪种模式加密和解密都能完全并行，还能直接解开第 i 块？', 'Which mode can encrypt and decrypt fully in parallel and decrypt block i directly?'), ['CTR', 'CBC', 'CFB', 'OFB'], tt('CTR：第 i 块的密钥流 = E(IV‖i)，互不依赖。', 'CTR: the keystream for block i is E(IV‖i), independent of the others.')),
+ chQ(tt('为什么 ECB 不适合加密图片这类数据？', 'Why is ECB unsuitable for data such as images?'), [tt('相同明文块得到相同密文块，图样会漏出来', 'Equal plaintext blocks give equal ciphertext blocks, so patterns leak'), tt('ECB 太慢', 'ECB is too slow'), tt('ECB 需要 IV', 'ECB needs an IV'), tt('ECB 不能解密', 'ECB cannot decrypt')], tt('ECB 是确定性的逐块查表，没有 IV、没有链接。', 'ECB is a deterministic per-block lookup with no IV and no chaining.')),
+ chQ(tt('CBC 解密时，一个密文块里翻了 1 位，会影响几个明文块？', 'In CBC decryption, one flipped bit in a ciphertext block affects how many plaintext blocks?'), [tt('2 块：本块全乱，下一块对应位翻转', '2: that block is garbled and the same bit flips in the next'), tt('1 块', '1'), tt('后面全部', 'all later blocks'), tt('0 块', 'none')], tt('mᵢ = D(cᵢ) ⊕ cᵢ₋₁：cᵢ 只出现在第 i 块和第 i+1 块的式子里。', 'mᵢ = D(cᵢ) ⊕ cᵢ₋₁: cᵢ appears only in the formulas for blocks i and i+1.'))][P.j]);
+
+/* AES */
+const gfm = (a, b) => { let r = 0; while (b) { if (b & 1) r ^= a; a = xt(a); b >>= 1 } return r };
+exq('gfadd', 'aes', 'calc', 'field', ['GF(2⁸) 加法', 'GF(2⁸) addition'], () => ({ a: ri(1, 255), b: ri(1, 255) }), P => ({ q: tt(`在 GF(2⁸) 里算 {${hx(P.a)}} + {${hx(P.b)}}（十六进制）。`, `In GF(2⁸) compute {${hx(P.a)}} + {${hx(P.b)}} (hex).`), f: [hexf(tt('结果', 'result'))], a: [P.a ^ P.b], sol: tt(`GF(2⁸) 的加法就是按位异或：${bin(P.a, 8)} ⊕ ${bin(P.b, 8)} = ${bin(P.a ^ P.b, 8)} = <b>${hx(P.a ^ P.b)}</b>。`, `Addition in GF(2⁸) is bitwise XOR: ${bin(P.a, 8)} ⊕ ${bin(P.b, 8)} = ${bin(P.a ^ P.b, 8)} = <b>${hx(P.a ^ P.b)}</b>.`) }));
+exq('xtime', 'aes', 'calc', 'xtime', ['乘 x（xtime）', 'Multiply by x (xtime)'], () => ({ a: ri(1, 255), m: pick([2, 3]) }), P => { const r = gfm(P.a, P.m); return { q: tt(`在 GF(2⁸)（模 x⁸ + x⁴ + x³ + x + 1）里算 {${hx(P.a)}} · {0${P.m}}。`, `In GF(2⁸) (mod x⁸ + x⁴ + x³ + x + 1) compute {${hx(P.a)}} · {0${P.m}}.`), f: [hexf(tt('结果', 'result'))], a: [r], sol: tt(`·02：左移一位${P.a & 0x80 ? '，最高位是 1，所以再 ⊕ 1B' : '，最高位是 0，不用 ⊕ 1B'}，得 ${hx(xt(P.a))}。${P.m === 3 ? `·03 = ·02 ⊕ 原数：${hx(xt(P.a))} ⊕ ${hx(P.a)} = ` : ''}<b>${hx(r)}</b>。`, `·02: shift left${P.a & 0x80 ? '; the top bit was 1, so ⊕ 1B' : '; the top bit was 0, no ⊕ 1B'}, giving ${hx(xt(P.a))}. ${P.m === 3 ? `·03 = ·02 ⊕ itself: ${hx(xt(P.a))} ⊕ ${hx(P.a)} = ` : ''}<b>${hx(r)}</b>.`) } });
+exq('rotword', 'aes', 'calc', 'aesks', ['AES 密钥扩展 RotWord', 'AES key expansion: RotWord'], () => ({ w: [ri(0, 255), ri(0, 255), ri(0, 255), ri(0, 255)] }), P => ({ q: tt(`AES-128 密钥扩展里，W₃ = <code>${P.w.map(hx).join(' ')}</code>。RotWord(W₃) 是什么？（8 个十六进制数字）`, `In AES-128 key expansion W₃ = <code>${P.w.map(hx).join(' ')}</code>. What is RotWord(W₃)? (8 hex digits)`), f: [txt('RotWord')], a: [P.w.slice(1).concat(P.w[0]).map(hx).join('')], sol: tt(`把 4 个字节循环左移一个字节：<b>${P.w.slice(1).concat(P.w[0]).map(hx).join(' ')}</b>。接下来还要 SubWord、再 ⊕ RC。`, `Rotate the 4 bytes left by one byte: <b>${P.w.slice(1).concat(P.w[0]).map(hx).join(' ')}</b>. Then SubWord and ⊕ RC follow.`) }));
+exq('gfwhy', 'aes', 'concept', 'field', ['为什么用 GF(2⁸)', 'Why GF(2⁸)'], () => ({}), () => chQ(tt('为什么 AES 的字节运算不能直接用 “mod 256”？', 'Why can AES byte arithmetic not simply be “mod 256”?'), [tt('256 不是素数，ℤ₂₅₆ 有零因子（如 2 · 128 = 0），很多元素没有乘法逆，就不是域', '256 is not prime: ℤ₂₅₆ has zero divisors (e.g. 2 · 128 = 0), so many elements have no inverse and it is not a field'), tt('因为 mod 256 太慢', 'Because mod 256 is too slow'), tt('因为字节只有 7 位', 'Because a byte has only 7 bits'), tt('其实可以，只是习惯不用', 'It could, it just isn’t customary')], tt('AES 的 S 盒要对每个非零字节求乘法逆，所以必须是域：用 8 次不可约多项式构造的 GF(2⁸)。', 'The AES S-box inverts every non-zero byte, so it needs a field: GF(2⁸) built from a degree-8 irreducible polynomial.')));
+exq('aeslayer', 'aes', 'concept', 'aesround', ['AES 的四层', 'The four AES layers'], () => ({ j: ri(0, 1) }), P => [
+ chQ(tt('AES 一轮里，哪一层是唯一的非线性部分？', 'Which layer of an AES round is the only non-linear part?'), ['SubBytes', 'ShiftRows', 'MixColumns', 'AddRoundKey'], tt('SubBytes：GF(2⁸) 求逆再仿射变换。其余三层都是线性的（对 XOR 而言）。', 'SubBytes: inversion in GF(2⁸) plus an affine map. The other three layers are linear (over XOR).')),
+ chQ(tt('AES 最后一轮少了哪一层？', 'Which layer does the last AES round leave out?'), ['MixColumns', 'SubBytes', 'ShiftRows', 'AddRoundKey'], tt('最后一轮没有 MixColumns：它在最后一轮不增加安全，去掉后解密结构更对称。', 'The last round has no MixColumns: it adds no security there, and dropping it makes decryption more symmetric.'))][P.j]);
+
+/* hash */
+exq('bday', 'hash', 'calc', 'birthday', ['生日界', 'Birthday bound'], () => ({ n: pick([64, 128, 160, 224, 256]) }), P => ({ q: tt(`一个 ${P.n} 位输出的哈希，用生日攻击大约试 2^? 次就能找到碰撞？填指数。`, `For a hash with ${P.n}-bit output, a birthday attack finds a collision after about 2^? tries. Give the exponent.`), f: [num(tt('指数', 'exponent'))], a: [P.n / 2], sol: tt(`约 √(2^${P.n}) = 2^<b>${P.n / 2}</b>。所以要 128 位抗碰撞，输出至少 256 位。`, `About √(2^${P.n}) = 2^<b>${P.n / 2}</b>. So 128-bit collision resistance needs at least a 256-bit output.`) }));
+exq('mdpad', 'hash', 'calc', 'mdpad', ['MD 填充', 'MD padding'], () => ({ L: ri(10, 1500) }), P => { const k = md(447 - P.L, 512); return { q: tt(`MD5 / SHA-256（块长 512 位，长度字段 64 位）。消息 ${P.L} 位，填充时补 1 个“1”之后要补几个“0”？`, `MD5 / SHA-256 (512-bit blocks, 64-bit length field). The message has ${P.L} bits. After the single “1” bit, how many “0” bits are added?`), f: [num(tt('0 的个数', 'zeros'))], a: [k], sol: tt(`L + 1 + k + 64 要是 512 的倍数：k = (448 − ${P.L} − 1) mod 512 = <b>${k}</b>。总长 ${P.L + 1 + k + 64} 位 = ${(P.L + 1 + k + 64) / 512} 块。`, `L + 1 + k + 64 must be a multiple of 512: k = (448 − ${P.L} − 1) mod 512 = <b>${k}</b>. Total ${P.L + 1 + k + 64} bits = ${(P.L + 1 + k + 64) / 512} blocks.`) } });
+exq('sprate', 'hash', 'calc', 'mdsponge', ['海绵的速率', 'Sponge rate'], () => ({ d: pick([224, 256, 384, 512]) }), P => ({ q: tt(`SHA3-${P.d}：状态 1600 位，容量 c = 2d。速率 r 是多少？`, `SHA3-${P.d}: a 1600-bit state with capacity c = 2d. What is the rate r?`), f: [num('r')], a: [1600 - 2 * P.d], sol: tt(`r = 1600 − 2 × ${P.d} = <b>${1600 - 2 * P.d}</b>。`, `r = 1600 − 2 × ${P.d} = <b>${1600 - 2 * P.d}</b>.`) }));
+exq('mdvs', 'hash', 'concept', 'mdsponge', ['MD 与海绵', 'Merkle–Damgård vs sponge'], () => ({ j: ri(0, 2) }), P => [
+ chQ(tt('为什么 SHA-256(k‖m) 当 MAC 会被长度扩展，而 SHA3-256(k‖m) 不会？', 'Why can SHA-256(k‖m) used as a MAC be length-extended but SHA3-256(k‖m) cannot?'), [tt('SHA-256 输出的是完整内部链值，攻击者能接着算；SHA-3 的 c 位从不输出', 'SHA-256 outputs its whole internal chaining value, so an attacker can continue; SHA-3 never outputs its c bits'), tt('SHA-3 输出更长', 'SHA-3’s output is longer'), tt('SHA-3 用了密钥', 'SHA-3 uses a key'), tt('SHA-256 没有填充', 'SHA-256 has no padding')], tt('续写需要完整状态；MD 把它直接交了出来。', 'Continuing needs the full state, and Merkle–Damgård hands it over.')),
+ chQ(tt('Merkle–Damgård 的安全性定理说的是什么？', 'What does the Merkle–Damgård security theorem say?'), [tt('如果压缩函数抗碰撞（并做 MD 长度填充），整个哈希就抗碰撞', 'If the compression function is collision resistant (with MD length padding), the whole hash is'), tt('只要输出够长就抗碰撞', 'Any long enough output is collision resistant'), tt('哈希永远不可能有碰撞', 'A hash can never have collisions'), tt('压缩函数必须可逆', 'The compression function must be invertible')], tt('所以设计者只要把精力放在一个定长的压缩函数上。（Ex6 Task 1a）', 'So designers can focus on one fixed-size compression function. (Ex6 Task 1a)')),
+ chQ(tt('海绵结构相比 MD 结构的优点，哪一项不对？', 'Which is NOT an advantage of the sponge over Merkle–Damgård?'), [tt('海绵的输出比 MD 短，所以更快', 'Its output is shorter than MD’s, so it is faster'), tt('天然没有长度扩展', 'No length extension by design'), tt('输出长度可以任意（SHAKE）', 'Any output length (SHAKE)'), tt('只需要一个固定置换，结构简单', 'Only one fixed permutation, a simple design')], tt('速度取决于 r，不是“输出更短”。其他三项都是海绵的优点。', 'Speed depends on r, not on a “shorter output”. The other three are real advantages.'))][P.j]);
+exq('hprop', 'hash', 'concept', 'modhash', ['哈希的三个性质', 'The three hash properties'], () => ({ j: ri(0, 1) }), P => [
+ chQ(tt('抗碰撞（CR）能推出抗第二原像（2PR）吗？', 'Does collision resistance (CR) imply second-preimage resistance (2PR)?'), [tt('能：如果能找到第二原像 m′，(m, m′) 就是一个碰撞', 'Yes: a second preimage m′ gives the collision (m, m′)'), tt('不能，两者无关', 'No, they are unrelated'), tt('反过来才成立', 'Only the converse holds'), tt('只对 SHA-3 成立', 'Only for SHA-3')], tt('逆否：破 2PR ⇒ 破 CR，所以 CR ⇒ 2PR。（Ex5 Task 2）', 'Contrapositive: breaking 2PR breaks CR, so CR ⇒ 2PR. (Ex5 Task 2)')),
+ chQ(tt('MAC_k(m) = h(k) ‖ m 安全吗？', 'Is MAC_k(m) = h(k) ‖ m secure?'), [tt('不安全：h(k) 和 m 无关，拿到一个标签就能给任何消息用', 'No: h(k) does not depend on m, so one tag works for any message'), tt('安全，因为 h 单向', 'Yes, because h is one-way'), tt('只要 k 够长就安全', 'Yes if k is long enough'), tt('安全，因为有拼接', 'Yes, thanks to the concatenation')], tt('标签必须同时依赖密钥和消息。（Ex5 Task 1e）', 'A tag must depend on both the key and the message. (Ex5 Task 1e)'))][P.j]);
+
+/* modular arithmetic */
+exq('gcd', 'mod', 'calc', 'euclid', ['最大公约数', 'gcd'], () => { const g = pick([1, 2, 3, 4, 6, 7, 9, 12]); let a, b; do { a = g * ri(3, 40); b = g * ri(3, 40) } while (gcd(a, b) !== g || a === b); return { a, b } }, P => ({ q: tt(`用欧几里得算法算 gcd(${P.a}, ${P.b})。`, `Compute gcd(${P.a}, ${P.b}) with the Euclidean algorithm.`), f: [num('gcd')], a: [gcd(P.a, P.b)], sol: (() => { let a = Math.max(P.a, P.b), b = Math.min(P.a, P.b); const r = []; while (b) { r.push(`${a} = ${Math.floor(a / b)}·${b} + ${a % b}`);[a, b] = [b, a % b] } return r.join('；') + ` ⇒ <b>${a}</b>` })() }));
+exq('inv', 'mod', 'calc', 'exteuclid', ['模逆', 'Modular inverse'], () => { const n = pick([17, 19, 23, 26, 29, 31, 35, 37, 40, 41, 43]); let a; do { a = ri(2, n - 1) } while (gcd(a, n) !== 1); return { a, n } }, P => ({ q: tt(`用扩展欧几里得算法求 ${P.a}⁻¹ mod ${P.n}。`, `Find ${P.a}⁻¹ mod ${P.n} with the extended Euclidean algorithm.`), f: [num(`${P.a}⁻¹`)], a: [inv(P.a, P.n)], sol: tt(`${P.a} × ${inv(P.a, P.n)} = ${P.a * inv(P.a, P.n)} ≡ 1 (mod ${P.n})，所以是 <b>${inv(P.a, P.n)}</b>。`, `${P.a} × ${inv(P.a, P.n)} = ${P.a * inv(P.a, P.n)} ≡ 1 (mod ${P.n}), so it is <b>${inv(P.a, P.n)}</b>.`) }));
+exq('powmod', 'mod', 'calc', 'sqm', ['快速幂', 'Square-and-multiply'], () => ({ a: ri(2, 20), e: ri(10, 45), n: pick([23, 29, 31, 33, 35, 37, 47, 55, 77]) }), P => ({ q: tt(`用快速幂算 ${P.a}^${P.e} mod ${P.n}。`, `Compute ${P.a}^${P.e} mod ${P.n} with square-and-multiply.`), f: [num(tt('结果', 'result'))], a: [pw(P.a, P.e, P.n)], sol: tt(`${P.e} = ${P.e.toString(2)}₂。从高位开始：每位平方，遇到 1 再乘 ${P.a}，全程 mod ${P.n}：<b>${pw(P.a, P.e, P.n)}</b>。`, `${P.e} = ${P.e.toString(2)}₂. From the top bit: square each time, multiply by ${P.a} on a 1, all mod ${P.n}: <b>${pw(P.a, P.e, P.n)}</b>.`) }));
+exq('phi', 'mod', 'calc', 'phi', ['欧拉函数', 'Euler’s φ'], () => { const t = ri(0, 2), ps = primes(3, 31); if (t === 0) { const [p, q] = shuf(ps).slice(0, 2); return { n: p * q, s: `${p}·${q}`, f: (p - 1) * (q - 1) } } if (t === 1) { const p = pick([2, 3, 5, 7]); return { n: p * p * (p === 2 ? 2 : 1), s: p === 2 ? '2³' : `${p}²`, f: p === 2 ? 4 : p * (p - 1) } } const p = pick(primes(11, 97)); return { n: p, s: tt('素数', 'prime'), f: p - 1 } }, P => ({ q: tt(`φ(${P.n}) = ?`, `φ(${P.n}) = ?`), f: [num('φ')], a: [P.f], sol: tt(`${P.n} = ${P.s}。φ(pq) = (p−1)(q−1)，φ(pᵏ) = pᵏ − pᵏ⁻¹，φ(p) = p − 1：<b>${P.f}</b>。`, `${P.n} = ${P.s}. φ(pq) = (p−1)(q−1), φ(pᵏ) = pᵏ − pᵏ⁻¹, φ(p) = p − 1: <b>${P.f}</b>.`) }));
+exq('euler', 'mod', 'calc', 'euler', ['欧拉定理降幂', 'Reducing exponents with Euler'], () => { const p = pick([11, 13, 17, 19, 23]); return { a: ri(2, p - 2), k: ri(100, 999), p } }, P => ({ q: tt(`${P.p} 是素数。不用硬算，求 ${P.a}^${P.k} mod ${P.p}。`, `${P.p} is prime. Without brute force, compute ${P.a}^${P.k} mod ${P.p}.`), f: [num(tt('结果', 'result'))], a: [pw(P.a, P.k, P.p)], sol: tt(`费马/欧拉：${P.a}^${P.p - 1} ≡ 1，指数先模 ${P.p - 1}：${P.k} mod ${P.p - 1} = ${P.k % (P.p - 1)}，所以 = ${P.a}^${P.k % (P.p - 1)} mod ${P.p} = <b>${pw(P.a, P.k, P.p)}</b>。`, `Fermat/Euler: ${P.a}^${P.p - 1} ≡ 1, so reduce the exponent mod ${P.p - 1}: ${P.k} mod ${P.p - 1} = ${P.k % (P.p - 1)}, giving ${P.a}^${P.k % (P.p - 1)} mod ${P.p} = <b>${pw(P.a, P.k, P.p)}</b>.`) }));
+exq('crt', 'mod', 'calc', 'exteuclid', ['中国剩余定理', 'Chinese remainder theorem'], () => { const [p, q] = shuf([3, 5, 7, 11, 13]).slice(0, 2); return { p, q, x: ri(1, p * q - 1) } }, P => ({ q: tt(`x ≡ ${P.x % P.p} (mod ${P.p})，x ≡ ${P.x % P.q} (mod ${P.q})。求 0 ≤ x < ${P.p * P.q}。`, `x ≡ ${P.x % P.p} (mod ${P.p}), x ≡ ${P.x % P.q} (mod ${P.q}). Find 0 ≤ x < ${P.p * P.q}.`), f: [num('x')], a: [P.x], sol: tt(`x = a·q·(q⁻¹ mod p) + b·p·(p⁻¹ mod q) mod pq；也可以在 ${P.x % P.q}, ${P.x % P.q + P.q}, … 里找 mod ${P.p} 余 ${P.x % P.p} 的那个：<b>${P.x}</b>。`, `x = a·q·(q⁻¹ mod p) + b·p·(p⁻¹ mod q) mod pq; or list ${P.x % P.q}, ${P.x % P.q + P.q}, … and pick the one ≡ ${P.x % P.p} mod ${P.p}: <b>${P.x}</b>.`) }));
+
+/* RSA */
+const rsaSet = () => { for (;;) { const [p, q] = shuf([5, 7, 11, 13, 17, 19, 23]).slice(0, 2), f = (p - 1) * (q - 1), e = pick(eCands(f).filter(e => e < f)); if (e && inv(e, f) !== e) return { p, q, n: p * q, f, e, d: inv(e, f) } } };
+exq('rsad', 'rsa', 'calc', 'rsakey', ['RSA 求私钥 d', 'RSA private key d'], rsaSet, P => ({ q: tt(`RSA：p = ${P.p}，q = ${P.q}，e = ${P.e}。求私钥 d。`, `RSA: p = ${P.p}, q = ${P.q}, e = ${P.e}. Find the private key d.`), f: [num('d')], a: [P.d], sol: tt(`φ(n) = ${P.p - 1}·${P.q - 1} = ${P.f}；d = e⁻¹ mod φ(n)：${P.e} × ${P.d} = ${P.e * P.d} ≡ 1 (mod ${P.f})，d = <b>${P.d}</b>。`, `φ(n) = ${P.p - 1}·${P.q - 1} = ${P.f}; d = e⁻¹ mod φ(n): ${P.e} × ${P.d} = ${P.e * P.d} ≡ 1 (mod ${P.f}), d = <b>${P.d}</b>.`) }));
+exq('rsaenc', 'rsa', 'calc', 'rsaenc', ['RSA 加密', 'RSA encryption'], () => { const s = rsaSet(); s.m = ri(2, s.n - 2); return s }, P => ({ q: tt(`RSA 公钥 (n, e) = (${P.n}, ${P.e})。加密 m = ${P.m}。`, `RSA public key (n, e) = (${P.n}, ${P.e}). Encrypt m = ${P.m}.`), f: [num('c')], a: [pw(P.m, P.e, P.n)], sol: tt(`c = ${P.m}^${P.e} mod ${P.n} = <b>${pw(P.m, P.e, P.n)}</b>（快速幂）。`, `c = ${P.m}^${P.e} mod ${P.n} = <b>${pw(P.m, P.e, P.n)}</b> (square-and-multiply).`) }));
+exq('rsadec', 'rsa', 'calc', 'rsadec', ['RSA 解密', 'RSA decryption'], () => { const s = rsaSet(); s.m = ri(2, s.n - 2); s.c = pw(s.m, s.e, s.n); return s }, P => ({ q: tt(`RSA：n = ${P.n}，私钥 d = ${P.d}。解密 c = ${P.c}。`, `RSA: n = ${P.n}, private key d = ${P.d}. Decrypt c = ${P.c}.`), f: [num('m')], a: [P.m], sol: tt(`m = ${P.c}^${P.d} mod ${P.n} = <b>${P.m}</b>。（可以用 CRT 分成 mod ${P.p} 和 mod ${P.q} 算）`, `m = ${P.c}^${P.d} mod ${P.n} = <b>${P.m}</b>. (CRT: work mod ${P.p} and mod ${P.q}.)`) }));
+exq('rsabreak', 'rsa', 'calc', 'rsabreak', ['分解小 n 求 d', 'Factor a small n, find d'], rsaSet, P => ({ q: tt(`你截获了公钥 (n, e) = (${P.n}, ${P.e})，n 很小。分解 n，求出私钥 d。`, `You intercept the public key (n, e) = (${P.n}, ${P.e}); n is small. Factor n and find the private key d.`), f: [num('d')], a: [P.d], sol: tt(`${P.n} = ${P.p} × ${P.q} → φ = ${P.f} → d = ${P.e}⁻¹ mod ${P.f} = <b>${P.d}</b>。RSA 的安全全靠“分解难”。`, `${P.n} = ${P.p} × ${P.q} → φ = ${P.f} → d = ${P.e}⁻¹ mod ${P.f} = <b>${P.d}</b>. RSA’s security rests entirely on factoring being hard.`) }));
+exq('rsasig', 'rsa', 'calc', 'rsaderive', ['RSA 验签', 'RSA signature check'], () => { const s = rsaSet(); s.h = ri(2, s.n - 2); s.s = pw(s.h, s.d, s.n); return s }, P => ({ q: tt(`验证 RSA 签名：公钥 (n, e) = (${P.n}, ${P.e})，签名 s = ${P.s}。验证者算出的 sᵉ mod n 是多少？（它应该等于 H(m)）`, `Verify an RSA signature: public key (n, e) = (${P.n}, ${P.e}), signature s = ${P.s}. What does the verifier get for sᵉ mod n? (It should equal H(m).)`), f: [num('sᵉ mod n')], a: [P.h], sol: tt(`${P.s}^${P.e} mod ${P.n} = <b>${P.h}</b>。sᵉ = H(m)ᵈᵉ ≡ H(m)，和 RSA 解密是同一个证明。`, `${P.s}^${P.e} mod ${P.n} = <b>${P.h}</b>. sᵉ = H(m)ᵈᵉ ≡ H(m): the same proof as RSA decryption.`) }));
+exq('rsawhy', 'rsa', 'concept', 'rsaderive', ['RSA 为什么对', 'Why RSA works'], () => ({ j: ri(0, 1) }), P => [
+ chQ(tt('RSA 解密 cᵈ ≡ m 的证明，关键用到了哪个定理？', 'Which theorem is the key to proving that RSA decryption cᵈ ≡ m?'), [tt('欧拉定理：m^φ(n) ≡ 1 (mod n)，配合 ed = 1 + kφ(n)', 'Euler’s theorem m^φ(n) ≡ 1 (mod n), with ed = 1 + kφ(n)'), tt('生日悖论', 'The birthday paradox'), tt('Kerckhoffs 原则', 'Kerckhoffs’s principle'), tt('中间相遇定理', 'A meet-in-the-middle theorem')], tt('mᵉᵈ = m · (m^φ(n))ᵏ ≡ m。', 'mᵉᵈ = m · (m^φ(n))ᵏ ≡ m.')),
+ chQ(tt('教科书 RSA 为什么不能直接用来加密真实消息？', 'Why is textbook RSA not used directly to encrypt real messages?'), [tt('它是确定性的、可延展的（c · 2ᵉ 解出 2m），要用 OAEP 这类随机填充', 'It is deterministic and malleable (c · 2ᵉ decrypts to 2m); real use needs random padding such as OAEP'), tt('因为 e 太大', 'Because e is too large'), tt('因为它太慢，不能解密', 'Because it is too slow to decrypt'), tt('因为 n 必须是素数', 'Because n must be prime')], tt('同一个 m 永远得到同一个 c，还能被乘法改写。', 'The same m always gives the same c, and it can be rewritten by multiplication.'))][P.j]);
+
+/* DH / ElGamal / PKI */
+const dhSet = () => { const p = pick([23, 29, 31, 37, 41, 43, 47]); return { p, g: pickGen(p) } };
+exq('dhkey', 'dh', 'calc', 'dh', ['DH 共享密钥', 'DH shared key'], () => { const s = dhSet(); s.a = ri(2, s.p - 2); s.b = ri(2, s.p - 2); return s }, P => { const A = pw(P.g, P.a, P.p), B = pw(P.g, P.b, P.p), K = pw(B, P.a, P.p); return { q: tt(`DH：p = ${P.p}，g = ${P.g}。Alice 选 a = ${P.a}，Bob 发来 B = ${B}。共享密钥 K = ?`, `DH: p = ${P.p}, g = ${P.g}. Alice picks a = ${P.a}; Bob sends B = ${B}. Shared key K = ?`), f: [num('K')], a: [K], sol: tt(`K = Bᵃ = ${B}^${P.a} mod ${P.p} = <b>${K}</b>（Bob 算 Aᵇ = ${A}^${P.b} 得到同一个数）。`, `K = Bᵃ = ${B}^${P.a} mod ${P.p} = <b>${K}</b> (Bob gets the same from Aᵇ = ${A}^${P.b}).`) } });
+exq('egenc', 'dh', 'calc', 'elgamal', ['ElGamal 加密', 'ElGamal encryption'], () => { const s = dhSet(); s.x = ri(2, s.p - 2); s.k = ri(2, s.p - 2); s.m = ri(2, s.p - 1); return s }, P => { const y = pw(P.g, P.x, P.p), c1 = pw(P.g, P.k, P.p), c2 = P.m * pw(y, P.k, P.p) % P.p; return { q: tt(`ElGamal：p = ${P.p}，g = ${P.g}，Bob 的公钥 y = ${y}。Alice 用临时 k = ${P.k} 加密 m = ${P.m}。(c₁, c₂) = ?`, `ElGamal: p = ${P.p}, g = ${P.g}, Bob’s public key y = ${y}. Alice encrypts m = ${P.m} with ephemeral k = ${P.k}. (c₁, c₂) = ?`), f: [num('c₁'), num('c₂')], a: [c1, c2], sol: tt(`c₁ = gᵏ = ${P.g}^${P.k} mod ${P.p} = <b>${c1}</b>；掩码 yᵏ = ${pw(y, P.k, P.p)}；c₂ = m·yᵏ = ${P.m}·${pw(y, P.k, P.p)} mod ${P.p} = <b>${c2}</b>。`, `c₁ = gᵏ = ${P.g}^${P.k} mod ${P.p} = <b>${c1}</b>; mask yᵏ = ${pw(y, P.k, P.p)}; c₂ = m·yᵏ = ${P.m}·${pw(y, P.k, P.p)} mod ${P.p} = <b>${c2}</b>.`) } });
+exq('egdec', 'dh', 'calc', 'egderive', ['ElGamal 解密', 'ElGamal decryption'], () => { const s = dhSet(); s.x = ri(2, s.p - 2); s.k = ri(2, s.p - 2); s.m = ri(2, s.p - 1); return s }, P => { const y = pw(P.g, P.x, P.p), c1 = pw(P.g, P.k, P.p), s = pw(y, P.k, P.p), c2 = P.m * s % P.p; return { q: tt(`ElGamal：p = ${P.p}，你的私钥 x = ${P.x}。收到 (c₁, c₂) = (${c1}, ${c2})。解出 m。`, `ElGamal: p = ${P.p}, your private key x = ${P.x}. You receive (c₁, c₂) = (${c1}, ${c2}). Recover m.`), f: [num('m')], a: [P.m], sol: tt(`s = c₁ˣ = ${c1}^${P.x} mod ${P.p} = ${s}；s⁻¹ = ${inv(s, P.p)}；m = ${c2}·${inv(s, P.p)} mod ${P.p} = <b>${P.m}</b>。`, `s = c₁ˣ = ${c1}^${P.x} mod ${P.p} = ${s}; s⁻¹ = ${inv(s, P.p)}; m = ${c2}·${inv(s, P.p)} mod ${P.p} = <b>${P.m}</b>.`) } });
+exq('dhmitm', 'dh', 'concept', 'mitmdh', ['DH 与中间人', 'DH and the man in the middle'], () => ({}), () => chQ(tt('怎样让 DH 挡住中间人？', 'How is DH protected against a man in the middle?'), [tt('双方用长期私钥给自己的 gᵃ / gᵇ（连同双方身份）签名，公钥由 CA 证书担保', 'Each side signs its gᵃ / gᵇ (together with both identities) with a long-term key whose public key is vouched for by a CA certificate'), tt('换一个更大的素数 p', 'Use a larger prime p'), tt('把 g 保密', 'Keep g secret'), tt('每次都用同一个 a', 'Reuse the same a every time')], tt('中间人破的是认证，不是离散对数。签名 + 证书把公钥和身份绑在一起；把身份也签进去，防身份误绑定。', 'A man in the middle breaks authentication, not the discrete log. Signatures + certificates bind keys to identities; signing the identities too prevents misbinding.')));
+exq('pki', 'dh', 'concept', 'mitmdh', ['证书与 PKI', 'Certificates and PKI'], () => ({ j: ri(0, 2) }), P => [
+ chQ(tt('一张 X.509 证书里，哪一项通常没有？', 'Which item is normally NOT in an X.509 certificate?'), [tt('持有者的私钥', 'The holder’s private key'), tt('持有者的公钥和名字', 'The holder’s public key and name'), tt('签发 CA 的名字和有效期', 'The issuing CA’s name and the validity period'), tt('CA 对以上内容的签名', 'The CA’s signature over all of that')], tt('证书 = 公开信息 + CA 签名。私钥永远只在持有者手里。', 'A certificate = public data + the CA’s signature. The private key never leaves its holder.')),
+ chQ(tt('浏览器怎样验证一条证书链？', 'How does a browser check a certificate chain?'), [tt('从网站证书往上，逐级用上一级 CA 的公钥验签名，直到一个预装在系统里的受信任根证书', 'From the site certificate upward, check each signature with the next CA’s public key until a trusted root that ships with the system'), tt('只看网站证书上的名字对不对', 'Only check the name on the site certificate'), tt('把证书发给网站，让网站自己确认', 'Send the certificate back to the site to confirm'), tt('看证书的哈希是不是素数', 'Check whether the certificate hash is prime')], tt('信任从根开始往下传；根证书本身是自签名的，靠预装来信任。', 'Trust flows down from the root; the root is self-signed and trusted because it is preinstalled.')),
+ chQ(tt('私钥泄露了，证书还没过期，怎么办？', 'A private key leaks before its certificate expires. What now?'), [tt('CA 吊销证书：列进 CRL，或者通过 OCSP 实时查询状态', 'The CA revokes it: it goes on a CRL, or its status is checked live via OCSP'), tt('等它自然过期就行', 'Just wait for it to expire'), tt('换一个哈希函数', 'Switch hash function'), tt('什么都不用做，签名还是有效的', 'Nothing; the signatures stay valid')], tt('吊销是 PKI 的难点：CRL 会越来越大，OCSP 有隐私和可用性问题，所以证书有效期越来越短。', 'Revocation is PKI’s hard part: CRLs grow and OCSP has privacy and availability issues, which is why certificate lifetimes keep shrinking.'))][P.j]);
+exq('egk', 'dh', 'concept', 'reuse', ['临时 k 不能重复', 'Never reuse the ephemeral k'], () => ({}), () => chQ(tt('ElGamal 发两封信用了同一个 k，会怎样？', 'Two ElGamal messages use the same k. What happens?'), [tt('c₁ 相同，掩码 yᵏ 也相同：c₂ / c₂′ = m / m′，知道一封就能解另一封', 'c₁ is the same and so is the mask yᵏ: c₂ / c₂′ = m / m′, so one message reveals the other'), tt('没有影响', 'Nothing'), tt('私钥 x 会变', 'The private key x changes'), tt('两封信都解不开了', 'Neither can be decrypted')], tt('和一次一密重用密钥同理。ECDSA 重用随机数更糟：私钥直接被算出来。', 'Like reusing a one-time pad. Reusing the ECDSA nonce is worse: the private key falls out.')));
+
+/* elliptic curves (class curve y² = x³ + 2x + 2 mod 17, G = (5, 1), 19 points) */
+const ecTab = () => `<div class="scroll"><table class="tb ectab"><tr><th>k</th>${MULT.slice(1, 19).map((_, j) => `<td>${j + 1}</td>`).join('')}</tr><tr><th>kG</th>${MULT.slice(1, 19).map(P => `<td>${P[0]},${P[1]}</td>`).join('')}</tr></table></div>`;
+exq('oncurve', 'ecc', 'concept', 'oncurve', ['点在不在曲线上', 'Is the point on the curve?'], () => { const on = Math.random() < .5; let P; if (on) P = pick(EPTS); else do { P = [ri(0, 16), ri(0, 16)] } while (onC(P[0], P[1])); return { P, on } }, P => { const [x, y] = P.P, l = md(y * y, 17), r = md(x ** 3 + 2 * x + 2, 17); return { q: tt(`曲线 y² ≡ x³ + 2x + 2 (mod 17)。点 (${x}, ${y}) 在曲线上吗？`, `Curve y² ≡ x³ + 2x + 2 (mod 17). Is (${x}, ${y}) on the curve?`), o: P.on ? [tt('在', 'yes'), tt('不在', 'no')] : [tt('不在', 'no'), tt('在', 'yes')], a: [0], keep: 1, sol: tt(`左边 y² = ${y * y} ≡ ${l}；右边 x³ + 2x + 2 = ${x ** 3 + 2 * x + 2} ≡ ${r}。${l === r ? '相等，<b>在</b>' : '不等，<b>不在</b>'}。`, `Left y² = ${y * y} ≡ ${l}; right x³ + 2x + 2 = ${x ** 3 + 2 * x + 2} ≡ ${r}. ${l === r ? 'Equal: <b>yes</b>' : 'Different: <b>no</b>'}.`) } });
+exq('ecneg', 'ecc', 'calc', 'identity', ['求 −P', 'Find −P'], () => ({ k: ri(1, 18) }), P => { const Q = MULT[P.k]; return { q: tt(`同一条曲线（mod 17），P = (${Q[0]}, ${Q[1]})。−P = ?`, `Same curve (mod 17), P = (${Q[0]}, ${Q[1]}). −P = ?`), f: [num('x'), num('y')], a: [Q[0], md(-Q[1], 17)], sol: tt(`−P = (x, −y) = (${Q[0]}, 17 − ${Q[1]}) = <b>(${Q[0]}, ${md(-Q[1], 17)})</b>；P + (−P) = 𝒪。`, `−P = (x, −y) = (${Q[0]}, 17 − ${Q[1]}) = <b>(${Q[0]}, ${md(-Q[1], 17)})</b>; P + (−P) = 𝒪.`) } });
+exq('ecdbl', 'ecc', 'calc', 'double', ['点倍乘 2P', 'Point doubling 2P'], () => ({ k: ri(1, 8) }), P => { const Q = MULT[P.k], R = MULT[2 * P.k], s = md((3 * Q[0] * Q[0] + 2) * inv(2 * Q[1], 17), 17); return { q: tt(`曲线 y² ≡ x³ + 2x + 2 (mod 17)，P = (${Q[0]}, ${Q[1]})。求 2P。`, `Curve y² ≡ x³ + 2x + 2 (mod 17), P = (${Q[0]}, ${Q[1]}). Find 2P.`), f: [num('x₃'), num('y₃')], a: R, sol: tt(`s = (3x² + a)(2y)⁻¹ = (${3 * Q[0] * Q[0] + 2})·(${2 * Q[1]})⁻¹ ≡ ${s}；x₃ = s² − 2x = ${R[0]}；y₃ = s(x − x₃) − y = ${R[1]}。2P = <b>(${R[0]}, ${R[1]})</b>。`, `s = (3x² + a)(2y)⁻¹ = (${3 * Q[0] * Q[0] + 2})·(${2 * Q[1]})⁻¹ ≡ ${s}; x₃ = s² − 2x = ${R[0]}; y₃ = s(x − x₃) − y = ${R[1]}. 2P = <b>(${R[0]}, ${R[1]})</b>.`) } });
+exq('ecadd', 'ecc', 'calc', 'add', ['点加法 P + Q', 'Point addition P + Q'], () => { let i, j; do { i = ri(1, 9); j = ri(1, 9) } while (i === j || (i + j) % 19 === 0); return { i, j } }, P => { const A = MULT[P.i], B = MULT[P.j], R = MULT[(P.i + P.j) % 19], s = md((B[1] - A[1]) * inv(B[0] - A[0], 17), 17); return { q: tt(`同一条曲线（mod 17），P = (${A[0]}, ${A[1]})，Q = (${B[0]}, ${B[1]})。求 P + Q。`, `Same curve (mod 17), P = (${A[0]}, ${A[1]}), Q = (${B[0]}, ${B[1]}). Find P + Q.`), f: [num('x₃'), num('y₃')], a: R, sol: tt(`s = (y₂ − y₁)(x₂ − x₁)⁻¹ ≡ ${s}；x₃ = s² − x₁ − x₂ = ${R[0]}；y₃ = s(x₁ − x₃) − y₁ = ${R[1]}。P + Q = <b>(${R[0]}, ${R[1]})</b>。`, `s = (y₂ − y₁)(x₂ − x₁)⁻¹ ≡ ${s}; x₃ = s² − x₁ − x₂ = ${R[0]}; y₃ = s(x₁ − x₃) − y₁ = ${R[1]}. P + Q = <b>(${R[0]}, ${R[1]})</b>.`) } });
+exq('ecdh', 'ecc', 'calc', 'dadd', ['ECDH', 'ECDH'], () => ({ a: ri(2, 6), b: ri(2, 6) }), P => { const l = P.a * P.b % 19, S = MULT[l]; return { q: tt(`ECDH，课堂曲线 G = (5, 1)，阶 19。Alice 私钥 a = ${P.a}，Bob 私钥 b = ${P.b}。共享点 = ?（下表是 kG）`, `ECDH on the class curve, G = (5, 1), order 19. Alice’s secret a = ${P.a}, Bob’s b = ${P.b}. Shared point = ? (The table lists kG.)`) + ecTab(), f: [num('x'), num('y')], a: S, sol: tt(`共享点 = a·(bG) = b·(aG) = (ab mod 19)·G = ${l}G = <b>(${S[0]}, ${S[1]})</b>。`, `Shared point = a·(bG) = b·(aG) = (ab mod 19)·G = ${l}G = <b>(${S[0]}, ${S[1]})</b>.`) } });
+exq('eckey', 'ecc', 'concept', 'ecdlp', ['密钥长度对照', 'Key sizes'], () => ({ j: ri(0, 1) }), P => [
+ chQ(tt('约 128 位安全，ECC 和 RSA 分别要多长的密钥？', 'For about 128-bit security, how long are ECC and RSA keys?'), [tt('ECC 约 256 位，RSA 约 3072 位', 'ECC about 256 bits, RSA about 3072 bits'), tt('两个都是 128 位', 'Both 128 bits'), tt('ECC 3072 位，RSA 256 位', 'ECC 3072, RSA 256'), tt('两个都是 1024 位', 'Both 1024 bits')], tt('ECDLP 没有像大数分解那样的亚指数算法，最好的通用攻击约 √n 步，所以 256 位曲线给约 128 位安全。', 'ECDLP has no sub-exponential attack like factoring does; the best generic attack takes about √n steps, so a 256-bit curve gives about 128-bit security.')),
+ chQ(tt('ECDSA 两次签名用了同一个随机数 k，会怎样？', 'Two ECDSA signatures use the same nonce k. What happens?'), [tt('攻击者能从两个签名直接解出私钥', 'An attacker can solve for the private key from the two signatures'), tt('两个签名都失效', 'Both signatures become invalid'), tt('没有影响', 'Nothing'), tt('只会泄露消息长度', 'Only the message length leaks')], tt('两个方程两个未知数（k 和私钥），2010 年 PS3 就是这样被破的。现在多用确定性 k（RFC 6979）。', 'Two equations in two unknowns (k and the key): the PS3 was broken this way in 2010. Deterministic k (RFC 6979) is common now.'))][P.j]);
+
+/* ---- exam modes, state and scoring ---- */
+const EXMODES = {
+ quick: { n: 8, min: 15, per: 1, name: ['快速小测', 'Quick quiz'], d: ['每间房 1 题 · 15 分钟', 'one per chamber · 15 min'] },
+ full: { n: 24, min: 60, per: 3, name: ['完整模拟考', 'Full mock exam'], d: ['每间房 3 题 · 60 分钟，按考试节奏', 'three per chamber · 60 min, at exam pace'] },
+ weak: { n: 10, min: 20, name: ['专攻薄弱点', 'Weak spots'], d: ['挑你错得最多的题型 · 20 分钟', 'the question types you miss most · 20 min'] },
+ room: { n: 8, min: 15, name: ['单间专练', 'One chamber'], d: ['只考一间房 · 15 分钟', 'one chamber only · 15 min'] }
+};
+const exw = () => SAVE.exw = SAVE.exw || {};
+const exRate = id => { const s = exw()[id]; return s ? s[0] / s[1] : null };
+function exPick(mode, rid) {
+ const M = EXMODES[mode], out = [];
+ if (mode === 'quick' || mode === 'full') REALMS.forEach(r => { const pool = shuf(EXQ.filter(q => q.r === r.id)), calc = pool.filter(q => q.kind === 'calc'), con = pool.filter(q => q.kind !== 'calc'); const take = M.per === 1 ? [pool[0]] : [calc[0], calc[1] || con[1], con[0] || calc[2]].filter(Boolean); out.push(...take.slice(0, M.per)) });
+ else if (mode === 'room') out.push(...shuf(EXQ.filter(q => q.r === rid)).slice(0, M.n));
+ else { const sc = q => { const s = exw()[q.id]; return s ? (1 - s[0] / s[1]) * 2 + 1 / (s[1] + 1) : .9 }; out.push(...EXQ.slice().sort((a, b) => sc(b) - sc(a) + (Math.random() - .5) * .3).slice(0, M.n)) }
+ return shuf(out).map(q => ({ g: q.id, P: q.mk(), ans: [], fl: 0 }));
+}
+function exStart(mode, rid) {
+ const M = EXMODES[mode];
+ SAVE.exam = { mode, rid: rid || null, t0: Date.now(), dur: M.min * 60, qs: exPick(mode, rid), cur: 0, note: '' };
+ persist(); location.hash = '#exam'; examPage();
+}
+const exView = it => { const Q = EXQ_OF(it.g), V = Q.v(it.P); if (V.o && !V.keep && !it.perm) it.perm = shuf(V.o.map((_, j) => j)); return { Q, V } };
+function exCorrect(it) {
+ const { V } = exView(it);
+ if (V.o) return it.ans[0] != null && +it.ans[0] === V.a[0];
+ return V.f.every((f, j) => exNorm(it.ans[j], f) === exNorm(V.a[j], f, true));
+}
+function exNorm(v, f, truth) {
+ if (v == null || v === '') return null;
+ const s = String(v).trim();
+ if (f.ty === 'num') { const n = truth ? Number(v) : parseInt(s.replace(/[^\d-]/g, ''), 10); return Number.isNaN(n) ? null : n }
+ if (f.ty === 'hex') return truth && typeof v === 'number' ? v : parseInt(s.replace(/^0x|[{}\s]/gi, ''), 16);
+ if (f.ty === 'bin') return s.replace(/[^01]/g, '');
+ return s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+const exLeft = () => Math.max(0, Math.round(SAVE.exam.t0 / 1000 + SAVE.exam.dur - Date.now() / 1000));
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+let EXT = null;
+function examPage() {
+ dock.classList.remove('on');
+ const X = SAVE.exam;
+ if (X && X.done) return examResult();
+ if (!X) return examLobby();
+ if (exLeft() <= 0) return examFinish(true);
+ const it = X.qs[X.cur], { Q, V } = exView(it), r = realmOf(Q.r);
+ setTop('#home', tt('模拟考场', 'Mock exam'), pickL(EXMODES[X.mode].name) + (X.rid ? ' · ' + rName(realmOf(X.rid)) : ''));
+ const dots = X.qs.map((q, j) => `<button class="exd ${j === X.cur ? 'cur' : ''} ${(q.ans || []).some(a => a != null && a !== '') ? 'done' : ''} ${q.fl ? 'fl' : ''}" data-exgo="${j}" aria-label="${tt('第 ' + (j + 1) + ' 题', 'question ' + (j + 1))}">${j + 1}</button>`).join('');
+ const inp = V.o ? `<div class="ch exch">${(it.perm || V.o.map((_, j) => j)).map(j => `<button class="${+it.ans[0] === j && it.ans[0] != null ? 'sel' : ''}" data-exo="${j}">${V.o[j]}</button>`).join('')}</div>`
+  : `<div class="exf">${V.f.map((f, j) => `<label><span>${f.l}</span><input data-exi="${j}" value="${esc(it.ans[j] ?? '')}" ${f.ty === 'num' ? 'inputmode="numeric" pattern="-?[0-9]*"' : f.ty === 'bin' ? 'inputmode="numeric"' : 'autocapitalize="characters"'} autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${f.ty === 'hex' ? tt('十六进制', 'hex') : f.ty === 'bin' ? tt(`${f.n} 位二进制`, `${f.n} bits`) : f.ty === 'num' ? tt('数字', 'number') : tt('字母', 'letters')}"></label>`).join('')}</div>`;
+ view.innerHTML = `<div class="exbar"><div class="extime ${exLeft() < 300 ? 'low' : ''}" id="extime">⏱ ${mmss(exLeft())}</div><div class="exn">${tt(`第 ${X.cur + 1} / ${X.qs.length} 题`, `Question ${X.cur + 1} of ${X.qs.length}`)}</div></div>
+ <div class="exdots">${dots}</div>
+ <div class="exq" style="--c:${r.c}"><small>${rName(r)} · ${pickL(Q.t)} · ${Q.kind === 'calc' ? tt('计算', 'calculation') : tt('概念', 'concept')}</small><div class="exqq">${V.q}</div>${inp}</div>
+ <div class="acts exnav"><button class="btn" id="exprev" ${X.cur ? '' : 'disabled'}>← ${tt('上一题', 'Prev')}</button><button class="btn ${it.fl ? 'on' : ''}" id="exfl">${it.fl ? tt('⚑ 已标记', '⚑ Flagged') : tt('⚐ 标记回看', '⚐ Flag')}</button><button class="btn go" id="exnext">${X.cur < X.qs.length - 1 ? tt('下一题 →', 'Next →') : tt('交卷', 'Hand in')}</button></div>
+ ${Q.kind === 'calc' ? calcH() : ''}
+ <details class="calcw"><summary>📝 ${tt('草稿纸', 'Scratch paper')}</summary><textarea id="exnote" rows="5" placeholder="${tt('算到一半的数字写在这里，交卷前一直保留', 'Keep working notes here; they stay until you hand in')}">${esc(X.note || '')}</textarea></details>
+ <div class="acts"><button class="btn" id="exend">${tt('提前交卷', 'Hand in now')}</button></div>
+ <p class="foot">${tt('离开这个页面计时也不会停，和真考试一样。题目里的数字每次都不同。', 'The clock keeps running if you leave, just like a real exam. The numbers change every time.')}</p>`;
+ const save = () => persist();
+ view.querySelectorAll('[data-exgo]').forEach(b => b.onclick = () => { X.cur = +b.dataset.exgo; save(); examPage() });
+ view.querySelectorAll('[data-exo]').forEach(b => b.onclick = () => { it.ans = [+b.dataset.exo]; tick(); save(); examPage() });
+ view.querySelectorAll('[data-exi]').forEach(e => e.oninput = () => { it.ans[+e.dataset.exi] = e.value; save(); const d = view.querySelector(`[data-exgo="${X.cur}"]`); if (d) d.classList.toggle('done', it.ans.some(a => a)) });
+ $('#exprev').onclick = () => { X.cur--; save(); examPage() };
+ $('#exnext').onclick = () => { if (X.cur < X.qs.length - 1) { X.cur++; save(); examPage(); mainEl.scrollTop = 0 } else examConfirm() };
+ $('#exfl').onclick = () => { it.fl = it.fl ? 0 : 1; save(); examPage() };
+ $('#exend').onclick = examConfirm;
+ const nt = $('#exnote'); nt.oninput = () => { X.note = nt.value; save() };
+ bindCalc(view);
+ clearInterval(EXT); EXT = setInterval(() => { if (location.hash !== '#exam' || !SAVE.exam || SAVE.exam.done) { clearInterval(EXT); return } const s = exLeft(), e = $('#extime'); if (e) { e.textContent = '⏱ ' + mmss(s); e.classList.toggle('low', s < 300) } if (s <= 0) { clearInterval(EXT); examFinish(true) } }, 1000);
+}
+function examConfirm() {
+ const X = SAVE.exam, blank = X.qs.filter(q => !(q.ans || []).some(a => a != null && a !== '')).length, fl = X.qs.filter(q => q.fl).length;
+ modal(`<h3>${tt('交卷吗？', 'Hand in?')}</h3><p>${tt(`还剩 ${mmss(exLeft())}。${blank ? `有 <b>${blank}</b> 题没作答。` : '每题都答了。'}${fl ? `标记了 <b>${fl}</b> 题待回看。` : ''}`, `${mmss(exLeft())} left. ${blank ? `<b>${blank}</b> unanswered.` : 'Everything is answered.'}${fl ? ` <b>${fl}</b> flagged.` : ''}`)}</p><div class="acts"><button class="btn go" id="exok">${tt('交卷', 'Hand in')}</button><button class="btn" id="exno">${tt('再检查一下', 'Keep checking')}</button></div>`);
+ $('#exok').onclick = () => { closeModal(); examFinish(false) };
+ $('#exno').onclick = closeModal;
+}
+function examFinish(timeUp) {
+ const X = SAVE.exam; if (!X || X.done) return examPage();
+ clearInterval(EXT);
+ X.done = 1; X.used = Math.min(X.dur, Math.round((Date.now() - X.t0) / 1000)); X.timeUp = timeUp ? 1 : 0;
+ const W = exw(), by = {};
+ X.qs.forEach(it => { const ok = exCorrect(it), Q = EXQ_OF(it.g); it.ok = ok ? 1 : 0; const s = W[it.g] = W[it.g] || [0, 0]; s[0] += it.ok; s[1]++; const b = by[Q.r] = by[Q.r] || [0, 0]; b[0] += it.ok; b[1]++ });
+ const ok = X.qs.filter(q => q.ok).length;
+ (SAVE.exams = SAVE.exams || []).push({ d: Date.now(), mode: X.mode, rid: X.rid, n: X.qs.length, ok, used: X.used, by });
+ if (SAVE.exams.length > 30) SAVE.exams.shift();
+ persist(); if (timeUp) toast(tt('时间到，已自动交卷', 'Time is up: handed in'), 'hourglass');
+ announce(achCheck()); location.hash = '#exam'; examResult();
+}
+function examResult() {
+ const X = SAVE.exam, ok = X.qs.filter(q => q.ok).length, pct = Math.round(ok / X.qs.length * 100);
+ setTop('#home', tt('模拟考成绩', 'Mock exam result'), pickL(EXMODES[X.mode].name));
+ const by = {}; X.qs.forEach(it => { const Q = EXQ_OF(it.g), b = by[Q.r] = by[Q.r] || [0, 0]; b[0] += it.ok; b[1]++ });
+ const weak = REALMS.filter(r => by[r.id] && by[r.id][0] / by[r.id][1] < .67);
+ const msg = pct >= 85 ? tt('稳了。保持节奏，隔几天再做一套换了数字的。', 'Solid. Keep the rhythm and do another set with new numbers in a few days.') : pct >= 60 ? tt('及格线以上，但下面标红的房间还要再练。', 'Above the pass line, but the chambers marked red still need work.') : tt('别慌，这正是提早做模拟考的意义：现在就知道该补哪里。', 'Don’t panic: this is exactly why you take mock exams early. Now you know what to fix.');
+ view.innerHTML = `<div class="exres"><div class="exsc"><b>${pct}%</b><span>${tt(`${ok} / ${X.qs.length} 题 · 用时 ${mmss(X.used)}`, `${ok} / ${X.qs.length} · ${mmss(X.used)} used`)}${X.timeUp ? tt(' · 超时自动交卷', ' · ran out of time') : ''}</span></div><p>${msg}</p></div>
+ <h2 class="sect">${tt('按房间看', 'By chamber')}</h2><div class="exrooms">${REALMS.filter(r => by[r.id]).map(r => { const [a, n] = by[r.id], f = a / n; return `<div class="exr ${f < .67 ? 'weak' : ''}" style="--c:${r.c}"><span>${rName(r)}</span><div class="bar"><i style="width:${f * 100}%"></i></div><b>${a}/${n}</b></div>` }).join('')}</div>
+ ${weak.length ? `<div class="fbad">${tt('薄弱：', 'Weak: ')}${weak.map(r => `<b>${rName(r)}</b>`).join(tt('、', ', '))}${tt('。下面每道错题都有“去练这一关”。', '. Each missed question below links to the level that practises it.')}</div>` : ''}
+ <h2 class="sect">${tt('逐题回看', 'Question by question')}</h2><div class="exlist">${X.qs.map((it, j) => { const { Q, V } = exView(it); const yours = V.o ? (it.ans[0] != null ? V.o[it.ans[0]] : '—') : V.f.map((f, k) => `${f.l} = ${esc(it.ans[k] || '—')}`).join(tt('，', ', ')); const right = V.o ? V.o[V.a[0]] : V.f.map((f, k) => `${f.l} = ${f.ty === 'hex' ? hx(V.a[k]) : V.a[k]}`).join(tt('，', ', ')); return `<details class="exi ${it.ok ? 'ok' : 'no'}" ${it.ok ? '' : 'open'}><summary>${it.ok ? '✓' : '✗'} ${j + 1}. ${pickL(Q.t)} <small>${rName(realmOf(Q.r))}</small></summary><div class="exqq">${V.q}</div><p>${tt('你的答案：', 'Yours: ')}${yours}<br>${tt('正确答案：', 'Answer: ')}<b>${right}</b></p><div class="exsol">${V.sol}</div>${Q.lv && lvOf(Q.lv) ? `<button class="btn" data-golv="${Q.lv}">${tt('去练这一关：', 'Practise: ')}${lvName(lvOf(Q.lv))}</button>` : ''}</details>` }).join('')}</div>
+ <div class="acts"><button class="btn go" id="exagain">${tt('再来一套（换数字）', 'Another set (new numbers)')}</button>${X.qs.some(q => !q.ok) ? `<button class="btn" id="exredo">${tt('只重练错题（换数字）', 'Redo only the misses (new numbers)')}</button>` : ''}<button class="btn" data-go="#plan">${tt('看复习计划', 'Study plan')}</button></div>`;
+ view.querySelectorAll('[data-golv]').forEach(b => b.onclick = () => location.hash = '#l-' + b.dataset.golv);
+ view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+ $('#exagain').onclick = () => { const m = X.mode, rid = X.rid; SAVE.exam = null; exStart(m, rid) };
+ const rd = $('#exredo'); if (rd) rd.onclick = () => { const miss = X.qs.filter(q => !q.ok).map(q => q.g); SAVE.exam = { mode: 'weak', rid: null, t0: Date.now(), dur: Math.max(5, miss.length * 2) * 60, qs: shuf(miss).map(g => ({ g, P: EXQ_OF(g).mk(), ans: [], fl: 0 })), cur: 0, note: '' }; persist(); examPage() };
+ mainEl.scrollTop = 0;
+}
+function examLobby() {
+ setTop('#home', tt('模拟考场', 'Mock exam'), tt('限时 · 随机参数 · 交卷后找出薄弱点', 'timed · fresh numbers · find your weak spots'));
+ const H = (SAVE.exams || []).slice(-5).reverse();
+ view.innerHTML = `<div class="brief"><div class="who">${ART.crow(54)}<div class="rule">${tt('学长的建议：用练习题的题型给自己出一套模拟考，<b>掐表做一小时</b>，看哪里卡住，再决定复习重点。这里的题目覆盖 8 间房，数字每次都换；计算题带计算器（有 mod 键）和草稿纸。', 'A senior student’s advice: build a mock exam from the exercise question types, <b>time yourself for an hour</b>, see where you get stuck, then plan your revision. These questions cover all 8 chambers with new numbers every time; calculation questions come with a calculator (with a mod key) and scratch paper.')}</div></div></div>
+ <div class="exmodes">${['full', 'quick', 'weak'].map(m => `<button class="exm" data-exm="${m}"><b>${pickL(EXMODES[m].name)}</b><span>${pickL(EXMODES[m].d)}</span></button>`).join('')}<div class="exm"><b>${pickL(EXMODES.room.name)}</b><span>${pickL(EXMODES.room.d)}</span><div class="exrb">${REALMS.map(r => `<button class="btn" data-exr="${r.id}" style="--c:${r.c};border-color:${r.c}">${rName(r)}</button>`).join('')}</div></div></div>
+ ${H.length ? `<h2 class="sect">${tt('最近的成绩', 'Recent results')}</h2><div class="exhist">${H.map(h => `<div><span>${new Date(h.d).toLocaleDateString(isEN() ? 'en-GB' : 'zh-CN', { month: 'short', day: 'numeric' })}</span><span>${pickL(EXMODES[h.mode].name)}${h.rid ? ' · ' + rName(realmOf(h.rid)) : ''}</span><b>${Math.round(h.ok / h.n * 100)}%</b></div>`).join('')}</div>` : ''}
+ <p class="foot">${tt(`题库共 ${EXQ.length} 种题型，计算题 ${EXQ.filter(q => q.kind === 'calc').length} 种，概念题 ${EXQ.filter(q => q.kind !== 'calc').length} 种。`, `${EXQ.length} question types: ${EXQ.filter(q => q.kind === 'calc').length} calculations, ${EXQ.filter(q => q.kind !== 'calc').length} concepts.`)}</p>`;
+ view.querySelectorAll('[data-exm]').forEach(b => b.onclick = () => exStart(b.dataset.exm));
+ view.querySelectorAll('[data-exr]').forEach(b => b.onclick = () => exStart('room', b.dataset.exr));
+}
+
+/* ---- study plan: countdown, mastery per chamber, what to do today, and questions to ask early ---- */
+function mastery(rid) {
+ const ls = lvIn(rid), lvp = ls.reduce((s, l) => s + (SAVE.stars[l.id] || 0), 0) / (ls.length * 3);
+ let a = 0, n = 0; EXQ.filter(q => q.r === rid).forEach(q => { const s = exw()[q.id]; if (s) { a += s[0]; n += s[1] } });
+ const ex = n ? a / n : null;
+ return { lvp, ex, n, v: ex == null ? lvp : .4 * lvp + .6 * ex };
+}
+function planPage() {
+ dock.classList.remove('on');
+ setTop('#home', tt('复习计划', 'Study plan'), tt('早开始 · 早提问', 'start early · ask early'));
+ const days = SAVE.examDate ? Math.ceil((new Date(SAVE.examDate + 'T09:00') - Date.now()) / 864e5) : null;
+ const M = REALMS.map(r => ({ r, m: mastery(r.id) })), order = M.slice().sort((a, b) => a.m.v - b.m.v);
+ const lab = v => v >= .8 ? tt('稳', 'solid') : v >= .5 ? tt('还行', 'okay') : tt('薄弱', 'weak');
+ const today = order.slice(0, 3).map(({ r, m }) => { const l = lvIn(r.id).slice().sort((a, b) => (SAVE.stars[a.id] || 0) - (SAVE.stars[b.id] || 0))[0]; return `<div class="pt" style="--c:${r.c}"><b>${rName(r)}</b><span>${m.ex == null ? tt('还没考过', 'not tested yet') : tt(`模拟考正确率 ${Math.round(m.ex * 100)}%`, `mock accuracy ${Math.round(m.ex * 100)}%`)} · ${tt('关卡', 'levels')} ${Math.round(m.lvp * 100)}%</span><div class="acts"><button class="btn" data-golv="${l.id}">${tt('练：', 'Play: ')}${lvName(l)}</button><button class="btn" data-exr="${r.id}">${tt('单间专练', 'Chamber quiz')}</button></div></div>` }).join('');
+ const Qs = SAVE.asks = SAVE.asks || [];
+ const per = days && days > 0 ? Math.max(1, Math.floor((days - 7) / REALMS.length)) : null;
+ view.innerHTML = `<div class="plan">
+ <div class="pcd"><label>${tt('考试日期', 'Exam date')} <input type="date" id="pdate" value="${SAVE.examDate || ''}"></label>${days != null ? `<b class="${days <= 14 ? 'low' : ''}">${days > 0 ? tt(`还有 ${days} 天`, `${days} days to go`) : days === 0 ? tt('就是今天！', 'Today!') : tt('考试已经过了', 'The exam has passed')}</b>` : `<span>${tt('填上日期，帮你排节奏', 'Set it and I’ll pace things for you')}</span>`}</div>
+ ${per ? `<p class="cap">${tt(`建议节奏：每 ${per} 天主攻一间房（先从下面最薄弱的开始），最后 7 天每隔一天做一套 60 分钟完整模拟考，错题当天重练。`, `Suggested pace: one chamber every ${per} day${per > 1 ? 's' : ''} (weakest first, below), then in the last 7 days a full 60-minute mock every other day, redoing misses the same day.`)}</p>` : days != null && days <= 7 && days > 0 ? `<p class="cap">${tt('只剩一周：每隔一天做一套完整模拟考，其余时间只练错题和薄弱房间。', 'One week left: a full mock every other day, and spend the rest only on misses and weak chambers.')}</p>` : ''}
+ <h2 class="sect">${tt('今天先练', 'Do these first today')}</h2><div class="ptoday">${today}</div>
+ <h2 class="sect">${tt('各房间掌握度', 'Mastery by chamber')}</h2><div class="exrooms">${M.map(({ r, m }) => `<div class="exr ${m.v < .5 ? 'weak' : ''}" style="--c:${r.c}"><span>${rName(r)}</span><div class="bar"><i style="width:${Math.round(m.v * 100)}%"></i></div><b>${lab(m.v)}</b></div>`).join('')}</div>
+ <p class="cap">${tt('掌握度 = 关卡魂火 40% + 模拟考正确率 60%（没考过就只看关卡）。', 'Mastery = 40% level flames + 60% mock accuracy (levels only until you have been tested).')}</p>
+ <h2 class="sect">${tt('想问的问题', 'Questions to ask')}</h2>
+ <p class="cap">${tt('哪里不懂就记下来，趁早问老师、助教或同学，别等到考前几周。', 'Note anything unclear and ask the professor, the tutor or classmates early, not a few weeks before the exam.')}</p>
+ <div class="pask"><textarea id="paq" rows="2" placeholder="${tt('例如：为什么 SHA-3 的容量要取 2d？', 'e.g. Why is the SHA-3 capacity set to 2d?')}"></textarea><select id="par">${REALMS.map(r => `<option value="${r.id}">${rName(r)}</option>`).join('')}</select><button class="btn go" id="padd">${tt('记下来', 'Add')}</button></div>
+ <div class="plist">${Qs.length ? Qs.map((q, j) => `<div class="pq ${q.done ? 'done' : ''}"><button class="pck" data-pck="${j}" aria-label="${q.done ? tt('标为未解决', 'mark open') : tt('标为已解决', 'mark answered')}">${q.done ? '☑' : '☐'}</button><div><small>${rName(realmOf(q.r))} · ${new Date(q.d).toLocaleDateString(isEN() ? 'en-GB' : 'zh-CN', { month: 'short', day: 'numeric' })}</small><p>${esc(q.t)}</p></div><button class="pdel" data-pdel="${j}" aria-label="${tt('删除', 'Delete')}">✕</button></div>`).join('') : `<em>${tt('还没有问题。', 'No questions yet.')}</em>`}</div>
+ ${Qs.some(q => !q.done) ? `<div class="acts"><button class="btn" id="pcopy">${tt('复制未解决的问题（发邮件或带去答疑）', 'Copy open questions (to email or bring to office hours)')}</button></div>` : ''}
+ <div class="acts"><button class="btn go" data-go="#exam">⏱ ${tt('去模拟考场', 'Go to the mock exam')}</button></div></div>`;
+ $('#pdate').onchange = e => { SAVE.examDate = e.target.value || null; persist(); planPage() };
+ view.querySelectorAll('[data-golv]').forEach(b => b.onclick = () => location.hash = '#l-' + b.dataset.golv);
+ view.querySelectorAll('[data-exr]').forEach(b => b.onclick = () => exStart('room', b.dataset.exr));
+ view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+ $('#padd').onclick = () => { const t = $('#paq').value.trim(); if (!t) return; Qs.push({ t, r: $('#par').value, d: Date.now(), done: 0 }); persist(); chime(true); announce(achCheck()); planPage() };
+ view.querySelectorAll('[data-pck]').forEach(b => b.onclick = () => { const q = Qs[+b.dataset.pck]; q.done = q.done ? 0 : 1; persist(); planPage() });
+ view.querySelectorAll('[data-pdel]').forEach(b => b.onclick = () => { Qs.splice(+b.dataset.pdel, 1); persist(); planPage() });
+ const cp = $('#pcopy'); if (cp) cp.onclick = () => { const s = Qs.filter(q => !q.done).map((q, j) => `${j + 1}. [${rName(realmOf(q.r))}] ${q.t}`).join('\n'); const done = () => toast(tt('已复制', 'Copied'), 'scroll'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, () => fallbackCopy(s, done)); else fallbackCopy(s, done) };
+}
+function fallbackCopy(s, done) { const t = document.createElement('textarea'); t.value = s; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done() } catch (e) { } t.remove() }
 
 /* ===== English overlay · Realm 1 ===== */
 ENX.classic = `<ul>
