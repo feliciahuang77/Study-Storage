@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🛡️ Software Security 讲义 03 · Common Vulnerabilities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<div class="page">
+
+<nav class="topnav" aria-label="Chapters">
+  <a href="index.html">← All chapters</a>
+  <button type="button" class="zhtoggle" id="zhtoggle" aria-pressed="true">中文注释：开</button>
+  <span><a href="ch1-introduction.html">I</a> · <a href="ch2-principles.html">II</a> · III · <a href="ch4-detecting-vulnerabilities.html">IV</a> · <a href="ch5-preventing-vulnerabilities.html">V</a> · <a href="glossary.html">术语表</a> · <a href="game/index.html">复习游戏</a> · <a href="pdf/03_Ch-III_Common-Vulnerabilities.pdf">PDF</a></span>
+</nav>
+
+<header class="ch-head">
+  <div class="ch-mark">Chapter III</div>
+  <h1>Common Vulnerabilities</h1>
+  <div class="meta">
+    <span><b>Lectures</b> 26 Oct &amp; 2 Nov 2026</span>
+    <span><b>Slides</b> 65–157</span>
+    <span><b>Source</b> 261026.pdf, 261102.pdf · top10.owasp.org/2025</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <h2>In this chapter</h2>
+  <ol>
+    <li><a href="#web">Web applications in a nutshell</a></li>
+    <li><a href="#top10">OWASP Top 10 (2025)</a></li>
+    <li><a href="#a10">A10 Mishandling of exceptional conditions</a></li>
+    <li><a href="#a09">A09 Security logging &amp; alerting failures</a></li>
+    <li><a href="#a08">A08 Software or data integrity failures</a></li>
+    <li><a href="#a07">A07 Authentication failures</a></li>
+    <li><a href="#a06">A06 Insecure design</a></li>
+    <li><a href="#a05">A05 Injection</a></li>
+    <li><a href="#a04">A04 Cryptographic failures</a></li>
+    <li><a href="#a03">A03 Software supply chain failures</a></li>
+    <li><a href="#a02">A02 Security misconfiguration</a></li>
+    <li><a href="#a01">A01 Broken access control</a></li>
+    <li><a href="#mobile">OWASP Mobile Top 10</a></li>
+    <li><a href="#sum">Summary</a></li>
+      <li><a href="#recap">必记 &amp; 自测</a></li>
+  </ol>
+</nav>
+
+<h2 id="web"><span class="num">1</span>Web applications in a nutshell <span class="slides">slides 66–69</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>Web 应用通过浏览器访问，从静态页面发展为服务器端运行的程序。三大基础：<b>URL</b>（资源地址）、<b>HTML</b>（文档）、<b>HTTP</b>（请求/响应协议；GET 取数据，POST 提交数据）。HTTP 是<b>无状态</b>的，这就是后面需要 session ID 的原因。</p></div>
+<p>A <strong>web application</strong> is invoked with a web browser over the internet. The Web grew from a static repository of pages into a platform where an address may refer to a <em>program executed on the server</em> whose results are returned to the client [Jazayeri07, Ceri+03]. Web applications can be grouped into categories (informational, interactive, transactional, workflow‑oriented, collaborative, …) [Ginige+01].</p>
+<div class="tw"><table>
+  <tr><th>Building block</th><th>Role</th></tr>
+  <tr><td><strong>URL</strong></td><td>Uniform Resource Locator: structured string identifying an HTTP resource</td></tr>
+  <tr><td><strong>HTML</strong></td><td>HyperText Markup Language: documents containing data and links to other documents</td></tr>
+  <tr><td><strong>HTTP</strong></td><td>Client–server protocol for requests (browser) and responses (web server).<br><code>GET</code> retrieves data associated with a URL · <code>POST</code> sends data to the program listening at a URL</td></tr>
+</table></div>
+
+<h2 id="top10"><span class="num">2</span>OWASP Top 10 (2025) <span class="slides">slides 70–75</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>OWASP Top 10</b> 是意识文档（不是标准），关注<b>根本原因</b>而非症状，每类包含多个 CWE。2025 版：8 类来自数据，2 类来自社区调查（A03、A09）。新类别：A03 软件供应链失败、A10 异常情况处理不当；SSRF 并入 A01。讲义从 A10 倒着讲到 A01，每类先给攻击案例再问“属于哪一类”，考试很可能也这样考。</p></div>
+<ul>
+  <li>An <strong>awareness document</strong> for developers listing the 10 most critical web application security risks, written by experts worldwide; started in 2004.</li>
+  <li>Focuses on <strong>root causes</strong> rather than symptoms (e.g. <em>cryptographic failure</em> rather than “sensitive data exposure”; <em>misconfiguration</em> rather than “denial of service”). Each category groups several CWEs.</li>
+  <li>Not a standard, but a good yardstick: check whether the issues it lists are mitigated in your organization.</li>
+</ul>
+<h3>Data‑driven methodology</h3>
+<ul>
+  <li>Data from testing vendors, bug bounty vendors and organisations contributing internal testing data.</li>
+  <li><strong>8 of 10</strong> categories come from contributed data (CWEs that can mostly be tested automatically); <strong>2 of 10</strong> from a community survey, to include new vulnerabilities that do not yet show up at scale.</li>
+  <li>Ranking is risk‑based, using CVSS exploitability and impact scores.</li>
+</ul>
+<h3>Ranking metrics</h3>
+<div class="tw"><table>
+  <tr><th>Metric</th><th>Meaning</th></tr>
+  <tr><td>CWEs mapped</td><td>Number of CWEs mapped to the category</td></tr>
+  <tr><td>Incidence rate</td><td>% of tested applications vulnerable to that CWE</td></tr>
+  <tr><td>Weighted exploit / impact</td><td>CVSSv2/v3 exploit and impact sub‑scores of mapped CVEs, normalized to a 10‑point scale</td></tr>
+  <tr><td>(Testing) coverage</td><td>% of applications tested for a given CWE</td></tr>
+  <tr><td>Total occurrences / CVEs</td><td>Applications found with the CWEs / CVEs in the NVD mapped to them</td></tr>
+</table></div>
+<pre><code>Risk Score = (Max Incidence Rate % × 1000) + (Max Coverage % × 100)
+           + (Avg Exploit × 10) + (Avg Impact × 20) + (Sum Occurrences / 10000)</code></pre>
+
+<h3>What changed from 2021 to 2025</h3>
+<div class="tw"><table>
+  <tr><th>2025</th><th>Category</th><th>Change vs. 2021</th></tr>
+  <tr><td>A01</td><td>Broken Access Control</td><td>stays #1 (absorbs SSRF, former A10)</td></tr>
+  <tr><td>A02</td><td>Security Misconfiguration</td><td>up from #5</td></tr>
+  <tr><td>A03</td><td>Software Supply Chain Failures*</td><td><strong>new</strong>; extends former A06 Vulnerable and Outdated Components</td></tr>
+  <tr><td>A04</td><td>Cryptographic Failures</td><td>down from #2</td></tr>
+  <tr><td>A05</td><td>Injection</td><td>down from #3</td></tr>
+  <tr><td>A06</td><td>Insecure Design</td><td>down from #4</td></tr>
+  <tr><td>A07</td><td>Authentication Failures</td><td>renamed from Identification and Authentication Failures</td></tr>
+  <tr><td>A08</td><td>Software or Data Integrity Failures</td><td>same rank</td></tr>
+  <tr><td>A09</td><td>Security Logging &amp; Alerting Failures*</td><td>renamed (was “… Monitoring Failures”)</td></tr>
+  <tr><td>A10</td><td>Mishandling of Exceptional Conditions</td><td><strong>new</strong></td></tr>
+</table></div>
+<p class="muted">* from the community survey. The lecture walks through the list from A10 up to A01, each time starting with an example attack scenario and asking “Which category?”. These notes keep that order.</p>
+
+<!-- A10 -->
+<h2 id="a10"><span class="num">A10</span>Mishandling of Exceptional Conditions <span class="slides">slides 73–81</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>异常情况处理不当</b>：程序没能预防、检测和响应异常情况。口诀：“只要程序不确定下一步该做什么，就说明异常处理出了问题。” 典型：除以零（CWE‑369）、空指针（CWE‑476）、错误信息泄露敏感信息（CWE‑209）、<b>失败时放行 failing open</b>（CWE‑636）。防护：捕获并处理所有错误、全局异常处理、限流配额、严格输入验证、监控异常模式。</p></div>
+<div class="box atk"><span class="tag">Attack scenario</span>
+<pre><code>public int computeAverageResponseTime(int totalTime, int numRequests) {
+    return totalTime / numRequests;
+}</code></pre>
+  <p>What can go wrong? If <code>numRequests</code> is 0, the division throws — <span class="cwe">CWE‑369</span> Divide By Zero. An attacker who can trigger this state can crash the service (availability).</p>
+</div>
+<p>When programs fail to <strong>prevent, detect and respond</strong> to unusual and unpredictable situations, logic bugs, overflows, race conditions, fraudulent transactions, or issues with memory, state, resources, timing, authentication or authorization may occur. Typical causes:</p>
+<ul>
+  <li>missing, poor or incomplete input validation;</li>
+  <li>late, high‑level error handling instead of handling at the functions where errors occur;</li>
+  <li>unexpected environmental states (memory, privilege, network);</li>
+  <li>inconsistent exception handling; exceptions not handled at all.</li>
+</ul>
+<p><strong>Rule of thumb:</strong> any time an application is unsure of its next instruction, an exceptional condition has been mishandled.</p>
+<p>Notable CWEs (24 in total): <span class="cwe">CWE‑209</span> error message containing sensitive information · <span class="cwe">CWE‑234</span> failure to handle missing parameter · <span class="cwe">CWE‑248</span> uncaught exception · <span class="cwe">CWE‑274</span> improper handling of insufficient privileges · <span class="cwe">CWE‑369</span> divide by zero · <span class="cwe">CWE‑476</span> NULL pointer dereference · <span class="cwe">CWE‑636</span> not failing securely (“failing open”).</p>
+<div class="box ok"><span class="tag">Prevention</span>
+  <ul>
+    <li>Catch every possible system error and handle it: inform the user understandably, log the event, possibly alert; use a global exception handler.</li>
+    <li>Monitoring / observability that watches for repeated errors or patterns indicating an ongoing attack.</li>
+    <li>Rate limiting, resource quotas, throttling and other limits to prevent exceptional conditions in the first place.</li>
+    <li>Strict input validation.</li>
+    <li>Security requirements for all of the above; threat modeling and secure design review; code review or static analysis; stress, performance and penetration testing.</li>
+  </ul>
+</div>
+
+<!-- A09 -->
+<h2 id="a09"><span class="num">A09</span>Security Logging &amp; Alerting Failures <span class="slides">slides 82–92</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>安全日志与告警失败</b>：没日志就发现不了攻击，没告警就无法及时响应。儿童健保案例：攻击可能持续了 7 年都没被发现 → 对应 <b>CWE‑778 日志不足</b>。IBM 2020 研究：平均约 200 多天才发现数据泄露。注意 CWE‑117 <b>日志注入</b>：记录未处理的用户输入会伪造日志行；密码绝对不能写进日志。</p></div>
+<div class="box atk"><span class="tag">Attack scenario</span>
+  <p>A children’s health plan provider could not detect a breach because of missing monitoring and logging. An external party informed them that an attacker had accessed and modified thousands of sensitive health records of more than 3.5 million children. With no logging or monitoring, the breach may have been in progress since 2013 — more than seven years.</p>
+</div>
+<p>These failures prevent detection, escalation and response to active breaches. Without logging and monitoring, attacks cannot be detected; without alerting, it is very hard to respond quickly during an incident.</p>
+<p>Mapped CWEs: <span class="cwe">CWE‑117</span> improper output neutralization for logs (log injection) · <span class="cwe">CWE‑221</span> information loss or omission · <span class="cwe">CWE‑223</span> omission of security‑relevant information · <span class="cwe">CWE‑532</span> insertion of sensitive information into log file · <span class="cwe">CWE‑778</span> insufficient logging.</p>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which CWE can be observed in the health plan example?</p>
+  <div class="ans"><span class="cwe">CWE‑778</span> Insufficient Logging. When security‑critical events (e.g. a failed login) are not logged, malicious behaviour is harder to detect and forensic analysis is hindered. Recommended: log the failed login, but never the password, and do not log unneutralized usernames.</div>
+</div>
+<h3>The category applies when …</h3>
+<ul>
+  <li>auditable events (logins, failed logins, high‑value transactions) are not logged or logged inconsistently;</li>
+  <li>warnings and errors produce no, inadequate or unclear log messages;</li>
+  <li>log integrity is not protected against tampering;</li>
+  <li>logs of applications and APIs are not monitored for suspicious activity;</li>
+  <li>logs are stored only locally and not backed up;</li>
+  <li>alerting thresholds and escalation processes are missing or ineffective;</li>
+  <li>the application cannot detect, escalate or alert on active attacks in (near) real time.</li>
+</ul>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Average time (in days) to identify a data breach, according to a study from 2015–2020?</p>
+  <div class="ans">Roughly <strong>200+ days</strong>. The IBM Cost of a Data Breach study 2020 (Fig. 34) reports about 207 days to identify plus about 73 days to contain a breach.</div>
+</div>
+<div class="box ok"><span class="tag">Prevention</span>
+  <ul>
+    <li>Log all login, access control and server‑side input validation failures with enough user context to identify suspicious accounts; keep logs long enough for delayed forensics.</li>
+    <li>Use log formats that log management solutions can easily consume (see the OWASP Logging Vocabulary Cheat Sheet).</li>
+    <li>Encode log data correctly to prevent injection into logging or monitoring systems.</li>
+    <li>Give high‑value transactions an audit trail with integrity controls (e.g. append‑only tables).</li>
+    <li>DevSecOps and security teams establish monitoring and alerting use cases and playbooks so suspicious activity is detected and handled quickly.</li>
+  </ul>
+</div>
+
+<!-- A08 -->
+<h2 id="a08"><span class="num">A08</span>Software or Data Integrity Failures <span class="slides">slides 93–96</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>软件或数据完整性失败</b>：把不可信的代码或数据当成可信的来用。例：从网上下载未签名的包；不安全的反序列化（CWE‑502）。防护关键词：<b>数字签名</b>、只用可信仓库、代码和配置变更审查、CI/CD 访问控制。与 A03 的区别：A08 侧重“完整性校验缺失”，A03 侧重整个构建/分发/更新链条。</p></div>
+<div class="box atk"><span class="tag">Attack scenario</span>
+  <p>A developer can’t find an updated package in the regular trusted package manager and downloads it from a website. The package is <strong>not signed</strong>, so its integrity can’t be checked — and it contains malicious code.</p>
+</div>
+<p>Code and infrastructure that do not protect against invalid or untrusted code or data being treated as trusted and valid, e.g. an application relying on plugins, libraries or modules from untrusted sources, repositories or CDNs.</p>
+<p>Notable CWEs: <span class="cwe">CWE‑829</span> inclusion of functionality from untrusted control sphere · <span class="cwe">CWE‑915</span> improperly controlled modification of dynamically‑determined object attributes · <span class="cwe">CWE‑502</span> deserialization of untrusted data.</p>
+<div class="box ok"><span class="tag">Prevention</span>
+  <ul>
+    <li>Use digital signatures or similar mechanisms to verify that software or data comes from the expected source and was not altered.</li>
+    <li>Let libraries and dependencies (npm, Maven) consume only trusted repositories; with a higher risk profile, host a vetted internal known‑good repository.</li>
+    <li>Have a review process for code and configuration changes.</li>
+    <li>Ensure the CI/CD pipeline has proper segregation, configuration and access control.</li>
+    <li>Do not accept unsigned or unencrypted serialized data from untrusted clients without an integrity check or signature to detect tampering or replay.</li>
+  </ul>
+</div>
+
+<!-- A07 -->
+<h2 id="a07"><span class="num">A07</span>Authentication Failures <span class="slides">slides 97–108</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>认证失败</b>。先分清：<b>认证 Authentication</b> = 你是谁（身份）；<b>授权 Authorization</b> = 你能做什么（权限）。撞库（credential stuffing）= 用泄露的账号密码批量尝试。重点：登录失败提示要统一为“用户名或密码错误”，找回密码提示要统一为“如果该邮箱存在，我们会发送邮件”，防止<b>账号枚举</b>。按 NIST 800‑63b，不再强制定期改密码；禁止“安全问题”找回密码；登录后要换新 session ID（防会话固定 CWE‑384）。</p></div>
+<div class="box atk"><span class="tag">Attack scenario · credential stuffing</span>
+  <p>Credential stuffing uses lists of known (breached) passwords. If an application has no automated threat or credential stuffing protection, it can be used as a <strong>password oracle</strong> to determine whether credentials are valid (cf. haveibeenpwned.com).</p>
+</div>
+<div class="box q"><span class="tag">In‑class question · authentication vs. authorization</span>
+  <p>Which example illustrates broken <em>authorization</em> rather than broken authentication? (a) A user who should only read a file can also modify it. (b) An attacker logs in with stolen credentials.</p>
+  <div class="ans">(a) is broken <strong>authorization</strong> (the user is who they claim to be but has too many rights). (b) is broken <strong>authentication</strong> (the identity is faked).</div>
+</div>
+<p>The category covers failures in confirming the user’s identity, authentication and session management. Notable CWEs: <span class="cwe">CWE‑259</span> hard‑coded password · <span class="cwe">CWE‑297</span> improper certificate validation with host mismatch · <span class="cwe">CWE‑287</span> improper authentication · <span class="cwe">CWE‑384</span> session fixation · <span class="cwe">CWE‑798</span> hard‑coded credentials.</p>
+<h3>Weaknesses</h3>
+<ul>
+  <li>permits automated attacks such as credential stuffing and brute force;</li>
+  <li>permits default, weak or well‑known passwords (“Password1”, “admin/admin”);</li>
+  <li>lets users create accounts with known‑breached credentials;</li>
+  <li>weak credential recovery (“knowledge‑based answers”, which cannot be made safe);</li>
+  <li>plain‑text, encrypted or weakly hashed password stores;</li>
+  <li>missing or ineffective multi‑factor authentication;</li>
+  <li>session ID exposed in the URL, a hidden field or another client‑accessible location;</li>
+  <li>same session ID reused after successful login;</li>
+  <li>session IDs / SSO tokens not invalidated at logout or after inactivity.</li>
+</ul>
+<div class="box q"><span class="tag">In‑class question · login response</span>
+  <p>Which login response is correct? (a) “Login for User foo: invalid password.” (b) “Login failed, invalid user ID.” (c) “Login failed; account disabled.” (d) “Login failed; Invalid User ID or password.” (e) “Login failed; this user is not active.”</p>
+  <div class="ans"><strong>(d)</strong>. All other messages reveal whether an account exists or its state, enabling account enumeration.</div>
+</div>
+<div class="box q"><span class="tag">In‑class question · password recovery</span>
+  <p>Which password recovery response is correct? (a) “If that email address is in our database, we will send you an email to reset your password.” (b) “We just sent you a password reset link.” (c) “This email address doesn’t exist in our database.”</p>
+  <div class="ans"><strong>(a)</strong>. It gives the same message for all outcomes and does not reveal whether the address is registered.</div>
+</div>
+<div class="box def"><span class="tag">Session &amp; session ID</span>
+  <ul>
+    <li><strong>Session</strong>: a series of related message exchanges. <strong>Session ID</strong>: data identifying a session; needed because HTTP is stateless.</li>
+    <li>Usually granted when a user first enters a site, short‑lived: expires after inactivity or after a goal is met (e.g. order finalized).</li>
+    <li>Since session IDs identify logged‑in users, an attacker can use one to <strong>hijack a session</strong> and gain privileges. Hence they are long, random (often hashed) strings that resist brute force.</li>
+  </ul>
+</div>
+<div class="box ok"><span class="tag">Prevention</span>
+  <ul>
+    <li>Implement multi‑factor authentication where possible (something you know, have or are).</li>
+    <li>Encourage password managers.</li>
+    <li>Never ship or deploy default credentials, especially for admins.</li>
+    <li>Check new or changed passwords against the top 10,000 worst passwords and against known breached credentials (e.g. haveibeenpwned.com).</li>
+    <li>Align length, complexity and rotation policies with <strong>NIST 800‑63b §5.1.1</strong>. Enforced rotation (except after a breach) is now discouraged by OWASP.</li>
+    <li>Harden registration, recovery and API paths against account enumeration by using the same message for all outcomes.</li>
+    <li>Limit or increasingly delay failed logins, without creating a denial‑of‑service scenario.</li>
+    <li>Use a server‑side, secure, built‑in session manager: new random high‑entropy session ID after login, not in the URL, stored in a secure cookie, invalidated after logout, idle and absolute timeouts.</li>
+    <li>Ideally use a premade, well‑trusted system for authentication, identity and session management (transfer the risk).</li>
+  </ul>
+</div>
+<div class="box atk"><span class="tag">Another scenario · password recovery exploitation (CAPEC‑50)</span>
+  <p>A recovery workflow uses “questions and answers”, which NIST 800‑63b, the ASVS and the Top 10 prohibit: more than one person can know the answers. The attacker clicks “forgot password”, gets one question (“name of your first dog?”), the system does not limit attempts, and the attacker tries the 100 most popular dog names until the password can be reset.</p>
+</div>
+
+<!-- A06 -->
+<h2 id="a06"><span class="num">A06</span>Insecure Design <span class="slides">slides 109–113</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>不安全设计</b>：设计/架构层面的缺陷，需要“<b>左移</b>”（在开发早期处理）。判断题要记住：安全的设计也可能因实现缺陷而产生漏洞（第一句<b>错</b>）；不安全的设计无法靠完美实现来修复（第二句<b>对</b>）。防护：安全开发生命周期、威胁建模、在用户故事中写入安全要求、编写<b>误用用例 misuse case</b>、安全设计模式库。</p></div>
+<p>Risks related to design and architectural flaws — security has to <strong>“move left”</strong> in the lifecycle. Notable CWEs: <span class="cwe">CWE‑256</span> unprotected storage of credentials · <span class="cwe">CWE‑269</span> improper privilege management · <span class="cwe">CWE‑434</span> unrestricted upload of dangerous file type · <span class="cwe">CWE‑501</span> trust boundary violation · <span class="cwe">CWE‑522</span> insufficiently protected credentials.</p>
+<div class="box q"><span class="tag">In‑class question · true or false?</span>
+  <p>(1) A secure design cannot have implementation defects leading to exploitable vulnerabilities. (2) An insecure design cannot be fixed by a perfect implementation.</p>
+  <div class="ans">(1) <strong>False</strong>: a secure design can still be implemented with defects. (2) <strong>True</strong>: if the needed security controls were never designed, a perfect implementation cannot add them.</div>
+</div>
+<div class="box ok"><span class="tag">Prevention</span>
+  <ul>
+    <li>Establish a secure development lifecycle (e.g. Microsoft SDL) with AppSec professionals to design security and privacy controls.</li>
+    <li>Threat‑model critical parts: authentication, access control, business logic, key flows (tool: OWASP Threat Dragon).</li>
+    <li>Integrate security language and controls into user stories; write use cases and <strong>misuse cases</strong> for each tier.</li>
+    <li>Use a library of secure design patterns or paved‑road components.</li>
+    <li>Segregate tier layers on system and network level by exposure and protection needs; segregate tenants robustly across all tiers.</li>
+    <li>Add plausibility checks at each tier, from frontend to backend.</li>
+    <li>Write unit and integration tests that validate critical flows are resistant to the threat model.</li>
+  </ul>
+</div>
+
+<!-- A05 -->
+<h2 id="a05"><span class="num">A05</span>Injection <span class="slides">slides 114–120</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>注入</b>：不可信输入被送进解释器（数据库、浏览器、命令行），并被当作<b>命令</b>执行。代表：SQL 注入（CWE‑89）、跨站脚本 XSS（CWE‑79）。核心原则：“<b>数据和命令分离</b>”。首选参数化查询（PreparedStatement 中 <code>?</code> 占位符），输入 <code>tom' or '1'='1</code> 只会被当作普通字符串匹配；不得已时才用白名单验证 + 转义。</p></div>
+<div class="box atk"><span class="tag">Attack scenario · SQL injection</span>
+<pre><code>String query = "SELECT * FROM accounts WHERE custID='" + request.getParameter("id") + "'";</code></pre>
+  <p>The attacker sends <code>http://example.com/app/accountView?id=' or '1'='1</code>, which turns the query into</p>
+<pre><code>SELECT * FROM accounts WHERE custID='' or '1'='1';</code></pre>
+  <p>and returns all records. More dangerous variants modify or delete data or invoke stored procedures.</p>
+</div>
+<div class="box def"><span class="tag">Definition · Injection</span>
+  <p>Untrusted user input is sent to an <strong>interpreter</strong> (browser, database, command line) and the interpreter executes parts of that input as commands.</p>
+  <p>Notable CWEs: <span class="cwe">CWE‑79</span> Cross‑site Scripting (XSS) · <span class="cwe">CWE‑89</span> SQL Injection.</p>
+</div>
+<p>An application is vulnerable when</p>
+<ul>
+  <li>user‑supplied data (parameters, headers, URL, cookies, JSON, XML) is not validated, filtered or sanitized;</li>
+  <li>dynamic queries or non‑parameterized calls without context‑aware escaping go straight to the interpreter;</li>
+  <li>hostile data is used in ORM search parameters to extract extra records;</li>
+  <li>hostile data is directly used or concatenated, so the SQL or command contains both structure and malicious data.</li>
+</ul>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which part of <code>SELECT * FROM accounts WHERE custID='' or '1'='1';</code> does not separate data from commands sufficiently?</p>
+  <div class="ans">The value of <code>custID</code>: the input <code>' or '1'='1</code> closes the string literal, so <code>or '1'='1'</code> is interpreted as part of the SQL <em>command</em> instead of as data.</div>
+</div>
+<div class="box ok"><span class="tag">Prevention · “keep data separate from commands and queries”</span>
+  <ul>
+    <li>Use a <strong>safe API</strong> that avoids the interpreter, provides a parameterized interface, or use an ORM.</li>
+    <li>If separation is impossible: positive server‑side (allow‑list) input validation; escape special characters with the interpreter‑specific syntax for any remaining dynamic queries.</li>
+  </ul>
+</div>
+<h4>Safe API: Java PreparedStatement</h4>
+<pre><code>// Vulnerable
+String query = "SELECT account_balance FROM user_data WHERE user_name = "
+             + request.getParameter("customerName");
+Statement statement = connection.createStatement( ... );
+ResultSet results = statement.executeQuery( query );
+
+// Safe: parameterized query
+String custname = request.getParameter("customerName"); // should REALLY be validated too
+String query = "SELECT account_balance FROM user_data WHERE user_name = ? ";
+PreparedStatement pstmt = connection.prepareStatement( query );
+pstmt.setString( 1, custname );
+ResultSet results = pstmt.executeQuery( );</code></pre>
+<p>With the prepared statement, the input <code>tom' or '1'='1</code> would literally match that entire string (OWASP SQL Injection Prevention Cheat Sheet).</p>
+
+<!-- A04 -->
+<h2 id="a04"><span class="num">A04</span>Cryptographic Failures <span class="slides">slides 121–126</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>加密失败</b>：缺少加密、加密太弱、密钥泄露、随机数不够随机（CWE‑331/338）。例：攻击者在公共 Wi‑Fi 把 HTTPS 降级为 HTTP，偷走 session cookie 后劫持会话（会话劫持 sidejacking）。防护五步：数据分级 → 不存不必要的数据 → <b>静态数据加密</b>（at rest）→ <b>传输加密</b>（in transit）→ 用最新强算法并管理好密钥。</p></div>
+<div class="box atk"><span class="tag">Attack scenario</span>
+  <p>An attacker monitors network traffic (e.g. an insecure wireless network), downgrades connections from HTTPS to HTTP, intercepts requests and steals the user’s session cookie. Replaying it, they hijack the authenticated session and access or modify private data — or alter transported data, e.g. the recipient of a money transfer.</p>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which prerequisites must hold for this attack (CAPEC‑102 Session Sidejacking)?</p>
+  <div class="ans">The attacker can observe traffic between victim and server (shared or insecure network, man‑in‑the‑middle position); the site does not enforce TLS for all pages (no HSTS, so a downgrade is possible); the session cookie is sent over unencrypted HTTP (no <code>Secure</code> flag); and the server accepts a replayed session ID.</div>
+</div>
+<p>Failures related to lack of cryptography, insufficiently strong cryptography, leaked keys and related errors. Notable CWEs: <span class="cwe">CWE‑327</span> broken or risky algorithm · <span class="cwe">CWE‑331</span> insufficient entropy · <span class="cwe">CWE‑1241</span> predictable algorithm in RNG · <span class="cwe">CWE‑338</span> cryptographically weak PRNG.</p>
+<div class="box ok"><span class="tag">Prevention [Williams22]</span>
+  <ol>
+    <li>Classify data processed, stored or transmitted (privacy laws, regulations, business needs).</li>
+    <li>Don’t store sensitive data unnecessarily; discard it as soon as possible.</li>
+    <li>Encrypt sensitive data <strong>at rest</strong>.</li>
+    <li>Encrypt data <strong>in transit</strong> with secure protocols.</li>
+    <li>Use up‑to‑date, strong standard algorithms, protocols and keys, with proper key management.</li>
+  </ol>
+  <p class="muted">See the OWASP Cryptographic Storage Cheat Sheet.</p>
+</div>
+
+<!-- A03 -->
+<h2 id="a03"><span class="num">A03</span>Software Supply Chain Failures <span class="slides">slides 127–134</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>软件供应链失败</b>（2025 新增，社区调查第一）：构建、分发、更新过程被破坏。SolarWinds 案例：攻击者在<b>编译那一刻</b>替换源码文件，绕过了代码审计，恶意更新发给了 1.8 万家机构。SLSA 图展示了从源码到用户每一步都可能被攻击。防护关键词：<b>SBOM（软件物料清单）</b>、跟踪传递依赖、持续监控 CVE/NVD、用软件成分分析（SCA）工具、签名包、分阶段/灰度发布。</p></div>
+<div class="box atk"><span class="tag">Attack scenario · SolarWinds Orion</span>
+  <p>Nation‑states attack update mechanisms. SolarWinds had secure build and update integrity processes, yet these were subverted: for months the firm distributed a targeted malicious update (“This release includes bug fixes, increased stability and performance improvements.”) to more than 18,000 organizations, about 100 of which were actually affected.</p>
+  <ul>
+    <li>Victims had to download <em>and</em> deploy the tainted update; compromised networks had to be connected to the internet so the attackers could reach their servers.</li>
+    <li>Code was audited before building, so the attackers swapped in a temporary file with malicious code <strong>at the last possible second during compilation</strong>, when source became the executable shipped to customers.</li>
+  </ul>
+</div>
+<p><strong>Supply chain threats</strong> (SLSA framework): an attacker can intervene at every step from source to consumer — submit an unauthorized change, compromise the source repository, build from modified source, compromise the build process, use a compromised dependency, upload a modified package, compromise the package repository, or trick consumers into using a compromised package.</p>
+<p>The category covers breakdowns or compromises in building, distributing or updating software. It is hard to identify and was top‑ranked in the community survey. Notable CWEs: <span class="cwe">CWE‑477</span> obsolete function · <span class="cwe">CWE‑1104</span> unmaintained third‑party components · <span class="cwe">CWE‑1329</span> reliance on non‑updateable component · <span class="cwe">CWE‑1395</span> dependency on vulnerable third‑party component.</p>
+<h3>You are affected if …</h3>
+<ul>
+  <li>you don’t know the versions of all components (client‑ and server‑side), including nested dependencies;</li>
+  <li>software is vulnerable, unsupported or out of date (OS, web/app server, DBMS, APIs, runtimes, libraries);</li>
+  <li>you don’t scan for vulnerabilities regularly or subscribe to relevant security bulletins;</li>
+  <li>you don’t fix or upgrade platforms, frameworks and dependencies in a risk‑based, timely way;</li>
+  <li>you have not hardened every part of the supply chain (access control, least privilege);</li>
+  <li>developers don’t test compatibility of updated, upgraded or patched libraries.</li>
+</ul>
+<div class="box ok"><span class="tag">Prevention · patch &amp; change management</span>
+  <ul>
+    <li>Centrally generate and manage a <strong>Software Bill of Materials (SBOM)</strong>; track direct and transitive dependencies.</li>
+    <li>Remove unused dependencies, features, components, files and documentation.</li>
+    <li>Continuously inventory component versions (OWASP Dependency‑Check, retire.js) and monitor CVE / NVD; automate with software composition analysis; subscribe to alerts.</li>
+    <li>Obtain components only from official sources over secure links; prefer signed packages.</li>
+    <li>Watch for unmaintained libraries or ones without security patches for older versions.</li>
+    <li>Update CI/CD, IDE and other developer tooling regularly.</li>
+    <li>Use staged rollouts or canary deployments instead of updating all systems at once.</li>
+    <li>Track changes to CI/CD settings, repositories, sandboxes and IDEs; harden code repo, developer workstations, build server and CI/CD.</li>
+    <li>Keep an ongoing plan for monitoring, triaging and applying updates for the application’s lifetime.</li>
+  </ul>
+</div>
+
+<!-- A02 -->
+<h2 id="a02"><span class="num">A02</span>Security Misconfiguration <span class="slides">slides 135–142</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>安全配置错误</b>（从第 5 升到第 2）：例如 S3 存储桶公开、默认账号密码未改、开启了不需要的功能、没发安全响应头、目录列表未关闭。课堂题：员工离职 → 第 1 类（账号/权限变成“不需要的”，要及时删除）。XXE（CWE‑611）也属此类。防护：可重复的自动化加固、最小化平台、定期审查云存储权限、分段架构。</p></div>
+<div class="box atk"><span class="tag">Attack scenario · unsecured “bucket”</span>
+  <p>Verizon: logs and customer‑service call data (names, addresses, phone numbers, account information, some PIN codes) of about 6 million customers lay in an unsecured cloud storage “bucket” (Amazon S3) controlled by a partner.</p>
+</div>
+<p>Insecure configuration of a system, application or cloud service; moved up from #5. Notable CWEs: <span class="cwe">CWE‑16</span> configuration · <span class="cwe">CWE‑611</span> improper restriction of XML External Entity (XXE) reference — XML entities with URIs resolving to documents outside the intended sphere of control get embedded into output.</p>
+<h3>Exists in your system if …</h3>
+<ol>
+  <li>unnecessary features are enabled or installed (ports, services, pages, accounts, privileges);</li>
+  <li>default accounts and passwords are still enabled and unchanged;</li>
+  <li>security settings in servers, frameworks (Struts, Spring, ASP.NET), libraries, databases are not set to secure values;</li>
+  <li>the server does not send security headers or directives, or they are insecure.</li>
+</ol>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>An employee is leaving the company. Which type of misconfiguration is this related to?</p>
+  <div class="ans"><strong>1</strong>: their account and privileges become unnecessary and must be removed, otherwise unnecessary accounts or privileges stay enabled.</div>
+</div>
+<div class="box atk"><span class="tag">Another scenario · directory listing</span>
+  <p>Directory listing is not disabled. The attacker lists directories, downloads compiled Java classes, decompiles them and finds a severe access control flaw. Real case: the JobMonster WordPress theme was vulnerable to directory listing in <code>/wp-content/uploads/jobmonster/</code>, exposing personal data such as resumes (CVE‑2022‑1166).</p>
+</div>
+<div class="box ok"><span class="tag">Prevention</span>
+  <ul>
+    <li>A repeatable, automated hardening process; development, QA and production configured identically with different credentials.</li>
+    <li>A minimal platform without unnecessary features, components, documentation and samples.</li>
+    <li>Review and update configurations as part of patch management; review cloud storage permissions (e.g. S3 buckets).</li>
+    <li>Segmented architecture: separation between components or tenants via segmentation, containerization or cloud security groups (ACLs).</li>
+    <li>Send security directives to clients, e.g. security headers.</li>
+  </ul>
+</div>
+
+<!-- A01 -->
+<h2 id="a01"><span class="num">A01</span>Broken Access Control <span class="slides">slides 143–147</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>访问控制失效</b>（第一名）：用户能做超出权限的事。例：直接输入管理员页面 URL 就能访问（强制浏览 forced browsing）。原则：<b>默认拒绝 deny by default</b>、只在可信的<b>服务器端</b>做检查、强制记录所有权、关闭目录列表、记录并告警访问失败、登出后服务器端作废 session。CSRF（CWE‑352）也归在这里。</p></div>
+<div class="box atk"><span class="tag">Attack scenario · forced browsing</span>
+  <p>An attacker simply forces the browser to target URLs. Admin rights are required for the admin page. If an unauthenticated user can access either page, it’s a flaw; if a non‑admin can access the admin page, it’s a flaw.</p>
+</div>
+<div class="box def"><span class="tag">Definition · Access control</span>
+  <p>Enforces policy so that users cannot act outside their intended permissions. Failures lead to unauthorized disclosure, modification or destruction of data, or business functions performed outside the user’s limits.</p>
+  <p>Notable CWEs: <span class="cwe">CWE‑200</span> exposure of sensitive information to an unauthorized actor · <span class="cwe">CWE‑201</span> exposure through sent data · <span class="cwe">CWE‑352</span> Cross‑Site Request Forgery (CSRF).</p>
+</div>
+<p>Access control is broken if</p>
+<ul>
+  <li>least privilege or <strong>deny by default</strong> is violated;</li>
+  <li>checks can be bypassed, e.g. by modifying the URL;</li>
+  <li>privileges can be elevated, e.g. acting as a user without being logged in.</li>
+</ul>
+<div class="box ok"><span class="tag">Prevention</span>
+  <p>Access control is only effective in trusted server‑side code or server‑less APIs, where the attacker cannot modify the check or its metadata.</p>
+  <ul>
+    <li>Except for public resources, deny by default.</li>
+    <li>Implement access control once and reuse it everywhere; minimize CORS usage.</li>
+    <li>Enforce record ownership instead of letting users create, read, update or delete any record.</li>
+    <li>Disable directory listing; keep file metadata (e.g. <code>.git</code>) and backups out of web roots.</li>
+    <li>Log access control failures and alert admins when appropriate (e.g. repeated failures).</li>
+    <li>Rate‑limit API and controller access.</li>
+    <li>Invalidate stateful session identifiers on the server after logout.</li>
+    <li>Use well‑established toolkits with declarative access control; include functional access control in unit and integration tests.</li>
+  </ul>
+</div>
+
+<h2 id="mobile"><span class="num">3</span>OWASP Mobile Top 10 <span class="slides">slides 149–156</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>移动端另有一份 Top 10（2024），第一名是 <b>M1 凭证使用不当</b>：例如 AWS 密钥硬编码在 App 里。防护：不要硬编码凭证，不在设备上存用户密码，用可撤销的 token，定期轮换密钥。中文输入法键盘泄露按键的案例属于 <b>M5 不安全通信</b>（加密太弱）。</p></div>
+<p>OWASP also maintains a Top 10 for mobile apps (owasp.org/www-project-mobile-top-10, 2024 edition):</p>
+<div class="tw"><table>
+  <tr><th>#</th><th>Category</th></tr>
+  <tr><td>M1</td><td>Improper Credential Usage</td></tr>
+  <tr><td>M2</td><td>Inadequate Supply Chain Security</td></tr>
+  <tr><td>M3</td><td>Insecure Authentication/Authorization</td></tr>
+  <tr><td>M4</td><td>Insufficient Input/Output Validation</td></tr>
+  <tr><td>M5</td><td>Insecure Communication</td></tr>
+  <tr><td>M6</td><td>Inadequate Privacy Controls</td></tr>
+  <tr><td>M7</td><td>Insufficient Binary Protections</td></tr>
+  <tr><td>M8</td><td>Security Misconfiguration</td></tr>
+  <tr><td>M9</td><td>Insecure Data Storage</td></tr>
+  <tr><td>M10</td><td>Insufficient Cryptography</td></tr>
+</table></div>
+<div class="box atk"><span class="tag">Example · mobile apps exposing AWS keys</span>
+  <p>BeVigil found mobile apps with hard‑coded AWS keys, affecting data of over 100 million users. Category: <strong>M1 Improper Credential Usage</strong>.</p>
+</div>
+<h3>M1 Improper Credential Usage</h3>
+<p>Adversaries exploit hard‑coded credentials and improper credential usage. Scenarios:</p>
+<ol>
+  <li>Hard‑coded credentials found in the app’s source code give access to sensitive functions or backends.</li>
+  <li>Credentials transmitted insecurely between app and backend are intercepted and used to impersonate a user.</li>
+  <li>With physical access to a device, an attacker extracts stored credentials from the app.</li>
+</ol>
+<div class="box ok"><span class="tag">Prevention</span>
+  <ul>
+    <li>Avoid hard‑coded credentials in code or configuration files.</li>
+    <li>Handle user credentials securely: encrypt them in transit; don’t store them on the device (use secure, revocable access tokens); use strong authentication protocols; regularly update and rotate API keys and tokens.</li>
+  </ul>
+</div>
+<div class="box atk"><span class="tag">Example · Chinese Pinyin keyboard apps</span>
+  <p>Citizen Lab (2024) found that several popular Chinese keyboard apps transmit keystrokes with weak or broken encryption, so network eavesdroppers can read what users type. This fits <strong>M5 Insecure Communication</strong> (with M10 Insufficient Cryptography).</p>
+</div>
+
+<h2 id="sum"><span class="num">4</span>Summary <span class="slides">slide 148</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>复习方法：看到一个攻击场景，能说出它属于哪一类、对应哪个典型 CWE、怎么防。表格右栏是每类的“记忆钩子”。</p></div>
+<div class="box key"><span class="tag">OWASP Top 10 2025 at a glance</span>
+<div class="tw"><table>
+  <tr><th>#</th><th>Category</th><th>Remember by</th></tr>
+  <tr><td>A01</td><td>Broken Access Control</td><td>forced browsing; deny by default, server‑side checks</td></tr>
+  <tr><td>A02</td><td>Security Misconfiguration</td><td>open S3 bucket; hardening, minimal platform</td></tr>
+  <tr><td>A03</td><td>Software Supply Chain Failures*</td><td>SolarWinds; SBOM, signed packages</td></tr>
+  <tr><td>A04</td><td>Cryptographic Failures</td><td>HTTPS downgrade; encrypt at rest &amp; in transit</td></tr>
+  <tr><td>A05</td><td>Injection</td><td><code>' or '1'='1</code>; parameterized queries</td></tr>
+  <tr><td>A06</td><td>Insecure Design</td><td>move left; threat modeling, misuse cases</td></tr>
+  <tr><td>A07</td><td>Authentication Failures</td><td>credential stuffing; MFA, generic error messages</td></tr>
+  <tr><td>A08</td><td>Software or Data Integrity Failures</td><td>unsigned package; signatures, trusted repos</td></tr>
+  <tr><td>A09</td><td>Security Logging &amp; Alerting Failures*</td><td>7‑year undetected breach; log, monitor, alert</td></tr>
+  <tr><td>A10</td><td>Mishandling of Exceptional Conditions</td><td>divide by zero; catch, limit, validate</td></tr>
+</table></div>
+<p class="muted">* from community survey</p>
+</div>
+
+<h3>Extra literature</h3>
+<ul class="refs">
+  <li>[Elder+21] S. Elder et al. Structuring a Comprehensive Software Security Course Around the OWASP ASVS. ICSE‑SEET 2021: 95–104</li>
+  <li>[Ceri+03] S. Ceri, P. Fraternali, A. Bongio, M. Brambilla, S. Comai, M. Matera. <i>Designing Data‑Intensive Web Applications</i>. Morgan Kaufmann, 2003</li>
+  <li>[Ginige+01] A. Ginige, S. Murugesan. Web Engineering: An Introduction. IEEE Multimedia 8(1): 14–18, 2001</li>
+  <li>[Jazayeri07] M. Jazayeri. Some Trends in Web Application Development. FOSE 2007: 199–213</li>
+  <li>Slides partly based on [Williams22] L. Williams, Introduction to Software Security, NC State University, 2022</li>
+</ul>
+
+<h2 id="recap"><span class="num">✓</span>必记 &amp; 自测</h2>
+<div class="recap">
+<h3>本章必记</h3>
+<ul><li>Top 10 2025 顺序：访问控制、配置错误、供应链、加密、注入、不安全设计、认证、完整性、日志告警、异常处理。</li><li>A03 供应链和 A10 异常处理是 2025 新增；A03、A09 来自社区调查。</li><li>注入的防护原则：数据与命令分离 → 参数化查询。</li><li>认证提示要统一（“用户名或密码错误”），防账号枚举；不强制定期改密码。</li><li>访问控制：默认拒绝、只在服务器端检查。</li></ul>
+<h3>自测题 <span class="muted" style="font-size:.8rem;font-weight:400">点开看答案</span></h3>
+<details class="selftest"><summary>管理员页面只要知道 URL 就能打开，属于哪一类？</summary><div>A01 访问控制失效（forced browsing）。</div></details>
+<details class="selftest"><summary>开发者从网站下载未签名的包，里面有恶意代码，属于哪一类？</summary><div>A08 软件或数据完整性失败（未校验签名）；若强调构建/分发链被攻破（如 SolarWinds）则是 A03。</div></details>
+<details class="selftest"><summary>computeAverageResponseTime 除以零属于哪一类？对应哪个 CWE？</summary><div>A10 异常情况处理不当，CWE‑369。</div></details>
+<details class="selftest"><summary>“不安全的设计可以靠完美实现来修复”对吗？</summary><div>不对。缺失的安全控制需要在设计阶段加入，实现再完美也补不回来。</div></details>
+<details class="selftest"><summary>员工离职后账号还能用，属于哪种配置错误？</summary><div>不需要的账号/权限仍然启用（第 1 种），A02 安全配置错误。</div></details>
+</div>
+
+<footer class="foot">
+  <span>Software Security · BTU Cottbus‑Senftenberg · WiSe 2026/27 · Prof. Dr. Leen Lambers</span>
+  <nav><a href="ch2-principles.html">← II. Principles</a> · <a href="ch4-detecting-vulnerabilities.html">IV. Detecting vulnerabilities →</a></nav>
+</footer>
+</div>
+<script>
+(function(){var b=document.getElementById('zhtoggle');if(!b)return;var k='zh-notes';
+function set(on){document.body.classList.toggle('nozh',!on);b.setAttribute('aria-pressed',on);b.textContent='中文注释：'+(on?'开':'关');}
+var on=true;try{on=localStorage.getItem(k)!=='off'}catch(e){}set(on);
+b.addEventListener('click',function(){on=!on;set(on);try{localStorage.setItem(k,on?'on':'off')}catch(e){}});})();
+</script>
+<script>
+{
+for(const q of document.querySelectorAll('.box.q')){const a=q.querySelector('.ans');if(!a)continue;q.classList.add('fold');
+const b=document.createElement('button');b.type='button';b.className='ansbtn';b.textContent='显示答案';b.setAttribute('aria-expanded','false');
+b.addEventListener('click',()=>{const o=q.classList.toggle('open');b.textContent=o?'隐藏答案':'显示答案';b.setAttribute('aria-expanded',o);});a.before(b);}
+}
+</script>
+</body>
+</html>

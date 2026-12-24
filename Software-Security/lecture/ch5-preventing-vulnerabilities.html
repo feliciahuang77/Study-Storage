@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🛡️ Software Security 讲义 05 · Preventing Vulnerabilities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<div class="page">
+
+<nav class="topnav" aria-label="Chapters">
+  <a href="index.html">← All chapters</a>
+  <button type="button" class="zhtoggle" id="zhtoggle" aria-pressed="true">中文注释：开</button>
+  <span><a href="ch1-introduction.html">I</a> · <a href="ch2-principles.html">II</a> · <a href="ch3-common-vulnerabilities.html">III</a> · <a href="ch4-detecting-vulnerabilities.html">IV</a> · V · <a href="glossary.html">术语表</a> · <a href="game/index.html">复习游戏</a> · <a href="pdf/05_Ch-V_Preventing-Vulnerabilities.pdf">PDF</a></span>
+</nav>
+
+<header class="ch-head">
+  <div class="ch-mark">Chapter V · in progress</div>
+  <h1>Preventing Vulnerabilities</h1>
+  <div class="meta">
+    <span><b>Lecture</b> 14 Dec 2026</span>
+    <span><b>Slides</b> 378–433</span>
+    <span><b>Source</b> 261214.pdf</span>
+  </div>
+</header>
+
+<p class="muted">Chapter outline from the slides: 1. Security requirements · 2. Secure design. The lecture so far covers <strong>V.1 Security requirements</strong>; V.2 follows next time.</p>
+
+<nav class="toc" aria-label="Sections">
+  <h2>In this chapter</h2>
+  <ol>
+    <li><a href="#req">Security requirements</a></li>
+    <li><a href="#types">10 types of security requirements</a></li>
+    <li><a href="#safety">Security vs. safety requirements</a></li>
+    <li><a href="#adv">Adversarial thinking &amp; CAPEC</a></li>
+    <li><a href="#spec">Specifying requirements: notations &amp; quality scenarios</a></li>
+    <li><a href="#misuse">Use cases &amp; misuse cases</a></li>
+    <li><a href="#tree">Attack trees</a></li>
+    <li><a href="#dfd">Data flow diagrams &amp; tools</a></li>
+    <li><a href="#stride">STRIDE</a></li>
+    <li><a href="#recap">必记 &amp; 自测</a></li>
+  </ol>
+</nav>
+
+<h2 id="req"><span class="num">5.1</span>Security requirements <span class="slides">slides 380–386</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>第 IV 章讲“怎么测”，这一章开始讲“<b>测什么、怎么防</b>”。基于风险的三步法里，第 1、2 步（分析风险、推导安全需求）放在本章，第 3 步（按需求测试）就是第 IV 章。安全需求大多是“<b>不得发生什么</b>”（shall not），描述系统<b>如何应对威胁</b>。<b>威胁 threat</b>（NIST 800‑27）= 可能通过未授权访问、破坏、泄露、篡改或拒绝服务危害系统的任何情况或事件，来自人为或自然。第 IV 章里我们临时用 <b>OWASP ASVS</b> 当作安全需求。</p></div>
+<p>Recall from Chapter IV: security requirements such as “data should not be leaked”, “integrity should not be compromised”, “availability should not be violated” are <strong>“shall not”</strong> requirements. They specify what should not happen, so they are hard to test; known attack types can be turned into functional requirements, unknown ones cannot. Attackers experiment far outside normal use (the gap between <em>ideal</em> and <em>actual</em> functionality, [MillerHeymann26]).</p>
+<div class="box def"><span class="tag">Definitions</span>
+  <ul>
+    <li><strong>Security requirements</strong> specify what should not happen, i.e. how the system should respond to potential security threats [Sommerville18, McGraw06, Williams22].</li>
+    <li><strong>Threat</strong>: any circumstance or event with the potential to harm an information system through unauthorized access, destruction, disclosure, modification of data and/or denial of service. Threats arise from human actions and natural events (NIST 800‑27 Rev. A).</li>
+  </ul>
+</div>
+<p><strong>Risk‑based approach</strong> (revisited): 1. analyze security risks → Ch. V · 2. derive security requirements from these risks → Ch. V · 3. test the system against them → Ch. IV.</p>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which type of security requirements did we temporarily assume in Chapter IV in order to detect vulnerabilities?</p>
+  <div class="ans">The <strong>OWASP ASVS</strong> requirements (generic, verifiable requirements per control objective, mapped to CWEs), adapted to the system under test.</div>
+</div>
+<p>Links to earlier chapters: A06 Insecure Design prevention (secure development lifecycle, threat modeling, security in user stories, <strong>use and misuse cases</strong>) and DevSecOps, where security requirements belong to the <strong>plan</strong> phase.</p>
+
+<h2 id="types"><span class="num">5.1</span>10 types of security requirements <span class="slides">slides 387–388 · [Sommerville18]</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>Sommerville 的十类安全需求，可以按“<b>你是谁 → 能做什么 → 怎么保护 → 怎么发现和追责</b>”记：标识、认证、授权；免疫（防病毒蠕虫）、完整性；入侵检测、不可否认、隐私、安全审计；最后一类“系统维护安全”容易漏记：防止<b>合法的</b>修改（如升级、配置变更）意外破坏安全机制。注意区分<b>标识</b>（要不要先识别用户）和<b>认证</b>（怎样确认身份）。</p></div>
+<div class="tw"><table>
+  <tr><th>#</th><th>Type</th><th>Specifies …</th></tr>
+  <tr><td>1</td><td>Identification</td><td>whether the system should identify its users before interacting with them</td></tr>
+  <tr><td>2</td><td>Authentication</td><td>how users are identified</td></tr>
+  <tr><td>3</td><td>Authorization</td><td>privileges and access permissions of identified users</td></tr>
+  <tr><td>4</td><td>Immunity</td><td>how the system protects itself against viruses, worms and similar threats</td></tr>
+  <tr><td>5</td><td>Integrity</td><td>how data corruption can be avoided</td></tr>
+  <tr><td>6</td><td>Intrusion detection</td><td>which mechanisms detect attacks on the system</td></tr>
+  <tr><td>7</td><td>Non‑repudiation</td><td>that a party in a transaction cannot deny its involvement</td></tr>
+  <tr><td>8</td><td>Privacy</td><td>how data privacy is maintained</td></tr>
+  <tr><td>9</td><td>Security auditing</td><td>how system use can be audited and checked</td></tr>
+  <tr><td>10</td><td>System maintenance security</td><td>how to prevent authorized changes from accidentally defeating security mechanisms</td></tr>
+</table></div>
+
+<h2 id="safety"><span class="num">5.1</span>Security vs. safety requirements <span class="slides">slides 389–390</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>呼应第 I 章 safety/security 的区别，这里从<b>需求</b>角度比较四点：环境是否敌对、故障原因是否会被掩盖、能否靠停机降级解决、事件是意外还是故意。关键结论：对 security 来说，<b>停机本身可能就是攻击者想要的结果</b>（拒绝服务），所以“安全地关机”不一定可接受。</p></div>
+<div class="tw"><table>
+  <tr><th>Safety</th><th>Security</th></tr>
+  <tr><td>1. The environment is assumed <strong>not hostile</strong>.</td><td>1. Attacks are <strong>deliberate</strong>; the attacker may know system weaknesses.</td></tr>
+  <tr><td>2. After a failure you look for its causes.</td><td>2. Finding the root cause is harder: the attacker may <strong>conceal</strong> it.</td></tr>
+  <tr><td>3. Shutting down or degrading the system to avoid a safety failure is usually acceptable.</td><td>3. Shutdown or degradation may be exactly the attacker’s goal (DoS), so it is not automatically acceptable.</td></tr>
+  <tr><td>4. Safety‑related events are accidental.</td><td>4. Security events are intentional; attackers adapt and repeat.</td></tr>
+</table></div>
+<p class="muted">Rows 3–4 for security are the answer to the in‑class question (slide 390).</p>
+
+<h2 id="adv"><span class="num">5.1</span>Adversarial thinking &amp; CAPEC <span class="slides">slides 391–395</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>写安全需求要有<b>对抗性思维</b>：站在攻击者角度想“我会怎么攻进来”。<b>对手 adversary</b> = 实施或意图实施有害活动的个人、团体、组织或政府。抢银行的表格要会填：<b>攻击面</b>（前门、后门、窗户、内鬼柜员）→ <b>攻击路径</b> → 利用的<b>漏洞</b> → <b>影响面</b>。帮助“像攻击者一样思考”的标准是 MITRE 的 <b>CAPEC</b>（攻击模式字典）。区分：CVE = 具体漏洞，CWE = 弱点类型，<b>CAPEC = 攻击方式</b>。</p></div>
+<div class="box def"><span class="tag">Definitions</span>
+  <ul>
+    <li><strong>Adversarial thinking</strong>: understanding and simulating the attacker’s approach; needed to formulate security requirements.</li>
+    <li><strong>Adversary</strong>: individual, group, organization or government that conducts or intends to conduct detrimental activities (NIST).</li>
+  </ul>
+</div>
+<h3>Example: attacking a bank [MillerHeymann26]</h3>
+<div class="tw"><table>
+  <tr><th>Attack surface</th><th>Path of attack</th><th>Vulnerability</th><th>Impact surface</th></tr>
+  <tr><td>Front door</td><td>Request cash; teller opens drawer; accomplice distracts teller; reach over counter and take cash</td><td>1. Teller turns away while drawer open<br>2. Counter open and too narrow</td><td>Cash from teller’s drawer</td></tr>
+  <tr><td>Back door</td><td>Try the door; check if vault is open; grab cash</td><td>1. Back door unlocked<br>2. Vault left open<br>3. Cash not locked in drawer</td><td>Cash from vault</td></tr>
+  <tr><td>Window</td><td>…</td><td>…</td><td>…</td></tr>
+  <tr><td>Corrupt teller</td><td>Takes cash from drawer; hides it in backpack</td><td><em>In‑class:</em> 1. no dual control / four‑eyes principle, 2. no cash counting or audit at shift end (and no bag checks / camera)</td><td>Cash from drawer</td></tr>
+</table></div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Do you know a standard that helps us think like an adversary?</p>
+  <div class="ans"><strong>CAPEC</strong> — Common Attack Pattern Enumeration and Classification (capec.mitre.org): a dictionary of known attack patterns used to exploit known weaknesses, for analysts, developers, testers and educators. Its “mechanisms of attack” view organizes patterns hierarchically by technique (e.g. inject unexpected items, abuse existing functionality, subvert access control). We already met CAPEC‑50 (password recovery exploitation) and CAPEC‑102 (session sidejacking) in Ch. III.</div>
+</div>
+
+<h2 id="spec"><span class="num">5.1</span>Specifying requirements: notations &amp; quality scenarios <span class="slides">slides 396–402</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>威胁建模</b> = 描述和编目威胁的活动，常用模型：<b>误用用例、攻击树、数据流图</b>（本章后面逐一讲）。名言：“一个好的威胁胜过一千个测试。” 需求的四种写法：自然语言、结构化自然语言（模板）、图形（UML）、数学（形式化，最无歧义但客户看不懂）。<b>ISO/IEC 25010</b> 质量模型里 security 是产品质量特性之一。<b>质量场景</b>把抽象的“安全”变具体，六要素：<b>来源 → 刺激 → 制品 → 环境 → 响应 → 响应度量</b>。三类场景中，<b>压力场景 stress scenario</b> 常用于可靠性和安全。</p></div>
+<blockquote>“A good threat is worth a thousand tests.” — Boris Beizer</blockquote>
+<p><strong>Threat modeling</strong> describes and catalogs threats; typical models are <strong>misuse cases, attack trees and data flow diagrams</strong>. Security requirements then say how the system should respond to these threats.</p>
+<div class="tw"><table>
+  <tr><th>Notation</th><th>Description</th></tr>
+  <tr><td>Natural language sentences</td><td>Numbered sentences; each expresses one requirement.</td></tr>
+  <tr><td>Structured natural language</td><td>A standard form or template; each field gives one aspect of the requirement.</td></tr>
+  <tr><td>Graphical notations</td><td>Graphical models with text annotations; UML use case and sequence diagrams are common.</td></tr>
+  <tr><td>Mathematical specifications</td><td>Finite‑state machines, sets … Unambiguous, but most customers don’t understand them.</td></tr>
+</table></div>
+<p><strong>ISO/IEC 25010</strong> quality model: system quality is the degree to which the system satisfies the stated and implied needs of its stakeholders. Product quality is split into characteristics (functional suitability, performance efficiency, compatibility, usability, reliability, <strong>security</strong>, maintainability, portability …) and sub‑characteristics.</p>
+<h3>Quality scenarios [Zörner15]</h3>
+<p>Brief descriptions of possible uses or situations that concretize an abstract quality goal such as security. Structure:</p>
+<pre><code>Source → Stimulus → [ Artefact in Environment ] → Response → Response measure</code></pre>
+<div class="tw"><table>
+  <tr><th>Scenario type</th><th>Typical sources</th><th>Often used for</th></tr>
+  <tr><td>Usage</td><td>standard user actions</td><td>usability, efficiency, functionality</td></tr>
+  <tr><td>Change</td><td>more load, new features, technical migration</td><td>maintainability, capacity, portability, compatibility</td></tr>
+  <tr><td><strong>Stress</strong></td><td>(partial / third‑party) system failure, overload, <strong>misuse</strong></td><td>reliability, <strong>security</strong></td></tr>
+</table></div>
+<div class="box atk"><span class="tag">Example · security quality scenario</span>
+  <div class="tw"><table>
+    <tr><th>Source</th><th>Stimulus</th><th>Artefact</th><th>Environment</th><th>Response</th><th>Response measure</th></tr>
+    <tr><td>Correctly identified individual</td><td>Tries to modify information</td><td>Data within the system</td><td>Normal operations</td><td>System maintains audit trail</td><td>Correct data restored within a day</td></tr>
+  </table></div>
+</div>
+
+<h2 id="misuse"><span class="num">5.1</span>Use cases &amp; misuse cases <span class="slides">slides 403–412</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>UML</b> 可以描述系统的功能、结构和行为。<b>用例 use case</b> 把系统功能分成独立、内聚的功能单元；<b>用例图</b>回答三个问题：系统是什么（边框）、谁和系统交互（参与者 actor，小人图标）、参与者能做什么（椭圆）。关系：关联、泛化、<b>include</b>（A 必须用到 B）、<b>extend</b>（B 是可选的，扩展 A）。<b>误用用例 misuse case</b> = 描述<b>恶意交互</b>的用例，参与者是攻击者。由误用用例反推安全需求：截获传输 → <b>传输必须加密</b>；冒充接待员 → <b>强认证</b>（如多因素）。</p></div>
+<p><strong>UML</strong> (Unified Modeling Language) offers graphical notations for system functions, structure and behaviour; usable for requirements, design and documentation. Diagram families: <em>structural</em> (class, object, package, component, composite structure, deployment) and <em>behavioural</em> (use case, activity, state machine, and interaction diagrams: sequence, communication, timing, interaction overview); constraints in OCL.</p>
+<div class="box def"><span class="tag">Use case &amp; use case diagram [Seidl+15, Sommerville18]</span>
+  <ul>
+    <li><strong>Use case</strong>: a self‑contained, cohesive unit representing a portion of the system’s functionality, described in standardized form.</li>
+    <li><strong>Use case diagram</strong>: overview of all use cases from the user’s perspective. Answers: <em>System</em> (what is described? — system border), <em>Actors</em> (who interacts? — stick figures / roles), <em>Use cases</em> (what can actors do? — ovals).</li>
+    <li>Relations: <strong>association</strong> (actor–use case), <strong>generalization</strong> (inheritance between use cases or actors), <strong>«include»</strong> (A needs B), <strong>«extend»</strong> (B is optional and extends A).</li>
+  </ul>
+</div>
+<p>Example: <em>Patient administration system</em> with actor <em>Medical receptionist</em> and use cases <em>Register patient</em>, <em>View patient info</em>, <em>Transfer data</em>.</p>
+<div class="tw"><table>
+  <tr><th colspan="2">Use case description · Transfer data</th></tr>
+  <tr><td>Actors</td><td>Medical receptionist, Patient records system (PRS)</td></tr>
+  <tr><td>Description</td><td>The receptionist may transfer updated personal information or a diagnosis/treatment summary to a general patient record database (PRS) run by a health authority.</td></tr>
+  <tr><td>Data</td><td>Patient’s personal information, treatment summary</td></tr>
+  <tr><td>Stimulus</td><td>User command issued by medical receptionist</td></tr>
+  <tr><td>Response</td><td>Confirmation that PRS has been updated</td></tr>
+  <tr><td>Comments</td><td>The receptionist must have appropriate security permissions to access patient information and the PRS</td></tr>
+</table></div>
+<div class="box def"><span class="tag">Definition · Misuse case [Sommerville18]</span>
+  <p>A scenario representing a <strong>malicious interaction</strong> with the system. In the diagram, the actor <em>Attacker</em> is attached to misuse cases such as <em>Impersonate receptionist</em> and <em>Intercept transfer</em>, which threaten the normal use cases.</p>
+  <p><em>Intercept transfer</em> — actors: receptionist, PRS, attacker. A receptionist transfers data from their PC to the PRS; an attacker intercepts the transfer and takes a copy.</p>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which security requirement follows from (1) the misuse case <em>Intercept transfer</em> and (2) <em>Impersonate receptionist</em>?</p>
+  <div class="ans">(1) All data exchanged between the receptionist’s PC and the PRS <strong>shall be encrypted</strong> (and integrity‑protected), e.g. via TLS with server authentication. (2) Receptionists <strong>shall be strongly authenticated</strong> (e.g. multi‑factor), sessions shall time out, and transfers shall be logged/audited so impersonation can be detected.</div>
+</div>
+
+<h2 id="tree"><span class="num">5.1</span>Attack trees <span class="slides">slides 414–419 · Schneier 1999</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>攻击树</b>：根节点 = 攻击目标，子节点 = 实现它的步骤。<b>OR 节点</b>任选一个子节点即可，<b>AND 节点</b>要所有子节点都满足。两种分析：① <b>可能性</b>：叶子标 P/I，OR 有一个 P 就是 P，AND 全 P 才是 P；② <b>成本</b>：OR 取<b>最便宜</b>的子节点，AND 取子节点之<b>和</b>。开保险箱例子：可能的攻击路径 3 条（切开保险箱、贿赂、窃听），最便宜的攻击是切开保险箱 1 万美元。PGP 例子说明：不用破解密码学也能读到加密邮件（如截屏）。</p></div>
+<p>An attack tree captures the steps that must take place for a successful attack. Root = attacker’s goal; children = ways to reach it. Children are <strong>OR</strong> alternatives unless marked <strong>AND</strong> (all needed).</p>
+<div class="tw"><table>
+  <tr><th>Analysis</th><th>Leaf values</th><th>OR node</th><th>AND node</th></tr>
+  <tr><td>Possibility</td><td>P (possible) / I (impossible)</td><td>P if <strong>any</strong> child is P</td><td>P if <strong>all</strong> children are P</td></tr>
+  <tr><td>Cost</td><td>continuous cost</td><td><strong>cheapest</strong> child</td><td><strong>sum</strong> of children</td></tr>
+</table></div>
+<h3>Example: open safe</h3>
+<pre><code>Open Safe                                  P   $10K
+├─ Pick Lock                               I   $30K
+├─ Learn Combo                             P   $20K
+│  ├─ Find Written Combo                   I   $75K
+│  └─ Get Combo From Target                P   $20K
+│     ├─ Threaten                          I   $60K
+│     ├─ Blackmail                         I  $100K
+│     ├─ Eavesdrop                (AND)    P   $60K
+│     │  ├─ Listen to Conversation         P   $20K
+│     │  └─ Get Target to State Combo      P   $40K
+│     └─ Bribe                             P   $20K
+├─ Cut Open Safe                           P   $10K
+└─ Install Improperly                      I  $100K</code></pre>
+<div class="box q"><span class="tag">In‑class questions</span>
+  <p>(1) How many attack paths (leaf to root) are possible? (2) Which attacks are cheaper than $100,000?</p>
+  <div class="ans">(1) <strong>3</strong>: Cut open safe; Learn combo via Bribe; Learn combo via Eavesdrop (needs both of its AND children). (2) Everything except <em>Blackmail</em> and <em>Install improperly</em> ($100K each): Cut open safe $10K, Bribe $20K, Pick lock $30K, Eavesdrop $60K, Threaten $60K, Find written combo $75K. Combining both analyses: the cheapest <em>possible</em> attack is cutting open the safe ($10K).</div>
+</div>
+<p><strong>Attack tree against PGP</strong> (Schneier): there are many ways to read someone’s PGP‑encrypted messages without breaking the cryptography, e.g. capturing the screen while the message is decrypted and read.</p>
+
+<h2 id="dfd"><span class="num">5.1</span>Data flow diagrams &amp; tools <span class="slides">slides 420–427, 432</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>数据流图 DFD</b> 展示数据在应用中端到端的逻辑流动，用来找出<b>关键点</b>（数据进入/离开系统、存储数据的地方）。DFD 是<b>分层</b>的：顶层图确定建模范围，下层图聚焦具体处理过程。常见元素：外部实体（参与者）、处理过程、数据存储、数据流，以及<b>信任边界</b>（数据跨越边界处最容易出问题）。工具：<b>OWASP Threat Dragon</b>（画 DFD、建议威胁、记录缓解措施）、ArchSec、Meta Attack Language (MAL)。</p></div>
+<ul>
+  <li>A <strong>DFD</strong> shows how data flows logically through the application, end to end, and identifies affected components through <strong>critical points</strong> (data entering or leaving the system, data storage) and the flow of control through them.</li>
+  <li>DFDs are <strong>hierarchical</strong>: the high‑level DFD clarifies the scope; lower levels focus on specific processes.</li>
+  <li>Notation (OWASP Threat Modeling Process): <strong>external entity</strong> (rectangle), <strong>process</strong> / multiple process (circle, double circle), <strong>data store</strong> (parallel lines), <strong>data flow</strong> (arrow), <strong>privilege / trust boundary</strong> (dashed line).</li>
+  <li>OWASP example: <em>user login for a college library website</em> — users and librarians send login requests across a trust boundary to the web server, which queries the database of user and book data.</li>
+</ul>
+<div class="tw"><table>
+  <tr><th>Tool</th><th>Purpose</th></tr>
+  <tr><td>OWASP Threat Dragon</td><td>Easy, accessible; design DFDs, suggest threats, enter mitigations and countermeasures</td></tr>
+  <tr><td>ArchSec (archsec.de)</td><td>Architecture‑based security analysis</td></tr>
+  <tr><td>Meta Attack Language (mal‑lang)</td><td>Domain‑specific languages for generating attack graphs / threat simulation</td></tr>
+</table></div>
+
+<h2 id="stride"><span class="num">5.1</span>STRIDE <span class="slides">slides 428–431</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>STRIDE</b> 按攻击者目标给威胁分类，每类正好违反一种安全属性，配对着记最省力：<b>S 仿冒 ↔ 认证</b>、<b>T 篡改 ↔ 完整性</b>、<b>R 抵赖 ↔ 不可否认性</b>、<b>I 信息泄露 ↔ 机密性</b>、<b>D 拒绝服务 ↔ 可用性</b>、<b>E 权限提升 ↔ 授权</b>。缓解措施也按这张表记，例如 E 只有一条：<b>以最小权限运行</b>。课堂题：DFD 中的<b>参与者（外部实体）</b>最容易关联 <b>S（仿冒）和 R（抵赖）</b>。</p></div>
+<div class="tw"><table>
+  <tr><th>Threat</th><th>Description</th><th>Violated control</th><th>Mitigation techniques</th></tr>
+  <tr><td><strong>S</strong>poofing</td><td>Accessing and using another user’s credentials, e.g. username and password</td><td>Authentication</td><td>Appropriate authentication · protect secret data · don’t store secrets</td></tr>
+  <tr><td><strong>T</strong>ampering</td><td>Maliciously changing persistent data (DB records) or data in transit</td><td>Integrity</td><td>Appropriate authorization · hashes · MACs · digital signatures · tamper‑resistant protocols</td></tr>
+  <tr><td><strong>R</strong>epudiation</td><td>Performing prohibited operations in a system that cannot trace them</td><td>Non‑repudiation</td><td>Digital signatures · timestamps · audit trails</td></tr>
+  <tr><td><strong>I</strong>nformation disclosure</td><td>Reading a file one has no access to, or data in transit</td><td>Confidentiality</td><td>Authorization · privacy‑enhanced protocols · encryption · protect secrets · don’t store secrets</td></tr>
+  <tr><td><strong>D</strong>enial of service</td><td>Denying access to valid users, e.g. making a web server unavailable</td><td>Availability</td><td>Appropriate authentication and authorization · filtering · throttling · quality of service</td></tr>
+  <tr><td><strong>E</strong>levation of privilege</td><td>Gaining privileged access to resources to obtain unauthorized access or compromise a system</td><td>Authorization</td><td>Run with least privilege</td></tr>
+</table></div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which threats are most likely connected with the <em>Actor</em> (external entity) element of a DFD?</p>
+  <div class="ans"><strong>Spoofing</strong> (someone pretends to be that actor) and <strong>Repudiation</strong> (the actor denies having done something). Processes are exposed to all six; data stores mainly to T, I, D (and R for logs); data flows to T, I, D.</div>
+</div>
+
+<h3>Extra literature (V.1)</h3>
+<ul class="refs">
+  <li>[Bass+12] L. Bass, P. Clements, R. Kazman. <i>Software Architecture in Practice</i>, 3rd ed. Addison‑Wesley, 2012</li>
+  <li>[Kordy+14] B. Kordy, L. Piètre‑Cambacédès, P. Schweitzer. DAG‑based attack and defense modeling. Computer Science Review 13–14: 1–38, 2014</li>
+  <li>[MillerHeymann26] B. P. Miller, E. R. Heymann. Introduction to Software Security. research.cs.wisc.edu/mist/SoftwareSecurityCourse</li>
+  <li>[Seidl+15] M. Seidl, M. Scholz, C. Huemer, G. Kappel. <i>UML @ Classroom</i>. Springer, 2015</li>
+  <li>[Sommerville18] I. Sommerville. <i>Software Engineering</i>, 10th ed. Pearson, 2018</li>
+  <li>[Williams22] L. Williams. Introduction to Software Security, NC State University, 2022</li>
+  <li>[Zörner15] S. Zörner. <i>Softwarearchitekturen dokumentieren und kommunizieren</i>. Hanser, 2015</li>
+</ul>
+
+<h2 id="recap"><span class="num">✓</span>必记 &amp; 自测</h2>
+<div class="recap">
+<h3>本章必记</h3>
+<ul><li>基于风险：分析风险、推导安全需求（第 V 章）→ 按需求测试（第 IV 章）。</li><li>Sommerville 十类安全需求，别漏“系统维护安全”。</li><li>CAPEC = 攻击模式字典（对比 CVE 实例、CWE 类型）。</li><li>质量场景六要素：来源、刺激、制品、环境、响应、响应度量；安全用压力场景。</li><li>攻击树：可能性 OR 任一 / AND 全部；成本 OR 取最小 / AND 求和。</li><li>STRIDE ↔ 认证、完整性、不可否认、机密性、可用性、授权。</li></ul>
+<h3>自测题 <span class="muted" style="font-size:.8rem;font-weight:400">点开看答案</span></h3>
+<details class="selftest"><summary>误用用例“冒充接待员”可以推导出什么安全需求？</summary><div>接待员必须强认证（如多因素），会话超时，并审计记录所有数据传输。</div></details>
+<details class="selftest"><summary>攻击树中 AND 节点的两个子节点成本分别是 $20K 和 $40K，节点成本是多少？若是 OR 节点呢？</summary><div>AND：$60K（求和）；OR：$20K（取最便宜）。</div></details>
+<details class="selftest"><summary>为什么对 security 来说“停机”不一定是可接受的应对？</summary><div>停机本身就是拒绝服务，可能正是攻击者的目标。</div></details>
+<details class="selftest"><summary>篡改数据库记录属于 STRIDE 哪一类？用什么缓解？</summary><div>T 篡改，违反完整性；用授权、哈希、MAC、数字签名、防篡改协议。</div></details>
+<details class="selftest"><summary>哪个标准帮助我们“像攻击者一样思考”？</summary><div>MITRE CAPEC（Common Attack Pattern Enumeration and Classification）。</div></details>
+</div>
+
+
+<footer class="foot">
+  <span>Software Security · BTU Cottbus‑Senftenberg · WiSe 2026/27 · Prof. Dr. Leen Lambers</span>
+  <nav><a href="ch4-detecting-vulnerabilities.html">← IV. Detecting vulnerabilities</a> · <a href="index.html">All chapters</a></nav>
+</footer>
+</div>
+<script>
+(function(){var b=document.getElementById('zhtoggle');if(!b)return;var k='zh-notes';
+function set(on){document.body.classList.toggle('nozh',!on);b.setAttribute('aria-pressed',on);b.textContent='中文注释：'+(on?'开':'关');}
+var on=true;try{on=localStorage.getItem(k)!=='off'}catch(e){}set(on);
+b.addEventListener('click',function(){on=!on;set(on);try{localStorage.setItem(k,on?'on':'off')}catch(e){}});})();
+</script>
+<script>
+{
+for(const q of document.querySelectorAll('.box.q')){const a=q.querySelector('.ans');if(!a)continue;q.classList.add('fold');
+const b=document.createElement('button');b.type='button';b.className='ansbtn';b.textContent='显示答案';b.setAttribute('aria-expanded','false');
+b.addEventListener('click',()=>{const o=q.classList.toggle('open');b.textContent=o?'隐藏答案':'显示答案';b.setAttribute('aria-expanded',o);});a.before(b);}
+}
+</script>
+</body>
+</html>
