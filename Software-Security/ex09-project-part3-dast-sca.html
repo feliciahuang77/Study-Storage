@@ -1,0 +1,297 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🛡️ Software Security 09 · 项目第三部分：DAST、SCA 与方法比较</title><style>
+:root{
+  --ink:#1d2430; --muted:#5b6575; --line:#dfe3ea; --bg:#ffffff; --soft:#f5f7fb;
+  --accent:#1f5fbf; --accent-soft:#e8f0fc; --warn:#b45309; --warn-soft:#fdf3e3;
+  --ok:#15803d; --ok-soft:#e8f6ec; --red:#b91c1c; --red-soft:#fdecec;
+  --code-bg:#0f1623; --code-ink:#e6edf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+    --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+    --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+    --code-bg:#0a0e16; --code-ink:#e6edf6;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6eaf0; --muted:#a3adbb; --line:#2c3442; --bg:#121722; --soft:#192030;
+  --accent:#7aa7ff; --accent-soft:#1b2a45; --warn:#f5b860; --warn-soft:#33270f;
+  --ok:#6fd08c; --ok-soft:#142b1c; --red:#ff8a8a; --red-soft:#3a1717;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.72}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+header.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:6px 0 6px}
+.subtitle{color:var(--muted);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+h2{font-size:21px;margin:38px 0 12px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.35;break-after:avoid}
+h3{font-size:17px;margin:24px 0 8px;break-after:avoid}
+h4{font-size:15.5px;margin:16px 0 6px;color:var(--accent);break-after:avoid}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent);word-break:break-all}
+.en{color:var(--muted);font-style:italic}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}
+.toc b{display:block;margin-bottom:4px}
+.toc ol{margin:0}
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);break-inside:avoid}
+.box .t{font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:4px;display:block}
+.box.orig{background:var(--soft)} .box.orig .t{color:var(--muted)}
+.box.note{background:var(--accent-soft);border-color:transparent} .box.note .t{color:var(--accent)}
+.box.warn{background:var(--warn-soft);border-color:transparent} .box.warn .t{color:var(--warn)}
+.box.ok{background:var(--ok-soft);border-color:transparent} .box.ok .t{color:var(--ok)}
+.box.red{background:var(--red-soft);border-color:transparent} .box.red .t{color:var(--red)}
+.task{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:12px 16px 10px;margin:16px 0;break-inside:avoid}
+.task .tt{font-weight:700;font-size:16px;margin-bottom:4px}
+.task .tt span{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;break-inside:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:700}
+tr{break-inside:avoid}
+code{font-family:"JetBrains Mono","Consolas","DejaVu Sans Mono",monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;break-inside:avoid}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.opt{list-style:none;padding-left:0}
+.opt li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0}
+.opt li.right{border-color:var(--ok);background:var(--ok-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr} h1{font-size:25px}}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft);break-inside:avoid}
+.card b{color:var(--accent)}
+footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--bg:#fff}
+  body{font-size:11pt;line-height:1.62}
+  main{max-width:none;padding:0}
+  .nav{display:none}
+  a{color:var(--accent);text-decoration:none}
+  h2{margin-top:26px}
+}
+
+:root{--ink:#2e2160;--muted:#7a6fa6;--line:rgba(120,100,200,.18);--soft:rgba(255,255,255,.72);
+ --accent:#6d56d6;--accent-soft:rgba(109,86,214,.10);--bgg:linear-gradient(160deg,#f6f3ff 0%,#ece5ff 55%,#f3e8ff 100%);--bg:#f3eeff;--code-bg:#1e1b4b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#f1f0ff;--muted:#a5a0c8;--line:rgba(255,255,255,.12);--soft:rgba(255,255,255,.06);
+ --accent:#a78bfa;--accent-soft:rgba(167,139,250,.15);--bgg:linear-gradient(160deg,#0f172a 0%,#1e1b4b 55%,#2e1065 100%);--bg:#1a1740;--code-bg:#0b0a24}}
+:root[data-theme="dark"]{--ink:#f1f0ff;--muted:#a5a0c8;--line:rgba(255,255,255,.12);--soft:rgba(255,255,255,.06);
+ --accent:#a78bfa;--accent-soft:rgba(167,139,250,.15);--bgg:linear-gradient(160deg,#0f172a 0%,#1e1b4b 55%,#2e1065 100%);--bg:#1a1740;--code-bg:#0b0a24}
+body{background:var(--bg);background-image:var(--bgg);background-attachment:fixed;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","WenQuanYi Zen Hei",Roboto,Arial,sans-serif}
+.topnav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+.topnav .in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.topnav .in::-webkit-scrollbar{display:none}
+.topnav a{flex:none;text-decoration:none;color:var(--muted);font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.topnav a.brand{color:var(--ink);font-weight:800;font-size:14px;padding-left:0}
+.topnav a.cur{background:var(--accent);color:#fff}
+.topnav a:not(.brand):not(.cur):hover{background:var(--accent-soft);color:var(--accent)}
+h1 .grad,.grad{background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.cover{border-bottom:none}
+.toc,.task,.card,.box.orig,table{background:var(--soft)}
+.task{border-left-color:var(--accent);box-shadow:0 4px 16px rgba(110,90,200,.08)}
+.task .tt span{background:var(--accent)}
+h2{border-left-color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+a.ccard{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 4px 16px rgba(110,90,200,.08);word-break:normal}
+a.ccard:hover{border-color:var(--accent)}
+a.ccard .n{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.05em}
+a.ccard .h{font-weight:700;margin:2px 0 4px;line-height:1.4}
+a.ccard .d{font-size:13px;color:var(--muted);line-height:1.5}
+a.ccard.mc{border-color:var(--accent);background:var(--accent-soft)}
+@media print{.topnav{display:none} body{background:#fff}}
+</style></head><body><nav class="topnav"><div class="in"><a class="brand" href="../">🛡️ Software Security</a><a class="" href="index.html">🏠 目录</a><a href="lecture/index.html">📖 讲义</a><a href="lecture/game/index.html">🎮 游戏</a><a class="" href="ex01-introduction.html">01 课程介绍</a><a class="" href="ex02-homework1-support.html">02 作业一辅导</a><a class="" href="ex03-homework2.html">03 作业二</a><a class="" href="ex04-owasp-top10.html">04 OWASP Top 10</a><a class="" href="ex05-project-part1.html">05 项目 Part I</a><a class="" href="ex06-pentest-tools.html">06 渗透测试工具</a><a class="" href="ex07-project-part2-sast.html">07 项目 Part II</a><a class="" href="ex08-sast-recap.html">08 SAST 复习</a><a class="" href="mc8-quiz-review.html">08 MC8 测验</a><a class="cur" href="ex09-project-part3-dast-sca.html">09 项目 Part III</a><a href="mc-review.html">✏️ MC 练习</a></div></nav><main>
+<header class="cover"><div class="kicker">Software Security · WS 2026/27 · 09</div>
+<h1><span class="grad">09</span> 项目第三部分：DAST、SCA 与方法比较</h1>
+<p class="subtitle">Project Part III — 两个 DAST 工具；SCA 与 LLM 对比；渗透测试、SAST、DAST、SCA 四种方法比较</p>
+<div class="meta"><span class="chip">课次 <b>2026-12-09</b></span><span class="chip">BTU Cottbus-Senftenberg</span><span class="chip">Lambers · Kosiol</span><span class="chip"><a href="pdf/ex09-project-part3-dast-sca.pdf">PDF 版</a></span></div></header>
+<div class="box red"><span class="t">截止 2027-01-05 · 尽早提问</span>有关于 Part III 的问题要<b>发邮件</b>给老师，而且要<b>够早</b>：圣诞假期（Christmas Break）期间联系不到老师。</div>
+<nav class="toc"><b>本章目录</b><ol><li>通知</li><li>Part III 任务</li><li>Part III 交付要求</li><li>讲解：建议的安排</li><li>讲解：Task 1 DAST</li><li>讲解：Task 2 SCA 与 LLM</li><li>讲解：Task 3 四种方法比较</li><li>交付前检查</li></ol></nav>
+
+<h2>1. 通知</h2>
+<ul>
+<li>12 月 16 日没有练习课，改为 <b>Osama Al-Wardi 的客座讲座</b>：线上进行，时间和链接与线上练习课相同。</li>
+<li>客座讲座是课程的<b>正式组成部分</b>，介绍实践中的情况。</li>
+<li>那次课的开头或结尾仍有一个简短的选择题测验。</li>
+<li>本次课还有：选择题测验，<b>项目 Part 2 的展示</b>，以及作业二 Task 2 和项目 Part 1 的其余展示。</li>
+</ul>
+
+<h2>2. Part III 任务</h2>
+<div class="meta"><span class="chip">发布 <b>7.12.2026</b></span><span class="chip">截止 <b>5.1.2027</b></span><span class="chip">展示 <b>13.1.</b>（据 Ex 05 时间表）</span></div>
+<div class="task"><div class="tt"><span>Task 1</span>DAST</div>
+<p><b>小组</b>在 Damn Vulnerable RESTaurant 上运行<b>两个不同的 DAST 工具</b>。然后<b>每位组员</b>选<b>两条不同的告警</b>，尽可能是 Part 1 和 Part 2 没分析过的，并对每条：</p>
+<ul><li>映射到相关的 <b>CWE</b> 和 <b>ASVS 控制项</b>；</li>
+<li>尝试<b>手动利用</b>告警背后的漏洞；</li>
+<li>尝试找出<b>代码中的根本问题</b>。</li></ul></div>
+<div class="task"><div class="tt"><span>Task 2</span>SCA</div>
+<p><b>小组</b>运行<b>两个工具</b>，找出 Damn Vulnerable RESTaurant 中有漏洞的依赖；再让<b>两个不同的 LLM</b> 做同样的事，并提供相关信息，例如 import 语句或 lock 文件。<b>比较</b>这些分析的结果。</p></div>
+<div class="task"><div class="tt"><span>Task 3</span>漏洞发现方法比较</div>
+<p>比较用过的四种检测技术：<b>渗透测试、SAST、DAST、SCA</b>。从<b>有效性</b>（effectiveness）和<b>效率</b>（efficiency）两方面讨论，例如：</p>
+<ul><li>有多少真阳性（根据你们自己的发现）？</li>
+<li>有多快？例如每小时发现多少个严重漏洞？</li>
+<li>假阳性呢？</li>
+<li>严重度准确吗？置信度如何？</li>
+<li>能对应到 CWE / CVE 吗？（课件写的是 DAST 和 SAST）</li>
+<li>覆盖范围广吗？偏低层还是高层？</li>
+<li>某些技术是否更适合某些类型的漏洞？</li></ul></div>
+
+<h2>3. Part III 交付要求</h2>
+<p>一份报告，包含：</p>
+<ol>
+<li>对所选 DAST 工具的（简要）论证。</li>
+<li>Task 1 每条告警的简短总结，写最重要的发现：映射，以及代码中根本问题的解释。</li>
+<li>Task 2 的简要报告：结果、关键异同和从比较中得到的认识。</li>
+<li>Task 3：小组使用四种技术的经验，做一份<b>紧凑</b>的比较。</li>
+<li><b>附录</b>：帮助理解报告的细节，例如：
+<ul><li>DAST 工具生成的报告；</li><li>所用的提示词与 LLM 生成的结果；</li><li>可能的漏洞利用步骤；</li><li>……</li></ul></li>
+</ol>
+
+<h2>4. 讲解：建议的安排</h2>
+<div class="box note"><span class="t">先看哪些是小组的、哪些是个人的</span>小组：两个 DAST 工具、两个 SCA 工具、两个 LLM、四种方法的比较。个人：每人两条 DAST 告警。</div>
+<ol>
+<li><b>先跑工具。</b>DAST 和 SCA 的扫描可以同一天做完，后面的分析都要等这些结果。</li>
+<li><b>分告警。</b>对照 Part I 和 Part II 的报告去掉分析过的，每人认领两条，避免重复。</li>
+<li><b>各自分析</b>，同时由一两人做 SCA 与 LLM 的比较。</li>
+<li><b>一起填第 7 节的比较表。</b>要用到 Part I 和 Part II 的数字，提前把旧报告找出来。</li>
+<li><b>留时间互相复现</b>一遍利用步骤，项目要求可复现。</li>
+</ol>
+<div class="box warn"><span class="t">现在就开始记时间</span>Task 3 问“每小时发现多少个严重漏洞”。每次扫描和每条告警分析都记下开始、结束时间，事后很难补。Part I 和 II 没记的话，写明是估计值。</div>
+
+<h2>5. 讲解：Task 1 DAST</h2>
+<h3>5.1 选工具</h3>
+<p>课件没有限定工具，只要求<b>简要论证</b>选择。讲义 IV.4 列出的非商业工具是 Arachni、OWASP ZAP 和 Wapiti。SUT 是 REST API，没有普通网页可爬，所以能否<b>读入 OpenAPI 描述</b>是很有说服力的选择标准。</p>
+<div class="table-wrap"><table>
+<tr><th>工具</th><th>特点</th><th>说明</th></tr>
+<tr><td><a href="https://www.zaproxy.org/docs/docker/api-scan" style="white-space:nowrap">OWASP ZAP</a></td><td>有专门的 API 扫描脚本，导入 OpenAPI 后做主动扫描</td><td>讲义列出；Ex 06 已入门</td></tr>
+<tr><td><a href="https://wapiti-scanner.github.io" style="white-space:nowrap">Wapiti</a></td><td>命令行黑盒扫描器，<code>--swagger</code> 可读入 API 描述</td><td>讲义列出</td></tr>
+<tr><td><a href="https://github.com/schemathesis/schemathesis" style="white-space:nowrap">Schemathesis</a></td><td>根据 OpenAPI 自动生成请求做模糊测试，偏向找崩溃和不符合规范的响应</td><td>讲义未列出；与 ZAP 差别大，比较起来有内容</td></tr>
+<tr><td>Arachni</td><td>项目自己的 README 已写明过时（obsolete）</td><td>讲义列出，但不建议选</td></tr>
+</table></div>
+
+<h3>5.2 运行示例</h3>
+<p>SUT 用 <code>./start_app.sh</code> 启动，默认在 <code>http://localhost:8091</code>，API 描述在 <code>/openapi.json</code>。</p>
+<div class="box warn"><span class="t">只扫自己本地的实例</span>主动扫描会真的发送攻击请求，也会改动或删除数据。不要把 SUT 放到公网，也不要扫别人的系统。</div>
+<pre><code># 1) 取登录令牌（先在 /docs 里注册一个用户）
+TOKEN=$(curl -s http://localhost:8091/token \
+  -d "username=&lt;user&gt;" -d "password=&lt;password&gt;" \
+  | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
+
+# 2) ZAP：API 扫描（Linux；报告写到当前目录）
+docker run --rm --network host -v "$(pwd)":/zap/wrk/:rw \
+  -e ZAP_AUTH_HEADER_VALUE="Bearer $TOKEN" \
+  ghcr.io/zaproxy/zaproxy:stable zap-api-scan.py \
+  -t http://localhost:8091/openapi.json -f openapi \
+  -r zap.html -J zap.json
+
+# 3) Wapiti
+wapiti -u http://localhost:8091/ \
+  --swagger http://localhost:8091/openapi.json \
+  -H "Authorization: Bearer $TOKEN" -f html -o wapiti-report</code></pre>
+<ul>
+<li><b>令牌 30 分钟后过期</b>（SUT 源码中的设定）。扫描更久时，后半段的请求会变成 401，看起来像“没有漏洞”。</li>
+<li>Windows 或 macOS 的 Docker 里，<code>localhost</code> 通常指容器自己。可把目标主机改成 <code>host.docker.internal</code>。</li>
+<li>如果 ZAP 提示不能写报告，检查容器用户对当前目录有没有写权限。</li>
+<li>不登录和登录各扫一次，记录差别。用不同角色再扫也能说明覆盖面的问题。</li>
+<li>按 OpenAPI 扫描只覆盖描述里写出的端点，这一点可以写进 Task 3 的局限。</li>
+</ul>
+
+<h3>5.3 选告警与分析</h3>
+<ul>
+<li>选能<b>追到代码</b>的告警。“缺少某个响应头”这类也算告警，但可写的利用和根本原因很少。</li>
+<li>工具通常会给 CWE 编号，仍要自己核对是否贴切。ASVS 要写明版本（Part I 用的是 5.0.0）。</li>
+<li>利用失败也可以写：说明试了什么、为什么不成功，并判断是不是假阳性。</li>
+</ul>
+<div class="box note"><span class="t">单条告警记录模板</span>
+<pre><code>Alert      : [工具] 规则 / 名称 / 严重度 / 置信度
+Request    : 方法 + URL + 参数（工具发出的请求）
+Evidence   : 响应中触发告警的内容
+CWE        : CWE-xxx    ASVS : x.y.z (5.0.0)
+Exploit    : 手动步骤 → 结果（成功 / 失败及原因）
+Root cause : app/apis/...py:行号，缺了什么检查
+Verdict    : True positive / False positive
+Time       : 分析用时 ... min</code></pre></div>
+
+<h2>6. 讲解：Task 2 SCA 与 LLM</h2>
+<h3>6.1 SCA 工具</h3>
+<p>SUT 用 Poetry 管理依赖：<code>pyproject.toml</code> 写版本范围，<code>poetry.lock</code> 锁定<b>实际版本，包括传递依赖</b>。扫描应以 lock 文件为准。</p>
+<div class="table-wrap"><table>
+<tr><th>工具</th><th>运行示例</th></tr>
+<tr><td><a href="https://github.com/google/osv-scanner" style="white-space:nowrap">OSV-Scanner</a></td><td><code>osv-scanner scan source --lockfile=poetry.lock</code></td></tr>
+<tr><td><a href="https://pypi.org/project/pip-audit/" style="white-space:nowrap">pip-audit</a></td><td>先用 Poetry 导出：<code>poetry export -f requirements.txt --without-hashes -o requirements.txt</code>（新版 Poetry 要装 export 插件），再运行 <code>pip-audit -r requirements.txt --no-deps -f json -o pip-audit.json</code></td></tr>
+<tr><td>讲义 IV.5 的工具</td><td>OWASP Dependency-Check、Dependency-Track、GitHub Dependabot、debricked。选用前先确认支持 Python / Poetry</td></tr>
+</table></div>
+<div class="box warn"><span class="t">比较前先统一口径</span>两个工具要扫<b>同一份</b>依赖清单。上面的导出默认不含开发依赖，而 lock 文件含有，这会造成差异。同一漏洞也可能一个报 GHSA / PYSEC 编号、另一个报 CVE 编号，要先按别名合并再计数。</div>
+
+<h3>6.2 LLM 提示词骨架</h3>
+<pre><code>You are a software composition analysis assistant. Below is the
+poetry.lock of "Damn Vulnerable RESTaurant" (Python, FastAPI).
+List every dependency version with a publicly known vulnerability.
+For each finding give: package, installed version, CVE/GHSA id,
+affected version range, severity, fixed version, your confidence.
+If you are not sure that an id exists, say so.
+
+&lt;paste poetry.lock or the exported requirements.txt here&gt;</code></pre>
+<ul>
+<li>两个 LLM 用<b>同样的提示词和输入</b>，记录模型名、日期、是否开了联网搜索。</li>
+<li>不要把 SCA 工具的结果给 LLM，否则比较没有意义。这是沿用 Part II 的规则，Part III 课件没有重复写。</li>
+<li>LLM 给的每个编号都到 <a href="https://osv.dev">osv.dev</a> 或 <a href="https://nvd.nist.gov">NVD</a> 核对：编号是否存在、是否是这个包、版本是否在受影响范围内。</li>
+</ul>
+
+<h3>6.3 对比表模板</h3>
+<div class="table-wrap"><table>
+<tr><th>包 @ 版本</th><th>漏洞编号（含别名）</th><th>SCA A</th><th>SCA B</th><th>LLM 1</th><th>LLM 2</th><th>核对结果</th></tr>
+<tr><td>例：<i>pkg</i> 1.2.3</td><td>CVE-…</td><td>✔</td><td>✔</td><td>✘</td><td>✔</td><td>真实，版本受影响</td></tr>
+<tr><td>例：<i>pkg2</i> 4.5</td><td>CVE-…</td><td>✘</td><td>✘</td><td>✔</td><td>✘</td><td>编号不存在</td></tr>
+<tr><td>合计</td><td></td><td>n</td><td>m</td><td>k</td><td>l</td><td></td></tr>
+</table></div>
+<p>可以讨论：LLM 的知识截止日期之后的漏洞怎么办？有没有编造编号？依赖有漏洞，是否等于应用<b>真的用到了</b>有问题的函数？</p>
+
+<h2>7. 讲解：Task 3 四种方法比较</h2>
+<h3>7.1 理论上的差别（讲义 IV）</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>阶段</th><th>静态 / 动态</th><th>自动 / 人工</th><th>黑盒 / 白盒</th><th>sound / complete</th></tr>
+<tr><td><b>渗透测试</b></td><td>部署</td><td>动态</td><td>通常人工</td><td>通常黑盒</td><td>通常 complete，unsound</td></tr>
+<tr><td><b>SAST</b></td><td>编码</td><td>静态</td><td>自动，需人工分诊</td><td>白盒</td><td>可能 sound，incomplete</td></tr>
+<tr><td><b>DAST</b></td><td>测试</td><td>动态</td><td>自动</td><td>黑盒或白盒模糊测试</td><td>通常 complete，unsound</td></tr>
+<tr><td><b>SCA</b></td><td>构建</td><td>静态</td><td>自动</td><td>灰盒</td><td>通常 complete 且 sound（仅就“找出依赖了已知漏洞组件”而言）</td></tr>
+</table></div>
+<p>complete 指报出来的都是真的，sound 指范围内的不会漏。你们的数据<b>不一定</b>符合这张表，不符合的地方正好值得讨论。</p>
+
+<h3>7.2 用自己的数据填</h3>
+<div class="table-wrap"><table>
+<tr><th>维度</th><th>渗透测试（Part I）</th><th>SAST（Part II）</th><th>DAST</th><th>SCA</th></tr>
+<tr><td>报告总数 / 已核查数</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>真阳性 / 假阳性</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>用时：准备 + 运行 + 人工分析</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>严重漏洞数 ÷ 小时</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>严重度与置信度是否合理</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>能否对应 CWE / CVE</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>发现的漏洞类型（低层 / 高层）</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>明显漏掉的（别的方法找到了）</td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<div class="box note"><span class="t">避免不公平的比较</span>
+<ul><li>你们只核查了<b>一部分</b>告警，真阳性率要写成“核查的 n 条中有 m 条”，不要推广到全部。</li>
+<li>工具运行只要几分钟，<b>人工分诊</b>才是主要成本，两者要分开记。</li>
+<li>Part I 先做，后来的方法受益于你们对 SUT 的了解，这会影响用时。</li>
+<li>CVE 对应具体产品的已知漏洞，主要和 SCA 有关；自己代码里的问题一般只能对应 CWE。</li></ul></div>
+
+<h2>8. 交付前检查</h2>
+<ul style="list-style:none;padding-left:4px">
+<li>☐ DAST 工具的选择写了理由</li>
+<li>☐ 每人两条告警，都有 CWE、ASVS、利用尝试和代码位置</li>
+<li>☐ 两个 SCA 工具 + 两个 LLM 的结果已比较，LLM 给的编号都核对过</li>
+<li>☐ 四种方法都在比较里，有效性和效率都谈到</li>
+<li>☐ 附录有 DAST 报告、提示词和 LLM 输出、利用步骤</li>
+<li>☐ 1 月 5 日前提交到 Moodle</li>
+</ul>
+
+<footer>根据 SW-SEC-2627-Ex-09 课件整理。标注“讲解 / 提示”的内容是整理时补充的说明，不属于原课件，请以课件与老师说明为准。<div class="nav"><a href="mc8-quiz-review.html">← 08 MC8 测验</a><a href="mc-review.html">MC 练习 →</a></div></footer>
+</main><script>try{document.querySelector(".topnav .cur").scrollIntoView({inline:"center",block:"nearest"})}catch(e){}</script></body></html>
