@@ -1,9 +1,9 @@
-/* 代数地牢：roguelite 主程序。
+/* 代数证明地牢：roguelite 主程序。
    题目来自 ../learn/（QUIZ、LESSONS 的卡片），证明关卡在 proofs.js，画面在 sprites.js。
    全部进度存在本机浏览器里：S.run 是当前这一局，S.m 是每题的记录，其余是永久成长。 */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const Q = window.QUIZ, L = window.LESSONS, CH = window.CHAPTERS, P = window.PROOFS, KEY = 'alg-dungeon-v1';
+const Q = window.QUIZ, L = window.LESSONS, CH = window.CHAPTERS, P = window.PROOFS, KEY = 'alg-proof-dungeon-v1';
 const IDS = Object.keys(REALM);
 const BOOK = {linalg: 'ch-linalg', ring: 'ch-ring', variety: 'ch-variety', groebner: 'ch-groebner', elim: ['ch-elim', 'resultants'], null: 'ch-null', app: 'ch-app'};
 const LEARN = /\/Algebra\//i.test(location.pathname) || location.protocol === 'file:' ? '../learn/' : 'https://feliciahuang77.github.io/Study-Storage/Algebra/learn/';
@@ -300,7 +300,7 @@ function foeBox() {
 
 function vHome() {
   const sel = S.pick || (S.pick = weak3()), run = S.run && S.run.scr !== 'over', n = sel.length, done = Object.keys(S.sc).length;
-  return `<div class="hero">${hall('ring')}<div class="in"><div class="pl"><h1>代数地牢</h1><p>答题打怪，一层一章。首领是一整个证明：每破一道封印，就写下一步推理。</p>
+  return `<div class="hero">${hall('ring')}<div class="in"><div class="pl"><h1>代数证明地牢</h1><p>答题打怪，一层一章。首领是一整个证明：每破一道封印，就写下一步推理。</p>
   <div class="row">${run ? btn('resume', `继续：第 ${S.run.fi + 1} 层 ${REALM[cur()].n}`, 'big') : btn('start', `进入地牢（${n} 层）`, 'big')}${run ? btn('start', '重新开一局') : ''}</div><p class="small" style="color:#4c556b">一层大约 12 题。随时可以离开，进度会留在这个浏览器里。</p></div></div>
   <div class="cast">${sprite('hero')}${sprite('groA')}${sprite('ringZ', 'big')}</div></div>
   <section class="sec"><h2>选择要闯的章节</h2><p class="small">已经替你勾上最生疏的三章。绿条是答对过、而且最近没错的题。</p>
