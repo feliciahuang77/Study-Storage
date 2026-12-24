@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🛡️ Software Security 讲义 · 术语表 Glossary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<div class="page">
+<nav class="topnav" aria-label="Chapters">
+  <a href="index.html">← All chapters</a>
+  <span><a href="ch1-introduction.html">I</a> · <a href="ch2-principles.html">II</a> · <a href="ch3-common-vulnerabilities.html">III</a> · <a href="ch4-detecting-vulnerabilities.html">IV</a> · <a href="ch5-preventing-vulnerabilities.html">V</a> · 术语表 · <a href="game/index.html">复习游戏</a> · <a href="pdf/00_Glossary.pdf">PDF</a></span>
+</nav>
+<header class="ch-head">
+  <div class="ch-mark">Glossary · 术语表</div>
+  <h1>Terms EN ↔ 中文</h1>
+  <div class="meta"><span><b>63</b> terms</span><span>Click a chapter to jump to the section</span></div>
+</header>
+<div class="gtools">
+  <label for="gq" class="sr">Search</label>
+  <input id="gq" type="search" placeholder="搜索英文或中文，例如 sound / 注入" autocomplete="off">
+  <div class="chips"><button type="button" class="chip" data-c="I" aria-pressed="false">I</button><button type="button" class="chip" data-c="II" aria-pressed="false">II</button><button type="button" class="chip" data-c="III" aria-pressed="false">III</button><button type="button" class="chip" data-c="IV" aria-pressed="false">IV</button><button type="button" class="chip" data-c="V" aria-pressed="false">V</button></div>
+  <span class="gcount" id="gcount"></span>
+</div>
+<div class="tw"><table id="gloss">
+<thead><tr><th>Term</th><th>中文</th><th>一句话解释</th><th>Ch.</th></tr></thead>
+<tbody>
+<tr data-ch="I"><td>Policy vs. mechanism</td><td class="z">策略 / 机制</td><td class="z">策略规定要保护什么，机制规定怎样执行。</td><td><a href="ch1-introduction.html#security">I</a></td></tr>
+<tr data-ch="I"><td>Software security</td><td class="z">软件安全</td><td class="z">把安全内建到软件中，使其在恶意攻击下仍正确运行。</td><td><a href="ch1-introduction.html#cyber">I</a></td></tr>
+<tr data-ch="I"><td>Attack vector</td><td class="z">攻击向量</td><td class="z">攻击者进入系统、获得非预期访问的入口。</td><td><a href="ch1-introduction.html#difficult">I</a></td></tr>
+<tr data-ch="I"><td>Safety</td><td class="z">功能安全</td><td class="z">系统不对人和环境造成灾难性后果。</td><td><a href="ch1-introduction.html#safety">I</a></td></tr>
+<tr data-ch="I"><td>DevSecOps</td><td class="z">DevSecOps</td><td class="z">把安全作为共同责任自动融入开发与运维的每个阶段。</td><td><a href="ch1-introduction.html#building">I</a></td></tr>
+<tr data-ch="I"><td>CVE</td><td class="z">通用漏洞披露</td><td class="z">已公开漏洞的具体实例编号。</td><td><a href="ch1-introduction.html#standards">I</a></td></tr>
+<tr data-ch="I"><td>CWE</td><td class="z">通用弱点枚举</td><td class="z">软件/硬件弱点类型的目录。</td><td><a href="ch1-introduction.html#standards">I</a></td></tr>
+<tr data-ch="IV"><td>OWASP ASVS</td><td class="z">应用安全验证标准</td><td class="z">可验证的 Web 应用安全需求清单，分 L1–L3。</td><td><a href="ch4-detecting-vulnerabilities.html#what">IV</a></td></tr>
+<tr data-ch="II"><td>Confidentiality</td><td class="z">机密性</td><td class="z">只有授权者能读取信息。</td><td><a href="ch2-principles.html#cia">II</a></td></tr>
+<tr data-ch="II"><td>Integrity</td><td class="z">完整性</td><td class="z">只有授权者能修改信息，包括防重放。</td><td><a href="ch2-principles.html#cia">II</a></td></tr>
+<tr data-ch="II"><td>Availability</td><td class="z">可用性</td><td class="z">合法用户能持续使用服务。</td><td><a href="ch2-principles.html#cia">II</a></td></tr>
+<tr data-ch="II"><td>Non-repudiation</td><td class="z">不可否认性</td><td class="z">双方都能向第三方证明请求已完成。</td><td><a href="ch2-principles.html#ext">II</a></td></tr>
+<tr data-ch="II"><td>Dependability</td><td class="z">可信性</td><td class="z">能提供可被合理信任的服务。</td><td><a href="ch2-principles.html#dep">II</a></td></tr>
+<tr data-ch="II"><td>Isolation</td><td class="z">隔离</td><td class="z">组件只能通过定义好的接口交互，由安全监视器强制。</td><td><a href="ch2-principles.html#iso">II</a></td></tr>
+<tr data-ch="II"><td>Least privilege</td><td class="z">最小权限</td><td class="z">只给完成任务所需的最少权限。</td><td><a href="ch2-principles.html#lp">II</a></td></tr>
+<tr data-ch="II"><td>Compartmentalization</td><td class="z">分隔</td><td class="z">把系统拆成小组件，故障限制在一个隔间内。</td><td><a href="ch2-principles.html#comp">II</a></td></tr>
+<tr data-ch="II"><td>Threat model</td><td class="z">威胁模型</td><td class="z">明确列出危及系统安全的所有威胁。</td><td><a href="ch2-principles.html#threat">II</a></td></tr>
+<tr data-ch="II"><td>Vulnerability</td><td class="z">漏洞</td><td class="z">攻击者可控制、可用来提权的 bug。</td><td><a href="ch2-principles.html#bug">II</a></td></tr>
+<tr data-ch="II"><td>CVSS</td><td class="z">通用漏洞评分系统</td><td class="z">按可利用性和影响给漏洞打 0–10 分。</td><td><a href="ch2-principles.html#cvss">II</a></td></tr>
+<tr data-ch="III"><td>OWASP Top 10</td><td class="z">OWASP 十大风险</td><td class="z">Web 应用最关键的十类安全风险（2025 版）。</td><td><a href="ch3-common-vulnerabilities.html#top10">III</a></td></tr>
+<tr data-ch="III"><td>Broken access control</td><td class="z">访问控制失效</td><td class="z">用户能做超出其权限的事（A01）。</td><td><a href="ch3-common-vulnerabilities.html#a01">III</a></td></tr>
+<tr data-ch="III"><td>Security misconfiguration</td><td class="z">安全配置错误</td><td class="z">系统、应用或云服务配置不安全（A02）。</td><td><a href="ch3-common-vulnerabilities.html#a02">III</a></td></tr>
+<tr data-ch="III"><td>Software supply chain failure</td><td class="z">软件供应链失败</td><td class="z">构建、分发或更新过程被破坏（A03）。</td><td><a href="ch3-common-vulnerabilities.html#a03">III</a></td></tr>
+<tr data-ch="III"><td>SBOM</td><td class="z">软件物料清单</td><td class="z">软件所有组件及版本的清单。</td><td><a href="ch3-common-vulnerabilities.html#a03">III</a></td></tr>
+<tr data-ch="III"><td>Cryptographic failure</td><td class="z">加密失败</td><td class="z">缺少或使用弱加密、密钥泄露（A04）。</td><td><a href="ch3-common-vulnerabilities.html#a04">III</a></td></tr>
+<tr data-ch="III"><td>Injection</td><td class="z">注入</td><td class="z">不可信输入被解释器当作命令执行（A05）。</td><td><a href="ch3-common-vulnerabilities.html#a05">III</a></td></tr>
+<tr data-ch="III"><td>Prepared statement</td><td class="z">预编译语句 / 参数化查询</td><td class="z">把 SQL 命令和数据分开传递，防注入。</td><td><a href="ch3-common-vulnerabilities.html#a05">III</a></td></tr>
+<tr data-ch="III"><td>Insecure design</td><td class="z">不安全设计</td><td class="z">设计与架构层面的缺陷（A06）。</td><td><a href="ch3-common-vulnerabilities.html#a06">III</a></td></tr>
+<tr data-ch="III"><td>Credential stuffing</td><td class="z">撞库</td><td class="z">用泄露的账号密码批量尝试登录。</td><td><a href="ch3-common-vulnerabilities.html#a07">III</a></td></tr>
+<tr data-ch="III"><td>Session ID</td><td class="z">会话标识</td><td class="z">在无状态 HTTP 上标识一次会话的随机串。</td><td><a href="ch3-common-vulnerabilities.html#a07">III</a></td></tr>
+<tr data-ch="III"><td>Account enumeration</td><td class="z">账号枚举</td><td class="z">根据不同提示信息判断账号是否存在。</td><td><a href="ch3-common-vulnerabilities.html#a07">III</a></td></tr>
+<tr data-ch="III"><td>Deserialization of untrusted data</td><td class="z">不可信数据反序列化</td><td class="z">CWE‑502，属 A08 完整性失败。</td><td><a href="ch3-common-vulnerabilities.html#a08">III</a></td></tr>
+<tr data-ch="III"><td>Insufficient logging</td><td class="z">日志不足</td><td class="z">CWE‑778，安全事件未被记录（A09）。</td><td><a href="ch3-common-vulnerabilities.html#a09">III</a></td></tr>
+<tr data-ch="III"><td>Log injection</td><td class="z">日志注入</td><td class="z">CWE‑117，未处理的输入伪造日志行。</td><td><a href="ch3-common-vulnerabilities.html#a09">III</a></td></tr>
+<tr data-ch="III"><td>Failing open</td><td class="z">失败时放行</td><td class="z">CWE‑636，出错时默认允许访问（A10）。</td><td><a href="ch3-common-vulnerabilities.html#a10">III</a></td></tr>
+<tr data-ch="IV"><td>Failure / Fault / Error</td><td class="z">失效 / 缺陷 / 错误状态</td><td class="z">外部错误行为 / 静态代码缺陷 / 错误的内部状态。</td><td><a href="ch4-detecting-vulnerabilities.html#intro">IV</a></td></tr>
+<tr data-ch="IV"><td>RIPR model</td><td class="z">RIPR 模型</td><td class="z">到达、感染、传播、揭示：测试发现缺陷的四条件。</td><td><a href="ch4-detecting-vulnerabilities.html#intro">IV</a></td></tr>
+<tr data-ch="IV"><td>Soundness</td><td class="z">Sound（无漏报）</td><td class="z">说没有漏洞就真的没有；不 sound 会有 false negative。</td><td><a href="ch4-detecting-vulnerabilities.html#limits">IV</a></td></tr>
+<tr data-ch="IV"><td>Completeness</td><td class="z">Complete（无误报）</td><td class="z">报告的都是真漏洞；不 complete 会有 false positive。</td><td><a href="ch4-detecting-vulnerabilities.html#limits">IV</a></td></tr>
+<tr data-ch="IV"><td>Penetration testing</td><td class="z">渗透测试</td><td class="z">基于经验的人工攻击模拟，通常黑盒。</td><td><a href="ch4-detecting-vulnerabilities.html#pentest">IV</a></td></tr>
+<tr data-ch="IV"><td>SAST</td><td class="z">静态应用安全测试</td><td class="z">不运行程序，分析源码/字节码找缺陷。</td><td><a href="ch4-detecting-vulnerabilities.html#sast">IV</a></td></tr>
+<tr data-ch="IV"><td>Triaging</td><td class="z">分诊</td><td class="z">判断工具结果是真阳性还是误报。</td><td><a href="ch4-detecting-vulnerabilities.html#fp">IV</a></td></tr>
+<tr data-ch="IV"><td>DAST</td><td class="z">动态应用安全测试</td><td class="z">对运行中的应用自动发起测试，常用 fuzzing。</td><td><a href="ch4-detecting-vulnerabilities.html#dast">IV</a></td></tr>
+<tr data-ch="IV"><td>Fuzzing</td><td class="z">模糊测试</td><td class="z">大量发送无效或意外输入。</td><td><a href="ch4-detecting-vulnerabilities.html#fuzz">IV</a></td></tr>
+<tr data-ch="IV"><td>Grammar-based fuzzing</td><td class="z">基于语法的模糊测试</td><td class="z">用文法生成格式合法的输入。</td><td><a href="ch4-detecting-vulnerabilities.html#fuzz">IV</a></td></tr>
+<tr data-ch="IV"><td>Dynamic symbolic execution</td><td class="z">动态符号执行</td><td class="z">记录并求解路径条件，驱动程序走新路径。</td><td><a href="ch4-detecting-vulnerabilities.html#symb">IV</a></td></tr>
+<tr data-ch="IV"><td>Coverage criterion</td><td class="z">覆盖准则</td><td class="z">指导测试生成的启发式标准（语句、分支、输入域、需求）。</td><td><a href="ch4-detecting-vulnerabilities.html#symb">IV</a></td></tr>
+<tr data-ch="IV"><td>SCA</td><td class="z">软件成分分析</td><td class="z">找出依赖组件并检查已知漏洞。</td><td><a href="ch4-detecting-vulnerabilities.html#sca">IV</a></td></tr>
+<tr data-ch="IV"><td>Secure code review</td><td class="z">安全代码评审</td><td class="z">人工审计源码中的安全控制是否存在、有效、位置正确。</td><td><a href="ch4-detecting-vulnerabilities.html#review">IV</a></td></tr>
+<tr data-ch="IV"><td>360 review</td><td class="z">360 评审</td><td class="z">代码评审和渗透测试相互指引。</td><td><a href="ch4-detecting-vulnerabilities.html#review">IV</a></td></tr>
+<tr data-ch="IV"><td>Logging / Auditing / Monitoring</td><td class="z">记录 / 审计 / 监控</td><td class="z">写日志 / 处理日志 / 主动发现异常。</td><td><a href="ch4-detecting-vulnerabilities.html#logging">IV</a></td></tr>
+<tr data-ch="IV"><td>SIEM</td><td class="z">安全信息与事件管理</td><td class="z">汇总分析安全事件的系统，如 Wazuh。</td><td><a href="ch4-detecting-vulnerabilities.html#logging">IV</a></td></tr>
+<tr data-ch="V"><td>Security requirement</td><td class="z">安全需求</td><td class="z">规定系统如何应对潜在威胁（多为“不得”型）。</td><td><a href="ch5-preventing-vulnerabilities.html#req">V</a></td></tr>
+<tr data-ch="V"><td>Threat</td><td class="z">威胁</td><td class="z">可能通过未授权访问、破坏、泄露等危害系统的事件。</td><td><a href="ch5-preventing-vulnerabilities.html#req">V</a></td></tr>
+<tr data-ch="V"><td>Adversarial thinking</td><td class="z">对抗性思维</td><td class="z">理解并模拟攻击者的做法。</td><td><a href="ch5-preventing-vulnerabilities.html#adv">V</a></td></tr>
+<tr data-ch="V"><td>CAPEC</td><td class="z">通用攻击模式枚举与分类</td><td class="z">MITRE 的已知攻击模式字典。</td><td><a href="ch5-preventing-vulnerabilities.html#adv">V</a></td></tr>
+<tr data-ch="V"><td>Quality scenario</td><td class="z">质量场景</td><td class="z">来源、刺激、制品、环境、响应、响应度量。</td><td><a href="ch5-preventing-vulnerabilities.html#spec">V</a></td></tr>
+<tr data-ch="V"><td>Use case</td><td class="z">用例</td><td class="z">系统一部分功能的独立、内聚单元。</td><td><a href="ch5-preventing-vulnerabilities.html#misuse">V</a></td></tr>
+<tr data-ch="V"><td>Misuse case</td><td class="z">误用用例</td><td class="z">描述恶意交互的用例，参与者是攻击者。</td><td><a href="ch5-preventing-vulnerabilities.html#misuse">V</a></td></tr>
+<tr data-ch="V"><td>Attack tree</td><td class="z">攻击树</td><td class="z">根为攻击目标、按 OR/AND 分解的树。</td><td><a href="ch5-preventing-vulnerabilities.html#tree">V</a></td></tr>
+<tr data-ch="V"><td>Data flow diagram (DFD)</td><td class="z">数据流图</td><td class="z">展示数据端到端流动和信任边界。</td><td><a href="ch5-preventing-vulnerabilities.html#dfd">V</a></td></tr>
+<tr data-ch="V"><td>Trust boundary</td><td class="z">信任边界</td><td class="z">数据跨越不同信任级别的地方。</td><td><a href="ch5-preventing-vulnerabilities.html#dfd">V</a></td></tr>
+<tr data-ch="V"><td>STRIDE</td><td class="z">STRIDE 威胁分类</td><td class="z">仿冒、篡改、抵赖、信息泄露、拒绝服务、权限提升。</td><td><a href="ch5-preventing-vulnerabilities.html#stride">V</a></td></tr>
+</tbody></table></div>
+<footer class="foot"><span>Software Security · WiSe 2026/27</span><nav><a href="index.html">All chapters</a></nav></footer>
+</div>
+<script>
+{
+const q=document.getElementById('gq'),rows=[...document.querySelectorAll('#gloss tbody tr')],cnt=document.getElementById('gcount'),chips=[...document.querySelectorAll('.chip')];
+let ch='';
+function run(){const s=q.value.trim().toLowerCase();let n=0;for(const r of rows){const ok=(!s||r.textContent.toLowerCase().includes(s))&&(!ch||r.dataset.ch===ch);r.hidden=!ok;if(ok)n++;}cnt.textContent=n+' / '+rows.length;}
+q.addEventListener('input',run);
+for(const c of chips)c.addEventListener('click',()=>{ch=ch===c.dataset.c?'':c.dataset.c;for(const d of chips)d.setAttribute('aria-pressed',d.dataset.c===ch);run();});
+run();
+}
+</script>
+</body>
+</html>

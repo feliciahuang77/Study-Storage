@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🛡️ Software Security 讲义 04 · Detecting Vulnerabilities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<div class="page">
+
+<nav class="topnav" aria-label="Chapters">
+  <a href="index.html">← All chapters</a>
+  <button type="button" class="zhtoggle" id="zhtoggle" aria-pressed="true">中文注释：开</button>
+  <span><a href="ch1-introduction.html">I</a> · <a href="ch2-principles.html">II</a> · <a href="ch3-common-vulnerabilities.html">III</a> · IV · <a href="ch5-preventing-vulnerabilities.html">V</a> · <a href="glossary.html">术语表</a> · <a href="game/index.html">复习游戏</a> · <a href="pdf/04_Ch-IV_Detecting-Vulnerabilities.pdf">PDF</a></span>
+</nav>
+
+<header class="ch-head">
+  <div class="ch-mark">Chapter IV</div>
+  <h1>Detecting Vulnerabilities</h1>
+  <div class="meta">
+    <span><b>Lectures</b> 9 Nov – 7 Dec 2026 (5 sessions)</span>
+    <span><b>Slides</b> 158–376</span>
+    <span><b>Source</b> 261109 – 261207.pdf</span>
+  </div>
+</header>
+
+<p class="muted">Chapter outline from the slides: 1. Introduction · 2. Penetration testing · 3. Static application security testing · 4. Dynamic application security testing · 5. Software composition analysis · 6. Reviewing · 7. Logging and monitoring. All seven sections are covered.</p>
+
+<nav class="toc" aria-label="Sections">
+  <h2>In this chapter</h2>
+  <ol>
+    <li><a href="#intro">Introduction: terminology</a></li>
+    <li><a href="#sectest">Security testing basics</a></li>
+    <li><a href="#limits">Limits, soundness &amp; completeness</a></li>
+    <li><a href="#what">What to test: risk &amp; ASVS</a></li>
+    <li><a href="#pentest">Penetration testing</a></li>
+    <li><a href="#sast">Static application security testing</a></li>
+    <li><a href="#fp">False positives &amp; tool choice</a></li>
+    <li><a href="#risk">Exploitability &amp; fixability</a></li>
+    <li><a href="#dast">Dynamic application security testing</a></li>
+    <li><a href="#fuzz">Fuzzing</a></li>
+    <li><a href="#symb">Symbolic execution &amp; coverage</a></li>
+    <li><a href="#sca">Software composition analysis</a></li>
+    <li><a href="#review">Secure code review</a></li>
+    <li><a href="#logging">Logging &amp; monitoring</a></li>
+    <li><a href="#overview">Overview table</a></li>
+      <li><a href="#recap">必记 &amp; 自测</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1 ============ -->
+<h2 id="intro"><span class="num">4.1</span>Introduction: terminology <span class="slides">slides 160–165</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>先区分三个术语（Ammann & Offutt）：<b>Fault 缺陷</b> = 代码里静态的错误（病因）；<b>Error 错误状态</b> = 运行时不正确的内部状态（如血压高）；<b>Failure 失效</b> = 外部可观察到的错误行为（症状）。<b>RIPR 模型</b>：测试要发现缺陷，必须依次 <b>到达 Reach → 感染 Infect → 传播 Propagate → 揭示 Reveal</b>。lastZero 练习的四问正好对应这四步，是经典考题。</p></div>
+<p>Recall from Chapter II: a <strong>bug</strong> becomes a <strong>vulnerability</strong> when an adversary can control it to escalate privileges; exploitation needs a susceptible system, attacker access to the flaw and attacker capability.</p>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>The UNIX call <code>execl(cmd, NULL);</code> replaces the running program with the program in the file named by <code>cmd</code>. Can this line lead to a vulnerability?</p>
+  <div class="ans">Yes, <strong>if an attacker can influence <code>cmd</code></strong> (e.g. it is read from input): they can then run arbitrary programs with the process’s privileges. If <code>cmd</code> is a constant such as <code>"/bin/ls"</code>, it is harmless. (Revisited in SAST below.)</div>
+</div>
+
+<h3>Failure, fault, error [AmOf08]</h3>
+<p>Use fine‑grained terms instead of calling everything a “bug”.</p>
+<div class="tw"><table>
+  <tr><th>Term</th><th>Software</th><th>Doctor’s‑visit analogy</th></tr>
+  <tr><td><strong>Failure</strong></td><td>External, incorrect behaviour with respect to the requirements or expected behaviour</td><td>symptom</td></tr>
+  <tr><td><strong>Fault</strong></td><td>A static defect in the software</td><td>root cause of the symptom</td></tr>
+  <tr><td><strong>Error</strong></td><td>An incorrect internal state that manifests some fault</td><td>high blood pressure, irregular heartbeat</td></tr>
+</table></div>
+<p class="muted">Where the analogy stops: software faults are design mistakes, while medical faults are often the result of physical degradation (as in hardware).</p>
+
+<div class="box q"><span class="tag">Exercise · lastZero</span>
+<pre><code>public static int lastZero (int[] x) {
+  // Effects: If x==null throw NullPointerException
+  // else return the index of the LAST 0 in x.
+  // Return -1 if 0 does not occur in x
+  for (int i = 0; i &lt; x.length; i++) {
+    if (x[i] == 0) { return i; }
+  }
+  return -1;
+}</code></pre>
+  <ol type="a">
+    <li>Find a test case leading to a failure; describe the fault; what is the first error state?</li>
+    <li>A test case that does not execute the fault?</li>
+    <li>A test case that executes the fault but reaches no error state?</li>
+    <li>A test case that results in an error but not a failure?</li>
+  </ol>
+  <div class="ans">
+    (a) Input <code>[0,1,0]</code>, expected 2 (gets 0). Fix: <code>for (int i = x.length-1; i &gt;= 0; i--)</code>. First error state: <code>x=[0,1,0], i=0</code>, program counter just after <code>i=0</code>.<br>
+    (b) Impossible: every input executes the loop header (the fault).<br>
+    (c) Input <code>[0]</code>, expected 0: forward and backward iteration coincide.<br>
+    (d) Input <code>[1,0]</code>, expected 1: an error state is reached (i ascends instead of descending), but the output is still correct.
+  </div>
+</div>
+
+<h3>RIPR model [AmOf17]</h3>
+<p>For a test to reveal a fault, four conditions must hold:</p>
+<ol>
+  <li><strong>Reach</strong>: the test reaches the location of the fault;</li>
+  <li><strong>Infect</strong>: the program state becomes incorrect (error);</li>
+  <li><strong>Propagate</strong>: the infected state propagates to an incorrect final state;</li>
+  <li><strong>Reveal</strong>: the test oracle observes the incorrect part of the final state.</li>
+</ol>
+<p>Mapping to the lastZero questions: (a) all four hold; (b) asks for no <em>reach</em>; (c) reach without <em>infection</em>; (d) infection without <em>propagation</em> to the output.</p>
+
+<!-- ============ testing ============ -->
+<h2 id="sectest"><span class="num">4.1</span>Security testing basics <span class="slides">slides 166–170, 176</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>SAST</b>（静态应用安全测试）不运行程序，“由内而外”分析代码，直接找<b>缺陷 fault</b>；<b>DAST</b>（动态应用安全测试）测试运行中的程序，观察<b>失效 failure</b>。安全测试必须包含两类：<b>功能性安全测试</b>（安全机制是否正确实现）和<b>对抗性安全测试</b>（模拟攻击者，专找能触发漏洞的输入集 I<sub>e</sub>）。黑盒 = 依据规格说明；白盒 = 依据源代码。</p></div>
+<div class="box def"><span class="tag">Definition · Testing [Sommerville18]</span>
+  <p>Shows that a program does what it is intended to do and discovers faults before it is put into use, by executing it with artificial data.</p>
+</div>
+<blockquote>“Program testing can be used to show the presence of bugs, but never to show their absence!” — Edsger Dijkstra</blockquote>
+<div class="box def"><span class="tag">Definitions · Security testing, DAST, SAST</span>
+  <ul>
+    <li><strong>Security testing</strong>: assessing how well the system resists different types of attack [Sommerville18].</li>
+    <li><strong>DAST</strong> (dynamic application security testing): technologies that detect conditions indicating a vulnerability in an application in its <strong>running state</strong>.</li>
+    <li><strong>SAST</strong> (static application security testing): technologies that analyze source code, byte code and binaries for coding and design conditions indicating vulnerabilities — “inside out”, in a <strong>non‑running state</strong>.</li>
+  </ul>
+  <p class="muted">Definitions from OWASP ASVS 4.0.3. “Testing” is used more broadly in security than in the classical definition above.</p>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which technique searches directly for <em>faults</em> rather than failures: SAST or DAST?</p>
+  <div class="ans"><strong>SAST</strong>: it inspects the code (the static defect) without running it. DAST observes failures of the running system.</div>
+</div>
+
+<h3>Security testing must include … [Sommerville18, Williams22]</h3>
+<ul>
+  <li><strong>Functional security testing</strong>: test the security mechanisms to ensure their functionality is properly implemented.</li>
+  <li><strong>Adversarial security testing</strong>: risk‑based testing that simulates the attacker’s approach.</li>
+</ul>
+<p>Picture the input space: a subset <strong>I<sub>e</sub></strong> of inputs causes vulnerabilities, producing outputs <strong>O<sub>e</sub></strong> that reveal them.</p>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which approach aims to test with data from I<sub>e</sub>?</p>
+  <div class="ans"><strong>Adversarial security testing</strong>: it deliberately looks for inputs that exploit vulnerabilities.</div>
+</div>
+
+<h3>Black‑box vs. white‑box testing</h3>
+<div class="tw"><table>
+  <tr><th>Black‑box</th><th>White‑box</th></tr>
+  <tr><td>Tests derived from <strong>external descriptions</strong>: specifications, requirements, design</td><td>Tests derived from <strong>source code internals</strong>: branches, individual conditions, statements</td></tr>
+</table></div>
+
+<!-- ============ limits ============ -->
+<h2 id="limits"><span class="num">4.1</span>Limits, soundness &amp; completeness <span class="slides">slides 171–175</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>Dijkstra：测试只能证明有 bug，不能证明没有 bug。穷举测试两个 32 位整数相加就要约 585 年；程序的非平凡语义性质都是<b>不可判定</b>的。最重要的一对概念：<b>Sound 可靠/完备于“无漏报”</b> —— 说没有漏洞就真没有，否则会有<b>漏报 false negative</b>；<b>Complete 完全/“无误报”</b> —— 报出来的都是真漏洞，否则有<b>误报 false positive</b>。注意中文译名容易混，建议直接记英文：sound ↔ 无 FN，complete ↔ 无 FP。对非平凡漏洞类别，两者<b>不可兼得</b>。</p></div>
+<div class="box q"><span class="tag">In‑class question</span>
+<pre><code>class Trivial { static int sum(int a, int b) { return a + b; } }</code></pre>
+  <p>How long would exhaustive testing take at 1 ns per test with 32‑bit integers?</p>
+  <div class="ans">2<sup>32</sup> × 2<sup>32</sup> = 2<sup>64</sup> ≈ 1.8 × 10<sup>19</sup> test cases ≈ 1.8 × 10<sup>10</sup> s ≈ <strong>585 years</strong>.</div>
+</div>
+<ul>
+  <li>All non‑trivial semantic properties of programs are <strong>undecidable</strong> (no decision procedure gives pass/fail for every program) [PeYo08].</li>
+  <li>Sophisticated tools amplify capabilities but do not remove human error.</li>
+</ul>
+<div class="tw"><table>
+  <tr><th></th><th>Sound</th><th>Complete</th></tr>
+  <tr><td>Definition</td><td>Can correctly conclude that a program has <strong>no</strong> vulnerabilities of a category</td><td>Every vulnerability it reports is an <strong>actual</strong> vulnerability</td></tr>
+  <tr><td>How achieved</td><td>Reason about all executions; typically static checking with abstractions so the analysis terminates</td><td>Actual executions that witness each reported vulnerability; typically dynamic detection with concrete triggering inputs</td></tr>
+  <tr><td>If violated</td><td><strong>False negatives</strong>: real vulnerabilities missed</td><td><strong>False positives</strong>: reported issues that are not real</td></tr>
+</table></div>
+<p class="muted">Source: CyBOK v1.1.0.</p>
+<h3>Trade‑offs</h3>
+<ul>
+  <li>For non‑trivial vulnerability categories, <strong>no technique is both sound and complete</strong>. Hybrid static + dynamic tools aim for a good balance.</li>
+  <li>Heuristic techniques (e.g. checking secure coding rules) have no precise notion of soundness/completeness. They may flag “near misses”: issues not exploitable now, but worth fixing because future maintenance could easily make them exploitable.</li>
+</ul>
+
+<!-- ============ what to test ============ -->
+<h2 id="what"><span class="num">4.1</span>What to test: risk‑based approach &amp; ASVS <span class="slides">slides 177–186</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>安全需求多是“<b>不得……</b>”（shall not）型，所以很难测：只能针对已知攻击类型转成功能需求。时间有限 → 采用<b>基于风险</b>的方法：分析风险 → 推导安全需求 → 测试。<b>OWASP ASVS</b> 提供可验证的安全需求清单，编号格式“章.节.条”，每条对应一个 CWE；分 <b>L1/L2/L3</b> 三级且<b>逐级包含</b>。自动化工具完成不了一半以上的 ASVS 要求。</p></div>
+<p>Example security requirements: data should not be leaked; system integrity should not be compromised; availability should not be violated.</p>
+<h3>Why is security testing difficult? [Sommerville18]</h3>
+<ul>
+  <li>Security requirements are <strong>“shall not”</strong> requirements: they say what must not happen. Pragmatic solution: derive functional requirements that guard against known attack types — but unknown attacks can’t be anticipated.</li>
+  <li>Attackers experiment far outside normal use; once a vulnerability is found it is shared, and malware to support attacks is easy to obtain.</li>
+</ul>
+<h3>Risk‑based approach</h3>
+<p>Testing time is limited, so focus on the most significant risks:</p>
+<ol>
+  <li>Analyze security risks (→ Chapter VI)</li>
+  <li>Derive security requirements from these risks (→ Chapter VI)</li>
+  <li>Test the system against these requirements (→ this chapter)</li>
+</ol>
+
+<h3>OWASP Application Security Verification Standard (ASVS)</h3>
+<ul>
+  <li>Open standard for web application security verification: high‑level requirements or tests for architects, developers, testers, security professionals, tool vendors and consumers.</li>
+  <li>Requirements are phrased as <em>what needs to be verified</em>; they must be <strong>adapted to the specific system under test</strong>. Each maps to a CWE.</li>
+  <li>Identifier format <code>&lt;chapter&gt;.&lt;section&gt;.&lt;requirement&gt;</code>, e.g. a requirement in V6 Authentication, subsection V6.3 General Authentication Security.</li>
+  <li>ASVS 5.0 chapters: Encoding and Sanitization · Validation and Business Logic · Web Frontend Security · API and Web Service · File Handling · Authentication · Session Management · Authorization · Self‑contained Tokens · OAuth and OIDC · Cryptography · Secure Communication · Configuration · Data Protection · Secure Coding and Architecture · Security Logging and Error Handling · WebRTC. Each has a control objective.</li>
+</ul>
+<div class="tw"><table>
+  <tr><th>Level</th><th>Purpose</th><th>Share</th></tr>
+  <tr><td>L1</td><td>Critical first‑layer defences against the most commonly exploited vulnerabilities; minimum baseline for any web app</td><td>~20 %</td></tr>
+  <tr><td>L2</td><td>Less common or more complex attacks; recommended for most business apps handling sensitive data</td><td>~50 %</td></tr>
+  <tr><td>L3</td><td>Defence in depth for highest assurance (financial, healthcare, critical infrastructure)</td><td>~30 %</td></tr>
+</table></div>
+<p>Levels are <strong>cumulative</strong>: L2 includes L1, L3 includes L2.</p>
+<h4>Verifying ASVS compliance</h4>
+<ul>
+  <li>A certification report summarizes requirements checked, exceptions noted and guidance for resolving issues.</li>
+  <li>Verification ranges from penetration testing (with valid credentials for full coverage) to reviewing documentation, source code, configuration and talking to developers.</li>
+  <li>Automated tools cover basic technical requirements (e.g. output encoding, sanitization) but cannot fully verify complex ones (business logic, access control). Existing test automation can host ASVS‑specific tests.</li>
+  <li>ASVS is <strong>not prescriptive</strong> (unlike the OWASP Web Security Testing Guide).</li>
+</ul>
+
+<!-- ============ 2 pentest ============ -->
+<h2 id="pentest"><span class="num">4.2</span>Penetration testing <span class="slides">slides 188–201</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>渗透测试</b>（ethical hacking）：基于经验的人工测试，模拟攻击者，通常是<b>黑盒</b>、在<b>部署</b>阶段、<b>动态</b>进行。分<b>系统化</b>（按测试计划覆盖 ASVS 等安全目标）和<b>探索式</b>（凭经验即兴设计）。测试用例模板要会写：测试目标（ASVS 编号）、测试 ID、可重复步骤、预期结果、实际结果。工具 <b>OWASP ZAP</b> 作为中间人代理，提高<b>可控性</b>和<b>可观察性</b>。只能测试<b>有授权</b>的系统（ACM 职业道德）。</p></div>
+<div class="box def"><span class="tag">Definition · Penetration testing [Sommerville18]</span>
+  <p>Experience‑based manual testing that can draw on experts from outside the development team. Also called <strong>pentesting</strong> or <strong>ethical hacking</strong>: the team tries to breach system security by simulating attacks and using ingenuity to find new ways to compromise it.</p>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Is penetration testing white‑box or black‑box?</p>
+  <div class="ans">Usually <strong>black‑box</strong>: the tester attacks the deployed system from outside.</div>
+</div>
+<div class="tw"><table>
+  <tr><th>Systematic pentesting</th><th>Exploratory pentesting</th></tr>
+  <tr><td>Tester methodically develops and documents a <strong>test plan</strong> (test case specification) that comprehensively covers the security objectives, e.g. ASVS control objectives; executed manually</td><td>Tester spontaneously designs and executes tests based on existing knowledge</td></tr>
+</table></div>
+<p>In practice, testers combine both [Elder+21].</p>
+
+<h3>Testing process [Sommerville18, AmOf17]</h3>
+<pre><code>Design test case      Prepare test       Run software with      Compare results
+specification    →    case values    →   test case values   →   to expected results
+   ↓                     ↓                     ↓                        ↓
+test case spec.       test case values      test results            test reports</code></pre>
+
+<h3>Test case example &amp; template [Elder+21]</h3>
+<div class="tw"><table>
+  <tr><th>Field</th><th>Example (OpenMRS)</th></tr>
+  <tr><td>Test objective</td><td>ASVS V5.3.4 (v4.0.3) — parameterized queries / protection against SQL injection</td></tr>
+  <tr><td>Test id</td><td>V5.3.4‑1 (format: ASVS_id‑test_id)</td></tr>
+  <tr><td>Repeatable steps</td><td>1. Open <code>http://localhost:8080/openmrs</code><br>2. Username <code>1" or "1"="1</code>, password <code>1" or "1" = "1</code><br>3. Select location <i>Inpatient Ward</i>, click <i>Log In</i></td></tr>
+  <tr><td>Expected results</td><td>1. Login not successful<br>2. Error “Invalid username/password” shown (not revealing which one is wrong)</td></tr>
+  <tr><td>Actual results</td><td>filled in after running</td></tr>
+</table></div>
+<p>Goal: detailed, repeatable instructions anyone can follow. Every test case has an objective, a unique explanatory ID, test case values (steps), expected results, and later actual results.</p>
+
+<h3>Tool support: OWASP ZAP</h3>
+<ul>
+  <li>Zed Attack Proxy: free, open‑source penetration testing tool maintained by OWASP.</li>
+  <li>Acts as a <strong>man‑in‑the‑middle proxy</strong> between the tester’s browser and the web app: intercepts, inspects, modifies and forwards messages.</li>
+  <li>Increases <strong>controllability</strong> (how easily we can provide needed inputs, operations, behaviours) and <strong>observability</strong> (how easily we can observe outputs and effects) of test execution.</li>
+</ul>
+<div class="box atk"><span class="tag">Ethics (ACM Code of Ethics)</span>
+  <p>Only attack applications you have <strong>permission</strong> to test. Active scans simulate real attacks and can damage functionality and data. ZAP’s safe mode prevents harm at the cost of functionality.</p>
+</div>
+<div class="box key"><span class="tag">ASVS on black‑box testing</span>
+  <p>“Over the last 30+ years, black box testing has proven over and over again to miss critical security issues…” ASVS encourages source‑code‑led (hybrid) penetration tests with full access to developers and documentation, and DAST/SAST in the build pipeline. Automated tools cannot complete more than half of the ASVS without human help.</p>
+</div>
+
+<!-- ============ 3 SAST ============ -->
+<h2 id="sast"><span class="num">4.3</span>Static application security testing <span class="slides">slides 203–214</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>静态分析</b>不需要运行程序，可用于任何制品（需求文档到代码）。人工静态分析 = 评审（IV.6），自动静态分析 = SAST（IV.3）。SAST 有两种：<b>基于规则/模式</b>（看到 execl 就报警）和<b>数据流分析</b>（追踪 cmd 来自哪里）。<code>execl</code> 例子：cmd 是常量就安全，来自 stdin 用户输入就危险。SAST 属于<b>白盒</b>。</p></div>
+<div class="box def"><span class="tag">Definition · Static analysis (IEEE 610.12‑1990)</span>
+  <p>Evaluating a system or component based on its form, structure, content or documentation. Needs no program execution and applies to any artefact, from requirements to code.</p>
+</div>
+<div class="tw"><table>
+  <tr><th>Advantages</th><th>Limitations</th></tr>
+  <tr><td>Incomplete versions can be analyzed at no extra cost. Can address broad quality attributes: standards compliance, portability, security, maintainability.</td><td>Hard to discover unexpected interactions between program parts, timing problems or performance problems.</td></tr>
+</table></div>
+<div class="tw"><table>
+  <tr><th>Human‑based static analysis</th><th>Automatic static analysis</th></tr>
+  <tr><td>Manual visual examination of artefacts to find errors and standard violations → <strong>Reviewing (IV.6)</strong></td><td>Tools detect specific problems automatically: coding‑standard violations, uncaught runtime exceptions, redundant code, misuse of variables, division by zero, memory leaks [Zheng+06] → <strong>SAST (IV.3)</strong></td></tr>
+</table></div>
+<h3>Vulnerabilities found by automatic static analysis [Zheng+06]</h3>
+<div class="tw"><table>
+  <tr><th>Fault</th><th>Possible consequence</th></tr>
+  <tr><td>Possible use of NULL pointer / null passed to function / NULL dereference</td><td>Application crash</td></tr>
+  <tr><td>Possible access out of bounds</td><td>Buffer overflow attack; denial of service</td></tr>
+  <tr><td>Suspicious use of <code>;</code></td><td>Malformed data; cross‑site scripting</td></tr>
+  <tr><td>Type mismatch with switch expression</td><td>Crash, e.g. if a user gives a float instead of a Boolean</td></tr>
+  <tr><td>Possible division by 0</td><td>Crash; denial of service</td></tr>
+  <tr><td>Unrecognized format</td><td>Format string vulnerabilities, malformed data</td></tr>
+  <tr><td>Wrong output message</td><td>XSS that may print out information about a system</td></tr>
+</table></div>
+
+<h3>SAST</h3>
+<ul>
+  <li>Analyzes source, byte code and binaries “inside out”, in a non‑running state.</li>
+  <li>Techniques range from <strong>rule/pattern‑based</strong> checks to more exhaustive <strong>data flow</strong> analysis. Most tools can be configured by vulnerability type.</li>
+</ul>
+<div class="box q"><span class="tag">Two flavours of SAST · which example is vulnerable?</span>
+<pre><code>// (1)
+cmd = "/bin/ls";
+execl(cmd, NULL);
+
+// (2)
+fgets(*cmd, MAX, stdin);
+execl(cmd, NULL);</code></pre>
+  <p>A pattern‑based tool flags every <code>execl</code> call as dangerous. A data‑flow tool tracks where <code>cmd</code> comes from and decides more precisely.</p>
+  <div class="ans"><strong>(2)</strong>: <code>cmd</code> comes from user input (stdin), so the user chooses which program runs. (1) is a constant and safe — flagging it would be a false positive.</div>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Is SAST white‑box or black‑box?</p>
+  <div class="ans"><strong>White‑box</strong>: it analyzes the code internals.</div>
+</div>
+<p>In practice (e.g. SonarQube): a workflow of scanning, reviewing results and fixing; results appear in dashboards and directly in the <strong>IDE</strong>. SonarQube distinguishes <em>security hotspots</em> (security‑sensitive code to review, e.g. “hashing data is security‑sensitive”) from <em>vulnerabilities</em> (e.g. “use a key length that provides enough entropy against brute‑force attacks”).</p>
+
+<!-- ============ FP ============ -->
+<h2 id="fp"><span class="num">4.3</span>False positives &amp; tool choice <span class="slides">slides 215–232</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>SAST 通常<b>不完全 incomplete</b> → 有误报，需要人工<b>分诊 triaging</b>（判断真假阳性）。误报太多的后果（波音 737 警报被飞行员忽略的类比）：真问题被当成误报、草率修复、工具被弃用。应对策略分两方：工具开发者（允许漏报、可定制过滤、先显示最可靠的结果、给出清晰解释）和工具使用者（多工具组合、专业预筛、<b>早用常用</b>）。不同工具规则集不同，所以要用多个工具。</p></div>
+<ul>
+  <li>SAST tools are usually <strong>incomplete</strong>, so they report false positives. <strong>Triaging</strong> = checking whether a result is a true or false positive.</li>
+  <li>SAST may be <strong>sound for specific vulnerability types</strong> — check the tool documentation. Often tools reduce false positives and in exchange become unsound (false negatives).</li>
+</ul>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Can automatic application security testing prove the absence of certain types of vulnerabilities?</p>
+  <div class="ans">Only if the tool is <strong>sound</strong> for that vulnerability type (and its assumptions hold). Most practical tools trade soundness for fewer false positives, so in general: no.</div>
+</div>
+<h3>Why tools report false positives [Williams22]</h3>
+<ul>
+  <li>They don’t recognize filters (e.g. see a dynamic SQL query but not the meta‑character filter on the input).</li>
+  <li>They don’t recognize that a path is impossible: <code>a=3, b=5 … if (a&lt;b) …</code></li>
+  <li>They don’t understand that connections will definitely be closed due to program logic.</li>
+</ul>
+<h3>Risks of too many false positives</h3>
+<p>Boeing 737 example: analysis showed pilots often ignore a cockpit alarm that fires too often. Same with tools:</p>
+<ul>
+  <li>real faults get labelled as false alarms;</li>
+  <li>quick fixes are applied to real faults;</li>
+  <li>the tool is abandoned completely.</li>
+</ul>
+<div class="box ok"><span class="tag">Strategies against too many false positives [CB16, HP07, Johnson+13, Wagner+08, Zheng+06]</span>
+  <p><strong>Tool developers</strong></p>
+  <ul>
+    <li>allow false negatives;</li>
+    <li>flexible customization and filters so certain fault classes are not reported; only report faults if the false‑alarm rate is low; show best‑analyzed faults first;</li>
+    <li>intuitive, detailed explanations, possibly with quick or interactive fixes.</li>
+  </ul>
+  <p><strong>Tool users</strong></p>
+  <ul>
+    <li>combine different tools;</li>
+    <li>use a professional pre‑screening service;</li>
+    <li>use tools often and early.</li>
+  </ul>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which strategies could have helped in the Boeing scenario?</p>
+  <div class="ans">Reduce false alarms (only alert when the false‑alarm rate is low, filter alarm classes), prioritize the most reliable alarms first, and explain clearly what each alarm means and what to do.</div>
+</div>
+
+<h3>SAST tools (OWASP Benchmark list)</h3>
+<div class="tw"><table>
+  <tr><th>Non‑commercial</th><th>Commercial</th></tr>
+  <tr><td>CodeQL · Horusec · Insider · Semgrep · ShiftLeft Scan · SonarQube · SpotBugs + FindSecurityBugs · Visual Code Grepper</td><td>CAST AIP · Kiuwan Code Security · Micro Focus Fortify · Parasoft Jtest · ShiftLeft SAST · Synopsys Coverity SAST · WhiteSource SAST</td></tr>
+</table></div>
+<p>The <strong>OWASP Benchmark</strong> evaluates tools by true‑positive rate vs. false‑positive rate on a test suite.</p>
+<h3>Tool selection [Williams22]</h3>
+<ul>
+  <li>designed for security;</li>
+  <li>supports multiple tiers (projects use several languages/platforms);</li>
+  <li>extensible (new rules can be added);</li>
+  <li>useful and easy for developers and security analysts;</li>
+  <li>fits the existing development process and IDEs;</li>
+  <li>different tools have different rulesets → <strong>use multiple tools</strong>.</li>
+</ul>
+
+<!-- ============ risk ============ -->
+<h2 id="risk"><span class="num">4.3</span>Exploitability &amp; fixability <span class="slides">slides 235–239</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>两个维度比较渗透测试和 SAST：<b>可利用性</b> —— 渗透测试已经证明能攻击（易利用），SAST 的结果不一定能被利用；<b>可修复性</b> —— SAST 直接指出代码位置（易修复），渗透测试只看到症状，还得找代码（难修复）。所以：渗透测试不用担心可利用性，SAST 不用担心可修复性。</p></div>
+<div class="tw"><table>
+  <tr><th></th><th>Fixability</th><th>Exploitability</th></tr>
+  <tr><td><strong>Penetration testing</strong></td><td>Toward <em>difficult to fix</em>: a symptom is found in the running system, the faulty code still has to be located</td><td>Toward <em>easy to exploit</em>: the attack has been demonstrated</td></tr>
+  <tr><td><strong>SAST</strong></td><td>Toward <em>easy to fix</em>: points to the exact code location</td><td>Toward <em>difficult / unclear</em>: may not be exploitable at all</td></tr>
+</table></div>
+<div class="box key"><span class="tag">Risk‑based approach to security testing [Williams22]</span>
+  <ul>
+    <li>Consider exploitability, impact and fixability: fix easy vulnerabilities; fix those likely to enable an attack (exploitability × impact).</li>
+    <li>Exploitability may be a concern with SAST, but not with penetration testing.</li>
+    <li>Fixability may be a concern with penetration testing, but not with SAST.</li>
+  </ul>
+</div>
+
+<!-- ============ 4 DAST ============ -->
+<h2 id="dast"><span class="num">4.4</span>Dynamic application security testing <span class="slides">slides 243–258</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>DAST</b> 在<b>运行中</b>的应用上测试，事先不了解系统内部，主要手段是<b>模糊测试 fuzzing</b>（大量发送无效/意外输入）。和渗透测试的区别：DAST <b>自动化</b>、量大；渗透测试<b>人工</b>、凭经验、能发现逻辑类问题。<b>测试驱动 test driver</b> 自动完成“运行软件”和“比较结果”两步；<b>测试桩 stub</b> 模拟被测对象依赖的组件。</p></div>
+<div class="box def"><span class="tag">Definition · DAST</span>
+  <p>Technologies that detect conditions indicating a vulnerability in an application in its running state (OWASP ASVS 4.0.3).</p>
+  <ul>
+    <li>Run on operating code <strong>without prior knowledge</strong> of the system, to find issues with interfaces, requests, responses, scripting (JavaScript), data injection, sessions, authentication and more.</li>
+    <li>Employ <strong>fuzzing</strong>: throwing known invalid and unexpected test cases at an application, often in large volume (SEI CMU).</li>
+  </ul>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>How does DAST differ from (or overlap with) penetration testing?</p>
+  <div class="ans">Overlap: both are dynamic and usually black‑box, attacking the running system. Difference: DAST is <strong>automated</strong> and generates large volumes of known attack inputs; penetration testing is <strong>manual and experience‑based</strong>, can find new or logic‑level attacks, but covers less ground.</div>
+</div>
+<h3>Test automation and test environment [Lewerentz19]</h3>
+<ul>
+  <li><strong>Test driver</strong>: supplies the artefact under test with test inputs and compares actual with expected results.</li>
+  <li><strong>Test stubs</strong>: simulate the behaviour of components needed to run the artefact under test.</li>
+</ul>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which steps of the testing process does a test driver automate?</p>
+  <div class="ans"><strong>Run software with test case values</strong> and <strong>compare results to expected results</strong>.</div>
+</div>
+<h3>DAST in action: ZAP</h3>
+<ul>
+  <li>ZAP alert pages (e.g. “ZAPping the OWASP Top 10”, alert 40018 SQL Injection) show the <em>test results / reports</em> a scan produces.</li>
+  <li>The <code>SqlInjectionScanRule.java</code> source in zap‑extensions shows how the scan rule <em>prepares test case values</em> (lists of SQL injection payloads) and how it <em>compares responses</em> to decide whether an injection succeeded.</li>
+</ul>
+
+<!-- ============ fuzz ============ -->
+<h2 id="fuzz"><span class="num">4.4</span>Fuzzing <span class="slides">slides 259–269 · CyBOK</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>黑盒 fuzzing</b> 只看输入输出；<b>白盒 fuzzing</b> 分析程序内部结构（主要技术是动态符号执行）。黑盒三种：<b>纯随机</b>、<b>基于模型/语法</b>、<b>基于变异</b>（对正常输入做小改动）。随机 fuzzing 的缺点：大部分输入格式不合法，在解析阶段就被拒绝，覆盖率低。<b>语法 fuzzing</b> 用上下文无关文法 CFG = (T 终结符, N 非终结符, R 规则, S 开始符号) 生成合法格式的输入，对应测试流程中“<b>准备测试用例值</b>”这一步。</p></div>
+<div class="tw"><table>
+  <tr><th>Black‑box fuzzing</th><th>White‑box fuzzing</th></tr>
+  <tr><td>Input generation depends only on the program’s input/output behaviour, not its internal structure</td><td>The program’s internal structure is analyzed to generate appropriate inputs; main technique: <strong>dynamic symbolic execution</strong></td></tr>
+</table></div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Did the ZAP SQL injection scan rule show white‑box or black‑box fuzzing?</p>
+  <div class="ans"><strong>Black‑box</strong>: payloads are chosen without looking at the application’s code, only at its requests and responses.</div>
+</div>
+<h3>Black‑box fuzzing variants</h3>
+<ol>
+  <li><strong>Purely random</strong>: inputs randomly sampled from the value domain.</li>
+  <li><strong>Model‑based</strong>: a model of the expected input format (typically a grammar) guides generation.</li>
+  <li><strong>Mutation‑based</strong>: start from typical inputs and apply small mutations.</li>
+</ol>
+<h3>Random black‑box fuzzing of web apps [Williams22]</h3>
+<ul>
+  <li>Start from an entry point, API or URL. Every input is a potential attack point → build an <strong>attack surface map</strong>.</li>
+  <li>A <strong>spider</strong> recursively follows links in HTML; the tool also analyzes client files (JavaScript) and uses dictionaries or brute force to find entry points.</li>
+  <li>Then it fires <strong>payloads</strong> from its payload bank. A payload is a string that tries to exploit a vulnerability, e.g. <code>&lt;script&gt;alert(21)&lt;/script&gt;</code> for XSS.</li>
+</ul>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Typical disadvantage of random black‑box fuzzing?</p>
+  <div class="ans">Most random inputs are syntactically invalid and are rejected early by input parsing, so deep program logic is rarely reached — <strong>low coverage</strong> and many wasted test cases.</div>
+</div>
+<h3>Grammar‑based fuzzing (fuzzingbook.org)</h3>
+<ul>
+  <li>Write a grammar for the expected input format; generate inputs by covering the grammar (e.g. apply each rule at least once).</li>
+  <li>Used, for example, to fuzz the DOM engines of browsers.</li>
+</ul>
+<div class="box def"><span class="tag">Context‑free grammar</span>
+  <p>CFG = (T, N, R, S): T finite set of <strong>terminals</strong>; N finite set of <strong>nonterminals</strong>; R finite set of <strong>rules</strong> (left side: one nonterminal; right side: a sequence of symbols from N and T); S the <strong>start symbol</strong>.</p>
+</div>
+<pre><code>&lt;start&gt;   ::= &lt;expr&gt;
+&lt;expr&gt;    ::= &lt;term&gt; + &lt;expr&gt; | &lt;term&gt; - &lt;expr&gt; | &lt;term&gt;
+&lt;term&gt;    ::= &lt;factor&gt; * &lt;term&gt; | &lt;factor&gt; / &lt;term&gt; | &lt;factor&gt;
+&lt;factor&gt;  ::= +&lt;factor&gt; | -&lt;factor&gt; | (&lt;expr&gt;) | &lt;integer&gt; | &lt;integer&gt;.&lt;integer&gt;
+&lt;integer&gt; ::= &lt;digit&gt;&lt;integer&gt; | &lt;digit&gt;
+&lt;digit&gt;   ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9</code></pre>
+<p class="muted">Typical expression grammar from fuzzingbook.org. The simple grammar fuzzer starts from <code>&lt;start&gt;</code> and repeatedly replaces a random nonterminal with a random expansion until no nonterminals remain (bounded by <code>max_nonterminals</code> and <code>max_expansion_trials</code>).</p>
+<div class="box q"><span class="tag">In‑class questions</span>
+  <p>(1) Which step of the testing process does the grammar fuzzer illustrate? (2) Which kind of vulnerabilities does fuzzing usually detect?</p>
+  <div class="ans">(1) <strong>Prepare test case values</strong> (generating inputs). (2) Mainly implementation‑level issues that show up as crashes or abnormal behaviour: memory errors (buffer overflows, null dereferences), unhandled exceptions, and injection problems where a payload produces a visible effect. Design and business‑logic flaws are hard to find this way, since fuzzers lack an oracle for them.</div>
+</div>
+
+<!-- ============ symbolic ============ -->
+<h2 id="symb"><span class="num">4.4</span>White‑box fuzzing, symbolic execution &amp; coverage <span class="slides">slides 270–283</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>动态符号执行</b>：用具体值运行程序的同时记录<b>路径条件</b>，再求解“不满足当前路径条件”的输入，让程序走新的路径，从而提高<b>分支覆盖率</b>。例题要会画执行树：路径 ¬a ∧ b&lt;5 ∧ c 时 x+y+z=0+1+2=3，断言被违反；a ∧ ¬a 的路径<b>不可行</b>。<b>覆盖准则</b>是启发式方法：语句/分支覆盖（白盒）、输入域/需求覆盖（黑盒）；满足覆盖准则≠测试完整。课堂题：符号执行 → 分支覆盖；语法 fuzzing → 输入域覆盖；系统化渗透测试 → 需求覆盖。</p></div>
+<div class="box def"><span class="tag">Dynamic symbolic execution (CyBOK)</span>
+  <p>Executes a program with concrete inputs while building a <strong>path condition</strong>: a logical expression of the constraints on inputs needed to take this execution path. Solving for inputs that <em>violate</em> the current path condition drives the program down a different path, improving code coverage.</p>
+</div>
+<h3>Example [Payer21]</h3>
+<pre><code>1 void func(int a, int b, int c) {     // a, b, c symbolic
+2   int x = 0, y = 0, z = 0;
+3   if (a) x = -2;
+4   if (b &lt; 5) {
+5     if (!a &amp;&amp; c) y = 1;
+6     z = 2;
+7   }
+8   assert(x + y + z != 3);
+9 }</code></pre>
+<div class="tw"><table>
+  <tr><th>Path condition</th><th>x, y, z</th><th>Result</th></tr>
+  <tr><td><code>a ∧ b ≥ 5</code></td><td>−2, 0, 0</td><td>sum −2, ok</td></tr>
+  <tr><td><code>¬a ∧ b ≥ 5</code></td><td>0, 0, 0</td><td>sum 0, ok</td></tr>
+  <tr><td><code>a ∧ b &lt; 5 ∧ ¬a ∧ c</code></td><td>—</td><td><strong>infeasible</strong> (a ∧ ¬a)</td></tr>
+  <tr><td><code>a ∧ b &lt; 5 ∧ ¬(¬a ∧ c)</code></td><td>−2, 0, 2</td><td>sum 0, ok</td></tr>
+  <tr><td><code>¬a ∧ b &lt; 5 ∧ ¬a ∧ c</code></td><td>0, 1, 2</td><td>sum 3 → <strong>assertion violation!</strong></td></tr>
+  <tr><td><code>¬a ∧ b &lt; 5 ∧ ¬(¬a ∧ c)</code></td><td>0, 0, 2</td><td>sum 2, ok</td></tr>
+</table></div>
+<p>A solver finds a concrete witness for the violating path, e.g. <code>a = 0, b = 0, c = 1</code>.</p>
+<h3>Coverage criteria <span class="slides">slides 273–277</span></h3>
+<ul>
+  <li>Central question: which executions should we test to find as many errors as possible?</li>
+  <li><strong>Coverage criteria</strong> are heuristics for test generation: rules of thumb that have proven themselves, without a guarantee of always reaching the goal [Schneider07]. They exist for black‑box and for white‑box tests.</li>
+</ul>
+<div class="tw"><table>
+  <tr><th>Criterion</th><th>What is covered</th><th>Box</th></tr>
+  <tr><td>Statement coverage</td><td>nodes of the control flow graph</td><td>white</td></tr>
+  <tr><td>Branch coverage</td><td>branches (edges) of the control flow graph</td><td>white</td></tr>
+  <tr><td>Input domain coverage</td><td>types of input values</td><td>black</td></tr>
+  <tr><td>Requirements coverage</td><td>types of security attacks (e.g. ASVS requirements)</td><td>black</td></tr>
+</table></div>
+<p><strong>Attention:</strong> satisfying a coverage criterion does not mean that the artefact has been completely tested.</p>
+<div class="box q"><span class="tag">In‑class questions · fuzzing &amp; coverage</span>
+  <p>Which coverage does each technique primarily try to improve? (1) dynamic symbolic execution, (2) grammar‑based fuzzing, (3) systematic penetration testing.</p>
+  <div class="ans">(1) <strong>Branch coverage</strong>: it negates path conditions to drive execution down new branches. (2) <strong>Input domain coverage</strong>: it covers the rules of the input grammar, i.e. kinds of inputs. (3) <strong>Requirements coverage</strong>: the test plan systematically covers security requirements / control objectives.</div>
+</div>
+
+<h3>DAST tools &amp; classification <span class="slides">slides 278–282</span></h3>
+<div class="tw"><table>
+  <tr><th>Non‑commercial</th><th>Commercial</th></tr>
+  <tr><td>Arachni · OWASP ZAP · Wapiti</td><td>Acunetix WVS · Burp Pro · HCL AppScan Standard · Micro Focus Fortify WebInspect · Netsparker · Qualys Web App Scanner · Rapid7 AppSpider</td></tr>
+</table></div>
+<p class="muted">More: owasp.org/www-community/Vulnerability_Scanning_Tools; dedicated browser fuzzers: github.com/Microsvuln/Awesome-Browser-Fuzzing.</p>
+<div class="box q"><span class="tag">In‑class questions</span>
+  <p>(1) Is DAST black‑box or white‑box? (2) Is DAST sound/unsound, complete/incomplete?</p>
+  <div class="ans">(1) <strong>Both</strong>: black‑box fuzzing or white‑box fuzzing. (2) <strong>Usually complete, unsound</strong> (slide 282): a reported finding comes with a concrete input that triggered it, but untested inputs/paths can hide vulnerabilities.</div>
+</div>
+
+<!-- ============ 5 SCA ============ -->
+<h2 id="sca"><span class="num">4.5</span>Software composition analysis (SCA) <span class="slides">slides 284–302</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>软件成分分析 SCA</b>：找出项目依赖的第三方组件，并检查它们是否有<b>已公开的已知漏洞</b>（CVE）。现实：95% 的商业应用含开源组件，平均 257 个。SCA 针对供应链威胁中“<b>使用被攻破/有漏洞的依赖</b>”。特点：<b>构建阶段、静态、自动化、灰盒</b>，对“找出依赖已知漏洞组件”这件事通常<b>既 sound 又 complete</b>。工具：Dependabot、OWASP Dependency‑Check/Track、Maven Versions 插件、debricked。NVD 积压未分析的 CVE 会让 SCA 漏报。</p></div>
+<p>Recall A03 Software Supply Chain Failures (Ch. III) and the xkcd “Dependency” / Log4j example.</p>
+<div class="box def"><span class="tag">Definition · SCA (CyBOK)</span>
+  <p>Most software is built from proprietary and open‑source third‑party components. A Black Duck audit of over 1,100 commercial applications found open‑source components in <strong>95 %</strong> of them, on average <strong>257 components per application</strong>.</p>
+  <p>Software composition analysis identifies a project’s <strong>component dependencies</strong> and checks whether these components have <strong>known, publicly disclosed vulnerabilities</strong>.</p>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which supply chain threat (SLSA diagram, A–H) does SCA address?</p>
+  <div class="ans">The threat of <strong>using a compromised / vulnerable dependency</strong> (SLSA threat “use compromised dependency”, between the dependencies and the build). SCA checks what goes into the build, not the source repo, build server or package distribution.</div>
+</div>
+<p>SCA supports the patch‑management prevention measures of A03: SBOM, tracking transitive dependencies, continuous inventory, monitoring CVE/NVD, alerts. In DevSecOps it belongs to the <strong>build</strong> stage.</p>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Is SCA static or dynamic?</p>
+  <div class="ans"><strong>Static</strong>: it analyzes dependency manifests / artefacts without running the program.</div>
+</div>
+<h3>Tool support</h3>
+<ul>
+  <li><strong>Keeping libraries updated</strong>: use the latest versions, because maintainers often fix security issues <em>silently</em> (without publishing a CVE).
+    <ul>
+      <li><em>Maven Versions plugin</em>: report of all dependencies and available upgrades (<code>mvn versions:display-dependency-updates</code>, or in <code>mvn site</code>).</li>
+      <li><em>Dependabot</em> (GitHub): opens a pull request for each upgradable dependency; recommended for all open‑source projects on GitHub.</li>
+    </ul></li>
+  <li><strong>Detecting known vulnerable components</strong>: OWASP Dependency‑Check, OWASP Dependency‑Track; GitHub Dependabot security alerts (Java, .NET, JavaScript, Ruby, Python; enabled automatically).</li>
+  <li><strong>debricked</strong> shows per vulnerability: name (usually a CVE id), date discovered in the repo, CVSS score, debAI ranking, affected dependency, review status (vulnerable / unaffected / unexamined).</li>
+</ul>
+<div class="box q"><span class="tag">In‑class questions</span>
+  <p>(1) Is SCA white‑box or black‑box? (2) Sound/complete w.r.t. finding dependencies on components with known vulnerabilities?</p>
+  <div class="ans">(1) <strong>Grey‑box</strong>: it looks inside the project (its dependency list) but treats each component as a black box identified by name and version. (2) <strong>Usually complete and sound</strong>, with respect to finding dependencies on <em>known</em> vulnerable components (it cannot find unknown vulnerabilities).</div>
+</div>
+<div class="box q"><span class="tag">In‑class question · NVD backlog</span>
+  <p>The NIST NVD has a growing backlog of CVEs that are not yet analyzed (enriched with CVSS, affected products/CPE). How does this affect SCA?</p>
+  <div class="ans">SCA tools rely on these databases to map components to vulnerabilities. Unanalyzed CVEs lack product/version data, so tools miss them or report them late: <strong>false negatives</strong> increase and the “sound w.r.t. known vulnerabilities” guarantee only holds for what the database already knows.</div>
+</div>
+
+<!-- ============ 6 Review ============ -->
+<h2 id="review"><span class="num">4.6</span>Reviewing (secure code review) <span class="slides">slides 303–327</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>安全代码评审</b>：审计源代码，确认安全和逻辑控制<b>存在、有效、用在正确位置</b>。和普通代码评审相比，更突出安全标准、高风险代码重点审、评审者要懂安全。人工评审能发现 SAST 很难发现的<b>业务逻辑和设计缺陷</b>。若 SAST 对某类漏洞是 sound 的，就可以不再人工审该类。<b>360 评审</b> = 代码评审与渗透测试互相补充。评审前最重要的配套活动是<b>威胁建模</b>。风险处理三选一：<b>降低 Reduce / 接受 Accept / 规避 Avoid</b>。总表这一行：编码阶段、静态、人工（可借助 SAST）、白盒、可能 sound 但 incomplete。</p></div>
+<div class="box q"><span class="tag">In‑class question · which snippet prevents a vulnerability?</span>
+<pre><code>// (A) deny-list
+String updateServer = request.getParameter("updateServer");
+if (updateServer.indexOf(";")==-1 &amp;&amp; updateServer.indexOf("&amp;")==-1) {
+  String[] commandArgs = { Util.isWindows() ? "cmd" : "/bin/sh", "-c", "ping", updateServer };
+  Process p = Runtime.getRuntime().exec(commandArgs);
+}
+
+// (B) allow-list
+if (ValidationUtils.isAlphanumericOrAllowed(updateServer, '-', '_', '.')) { ... same ... }</code></pre>
+  <div class="ans"><strong>(B)</strong>. (A) only blocks <code>;</code> and <code>&amp;</code>; other shell metacharacters (<code>|</code>, <code>`</code>, <code>$( )</code>, newline, …) still allow OS command injection. (B) uses positive (allow‑list) validation: only letters, digits, <code>- _ .</code>.</div>
+</div>
+<p>Static analysis is either automatic (SAST, IV.3) or <strong>human‑based (reviewing, IV.6)</strong>: visual examination of artefacts for errors, standard violations and other problems (IEEE 610.12‑1990).</p>
+<div class="box def"><span class="tag">Definition · Secure code review (OWASP Code Review Guide)</span>
+  <p>Auditing the source code of an application to verify that the proper <strong>security and logical controls are present</strong>, that they <strong>work as intended</strong>, and that they have been <strong>invoked in the right places</strong> — helping ensure the application is “self‑defending” in its environment.</p>
+</div>
+<p><strong>Code review vs. secure code review</strong>: secure code review puts security considerations (e.g. company security standards) at the forefront: high‑risk code is reviewed in more depth, and reviewers have the right security context, skills and secure‑coding knowledge.</p>
+<div class="tw"><table>
+  <tr><th>Manual code review</th><th>“Code review with a tool” (SAST)</th></tr>
+  <tr><td>Detects implementation bugs, but auditors must already know security vulnerabilities well</td><td>Shown to be effective; usable by engineers without expert security knowledge</td></tr>
+</table></div>
+<div class="box q"><span class="tag">In‑class questions</span>
+  <p>(1) Which vulnerabilities can manual review find that SAST hardly can? (2) Why is it safe to skip manual review for a category if SAST is sound for it?</p>
+  <div class="ans">(1) <strong>Business‑logic and design flaws</strong>, missing or wrongly placed controls (e.g. a missing authorization check), privacy and compliance issues — anything that needs knowledge of intent and requirements. (2) Sound means: if SAST reports nothing for that category, there really are no such vulnerabilities, so a manual review could not find more of them.</div>
+</div>
+<h3>Why reviewing?</h3>
+<ul>
+  <li>Catch more bugs and catch them <strong>earlier</strong> in the secure SDLC (“move left”); quicker than finding them in testing or production.</li>
+  <li>AppSec USA 2015 survey and OWASP data: manual code review and manual penetration testing find many more issues per OWASP Top 10 category than automated scans; source‑code scanners stand out only in some categories (e.g. A1, A3, A9 in the 2021 list).</li>
+</ul>
+<h3>“360 review” (hybrid review)</h3>
+<div class="tw"><table>
+  <tr><th>Code review → penetration test</th><th>Penetration test → code review</th></tr>
+  <tr><td>More productive pentest, focused on suspected or known vulnerabilities. A white‑box pentest can establish the <strong>actual risk</strong> of a vulnerability found in review.</td><td>Pentest results target areas for additional review; look for further places with the <strong>same class</strong> of vulnerability, even if not exploited in the test.</td></tr>
+</table></div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Fill in the “secure code review” row of the overview table. Which column does 360 review try to improve, and why?</p>
+  <div class="ans">Row: coding · static · manual, may be supported by SAST · white‑box · may be sound, incomplete. 360 review improves <strong>soundness/completeness</strong>: a pentest confirms which review findings are real (fewer false positives → towards complete) and review finds siblings of exploited bugs (fewer false negatives).</div>
+</div>
+<h3>Review reports, checklists and risk</h3>
+<ul>
+  <li>The OWASP Code Review Guide gives report templates and checklists, e.g. for SQL injection (parameterized queries, no string concatenation, input validated, least‑privilege DB account). More in its Appendix A.</li>
+  <li>Most important related activity: <strong>threat modeling</strong> — it tells reviewers which modules are high‑risk and what to look for.</li>
+</ul>
+<div class="tw"><table>
+  <tr><th>Risk profile criterion</th><th>Question</th></tr>
+  <tr><td>Ease of exposure</td><td>Is the changed code directly exposed to the internet? Does an insider use the interface directly?</td></tr>
+  <tr><td>Value of loss</td><td>How much could be lost if a vulnerability is introduced (critical password hashing vs. an HTML border in an internal tool)?</td></tr>
+  <tr><td>Regulatory controls</td><td>Does the code implement business logic under a compliance standard? Then it is high‑risk, since penalties can be high.</td></tr>
+</table></div>
+<div class="tw"><table>
+  <tr><th>Risk handling</th><th>Meaning</th></tr>
+  <tr><td><strong>Reduce</strong></td><td>Typical path: change the code to fix the bug or reduce the risk.</td></tr>
+  <tr><td><strong>Accept</strong></td><td>No other way to implement the business logic; risk is acceptable. Document risk and mitigations so it is not ignored.</td></tr>
+  <tr><td><strong>Avoid</strong></td><td>Risk too great and cannot be reduced: consider not making the change (ideally decided before review).</td></tr>
+</table></div>
+<h3>Implicit advantages of reviewing</h3>
+<ul>
+  <li>historical record of design discussions for maintainers and newcomers;</li>
+  <li>verifying that the change has been tested;</li>
+  <li>coding education for junior developers;</li>
+  <li>familiarization of the team with the code base;</li>
+  <li>pre‑warning of integration clashes.</li>
+</ul>
+
+<!-- ============ 7 Logging ============ -->
+<h2 id="logging"><span class="num">4.7</span>Logging and monitoring <span class="slides">slides 328–376</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>其他检测手段都在部署前，且都不 sound，所以上线后还需要<b>日志与监控</b>来发现真实发生的攻击（Marriott 被入侵 4 年才发现）。三个层次：<b>Logging 记录 → Auditing 审计（处理日志）→ Monitoring 监控（主动发现异常）</b>。安全审计日志与调试日志要区分（读者、何时开启、保存时长不同）。日志必须记录“<b>何时、何地、何人、何事</b>”。不该写进日志的：密码、session ID、token、密钥、连接串、银行卡和敏感个人数据。日志要存到<b>独立服务器</b>、防止塞满磁盘导致 DoS、注意轮转可能丢证据、只有专人能看。总表：部署后、动态、自动+人工审计、灰盒、通常 complete 但 unsound。</p></div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Why still do logging and monitoring when we have pentesting, SAST, DAST, SCA and reviewing?</p>
+  <div class="ans">All other techniques run <strong>before</strong> or at deployment and none is sound, so vulnerabilities remain in production; new (zero‑day) vulnerabilities appear later. Logging and monitoring work <strong>after deployment</strong> and detect attacks that are actually happening, enabling response and forensics.</div>
+</div>
+<div class="box atk"><span class="tag">Example · Marriott / Starwood breach</span>
+  <p>On 8 Sept 2018 an internal security tool flagged a suspicious attempt to access Starwood’s guest reservation database. The forensic investigation found the Starwood network had been compromised since <strong>2014</strong>, before Marriott bought Starwood (2016); the former Starwood hotels still ran Starwood’s old IT. Years of undetected access — compare A09 Security Logging &amp; Alerting Failures and the ~200 days average detection time (IBM 2020).</p>
+</div>
+<p><strong>Logging</strong> detects flaws in applications (e.g. users constantly requesting a file that does not exist) and sustained attacks from rogue users.</p>
+<div class="tw"><table>
+  <tr><th></th><th>Security audit logs</th><th>Debugging logs</th></tr>
+  <tr><td>Intended consumers</td><td>Security and audit personnel</td><td>System operators and developers</td></tr>
+  <tr><td>When the logger is on</td><td>Always</td><td>Sometimes</td></tr>
+  <tr><td>Message content</td><td>Attacks, activities and faults</td><td>Faults, failures and errors</td></tr>
+  <tr><td>Scope of what to log</td><td>Known in advance</td><td>Unknown</td></tr>
+  <tr><td>Length of usefulness</td><td>Years</td><td>Hours or days</td></tr>
+</table></div>
+<p class="muted">[Chuvakin+10]. Tool example: SIEM (security information and event management), e.g. Wazuh.</p>
+<div class="box def"><span class="tag">From logging to monitoring [Williams22]</span>
+  <ul>
+    <li><strong>Logging</strong>: putting information into a log file</li>
+    <li><strong>Auditing</strong>: processing information from a log file</li>
+    <li><strong>Monitoring</strong>: (proactively) detecting anomalous behaviour from a log file</li>
+  </ul>
+</div>
+<h3>Which events to log? (OWASP Logging Cheat Sheet)</h3>
+<ul>
+  <li>input validation failures (e.g. <code>input_validation_fail[field,userid]</code>)</li>
+  <li>authentication successes and failures</li>
+  <li>authorization (access control) failures</li>
+  <li>session management failures</li>
+  <li>application errors and system events; sequence errors (user reaches a part of the app outside the normal flow, e.g. <code>sequence_fail:joebob1</code>)</li>
+  <li>start‑ups, shut‑downs and logging initialization</li>
+  <li>use of higher‑risk functionality: adding/deleting users, privilege changes, admin actions, access to payment data, key use and changes, data import/export, file uploads …</li>
+  <li>legal and other opt‑ins: permissions, terms of use, consent to personal data use or marketing</li>
+</ul>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>What is wrong with the log entry <code>Message 202 User transitioning priv level</code>?</p>
+  <div class="ans">It is useless for an investigation: <strong>no time, no user, no source, no from/to privilege levels, no outcome</strong>, and an unexplained code “202” [Chuvakin+10]. A log must say when, where, who and what.</div>
+</div>
+<h3>Event format &amp; attributes</h3>
+<pre><code>{
+  "datetime": "2021-01-01T01:01:01-0700",
+  "appid": "foobar.netportal_auth",
+  "event": "AUTHN_login_success:joebob1",
+  "level": "INFO",
+  "description": "User joebob1 login successfully",
+  "useragent": "Mozilla/5.0 ...",
+  "source_ip": "165.225.50.94",  "host_ip": "10.12.7.9",
+  "hostname": "portalauth.foobar.com",
+  "protocol": "https",  "port": "440",
+  "request_uri": "/api/v2/auth/",  "request_method": "POST",
+  "region": "AWS-US-WEST-2",  "geo": "USA"
+}</code></pre>
+<p>Each entry needs enough information for later monitoring and analysis, and must record <strong>when, where, who and what</strong>. <em>When</em>: log date/time (international format), event date/time (may differ, e.g. intermittently online clients), interaction identifier.</p>
+
+<div class="box q"><span class="tag">In‑class questions · overview table</span>
+  <p>(1) Fill in soundness/completeness for logging. (2) Why is logging unsound w.r.t. detecting ongoing attacks? (3) What is its distinguishing characteristic?</p>
+  <div class="ans">(1) <strong>Usually complete, unsound</strong> (w.r.t. detecting ongoing attacks). (2) Only events that are logged and recognized as anomalous are seen; attacks that leave no trace in the logged events or look like normal behaviour are missed. (3) It is the only technique applied <strong>after deployment, on real attacks in production</strong>.</div>
+</div>
+<p>Log injection reminder: <span class="cwe">CWE‑117</span> — unneutralized input (e.g. a username containing a newline) can forge additional log entries.</p>
+
+<h3>Data to exclude from logs</h3>
+<p>Remove, mask, sanitize, hash or encrypt instead of logging directly:</p>
+<ul>
+  <li>application source code; session IDs (use a hash if needed for tracking); access tokens; passwords; database connection strings; encryption keys and other secrets;</li>
+  <li>bank account or payment card data; sensitive personal data (health, government IDs, vulnerable people); commercially sensitive information;</li>
+  <li>data the user opted out of or did not consent to; data illegal to collect; data of a higher classification than the logging system may store.</li>
+</ul>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Why shouldn’t this data be logged?</p>
+  <div class="ans">Logs are copied, kept long and read by many people and tools, so they are a popular target: secrets in logs give attackers direct access (session hijacking, DB login, decryption), and personal/payment data in logs violates privacy laws (GDPR, PCI DSS) and consent.</div>
+</div>
+<p>Event logs often leak useful data to attackers: debug information, stack traces, usernames, component names, internal IP addresses, personal and business data.</p>
+
+<h3>Operating logs securely (OWASP Testing Guide)</h3>
+<div class="tw"><table>
+  <tr><th>Topic</th><th>Advice</th></tr>
+  <tr><td>Location</td><td>An intruder on a compromised server can wipe local logs → keep logs on a <strong>separate</strong> server; also eases aggregation (server farms) and CPU‑heavy analysis.</td></tr>
+  <tr><td>Storage</td><td>Logs on the same partition as OS/app can fill the disk → <strong>denial of service</strong>.</td></tr>
+  <tr><td>Rotation</td><td>Prevents filling the file system, assuming information is only needed for a limited time. Risk: evidence is deleted before an attack is discovered (attackers may even flood logs to force rotation).</td></tr>
+  <tr><td>Reviews</td><td>Focus on <strong>40x</strong> (many from one source → scanner) and <strong>50x</strong> errors (e.g. early phases of SQL injection produce DB errors).</td></tr>
+  <tr><td>Access control</td><td>Never visible to end users; not even web admins (separation of duty). Log access control separate from other application roles.</td></tr>
+</table></div>
+<div class="box ok"><span class="tag">Checklist · testing log contents</span>
+  <ul>
+    <li>Do logs contain sensitive information?</li>
+    <li>Are they stored on a dedicated server?</li>
+    <li>Can log usage cause denial of service?</li>
+    <li>How are they rotated? Kept long enough?</li>
+    <li>How are they reviewed? Can admins detect targeted attacks?</li>
+    <li>Is logged data validated (length, characters) before logging?</li>
+  </ul>
+</div>
+
+
+<!-- ============ overview ============ -->
+<h2 id="overview"><span class="num">★</span>Overview: detection techniques <span class="slides">slides 300, 359</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>六种检测技术的对比表是本章<b>最可能出考题</b>的地方，建议能默写：生命周期阶段、静态/动态、自动/人工、黑/白/灰盒、sound/complete 各是什么，并能解释原因。</p></div>
+<div class="tw"><table>
+  <tr><th>Technique</th><th>Life cycle stage</th><th>Static / dynamic</th><th>Automated / manual</th><th>Black / white box</th><th>Soundness / completeness</th></tr>
+  <tr><td><strong>Penetration testing</strong></td><td>Deployment</td><td>Dynamic</td><td>Usually manual, system execution required</td><td>Usually black‑box</td><td>Usually complete, unsound</td></tr>
+  <tr><td><strong>SAST</strong></td><td>Coding</td><td>Static</td><td>Automated, but manual triaging required</td><td>White‑box</td><td>May be sound, incomplete</td></tr>
+  <tr><td><strong>DAST</strong></td><td>Testing</td><td>Dynamic</td><td>Automated</td><td>Black‑box or white‑box fuzzing</td><td>Usually complete, unsound</td></tr>
+  <tr><td><strong>SCA</strong></td><td>Build</td><td>Static</td><td>Automated</td><td>Grey‑box</td><td>Usually complete &amp; sound*</td></tr>
+  <tr><td><strong>Secure code review</strong></td><td>Coding</td><td>Static</td><td>Manual, may be supported by SAST</td><td>White‑box</td><td>May be sound, incomplete</td></tr>
+  <tr><td><strong>Logging</strong></td><td>After deployment</td><td>Dynamic</td><td>Automated, manual support for auditing</td><td>Grey‑box</td><td>Usually complete, unsound**</td></tr>
+</table></div>
+
+<p class="muted">* w.r.t. finding dependencies on known vulnerable components · ** w.r.t. detecting ongoing attacks</p>
+
+<h3>Extra literature</h3>
+<ul class="refs">
+  <li>[AmOf08] P. Ammann, J. Offutt. <i>Introduction to Software Testing</i>. Cambridge University Press, 2008 (2nd ed. 2016 = [AmOf17])</li>
+  <li>[CB16] M. Christakis, C. Bird. What Developers Want and Need from Program Analysis: An Empirical Study. ASE 2016: 332–343</li>
+  <li>[Elder+21] S. Elder et al. Structuring a Comprehensive Software Security Course Around the OWASP ASVS. ICSE‑SEET 2021: 95–104</li>
+  <li>[HP07] D. Hovemeyer, W. Pugh. Finding more null pointer bugs, but not too many. PASTE 2007: 9–14</li>
+  <li>[Johnson+13] B. Johnson, Y. Song, E. Murphy‑Hill, R. Bowdidge. Why don’t software developers use static analysis tools to find bugs? ICSE 2013: 672–681</li>
+  <li>[Sommerville18] I. Sommerville. <i>Software Engineering</i>, 10th ed. Pearson, 2018</li>
+  <li>[Wagner+08] S. Wagner et al. An Evaluation of Two Bug Pattern Tools for Java. ICST 2008: 248–257</li>
+  <li>[Zheng+06] J. Zheng, L. Williams, N. Nagappan et al. On the value of static analysis for fault detection in software. IEEE TSE 32(4): 240–253, 2006</li>
+  <li>[BartonMiller26] B. P. Miller, E. R. Heymann. Introduction to Software Security. research.cs.wisc.edu/mist/SoftwareSecurityCourse</li>
+  <li>[Chuvakin+10] A. Chuvakin, G. Peterson. How to Do Application Logging Right. IEEE Security &amp; Privacy 8(4): 82–85, 2010</li>
+  <li>[Lewerentz19] C. Lewerentz. Slides Entwicklung von Softwaresystemen, BTU, WiSe 19/20</li>
+  <li>[Schneider07] K. Schneider. <i>Abenteuer Softwarequalität</i>. dpunkt.verlag, 2007</li>
+  <li>OWASP Code Review Guide · OWASP Logging Cheat Sheet · OWASP Testing Guide v4</li>
+  <li>Slides partly based on [Williams22] L. Williams, Introduction to Software Security, NC State University, 2022</li>
+</ul>
+
+<h2 id="recap"><span class="num">✓</span>必记 &amp; 自测</h2>
+<div class="recap">
+<h3>本章必记</h3>
+<ul><li>Fault（静态缺陷）→ Error（错误状态）→ Failure（外部失效）；RIPR：到达、感染、传播、揭示。</li><li>Sound = 无漏报（FN）；Complete = 无误报（FP）；非平凡类别两者不可兼得。</li><li>六种技术对比表（阶段、静/动、自动/人工、黑/白/灰盒、sound/complete）要能默写。</li><li>覆盖：符号执行 → 分支覆盖；语法 fuzzing → 输入域覆盖；系统化渗透测试 → 需求覆盖。</li><li>日志记录 when/where/who/what；密码、session ID、密钥等不能进日志；日志放独立服务器。</li></ul>
+<h3>自测题 <span class="muted" style="font-size:.8rem;font-weight:400">点开看答案</span></h3>
+<details class="selftest"><summary>SAST 和渗透测试，哪个更容易修、哪个更能证明可利用？</summary><div>SAST 指出代码位置，容易修；渗透测试已经演示攻击，可利用性已证实。</div></details>
+<details class="selftest"><summary>为什么 SCA 是灰盒？</summary><div>它看项目内部的依赖清单（白盒的一面），但把每个第三方组件当黑盒，只按名称和版本查已知漏洞。</div></details>
+<details class="selftest"><summary>随机黑盒 fuzzing 的典型缺点？</summary><div>大多数输入格式不合法，在解析阶段就被拒，覆盖率低。</div></details>
+<details class="selftest"><summary>为什么部署了 SAST、DAST、SCA 和评审之后仍需要日志监控？</summary><div>前面的技术都不 sound，上线后仍有漏洞和新的 0day；日志监控是唯一针对生产环境中真实攻击的手段。</div></details>
+<details class="selftest"><summary>lastZero 中，输入 [1,0] 为什么是“有错误状态但没有失效”？</summary><div>循环从前往后，i 的取值顺序错了（错误状态），但只有一个 0，结果 1 仍然正确，错误没有传播到输出。</div></details>
+</div>
+
+<footer class="foot">
+  <span>Software Security · BTU Cottbus‑Senftenberg · WiSe 2026/27 · Prof. Dr. Leen Lambers</span>
+  <nav><a href="ch3-common-vulnerabilities.html">← III. Common vulnerabilities</a> · <a href="ch5-preventing-vulnerabilities.html">V. Preventing vulnerabilities →</a></nav>
+</footer>
+</div>
+<script>
+(function(){var b=document.getElementById('zhtoggle');if(!b)return;var k='zh-notes';
+function set(on){document.body.classList.toggle('nozh',!on);b.setAttribute('aria-pressed',on);b.textContent='中文注释：'+(on?'开':'关');}
+var on=true;try{on=localStorage.getItem(k)!=='off'}catch(e){}set(on);
+b.addEventListener('click',function(){on=!on;set(on);try{localStorage.setItem(k,on?'on':'off')}catch(e){}});})();
+</script>
+<script>
+{
+for(const q of document.querySelectorAll('.box.q')){const a=q.querySelector('.ans');if(!a)continue;q.classList.add('fold');
+const b=document.createElement('button');b.type='button';b.className='ansbtn';b.textContent='显示答案';b.setAttribute('aria-expanded','false');
+b.addEventListener('click',()=>{const o=q.classList.toggle('open');b.textContent=o?'隐藏答案':'显示答案';b.setAttribute('aria-expanded',o);});a.before(b);}
+}
+</script>
+</body>
+</html>

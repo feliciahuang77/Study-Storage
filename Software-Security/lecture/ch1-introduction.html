@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🛡️ Software Security 讲义 01 · Introduction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<div class="page">
+
+<nav class="topnav" aria-label="Chapters">
+  <a href="index.html">← All chapters</a>
+  <button type="button" class="zhtoggle" id="zhtoggle" aria-pressed="true">中文注释：开</button>
+  <span>I · <a href="ch2-principles.html">II</a> · <a href="ch3-common-vulnerabilities.html">III</a> · <a href="ch4-detecting-vulnerabilities.html">IV</a> · <a href="ch5-preventing-vulnerabilities.html">V</a> · <a href="glossary.html">术语表</a> · <a href="game/index.html">复习游戏</a> · <a href="pdf/01_Ch-I_Introduction.pdf">PDF</a></span>
+</nav>
+
+<header class="ch-head">
+  <div class="ch-mark">Chapter I</div>
+  <h1>Introduction</h1>
+  <div class="meta">
+    <span><b>Lecture</b> 12 Oct 2026</span>
+    <span><b>Slides</b> 1–36</span>
+    <span><b>Source</b> 261012.pdf</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <h2>In this chapter</h2>
+  <ol>
+    <li><a href="#org">Course organisation</a></li>
+    <li><a href="#security">Security: policy vs. mechanism</a></li>
+    <li><a href="#cyber">Cybersecurity &amp; software security</a></li>
+    <li><a href="#challenges">Software security challenges</a></li>
+    <li><a href="#contents">Course contents</a></li>
+    <li><a href="#building">Building security in &amp; DevSecOps</a></li>
+    <li><a href="#difficult">Why it is so difficult</a></li>
+    <li><a href="#safety">Safety vs. security</a></li>
+    <li><a href="#important">Why it is so important</a></li>
+    <li><a href="#standards">Standards &amp; resources</a></li>
+      <li><a href="#recap">必记 &amp; 自测</a></li>
+  </ol>
+</nav>
+
+<p class="muted">The lecture opens with real incidents to motivate the course: the Pegasus spyware (2021), the Log4j zero‑day (Log4Shell, 2021), a DDoS attack on the Deutsche Bahn booking system, and the steady stream of news on heise Security. The xkcd “Dependency” comic illustrates how much modern software rests on small, under‑maintained components.</p>
+
+<h2 id="org"><span class="num">1</span>Course organisation <span class="slides">slides 6–17</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>本课程 = 讲授（每周一）+ 练习（每周三），6 ECTS。<b>考试资格</b>：练习作业要拿到 75%（含课堂展示）。<b>期末</b>：2027 年 3 月 12 日笔试 90 分钟（人少则口试）。项目作业以 <b>OWASP Juice Shop</b>（故意留有漏洞的练习网店）为被测系统 SUT，围绕 OWASP ASVS 做安全测试、安全需求和风险评估。</p></div>
+
+<h3>Contents &amp; learning outcomes</h3>
+<p>Methods and tools for the design and analysis of secure software systems. After the module, students</p>
+<ul>
+  <li>know methods and tools for designing and analysing secure software systems;</li>
+  <li>can apply and evaluate these methods and tools;</li>
+  <li>can independently develop and present specialised knowledge in software security.</li>
+</ul>
+
+<h3>Literature</h3>
+<ul class="refs">
+  <li>[McGraw06] Gary McGraw, <i>Software Security: Building Security In</i>. Addison Wesley, 2006</li>
+  <li>[Anderson01] Ross Anderson, <i>Security Engineering</i>. Wiley, 2001 (3rd ed. 2020 cited as [Anderson20])</li>
+  <li>[Jürjens10] Jan Jürjens, <i>Secure Systems Development with UML</i>. Springer, 2010</li>
+  <li>[Buglioni13] E. Fernandez‑Buglioni, <i>Security Patterns in Practice</i>. Wiley, 2013</li>
+  <li>[Payer21] Mathias Payer, <i>Software Security: Principles, Policies, and Protection</i>. HexHive Books, 2021 (nebelwelt.net/SS3P)</li>
+</ul>
+
+<h3>Organisation &amp; exam</h3>
+<div class="tw"><table>
+  <tr><th>Item</th><th>Details</th></tr>
+  <tr><td>Workload</td><td>Lecture 2 SWS + exercise 2 SWS + 120 h self‑study · 6 ECTS · module 11892</td></tr>
+  <tr><td>Prerequisites</td><td>Basics of software engineering; basic mathematics (logic, algebra, number theory). Not open to those who passed module 11478 (Softwaresicherheit).</td></tr>
+  <tr><td>Lecture</td><td>Monday 13:45–15:15, ZHG, HS C (from 12 Oct)</td></tr>
+  <tr><td>Exercise</td><td>Wednesday 09:15–10:45, VG 1c 1.24 or online via Webex (from 14 Oct; format announced per date)</td></tr>
+  <tr><td>Exam prerequisite</td><td>Successful exercise assignments including presentations; <strong>75 % must be reached</strong></td></tr>
+  <tr><td>Final exam</td><td>Written 90 min, or oral 30–45 min if few participants · <strong>12 March 2027, 11:00–13:00, Audimax 1, ZHG</strong></td></tr>
+  <tr><td>Teaching team</td><td>Prof. Dr. Leen Lambers (lectures) · Dr. Jens Kosiol (exercises)</td></tr>
+</table></div>
+
+<h3>Exercise assignments &amp; project</h3>
+<ul>
+  <li><strong>Homework</strong> (incl. reading): written solution + informal presentation with plenary discussion</li>
+  <li><strong>Project‑based assignments</strong>: informal presentations during term, a formal presentation with moderated discussion at the end</li>
+  <li><strong>Peer review</strong> (assessed as done) and <strong>multiple‑choice tests</strong> (assessed on correctness)</li>
+</ul>
+<p>The 4‑part project teaches how to discover vulnerabilities in a <strong>System‑Under‑Test (SUT)</strong>: perform all types of security testing, understand secure design and coding, write and understand security requirements, and assess security risk. It follows [Elder+21], a course structured around the OWASP ASVS.</p>
+<p><strong>SUT 2026: OWASP Juice Shop</strong>, an intentionally insecure open‑source web shop for security training with many hacking challenges. Stack: Angular, Node.js, SQLite; written in TypeScript/JavaScript. It can also serve as a test target for security scanners.</p>
+
+<h2 id="security"><span class="num">2</span>Security: policy vs. mechanism <span class="slides">slides 19–20</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>安全 = 策略（policy）+ 机制（mechanism）</b>。策略规定“要保护什么、允许什么”，机制规定“怎么去执行”。9/11 例子：安检人员把枪和炸药都拦下了（机制正常），但当时规定允许带 3 英寸以下的刀 —— 问题出在<b>策略</b>本身。考试常考：判断一个失败属于策略失败还是机制失败。</p></div>
+<div class="box def"><span class="tag">Definition · Security [Payer21]</span>
+  <p>The application and enforcement of <strong>policies</strong> through <strong>defense mechanisms</strong> over data and resources.</p>
+  <ul>
+    <li><strong>Policies</strong> specify <em>what</em> we want to enforce.</li>
+    <li><strong>Defense mechanisms</strong> specify <em>how</em> we enforce policies.</li>
+  </ul>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>9/11: the hijackers got knives through airport security. Mechanism failure or policy failure?</p>
+  <div class="ans">A <strong>policy failure</strong>. The screeners did their job of keeping out guns and explosives, but at the time knives with blades up to three inches were permitted [Anderson20].</div>
+</div>
+
+<h2 id="cyber"><span class="num">3</span>Cybersecurity &amp; software security <span class="slides">slides 21–23</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>网络安全（cybersecurity）</b>是大概念：保护系统和网络免受信息泄露、破坏和服务中断。<b>软件安全</b>是软件工程与网络安全的交集，核心理念是 McGraw 的 “<b>build security in</b>”（把安全内建到软件里），而不是靠防火墙挡、或出了事再打补丁（penetrate and patch）。目标：允许所有预期用途，阻止所有有害的非预期用途。</p></div>
+<div class="box def"><span class="tag">Definition · Cybersecurity [Schatz+17]</span>
+  <p>Computer security, cybersecurity or IT security is the protection of computer systems and networks from information disclosure, theft of or damage to their hardware, software or electronic data, and from the disruption or misdirection of the services they provide.</p>
+</div>
+<div class="box def"><span class="tag">Definition · Software security</span>
+  <ul>
+    <li>The intersection of software engineering and cybersecurity, in which engineers <strong>“build security in”</strong> to products [McGraw06].</li>
+    <li>Engineering software so that it continues to function correctly <strong>under malicious attack</strong> [Williams22]. This means
+      <ul><li>not firewalling vulnerabilities,</li><li>not reacting through “penetrate and patch”,</li><li>but understanding, preventing and mitigating software‑induced security risks.</li></ul></li>
+    <li><strong>Goal</strong>: allow any intended use of software but prevent any unintended use that may be harmful [Payer21].</li>
+  </ul>
+</div>
+
+<h2 id="challenges"><span class="num">4</span>Software security challenges <span class="slides">slide 24</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>四个挑战可以按“<b>预防 → 防止用户误操作 → 检测 → 响应</b>”来记，正好对应课程后面的章节：III/V 预防、IV 检测、VI 管理。</p></div>
+<p>From Laurie Williams’ keynote (IEEE SSCI 2021):</p>
+<ol>
+  <li><strong>Prevent</strong> the injection of design‑level and implementation‑level vulnerabilities; proactively build systems that resist attack.</li>
+  <li>Prevent users from harming themselves or others through bad or accidental security choices.</li>
+  <li>Efficiently <strong>detect</strong> vulnerabilities injected inadvertently or intentionally.</li>
+  <li>Efficiently <strong>respond</strong> to mitigate the most risky detected vulnerabilities.</li>
+</ol>
+
+<h2 id="contents"><span class="num">5</span>Course contents <span class="slides">slide 25</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>课程七章的主线：先讲原则（II）和常见漏洞（III），再讲如何<b>发现</b>（IV）、<b>预防</b>（V）和<b>管理</b>（VI）漏洞。目前讲义进度到第 IV 章结束。</p></div>
+<div class="tw"><table>
+  <tr><th>Chapter</th><th>Topic</th></tr>
+  <tr><td>I</td><td>Introduction</td></tr>
+  <tr><td>II</td><td>Software and system security principles</td></tr>
+  <tr><td>III</td><td>Common vulnerabilities</td></tr>
+  <tr><td>IV</td><td>Detecting vulnerabilities</td></tr>
+  <tr><td>V</td><td>Preventing vulnerabilities</td></tr>
+  <tr><td>VI</td><td>Managing vulnerabilities</td></tr>
+  <tr><td>VII</td><td>Conclusion</td></tr>
+</table></div>
+
+<h2 id="building"><span class="num">6</span>Building security in &amp; DevSecOps <span class="slides">slides 26–29</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>安全工程</b>（Anderson）强调在恶意、错误和意外面前仍然可靠。<b>Microsoft SDL</b> 是“安全开发生命周期”的代表：每个阶段都有安全活动。<b>DevSecOps</b> = 开发 + 安全 + 运维，把安全变成全员共同责任，并通过自动化融入每个阶段（“左移”shift left）。课堂题：只用内存安全语言（memory‑safe languages）的建议，属于<b>开发/编码阶段</b>的预防措施。</p></div>
+<div class="box def"><span class="tag">Definition · Security engineering [Anderson20]</span>
+  <p>Building systems to remain dependable in the face of malice, error or mischance. The discipline focuses on the tools, processes and methods needed to design, implement and test complete systems, and to adapt existing systems as their environment evolves.</p>
+</div>
+<p>Example process: the <strong>Microsoft Security Development Lifecycle (SDL)</strong>, which places security activities in every phase from training and requirements through design, implementation, verification, release and response.</p>
+<div class="box def"><span class="tag">Definition · DevSecOps</span>
+  <ul>
+    <li>Development, security and operations: an approach to culture, automation and platform design that integrates security as a <strong>shared responsibility</strong> throughout the entire IT lifecycle (Red Hat).</li>
+    <li>Automatically “bakes in” security at every phase of the SDLC, enabling secure software at the speed of Agile and DevOps (IBM).</li>
+  </ul>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which part of the lifecycle does the Biden administration’s recommendation to use only memory‑safe languages relate to?</p>
+  <div class="ans">The <strong>development (code / build) phase</strong>: the choice of implementation language prevents whole classes of implementation‑level vulnerabilities such as buffer overflows.</div>
+</div>
+<p>OWASP hosts many projects supporting these activities (owasp.org/projects).</p>
+
+<h2 id="difficult"><span class="num">7</span>Why is software security so difficult? <span class="slides">slide 30</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>难在两点：① 安全问题<b>贯穿所有抽象层</b>，还牵涉人、可用性、性能和成本；② <b>攻防不对称</b>：攻击者只需找到一个最薄弱的环节，防守者却要守住所有攻击向量（attack vector = 攻击者进入系统的入口）。</p></div>
+<ul>
+  <li>Protection against and exploitation of vulnerabilities
+    <ul><li>cross‑cut <strong>all layers of abstraction</strong>;</li><li>involve human factors, usability, performance, system abstractions and economics.</li></ul></li>
+  <li><strong>Asymmetry</strong>: adversaries may target the weakest link, while defenders must address all possible attack vectors. A single flaw is enough to compromise a whole system.</li>
+</ul>
+<div class="box def"><span class="tag">Definition · Attack vector</span>
+  <p>The entry for an attacker to carry out an attack: an opening in the defenses that allows the attacker to gain unintended access.</p>
+</div>
+
+<h2 id="safety"><span class="num">8</span>Safety vs. security <span class="slides">slides 31–32</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>中文都叫“安全”，但英文严格区分：<b>Safety（功能安全）</b>= 系统不对人和环境造成灾难，“保护环境免受系统伤害”；<b>Security（信息安全）</b>= 只有授权者能读取/修改信息，“保护系统免受环境（攻击者）伤害”。自动驾驶例子：传感器误判撞人是 safety 问题；黑客远程控制汽车是 security 问题（并可能进一步引发 safety 问题）。</p></div>
+<div class="tw"><table>
+  <tr><th>Safety</th><th>Security</th></tr>
+  <tr><td>Absence of catastrophic consequences on the user(s) and the environment</td><td>Only authorized modification or retrieval of information is allowed</td></tr>
+  <tr><td>Idea: protect the <strong>environment from the system</strong></td><td>Idea: protect the <strong>system from its environment</strong></td></tr>
+</table></div>
+<div class="box q"><span class="tag">In‑class exercise</span>
+  <p>Describe scenarios for a self‑driving car where (a) safety and (b) security is violated.</p>
+  <div class="ans">Example: (a) a perception error makes the car miss a pedestrian, harming the environment without any attacker. (b) An attacker manipulates the car’s software over the network or with crafted road signs and takes over control; the system is attacked from its environment. Note that a security violation can also lead to a safety violation.</div>
+</div>
+
+<h2 id="important"><span class="num">9</span>Why is software security so important? <span class="slides">slides 33–34</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>软件无处不在，漏洞会导致数据泄露和提权。安全需要不同角色协作：管理者（投入多少、买什么）、管理员（谁有什么权限）、开发者（设计实现安全系统）、研究者（发现漏洞并提出缓解措施）。</p></div>
+<ul>
+  <li>Security concerns permeate all areas of life; we interact with complex interconnected software systems constantly. Bugs allow unauthorized data access or privilege escalation (e.g. installing malware).</li>
+  <li>People on several layers of abstraction must work together [Payer21]:
+    <ul>
+      <li><strong>Manager</strong>: how much to invest in security, which product to buy</li>
+      <li><strong>Administrator</strong>: who gets which privileges</li>
+      <li><strong>Developer</strong>: design and build systems that protect integrity, confidentiality and availability under a given access policy</li>
+      <li><strong>Researcher</strong>: identify flaws and propose mitigations against weaknesses, vulnerabilities and attack vectors</li>
+    </ul></li>
+</ul>
+
+<h2 id="standards"><span class="num">10</span>Software security standards &amp; resources <span class="slides">slide 35</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>必须分清：<b>CVE</b> = 具体的、已公开的<b>漏洞实例</b>（如 CVE‑2021‑44228 Log4Shell）；<b>CWE</b> = 漏洞/弱点的<b>类型</b>（如 CWE‑89 SQL 注入）。<b>OWASP</b> 是非营利组织，<b>ASVS</b> 是它的应用安全验证标准，第 IV 章会详细讲。</p></div>
+<div class="tw"><table>
+  <tr><th>Resource</th><th>What it is</th></tr>
+  <tr><td><strong>OWASP</strong><br><span class="muted">owasp.org</span></td><td>Open Web Application Security Project: non‑profit promoting software security through education, open‑source software and projects</td></tr>
+  <tr><td><strong>OWASP ASVS</strong></td><td>Application Security Verification Standard: open standard with high‑level requirements or tests to define, build, test and verify secure web applications</td></tr>
+  <tr><td><strong>CVE</strong><br><span class="muted">cve.org</span></td><td>Common Vulnerabilities and Exposures: identifies, defines and catalogs <em>publicly disclosed vulnerabilities</em> (concrete instances)</td></tr>
+  <tr><td><strong>CWE</strong><br><span class="muted">cwe.mitre.org</span></td><td>Common Weakness Enumeration: community list of software and hardware <em>weakness types</em> (categories)</td></tr>
+</table></div>
+
+<div class="box key"><span class="tag">Key takeaways</span>
+  <ul>
+    <li>Security = policies (what) enforced by mechanisms (how).</li>
+    <li>Software security means building security in across the lifecycle, not penetrate‑and‑patch.</li>
+    <li>Attackers need one weak link; defenders must cover every attack vector.</li>
+    <li>Safety protects the environment from the system; security protects the system from its environment.</li>
+    <li>Know OWASP, ASVS, CVE (instances) and CWE (types).</li>
+  </ul>
+</div>
+
+<h3>Extra literature</h3>
+<ul class="refs">
+  <li>[Avizienis+04] A. Avizienis, J.‑C. Laprie, B. Randell, C. Landwehr. Basic Concepts and Taxonomy of Dependable and Secure Computing. IEEE TDSC 1(1): 11–33, 2004</li>
+  <li>[Elder+21] S. Elder et al. Structuring a Comprehensive Software Security Course Around the OWASP ASVS. ICSE‑SEET 2021: 95–104</li>
+  <li>[Schatz+17] D. Schatz, R. Bashroush, J. Wall. Towards a More Representative Definition of Cyber Security. JDFSL 12(2), 2017</li>
+  <li>[Williams22] L. Williams. Course slides, Introduction to Software Security, NC State University, 2022</li>
+  <li>[Heiner21], [Helke18] Course slides, Software Security, BTU Cottbus‑Senftenberg</li>
+</ul>
+
+<h2 id="recap"><span class="num">✓</span>必记 &amp; 自测</h2>
+<div class="recap">
+<h3>本章必记</h3>
+<ul><li>安全 = 策略（要什么）+ 机制（怎么做）；9/11 是策略失败。</li><li>软件安全 = “build security in”，不是 penetrate and patch。</li><li>攻防不对称：攻击者找一个弱点就够，防守方要守住全部攻击向量。</li><li>Safety 保护环境免受系统伤害；Security 保护系统免受环境（攻击者）伤害。</li><li>CVE = 具体漏洞实例；CWE = 弱点类型；OWASP ASVS = 验证标准。</li></ul>
+<h3>自测题 <span class="muted" style="font-size:.8rem;font-weight:400">点开看答案</span></h3>
+<details class="selftest"><summary>A guard checks bags correctly, but the rules allow small knives. Policy or mechanism failure?</summary><div>策略失败：机制按规则执行了，是规则本身不够。</div></details>
+<details class="selftest"><summary>用一句话说明 safety 和 security 的区别，并各举一个自动驾驶的例子。</summary><div>Safety：系统不伤害人和环境（传感器误判撞人）；Security：只有授权的读写（黑客远程控制车）。Security 问题可能引发 safety 问题。</div></details>
+<details class="selftest"><summary>CVE‑2021‑44228 和 CWE‑502 哪个是漏洞实例，哪个是弱点类型？</summary><div>CVE‑2021‑44228（Log4Shell）是实例；CWE‑502（不可信数据反序列化）是类型。</div></details>
+<details class="selftest"><summary>DevSecOps 和 Microsoft SDL 共同的核心思想是什么？</summary><div>把安全活动放进生命周期的<b>每个</b>阶段（左移），而不是最后才测试和打补丁；DevSecOps 还强调自动化和全员共同责任。</div></details>
+</div>
+
+<footer class="foot">
+  <span>Software Security · BTU Cottbus‑Senftenberg · WiSe 2026/27 · Prof. Dr. Leen Lambers</span>
+  <nav><a href="ch2-principles.html">Next: II. Principles →</a></nav>
+</footer>
+</div>
+<script>
+(function(){var b=document.getElementById('zhtoggle');if(!b)return;var k='zh-notes';
+function set(on){document.body.classList.toggle('nozh',!on);b.setAttribute('aria-pressed',on);b.textContent='中文注释：'+(on?'开':'关');}
+var on=true;try{on=localStorage.getItem(k)!=='off'}catch(e){}set(on);
+b.addEventListener('click',function(){on=!on;set(on);try{localStorage.setItem(k,on?'on':'off')}catch(e){}});})();
+</script>
+<script>
+{
+for(const q of document.querySelectorAll('.box.q')){const a=q.querySelector('.ans');if(!a)continue;q.classList.add('fold');
+const b=document.createElement('button');b.type='button';b.className='ansbtn';b.textContent='显示答案';b.setAttribute('aria-expanded','false');
+b.addEventListener('click',()=>{const o=q.classList.toggle('open');b.textContent=o?'隐藏答案':'显示答案';b.setAttribute('aria-expanded',o);});a.before(b);}
+}
+</script>
+</body>
+</html>

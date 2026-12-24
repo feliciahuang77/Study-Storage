@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🛡️ Software Security 讲义 02 · Security Principles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<div class="page">
+
+<nav class="topnav" aria-label="Chapters">
+  <a href="index.html">← All chapters</a>
+  <button type="button" class="zhtoggle" id="zhtoggle" aria-pressed="true">中文注释：开</button>
+  <span><a href="ch1-introduction.html">I</a> · II · <a href="ch3-common-vulnerabilities.html">III</a> · <a href="ch4-detecting-vulnerabilities.html">IV</a> · <a href="ch5-preventing-vulnerabilities.html">V</a> · <a href="glossary.html">术语表</a> · <a href="game/index.html">复习游戏</a> · <a href="pdf/02_Ch-II_Security-Principles.pdf">PDF</a></span>
+</nav>
+
+<header class="ch-head">
+  <div class="ch-mark">Chapter II</div>
+  <h1>Software and System Security Principles</h1>
+  <div class="meta">
+    <span><b>Lecture</b> 19 Oct 2026</span>
+    <span><b>Slides</b> 37–64</span>
+    <span><b>Source</b> 261019.pdf · mainly [Payer21]</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <h2>In this chapter</h2>
+  <ol>
+    <li><a href="#cia">The CIA triad</a></li>
+    <li><a href="#ext">Interrelationships &amp; extensions</a></li>
+    <li><a href="#dep">Dependability vs. security</a></li>
+    <li><a href="#iso">Isolation</a></li>
+    <li><a href="#lp">Least privilege</a></li>
+    <li><a href="#comp">Compartmentalization</a></li>
+    <li><a href="#threat">Threat model &amp; attack trees</a></li>
+    <li><a href="#bug">Bug vs. vulnerability</a></li>
+    <li><a href="#cvss">CVSS</a></li>
+    <li><a href="#overview">Overview</a></li>
+      <li><a href="#recap">必记 &amp; 自测</a></li>
+  </ol>
+</nav>
+
+<h2 id="cia"><span class="num">1</span>The CIA triad <span class="slides">slides 38–43</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>CIA 三要素</b>：<b>机密性 Confidentiality</b>（不能被未授权者<b>读</b>）、<b>完整性 Integrity</b>（不能被未授权者<b>改</b>，包括防重放 replay）、<b>可用性 Availability</b>（合法用户能<b>用</b>）。注意机密性 ≠ 隐私，机密性只是隐私的组成部分。课堂题：DoS → 可用性；勒索软件 → 主要是可用性（加锁），威胁公开数据时也涉及机密性；数据泄露 → 机密性。</p></div>
+<p>Confidentiality, integrity and availability let us reason about different properties of a secure system.</p>
+
+<div class="box def"><span class="tag">Confidentiality</span>
+  <ul>
+    <li>Limits access to information to privileged entities; guarantees that an attacker <strong>cannot recover</strong> protected data.</li>
+    <li>Requires authentication and access rights according to a policy: entities must be named and identified, and an access policy determines their rights.</li>
+    <li>Confidentiality ≠ privacy. Confidentiality is a <em>component</em> of privacy that prevents an entity from viewing privileged information.</li>
+  </ul>
+</div>
+<div class="box def"><span class="tag">Integrity</span>
+  <ul>
+    <li>Limits the <strong>modification</strong> of information to privileged entities; an attacker cannot modify protected data.</li>
+    <li>Like confidentiality, requires authentication and access rights according to a policy.</li>
+    <li><strong>Replay protection</strong> is a specific aspect: an adversary could record a benign interaction and replay it against the service.</li>
+  </ul>
+</div>
+<div class="box def"><span class="tag">Availability</span>
+  <ul>
+    <li>Guarantees that <strong>legitimate use</strong> of a service remains possible; prohibits an attacker from hindering computation.</li>
+    <li>Lecture example: a postman hoarding thousands of letters at home (Sigmaringen) — the service “mail delivery” became unavailable.</li>
+  </ul>
+</div>
+
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>Which CIA property is threatened by (1) a denial‑of‑service attack, (2) ransomware, (3) a data leak?</p>
+  <div class="ans">(1) <strong>Availability</strong>: the resource becomes unavailable to intended users. (2) Primarily <strong>availability</strong> (access to data is blocked until a ransom is paid) and also <strong>confidentiality</strong> when it threatens to publish the data. (3) <strong>Confidentiality</strong>: data is viewed, copied or stolen by an unauthorized party.</div>
+</div>
+<div class="box q"><span class="tag">In‑class question</span>
+  <p>ArtPrompt: researchers jailbreak AI chatbots with ASCII art to bypass safety measures and unlock malicious queries. Which CIA property is threatened?</p>
+  <div class="ans">Open discussion in class. One reading: the attacker makes the system behave in an unauthorized way (bypassing its policy), which is an <strong>integrity</strong> concern; if the unlocked answers reveal restricted information, <strong>confidentiality</strong> is also affected.</div>
+</div>
+
+<h2 id="ext"><span class="num">2</span>Interrelationships &amp; extensions <span class="slides">slides 44–45</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>三者之间有<b>权衡</b>：牺牲可用性（谁都不能用）就能“保证”机密性。扩展属性：<b>可追责性 Accountability</b>（服务不能抵赖已授予的权限）和<b>不可否认性 Non‑repudiation</b>（双方都能向第三方证明请求已完成，源自法律概念）。</p></div>
+<ul>
+  <li>Confidentiality and integrity are closely related (both need authentication and access policies).</li>
+  <li><strong>Trade‑off</strong>: confidentiality (and integrity) can be guaranteed by sacrificing availability — a system nobody can use leaks nothing.</li>
+</ul>
+<div class="tw"><table>
+  <tr><th>Extension</th><th>Meaning</th></tr>
+  <tr><td><strong>Accountability</strong></td><td>A service must be accountable and cannot redact a granted access right or service.</td></tr>
+  <tr><td><strong>Non‑repudiation</strong></td><td>A concept from law: the service can prove to an external party that it completed a request, and the external party can prove that the service completed it.</td></tr>
+</table></div>
+
+<h2 id="dep"><span class="num">3</span>Dependability vs. security <span class="slides">slides 46–47 · [Avizienis+04]</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>可信性/可靠性 Dependability</b>（Avizienis）包括：可用性、可靠性、安全性(safety)、完整性、可维护性。<b>Security</b> = 机密性 + 完整性 + 可用性。二者的<b>交集</b>是可用性和完整性；机密性只属于 security，reliability/safety/maintainability 只属于 dependability。注意 security 里的“完整性”特指<b>未授权</b>的修改。</p></div>
+<div class="box def"><span class="tag">Definition · Dependability</span>
+  <p>The ability to deliver service that can justifiably be trusted; the ability to avoid service failures that are more frequent and more severe than is acceptable.</p>
+</div>
+<div class="tw"><table>
+  <tr><th>Attribute</th><th>Meaning</th><th>Dependability</th><th>Security</th></tr>
+  <tr><td>Availability</td><td>readiness for correct service</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Reliability</td><td>continuity of correct service</td><td>✓</td><td></td></tr>
+  <tr><td>Safety</td><td>absence of catastrophic consequences on user(s) and environment</td><td>✓</td><td></td></tr>
+  <tr><td>Confidentiality</td><td>absence of unauthorized disclosure of information</td><td></td><td>✓</td></tr>
+  <tr><td>Integrity</td><td>absence of improper system alterations</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Maintainability</td><td>ability to undergo modification and repair</td><td>✓</td><td></td></tr>
+</table></div>
+<p><strong>Security</strong> is the composite of confidentiality, integrity and availability, requiring at the same time (1) availability for <em>authorized</em> actions only, (2) confidentiality, and (3) integrity where “improper” means “unauthorized”.</p>
+
+<h2 id="iso"><span class="num">4</span>Isolation <span class="slides">slides 49–51</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>隔离 Isolation</b>：组件之间只能通过定义好的 API 交互，由一个<b>权限更高的安全监视器（security monitor）</b>强制执行，违规就终止组件。两种机制：<b>进程</b>（各自虚拟地址空间，操作系统当监视器）和<b>容器</b>（在进程基础上用 namespace 隔离一组进程）。ETH 2024 的例子说明“机密计算”中的硬件隔离也可能被攻破。</p></div>
+<div class="box def"><span class="tag">Definition · Isolation</span>
+  <p>Separates two components from each other and confines their interactions to a well‑defined API.</p>
+</div>
+<ul>
+  <li>Enforcing isolation requires an abstraction and a <strong>security monitor</strong>.
+    <ul>
+      <li>The monitor runs at <strong>higher privileges</strong> than the isolated components and ensures they adhere to the isolation.</li>
+      <li>Any violation is stopped by the monitor, e.g. by terminating the violating component.</li>
+    </ul></li>
+  <li><em>Isolation broken</em>: confidential computing promises to isolate sensitive data on shared cloud hardware, even from the cloud provider, yet ETH Zurich researchers (2024) showed attacks that knock this isolation off its game.</li>
+</ul>
+<h3>Isolation mechanisms</h3>
+<div class="tw"><table>
+  <tr><th>Mechanism</th><th>How it isolates</th></tr>
+  <tr><td><strong>Process abstraction</strong></td><td>Each process has its own virtual memory address space and interacts with others only through the operating system, which acts as the security monitor.</td></tr>
+  <tr><td><strong>Container</strong></td><td>Lightweight mechanism on top of processes. Introduces namespaces for kernel data structures and isolates <em>groups</em> of processes by virtualizing OS mechanisms: process IDs, networking, IPC, file system, namespaces.</td></tr>
+</table></div>
+
+<h2 id="lp"><span class="num">5</span>Least privilege <span class="slides">slide 52</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>最小权限 Least privilege</b>：只给组件完成任务所需的最少权限。判断标准：再拿掉任何一项权限，就会丢失某项功能。好处：攻击者攻破组件后，也只能拿到这个组件的有限权限。</p></div>
+<div class="box def"><span class="tag">Definition · Least privilege</span>
+  <p>A component has the least amount of privileges needed to function.</p>
+</div>
+<ul>
+  <li>Test: removing any further privilege removes some functionality.</li>
+  <li>Effect: constrains an attacker to the privileges of the compromised component.</li>
+</ul>
+
+<h2 id="comp"><span class="num">6</span>Compartmentalization <span class="slides">slide 53</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>分隔/隔室化 Compartmentalization</b>：把大系统拆成多个小组件，通过协议互相请求服务；故障和攻击被限制在一个“隔间”里。它建立在<b>隔离 + 最小权限</b>之上，三者结合效果最好。经典例子：Chromium 每个标签页一个进程，渲染引擎在沙箱中运行。</p></div>
+<div class="box def"><span class="tag">Definition · Compartmentalization</span>
+  <p>Breaks a complex system into small components that follow a well‑defined communication protocol to request services from each other.</p>
+</div>
+<ul>
+  <li>Faults are constrained to a compartment; an attacker is restricted to the protocol for requesting services from other compartments.</li>
+  <li>Builds on least privilege and isolation. Most effective in combination: <strong>many small components running and interacting with least privilege</strong>.</li>
+</ul>
+<div class="box atk"><span class="tag">Example · Chromium</span>
+  <p>Chromium separates individual tabs into different processes to restrict interaction between them. The rendering engine runs in a highly restricted sandbox, so bugs in parsing stay inside an unprivileged process.</p>
+</div>
+
+<h2 id="threat"><span class="num">7</span>Threat model &amp; attack trees <span class="slides">slides 55–56</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>威胁模型</b>：明确列出危及系统安全的所有威胁。<b>威胁建模</b>步骤：① 用<b>数据流图</b>识别组件和交互；② 用<b>攻击树</b>分析高价值资产、薄弱组件和主要威胁；③ 按<b>影响 × 概率</b>排序。攻击树：根节点是攻击目标，子节点是实现方式，分 OR（任选其一）和 AND（全部满足）节点。</p></div>
+<div class="box def"><span class="tag">Definition · Threat model</span>
+  <p>Explicitly lists all threats that jeopardize the security of a system. <strong>Threat modeling</strong> is the process of enumerating and prioritizing all potential threats.</p>
+</div>
+<ol>
+  <li>Identify individual components, their interactions with each other and with the environment — use <strong>data flow diagrams</strong>.</li>
+  <li>Evaluate: What are the high‑value assets? Which components are most vulnerable? What are the most relevant threats? — use <strong>attack trees</strong>.</li>
+  <li>Rank threats by <strong>impact</strong> and <strong>probability</strong>.</li>
+</ol>
+<p class="muted">Sources: [Payer21], [Sommerville18], [Kordy+14]; OWASP Threat Modeling Process.</p>
+<div class="box q"><span class="tag">In‑class exercise · attack tree</span>
+  <p>List a sequence of actions that can lead an attacker to obtaining admin privileges.</p>
+  <div class="ans">Root goal “obtain admin privileges”, refined into alternative (OR) sub‑goals, for example: steal admin credentials (phishing, keylogger, read a password file) · guess or brute‑force a weak admin password · exploit a vulnerability for privilege escalation (gain user access AND exploit a local bug) · use a default account that was never disabled. Leaves are concrete attacker actions; AND nodes need all children.</div>
+</div>
+
+<h2 id="bug"><span class="num">8</span>Bug vs. vulnerability <span class="slides">slides 57–58</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>Bug（缺陷）</b>≠ <b>Vulnerability（漏洞）</b>。Bug 只是导致意外结果的错误；当攻击者<b>能控制</b>这个 bug 来提权（执行代码、改状态、泄露信息）时，它才成为漏洞。利用漏洞的<b>三个条件</b>：系统存在缺陷、攻击者能接触到缺陷、攻击者有能力利用它。分类方式：按源码缺陷（缓冲区溢出、释放后使用 UAF）或按获得的能力（任意读/写、代码执行）。</p></div>
+<div class="box def"><span class="tag">Definition · Bug</span>
+  <p>A flaw in a program or system that results in an unexpected outcome. Due to human mistakes in source code, compiler or runtime system; triggered by specific input (console, file, network, environment) and results in a crash or unintended program state.</p>
+</div>
+<div class="box def"><span class="tag">Definition · Vulnerability</span>
+  <p>A bug becomes a vulnerability if an adversary can control it to <strong>escalate privileges</strong>, e.g. gain code execution, change system state or leak information. A vulnerability is a software weakness that allows an attacker to exploit a bug.</p>
+  <p><strong>Three components required for exploitation:</strong></p>
+  <ol><li>the system is susceptible to the flaw;</li><li>the adversary has access to the flaw (e.g. through information flow);</li><li>the adversary has the capability to exploit it.</li></ol>
+</div>
+<h3>Vulnerability classifications</h3>
+<ul>
+  <li>By <strong>source code flaw</strong>: buffer overflow, use‑after‑free, missing sanitization</li>
+  <li>By <strong>enabled computational primitive</strong>: arbitrary write, arbitrary read, code execution</li>
+</ul>
+
+<h2 id="cvss"><span class="num">9</span>Common Vulnerability Scoring System (CVSS) <span class="slides">slides 59–63 · first.org/cvss</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p><b>CVSS</b> 给漏洞打 0–10 分并对应 低/中/高/严重。三组指标：<b>基础 Base</b>（固有、不随时间变化，由厂商给出）、<b>时间 Temporal</b>（如是否已有利用代码）、<b>环境 Environmental</b>（具体部署环境），后两者由使用者可选填写。要会读向量字符串：AV 攻击途径、AC 攻击复杂度、PR 所需权限、UI 用户交互、S 作用域、C/I/A 影响。Log4Shell：AC=低、I=高，总分 10.0。</p></div>
+<p>CVSS captures the principal characteristics of a vulnerability and produces a numerical severity score, which can be translated into a qualitative rating (low, medium, high, critical) to help organizations prioritize vulnerability management.</p>
+
+<div class="tw"><table>
+  <tr><th>Metric group</th><th>Produced by</th><th>Purpose</th></tr>
+  <tr><td><strong>Base</strong></td><td>Vendor of the vulnerable product or a third party on its behalf</td><td>Intrinsic severity, constant over time; assumes the reasonable worst‑case impact across environments.
+    <br>· <em>Exploitability</em> metrics: ease and technical means of exploitation (about the <strong>vulnerable component</strong>).
+    <br>· <em>Impact</em> metrics: direct consequence of a successful exploit (about the <strong>impacted component</strong>).</td></tr>
+  <tr><td><strong>Temporal</strong></td><td>Consumers (optional)</td><td>Adjusts base severity for factors that change over time, e.g. availability of exploit code.</td></tr>
+  <tr><td><strong>Environmental</strong></td><td>Consumers (optional)</td><td>Adjusts to a specific environment, e.g. mitigations present there.</td></tr>
+</table></div>
+
+<h3>Base metrics (CVSS 3.1)</h3>
+<div class="tw"><table>
+  <tr><th>Metric</th><th>Values</th></tr>
+  <tr><td>Attack Vector (AV)</td><td>Network (N) · Adjacent (A) · Local (L) · Physical (P)</td></tr>
+  <tr><td>Attack Complexity (AC)</td><td>Low (L) · High (H)</td></tr>
+  <tr><td>Privileges Required (PR)</td><td>None (N) · Low (L) · High (H)</td></tr>
+  <tr><td>User Interaction (UI)</td><td>None (N) · Required (R)</td></tr>
+  <tr><td>Scope (S)</td><td>Unchanged (U) · Changed (C)</td></tr>
+  <tr><td>Confidentiality / Integrity / Availability (C/I/A)</td><td>High (H) · Low (L) · None (N)</td></tr>
+</table></div>
+<p>Reading a vector string:</p>
+<pre><code>CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:L/A:N  = 4.7 (Medium)
+
+Attack vector: Network · Attack complexity: Low · Privileges required: High
+User interaction: None · Scope: Unchanged
+Confidentiality: Low · Integrity: Low · Availability: None</code></pre>
+
+<div class="box q"><span class="tag">In‑class question · Log4Shell (CVE‑2021‑44228)</span>
+  <p>Is the attack complexity for the Log4j vulnerability high? Can the integrity of an application be affected?</p>
+  <div class="ans">No, attack complexity is <strong>Low</strong> (a crafted string that gets logged is enough). Yes, <strong>integrity impact is High</strong> (remote code execution). NVD scores it 10.0 Critical: <code>AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code>.</div>
+</div>
+
+<h2 id="overview"><span class="num">10</span>Overview <span class="slides">slide 64</span></h2>
+<div class="box zh"><span class="tag">中文注释</span><p>本章六个原则建议整体背下来：CIA、隔离、最小权限、分隔、威胁模型、bug 与漏洞的区别。它们是后面分析漏洞和防护措施的“词汇表”。</p></div>
+<div class="box key"><span class="tag">Software &amp; system security principles</span>
+  <ul>
+    <li><strong>Confidentiality, integrity, availability</strong> — reason about different properties of a secure system.</li>
+    <li><strong>Isolation</strong> — separation between components so interaction is only possible on a defined interface that allows reasoning about access primitives.</li>
+    <li><strong>Least privilege</strong> — each component executes with the minimum amount of privileges.</li>
+    <li><strong>Compartmentalization</strong> — break complex software into smaller components.</li>
+    <li><strong>Threat model</strong> — specifies the environment of the system and the capabilities of an attacker.</li>
+    <li><strong>Bugs vs. vulnerabilities</strong> — the distinction helps decide about the risk of a given flaw.</li>
+  </ul>
+</div>
+
+<h2 id="recap"><span class="num">✓</span>必记 &amp; 自测</h2>
+<div class="recap">
+<h3>本章必记</h3>
+<ul><li>CIA：机密性（读）、完整性（改，含防重放）、可用性（用）。</li><li>Security = C+I+A；Dependability = 可用、可靠、safety、完整、可维护；交集是 A 和 I。</li><li>隔离需要权限更高的安全监视器；最小权限；分隔 = 隔离 + 最小权限 + 拆小组件。</li><li>Bug 变成漏洞需三条件：系统有缺陷、攻击者能接触、攻击者有能力利用。</li><li>CVSS：Base（厂商）/ Temporal / Environmental（使用者）；会读 AV/AC/PR/UI/S/C/I/A。</li></ul>
+<h3>自测题 <span class="muted" style="font-size:.8rem;font-weight:400">点开看答案</span></h3>
+<details class="selftest"><summary>勒索软件主要威胁 CIA 中哪一项？</summary><div>主要是可用性（数据被锁），威胁公开数据时也涉及机密性。</div></details>
+<details class="selftest"><summary>为什么说 Chromium 的设计体现了 compartmentalization？</summary><div>每个标签页单独进程，渲染引擎在低权限沙箱中：组件小、相互隔离、各自最小权限，一个 bug 只影响一个隔间。</div></details>
+<details class="selftest"><summary>解读 CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:L/A:N。</summary><div>网络可攻击、复杂度低、需高权限、无需用户交互、作用域不变、机密性和完整性低影响、可用性无影响；4.7 Medium。</div></details>
+<details class="selftest"><summary>威胁建模三步是什么？各用什么模型？</summary><div>① 识别组件和交互（数据流图）；② 分析资产、薄弱点、威胁（攻击树）；③ 按影响 × 概率排序。</div></details>
+</div>
+
+<footer class="foot">
+  <span>Software Security · BTU Cottbus‑Senftenberg · WiSe 2026/27 · Prof. Dr. Leen Lambers</span>
+  <nav><a href="ch1-introduction.html">← I. Introduction</a> · <a href="ch3-common-vulnerabilities.html">III. Common vulnerabilities →</a></nav>
+</footer>
+</div>
+<script>
+(function(){var b=document.getElementById('zhtoggle');if(!b)return;var k='zh-notes';
+function set(on){document.body.classList.toggle('nozh',!on);b.setAttribute('aria-pressed',on);b.textContent='中文注释：'+(on?'开':'关');}
+var on=true;try{on=localStorage.getItem(k)!=='off'}catch(e){}set(on);
+b.addEventListener('click',function(){on=!on;set(on);try{localStorage.setItem(k,on?'on':'off')}catch(e){}});})();
+</script>
+<script>
+{
+for(const q of document.querySelectorAll('.box.q')){const a=q.querySelector('.ans');if(!a)continue;q.classList.add('fold');
+const b=document.createElement('button');b.type='button';b.className='ansbtn';b.textContent='显示答案';b.setAttribute('aria-expanded','false');
+b.addEventListener('click',()=>{const o=q.classList.toggle('open');b.textContent=o?'隐藏答案':'显示答案';b.setAttribute('aria-expanded',o);});a.before(b);}
+}
+</script>
+</body>
+</html>

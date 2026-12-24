@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🛡️ Software Security 讲义 · 目录 Lecture Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="notes.css">
+<style>
+  .chapters { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .chap { display: grid; grid-template-columns: 4.2rem 1fr; gap: 1rem; align-items: start;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.2rem;
+    text-decoration: none; color: var(--ink); transition: border-color .15s; }
+  .chap:hover, .chap:focus-visible { border-color: var(--accent); outline: none; }
+  .chap .roman { font-family: var(--font-display); font-weight: 700; font-size: 2.2rem; line-height: 1; color: var(--accent); }
+  .chap h2 { border: 0; padding: 0; margin: 0 0 .25rem; font-size: 1.2rem; }
+  .chap p { margin: .2rem 0 0; font-size: .9rem; color: var(--ink-soft); min-width: 0; }
+  .chap .when { font-family: var(--font-mono); font-size: .75rem; color: var(--ink-soft); }
+  .chap div { min-width: 0; }
+  .chap.game { background: #ffcd38; border-color: #ffcd38; color: #10292d; align-items: center; font-family: var(--font-body), var(--font-zh); }
+  .chap.game img { width: 100%; height: auto; }
+  .chap.game p, .chap.game .when { color: #33474a; }
+  .upcoming { margin-top: 1.5rem; font-size: .88rem; color: var(--ink-soft); }
+  .legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .legend span { font-size: .78rem; padding: .2rem .6rem; border-left: 3px solid; border-radius: 0 4px 4px 0; }
+  @media (prefers-reduced-motion: reduce) { .chap { transition: none; } }
+</style>
+
+</head>
+<body>
+<div class="page">
+<nav class="topnav" aria-label="Site"><a href="../index.html">← 软件安全复习站</a></nav>
+  <header class="ch-head">
+    <div class="ch-mark">BTU Cottbus‑Senftenberg · WiSe 2026/27</div>
+    <h1>Software Security Notes</h1>
+    <div class="meta">
+      <span><b>Lecturer</b> Prof. Dr. Leen Lambers</span>
+      <span><b>Lectures</b> 12 Oct – 14 Dec 2026 (10 sessions)</span>
+      <span><b>Exam</b> 12 Mar 2027</span>
+    </div>
+  </header>
+
+  <p>Chapter‑by‑chapter study notes built from the weekly lecture slides. Each chapter collects definitions, examples, prevention advice and the in‑class (Pingo) questions with suggested answers. <span style="font-family:var(--font-zh)">每一节都附有中文注释（紫色框），可在章节页顶部开关。每章末尾有“必记 &amp; 自测”，课堂题答案默认折叠，点“显示答案”再看。</span></p>
+  <div class="legend" aria-label="Box types">
+    <span style="background:var(--def-bg);border-color:var(--def-edge)">Definition</span>
+    <span style="background:var(--q-bg);border-color:var(--q-edge)">In‑class question + answer</span>
+    <span style="background:var(--atk-bg);border-color:var(--atk-edge)">Attack scenario / example</span>
+    <span style="background:var(--ok-bg);border-color:var(--ok-edge)">Prevention</span>
+    <span style="background:var(--zh-bg);border-color:var(--zh-edge);font-family:var(--font-zh)">中文注释</span>
+  </div>
+
+  <div class="chapters">
+    <a class="chap game" href="game/index.html">
+      <img src="game/thief.svg" alt="" width="68" height="87">
+      <div><h2>复习游戏：守住金库</h2><span class="when">Ch. I–V · slides 1–433</span>
+      <p>78 questions in 13 levels, attack trees and data flow diagrams to solve by hand, a mock exam and spaced review.</p></div>
+    </a>
+    <a class="chap" href="ch1-introduction.html">
+      <span class="roman">I</span>
+      <div><h2>Introduction</h2><span class="when">12 Oct · slides 1–36</span>
+      <p>Course organisation, policy vs. mechanism, software security, DevSecOps, safety vs. security, OWASP / CVE / CWE.</p></div>
+    </a>
+    <a class="chap" href="ch2-principles.html">
+      <span class="roman">II</span>
+      <div><h2>Software and System Security Principles</h2><span class="when">19 Oct · slides 37–64</span>
+      <p>CIA triad, dependability, isolation, least privilege, compartmentalization, threat models, bug vs. vulnerability, CVSS.</p></div>
+    </a>
+    <a class="chap" href="ch3-common-vulnerabilities.html">
+      <span class="roman">III</span>
+      <div><h2>Common Vulnerabilities</h2><span class="when">26 Oct, 2 Nov · slides 65–157</span>
+      <p>Web apps, the OWASP Top 10 2025 from A10 to A01 with scenarios, CWEs and prevention, OWASP Mobile Top 10.</p></div>
+    </a>
+    <a class="chap" href="ch4-detecting-vulnerabilities.html">
+      <span class="roman">IV</span>
+      <div><h2>Detecting Vulnerabilities</h2><span class="when">9 Nov – 7 Dec · slides 158–376</span>
+      <p>Failure/fault/error, RIPR, soundness vs. completeness, ASVS, penetration testing, SAST, DAST, fuzzing, symbolic execution, coverage, SCA, secure code review, logging &amp; monitoring.</p></div>
+    </a>
+    <a class="chap" href="ch5-preventing-vulnerabilities.html">
+      <span class="roman">V</span>
+      <div><h2>Preventing Vulnerabilities</h2><span class="when">14 Dec · slides 378–433 · in progress</span>
+      <p>Security requirements, safety vs. security, CAPEC, quality scenarios, use &amp; misuse cases, attack trees, data flow diagrams, STRIDE.</p></div>
+    </a>
+    <a class="chap" href="glossary.html">
+      <span class="roman" style="font-family:var(--font-zh);font-size:1.5rem">术</span>
+      <div><h2>Glossary · 术语表</h2><span class="when">all chapters</span>
+      <p>About 60 key terms in English and Chinese with a one‑line explanation, searchable and linked to the section.</p></div>
+    </a>
+  </div>
+
+  <p class="upcoming">Still to come in the lecture: V.2 Secure design, VI. Managing vulnerabilities, VII. Conclusion.</p>
+</div>
+</body>
+</html>
