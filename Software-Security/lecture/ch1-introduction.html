@@ -88,6 +88,9 @@
 <p>The 4‑part project teaches how to discover vulnerabilities in a <strong>System‑Under‑Test (SUT)</strong>: perform all types of security testing, understand secure design and coding, write and understand security requirements, and assess security risk. It follows [Elder+21], a course structured around the OWASP ASVS.</p>
 <p><strong>SUT 2026: OWASP Juice Shop</strong>, an intentionally insecure open‑source web shop for security training with many hacking challenges. Stack: Angular, Node.js, SQLite; written in TypeScript/JavaScript. It can also serve as a test target for security scanners.</p>
 
+<div class="box atk"><span class="tag">Example · why it matters (slide 33)</span>
+  <p>“Your doctor’s office might be bugged”: ambient AI scribes listen to the conversation between patient and physician, write the clinical note and feed it into billing. Where is the recording stored, who can access it, and does it comply with health data laws (HIPAA)? Software now sits inside situations that used to be private.</p>
+</div>
 <h2 id="security"><span class="num">2</span>Security: policy vs. mechanism <span class="slides">slides 19–20</span></h2>
 <div class="box zh"><span class="tag">中文注释</span><p><b>安全 = 策略（policy）+ 机制（mechanism）</b>。策略规定“要保护什么、允许什么”，机制规定“怎么去执行”。9/11 例子：安检人员把枪和炸药都拦下了（机制正常），但当时规定允许带 3 英寸以下的刀 —— 问题出在<b>策略</b>本身。考试常考：判断一个失败属于策略失败还是机制失败。</p></div>
 <div class="box def"><span class="tag">Definition · Security [Payer21]</span>
@@ -168,6 +171,7 @@
   <p>The entry for an attacker to carry out an attack: an opening in the defenses that allows the attacker to gain unintended access.</p>
 </div>
 
+<div class="box zh ex"><span class="tag">讲解 · 攻击向量 vs. 攻击面</span><p>课件只给了 attack vector 的定义。复习时可以这样区分：<b>attack vector</b> 是一条具体的进入路径（例如“通过登录表单做 SQL 注入”）；<b>attack surface</b> 是所有可能入口的<b>集合</b>（前门、后门、窗户、内鬼）。攻防不对称就体现在这里：防守方要缩小整个攻击面，攻击者只需要其中一条向量。</p></div>
 <h2 id="safety"><span class="num">8</span>Safety vs. security <span class="slides">slides 31–32</span></h2>
 <div class="box zh"><span class="tag">中文注释</span><p>中文都叫“安全”，但英文严格区分：<b>Safety（功能安全）</b>= 系统不对人和环境造成灾难，“保护环境免受系统伤害”；<b>Security（信息安全）</b>= 只有授权者能读取/修改信息，“保护系统免受环境（攻击者）伤害”。自动驾驶例子：传感器误判撞人是 safety 问题；黑客远程控制汽车是 security 问题（并可能进一步引发 safety 问题）。</p></div>
 <div class="tw"><table>

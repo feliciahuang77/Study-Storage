@@ -189,3 +189,6 @@ details.selftest > div { margin-top: .35rem; padding: .5rem .8rem; background: v
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media print { .ansbtn { display: none; } .q.fold .ans { display: block; } details.selftest > div { display: block; } }
 details.selftest summary { overflow-wrap: anywhere; }
+/* 讲解 boxes: longer Chinese explanations added for self-study */
+.zh.ex { border-left-width: 4px; }
+.zh.ex .tag { letter-spacing: .08em; }
