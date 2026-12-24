@@ -822,6 +822,48 @@ div.zhx{border-left:2px solid rgba(232,180,82,.45);padding-left:10px;margin-top:
 .dmin{color:inherit;font:inherit;padding:4px 6px 4px 0;min-height:32px;text-align:left}
 #dock.min .qq,#dock.min .tapnote,#dock.min .seqv{display:none}#dock.min .ask{margin-bottom:6px}
 @media (max-width:520px){#dock .qq{max-height:24vh;overflow-y:auto}.qq .zhx{font-size:.76em;margin-top:2px}.xsort .xpool{display:grid;grid-template-columns:1fr 1fr;gap:5px}.xsort .xpool .xchip{font-size:.78rem;padding:4px 6px}.xsort .xpool em{grid-column:1/-1}}
+
+/* designer's desk */
+.evline{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.evera{flex:1 0 92px;min-width:92px;border:1.5px solid var(--line2);border-radius:10px;padding:6px 7px;background:#1c1411;font-size:.78rem;display:flex;flex-direction:column;gap:2px;position:relative}
+.evera b{color:var(--gold);font-size:.8rem}.evera.now{border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,164,65,.25)}.evera.fut{opacity:.55}
+.evera .zhx{display:block}
+.evstamp{font-style:normal;font-size:.7rem;line-height:1.25;color:#ff9aa3;border:1.5px solid #ff9aa3;border-radius:6px;padding:1px 4px;margin-top:3px;transform:rotate(-2deg);align-self:flex-start}
+.evstamp.ok{color:#9fe8d8;border-color:#5fdcc2}
+.evarr{align-self:center;color:var(--mute);flex:0 0 auto}
+.evcard{border:1.5px solid var(--line2);border-radius:14px;padding:10px;background:#160f0c;margin-top:6px}
+.evwho{font-weight:600;color:var(--gold);margin-bottom:4px}.evctx{font-size:.92rem;line-height:1.5;margin-bottom:8px}
+.evbp{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;justify-content:center;margin:6px 0}
+.evslot{position:relative;flex:1 1 140px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;border:2px dashed var(--line2);border-radius:12px;background:#21170f}
+.evslot>em{font-style:normal;font-size:.75rem;color:var(--mute);text-align:center}
+.evslot.full{border-style:solid}.evslot.ok{border-color:#5fdcc2;background:#12302a}.evslot.no{border-color:#ff7a6b;background:#3a1714}
+.evq{font-size:1.4rem;color:var(--line2)}
+.evtile{max-width:100%;text-align:center;line-height:1.3;white-space:normal}.evtile small.zhx{display:block;font-size:.72em;opacity:.8}
+.evpool{margin-top:4px}
+.evtest{margin-top:8px;text-align:center}.evres{text-align:left;margin-top:8px;padding:8px 10px;border-radius:10px;font-size:.9rem;line-height:1.5}
+.evres.no{background:#3a1714;border:1px solid #ff7a6b}.evres.ok{background:#12302a;border:1px solid #5fdcc2}
+/* exercise replays */
+.exhd{display:inline-block;font-size:.78rem;color:#1a120c;background:var(--gold);border-radius:6px;padding:2px 8px;margin-bottom:6px;font-weight:600}
+.pfsq{display:grid;grid-template-columns:repeat(5,minmax(0,52px));gap:4px;justify-content:center;margin:8px auto}
+.pfc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line2);border-radius:8px;background:#21170f;font-weight:600;font-size:.95rem}
+.pfc.in{background:#3a4a6a;border-color:#8fb4ff}.pfc.out{background:#5a3a12;border-color:var(--gold)}
+.pfpairs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.pfpairs span{font-family:var(--mono,monospace);padding:2px 6px;border-radius:6px;border:1px solid var(--line2)}.pfpairs span.on{background:#3a4a6a;border-color:#8fb4ff}
+.hillx{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0}.hillx small{display:block;text-align:center;color:var(--mute);font-size:.75rem;margin-bottom:2px}
+.mtx{border-collapse:collapse;margin:0 auto}.mtx td,.mtx th{border:1px solid var(--line2);padding:4px 7px;text-align:center;font-family:var(--mono,monospace);font-size:.9rem}
+.mtx tr.on td,.mtx td.on,.mtx th.on{background:#3a4a6a}.mtx td.hit{background:var(--gold);color:#1a120c;font-weight:700}
+.mtx.sm td,.mtx.sm th{padding:2px 4px;font-size:.74rem}.sbx2{overflow-x:auto;margin:6px 0}
+.impl{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.15rem;margin:10px 0}.impl span{border:1.5px solid var(--line2);border-radius:8px;padding:4px 10px}.impl .ok{color:#5fdcc2}.impl .no{color:#ff7a6b}
+.xbins.x2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.padbar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1.5px solid var(--line2);font-size:.7rem;margin-top:8px}.padbar>div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;color:#f2e6cf}
+.padbar.sc{height:22px;margin-top:4px}.padbar.sc>div{background:#1c1411;border-right:1px dashed var(--line2)}
+/* exercise map */
+.exmap .emsec{border:1.5px solid var(--line2);border-radius:12px;padding:6px 10px;margin:8px 0;background:#160f0c}.exmap summary{cursor:pointer;padding:4px 0}
+.emrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 0;border-top:1px dashed var(--line2)}.emq{flex:1 1 220px;font-size:.92rem}.emls{display:flex;flex-wrap:wrap;gap:5px;flex:2 1 260px}
+.emlv{font-size:.8rem;padding:4px 8px;border-radius:8px;border:1.5px solid var(--line2);background:#21170f;color:var(--ink);min-height:32px}.emlv.got{border-color:#5fdcc2}.emlv.orig{border-color:var(--gold)}
+.emnote{font-size:.85rem;color:var(--mute);text-align:center}
+.emx{font-size:.78rem;color:var(--mute);padding:4px 6px}
+.unlkd{opacity:.65;cursor:default}
+.evslot .ktile{font-family:inherit;font-weight:500}
 </style>
 </head>
 <body>
@@ -1251,7 +1293,7 @@ function submit(raw) {
 function route() {
  const h = location.hash.slice(1);
  closeModal();
- if (h === 'relics') relicsPage(); else if (h === 'clues') cluesPage(); else if (h === 'terms') termsPage(); else if (h === 'ach') achPage(); else if (h === 'exam') examPage(); else if (h === 'plan') planPage();
+ if (h === 'relics') relicsPage(); else if (h === 'clues') cluesPage(); else if (h === 'terms') termsPage(); else if (h === 'ach') achPage(); else if (h === 'exam') examPage(); else if (h === 'plan') planPage(); else if (h === 'exmap') exmapPage();
  else if (h.startsWith('r-')) realm(h.slice(2));
  else if (h.startsWith('l-')) play(h.slice(2));
  else home();
@@ -1275,7 +1317,7 @@ const biJ = (en, zh, inl) => { if (en == null || en === '') return zh == null ? 
 const bi = (zh, en, inl) => biJ(en, zh, inl);
 const biL = (o, inl) => o ? (Array.isArray(o) ? biJ(o[1], o[0], inl) : o) : '';
 
-const TAGS = { '加密': 'encrypt', '解密': 'decrypt', '攻击': 'attack', '拓展': 'extra', '概念': 'concepts', '运算': 'compute', '密钥生成': 'key gen', '密钥交换': 'key exchange', '暴力破解': 'brute force', '暴力': 'brute force', '完美保密': 'perfect secrecy', '密钥': 'keys' };
+const TAGS = { '原题': 'exercise', '设计': 'design', '证明': 'proof', '推导': 'derive', '加密': 'encrypt', '解密': 'decrypt', '攻击': 'attack', '拓展': 'extra', '概念': 'concepts', '运算': 'compute', '密钥生成': 'key gen', '密钥交换': 'key exchange', '暴力破解': 'brute force', '暴力': 'brute force', '完美保密': 'perfect secrecy', '密钥': 'keys' };
 const tagT = t => isEN() ? (TAGS[t] || t) : t;
 
 const REALM_EN = {
@@ -1422,7 +1464,8 @@ const lvName = l => ENof(l).name || l.name, lvNameZh = l => l.name && /[\u3400-\
 const lvBlurb = l => biJ(ENof(l).blurb || l.blurb || '', l.blurb, 1), lvStory = l => biJ(ENof(l).story || l.story || '', l.story), lvBrief = l => biJ(ENof(l).brief || l.brief || '', l.brief);
 const lvTags = l => l.tags || [];
 const lvAfter = (l, p) => { const e = ENof(l).after, z = l.after; p = p || (l.gen ? l.gen(0) : {}); const E = e ? withLang('en', () => e(p)) : z ? withLang('en', () => z(p)) : '', Z = z ? withLang('zh', () => z(p)) : ''; return biJ(E, Z) };
-const roomOpen = rid => { const j = REALMS.findIndex(r => r.id === rid); return j === 0 || keyOf(REALMS[j - 1].id) || (SAVE.forced || {})[rid] || lvIn(rid).some(l => SAVE.stars[l.id]) };
+/* no chamber is ever locked: Felicia revises on several devices and wants to jump anywhere (keys stay as rewards) */
+const roomOpen = rid => !!realmOf(rid);
 const keysN = () => REALMS.filter(r => keyOf(r.id)).length;
 const relicsN = () => LV.filter(l => SAVE.stars[l.id]).length;
 const achName = a => a.room ? tt(`逃出${realmOf(a.room).name}`, `Out of the ${REALM_EN[a.room][0]}`) : pickL(a.n);
@@ -1689,10 +1732,10 @@ function home() {
  <p class="rule">${tt('每间密室有四面墙，左右滑动或点箭头转身。<b>架子</b>上的物件是谜题，解开得到遗物；在场景里找<b>火柴</b>点亮蜡烛，烛光会照出藏起来的<b>铜钥匙</b>；钥匙开抽屉、<b>放大镜</b>照铭文、翻开<b>画框</b>，能找到 3 条<b>线索</b>；箱子上的<b>密码锁</b>藏着一页日记。过一半谜题、找齐 3 条线索就拿到房间<b>钥匙</b>，但开门前还得闯过<b>蚀影</b>的限时考验。文字里<span class="tdemo">发金光</span>的是专有名词：点一下听英文读音，并收进线索簿的“术语”页。', 'Each chamber has four walls: swipe or tap the arrows to turn. Objects on the <b>shelves</b> are puzzles that win relics. Find <b>matches</b> to light the candle, and its light shows where the <b>brass key</b> hides; the key opens the drawer, the <b>lens</b> reads the inscription, the <b>painting</b> tilts, giving 3 <b>clues</b>; the chest’s <b>combination lock</b> guards a diary page. Solve half the puzzles and find the 3 clues to earn the room’s <b>key</b>, then get past the <b>Blot</b>’s timed trial at the door. Words that <span class="tdemo">glow gold</span> are technical terms: tap one to hear it read aloud and keep it in the clue book’s Terms page.')}</p></details>
  <div class="stats"><div><b>${keysN()}/${REALMS.length}</b><span>${tt('房间钥匙', 'keys')}</span></div><div><b>${done}/${LV.length}</b><span>${tt('遗物', 'relics')}</span></div><div><b>${cluesN()}/${REALMS.length * 3}</b><span>${tt('线索', 'clues')}</span></div><div><b>${got}/${tot}</b><span>${tt('魂火', 'flames')}</span></div></div>
  <div class="ctl"><button class="btn" data-go="#relics">${ART.relic('chalice', 22)}${tt('遗物柜', 'Relics')}</button><button class="btn" data-go="#clues">${ART.relic('scroll', 22)}${tt('线索簿', 'Clue book')} <small>${tt('术语', 'terms')} ${termsN()}/${TERMS.length}</small></button><button class="btn" data-go="#ach">${ART.relic('crest', 22)}${tt('成就', 'Achievements')} ${achN}/${ACH.length}</button></div>
- <div class="ctl exhome"><button class="btn go" data-go="#exam">${ART.relic('hourglass', 22)}${tt('模拟考场', 'Mock exam')}${SAVE.exam && !SAVE.exam.done ? ` <small>${tt('进行中', 'in progress')}</small>` : ''}</button><button class="btn" data-go="#plan">${ART.relic('clock', 22)}${tt('复习计划 · 问题清单', 'Study plan · questions')}${(SAVE.asks || []).filter(q => !q.done).length ? ` <small>${(SAVE.asks || []).filter(q => !q.done).length}</small>` : ''}</button></div>
+ <div class="ctl exhome"><button class="btn go" data-go="#exam">${ART.relic('hourglass', 22)}${tt('模拟考场', 'Mock exam')}${SAVE.exam && !SAVE.exam.done ? ` <small>${tt('进行中', 'in progress')}</small>` : ''}</button><button class="btn" data-go="#exmap">${ART.relic('scroll', 22)}${tt('Exercise 对照表', 'Exercise map')}</button><button class="btn" data-go="#plan">${ART.relic('clock', 22)}${tt('复习计划 · 问题清单', 'Study plan · questions')}${(SAVE.asks || []).filter(q => !q.done).length ? ` <small>${(SAVE.asks || []).filter(q => !q.done).length}</small>` : ''}</button></div>
  <h2 class="sect">${tt('冥府地图', 'Map of the Crypta')}</h2>
  <div class="path" id="mpath"><div class="wtok" id="wtok">${walkerSVG()}</div>${REALMS.map((r, j) => { const ls = lvIn(r.id), n = ls.filter(l => SAVE.stars[l.id]).length, open = roomOpen(r.id), key = keyOf(r.id), esc = lvIn(r.id).every(l => SAVE.stars[l.id]); return `<button class="room ${open ? '' : 'locked'} ${key ? 'haskey' : ''}" style="--c:${r.c}" data-room="${r.id}"><div class="dr">${ART.relic('door', 58)}${open ? '' : `<span class="pl">${ART.padlock()}</span>`}</div><div class="tx"><div class="no">${tt('第 ' + (j + 1) + ' 间', 'Chamber ' + (j + 1))}</div><h3>${rName(r)} <small class="zhx" lang="zh">${r.name}</small></h3><div class="s">${biJ(rSub(r), r.sub, 1)}</div><div class="badges"><span>${ART.relic('star', 16)} ${n}/${ls.length}</span><span>${ART.relic('scroll', 16)} ${cluesOf(r.id).length}/3</span><span class="${key ? 'k on' : 'k'}">${ART.relic('key', 16)} ${key ? tt('钥匙到手', 'key won') : tt('未得钥匙', 'no key yet')}</span>${esc ? `<span class="k on">${tt('全通', 'cleared')}</span>` : ''}</div></div></button>${j < REALMS.length - 1 ? '<div class="step" aria-hidden="true"></div>' : ''}` }).join('')}</div>
- <div class="ctl" style="margin-top:18px"><button class="btn" id="rnd">${tt('随机挑一关', 'Random level')}</button>${bgmBtn()}<button class="btn" id="snd" aria-pressed="${sndOn()}">${sndOn() ? tt('🔔 音效：开', '🔔 Sound: on') : tt('🔕 音效：关', '🔕 Sound: off')}</button>${langBtn()}</div>
+ <div class="ctl" style="margin-top:18px"><button class="btn" id="rnd">${tt('随机挑一关', 'Random level')}</button>${bgmBtn()}<button class="btn" id="snd" aria-pressed="${sndOn()}">${sndOn() ? tt('🔔 音效：开', '🔔 Sound: on') : tt('🔕 音效：关', '🔕 Sound: off')}</button>${langBtn()}${SAVE.unlockAll ? `<span class="btn unlk unlkd" aria-disabled="true">🔓 ${tt('已全部解锁', 'Everything unlocked')}</span>` : `<button class="btn unlk" id="unlk">🔓 ${tt('一键解锁全部', 'Unlock everything')}</button>`}</div>
  <p class="foot">${tt('内容依据 ICS 课程讲义、第 1–9 周笔记和练习课 Ex1–Ex6。进度只保存在这台设备的浏览器里。', 'Based on the ICS lecture slides, week 1–9 notes and Exercises 1–6. Progress is saved only in this browser.')}</p>`;
  view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
  view.querySelectorAll('[data-room]').forEach(b => b.onclick = () => {
@@ -1703,6 +1746,7 @@ function home() {
   $('#mforce').onclick = () => { (SAVE.forced = SAVE.forced || {})[rid] = 1; persist(); closeModal(); location.hash = '#r-' + rid };
  });
  $('#rnd').onclick = () => { const l = pick(LV); location.hash = '#l-' + l.id };
+ const ub = $('#unlk'); if (ub) ub.onclick = () => { const m = modal(`<h3>🔓 ${tt('一键解锁全部', 'Unlock everything')}</h3><p>${biJ('Every chamber is already open. This also hands you every room key, opens all drawers and chests, lights the candles and fills the clue book, so you can revise anything on this device right away. Your stars (relics) stay as they are: they still come only from solving levels.', '所有房间本来就开着。这一步还会把每间房的钥匙给你，打开所有抽屉和箱子、点亮蜡烛、填满线索簿，方便换了设备也能马上复习任何内容。魂火和遗物不变，仍然要靠解题获得。')}</p><div class="acts"><button class="btn go" id="unlkok">${tt('解锁', 'Unlock')}</button><button class="btn" id="unlkno">${tt('取消', 'Cancel')}</button></div>`); m.querySelector('#unlkno').onclick = closeModal; m.querySelector('#unlkok').onclick = () => { unlockAll(); closeModal(); fanfare(); toast(tt('全部解锁了', 'Everything is unlocked'), 'key'); home() } };
  $('#snd').onclick = () => { SAVE.snd = !sndOn(); persist(); if (sndOn()) chime(true); home() };
  bindLang(); bindBgm(); placeWalker(SAVE.at || 'classic', false);
 }
@@ -1831,6 +1875,13 @@ function walkMap(rid, go) {
  t.classList.add('walking'); placeWalker(rid, true);
  if (sndOn()) [0, .2, .4, .6].forEach(d => tone(110, .06, 'triangle', .05, d));
  setTimeout(() => { t.classList.remove('walking'); go() }, 800);
+}
+
+/* “Unlock everything”: keys, drawers, chests, candles, trials and clues for every chamber (stars are untouched) */
+function unlockAll() {
+ SAVE.unlockAll = 1; const K = SAVE.keys = SAVE.keys || {};
+ REALMS.forEach(r => { K[r.id] = 1; sv('rk')[r.id] = 2; sv('lit')[r.id] = 1; sv('chest')[r.id] = 1; sv('trial')[r.id] = 1; const f = cluesOf(r.id); [0, 1, 2].forEach(k => { if (!f.includes(k)) f.push(k) }) });
+ Object.assign(sv('inv'), { match: 1, lens: 1 }); persist();
 }
 
 /* ===== 3.0 · per-room data for the explorable chambers: hiding places, chest riddles, diary pages, shadow trials ===== */
@@ -1971,12 +2022,12 @@ function wall0(rid) {
 /* wall 1: the bookcase with every puzzle of the room */
 function wall1(rid) {
  const r = realmOf(rid), ls = lvIn(rid), lit = isLit(rid), bItem = spotItem(rid, 'book');
- const xs = [60, 133, 206, 279], ys = [124, 218, 312];
- const objs = ls.slice(0, 12).map((l, j) => { const x = xs[j % 4], y = ys[Math.floor(j / 4)], s = SAVE.stars[l.id] || 0; return `<g class="obj ${s ? 'got' : ''}" data-lv="${l.id}" role="button" tabindex="0" aria-label="${j + 1}. ${lvName(l)}"><ellipse cx="${x}" cy="${y + 2}" rx="26" ry="5" fill="#000" opacity=".45"/>${s ? `<circle cx="${x}" cy="${y - 24}" r="26" fill="${r.c}" opacity=".18"/>` : ''}<g transform="translate(${x - 22} ${y - 48})"><svg width="44" height="44" viewBox="0 0 48 48" class="${s ? '' : 'dim'}">${ART.relicRaw(META[l.id].ic)}</svg></g><circle cx="${x + 22}" cy="${y - 50}" r="9" fill="#120b0a" stroke="${r.c}" stroke-width="1.5"/><text x="${x + 22}" y="${y - 46}" text-anchor="middle" font-size="11" fill="${r.c}" font-family="Georgia,serif">${j + 1}</text>${[0, 1, 2].map(k => `<circle cx="${x - 8 + k * 8}" cy="${y + 12}" r="2.6" fill="${k < s ? '#ffb347' : '#3a2a20'}"/>`).join('')}${hit(x - 33, y - 62, 66, 80)}</g>` }).join('');
+ const C = ls.length > 12 ? 5 : 4, xs = C === 5 ? [52, 116, 180, 244, 308] : [60, 133, 206, 279], ys = [124, 218, 312];
+ const objs = ls.slice(0, 3 * C).map((l, j) => { const x = xs[j % C], y = ys[Math.floor(j / C)], s = SAVE.stars[l.id] || 0; return `<g class="obj ${s ? 'got' : ''}" data-lv="${l.id}" role="button" tabindex="0" aria-label="${j + 1}. ${lvName(l)}"><ellipse cx="${x}" cy="${y + 2}" rx="26" ry="5" fill="#000" opacity=".45"/>${s ? `<circle cx="${x}" cy="${y - 24}" r="26" fill="${r.c}" opacity=".18"/>` : ''}<g transform="translate(${x - 22} ${y - 48})"><svg width="44" height="44" viewBox="0 0 48 48" class="${s ? '' : 'dim'}">${ART.relicRaw(META[l.id].ic)}</svg></g><circle cx="${x + 22}" cy="${y - 50}" r="9" fill="#120b0a" stroke="${r.c}" stroke-width="1.5"/><text x="${x + 22}" y="${y - 46}" text-anchor="middle" font-size="11" fill="${r.c}" font-family="Georgia,serif">${j + 1}</text>${[0, 1, 2].map(k => `<circle cx="${x - 8 + k * 8}" cy="${y + 12}" r="2.6" fill="${k < s ? '#ffb347' : '#3a2a20'}"/>`).join('')}${hit(x - 33, y - 62, 66, 80)}</g>` }).join('');
  const books = [[24, 14, '#5a2a2a'], [36, 18, '#2a3a5a'], [50, 12, '#3a4a2a'], [64, 16, '#5a4a2a'], [246, 15, '#2a3a5a'], [260, 13, '#4a2a4a'], [272, 18, '#5a2a2a']].map(([x, w, c]) => `<rect x="${x}" y="${36 - 24}" width="${w}" height="24" fill="${c}" stroke="#000" stroke-width="1.5"/>`).join('');
  return `${wallBG(rid, 1)}<rect x="14" y="36" width="332" height="294" rx="6" fill="#2a1a12" stroke="#000" stroke-width="3"/><rect x="24" y="46" width="312" height="276" fill="#140c09"/>${ys.map(y => `<rect x="20" y="${y + 4}" width="320" height="10" fill="#3a2418" stroke="#000" stroke-width="2"/>`).join('')}${books}
  <g data-spot="book" role="button" aria-label="${tt('书堆', 'books')}"><g transform="rotate(14 300 36)"><rect x="292" y="6" width="16" height="30" fill="#7a2a1a" stroke="#000" stroke-width="1.5"/><path d="M295 12h10" stroke="#d9a441"/></g>${bItem && lit ? glint(300, 20) : ''}${hit(284, 0, 40, 40)}</g>
- ${objs}${ls.length > 12 ? `<text x="180" y="342" text-anchor="middle" font-size="11" fill="#b9a585">+${ls.length - 12}</text>` : ''}${wallEdge(1)}`;
+ ${objs}${ls.length > 3 * C ? `<text x="180" y="342" text-anchor="middle" font-size="11" fill="#b9a585">+${ls.length - 3 * C}</text>` : ''}${wallEdge(1)}`;
 }
 /* wall 2: the painting (clue 0), the cabinet with a locked drawer (clue 1), a vase and a rug */
 function wall2(rid) {
@@ -2108,7 +2159,7 @@ function wireRoom(rid) {
  const ch = q1('[data-chest]'); if (ch) ch.onclick = () => chestLock(rid, redraw);
  const door = q1('[data-door]'); if (door) door.onclick = () => {
   const j = REALMS.findIndex(r => r.id === rid), nx = REALMS[j + 1];
-  if (!keyOf(rid)) { clunk(); const ls = lvIn(rid); toast(tt(`门锁着：还差 ${Math.max(0, Math.ceil(ls.length / 2) - ls.filter(l => SAVE.stars[l.id]).length)} 个谜题、${3 - cluesOf(rid).length} 条线索`, `Locked: ${Math.max(0, Math.ceil(ls.length / 2) - ls.filter(l => SAVE.stars[l.id]).length)} puzzles and ${3 - cluesOf(rid).length} clues to go`), 'lock'); return }
+  if (!keyOf(rid)) { const ls = lvIn(rid); toast(tt(`门锁着：还差 ${Math.max(0, Math.ceil(ls.length / 2) - ls.filter(l => SAVE.stars[l.id]).length)} 个谜题、${3 - cluesOf(rid).length} 条线索`, `Locked: ${Math.max(0, Math.ceil(ls.length / 2) - ls.filter(l => SAVE.stars[l.id]).length)} puzzles and ${3 - cluesOf(rid).length} clues to go`) + tt('。门没锁，先去下一间复习吧', '. The door is open anyway: go on revising'), 'key'); tick(); location.hash = nx ? '#r-' + nx.id : '#home'; return }
   if (!sv('trial')[rid]) { shadowTrial(rid, () => { fanfare(); storyModal(rid, nx) }); return }
   fanfare(); storyModal(rid, nx);
  };
@@ -5023,6 +5074,526 @@ EN.hmackit = { bi: 1, name: 'Design lab: build an HMAC', blurb: 'Assemble HMAC�
 META.hmackit = { relic: ['双层封印', 'The Double Seal'], ic: 'seal', real: ['HMAC 由 Bellare、Canetti、Krawczyk 在 1996 年提出，现在是 RFC 2104 / FIPS 198 标准；TLS 1.2 的 PRF 和 TLS 1.3 的 HKDF 都建立在 HMAC 上。', 'Bellare, Canetti and Krawczyk proposed HMAC in 1996; it is now RFC 2104 / FIPS 198, and both TLS 1.2’s PRF and TLS 1.3’s HKDF are built on it.'], link: ['另一条路：干脆换一种不会被续写的结构 → 海绵。', 'The other way out: a construction that cannot be extended at all → the sponge.'] };
 WHY.hmackit = ['把钥匙和信写在一起哈希一次，看着很安全，可 MD 结构把最后的状态整个交了出去，别人就能接着写。我们的办法不是换哈希，而是在外面再包一层带钥匙的哈希：里面的状态被再搅一次，永远不露面。两层用不同的垫片，好让它们像两把不相干的钥匙。', 'Hashing the key and the letter together once looks safe, but Merkle–Damgård hands over its final state, so anyone can keep writing. Our fix was not a new hash but one more keyed hash around it: the inner state is stirred again and never shown. The two layers use different pads so they act like two unrelated keys.'];
 
+/* ===== Designer's desk: replay how cryptography was designed, era by era =====
+   Each era: a year, a designer, the problem of the time and the techniques already known.
+   You assemble the design from those parts, then stress-test it and see what the next designer had to fix. */
+
+const EVO_T = a => tt(a[0], a[1]);
+const evoTile = (id, a, cls = '') => `<button class="xchip ktile evtile ${cls}" data-drag="${id}">${biL(a, 1)}</button>`;
+function evoLv(c) {
+ const E = c.eras, n = E.length;
+ lv({
+  id: c.id, realm: c.realm, before: c.before, name: c.name[0], tags: c.tags, blurb: c.blurb[0], story: c.story[0], brief: c.brief[0],
+  gen() { return { s: E.map(() => ({})), hit: {}, act: {}, val: () => 1 } },
+  steps: p => E.flatMap((er, e) => [
+   { k: 'act', tag: tt('设计', 'design'), q: EVO_T(er.goal), a: q => er.slots.every(s => q.s[e][s.id] === s.ok), note: tt('每个空位都放好零件后确认', 'Fill every slot, then check'), h: EVO_T(er.h), w: EVO_T(er.w1) },
+   { k: 'ch', tag: tt('压力测试', 'stress test'), q: EVO_T(er.q), o: er.o.map(EVO_T), a: 0, w: EVO_T(er.w), h: tt('先点“🔨 压力测试”看看攻击者会怎么做。', 'Tap “🔨 Stress-test it” first and watch what the attacker does.') }
+  ]),
+  vis(p, i, G) {
+   const done = G && G.done, e = done ? n - 1 : Math.min(n - 1, Math.floor(i / 2)), er = E[e], judged = done || i % 2 === 1, S = p.s[e];
+   const line = `<div class="evline">${E.map((x, j) => { const st = done || j < e ? 'past' : j === e ? 'now' : 'fut'; return `<div class="evera ${st}"><b>${x.yr}</b><span>${st === 'fut' ? '?' : biL(x.title, 1)}</span>${st === 'past' || (j === e && p.hit[j]) ? `<i class="evstamp ${x.good ? 'ok' : ''}">${biL(x.stamp, 1)}</i>` : ''}</div>` }).join('<span class="evarr" aria-hidden="true">→</span>')}</div>`;
+   if (done) return line + `<div class="evcard"><p class="cap">${tt('设计链完成：每一代都在修上一代被攻破的地方。', 'Design chain complete: every generation fixes what broke the one before.')}</p></div>`;
+   const used = Object.values(S);
+   const slots = er.slots.map((s, j) => { const t = S[s.id], tl = t ? er.tiles.find(x => x[0] === t) : null; return `${j ? '<span class="evarr" aria-hidden="true">＋</span>' : ''}<div class="evslot kslot ${t ? 'full' : ''} ${judged && t ? (t === s.ok ? 'ok' : 'no') : ''}" data-drop="s:${s.id}"><em>${biL(s.l, 1)}</em>${tl ? evoTile(tl[0], tl[1], 'in') : `<span class="evq">?</span>`}</div>` }).join('');
+   const tray = judged ? '' : `<p class="cap">${tt('桌上已知的技术（有的是陷阱）：', 'Techniques known on your desk (some are traps):')}</p><div class="xpool kpool evpool" data-drop="pool">${er.tiles.filter(t => !used.includes(t[0])).map(t => evoTile(t[0], t[1])).join('') || `<em>${tt('零件都用上了', 'every part is placed')}</em>`}</div>`;
+   const test = judged ? `<div class="evtest"><button class="btn" data-act="hit:${e}">🔨 ${tt('压力测试：让攻击者试试', 'Stress-test it: let the attacker try')}</button>${p.hit[e] ? `<div class="evres ${er.good ? 'ok' : 'no'}">${biL(er.atk)}</div>` : ''}</div>` : '';
+   return `${line}<div class="evcard evw"><div class="evwho">${er.yr} · ${biL(er.who, 1)}</div><div class="evctx">${biL(er.ctx)}</div><div class="evbp">${slots}</div>${tray}${test}</div>`;
+  },
+  wire(p, G, v) {
+   p.act.hit = e => { p.hit[+e] = 1; E[+e].good ? chime(true) : clunk() };
+   if (G.done || G.i % 2) return;
+   const e = Math.floor(G.i / 2), w = v.querySelector('.evw'); if (!w) return;
+   dnd(w, (id, to) => { const S = p.s[e]; Object.keys(S).forEach(k => { if (S[k] === id) delete S[k] }); if (to !== 'pool') S[to.slice(2)] = id; tick(); rerender() });
+  },
+  after: () => EVO_T(c.after)
+ });
+ p_solve(c.id, (p, G) => { const e = Math.floor(G.i / 2); E[e].slots.forEach(s => { p.s[e][s.id] = s.ok }) });
+ EN[c.id] = { bi: 1, name: c.name[1], blurb: c.blurb[1], story: c.story[1], brief: c.brief[1] };
+ META[c.id] = { relic: c.relic, ic: c.ic, real: c.real, link: c.link };
+ WHY[c.id] = c.why;
+}
+
+/* ---------- 1. symmetric: from Caesar to the stream cipher ---------- */
+evoLv({
+ id: 'evo_sym', realm: 'classic', ic: 'scroll', tags: ['概念', '设计'],
+ name: ['设计师之桌：从凯撒到流密码', 'Designer’s desk: from Caesar to the stream cipher'],
+ blurb: ['站在每个时代设计师的位置，用当时已知的技术拼出新密码，再看它怎么被攻破', 'Stand where each era’s designer stood, build a cipher from what was known, then watch it break'],
+ story: ['卷轴架上压着四张旧图纸，每张都被下一张划掉过。蚀影在旁边写：“每一代都以为自己赢了。”', 'Four old blueprints lie on the scroll rack, each crossed out by the next. The Blot has scribbled beside them: “Every generation thought it had won.”'],
+ brief: ['<p>每个时代两步：<b>① 设计</b>：把桌上的技术拖进设计图的空位（也可以先点零件、再点空位）；<b>② 压力测试</b>：让攻击者试试，再回答它为什么被破、下一代该修什么。</p>', '<p>Two steps per era: <b>① Design</b>: drag techniques from your desk into the blueprint slots (or tap a part, then a slot); <b>② Stress test</b>: let the attacker try, then say why it broke and what the next generation must fix.</p>'],
+ relic: ['划掉的图纸', 'The Crossed-out Blueprints'], real: ['al-Kindi 在 9 世纪写下频率分析；Kasiski 1863 年公开破解维吉尼亚；Vernam 1917 年申请一次一密专利，Shannon 1949 年证明它完美保密；ChaCha20 2008 年发表，现在是 TLS 1.3 的标准算法之一。', 'Al-Kindi described frequency analysis in the 9th century; Kasiski published the Vigenère break in 1863; Vernam patented the one-time pad in 1917 and Shannon proved its perfect secrecy in 1949; ChaCha20 appeared in 2008 and is now a standard TLS 1.3 cipher.'],
+ link: ['同一条线继续：短密钥 + 块变换 → 分组密码。', 'The same thread continues: short key + block transform → block ciphers.'],
+ why: ['我们没有一次就设计对。每一代都是被前一代的失败逼出来的：密钥太少，就加多；密钥重复，就不让它重复；密钥太长，就用短密钥“种”出长密钥流。你记住这条线，就不用死记每个算法。', 'We never got it right at once. Each generation was forced out by the failure of the one before: too few keys, so add more; a repeating key, so stop the repetition; a key too long to ship, so grow a long keystream from a short one. Remember the thread and you need not memorise each cipher.'],
+ after: ['<p>一条线贯穿始终：<b>密钥要够多，而且不能重复用</b>。凯撒败在密钥少，维吉尼亚败在重复，一次一密赢在不重复但太贵，流密码用“短密钥 + nonce → 伪随机密钥流”把它变便宜。</p>', '<p>One thread runs through it all: <b>enough key, never reused</b>. Caesar lost on too few keys, Vigenère on repetition; the one-time pad wins by never repeating but costs too much, and the stream cipher makes it cheap with “short key + nonce → pseudorandom keystream”.</p>'],
+ eras: [
+  { yr: '~50 BC', who: ['罗马将军的书记官', 'a Roman general’s scribe'], title: ['移位', 'The shift'],
+   ctx: ['信使可能被抓。你只有字母表，没有机器，加密必须能心算。', 'Couriers get caught. You have only the alphabet, no machines, and you must encrypt in your head.'],
+   goal: ['设计一个能心算的密码：选“字母怎么变”和“密钥是什么”。', 'Design a cipher you can do in your head: choose how letters change and what the key is.'],
+   slots: [{ id: 'how', l: ['变换', 'Transform'], ok: 'shift' }, { id: 'key', l: ['密钥', 'Key'], ok: 'k1' }],
+   tiles: [['shift', ['每个字母往后数 k 位', 'Shift every letter k places']], ['xor', ['逐位异或（需要二进制）', 'XOR the bits (needs binary)']], ['k1', ['一个数字 k（1–25）', 'One number k (1–25)']], ['shoe', ['把信藏进鞋底', 'Hide the letter in a shoe']]],
+   h: ['当时没有二进制，也不能靠“藏起来”。', 'There is no binary yet, and hiding is not encrypting.'],
+   w1: ['这就是凯撒密码：E(x) = (x + k) mod 26。', 'This is the Caesar cipher: E(x) = (x + k) mod 26.'],
+   stamp: ['被破：试 25 次 / 频率', 'Broken: 25 tries / frequency'],
+   atk: ['攻击者把 25 个 k 都试一遍，第 3 个就读出“ATTACK AT DAWN”。不试也行：密文里最常见的字母多半是 E 移过去的。', 'The attacker tries all 25 values of k; the 3rd already reads “ATTACK AT DAWN”. Even without trying: the most common ciphertext letter is probably a shifted E.'],
+   q: ['这个设计的致命弱点是什么？', 'What is the fatal weakness of this design?'],
+   o: [['密钥只有 25 种，而且同一个字母永远变成同一个字母，频率原样保留', 'Only 25 keys, and a letter always becomes the same letter, so frequencies survive'], ['字母表太长', 'The alphabet is too long'], ['移位没法还原', 'A shift cannot be undone'], ['要用计算机', 'It needs a computer']],
+   w: ['两个病：密钥太少 → 暴力；单表替换 → 频率分析（9 世纪 al-Kindi 就写过）。下一位设计师要同时治这两个。', 'Two diseases: too few keys → brute force; one fixed substitution → frequency analysis (al-Kindi, 9th century). The next designer must cure both.'] },
+  { yr: '1553', who: ['文艺复兴时期的密码师（Bellaso、Vigenère）', 'a Renaissance cipher-maker (Bellaso, Vigenère)'], title: ['多表', 'Many alphabets'],
+   ctx: ['频率分析已经传开。你要让同一个明文字母在不同位置变成不同的密文字母，可密钥还得好记。', 'Frequency analysis is known. The same plaintext letter must become different letters at different positions, yet the key must be easy to remember.'],
+   goal: ['选变换和密钥。', 'Choose the transform and the key.'],
+   slots: [{ id: 'how', l: ['变换', 'Transform'], ok: 'shiftpos' }, { id: 'key', l: ['密钥', 'Key'], ok: 'kw' }],
+   tiles: [['shift', ['所有字母都移同一个 k', 'Shift every letter by the same k']], ['shiftpos', ['第 i 个字母移 kᵢ 位', 'Shift letter i by kᵢ places']], ['kw', ['一个关键词，循环使用', 'A keyword, repeated']], ['rnd', ['和信一样长的随机字母', 'Random letters as long as the letter']]],
+   h: ['“好记”排除了和信一样长的随机字母。', '“Easy to remember” rules out random letters as long as the message.'],
+   w1: ['这就是维吉尼亚：关键词的每个字母给出一个移位。', 'This is Vigenère: each keyword letter gives one shift.'],
+   stamp: ['被破：1863 年 Kasiski', 'Broken: Kasiski, 1863'],
+   atk: ['关键词在循环。相同的字母组在密文里隔着关键词长度的倍数重复出现：量出间距，猜到长度 m，把密文拆成 m 列，每一列都只是一个凯撒。', 'The keyword repeats. Repeated letter groups appear at distances that are multiples of its length: measure the gaps, guess m, split the text into m columns, and each column is just a Caesar.'],
+   q: ['弱点在哪里？', 'Where is the weakness?'],
+   o: [['密钥有周期：知道周期 m 后，它就拆成 m 个凯撒', 'The key is periodic: once m is known it falls apart into m Caesars'], ['关键词太短记不住', 'The keyword is too short to remember'], ['不能解密', 'It cannot be decrypted'], ['字母不够用', 'There are not enough letters']],
+   w: ['问题出在“重复”。那就让密钥永不重复，而且完全随机：这正是下一位设计师的想法。', 'The problem is repetition. So make the key never repeat and be fully random: exactly the next designer’s idea.'] },
+  { yr: '1917', who: ['电报工程师（Vernam、Mauborgne）', 'telegraph engineers (Vernam, Mauborgne)'], title: ['一次一密', 'One-time pad'],
+   ctx: ['电传打字机把字母变成 5 个比特。你要一个连无限算力都破不了的设计。', 'Teleprinters turn letters into 5 bits. You want a design that even unlimited computing power cannot break.'],
+   goal: ['选密钥、组合方式和使用规则。', 'Choose the key, how to combine, and the rule of use.'],
+   slots: [{ id: 'key', l: ['密钥', 'Key'], ok: 'rndlong' }, { id: 'comb', l: ['组合', 'Combine'], ok: 'xor' }, { id: 'rule', l: ['规则', 'Rule'], ok: 'once' }],
+   tiles: [['rndlong', ['真随机，和消息一样长', 'Truly random, as long as the message']], ['kw', ['关键词循环', 'A repeated keyword']], ['xor', ['逐位 XOR', 'XOR bit by bit']], ['and', ['逐位 AND', 'AND bit by bit']], ['once', ['每把密钥只用一次', 'Each key is used once']], ['reuse', ['密钥本可以反复用', 'The key pad may be reused']]],
+   h: ['想想 AND：密钥位是 0 时，结果还能看出明文那一位吗？', 'Think about AND: when the key bit is 0, can you still recover the plaintext bit?'],
+   w1: ['C = M ⊕ K，K 真随机、和 M 一样长、只用一次。', 'C = M ⊕ K, with K truly random, as long as M, used once.'],
+   good: 1, stamp: ['完美保密，但太贵', 'Perfect secrecy, but costly'],
+   atk: ['无限算力也没用：对任何猜测的明文，都恰好有一把密钥把它变成这段密文。可每条消息都要事先送去同样长的密钥；一旦有人偷懒重用，C₁ ⊕ C₂ = M₁ ⊕ M₂ 就泄露了。', 'Unlimited power does not help: for any guessed plaintext there is exactly one key that maps it to this ciphertext. But each message needs an equally long key delivered in advance, and once someone reuses it, C₁ ⊕ C₂ = M₁ ⊕ M₂ leaks.'],
+   q: ['为什么组合用 XOR 而不是 AND？', 'Why combine with XOR rather than AND?'],
+   o: [['AND 不可逆：密钥位为 0 时输出总是 0，明文那一位丢了；XOR 对每个密钥位都是一一对应', 'AND is not invertible: where the key bit is 0 the output is always 0 and the plaintext bit is lost; XOR is one-to-one for every key bit'], ['AND 更慢', 'AND is slower'], ['AND 只能用在字母上', 'AND only works on letters'], ['没有区别', 'No difference']],
+   w: ['而且用 XOR 时，均匀随机的密钥让密文也均匀随机、和明文无关：完美保密就从这里来。代价是密钥和消息一样长，还得安全送到。', 'With XOR, a uniformly random key makes the ciphertext uniformly random and independent of the plaintext: that is where perfect secrecy comes from. The price: the key is as long as the message and must be delivered safely.'] },
+  { yr: '2008', who: ['现代流密码设计师（Bernstein：Salsa20 → ChaCha20）', 'a modern stream-cipher designer (Bernstein: Salsa20 → ChaCha20)'], title: ['流密码', 'Stream cipher'],
+   ctx: ['你保留一次一密的 XOR，但不想送那么长的密钥。你有能在软件里飞快运行的加、轮转、异或（ARX）。', 'You keep the one-time pad’s XOR but do not want to ship such a long key. You have add, rotate and XOR (ARX), which run fast in software.'],
+   goal: ['用短密钥“种”出长密钥流。', 'Grow a long keystream from a short key.'],
+   slots: [{ id: 'key', l: ['密钥', 'Key'], ok: 'k256' }, { id: 'gen', l: ['生成器', 'Generator'], ok: 'prg' }, { id: 'comb', l: ['组合', 'Combine'], ok: 'xor2' }],
+   tiles: [['k256', ['256 位短密钥', 'A short 256-bit key']], ['rndlong', ['和消息一样长的真随机密钥', 'A truly random key as long as the message']], ['prg', ['伪随机生成器 PRG(key, nonce, 计数器)', 'Pseudorandom generator PRG(key, nonce, counter)']], ['lfsr', ['公开的线性移位寄存器（无密钥）', 'A public linear shift register (no key)']], ['xor2', ['密钥流 ⊕ 明文', 'keystream ⊕ plaintext']]],
+   h: ['生成器里必须有密钥，否则谁都能算出密钥流。', 'The generator must contain the key, or anyone could compute the keystream.'],
+   w1: ['这就是 ChaCha20：20 轮 ARX 把 (key, nonce, counter) 搅成 512 位密钥流块。', 'This is ChaCha20: 20 rounds of ARX stir (key, nonce, counter) into 512-bit keystream blocks.'],
+   good: 1, stamp: ['今天的标准（TLS 1.3）', 'Today’s standard (TLS 1.3)'],
+   atk: ['没有 key，PRG 的输出和真随机分不开，所以它和一次一密一样什么都看不出。可如果同一 (key, nonce) 用了两次，两段密钥流相同，XOR 两段密文又得到 M₁ ⊕ M₂。', 'Without the key the PRG output looks truly random, so it behaves like a one-time pad. But if the same (key, nonce) is used twice, the keystreams match and XORing the ciphertexts gives M₁ ⊕ M₂ again.'],
+   q: ['设计师坚持“每条消息换一个 nonce”。为什么？', 'The designer insists on “a new nonce for every message”. Why?'],
+   o: [['同一 (key, nonce) 产生同一段密钥流，等于一次一密被重用', 'The same (key, nonce) gives the same keystream: a reused one-time pad'], ['nonce 让密文更短', 'A nonce makes the ciphertext shorter'], ['nonce 是第二把要保密的密钥', 'The nonce is a second secret key'], ['为了能并行', 'For parallelism']],
+   w: ['nonce 不必保密，只要不重复。', 'The nonce need not be secret, only never repeated.'] }
+ ]
+});
+
+/* ---------- 2. block ciphers: from Shannon to AES ---------- */
+evoLv({
+ id: 'evo_block', realm: 'des', ic: 'gear', tags: ['概念', '设计'],
+ name: ['设计师之桌：从乘积密码到 AES', 'Designer’s desk: from product cipher to AES'],
+ blurb: ['从 Shannon 的两种零件出发，一路拼出 DES、3DES 和 AES', 'Start from Shannon’s two parts and assemble DES, 3DES and AES'],
+ story: ['双塔之间的工作台上摆着四代机器的零件。每台机器旁都钉着一张纸条：它是被什么打败的。', 'Between the twin towers lies a workbench with parts from four generations of machines. Pinned to each is a note: what defeated it.'],
+ brief: ['<p>每个时代两步：先用当时的零件拼出设计，再做压力测试。注意每个时代的<b>约束</b>：硬件贵、要兼容老设备、要软件快……设计都是在约束下做的取舍。</p>', '<p>Two steps per era: assemble the design from the parts of the time, then stress-test it. Watch each era’s <b>constraints</b>: expensive hardware, old devices to stay compatible with, fast software… every design is a trade-off under constraints.</p>'],
+ relic: ['四代机器的齿轮', 'Gears of Four Machines'], real: ['Shannon 1949 年提出混淆与扩散；IBM 的 Lucifer 在 1977 年改成 DES；EFF 的 Deep Crack 1998 年 56 小时破解 DES；Rijndael 在 2000 年从 15 个候选中胜出，2001 年成为 AES。', 'Shannon named confusion and diffusion in 1949; IBM’s Lucifer became DES in 1977; the EFF’s Deep Crack broke DES in 56 hours in 1998; Rijndael beat 14 other candidates in 2000 and became AES in 2001.'],
+ link: ['分组密码只加密一块：长消息还要靠工作模式（ECB、CBC、CTR）。', 'A block cipher encrypts one block; long messages still need a mode (ECB, CBC, CTR).'],
+ why: ['DES 不是天上掉下来的。Feistel 结构是为了省一块芯片，3DES 的“中间解密”是为了不扔掉老设备，AES 的 GF(2⁸) 是为了在公开竞赛里能拿出证明。每个奇怪的细节背后都是一个约束。', 'DES did not fall from the sky. The Feistel structure saves a chip, 3DES’s “decrypt in the middle” keeps old devices working, AES’s GF(2⁸) gives arguments that survive an open contest. Behind every odd detail is a constraint.'],
+ after: ['<p>同样的两个零件（混淆 + 扩散，多轮重复）贯穿始终；变的是约束：DES 为硬件和可逆性选了 Feistel，3DES 为兼容选了 EDE，AES 为速度和可证明的安全选了 SPN + GF(2⁸)。</p>', '<p>The same two parts (confusion + diffusion, repeated over rounds) run throughout; what changes are the constraints: DES picked Feistel for hardware and invertibility, 3DES picked EDE for compatibility, AES picked SPN + GF(2⁸) for speed and provable resistance.</p>'],
+ eras: [
+  { yr: '1949', who: ['信息论之父 Shannon', 'Claude Shannon, father of information theory'], title: ['乘积密码', 'Product cipher'],
+   ctx: ['单独的替换会留下频率，单独的置换只是挪位置。你手上两种都有，要组合成一个统计分析看不穿的密码。', 'Substitution alone leaves frequencies; transposition alone only moves positions. You have both and must combine them into a cipher that statistics cannot see through.'],
+   goal: ['拼出一个“乘积密码”。', 'Assemble a “product cipher”.'],
+   slots: [{ id: 'l1', l: ['第 1 层', 'Layer 1'], ok: 'sub' }, { id: 'l2', l: ['第 2 层', 'Layer 2'], ok: 'perm' }, { id: 'rep', l: ['结构', 'Structure'], ok: 'rounds' }],
+   tiles: [['sub', ['替换（S 盒）：混淆', 'Substitution (S-box): confusion']], ['perm', ['置换：扩散', 'Permutation: diffusion']], ['lin', ['只用 XOR 和置换（线性）', 'Only XOR and permutations (linear)']], ['rounds', ['两层交替重复很多轮', 'Alternate both layers for many rounds']], ['once', ['做一轮就够', 'One round is enough']]],
+   h: ['混淆和扩散各要一层，而且要叠很多轮。', 'One layer each for confusion and diffusion, stacked over many rounds.'],
+   w1: ['替换 + 置换 + 多轮 = 乘积密码，后来所有分组密码的骨架。', 'Substitution + permutation + many rounds = a product cipher, the skeleton of every later block cipher.'],
+   good: 1, stamp: ['思路沿用至今', 'The idea is still used'],
+   atk: ['攻击者翻转明文的 1 位：一轮后只有几位变了，很好追踪；多轮之后大约一半输出位都在变（雪崩），统计看不出规律。', 'The attacker flips one plaintext bit: after one round only a few bits change, easy to track; after many rounds about half the output bits change (avalanche) and statistics see no pattern.'],
+   q: ['为什么非要有一层替换（非线性）？', 'Why must there be a substitution (non-linear) layer?'],
+   o: [['全是线性运算的密码就是一个线性方程组，用已知明文能直接解出密钥', 'A cipher made only of linear operations is a system of linear equations; known plaintexts solve for the key'], ['替换让密文更短', 'Substitution makes the ciphertext shorter'], ['置换没法做成硬件', 'Permutations cannot be built in hardware'], ['为了让解密更快', 'To make decryption faster']],
+   w: ['这就是希尔密码的教训（Exercise 2 Task 3c）：线性 → 已知明文攻击。', 'That is the Hill cipher’s lesson (Exercise 2 Task 3c): linear → known-plaintext attack.'] },
+  { yr: '1977', who: ['IBM 与美国标准局（DES）', 'IBM and the US standards bureau (DES)'], title: ['Feistel / DES', 'Feistel / DES'],
+   ctx: ['要一个能做进芯片的国家标准。芯片很贵：最好加密和解密用同一块电路，而且轮函数不必可逆（6 位进、4 位出的 S 盒更好设计）。', 'A national standard that fits in a chip. Chips are expensive: ideally encryption and decryption share one circuit, and the round function need not be invertible (6-in, 4-out S-boxes are easier to design).'],
+   goal: ['选结构、轮函数和密钥。', 'Choose the structure, round function and key.'],
+   slots: [{ id: 'st', l: ['结构', 'Structure'], ok: 'feistel' }, { id: 'f', l: ['轮函数 f', 'Round function f'], ok: 'fbox' }, { id: 'key', l: ['密钥', 'Key'], ok: 'k56' }],
+   tiles: [['spn', ['SPN：每轮整块做可逆替换', 'SPN: invertible substitution on the whole block']], ['feistel', ['Feistel：每轮只处理半块，然后交换', 'Feistel: process half the block, then swap']], ['fbox', ['f = 扩展 → ⊕ 轮密钥 → 8 个 S 盒 → 置换', 'f = expand → ⊕ round key → 8 S-boxes → permute']], ['finv', ['f 必须可逆', 'f must be invertible']], ['k56', ['56 位密钥 + 密钥编排', '56-bit key + key schedule']], ['k8', ['8 位密钥', '8-bit key']]],
+   h: ['约束说“f 不必可逆”：哪种结构不需要倒着算 f？', 'The constraint says “f need not be invertible”: which structure never runs f backwards?'],
+   w1: ['16 轮 Feistel，f 里有 8 个 6→4 的 S 盒，56 位有效密钥。', '16 Feistel rounds, f with eight 6→4 S-boxes, a 56-bit effective key.'],
+   stamp: ['被破：1998 年 Deep Crack，56 小时', 'Broken: Deep Crack 1998, 56 hours'],
+   atk: ['结构没被打穿，可是 2⁵⁶ ≈ 7·10¹⁶ 把密钥在 1998 年被专用机器 56 小时扫完。', 'The structure held, but 2⁵⁶ ≈ 7·10¹⁶ keys were swept by a dedicated machine in 56 hours in 1998.'],
+   q: ['为什么 Feistel 结构里 f 可以不可逆？', 'Why can f be non-invertible in a Feistel structure?'],
+   o: [['解密时把同一轮再做一次：Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, kᵢ)，f 只被正向计算，两次 ⊕ f 互相抵消', 'Decryption runs the same round again: Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, kᵢ); f is only computed forwards and the two ⊕ f cancel'], ['因为 S 盒是可逆的', 'Because the S-boxes are invertible'], ['因为有初始置换 IP', 'Because of the initial permutation IP'], ['因为每轮的 f 都一样', 'Because f is the same in every round']],
+   w: ['最后那次交换让解密正好是“同一电路 + 轮密钥倒序”（Exercise 3 Task 1a）。缺点只剩密钥太短。', 'The final swap makes decryption exactly “the same circuit with round keys reversed” (Exercise 3 Task 1a). The only weakness left is the short key.'] },
+  { yr: '1978–1999', who: ['银行业的工程师（3DES）', 'banking engineers (3DES)'], title: ['3DES', '3DES'],
+   ctx: ['DES 芯片遍地都是，不能扔。你要更长的密钥，还要和老设备互通。', 'DES chips are everywhere and cannot be thrown away. You need a longer key and must still talk to old devices.'],
+   goal: ['用 DES 本身拼出更强的密码。', 'Build a stronger cipher out of DES itself.'],
+   slots: [{ id: 'c', l: ['组合方式', 'Composition'], ok: 'ede' }, { id: 'keys', l: ['密钥', 'Keys'], ok: 'k3' }],
+   tiles: [['ee', ['E(k₁) → E(k₂)（两次）', 'E(k₁) → E(k₂) (twice)']], ['ede', ['E(k₁) → D(k₂) → E(k₃)', 'E(k₁) → D(k₂) → E(k₃)']], ['eee', ['同一把 k 连做三次 E', 'E three times with one k']], ['k3', ['2 或 3 把独立密钥', '2 or 3 independent keys']], ['k1', ['1 把密钥', '1 key']]],
+   h: ['两次加密会被中间相遇攻击；同一把钥匙做三次没有增加密钥。', 'Encrypting twice falls to meet-in-the-middle; one key three times adds no key bits.'],
+   w1: ['3DES = E(k₃, D(k₂, E(k₁, m)))。', '3DES = E(k₃, D(k₂, E(k₁, m))).'],
+   good: 1, stamp: ['约 112 位安全；2023 年退役', '≈112-bit security; retired 2023'],
+   atk: ['攻击者试中间相遇：三段只能拆成 1 + 2，一边仍要暴力 2¹¹²。两段的 2DES 只要约 2⁵⁷。3DES 最后被淘汰，是因为太慢、块只有 64 位，不是因为被破。', 'The attacker tries meet-in-the-middle: three stages split only as 1 + 2, so one side still needs 2¹¹². Two-stage 2DES needs only about 2⁵⁷. 3DES was retired for being slow and having a 64-bit block, not for being broken.'],
+   q: ['为什么中间一步是解密 D 而不是加密 E？', 'Why is the middle step a decryption D rather than E?'],
+   o: [['k₁ = k₂ = k₃ 时前两步抵消，就等于单 DES：新设备能和老设备通信', 'With k₁ = k₂ = k₃ the first two steps cancel and it equals single DES, so new devices can talk to old ones'], ['D 比 E 更安全', 'D is more secure than E'], ['D 比 E 快', 'D is faster than E'], ['为了防中间相遇', 'To stop meet-in-the-middle']],
+   w: ['防中间相遇靠的是“三段”，不是“D”。D 只为兼容。', 'Three stages stop meet-in-the-middle; the D is only for compatibility.'] },
+  { yr: '2001', who: ['公开竞赛的胜者 Daemen 与 Rijmen（AES）', 'open-contest winners Daemen and Rijmen (AES)'], title: ['SPN / AES', 'SPN / AES'],
+   ctx: ['NIST 公开征集：块 128 位，密钥 128/192/256 位，软件里要快，8 位智能卡也能跑，设计公开、能论证抗差分和线性分析。', 'NIST’s open call: 128-bit block, 128/192/256-bit keys, fast in software, runs on 8-bit smart cards, an open design with arguments against differential and linear attacks.'],
+   goal: ['选结构、混淆层、扩散层和加密钥的方式。', 'Choose the structure, confusion layer, diffusion layer and key mixing.'],
+   slots: [{ id: 'st', l: ['结构', 'Structure'], ok: 'spn' }, { id: 'conf', l: ['混淆', 'Confusion'], ok: 'gfinv' }, { id: 'diff', l: ['扩散', 'Diffusion'], ok: 'srmc' }, { id: 'key', l: ['密钥', 'Key'], ok: 'ark' }],
+   tiles: [['spn', ['SPN：每轮处理整个块', 'SPN: every round processes the whole block']], ['feistel', ['Feistel：每轮只处理半块', 'Feistel: half the block per round']], ['gfinv', ['S 盒 = GF(2⁸) 求逆 + 仿射', 'S-box = inverse in GF(2⁸) + affine']], ['mod256', ['S 盒 = x⁻¹ mod 256', 'S-box = x⁻¹ mod 256']], ['srmc', ['ShiftRows + MixColumns', 'ShiftRows + MixColumns']], ['ark', ['AddRoundKey（⊕ 轮密钥）', 'AddRoundKey (⊕ round key)']]],
+   h: ['mod 256 里偶数没有逆元。', 'Even numbers have no inverse mod 256.'],
+   w1: ['AES：10/12/14 轮 SubBytes → ShiftRows → MixColumns → AddRoundKey。', 'AES: 10/12/14 rounds of SubBytes → ShiftRows → MixColumns → AddRoundKey.'],
+   good: 1, stamp: ['今天的标准（FIPS 197）', 'Today’s standard (FIPS 197)'],
+   atk: ['只有 ShiftRows 时一个字节永远只影响一个字节；只有 MixColumns 时只在一列里扩散。两者都有，2 轮后一个字节就影响全部 16 个字节。最好的已知攻击仍然接近暴力。', 'With ShiftRows alone a byte only ever affects one byte; with MixColumns alone it stays in one column. With both, after 2 rounds one byte affects all 16. The best known attacks are still close to brute force.'],
+   q: ['为什么 S 盒用 GF(2⁸) 里的求逆，而不是 mod 256？', 'Why does the S-box invert in GF(2⁸) rather than mod 256?'],
+   o: [['ℤ₂₅₆ 不是域，偶数没有逆元；GF(2⁸) 里每个非零字节都有逆元，而且求逆的非线性很强', 'ℤ₂₅₆ is not a field and even numbers have no inverse; in GF(2⁸) every non-zero byte has one, and inversion is strongly non-linear'], ['mod 256 太慢', 'mod 256 is too slow'], ['GF(2⁸) 的结果更短', 'GF(2⁸) results are shorter'], ['为了兼容 DES', 'For DES compatibility']],
+   w: ['公开的代数 S 盒还让人人都能检查有没有后门。仿射一步盖住求逆的简单代数结构，也让 0 不映射到 0。', 'A public algebraic S-box also lets anyone check for back doors. The affine step hides the inversion’s simple algebra and keeps 0 from mapping to 0.'] }
+ ]
+});
+
+/* ---------- 3. hashing: from Merkle–Damgård to the sponge ---------- */
+evoLv({
+ id: 'evo_hash', realm: 'hash', ic: 'chalice', tags: ['概念', '设计'],
+ name: ['设计师之桌：从 MD 结构到海绵', 'Designer’s desk: from Merkle–Damgård to the sponge'],
+ blurb: ['用一个压缩函数拼出哈希，再拼 MAC，被攻破后修补，最后换一种结构', 'Build a hash from a compression function, then a MAC, patch it when it breaks, and finally switch structure'],
+ story: ['井底有四只水桶，用绳子串着。每只桶上都刻着一个名字和一道裂缝。', 'At the bottom of the well hang four buckets on one rope. Each is carved with a name and a crack.'],
+ brief: ['<p>你只有一个固定长度的压缩函数 g。看看从它出发，设计师们怎样一步步走到 HMAC 和 SHA-3。</p>', '<p>All you have is a fixed-length compression function g. Follow how designers got from it to HMAC and SHA-3, one step at a time.</p>'],
+ relic: ['串起来的水桶', 'The Roped Buckets'], real: ['Merkle 和 Damgård 1989 年各自证明了这个结构；MD5 1992 年，SHA-1 1995 年，SHA-2 2001 年都用它；HMAC 1996 年；王小云 2004 年找到 MD5 碰撞；Keccak 2012 年胜出，2015 年成为 SHA-3。', 'Merkle and Damgård each proved the construction in 1989; MD5 (1992), SHA-1 (1995) and SHA-2 (2001) all use it; HMAC came in 1996; Wang Xiaoyun found MD5 collisions in 2004; Keccak won in 2012 and became SHA-3 in 2015.'],
+ link: ['哈希 + 公钥 → 数字签名：签的是 H(m)。', 'Hash + public key → digital signature: you sign H(m).'],
+ why: ['我们手里先有的是压缩函数，不是哈希。把它串起来是最自然的想法，代价是最后的状态整个交出去了。HMAC 是“不能换哈希”时的补丁，海绵是“可以重来”时的答案。', 'What we had first was a compression function, not a hash. Chaining it was the natural idea, at the price of handing out the whole final state. HMAC is the patch when you cannot replace the hash; the sponge is the answer when you can start over.'],
+ after: ['<p>MD 结构把最后的状态当输出 → 长度扩展。两种修法：<b>HMAC</b> 在外面再包一层带钥匙的哈希；<b>海绵</b>让一部分状态（容量 c）永不输出。</p>', '<p>Merkle–Damgård outputs its final state → length extension. Two fixes: <b>HMAC</b> wraps one more keyed hash around it; the <b>sponge</b> never outputs part of its state (the capacity c).</p>'],
+ eras: [
+  { yr: '1989', who: ['Merkle 与 Damgård', 'Merkle and Damgård'], title: ['MD 结构', 'Merkle–Damgård'],
+   ctx: ['你只有压缩函数 g：输入固定 a + b 位，输出 a 位，已知它抗碰撞。你要哈希任意长的消息，而且希望能证明结果也抗碰撞（Exercise 6 Task 1a）。', 'You only have a compression function g: fixed a + b bits in, a bits out, known to be collision-resistant. You must hash messages of any length and would like to prove the result collision-resistant too (Exercise 6 Task 1a).'],
+   goal: ['选起点、迭代方式和填充。', 'Choose the start, the iteration and the padding.'],
+   slots: [{ id: 'iv', l: ['起点', 'Start'], ok: 'iv' }, { id: 'it', l: ['迭代', 'Iterate'], ok: 'chain' }, { id: 'pad', l: ['填充', 'Padding'], ok: 'lenpad' }],
+   tiles: [['iv', ['固定的初始值 IV', 'A fixed starting value IV']], ['rndiv', ['每次随机选 IV', 'A random IV each time']], ['chain', ['每块：Hᵢ = g(Hᵢ₋₁ ‖ mᵢ)', 'Each block: Hᵢ = g(Hᵢ₋₁ ‖ mᵢ)']], ['xorall', ['把所有块 XOR 起来再 g 一次', 'XOR all blocks, then one g']], ['lenpad', ['补 1、若干 0、再写消息长度', 'Append 1, zeros, then the message length']], ['zpad', ['只补 0', 'Pad with zeros only']]],
+   h: ['随机 IV 会让同一消息得到不同哈希；只补 0 时 m 和 m‖0 一样。', 'A random IV gives one message different hashes; with zeros only, m and m‖0 look the same.'],
+   w1: ['这就是 MD 结构：MD5、SHA-1、SHA-2 都这样造。', 'This is Merkle–Damgård: how MD5, SHA-1 and SHA-2 are built.'],
+   good: 1, stamp: ['可证明：g 抗碰撞 ⇒ H 抗碰撞', 'Provable: g CR ⇒ H CR'],
+   atk: ['攻击者对“只补 0”的版本找到平凡碰撞：m 和 m‖0 填充后一模一样。加上长度字段，这种碰撞就没了，而且能证明 H 的任何碰撞都会追溯到 g 的一个碰撞。', 'Against the zeros-only version the attacker finds a trivial collision: m and m‖0 pad to the same blocks. With the length field that disappears, and any collision of H provably traces back to one of g.'],
+   q: ['为什么填充里一定要写消息长度？', 'Why must the padding contain the message length?'],
+   o: [['否则 m 和 m‖0… 填充后相同；写上长度后，H 的碰撞能一路追溯到 g 的碰撞', 'Otherwise m and m‖0… pad identically; with the length, a collision of H traces back to one of g'], ['为了让输出更长', 'To make the output longer'], ['为了加速', 'To speed it up'], ['为了能并行', 'To allow parallelism']],
+   w: ['这叫 MD 强化（MD strengthening）。', 'This is called MD strengthening.'] },
+  { yr: '1990s', who: ['一个赶工的协议设计者', 'a protocol designer in a hurry'], title: ['H(K ‖ m)', 'H(K ‖ m)'],
+   ctx: ['你要给消息加一个认证标签。手里有共享密钥 K 和一个 MD 哈希 H。最省事的写法是什么？试试看。', 'You need an authentication tag for messages. You have a shared key K and a Merkle–Damgård hash H. Try the most obvious design.'],
+   goal: ['拼出标签和要发送的内容。', 'Assemble the tag and what is sent.'],
+   slots: [{ id: 'tag', l: ['标签', 'Tag'], ok: 'hkm' }, { id: 'send', l: ['发送', 'Send'], ok: 'pair' }],
+   tiles: [['hm', ['tag = H(m)（不用密钥）', 'tag = H(m) (no key)']], ['hkm', ['tag = H(K ‖ m)', 'tag = H(K ‖ m)']], ['kxm', ['tag = K ⊕ m', 'tag = K ⊕ m']], ['pair', ['发送 (m, tag)', 'Send (m, tag)']], ['sendk', ['发送 (m, tag, K)', 'Send (m, tag, K)']]],
+   h: ['标签要用到密钥，密钥不能发出去。', 'The tag must use the key, and the key must not be sent.'],
+   w1: ['看起来很合理：没有 K 就算不出 H(K ‖ m)……真的吗？', 'Looks reasonable: without K nobody can compute H(K ‖ m)… or can they?'],
+   stamp: ['被破：长度扩展', 'Broken: length extension'],
+   atk: ['标签就是 H 的最后状态。攻击者把它当成 IV，接着哈希“填充 ‖ &amp;admin=1”，不用 K 就得到新消息的合法标签（Exercise 6 Task 1b）。', 'The tag is H’s final state. The attacker uses it as the IV and keeps hashing “padding ‖ &amp;admin=1”, getting a valid tag for the new message without K (Exercise 6 Task 1b).'],
+   q: ['毛病出在哪里？', 'What went wrong?'],
+   o: [['MD 结构把整个最后状态当输出交了出去，别人可以接着算', 'Merkle–Damgård hands out its entire final state as output, so anyone can continue'], ['SHA-256 的抗碰撞被破了', 'SHA-256’s collision resistance is broken'], ['K 太短', 'K is too short'], ['m 太长', 'm is too long']],
+   w: ['SHA-256 仍然有 PR、2PR、CR（Exercise 6 Task 1c）；坏的是把它当随机预言机用的设计。', 'SHA-256 still has PR, 2PR and CR (Exercise 6 Task 1c); what breaks is the design that treats it as a random oracle.'] },
+  { yr: '1996', who: ['Bellare、Canetti、Krawczyk（HMAC）', 'Bellare, Canetti, Krawczyk (HMAC)'], title: ['HMAC', 'HMAC'],
+   ctx: ['你不能换哈希函数：全世界都装着 MD5/SHA-1，硬件里也有。你只能在外面加东西。', 'You cannot replace the hash: MD5/SHA-1 is installed everywhere, even in hardware. You can only wrap it.'],
+   goal: ['拼出内外两层。', 'Assemble the inner and outer layers.'],
+   slots: [{ id: 'in', l: ['内层', 'Inner'], ok: 'in' }, { id: 'out', l: ['外层', 'Outer'], ok: 'out' }],
+   tiles: [['in', ['H((K ⊕ ipad) ‖ m)', 'H((K ⊕ ipad) ‖ m)']], ['out', ['H((K ⊕ opad) ‖ 内层结果)', 'H((K ⊕ opad) ‖ inner result)']], ['nok', ['H(内层结果)（外层不带密钥）', 'H(inner result) (outer without key)']], ['hkmk', ['H(K ‖ m ‖ K)', 'H(K ‖ m ‖ K)']]],
+   h: ['内外两层都带密钥，而且用不同的常数。', 'Both layers are keyed, with different constants.'],
+   w1: ['HMAC = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m))。', 'HMAC = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m)).'],
+   good: 1, stamp: ['标准：RFC 2104（TLS、JWT）', 'Standard: RFC 2104 (TLS, JWT)'],
+   atk: ['攻击者只看到外层的输出。要续写得知道内层状态，而它被带钥匙的外层又哈希了一次，从不公开。', 'The attacker only sees the outer output. Extending needs the inner state, which the keyed outer layer hashes again and never reveals.'],
+   q: ['为什么不干脆换一个新哈希，而要包一层？', 'Why wrap the hash instead of simply replacing it?'],
+   o: [['已经部署的哈希实现、硬件和标准都能直接用；而且安全证明只要求压缩函数是 PRF', 'Deployed hash code, hardware and standards can be reused as they are, and the proof only needs the compression function to be a PRF'], ['新哈希不能做 MAC', 'A new hash cannot make a MAC'], ['HMAC 比任何哈希都快', 'HMAC is faster than any hash'], ['换哈希会更不安全', 'Replacing the hash would be less secure']],
+   w: ['代价很小：外层只多哈希一个短输入。', 'The cost is small: the outer layer hashes only one short input.'] },
+  { yr: '2015', who: ['Keccak 团队（SHA-3）', 'the Keccak team (SHA-3)'], title: ['海绵', 'Sponge'],
+   ctx: ['MD5 在 2004 年、SHA-1 在 2005 年（理论上）出现碰撞。NIST 公开征集一个结构完全不同的备份：不能被长度扩展，输出长度可以任意。', 'MD5 fell to collisions in 2004 and SHA-1 (in theory) in 2005. NIST’s open contest wants a backup with a completely different structure: no length extension, any output length.'],
+   goal: ['选状态、吸收和挤出的方式。', 'Choose the state, the absorbing and the squeezing.'],
+   slots: [{ id: 'st', l: ['状态', 'State'], ok: 'state' }, { id: 'ab', l: ['吸收', 'Absorb'], ok: 'absorb' }, { id: 'sq', l: ['挤出', 'Squeeze'], ok: 'squeeze' }],
+   tiles: [['state', ['1600 位状态 = 速率 r + 容量 c', '1600-bit state = rate r + capacity c']], ['absorb', ['每块 ⊕ 进 r 部分，再做置换 f', 'XOR each block into r, then apply permutation f']], ['comp', ['再找一个压缩函数 g 串起来', 'Chain another compression function g']], ['outall', ['输出整个 1600 位状态', 'Output the whole 1600-bit state']], ['squeeze', ['只从 r 部分读输出，c 永不公开', 'Read output only from r; c is never revealed']]],
+   h: ['要让一部分状态永远不出现在输出里。', 'Part of the state must never appear in the output.'],
+   w1: ['这就是海绵结构：SHA3-256 是 r = 1088，c = 512。', 'This is the sponge: SHA3-256 uses r = 1088, c = 512.'],
+   good: 1, stamp: ['今天的标准（FIPS 202）', 'Today’s standard (FIPS 202)'],
+   atk: ['输出只来自 r 部分，c 位从没露面，攻击者没法接着吸收：长度扩展失败。通用安全界由 c 决定（约 c/2 位）。', 'The output comes only from r; the c bits never appear, so the attacker cannot keep absorbing: length extension fails. The generic security bound is set by c (about c/2 bits).'],
+   q: ['为什么 SHA3-256 选 c = 512 = 2·256？', 'Why does SHA3-256 choose c = 512 = 2·256?'],
+   o: [['通用攻击的代价约 2^(c/2)；c = 2d 才能有 d 位的原像安全', 'Generic attacks cost about 2^(c/2); c = 2d gives d-bit preimage security'], ['为了让 r 更大', 'To make r larger'], ['因为 1600 能被 512 整除', 'Because 1600 is divisible by 512'], ['为了兼容 SHA-2', 'For SHA-2 compatibility']],
+   w: ['代价：c 越大 r 越小，每次吸收的消息越少，越慢。安全和速度在这里交换。', 'The price: a larger c means a smaller r, fewer message bits per call, a slower hash. Security trades against speed here.'] }
+ ]
+});
+
+/* ---------- 4. public key: from DH to ECC ---------- */
+evoLv({
+ id: 'evo_pk', realm: 'dh', ic: 'crown', tags: ['概念', '设计'],
+ name: ['设计师之桌：从 DH 到椭圆曲线', 'Designer’s desk: from DH to elliptic curves'],
+ blurb: ['密钥怎么分发？一路拼出 DH、RSA、证书和 ECC', 'How do you distribute keys? Assemble DH, RSA, certificates and ECC along the way'],
+ story: ['火焰殿堂的墙上挂着四块碑，每块都回答了上一块留下的问题。最后一块还很新。', 'Four tablets hang in the hall of flames, each answering the question the one before left open. The last one is still new.'],
+ brief: ['<p>对称密码有个老问题：密钥得先秘密地送过去。看看公钥密码怎样一步步解决它，又带出新问题。</p>', '<p>Symmetric ciphers share an old problem: the key must first be delivered in secret. Watch public-key cryptography solve it step by step, raising new problems as it goes.</p>'],
+ relic: ['四块碑', 'The Four Tablets'], real: ['Diffie 和 Hellman 1976 年发表密钥交换；Rivest、Shamir、Adleman 1977 年发表 RSA；X.509 证书 1988 年；Koblitz 和 Miller 1985 年各自提出椭圆曲线密码。', 'Diffie and Hellman published key exchange in 1976; Rivest, Shamir and Adleman published RSA in 1977; X.509 certificates date from 1988; Koblitz and Miller independently proposed elliptic-curve cryptography in 1985.'],
+ link: ['TLS 1.3 把它们全用上：ECDHE 交换密钥，证书 + 签名认证身份，AES/ChaCha20 加密数据。', 'TLS 1.3 uses them all: ECDHE for the key, certificates + signatures for identity, AES/ChaCha20 for the data.'],
+ why: ['公钥密码每一步都在回答一个具体的问题：怎么在公开线路上商定密钥？怎么让任何人都能给我加密？怎么知道这把公钥是谁的？怎么让密钥更短？按问题记，比按公式记牢得多。', 'Each step of public-key cryptography answers a concrete question: how to agree on a key over a public line? how to let anyone encrypt to me? how to know whose public key this is? how to make keys shorter? Remember the questions and the formulas follow.'],
+ after: ['<p>DH 解决“密钥分发”，但缺认证 → 签名和证书补上；RSA 给出“公开的锁”；ECC 在更难的群里做同样的事，密钥短得多。</p>', '<p>DH solves key distribution but lacks authentication → signatures and certificates fill the gap; RSA gives a “public padlock”; ECC does the same in a harder group with far shorter keys.</p>'],
+ eras: [
+  { yr: '1976', who: ['Diffie 与 Hellman', 'Diffie and Hellman'], title: ['密钥交换', 'Key exchange'],
+   ctx: ['n 个人两两通信要 n(n−1)/2 把共享密钥，每把都得由信使送。你想在完全公开的线路上商定一把密钥。已知一个单向运算：gˣ mod p 好算，反推 x（离散对数）很难。', 'n people need n(n−1)/2 shared keys, each delivered by courier. You want to agree on a key over a fully public line. You know a one-way operation: gˣ mod p is easy, recovering x (the discrete log) is hard.'],
+   goal: ['拼出双方发什么、各自算什么。', 'Assemble what each side sends and what both compute.'],
+   slots: [{ id: 'a', l: ['Alice 发', 'Alice sends'], ok: 'ga' }, { id: 'b', l: ['Bob 发', 'Bob sends'], ok: 'gb' }, { id: 'k', l: ['共享密钥', 'Shared key'], ok: 'gab' }],
+   tiles: [['ga', ['A = gᵃ mod p', 'A = gᵃ mod p']], ['senda', ['a 本身', 'a itself']], ['gb', ['B = gᵇ mod p', 'B = gᵇ mod p']], ['kab', ['K = A · B mod p', 'K = A · B mod p']], ['gab', ['K = Bᵃ = Aᵇ = gᵃᵇ', 'K = Bᵃ = Aᵇ = gᵃᵇ']]],
+   h: ['A · B = gᵃ⁺ᵇ，窃听者也能算。', 'A · B = gᵃ⁺ᵇ, which an eavesdropper can compute too.'],
+   w1: ['Diffie–Hellman 密钥交换。', 'Diffie–Hellman key exchange.'],
+   stamp: ['被骗：中间人', 'Fooled: man in the middle'],
+   atk: ['被动的 Eve 只看到 A、B，算不出 gᵃᵇ（CDH 难）。可主动的 Mallory 把 A、B 换成她自己的 gᵉ，就和两边各商定了一把钥匙。', 'A passive Eve sees only A and B and cannot compute gᵃᵇ (CDH is hard). But an active Mallory swaps in her own gᵉ and agrees on a key with each side.'],
+   q: ['DH 缺了什么？', 'What is DH missing?'],
+   o: [['认证：没有东西证明 A 真的来自 Alice', 'Authentication: nothing proves that A really comes from Alice'], ['保密：Eve 能算出 K', 'Secrecy: Eve can compute K'], ['p 不够大', 'p is not big enough'], ['g 必须保密', 'g must be secret']],
+   w: ['下一步要给公钥配上“是谁的”证明：签名和证书。', 'Next, public keys need proof of whose they are: signatures and certificates.'] },
+  { yr: '1977', who: ['Rivest、Shamir、Adleman', 'Rivest, Shamir, Adleman'], title: ['RSA', 'RSA'],
+   ctx: ['你想要一把公开的锁：任何人都能给你加密，只有你能解，还能签名。需要一个陷门：没有秘密时很难，有秘密时很容易。已知：两个大素数相乘容易，分解很难；欧拉定理 m^φ(n) ≡ 1。', 'You want a public padlock: anyone can encrypt to you, only you can decrypt, and you can sign. You need a trapdoor: hard without a secret, easy with it. Known: multiplying two large primes is easy, factoring is hard; Euler’s theorem m^φ(n) ≡ 1.'],
+   goal: ['拼出公钥、私钥和陷门。', 'Assemble the public key, private key and trapdoor.'],
+   slots: [{ id: 'pub', l: ['公钥', 'Public key'], ok: 'ne' }, { id: 'priv', l: ['私钥', 'Private key'], ok: 'd' }, { id: 'trap', l: ['陷门', 'Trapdoor'], ok: 'pq' }],
+   tiles: [['ne', ['(n = pq, e)', '(n = pq, e)']], ['prime', ['(n 是一个大素数, e)', '(n a large prime, e)']], ['d', ['d = e⁻¹ mod φ(n)', 'd = e⁻¹ mod φ(n)']], ['dmodn', ['d = e⁻¹ mod n', 'd = e⁻¹ mod n']], ['pq', ['只有你知道 p、q，所以只有你会算 φ(n)', 'Only you know p and q, so only you can compute φ(n)']], ['pubphi', ['把 φ(n) 也公开', 'Publish φ(n) too']]],
+   h: ['n 是素数时 φ(n) = n − 1，人人会算。', 'If n is prime, φ(n) = n − 1 and everyone can compute it.'],
+   w1: ['RSA：c = mᵉ mod n，m = cᵈ mod n。', 'RSA: c = mᵉ mod n, m = cᵈ mod n.'],
+   good: 1, stamp: ['仍在用；靠分解难', 'Still used; rests on factoring'],
+   atk: ['攻击者想从 (n, e) 算出 d：得先把 n 分解成 p、q。2048 位的 n 现在分不开。若 n 是素数，φ(n) = n − 1 人人能算，这把锁就白送了。', 'The attacker wants d from (n, e): first factor n into p and q. A 2048-bit n cannot be factored today. If n were prime, φ(n) = n − 1 would be public and the lock worthless.'],
+   q: ['为什么 d 要取 e 模 φ(n) 的逆，而不是模 n？', 'Why must d invert e mod φ(n), not mod n?'],
+   o: [['指数按 φ(n) 循环（欧拉定理），ed ≡ 1 (mod φ(n)) 才让 m^(ed) ≡ m', 'Exponents cycle mod φ(n) (Euler), so ed ≡ 1 (mod φ(n)) is what makes m^(ed) ≡ m'], ['因为 n 是公开的', 'Because n is public'], ['为了让 d 更小', 'To make d smaller'], ['两种都行', 'Either works']],
+   w: ['RSA 签名反过来用：s = H(m)ᵈ，任何人用 e 验证。', 'RSA signatures run it backwards: s = H(m)ᵈ, verified by anyone with e.'] },
+  { yr: '1988', who: ['X.509 / PKI 的设计者', 'the designers of X.509 / PKI'], title: ['证书', 'Certificates'],
+   ctx: ['公钥满天飞，可你怎么知道这把公钥真是银行的？你已经有数字签名：s = H(m)ᵈ，用 e 验证。', 'Public keys are everywhere, but how do you know this one really belongs to the bank? You already have signatures: s = H(m)ᵈ, verified with e.'],
+   goal: ['拼出“名字 ↔ 公钥”的绑定、信任的起点和出事后的补救。', 'Assemble the name ↔ key binding, the root of trust and the fallback when things go wrong.'],
+   slots: [{ id: 'bind', l: ['绑定', 'Binding'], ok: 'cert' }, { id: 'trust', l: ['信任起点', 'Root of trust'], ok: 'root' }, { id: 'rev', l: ['出事时', 'When a key leaks'], ok: 'crl' }],
+   tiles: [['cert', ['证书 = (名字, 公钥, 有效期)，由 CA 签名', 'Certificate = (name, public key, validity) signed by a CA']], ['email', ['用邮件把公钥发给大家', 'Email the public key to everyone']], ['root', ['浏览器 / 系统预装少量根 CA 公钥', 'Browsers / OSes ship a few root CA keys']], ['selfall', ['每个网站自签名，大家都信', 'Every site self-signs and everyone trusts it']], ['crl', ['吊销：CRL / OCSP', 'Revocation: CRL / OCSP']], ['never', ['证书永不过期，也不吊销', 'Certificates never expire or get revoked']]],
+   h: ['绑定要有第三方签名；信任总得从某个预先放好的地方开始。', 'The binding needs a third party’s signature; trust has to start somewhere installed in advance.'],
+   w1: ['这就是 PKI：网站证书 ← 中间 CA ← 根 CA。', 'This is PKI: site certificate ← intermediate CA ← root CA.'],
+   good: 1, stamp: ['今天的 HTTPS', 'Today’s HTTPS'],
+   atk: ['Mallory 递上一张写着“bank.com”的假证书，可它不是任何可信 CA 签的：验签失败，浏览器报警。DH 的中间人漏洞就这样补上了（签名的 DH / TLS）。', 'Mallory offers a fake certificate saying “bank.com”, but no trusted CA signed it: verification fails and the browser warns. That closes DH’s man-in-the-middle gap (signed DH / TLS).'],
+   q: ['整条信任链最后靠什么？', 'What does the whole chain of trust ultimately rest on?'],
+   o: [['预装的根 CA 公钥：它是自签名的，信任来自系统 / 浏览器厂商的审核', 'The pre-installed root CA keys: self-signed, trusted because OS / browser vendors vet them'], ['网站自己的签名', 'The website’s own signature'], ['DNS', 'DNS'], ['证书里写的名字', 'The name written in the certificate']],
+   w: ['所以根 CA 出事（例如 2011 年 DigiNotar 被入侵）会影响所有人。', 'So a compromised root (such as DigiNotar in 2011) hurts everyone.'] },
+  { yr: '1985', who: ['Koblitz 与 Miller', 'Koblitz and Miller'], title: ['椭圆曲线', 'Elliptic curves'],
+   ctx: ['RSA/DH 要 3072 位才有 128 位安全，智能卡和手机吃不消。你想把同样的 DH 思路搬到一个“更难”的群里，用更短的密钥。', 'RSA/DH need 3072 bits for 128-bit security, too heavy for smart cards and phones. You want the same DH idea in a “harder” group with shorter keys.'],
+   goal: ['选群、群运算和难题。', 'Choose the group, the operation and the hard problem.'],
+   slots: [{ id: 'grp', l: ['群', 'Group'], ok: 'curve' }, { id: 'op', l: ['运算', 'Operation'], ok: 'chord' }, { id: 'hard', l: ['难题', 'Hard problem'], ok: 'ecdlp' }],
+   tiles: [['curve', ['曲线 y² = x³ + ax + b (mod p) 上的点 + 𝒪', 'Points on y² = x³ + ax + b (mod p) plus 𝒪']], ['zp', ['ℤ*ₚ 里的乘法', 'Multiplication in ℤ*ₚ']], ['chord', ['弦切法求 P + Q', 'Chord-and-tangent P + Q']], ['xadd', ['坐标直接相加', 'Add the coordinates']], ['ecdlp', ['已知 P、ℓP 求 ℓ（ECDLP）', 'Given P and ℓP, find ℓ (ECDLP)']], ['fact', ['分解 n', 'Factor n']]],
+   h: ['(5, 1) + (5, 1) 按坐标加是 (10, 2)：它在曲线 y² = x³ + 2x + 2 (mod 17) 上吗？', '(5, 1) + (5, 1) added coordinate-wise is (10, 2): is that on y² = x³ + 2x + 2 (mod 17)?'],
+   w1: ['ECC：在曲线点群里做 DH（ECDH）和签名（ECDSA）。', 'ECC: DH (ECDH) and signatures (ECDSA) in the group of curve points.'],
+   good: 1, stamp: ['今天的标准（ECDHE、ECDSA）', 'Today’s standard (ECDHE, ECDSA)'],
+   atk: ['ℤ*ₚ 里的离散对数有亚指数的“指数演算”，所以 p 得很长；曲线上的点没有这种捷径，最好的通用攻击要 √n 步（Pollard rho）。256 位曲线 ≈ 2¹²⁸ 安全。', 'Discrete logs in ℤ*ₚ fall to sub-exponential index calculus, so p must be long; curve points have no such shortcut, and the best generic attack takes √n steps (Pollard rho). A 256-bit curve gives ≈ 2¹²⁸ security.'],
+   q: ['为什么“坐标直接相加”不能当群运算？', 'Why can “add the coordinates” not be the group operation?'],
+   o: [['结果一般不在曲线上（不封闭）；弦切法的结果总在曲线上，还满足结合律、有 𝒪 和逆元', 'The result is usually not on the curve (not closed); chord-and-tangent always lands on the curve and is associative with 𝒪 and inverses'], ['那样太慢', 'It is too slow'], ['坐标不能相加', 'Coordinates cannot be added'], ['那样密钥更长', 'It makes keys longer']],
+   w: ['例：(10, 2) 代入：左边 2² = 4，右边 10³ + 20 + 2 ≡ 2 (mod 17)，不在曲线上。正确的 2·(5, 1) = (6, 3)。', 'Check (10, 2): left 2² = 4, right 10³ + 20 + 2 ≡ 2 (mod 17), so it is off the curve. The correct 2·(5, 1) is (6, 3).'] }
+ ]
+});
+
+/* ===== Exercise replays: the exercise sheets' own problems, with the sheets' own numbers =====
+   One level per sheet (or per big task), placed in the matching chamber. #exmap lists every sub-question and where it lives in the game. */
+
+const EXL = (a, b) => tt(a, b);
+const exHead = (n, t) => `<div class="exhd">📄 Exercise ${n}${t ? ' · ' + t : ''}</div>`;
+
+/* ---------- Exercise 2 Task 2: Playfair with key “Cyber Security” ---------- */
+const PF_SQ = 'CYBERSUITADFGHKLMNOPQVWXZ';
+lv({
+ id: 'ex2pf', realm: 'classic', before: 'hill', name: 'Exercise 2 原题：Playfair', tags: ['加密', '解密', '原题'],
+ blurb: '原题数字：用 Cyber Security 当密钥加密 I love Cryptography',
+ story: '石板背面刻着一道练习课的原题，字迹和课上的一模一样。',
+ brief: '<p>Exercise 2 Task 2 原题。密钥 <b>Cyber Security</b>，明文 <b>I love Cryptography</b>。先回答分类和预处理，再造密钥方阵，最后加密、解密。</p>',
+ gen() { return {} },
+ steps: p => [
+  { k: 'ch', tag: '(a)', q: EXL('Playfair 属于哪一类密码？', 'Which category does Playfair belong to?'), o: [EXL('古典对称密码：双字母（bigram）替换', 'Classical symmetric cipher: digraphic (bigram) substitution'), EXL('换位密码', 'Transposition cipher'), EXL('流密码', 'Stream cipher'), EXL('公钥密码', 'Public-key cipher')], a: 0, w: EXL('它一次替换两个字母，一个字母变成什么取决于它的搭档。', 'It substitutes two letters at a time, so what a letter becomes depends on its partner.') },
+  { k: 'ch', tag: '(a)', q: EXL('为什么只用 25 个字母？', 'Why only a 25-letter alphabet?'), o: [EXL('5 × 5 方阵正好 25 格，所以 I 和 J 合用一格', 'A 5 × 5 square has exactly 25 cells, so I and J share one'), EXL('为了抵抗频率分析', 'To resist frequency analysis'), EXL('因为 Z 太少见', 'Because Z is too rare'), EXL('为了让密钥更短', 'To make the key shorter')], a: 0, w: EXL('解密时 I 还是 J 靠上下文判断。', 'When decrypting, I or J is decided from context.') },
+  { k: 'ch', tag: '(a)', q: EXL('加密前明文要做什么预处理？', 'What preprocessing does the plaintext need?'), o: [EXL('去掉空格，两两分组；同组两个字母相同就在中间插 X；长度为奇数就在末尾补 X', 'Drop spaces and split into pairs; put an X between two equal letters in a pair; pad an odd length with X'), EXL('把元音去掉', 'Remove the vowels'), EXL('把字母倒过来写', 'Write the letters backwards'), EXL('不用预处理', 'None')], a: 0, w: EXL('ILOVECRYPTOGRAPHY 有 17 个字母、没有相同的对，只要在末尾补 X：IL OV EC RY PT OG RA PH YX。', 'ILOVECRYPTOGRAPHY has 17 letters and no equal pair, so only an X is appended: IL OV EC RY PT OG RA PH YX.') },
+  { k: 'abc', tag: '(b)', q: EXL('造密钥方阵：密钥 CYBERSECURITY 去掉重复字母后逐行填，第一行是 CYBER。第二行是什么？', 'Build the key square: write CYBERSECURITY without repeated letters, row by row; row 1 is CYBER. What is row 2?'), a: 'SUITA', w: EXL('S、E(重复)、C(重复)、U、R(重复)、I、T、Y(重复) → S U I T，再从字母表补 A：<b>SUITA</b>。', 'S, E (repeat), C (repeat), U, R (repeat), I, T, Y (repeat) → S U I T, then A from the alphabet: <b>SUITA</b>.'), h: EXL('跳过已经出现在第一行的字母。', 'Skip letters already used in row 1.') },
+  { k: 'abc', tag: '(b)', q: EXL('加密 IL（不同行不同列：矩形规则，取同一行、另一个字母所在列的字母）。', 'Encrypt IL (different row and column: rectangle rule, take the letter in the same row but the other letter’s column).'), a: 'SN', w: EXL('I 在第 2 行第 3 列，L 在第 4 行第 1 列 → I→S，L→N：<b>SN</b>', 'I is at row 2, column 3, L at row 4, column 1 → I→S, L→N: <b>SN</b>'), h: EXL('看方阵上的高亮格。', 'Look at the highlighted cells.') },
+  { k: 'abc', tag: '(b)', q: EXL('加密 EC（同一行：各取右边一个）。', 'Encrypt EC (same row: take the letter to the right of each).'), a: 'RY', w: EXL('E→R，C→Y：<b>RY</b>', 'E→R, C→Y: <b>RY</b>') },
+  { k: 'abc', tag: '(b)', q: EXL('加密 RA（同一列：各取下方一个）。', 'Encrypt RA (same column: take the letter below each).'), a: 'AK', w: EXL('R→A，A→K：<b>AK</b>', 'R→A, A→K: <b>AK</b>') },
+  { k: 'abc', tag: '(b)', q: EXL('写出全部密文（9 组）。', 'Write the whole ciphertext (9 pairs).'), a: 'SNMXRYCBOANHAKOKEV', w: EXL('<b>SN MX RY CB OA NH AK OK EV</b>（RY 同一行，R 回绕到 C）', '<b>SN MX RY CB OA NH AK OK EV</b> (in RY the R wraps round to C)'), h: EXL('OV、PT、OG、PH、YX 都是矩形；RY 同一行。', 'OV, PT, OG, PH, YX are rectangles; RY is a row.') },
+  { k: 'abc', tag: '(b)', q: EXL('解密 RY（同一行：各取左边一个）。', 'Decrypt RY (same row: take the letter to the left of each).'), a: 'EC', w: EXL('解密把规则倒过来：同行取左、同列取上、矩形不变（矩形规则自己就是自己的逆）。', 'Decryption inverts the rules: same row → left, same column → up, rectangle unchanged (it is its own inverse).') },
+  { k: 'ch', tag: '(b)', q: EXL('Playfair 算不算课件第 2 章第 4 页定义的对称加密方案？', 'Is Playfair a symmetric encryption scheme as defined in Chapter 2, slide 4?'), o: [EXL('算：(Gen, Enc, Dec) 用同一把密钥，且对所有 k、m 有 Dec_k(Enc_k(m)) = m', 'Yes: (Gen, Enc, Dec) use the same key, and Dec_k(Enc_k(m)) = m for all k, m'), EXL('不算，因为解密规则和加密不同', 'No, because the decryption rules differ from encryption'), EXL('不算，因为要插 X', 'No, because of the inserted X'), EXL('不算，因为密钥是一句话', 'No, because the key is a phrase')], a: 0, w: EXL('密钥空间 = 所有 5×5 方阵（25! ≈ 2⁸⁴）。插入的 X 在解密后去掉。', 'Key space = all 5×5 squares (25! ≈ 2⁸⁴). Inserted X’s are removed after decryption.') },
+  { k: 'ch', tag: '(c)', q: EXL('Playfair 比凯撒强在哪里？为什么这个优势今天不重要了？', 'What is Playfair’s advantage over Caesar, and why does it no longer matter?'), o: [EXL('换的是字母对（600 种），频率更平；可计算机轻松统计字母对频率，已知明文更是直接破', 'It substitutes pairs (600 of them), so frequencies are flatter; but computers count pair frequencies easily, and known plaintext breaks it outright'), EXL('密钥更长，所以永远安全', 'The key is longer, so it is secure forever'), EXL('它是公钥密码', 'It is a public-key cipher'), EXL('它能抵抗暴力，但不能抵抗频率', 'It resists brute force but not frequencies')], a: 0, w: EXL('结构上它仍是固定的替换，只是单位从 1 个字母变成 2 个。', 'Structurally it is still a fixed substitution, just on pairs instead of single letters.') }
+ ],
+ vis(p, i, G) {
+  const hl = { 4: 'IL', 5: 'EC', 6: 'RA', 8: 'RY' }[i] || '', out = { 4: 'SN', 5: 'RY', 6: 'AK', 8: 'EC' }[i] || '', showAll = G && G.done || i > 3;
+  const cells = PF_SQ.split('').map((c, j) => { const vis = showAll || (i === 3 && j < 5); return `<div class="pfc ${hl.includes(c) ? 'in' : ''} ${out.includes(c) && i !== 8 ? 'out' : ''} ${i === 8 && hl.includes(c) ? 'out' : ''} ${i === 8 && out.includes(c) ? 'in' : ''}">${vis ? (c === 'I' ? 'I/J' : c) : (i >= 3 ? '?' : '')}</div>` }).join('');
+  const pairs = 'IL OV EC RY PT OG RA PH YX'.split(' ').map(x => `<span class="${x === hl ? 'on' : ''}">${x}</span>`).join('');
+  return `${exHead(2, 'Task 2')}<p class="cap">${tt('密钥', 'Key')}: <b>CYBER SECURITY</b> · ${tt('明文', 'Plaintext')}: <b>I LOVE CRYPTOGRAPHY</b></p><div class="pfsq">${cells}</div><div class="pfpairs">${pairs}</div>`;
+ }
+});
+EN.ex2pf = { bi: 1, name: 'Exercise 2 replay: Playfair', blurb: 'The sheet’s own numbers: encrypt I love Cryptography with the key Cyber Security', story: 'On the back of the slab is a problem from the exercise class, in the very same handwriting.', brief: '<p>Exercise 2 Task 2 as set. Key <b>Cyber Security</b>, plaintext <b>I love Cryptography</b>. First the category and preprocessing, then the key square, then encrypt and decrypt.</p>' };
+META.ex2pf = { relic: ['练习课的石板', 'The Exercise Slab'], ic: 'grid', real: ['Wheatstone 1854 年发明，Lyon Playfair 推广；一战中英军用作战术密码，因为只要纸笔、几分钟就能加密。', 'Invented by Wheatstone in 1854 and promoted by Lyon Playfair; used as a British tactical cipher in WWI because it needs only paper and a few minutes.'], link: ['下一题：Hill，把字母组当向量做矩阵乘法。', 'Next: Hill, which treats letter groups as vectors and multiplies by a matrix.'] };
+WHY.ex2pf = ['原题的价值在于完整：从分类、预处理到加解密都走一遍。考试题通常也是这个顺序。', 'The point of the original problem is completeness: category, preprocessing, encryption and decryption in one go. Exam questions tend to follow the same order.'];
+
+/* ---------- Exercise 2 Task 3: Hill 3 × 3, key GYBNQKURP, “cat” ---------- */
+lv({
+ id: 'ex2hill', realm: 'classic', before: 'confdiff', name: 'Exercise 2 原题：3×3 Hill', tags: ['加密', '解密', '原题'],
+ blurb: '原题数字：密钥 GYBNQKURP，加密 cat 再解回来',
+ story: '矩阵锁旁边还有一把更大的锁：九个齿，刻着 GYBNQKURP。',
+ brief: '<p>Exercise 2 Task 3 原题。A = 0 … Z = 25，全部 mod 26。9 个密钥字母 → 3×3 矩阵，块长 3。加密 c = K·m，解密 m = K⁻¹·c。</p>',
+ gen() { return {} },
+ steps: p => [
+  { k: 'num', tag: '(a)', q: EXL('K = [6 24 1; 13 16 10; 20 17 15]，cat = (2, 0, 19)。第 1 行：6·2 + 24·0 + 1·19 mod 26 = ?', 'K = [6 24 1; 13 16 10; 20 17 15], cat = (2, 0, 19). Row 1: 6·2 + 24·0 + 1·19 mod 26 = ?'), a: 5, w: EXL('31 mod 26 = <b>5</b> → F', '31 mod 26 = <b>5</b> → F') },
+  { k: 'num', tag: '(a)', q: EXL('第 2 行：13·2 + 16·0 + 10·19 mod 26 = ?', 'Row 2: 13·2 + 16·0 + 10·19 mod 26 = ?'), a: 8, w: EXL('216 = 8·26 + 8 → <b>8</b> → I', '216 = 8·26 + 8 → <b>8</b> → I') },
+  { k: 'num', tag: '(a)', q: EXL('第 3 行：20·2 + 17·0 + 15·19 mod 26 = ?', 'Row 3: 20·2 + 17·0 + 15·19 mod 26 = ?'), a: 13, w: EXL('325 = 12·26 + 13 → <b>13</b> → N', '325 = 12·26 + 13 → <b>13</b> → N') },
+  { k: 'abc', tag: '(a)', q: EXL('密文是？', 'The ciphertext?'), a: 'FIN', w: EXL('(5, 8, 13) = <b>FIN</b>', '(5, 8, 13) = <b>FIN</b>') },
+  { k: 'num', tag: '(b)', q: EXL('解密先要 K⁻¹。det K = 6(240 − 170) − 24(195 − 200) + 1(221 − 320) = 441。det K mod 26 = ?', 'Decryption needs K⁻¹. det K = 6(240 − 170) − 24(195 − 200) + 1(221 − 320) = 441. det K mod 26 = ?'), a: 25, w: EXL('441 = 16·26 + 25 → <b>25</b>（≡ −1）。gcd(25, 26) = 1，所以 K 可逆。', '441 = 16·26 + 25 → <b>25</b> (≡ −1). gcd(25, 26) = 1, so K is invertible.') },
+  { k: 'num', tag: '(b)', q: EXL('(det K)⁻¹ mod 26 = ?', '(det K)⁻¹ mod 26 = ?'), a: 25, w: EXL('25·25 = 625 = 24·26 + 1，所以 <b>25</b>（−1 的逆还是 −1）。', '25·25 = 625 = 24·26 + 1, so <b>25</b> (the inverse of −1 is −1).') },
+  { k: 'ch', tag: '(b)', q: EXL('接下来 K⁻¹ 怎么得到？', 'How do you get K⁻¹ next?'), o: [EXL('K⁻¹ = (det K)⁻¹ · adj K mod 26（adj K = 余子式矩阵的转置）', 'K⁻¹ = (det K)⁻¹ · adj K mod 26 (adj K = transposed cofactor matrix)'), EXL('每个元素取 1/kᵢⱼ', 'Take 1/kᵢⱼ entry by entry'), EXL('把 K 转置', 'Transpose K'), EXL('用 26 − kᵢⱼ', 'Use 26 − kᵢⱼ')], a: 0, w: EXL('adj K ≡ [18 21 16; 5 18 5; 5 14 18]，乘以 −1：<b>K⁻¹ = [8 5 10; 21 8 21; 21 12 8]</b>。也可以用课上的高斯–约当消元 mod 26。', 'adj K ≡ [18 21 16; 5 18 5; 5 14 18]; times −1: <b>K⁻¹ = [8 5 10; 21 8 21; 21 12 8]</b>. Gauss–Jordan elimination mod 26, as in class, gives the same.') },
+  { k: 'num', tag: '(b)', q: EXL('K⁻¹ 第 1 行 (8, 5, 10) 乘 c = (5, 8, 13)：8·5 + 5·8 + 10·13 mod 26 = ?', 'Row 1 of K⁻¹ (8, 5, 10) times c = (5, 8, 13): 8·5 + 5·8 + 10·13 mod 26 = ?'), a: 2, w: EXL('210 = 8·26 + 2 → <b>2</b> → C', '210 = 8·26 + 2 → <b>2</b> → C') },
+  { k: 'abc', tag: '(b)', q: EXL('算完另外两行（442 mod 26、305 mod 26），明文是？', 'Finish the other two rows (442 mod 26, 305 mod 26). The plaintext?'), a: 'CAT', w: EXL('(2, 0, 19) = <b>CAT</b>，正是原文。', '(2, 0, 19) = <b>CAT</b>, the original word.') },
+  { k: 'ch', tag: '(c)', q: EXL('Hill 安全吗？举一个攻击。', 'Is Hill secure? Name an attack.'), o: [EXL('不安全：已知明文攻击。3 组 (m, c) 给出 9 个线性方程，K = C·P⁻¹ mod 26', 'No: known-plaintext attack. Three (m, c) pairs give 9 linear equations, K = C·P⁻¹ mod 26'), EXL('安全：矩阵可以任意大', 'Yes: the matrix can be as large as you like'), EXL('不安全：只能暴力 26 个密钥', 'No: only 26 keys to brute-force'), EXL('安全：没人能求逆矩阵', 'Yes: nobody can invert a matrix')], a: 0, w: EXL('唯一的运算是线性的 c = K·m：有扩散，没有混淆。选择明文更简单：加密 BAA、ABA、AAB 直接得到 K 的三列。这就是现代密码要加非线性 S 盒的原因。', 'The only operation is the linear map c = K·m: diffusion without confusion. Chosen plaintext is even easier: encrypting BAA, ABA, AAB yields K’s columns. That is why modern ciphers add non-linear S-boxes.') }
+ ],
+ vis(p, i, G) {
+  const K = [[6, 24, 1], [13, 16, 10], [20, 17, 15]], Ki = [[8, 5, 10], [21, 8, 21], [21, 12, 8]], inv = i >= 6;
+  const M = inv ? Ki : K, v = inv ? [5, 8, 13] : [2, 0, 19], row = inv ? (i === 7 ? 0 : -1) : (i <= 2 ? i : -1);
+  const tb = M.map((r, j) => `<tr class="${j === row ? 'on' : ''}">${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('');
+  return `${exHead(2, 'Task 3')}<div class="hillx"><div><small>${inv ? 'K⁻¹' : 'K = GYBNQKURP'}</small><table class="mtx">${tb}</table></div><b>·</b><div><small>${inv ? 'c = FIN' : 'm = CAT'}</small><table class="mtx">${v.map(x => `<tr><td>${x}</td></tr>`).join('')}</table></div></div>`;
+ }
+});
+EN.ex2hill = { bi: 1, name: 'Exercise 2 replay: 3×3 Hill', blurb: 'The sheet’s own numbers: key GYBNQKURP, encrypt cat and decrypt it again', story: 'Beside the matrix lock hangs a larger one: nine teeth, engraved GYBNQKURP.', brief: '<p>Exercise 2 Task 3 as set. A = 0 … Z = 25, everything mod 26. Nine key letters → a 3×3 matrix, block length 3. Encrypt c = K·m, decrypt m = K⁻¹·c.</p>' };
+META.ex2hill = { relic: ['九齿锁', 'The Nine-toothed Lock'], ic: 'lock', real: ['Lester Hill 1929 年发表，第一个真正用线性代数的密码；他还造了一台机械加密机申请专利。', 'Lester Hill published it in 1929, the first cipher built on linear algebra; he even patented a mechanical encryption machine for it.'], link: ['线性的教训 → 混淆与扩散：下一题。', 'The lesson of linearity → confusion and diffusion: next.'] };
+WHY.ex2hill = ['3×3 比 2×2 多的只有一件事：求逆要用伴随矩阵或消元。考试如果出 3×3，步骤就是这里的 det → det⁻¹ → adj → K⁻¹ → 乘回去。', '3×3 adds only one thing over 2×2: the inverse needs the adjugate or elimination. If the exam sets a 3×3, the steps are exactly these: det → det⁻¹ → adj → K⁻¹ → multiply back.'];
+
+/* ---------- Exercise 3: DES questions + block modes with the sheet’s toy cipher ---------- */
+const X3E = [1, 3, 2, 7, 5, 0, 4, 6], X3D = X3E.map((_, y) => X3E.indexOf(y));
+const x3b = n => n.toString(2).padStart(3, '0');
+lv({
+ id: 'ex3', realm: 'des', before: 'desquiz', name: 'Exercise 3 原题：DES 与工作模式', tags: ['加密', '解密', '原题'],
+ blurb: '原题数字：S₂(101011)、2DES/3DES 的代价、用表里的 3 位分组密码做 ECB、CBC、CFB、OFB',
+ story: '双塔的地基里压着一张练习纸。纸上的 3 位小密码表，和塔里那台机器用的一样。',
+ brief: '<p>Exercise 3 原题。Task 1 问 DES 的结构和 S 盒，Task 2 问暴力和中间相遇，Task 3 用表里的 3 位分组密码 E<sub>k</sub> 算四种工作模式。</p>',
+ gen() { return {} },
+ steps: p => [
+  { k: 'ch', tag: 'T1 (a)', q: EXL('DES 最后为什么还要交换一次左右两半？', 'Why does DES swap the halves once more at the end?'), o: [EXL('让解密正好是“同一电路 + 轮密钥倒序”：Feistel 轮用同一轮再做一次就还原，交换让两半的顺序对上', 'So that decryption is exactly “the same circuit with round keys reversed”: a Feistel round is undone by running it again, and the swap lines the halves up'), EXL('为了多加一点安全性', 'To add a little extra security'), EXL('为了让密文长度对齐', 'To align the ciphertext length'), EXL('因为 IP 需要', 'Because IP needs it')], a: 0, w: EXL('Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, kᵢ)：两次 ⊕ f 抵消，f 不需要可逆。IP⁻¹ 也正好被解密开头的 IP 抵消。', 'Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, kᵢ): the two ⊕ f cancel, so f need not be invertible. IP⁻¹ is likewise cancelled by the IP at the start of decryption.') },
+  { k: 'ch', tag: 'T1 (b)', q: EXL('每轮的 f(Rᵢ₋₁, kᵢ) 是干什么用的？', 'What is the round function f(Rᵢ₋₁, kᵢ) for?'), o: [EXL('DES 里其他部分都是线性的（置换、XOR）；f 是唯一的非线性部分，把轮密钥混进来（混淆）并扩散到很多位', 'Everything else in DES is linear (permutations, XOR); f is the only non-linear part, mixing in the round key (confusion) and spreading bits (diffusion)'), EXL('压缩明文', 'To compress the plaintext'), EXL('产生轮密钥', 'To produce the round keys'), EXL('检查校验位', 'To check the parity bits')], a: 0, w: EXL('f = 扩展 E（32→48）→ ⊕ kᵢ → 8 个 S 盒（6→4）→ 置换 P。', 'f = expansion E (32→48) → ⊕ kᵢ → 8 S-boxes (6→4) → permutation P.') },
+  { k: 'num', tag: 'T1 (d)', q: EXL('S₂ 的输入是 101011。行号（首尾两位）是？', 'S₂ gets 101011. The row (outer two bits)?'), a: 3, w: EXL('首位 1、末位 1 → 11₂ = <b>3</b>', 'First 1, last 1 → 11₂ = <b>3</b>') },
+  { k: 'num', tag: 'T1 (d)', q: EXL('列号（中间四位）是？', 'The column (middle four bits)?'), a: 5, w: EXL('0101₂ = <b>5</b>', '0101₂ = <b>5</b>') },
+  { k: 'bin', n: 4, tag: 'T1 (d)', q: EXL('查表：S₂[3][5] 写成 4 位二进制。', 'Look up S₂[3][5] and write it as 4 bits.'), a: '1111', w: EXL('S₂[3][5] = 15 = <b>1111</b>', 'S₂[3][5] = 15 = <b>1111</b>') },
+  { k: 'num', tag: 'T2 (a)', q: EXL('对 DES 做朴素暴力，最多要试 2 的几次方把密钥？', 'A naive brute force on DES tries at most 2 to the power of what keys?'), a: 56, w: EXL('有效密钥 56 位：2⁵⁶ ≈ 7.2·10¹⁶（平均 2⁵⁵）。', '56 effective key bits: 2⁵⁶ ≈ 7.2·10¹⁶ (2⁵⁵ on average).') },
+  { k: 'ch', tag: 'T2 (b)', q: EXL('对 2DES 做中间相遇攻击的代价，和朴素暴力相比？', 'The cost of meet-in-the-middle on 2DES, compared with naive brute force?'), o: [EXL('约 2⁵⁷ 次运算加 2⁵⁶ 个表项内存，而朴素暴力要 2¹¹²', 'About 2⁵⁷ operations plus a 2⁵⁶-entry table, against 2¹¹² for naive brute force'), EXL('都是 2¹¹²', 'Both 2¹¹²'), EXL('2²⁸', '2²⁸'), EXL('2⁵⁶ · 2⁵⁶', '2⁵⁶ · 2⁵⁶')], a: 0, w: EXL('对已知的 (m, c)：表 1 列出所有 E_k₁(m)，表 2 列出所有 D_k₂(c)，找相同的中间值。', 'For a known (m, c): table 1 lists every E_k₁(m), table 2 every D_k₂(c); look for equal middle values.') },
+  { k: 'ch', tag: 'T2 (c)', q: EXL('3DES 为什么比 2DES 安全得多？', 'Why is 3DES so much more secure than 2DES?'), o: [EXL('中间相遇只能把三段拆成 1 + 2，一边仍有 112 位密钥要暴力，所以约 112 位安全', 'Meet-in-the-middle can only split three stages as 1 + 2, leaving 112 key bits on one side, so about 112-bit security'), EXL('因为中间是解密', 'Because the middle step is a decryption'), EXL('因为块变长了', 'Because the block is longer'), EXL('因为用了 AES', 'Because it uses AES')], a: 0, w: EXL('中间的 D 只为兼容（k₁ = k₂ = k₃ 时等于单 DES）。其他变体：DESX（前后各 ⊕ 一把密钥），以及最终的替代者 AES。', 'The middle D is only for compatibility (k₁ = k₂ = k₃ gives single DES). Other variants: DESX (⊕ a key before and after), and the eventual replacement, AES.') },
+  { k: 'bin', n: 12, tag: 'T3 (b)', q: EXL('ECB 加密 m = 010 111 001 111（用下表的 E<sub>k</sub>）。', 'ECB-encrypt m = 010 111 001 111 (with E<sub>k</sub> from the table).'), a: '010110011110', w: EXL('c = <b>010 110 011 110</b>：m₂ = m₄ 所以 c₂ = c₄，这就是 ECB 的毛病。', 'c = <b>010 110 011 110</b>: m₂ = m₄ so c₂ = c₄, which is ECB’s flaw.') },
+  { k: 'bin', n: 12, tag: 'T3 (c)', q: EXL('CBC 解密 c = 100 010 110 100，IV = 111。mᵢ = D<sub>k</sub>(cᵢ) ⊕ cᵢ₋₁。', 'CBC-decrypt c = 100 010 110 100, IV = 111. mᵢ = D<sub>k</sub>(cᵢ) ⊕ cᵢ₋₁.'), a: '001110101000', w: EXL('D 值 110 010 111 110，依次 ⊕ 111、100、010、110 → <b>001 110 101 000</b>', 'D values 110 010 111 110, ⊕ 111, 100, 010, 110 in turn → <b>001 110 101 000</b>') },
+  { k: 'bin', n: 12, tag: 'T3 (d)', q: EXL('CFB 加密 m = 010 111 001 111，IV = 001。cᵢ = mᵢ ⊕ E<sub>k</sub>(cᵢ₋₁)。', 'CFB-encrypt m = 010 111 001 111, IV = 001. cᵢ = mᵢ ⊕ E<sub>k</sub>(cᵢ₋₁).'), a: '001100100010', w: EXL('E(001) = 011 → c₁ = 001；E(001) = 011 → c₂ = 100；E(100) = 101 → c₃ = 100；E(100) = 101 → c₄ = 010。<b>001 100 100 010</b>：相同的 m₂ = m₄ 这次给出不同的密文块。', 'E(001) = 011 → c₁ = 001; E(001) = 011 → c₂ = 100; E(100) = 101 → c₃ = 100; E(100) = 101 → c₄ = 010. <b>001 100 100 010</b>: equal m₂ = m₄ now give different blocks.') },
+  { k: 'bin', n: 12, tag: 'T3 (e)', q: EXL('OFB 解密 c = 100 010 110 100，IV = 100。oᵢ = E<sub>k</sub>(oᵢ₋₁)，mᵢ = cᵢ ⊕ oᵢ。', 'OFB-decrypt c = 100 010 110 100, IV = 100. oᵢ = E<sub>k</sub>(oᵢ₋₁), mᵢ = cᵢ ⊕ oᵢ.'), a: '001010111111', w: EXL('密钥流 101 000 001 011 → <b>001 010 111 111</b>。只用到 E<sub>k</sub>，不用 D<sub>k</sub>。', 'Keystream 101 000 001 011 → <b>001 010 111 111</b>. Only E<sub>k</sub> is used, never D<sub>k</sub>.') },
+  { k: 'ch', tag: 'T3 (a)', q: EXL('这四种模式里，哪些解密时要用到 D<sub>k</sub>？', 'Of these four modes, which need D<sub>k</sub> to decrypt?'), o: [EXL('只有 ECB 和 CBC', 'Only ECB and CBC'), EXL('全部', 'All of them'), EXL('只有 OFB', 'Only OFB'), EXL('CFB 和 OFB', 'CFB and OFB')], a: 0, w: EXL('CFB、OFB（还有 CTR）把分组密码当成密钥流生成器，所以 E<sub>k</sub> 甚至可以不可逆。', 'CFB, OFB (and CTR) use the block cipher as a keystream generator, so E<sub>k</sub> need not even be invertible.') }
+ ],
+ vis(p, i, G) {
+  if (i >= 2 && i <= 4 && !(G && G.done)) {
+   return `${exHead(3, 'Task 1d')}<div class="sbx2"><table class="mtx sm"><tr><th>S₂</th>${S2[0].map((_, c) => `<th class="${c === 5 && i >= 4 ? 'on' : ''}">${c}</th>`).join('')}</tr>${S2.map((r, j) => `<tr><th class="${j === 3 && i >= 3 ? 'on' : ''}">${j}</th>${r.map((x, c) => `<td class="${j === 3 && c === 5 && i >= 4 ? 'hit' : (j === 3 && i >= 3) || (c === 5 && i >= 4) ? 'on' : ''}">${x}</td>`).join('')}</tr>`).join('')}</table></div><p class="cap"><code>1 0101 1</code> → ${tt('行 = 首尾，列 = 中间四位', 'row = outer bits, column = middle four')}</p>`;
+  }
+  const tb = `<table class="mtx sm"><tr><th>x</th>${X3E.map((_, x) => `<td>${x3b(x)}</td>`).join('')}</tr><tr><th>E<sub>k</sub>(x)</th>${X3E.map(y => `<td>${x3b(y)}</td>`).join('')}</tr><tr><th>D<sub>k</sub>(x)</th>${X3D.map(y => `<td>${x3b(y)}</td>`).join('')}</tr></table>`;
+  return `${exHead(3, i <= 7 ? 'Task 1–2' : 'Task 3')}${i <= 7 && !(G && G.done) ? `<p class="cap">${tt('DES：64 位块，56 位有效密钥，16 轮 Feistel，8 个 S 盒（6 → 4）。', 'DES: 64-bit block, 56-bit effective key, 16 Feistel rounds, 8 S-boxes (6 → 4).')}</p>` : ''}<div class="sbx2">${tb}</div>`;
+ }
+});
+EN.ex3 = { bi: 1, name: 'Exercise 3 replay: DES and block modes', blurb: 'The sheet’s own numbers: S₂(101011), the cost of 2DES/3DES, ECB, CBC, CFB and OFB with the 3-bit toy cipher', story: 'Under the foundations of the twin towers lies an exercise sheet. Its little 3-bit cipher table matches the machine in the tower.', brief: '<p>Exercise 3 as set. Task 1 asks about DES’s structure and S-boxes, Task 2 about brute force and meet-in-the-middle, Task 3 runs four modes with the 3-bit block cipher E<sub>k</sub> from the table.</p>' };
+META.ex3 = { relic: ['塔基里的练习纸', 'The Sheet in the Foundations'], ic: 'scroll', real: ['工作模式由 NIST SP 800-38A 规定；CFB、OFB 现在少用，CTR 和 GCM 是主流。', 'The modes are specified in NIST SP 800-38A; CFB and OFB are rare today, CTR and GCM are mainstream.'], link: ['塔顶的总复习：desquiz。', 'The tower-top review: the twin-tower trial.'] };
+WHY.ex3 = ['用 3 位的玩具密码，是为了让你看清每个模式“谁和谁 XOR、谁进 E”。真实 DES 只是把 3 位换成 64 位，结构一模一样。', 'The 3-bit toy cipher lets you see in each mode who is XORed with whom and what goes into E. Real DES just swaps 3 bits for 64; the structure is identical.'];
+
+/* ---------- Exercise 4: GF(2⁸) arithmetic + one AES round on HELLO ---------- */
+const X4A = (() => { const b = [0x48, 0x45, 0x4C, 0x4C, 0x4F].concat(Array(11).fill(0)); return [0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => b[4 * c + r])) })();
+lv({
+ id: 'ex4', realm: 'aes', before: 'aesround', name: 'Exercise 4 原题：GF(2⁸) 与一轮 AES', tags: ['运算', '加密', '原题'],
+ blurb: '原题数字：A(x) = x⁷ + x + 1，B(x) = x⁵ + x² + 1；HELLO 和密钥 6d 21 00 f4 走一整轮',
+ story: '熔炉的门上贴着一张练习纸：一个单词 HELLO，一把只有四个非零字节的钥匙。',
+ brief: '<p>Exercise 4 Task 2d 和 Task 3 原题。先在 GF(2⁸) 里算 A + B、A · B，再让 m = HELLO、k = 6d 21 00 f4 00 … 00 走完一轮：初始状态 → SubBytes → ShiftRows → MixColumns（只算 C₀）→ AddRoundKey。</p>',
+ gen() { return {} },
+ steps: p => [
+  { k: 'hex', tag: 'T2 (d)', q: EXL('A = x⁷ + x + 1 = {83}，B = x⁵ + x² + 1 = {25}。A + B = ?', 'A = x⁷ + x + 1 = {83}, B = x⁵ + x² + 1 = {25}. A + B = ?'), a: 0xA6, w: EXL('加法就是 XOR：1000 0011 ⊕ 0010 0101 = <b>A6</b>', 'Addition is XOR: 1000 0011 ⊕ 0010 0101 = <b>A6</b>') },
+  { k: 'hex', tag: 'T2 (d)', q: EXL('A · B mod (x⁸ + x⁴ + x³ + x + 1) = ?', 'A · B mod (x⁸ + x⁴ + x³ + x + 1) = ?'), a: 0x72, w: EXL('乘出来 x¹² + x⁹ + x⁷ + x⁶ + x⁵ + x³ + x² + x + 1，用 x⁸ ≡ x⁴ + x³ + x + 1 消去高次 → x⁶ + x⁵ + x⁴ + x = <b>72</b>', 'The product is x¹² + x⁹ + x⁷ + x⁶ + x⁵ + x³ + x² + x + 1; reduce with x⁸ ≡ x⁴ + x³ + x + 1 → x⁶ + x⁵ + x⁴ + x = <b>72</b>'), h: EXL('也可以用 xtime：{83}·{25} = {83}·(01 ⊕ 04 ⊕ 20)。', 'Or use xtime: {83}·{25} = {83}·(01 ⊕ 04 ⊕ 20).') },
+  { k: 'ch', tag: 'T3 (a)', q: EXL('HELLO 只有 5 个字节（48 45 4C 4C 4F）。怎么变成 AES 的状态？', 'HELLO is only 5 bytes (48 45 4C 4C 4F). How does it become the AES state?'), o: [EXL('补 00 到 16 字节，按列填进 4×4 矩阵', 'Pad with 00 to 16 bytes and fill the 4×4 matrix column by column'), EXL('补 00 到 16 字节，按行填', 'Pad with 00 to 16 bytes and fill row by row'), EXL('重复 HELLO 直到 16 字节', 'Repeat HELLO up to 16 bytes'), EXL('只用前 4 个字节', 'Use only the first 4 bytes')], a: 0, w: EXL('所以第 5 个字节 4F 落在第 0 行第 1 列。', 'So the 5th byte, 4F, lands in row 0, column 1.') },
+  { k: 'hex', tag: 'T3 (b)', q: EXL('SubBytes：S(48) = ?（高 4 位查行，低 4 位查列）', 'SubBytes: S(48) = ? (high nibble = row, low nibble = column)'), a: SBOX[0x48], w: EXL('S(48) = <b>52</b>。同理 S(45) = 6E，S(4C) = 29。', 'S(48) = <b>52</b>. Likewise S(45) = 6E, S(4C) = 29.') },
+  { k: 'hex', tag: 'T3 (b)', q: EXL('S(4F) = ?', 'S(4F) = ?'), a: SBOX[0x4F], w: EXL('<b>84</b>', '<b>84</b>') },
+  { k: 'hex', tag: 'T3 (b)', q: EXL('填充字节 00 经过 S 盒变成？', 'What does a padding byte 00 become?'), a: SBOX[0], w: EXL('S(00) = <b>63</b>：0 没有逆元，规定映射到 0，再经仿射变换 ⊕ 63。', 'S(00) = <b>63</b>: 0 has no inverse and is mapped to 0, then the affine step ⊕ 63.') },
+  { k: 'ch', tag: 'T3', q: EXL('练习纸上写着“ByteSub(A) + ByteSub(B) = ByteSub(A + B)”。对吗？', 'The sheet says “ByteSub(A) + ByteSub(B) = ByteSub(A + B)”. Is that right?'), o: [EXL('不对，应该是 ≠：S 盒是非线性的（这是印刷错误）', 'No, it should be ≠: the S-box is non-linear (a typo on the sheet)'), EXL('对，S 盒是线性的', 'Yes, the S-box is linear'), EXL('只在 A = B 时对', 'Only when A = B'), EXL('只对 00 成立', 'Only for 00')], a: 0, w: EXL('反例：S(00) ⊕ S(00) = 00，可 S(00 ⊕ 00) = 63。S 盒正是 AES 里唯一的非线性层。', 'Counter-example: S(00) ⊕ S(00) = 00, but S(00 ⊕ 00) = 63. The S-box is AES’s only non-linear layer.') },
+  { k: 'ch', tag: 'T3 (c)', q: EXL('ShiftRows 之后，第 0 列从上到下是？', 'After ShiftRows, what is column 0 from top to bottom?'), o: [EXL('52 63 63 63', '52 63 63 63'), EXL('52 6E 29 29', '52 6E 29 29'), EXL('52 84 63 63', '52 84 63 63'), EXL('63 63 63 52', '63 63 63 52')], a: 0, w: EXL('第 r 行左移 r 格：6E、29、29 都被移出第 0 列，补进来的都是 63。', 'Row r moves left by r: 6E, 29, 29 all leave column 0, and 63s move in.') },
+  { k: 'hex', tag: 'T3 (d)', q: EXL('MixColumns：C₀ = 02·52 ⊕ 03·63 ⊕ 63 ⊕ 63。先算 02·52。', 'MixColumns: C₀ = 02·52 ⊕ 03·63 ⊕ 63 ⊕ 63. First 02·52.'), a: 0xA4, w: EXL('0101 0010 左移 → 1010 0100 = <b>A4</b>（最高位原来是 0，不用 ⊕ 1B）', '0101 0010 shifted left → 1010 0100 = <b>A4</b> (top bit was 0, no ⊕ 1B)') },
+  { k: 'hex', tag: 'T3 (d)', q: EXL('03·63 = 02·63 ⊕ 63 = ?', '03·63 = 02·63 ⊕ 63 = ?'), a: 0xA5, w: EXL('02·63 = C6，C6 ⊕ 63 = <b>A5</b>', '02·63 = C6, C6 ⊕ 63 = <b>A5</b>') },
+  { k: 'hex', tag: 'T3 (d)', q: EXL('C₀ = A4 ⊕ A5 ⊕ 63 ⊕ 63 = ?', 'C₀ = A4 ⊕ A5 ⊕ 63 ⊕ 63 = ?'), a: 0x01, w: EXL('63 ⊕ 63 = 00，A4 ⊕ A5 = <b>01</b>', '63 ⊕ 63 = 00, A4 ⊕ A5 = <b>01</b>') },
+  { k: 'hex', tag: 'T3 (e)', q: EXL('AddRoundKey：密钥第一个字节是 6D。D₀ = C₀ ⊕ 6D = ?', 'AddRoundKey: the first key byte is 6D. D₀ = C₀ ⊕ 6D = ?'), a: 0x6C, w: EXL('01 ⊕ 6D = <b>6C</b>。密钥只有第 0 列非零，所以只有第 0 列会变。', '01 ⊕ 6D = <b>6C</b>. Only column 0 of the key is non-zero, so only column 0 changes.') },
+  { k: 'ch', tag: 'T4', q: EXL('AES 解密怎么做？', 'How does AES decryption work?'), o: [EXL('每层换成逆层（InvSubBytes、InvShiftRows、InvMixColumns，AddRoundKey 是自己的逆），顺序倒过来、轮密钥倒序', 'Replace each layer by its inverse (InvSubBytes, InvShiftRows, InvMixColumns; AddRoundKey is its own inverse), in reverse order with round keys reversed'), EXL('和 DES 一样，同一电路倒序轮密钥', 'Like DES: the same circuit with round keys reversed'), EXL('再加密一次', 'Encrypt once more'), EXL('只把 S 盒换成逆 S 盒', 'Only swap the S-box for its inverse')], a: 0, w: EXL('AES 不是 Feistel，每层都要能求逆。InvSubBytes 和 InvShiftRows 可以交换顺序，InvMixColumns 是线性的、可以和加轮密钥交换（轮密钥先过 InvMixColumns），所以解密也能写成和加密同样的结构（等价逆密码）。', 'AES is not a Feistel cipher, so every layer must be invertible. InvSubBytes and InvShiftRows commute, and the linear InvMixColumns can swap with key addition (if the round key is passed through InvMixColumns), so decryption can take the same shape as encryption (the equivalent inverse cipher).') }
+ ],
+ vis(p, i, G) {
+  const done = G && G.done, sb = X4A.map(r => r.map(x => SBOX[x])), sh = sb.map((r, j) => r.map((_, c) => r[(c + j) % 4]));
+  const st = i <= 5 ? X4A : i <= 7 ? sb : sh, nm = i <= 5 ? 'A' : i <= 7 ? 'B = S(A)' : 'B′ = ShiftRows(B)';
+  const hi = { 2: [0, 1], 3: [0, 0], 4: [0, 1], 5: [0, 2] }[i];
+  const col = i >= 8;
+  const grid = `<table class="mtx aesx">${st.map((r, j) => `<tr>${r.map((x, c) => `<td class="${hi && hi[0] === j && hi[1] === c ? 'hit' : col && c === 0 ? 'on' : ''}">${hx(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+  if (i <= 1 && !done) return `${exHead(4, 'Task 2d')}<p class="cap">A = {83} = <code>1000 0011</code><br>B = {25} = <code>0010 0101</code><br>P(x) = x⁸ + x⁴ + x³ + x + 1 ({11B})</p>`;
+  return `${exHead(4, 'Task 3')}<p class="cap">m = HELLO · k = 6d 21 00 f4 00 … 00</p><div class="hillx"><div><small>${done ? 'D₀ = 6C' : nm}</small>${grid}</div>${col ? `<b>→</b><div><small>MixColumns row 0</small><table class="mtx"><tr><td>02</td><td>03</td><td>01</td><td>01</td></tr></table></div>` : ''}</div>`;
+ }
+});
+EN.ex4 = { bi: 1, name: 'Exercise 4 replay: GF(2⁸) and one AES round', blurb: 'The sheet’s own numbers: A(x) = x⁷ + x + 1, B(x) = x⁵ + x² + 1; HELLO with the key 6d 21 00 f4 through one full round', story: 'An exercise sheet is pinned to the furnace door: one word, HELLO, and a key with only four non-zero bytes.', brief: '<p>Exercise 4 Task 2d and Task 3 as set. First A + B and A · B in GF(2⁸), then m = HELLO, k = 6d 21 00 f4 00 … 00 through one round: initial state → SubBytes → ShiftRows → MixColumns (C₀ only) → AddRoundKey.</p>' };
+META.ex4 = { relic: ['熔炉门上的练习纸', 'The Sheet on the Furnace Door'], ic: 'grid', real: ['FIPS 197 的附录里有完整的逐轮测试向量；自己实现 AES 时就拿它对答案。', 'FIPS 197’s appendix lists full round-by-round test vectors; anyone implementing AES checks against them.'], link: ['把四层拼成完整的 AES：Cycles of the Forge。', 'Put the four layers together into full AES: Cycles of the Forge.'] };
+WHY.ex4 = ['一轮里每一层改什么、不改什么，原题刚好都能看见：SubBytes 改每个字节，ShiftRows 只挪位置，MixColumns 混一列，AddRoundKey 只动密钥不为 0 的地方。', 'In one round the original problem shows what each layer changes and what it leaves alone: SubBytes changes every byte, ShiftRows only moves them, MixColumns mixes a column, AddRoundKey touches only where the key is non-zero.'];
+
+/* ---------- Exercise 5: what is a hash, and how the three properties relate ---------- */
+const X5C = [['cr2pr', 'CR ⇒ 2PR', 'T'], ['pr2pr', 'PR ⇒ 2PR', 'F'], ['2pr2pr', '2PR ⇒ PR', 'F'], ['cr2p', 'CR ⇒ PR', 'F'], ['2pr2cr', '2PR ⇒ CR', 'F']];
+lv({
+ id: 'ex5', realm: 'hash', before: 'birthday', name: 'Exercise 5 原题：哈希的三个性质', tags: ['概念', '证明', '原题'],
+ blurb: '原题：h(m) = m mod n 算不算哈希？CR、2PR、PR 之间谁推出谁？',
+ story: '回声井边有五张卡片：“抗碰撞推出……”“原像推出……”。哪几句是真的？',
+ brief: '<p>Exercise 5 原题。Task 1 问 h(m) = m mod n；Task 2 问三个性质之间的推出关系，每一条都要给证明或反例。</p>',
+ gen() { return { bin: {}, act: {}, val: () => 1 } },
+ steps: p => [
+  { k: 'ch', tag: 'T1 (a)', q: EXL('h(m) = m mod n 是哈希函数吗？', 'Is h(m) = m mod n a hash function?'), o: [EXL('是，但只是普通哈希：满足压缩（任意长 → 固定长）和易计算；没有任何密码学性质', 'Yes, but only a general one: it compresses (any length → fixed length) and is easy to compute; it has none of the cryptographic properties'), EXL('不是，因为它会碰撞', 'No, because it has collisions'), EXL('是，而且是密码学哈希', 'Yes, and a cryptographic one'), EXL('不是，因为输出太短', 'No, because the output is too short')], a: 0, w: EXL('普通哈希只要两条：压缩、易算。(b)–(d)：加 n 的倍数结果不变，所以原像、第二原像、碰撞都一步就找到。', 'A general hash needs only two things: compression and ease of computation. (b)–(d): adding a multiple of n keeps the value, so preimages, second preimages and collisions are found in one step.') },
+  { k: 'act', tag: 'T2', q: EXL('把 5 张卡片分到“一般成立”和“一般不成立”（拖动，或先点卡片再点格子）。', 'Sort the 5 cards into “holds in general” and “fails in general” (drag, or tap a card, then a box).'), a: q => X5C.every(c => q.bin[c[0]] === c[2]), note: tt('全部放好后确认', 'Place all of them, then check'), h: EXL('只有一条一般成立。', 'Only one holds in general.'), w: EXL('只有 CR ⇒ 2PR 一般成立；其余都有反例。', 'Only CR ⇒ 2PR holds in general; every other one has a counter-example.') },
+  chainStep('T2.2', EXL('证明 CR ⇒ 2PR（反证：不 2PR ⇒ 不 CR）。按顺序点。', 'Prove CR ⇒ 2PR (contraposition: not 2PR ⇒ not CR). Tap in order.'), [EXL('假设 h 不是 2PR：有高效算法 A，给定 x 能找到 x′ ≠ x 且 h(x′) = h(x)', 'Assume h is not 2PR: an efficient algorithm A, given x, finds x′ ≠ x with h(x′) = h(x)'), EXL('随便选一个 x，算 x′ = A(x)', 'Pick any x and compute x′ = A(x)'), EXL('(x, x′) 就是一个碰撞', 'Then (x, x′) is a collision'), EXL('所以 h 不是 CR；反过来，CR ⇒ 2PR ∎', 'So h is not CR; contrapositively, CR ⇒ 2PR ∎')], EXL('找第二原像的算法直接就是找碰撞的算法。', 'A second-preimage finder is directly a collision finder.')),
+  { k: 'ch', tag: 'T2.3 (i)', q: EXL('PR ⇏ 2PR 的反例是？（g 是一个 PR 函数）', 'A counter-example for PR ⇏ 2PR? (g is preimage-resistant)'), o: [EXL('h(x₁…xₜ) = g(x₁…xₜ₋₁)：忽略最后一位。仍然 PR，但翻转最后一位就是第二原像', 'h(x₁…xₜ) = g(x₁…xₜ₋₁): ignore the last bit. Still PR, but flipping the last bit gives a second preimage'), EXL('h(x) = x', 'h(x) = x'), EXL('h(x) = g(x) ⊕ 1', 'h(x) = g(x) ⊕ 1'), EXL('h(x) = 0', 'h(x) = 0')], a: 0, w: EXL('从 y 找原像仍要求 g 的原像，所以 h 还是 PR。', 'Finding any preimage of y still needs a preimage of g, so h stays PR.') },
+  { k: 'ch', tag: 'T2.3 (ii) / T2.4', q: EXL('2PR ⇏ PR（以及 CR ⇏ PR）的反例是？（g 是 n 位输出的 CR 函数）', 'A counter-example for 2PR ⇏ PR (and CR ⇏ PR)? (g is CR with n-bit output)'), o: [EXL('h(x) = 1 ‖ x（若 |x| = n），否则 h(x) = 0 ‖ g(x)：它 CR（因而 2PR），但一半的输出 1 ‖ z 直接读出原像 z', 'h(x) = 1 ‖ x if |x| = n, otherwise 0 ‖ g(x): it is CR (hence 2PR), yet for half of the outputs, 1 ‖ z, the preimage z can be read off'), EXL('h(x) = x mod n', 'h(x) = x mod n'), EXL('忽略最后一位', 'Ignore the last bit'), EXL('不存在反例', 'There is none')], a: 0, w: EXL('同一个 h 同时说明 2PR ⇏ PR 和 CR ⇏ PR。', 'The same h shows both 2PR ⇏ PR and CR ⇏ PR.') },
+  { k: 'ch', tag: 'T2.3', q: EXL('那什么时候 2PR 还是能推出 PR？', 'So when does 2PR imply PR after all?'), o: [EXL('当 h 强烈压缩、每个值有很多原像时：拿原像算法去求 h(x)，大概率得到一个 x′ ≠ x，就是第二原像', 'When h compresses strongly so each value has many preimages: run the preimage finder on h(x) and you very likely get some x′ ≠ x, a second preimage'), EXL('永远不能', 'Never'), EXL('当输出很短时', 'When the output is short'), EXL('当 h 是线性的时', 'When h is linear')], a: 0, w: EXL('反例 1 ‖ x 能成立，正因为那一半根本没压缩。SHA-256 对长输入强烈压缩，所以实际上 2PR ⇒ PR。', 'The 1 ‖ x counter-example works only because that half does not compress. SHA-256 compresses long inputs heavily, so in practice 2PR ⇒ PR.') }
+ ],
+ vis(p, i, G) {
+  if (i === 1 && !(G && G.done)) {
+   const card = c => `<button class="xchip" data-drag="${c[0]}">${c[1]}</button>`, inB = b => X5C.filter(c => p.bin[c[0]] === b);
+   return `${exHead(5, 'Task 2')}<div class="xsort"><div class="xpool" data-drop="pool">${X5C.filter(c => !p.bin[c[0]]).map(card).join('') || `<em>${tt('都放好了', 'all placed')}</em>`}</div><div class="xbins x2">${[['T', tt('一般成立', 'Holds in general')], ['F', tt('一般不成立', 'Fails in general')]].map(([b, l]) => `<div class="xbin" data-drop="${b}"><b>${l}</b>${inB(b).map(card).join('')}</div>`).join('')}</div></div>`;
+  }
+  return `${exHead(5, i ? 'Task 2' : 'Task 1')}<div class="impl"><span>CR</span><b class="ok">⇒</b><span>2PR</span><b class="no">⇏</b><span>PR</span></div><p class="cap">${tt('CR ⇒ 2PR；PR 和 2PR 互不推出；CR ⇏ PR（一般情况）。', 'CR ⇒ 2PR; PR and 2PR do not imply each other; CR ⇏ PR (in general).')}</p>`;
+ },
+ wire(p, G, v) { if (G.i !== 1) return; const w = v.querySelector('.xsort'); if (w) dnd(w, (id, to) => { if (to === 'pool') delete p.bin[id]; else p.bin[id] = to; tick(); rerender() }) }
+});
+p_solve('ex5', p => { X5C.forEach(c => { p.bin[c[0]] = c[2] }) });
+EN.ex5 = { bi: 1, name: 'Exercise 5 replay: the three hash properties', blurb: 'As set: is h(m) = m mod n a hash? Which of CR, 2PR, PR implies which?', story: 'Five cards lie by the well: “collision resistance implies…”, “preimage resistance implies…”. Which ones are true?', brief: '<p>Exercise 5 as set. Task 1 is about h(m) = m mod n; Task 2 asks how the three properties imply each other, each with a proof or a counter-example.</p>' };
+META.ex5 = { relic: ['五张卡片', 'The Five Cards'], ic: 'feather', real: ['这些关系最早由 Rogaway 和 Shrimpton 在 2004 年系统整理（“Cryptographic Hash-Function Basics”）。', 'Rogaway and Shrimpton set these relations out systematically in 2004 (“Cryptographic Hash-Function Basics”).'], link: ['性质有了，接下来看它们的代价：生日攻击。', 'With the properties defined, next comes their price: the birthday attack.'] };
+WHY.ex5 = ['证明题看着吓人，其实只有两招：要证“推出”，就用反证把一个算法变成另一个算法；要证“推不出”，就造一个反例函数。', 'Proof questions look scary but use only two moves: to show an implication, turn one algorithm into another by contraposition; to refute one, build a counter-example function.'];
+
+/* ---------- Exercise 6 Task 2: MD5 on a 512-bit message ---------- */
+lv({
+ id: 'ex6', realm: 'hash', before: 'lenext', name: 'Exercise 6 原题：MD5 与填充', tags: ['运算', '原题'],
+ blurb: '原题：MD5 的块长与输出长；给 512 位消息填充，要跑几轮？',
+ story: '井绳上挂着一只刚好装满的桶。可 MD5 说：还得再来一只。',
+ brief: '<p>Exercise 6 Task 2 原题，外加 Task 1a 的构造。填充规则：补 1，补 0 到长度 ≡ 448 (mod 512)，再写 64 位长度（MD5 是小端序）。</p>',
+ gen() { return {} },
+ steps: p => [
+  { k: 'num', tag: 'T2 (a)', q: EXL('MD5 的块长是几位？', 'MD5’s block length in bits?'), a: 512, w: EXL('<b>512</b> 位 = 16 个 32 位字。', '<b>512</b> bits = 16 words of 32 bits.') },
+  { k: 'num', tag: 'T2 (a)', q: EXL('输出长度是几位？', 'Its output length in bits?'), a: 128, w: EXL('<b>128</b> 位 = 4 个字 A、B、C、D。', '<b>128</b> bits = 4 words A, B, C, D.') },
+  { k: 'num', tag: 'T2 (c)', q: EXL('m 正好 512 位。补 1 之后要补几个 0？', 'm is exactly 512 bits. After the 1, how many 0s are added?'), a: 447, w: EXL('512 + 1 = 513，补到 960（≡ 448 mod 512）：960 − 513 = <b>447</b>', '512 + 1 = 513, fill up to 960 (≡ 448 mod 512): 960 − 513 = <b>447</b>') },
+  { k: 'num', tag: 'T2 (c)', q: EXL('写上 64 位长度后，总长多少位？', 'Total length after the 64-bit length field?'), a: 1024, w: EXL('960 + 64 = <b>1024</b> = 2 块。第 2 块全是填充。', '960 + 64 = <b>1024</b> = 2 blocks. Block 2 is pure padding.') },
+  { k: 'num', tag: 'T2 (c)', q: EXL('MD5 每块跑 4 轮（每轮 16 步）。处理 m 一共几轮？', 'MD5 runs 4 rounds per block (16 steps each). How many rounds for m in total?'), a: 8, w: EXL('2 块 × 4 轮 = <b>8</b> 轮（128 步）。', '2 blocks × 4 rounds = <b>8</b> rounds (128 steps).') },
+  { k: 'ch', tag: 'T2 (c)', q: EXL('为什么正好一整块的消息还需要第二块？', 'Why does a message of exactly one block need a second block?'), o: [EXL('填充至少要加 1 + 64 位，第一块已经没地方了', 'Padding always adds at least 1 + 64 bits, and block 1 has no room left'), EXL('MD5 至少要两块', 'MD5 needs at least two blocks'), EXL('为了更安全', 'For extra security'), EXL('因为 512 不是 448', 'Because 512 is not 448')], a: 0, w: EXL('所以“填充后有几块”要用 ⌈(L + 65) / 512⌉ 来算。', 'So the number of padded blocks is ⌈(L + 65) / 512⌉.') },
+  { k: 'ch', tag: 'T2 (c)', q: EXL('长度 512 = 0x200 写进 64 位字段，MD5 的字节顺序是？', 'Writing the length 512 = 0x200 into the 64-bit field, what byte order does MD5 use?'), o: [EXL('小端：00 02 00 00 00 00 00 00', 'Little-endian: 00 02 00 00 00 00 00 00'), EXL('大端：00 00 00 00 00 00 02 00', 'Big-endian: 00 00 00 00 00 00 02 00'), EXL('只写 02 00', 'Just 02 00'), EXL('不写长度', 'No length at all')], a: 0, w: EXL('MD5 是小端；SHA-1、SHA-2 用大端。', 'MD5 is little-endian; SHA-1 and SHA-2 use big-endian.') },
+  { k: 'ch', tag: 'T2 (b)', q: EXL('MD5 每一步对 A、B、C、D 做什么？', 'What does each MD5 step do to A, B, C, D?'), o: [EXL('用一个非线性函数（F、G、H、I 轮流）混合 B、C、D，加上消息字和常数，循环左移，再加到 B 上，然后四个字轮换', 'Mix B, C, D with a non-linear function (F, G, H, I in turn), add a message word and a constant, rotate left, add to B, then rotate the four words'), EXL('对整块做 AES', 'Apply AES to the whole block'), EXL('只把消息字 XOR 进去', 'Just XOR in the message word'), EXL('求模逆', 'Compute a modular inverse')], a: 0, w: EXL('每块结束后把结果加回到链值上（Davies–Meyer 式的前馈）。', 'After each block the result is added back to the chaining value (a Davies–Meyer-style feed-forward).') },
+  { k: 'ch', tag: 'T2 (d)', q: EXL('MD5 现在还安全吗？', 'Is MD5 still secure?'), o: [EXL('抗碰撞已经破了（2004 年起，现在几秒）；原像还没实用攻击。不能再用于签名、证书；只能当防意外损坏的校验和', 'Collision resistance is broken (since 2004, now seconds); preimages have no practical attack. Never use it for signatures or certificates; only as a checksum against accidental damage'), EXL('完全安全', 'Completely secure'), EXL('只有原像被破了', 'Only preimages are broken'), EXL('只要加盐就安全', 'Safe as long as you add salt')], a: 0, w: EXL('选择前缀碰撞（2007）造出过伪造的 CA 证书（2008）和 Flame 恶意软件的假微软签名（2012）。', 'Chosen-prefix collisions (2007) produced a rogue CA certificate (2008) and the forged Microsoft signature of the Flame malware (2012).') },
+  { k: 'ch', tag: 'T1 (a)', q: EXL('给你一个抗碰撞的 g : {0,1}^(a+b) → {0,1}^a，怎么造抗碰撞的 h？', 'Given a collision-resistant g : {0,1}^(a+b) → {0,1}^a, how do you build a collision-resistant h?'), o: [EXL('MD 结构：带长度填充，按 b 位分块，从 IV 开始 Hᵢ = g(Hᵢ₋₁ ‖ mᵢ)，输出最后的 Hₜ', 'Merkle–Damgård: pad with the length, split into b-bit blocks, Hᵢ = g(Hᵢ₋₁ ‖ mᵢ) from an IV, output the last Hₜ'), EXL('h(m) = g(m) 截短', 'h(m) = g(m) truncated'), EXL('所有块 XOR 后再 g', 'XOR all blocks, then g'), EXL('h(m) = m mod 2ᵃ', 'h(m) = m mod 2ᵃ')], a: 0, w: EXL('证明：h 的碰撞从最后一块往回比，总会在某一步得到 g 的碰撞（长度字段保证两条链对得齐）。', 'Proof: walk a collision of h back from the last block; at some step you get a collision of g (the length field keeps the two chains aligned).') }
+ ],
+ vis(p, i, G) {
+  const seg = (w, c, t) => `<div style="flex:${w};background:${c}">${t}</div>`;
+  return `${exHead(6, i >= 9 ? 'Task 1a' : 'Task 2')}<div class="padbar">${seg(512, '#3a4a6a', 'm · 512')}${seg(1, '#d9a441', '')}${seg(447, '#2a1e18', i >= 3 || (G && G.done) ? '0 × 447' : '0 …')}${seg(64, '#5a2a2a', 'len 64')}</div><div class="padbar sc"><div style="flex:512">block 1</div><div style="flex:512">block 2${i >= 4 ? ' · ' + tt('只有填充', 'padding only') : ''}</div></div>`;
+ }
+});
+EN.ex6 = { bi: 1, name: 'Exercise 6 replay: MD5 and padding', blurb: 'As set: MD5’s block and output length; pad a 512-bit message and count the rounds', story: 'A bucket on the well rope is filled to the brim. Yet MD5 says: one more bucket.', brief: '<p>Exercise 6 Task 2 as set, plus the construction from Task 1a. Padding: append 1, zeros up to length ≡ 448 (mod 512), then a 64-bit length (little-endian in MD5).</p>' };
+META.ex6 = { relic: ['满出来的水桶', 'The Overflowing Bucket'], ic: 'pot', real: ['MD5 由 Rivest 在 1992 年发表（RFC 1321）。', 'Rivest published MD5 in 1992 (RFC 1321).'], link: ['MD 结构最出名的漏洞：长度扩展。', 'Merkle–Damgård’s best-known flaw: length extension.'] };
+WHY.ex6 = ['“正好一整块还要多一块”是考试最爱的陷阱：填充至少 65 位，所以总有地方放长度。', '“A full block still needs one more” is a favourite exam trap: padding is at least 65 bits, so there is always room for the length.'];
+
+/* ---------- where every exercise sub-question lives in the game ---------- */
+const EXMAP = [
+ [1, 'Task 1', [['a', ['数据安全的目标', 'Goals of data security'], ['cia']], ['b', ['预防与应对措施', 'Preventive vs reactive measures'], ['cia']], ['c', ['为什么只有预防不够', 'Why prevention is not enough'], ['cia']]]],
+ [2, 'Task 1', [['', ['混淆与扩散', 'Confusion and diffusion'], ['confdiff', 'evo_block']]]],
+ [2, 'Task 2', [['a', ['分类、25 个字母、预处理', 'Category, 25 letters, preprocessing'], ['ex2pf', 'playfair']], ['b', ['用 Cyber Security 加密 I love Cryptography；对称方案？', 'Encrypt I love Cryptography with Cyber Security; symmetric scheme?'], ['ex2pf', 'playfair']], ['c', ['相对凯撒的优势', 'Advantage over Caesar'], ['ex2pf', 'playfair']]]],
+ [2, 'Task 3', [['a', ['用 GYBNQKURP 加密 cat', 'Encrypt cat with GYBNQKURP'], ['ex2hill', 'hill', 'x:t_hill']], ['b', ['解密回来（3×3 逆矩阵）', 'Decrypt it again (3×3 inverse)'], ['ex2hill', 'hill']], ['c', ['Hill 安全吗', 'Is Hill secure?'], ['ex2hill', 'evo_block']]]],
+ [3, 'Task 1', [['a', ['DES 组成与流程；最后的交换', 'DES components and process; the final swap'], ['ex3', 'desquiz', 'feistelkit', 'evo_block']], ['b', ['f 的作用', 'Purpose of f'], ['ex3', 'feistel', 'desquiz']], ['c', ['S 盒与 f 的结构', 'S-boxes and the structure of f'], ['sbox', 'desquiz']], ['d', ['S₂(101011)', 'S₂(101011)'], ['ex3', 'sbox', 'x:t_des']], ['e', ['密钥编排', 'Key schedule'], ['keysched']]]],
+ [3, 'Task 2', [['a', ['DES 的朴素暴力', 'Naive brute force on DES'], ['ex3', 'desquiz']], ['b', ['2DES 的中间相遇', 'Meet-in-the-middle on 2DES'], ['ex3', 'mitm']], ['c', ['3DES 与其他变体', '3DES and other variants'], ['ex3', 'mitm', 'evo_block']]]],
+ [3, 'Task 3', [['a', ['工作模式；为什么 ECB 不够', 'Modes; why ECB is not enough'], ['ecbpix', 'modes1', 'ex3']], ['b', ['ECB 加密', 'ECB encryption'], ['ex3', 'modes1']], ['c', ['CBC 解密', 'CBC decryption'], ['ex3', 'modes1', 'x:t_cbc']], ['d', ['CFB 加密', 'CFB encryption'], ['ex3', 'modes2']], ['e', ['OFB 解密', 'OFB decryption'], ['ex3', 'modes2', 'x:modes']]]],
+ [4, 'Task 1', [['a', ['AES 组成与流程', 'AES components and process'], ['aesround', 'evo_block']], ['b', ['四个层', 'The four layers'], ['aesround', 'aessbox', 'shiftrows', 'mixcol']], ['c', ['AES 与 DES 的 S 盒', 'AES vs DES S-boxes'], ['aessbox']]]],
+ [4, 'Task 2', [['a', ['群、环、域', 'Group, ring, field'], ['field']], ['b', ['GF(2) 是域', 'GF(2) is a field'], ['field']], ['c', ['为什么不是 mod 256', 'Why not mod 256'], ['field', 'gf', 'evo_block']], ['d', ['GF(2⁸) 里的 A + B、A · B', 'A + B and A · B in GF(2⁸)'], ['ex4', 'field', 'xtime']]]],
+ [4, 'Task 3', [['a–e', ['HELLO 走一轮 AES', 'One AES round on HELLO'], ['ex4', 'aessbox', 'shiftrows', 'mixcol', 'aesround', 'x:t_mix']]]],
+ [4, 'Task 4', [['', ['逆层与解密结构', 'Inverse layers and decryption'], ['ex4', 'aesround', 'mixcol', 'shiftrows']]]],
+ [4, 'Task 5', [['a', ['AES-128 密钥编排', 'AES-128 key schedule'], ['aesks', 'x:rotword']], ['b', ['不同密钥长度', 'Different key lengths'], ['aesks']], ['c', ['为什么是 128/192/256', 'Why 128/192/256'], ['aesks']]]],
+ [5, 'Task 1', [['a', ['h(m) = m mod n 是哈希吗', 'Is h(m) = m mod n a hash?'], ['ex5', 'modhash']], ['b–d', ['原像、第二原像、碰撞', 'Preimage, second preimage, collision'], ['modhash']], ['e', ['MAC = h(k) ‖ m', 'MAC = h(k) ‖ m'], ['modhash']]]],
+ [5, 'Task 2', [['1', ['三个性质', 'The three properties'], ['birthday']], ['2', ['CR ⇒ 2PR 的证明', 'Proof of CR ⇒ 2PR'], ['ex5', 'birthday', 'x:hprop']], ['3', ['PR 与 2PR 互不推出', 'PR and 2PR do not imply each other'], ['ex5', 'birthday']], ['4', ['CR ⇏ PR', 'CR ⇏ PR'], ['ex5']]]],
+ [6, 'Task 1', [['a', ['由 g 构造抗碰撞的 h', 'A collision-resistant h from g'], ['ex6', 'evo_hash', 'mdsponge']], ['b', ['SHA256(k ‖ m) 的长度扩展', 'Length extension on SHA256(k ‖ m)'], ['lenext', 'evo_hash']], ['c', ['SHA256 满足哪些性质', 'Which properties SHA256 has'], ['lenext', 'evo_hash']], ['d', ['怎么避免', 'How to avoid it'], ['lenext', 'hmackit', 'evo_hash']]]],
+ [6, 'Task 2', [['a', ['MD5 块长与输出长', 'MD5 block and output length'], ['ex6', 'mdpad']], ['b', ['MD5 算法', 'The MD5 algorithm'], ['ex6']], ['c', ['512 位消息的填充与轮数', 'Padding a 512-bit message; rounds'], ['ex6', 'mdpad', 'x:t_md']], ['d', ['MD5 还安全吗', 'Is MD5 still secure?'], ['ex6', 'mdpad']]]],
+ [6, 'Task 3', [['a', ['SHA-3 怎样生成摘要；与 MD5 的区别', 'How SHA-3 makes a digest; differences from MD5'], ['sponge', 'mdsponge', 'evo_hash']], ['b', ['海绵的优点', 'Advantages of the sponge'], ['sponge', 'mdsponge', 'evo_hash']]]]
+];
+function exmapPage() {
+ dock.classList.remove('on'); setTop('#home', tt('Exercise 对照表', 'Exercise map'), tt('每个小问在游戏里的位置', 'where every sub-question lives in the game'));
+ const chip = id => { if (id.startsWith('x:')) return `<span class="emx">📝 ${tt('模拟考', 'mock exam')}</span>`; const l = lvOf(id); if (!l) return ''; const s = SAVE.stars[id] || 0; return `<button class="emlv ${s ? 'got' : ''} ${/^ex\d/.test(id) ? 'orig' : ''}" data-go="#l-${id}">${s ? '★ ' : ''}${lvName(l)}</button>` };
+ const n = EXMAP.reduce((a, r) => a + r[2].length, 0), got = EXMAP.reduce((a, r) => a + r[2].filter(q => q[2].some(id => SAVE.stars[id])).length, 0);
+ view.innerHTML = `<div class="wrap exmap"><p class="lead">${biJ(`Every sub-question of Exercise sheets 1–6 has at least one level. <b>Exercise N replay</b> levels use the sheet’s own numbers; the others teach the same skill with different numbers. You have practised <b>${got} / ${n}</b>.`, `Exercise 1–6 的每个小问都至少有一关。<b>“Exercise N 原题”</b>关用的是练习纸上的原数字，其他关用别的数字练同样的方法。你已经练过 <b>${got} / ${n}</b> 个。`)}</p>
+ <p class="emnote">${biJ('Sheets after Exercise 6 (RSA, DH, ElGamal, ECC) are not in the project files yet; those topics are covered by the lecture-example levels and the mock exam.', 'Exercise 6 之后的练习纸（RSA、DH、ElGamal、ECC）还不在项目文件里；这些内容由课堂例题关和模拟考覆盖。')}</p>
+ ${EXMAP.map(([ex, t, qs]) => `<details class="emsec" ${qs.some(q => !q[2].some(id => SAVE.stars[id])) ? 'open' : ''}><summary><b>Exercise ${ex}</b> · ${t}</summary>${qs.map(([s, title, ids]) => `<div class="emrow"><div class="emq">${s ? `<b>${s})</b> ` : ''}${biL(title, 1)}</div><div class="emls">${ids.map(chip).join('')}</div></div>`).join('')}</details>`).join('')}</div>`;
+ view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+}
+
 /* ===== Mock exam, study plan and question list (from a senior student's advice: mock tests, hands-on crypto, start early, ask early) ===== */
 
 /* ---- a small calculator with a mod key: + − × ÷ mod ( ), integers ---- */
@@ -5404,21 +5975,21 @@ const XS = {
 /* ---- Exercise-style multi-part tasks: several answer boxes, each with its own sub-question ---- */
 const tpf = (tag, l, ty, q) => ({ l: `(${tag}) ${l}`, ty, q });
 exq('t_rsa', 'rsa', 'task', 'rsakey', ['大题 · RSA 全流程', 'Task · RSA end to end'], () => { const s = rsaSet(); s.m = ri(2, s.n - 2); return s }, P => { const c = pw(P.m, P.e, P.n); return {
- q: tt(`（仿 Exercise 7）Alice 选 p = ${P.p}，q = ${P.q}，公钥指数 e = ${P.e}。Bob 要发 m = ${P.m}。`, `(Exercise 7 style) Alice picks p = ${P.p}, q = ${P.q} and public exponent e = ${P.e}. Bob wants to send m = ${P.m}.`),
+ q: tt(`（仿课堂例题）Alice 选 p = ${P.p}，q = ${P.q}，公钥指数 e = ${P.e}。Bob 要发 m = ${P.m}。`, `(Lecture-example style) Alice picks p = ${P.p}, q = ${P.q} and public exponent e = ${P.e}. Bob wants to send m = ${P.m}.`),
  f: [tpf('a', 'n', 'num', tt('模数 n？', 'The modulus n?')), tpf('b', 'φ(n)', 'num', tt('φ(n)？', 'φ(n)?')), tpf('c', 'd', 'num', tt('私钥 d？', 'The private key d?')), tpf('d', 'c', 'num', tt('Bob 发出的密文 c？', 'The ciphertext c that Bob sends?'))],
  a: [P.n, P.f, P.d, c],
  think: tt('按密钥生成的顺序走：n → φ(n) → 检查 gcd(e, φ) = 1 → d = e⁻¹ mod φ → 加密。每一问都要用上一问的结果。', 'Follow key generation in order: n → φ(n) → check gcd(e, φ) = 1 → d = e⁻¹ mod φ → encrypt. Each part uses the previous one.'),
  steps: [`(a) n = ${P.p} · ${P.q} = <b>${P.n}</b>`, `(b) φ(n) = (${P.p} − 1)(${P.q} − 1) = <b>${P.f}</b>`, tt(`(c) gcd(${P.e}, ${P.f}) = 1 ✓，扩展欧几里得：`, `(c) gcd(${P.e}, ${P.f}) = 1 ✓, extended Euclid:`) + eeTab(P.e, P.f) + `d = <b>${P.d}</b>`, tt(`(d) c = ${P.m}^${P.e} mod ${P.n}：`, `(d) c = ${P.m}^${P.e} mod ${P.n}:`) + sqmTab(P.m, P.e, P.n) + `c = <b>${c}</b>`, tt(`验算：${c}^${P.d} mod ${P.n} = ${pw(c, P.d, P.n)} = m ✓`, `Check: ${c}^${P.d} mod ${P.n} = ${pw(c, P.d, P.n)} = m ✓`)],
  sol: tt(`n = ${P.n}，φ = ${P.f}，d = ${P.d}，c = ${c}。`, `n = ${P.n}, φ = ${P.f}, d = ${P.d}, c = ${c}.`) } });
 exq('t_elg', 'dh', 'task', 'elgamal', ['大题 · ElGamal 加解密', 'Task · ElGamal both ways'], () => { const s = dhSet(); s.x = ri(2, s.p - 2); s.k = ri(2, s.p - 2); s.m = ri(2, s.p - 1); return s }, P => { const y = pw(P.g, P.x, P.p), c1 = pw(P.g, P.k, P.p), s = pw(y, P.k, P.p), c2 = P.m * s % P.p; return {
- q: tt(`（仿 Exercise 8）p = ${P.p}，g = ${P.g}。Bob 的私钥 x = ${P.x}。Alice 用临时 k = ${P.k} 给 Bob 加密 m = ${P.m}。`, `(Exercise 8 style) p = ${P.p}, g = ${P.g}. Bob’s private key is x = ${P.x}. Alice encrypts m = ${P.m} for Bob with ephemeral k = ${P.k}.`),
+ q: tt(`（仿课堂例题）p = ${P.p}，g = ${P.g}。Bob 的私钥 x = ${P.x}。Alice 用临时 k = ${P.k} 给 Bob 加密 m = ${P.m}。`, `(Lecture-example style) p = ${P.p}, g = ${P.g}. Bob’s private key is x = ${P.x}. Alice encrypts m = ${P.m} for Bob with ephemeral k = ${P.k}.`),
  f: [tpf('a', 'y', 'num', tt('Bob 的公钥 y？', 'Bob’s public key y?')), tpf('b', 'c₁', 'num', 'c₁?'), tpf('c', 'c₂', 'num', 'c₂?'), tpf('d', 's⁻¹', 'num', tt('Bob 解密时用的 s⁻¹？', 'The s⁻¹ Bob uses to decrypt?'))],
  a: [y, c1, c2, inv(s, P.p)],
  think: tt('先把它看成 DH：y = gˣ 是 Bob 的 DH 公钥，c₁ = gᵏ 是 Alice 这一次的 DH 公钥，二者的共享秘密 s 就是掩码。', 'Read it as DH first: y = gˣ is Bob’s DH public key, c₁ = gᵏ is Alice’s one-off DH key, and their shared secret s is the mask.'),
  steps: [`(a) y = ${P.g}^${P.x} mod ${P.p} = <b>${y}</b>`, `(b) c₁ = ${P.g}^${P.k} mod ${P.p} = <b>${c1}</b>`, tt(`(c) 掩码 s = yᵏ = ${y}^${P.k} ≡ ${s}；c₂ = ${P.m}·${s} mod ${P.p} = <b>${c2}</b>`, `(c) Mask s = yᵏ = ${y}^${P.k} ≡ ${s}; c₂ = ${P.m}·${s} mod ${P.p} = <b>${c2}</b>`), tt(`(d) Bob 算 s = c₁ˣ = ${c1}^${P.x} ≡ ${s}（同一个数！），s⁻¹ = <b>${inv(s, P.p)}</b>；m = ${c2}·${inv(s, P.p)} mod ${P.p} = ${P.m} ✓`, `(d) Bob computes s = c₁ˣ = ${c1}^${P.x} ≡ ${s} (the same number!), s⁻¹ = <b>${inv(s, P.p)}</b>; m = ${c2}·${inv(s, P.p)} mod ${P.p} = ${P.m} ✓`)],
  sol: `y = ${y}, (c₁, c₂) = (${c1}, ${c2}), s⁻¹ = ${inv(s, P.p)}` } });
 exq('t_ecc', 'ecc', 'task', 'double', ['大题 · 2P 与 3P', 'Task · 2P and 3P'], () => ({ k: pick([1, 2, 3, 4, 5]) }), P => { const Q = MULT[P.k], R = MULT[2 * P.k], T = MULT[3 * P.k % 19], s = md((3 * Q[0] * Q[0] + 2) * inv(2 * Q[1], 17), 17), s2 = md((R[1] - Q[1]) * inv(R[0] - Q[0], 17), 17); return {
- q: tt(`（仿 Exercise 9）曲线 y² ≡ x³ + 2x + 2 (mod 17)，P = (${Q[0]}, ${Q[1]})。`, `(Exercise 9 style) Curve y² ≡ x³ + 2x + 2 (mod 17), P = (${Q[0]}, ${Q[1]}).`),
+ q: tt(`（仿课堂例题）曲线 y² ≡ x³ + 2x + 2 (mod 17)，P = (${Q[0]}, ${Q[1]})。`, `(Lecture-example style) Curve y² ≡ x³ + 2x + 2 (mod 17), P = (${Q[0]}, ${Q[1]}).`),
  f: [tpf('a', 's', 'num', tt('2P 的切线斜率 s？', 'The tangent slope s for 2P?')), tpf('b', 'x(2P)', 'num', tt('2P 的 x？', 'x of 2P?')), tpf('c', 'y(2P)', 'num', tt('2P 的 y？', 'y of 2P?')), tpf('d', 'x(3P)', 'num', tt('3P = 2P + P 的 x？', 'x of 3P = 2P + P?')), tpf('e', 'y(3P)', 'num', tt('3P 的 y？', 'y of 3P?'))],
  a: [s, R[0], R[1], T[0], T[1]],
  think: tt('3P 没有新公式：先倍乘得到 2P（切线），再把 2P 和 P 相加（割线）。两个公式的区别只在斜率。', '3P has no formula of its own: double to get 2P (tangent), then add 2P and P (chord). The two rules differ only in the slope.'),
@@ -5439,35 +6010,35 @@ exq('t_des', 'des', 'task', 'sbox', ['大题 · DES 的 S 盒', 'Task · a DES S
  steps: [tt(`(a) 首尾 ${xs[0]}${xs[5]}₂ = <b>${r}</b>`, `(a) Outer bits ${xs[0]}${xs[5]}₂ = <b>${r}</b>`), tt(`(b) 中间 ${xs.slice(1, 5)}₂ = <b>${c}</b>`, `(b) Middle ${xs.slice(1, 5)}₂ = <b>${c}</b>`), `(c) S₂[${r}][${c}] = ${S2[r][c]} = <b>${bin(S2[r][c], 4)}</b>`, tt('为什么 6 进 4 出还能解密：Feistel 结构从不需要把 f 倒过来。', 'Why 6-to-4 can still decrypt: the Feistel structure never inverts f.')],
  sol: `S₂(${xs}) = ${bin(S2[r][c], 4)}` } });
 exq('t_cbc', 'des', 'task', 'modes1', ['大题 · CBC 三块', 'Task · CBC over three blocks'], () => ({ b: Array.from({ length: 3 }, () => ri(0, 7)), iv: ri(0, 7) }), P => { const c = modeRun('cbcE', P.b, P.iv); return {
- q: tt(`（仿 Exercise 4）3 位玩具分组密码（下表），CBC 加密 m = <code>${j3(P.b)}</code>，IV = <code>${b3(P.iv)}</code>。`, `(Exercise 4 style) 3-bit toy block cipher (table below), CBC-encrypt m = <code>${j3(P.b)}</code> with IV = <code>${b3(P.iv)}</code>.`) + ekTable(),
+ q: tt(`（仿 Exercise 3 Task 3）3 位玩具分组密码（下表），CBC 加密 m = <code>${j3(P.b)}</code>，IV = <code>${b3(P.iv)}</code>。`, `(Exercise 3 Task 3 style) 3-bit toy block cipher (table below), CBC-encrypt m = <code>${j3(P.b)}</code> with IV = <code>${b3(P.iv)}</code>.`) + ekTable(),
  f: [tpf('a', 'c₁', 'bin', 'c₁?'), tpf('b', 'c₂', 'bin', 'c₂?'), tpf('c', 'c₃', 'bin', 'c₃?')].map(f => Object.assign(f, { n: 3 })),
  a: c.map(b3),
  think: tt('每一块先 ⊕ 上一块密文（第一块用 IV），再查 E 表。所以同一个明文块在不同位置会得到不同密文：这就是 CBC 比 ECB 好的原因。', 'Each block is XORed with the previous ciphertext (the IV for the first) and then looked up in E. So the same plaintext block encrypts differently in different places, which is why CBC beats ECB.'),
  steps: XS.modes({ m: 'cbcE', b: P.b, iv: P.iv }).steps.slice(0, 3).map((s, i) => `(${'abc'[i]}) ${s}`),
  sol: `c = ${j3(c)}` } });
 exq('t_md', 'hash', 'task', 'mdpad', ['大题 · MD 填充与分块', 'Task · MD padding and blocks'], () => ({ L: ri(300, 1800) }), P => { const k = md(447 - P.L, 512), tot = P.L + 1 + k + 64; return {
- q: tt(`（仿 Exercise 5/6）用 SHA-256（512 位块，64 位长度字段）哈希一条 ${P.L} 位的消息。`, `(Exercise 5/6 style) Hash a ${P.L}-bit message with SHA-256 (512-bit blocks, 64-bit length field).`),
+ q: tt(`（仿 Exercise 6 Task 2c）用 SHA-256（512 位块，64 位长度字段）哈希一条 ${P.L} 位的消息。`, `(Exercise 6 Task 2c style) Hash a ${P.L}-bit message with SHA-256 (512-bit blocks, 64-bit length field).`),
  f: [tpf('a', tt('0 的个数', 'zeros'), 'num', tt('要补几个“0”？', 'How many “0” bits are added?')), tpf('b', tt('总长', 'total'), 'num', tt('填充后总长（位）？', 'Total length after padding (bits)?')), tpf('c', tt('块数', 'blocks'), 'num', tt('压缩函数调用几次？', 'How many compression calls?'))],
  a: [k, tot, tot / 512],
  think: tt('总长 = L + 1 + k + 64 必须是 512 的倍数，k 取最小的非负数。长度字段让不同长度的消息填充后一定不同（MD 强化）。', 'Total = L + 1 + k + 64 must be a multiple of 512, with the smallest k ≥ 0. The length field makes padded messages of different lengths always differ (MD strengthening).'),
  steps: [`(a) k = (447 − ${P.L}) mod 512 = <b>${k}</b>`, `(b) ${P.L} + 1 + ${k} + 64 = <b>${tot}</b>`, `(c) ${tot} / 512 = <b>${tot / 512}</b>`],
  sol: `k = ${k}, ${tot} bits, ${tot / 512} blocks` } });
 exq('t_mix', 'aes', 'task', 'mixcol', ['大题 · MixColumns 一个字节', 'Task · one MixColumns byte'], () => ({ c: [ri(1, 255), ri(1, 255), ri(1, 255), ri(1, 255)] }), P => { const [a, b, c, d] = P.c, t2 = gfm(a, 2), t3 = gfm(b, 3), r = t2 ^ t3 ^ c ^ d; return {
- q: tt(`（仿 Exercise 4）MixColumns 输入列 [${P.c.map(hx).join(', ')}]。第一个输出字节 = 02·${hx(a)} ⊕ 03·${hx(b)} ⊕ ${hx(c)} ⊕ ${hx(d)}。`, `(Exercise 4 style) MixColumns input column [${P.c.map(hx).join(', ')}]. The first output byte = 02·${hx(a)} ⊕ 03·${hx(b)} ⊕ ${hx(c)} ⊕ ${hx(d)}.`),
+ q: tt(`（仿 Exercise 4 Task 3d）MixColumns 输入列 [${P.c.map(hx).join(', ')}]。第一个输出字节 = 02·${hx(a)} ⊕ 03·${hx(b)} ⊕ ${hx(c)} ⊕ ${hx(d)}。`, `(Exercise 4 Task 3d style) MixColumns input column [${P.c.map(hx).join(', ')}]. The first output byte = 02·${hx(a)} ⊕ 03·${hx(b)} ⊕ ${hx(c)} ⊕ ${hx(d)}.`),
  f: [tpf('a', '02·' + hx(a), 'hex', ''), tpf('b', '03·' + hx(b), 'hex', ''), tpf('c', tt('输出', 'output'), 'hex', tt('第一个输出字节？', 'The first output byte?'))],
  a: [t2, t3, r],
  think: tt('只需要 xtime：·02 = 左移（溢出就 ⊕ 1B），·03 = ·02 ⊕ 自己，最后四项异或。MixColumns 让一个字节影响整列，配合 ShiftRows 两轮就扩散到全部 16 字节。', 'You only need xtime: ·02 = shift left (⊕ 1B on overflow), ·03 = ·02 ⊕ itself, then XOR the four terms. MixColumns lets one byte touch the whole column; with ShiftRows, two rounds reach all 16 bytes.'),
  steps: [`(a) ${bin(a, 8)} → ${bin((a << 1) & 255, 8)}${a & 128 ? ' ⊕ 00011011' : ''} = <b>${hx(t2)}</b>`, `(b) 02·${hx(b)} = ${hx(gfm(b, 2))}; ⊕ ${hx(b)} = <b>${hx(t3)}</b>`, `(c) ${hx(t2)} ⊕ ${hx(t3)} ⊕ ${hx(c)} ⊕ ${hx(d)} = <b>${hx(r)}</b>`],
  sol: hx(r) } });
 exq('t_ee', 'mod', 'task', 'exteuclid', ['大题 · 扩展欧几里得', 'Task · extended Euclid'], () => { const n = pick([26, 40, 60, 77, 91, 97, 101]); let a; do { a = ri(3, n - 1) } while (gcd(a, n) !== 1); return { a, n } }, P => { const R = eeRows(P.a, P.n); return {
- q: tt(`（仿 Exercise 7 Task 2）用扩展欧几里得算法求 ${P.a} 在 mod ${P.n} 下的逆元。`, `(Exercise 7 Task 2 style) Use the extended Euclidean algorithm to find the inverse of ${P.a} mod ${P.n}.`),
+ q: tt(`（仿课堂例题）用扩展欧几里得算法求 ${P.a} 在 mod ${P.n} 下的逆元。`, `(Lecture-example style) Use the extended Euclidean algorithm to find the inverse of ${P.a} mod ${P.n}.`),
  f: [tpf('a', 'gcd', 'num', tt(`gcd(${P.a}, ${P.n})？`, `gcd(${P.a}, ${P.n})?`)), tpf('b', tt('步数', 'divisions'), 'num', tt('余数降到 1 要做几次除法？', 'How many divisions until the remainder is 1?')), tpf('c', `${P.a}⁻¹`, 'num', tt('逆元（0 到 n−1）？', 'The inverse (0 to n−1)?'))],
  a: [1, R.findIndex(r => r[0] === 1) - 1, inv(P.a, P.n)],
  think: tt('表里每行 r = 上上行 − q·上行，t 用同一个 q 更新。始终保持 t·a ≡ r (mod n)，所以 r = 1 时 t 就是逆元。', 'In the table each row is r = row above-above − q·row above, and t is updated with the same q. The invariant t·a ≡ r (mod n) means that when r = 1, t is the inverse.'),
  steps: [eeTab(P.a, P.n), tt(`(a) 余数到 1，所以 gcd = <b>1</b>，逆元存在`, `(a) The remainder reaches 1, so gcd = <b>1</b> and the inverse exists`), tt(`(b) 除了 <b>${R.findIndex(r => r[0] === 1) - 1}</b> 次`, `(b) <b>${R.findIndex(r => r[0] === 1) - 1}</b> divisions`), `(c) t = ${R.find(r => r[0] === 1)[2]} ≡ <b>${inv(P.a, P.n)}</b> (mod ${P.n})`],
  sol: `${P.a}⁻¹ ≡ ${inv(P.a, P.n)} (mod ${P.n})` } });
 exq('t_dh', 'dh', 'task', 'dh', ['大题 · DH 与中间人', 'Task · DH and the man in the middle'], () => { const s = dhSet(); s.a = ri(2, s.p - 2); s.b = ri(2, s.p - 2); s.e = ri(2, s.p - 2); return s }, P => { const A = pw(P.g, P.a, P.p), B = pw(P.g, P.b, P.p), E = pw(P.g, P.e, P.p); return {
- q: tt(`（仿 Exercise 8）p = ${P.p}，g = ${P.g}，Alice 的 a = ${P.a}，Bob 的 b = ${P.b}。Mallory 用 e = ${P.e} 拦截双方，把自己的 gᵉ 发给两边。`, `(Exercise 8 style) p = ${P.p}, g = ${P.g}, Alice’s a = ${P.a}, Bob’s b = ${P.b}. Mallory intercepts both and sends her own gᵉ with e = ${P.e} to each side.`),
+ q: tt(`（仿课堂例题）p = ${P.p}，g = ${P.g}，Alice 的 a = ${P.a}，Bob 的 b = ${P.b}。Mallory 用 e = ${P.e} 拦截双方，把自己的 gᵉ 发给两边。`, `(Lecture-example style) p = ${P.p}, g = ${P.g}, Alice’s a = ${P.a}, Bob’s b = ${P.b}. Mallory intercepts both and sends her own gᵉ with e = ${P.e} to each side.`),
  f: [tpf('a', 'A', 'num', tt('Alice 发出的 A？', 'The A that Alice sends?')), tpf('b', 'K', 'num', tt('没有攻击时的共享密钥 K？', 'The shared key K without an attack?')), tpf('c', 'K_AM', 'num', tt('有攻击时 Alice 以为的密钥（和 Mallory 共享）？', 'Under attack, the key Alice thinks she shares (really with Mallory)?'))],
  a: [A, pw(B, P.a, P.p), pw(E, P.a, P.p)],
  think: tt('DH 只保证“和对面那个人”有同一个密钥，不保证对面是谁。中间人分别和两边做一次 DH。', 'DH only guarantees a shared key with whoever is on the other end, not who that is. The man in the middle runs one DH with each side.'),
