@@ -89,7 +89,7 @@ const AR_MODES={
 /* =========================================================
    状态 · 错题本
    ========================================================= */
-const AR={mode:"mix",len:20,q:[],i:0,hp:5,combo:0,maxc:0,pts:0,ok:0,miss:[],answered:false,review:false,tm:[],vvRaf:0,cur:null,les:null,view:"home"};
+const AR={mode:"mix",len:20,q:[],i:0,hp:5,combo:0,maxc:0,pts:0,ok:0,miss:[],answered:false,review:false,tm:[],vvRaf:0,cur:null,quit:0,les:null,view:"home"};
 AR.les=(l=>Array.isArray(l)&&l.filter(x=>ALL.includes(x)).length?l.filter(x=>ALL.includes(x)):DONE.slice())(store.get("alg_dg_les",null));
 AR.len=store.get("alg_dg_len",20);
 const AR_HP=5;
@@ -128,7 +128,7 @@ function notesPaint(){try{window.SSNotes&&window.SSNotes.paint()}catch(e){}}
 
 function arInit(){const d=$("#arena");document.documentElement.classList.add("ar-lock");d.classList.add("open");
   $("#arBg").innerHTML=Array.from({length:16},(_,k)=>`<i class="ar-ember" style="left:${(k*61)%100}%;--dx:${(k%2?1:-1)*(10+k*3)}px;animation-duration:${7+(k*37)%9}s;animation-delay:${-(k*1.7)%9}s;transform:scale(${.5+(k%4)*.25})"></i>`).join("");
-  $("#arX").onclick=()=>{const s=d.dataset.s;if(s==="play"&&AR.i>0&&!confirm("离开这一轮？进度不会保存（错题已记录）。"))return;if(s==="home")location.href="../index.html";else arHome()};
+  $("#arX").onclick=()=>{const s=d.dataset.s;if(s==="play"&&AR.i>0&&Date.now()-AR.quit>3000){AR.quit=Date.now();arBanner("再按一次 ✕ 离开");return}if(s==="home")location.href="../index.html";else arHome()};
   $("#arForm").onsubmit=e=>{e.preventDefault();if(AR.answered)arNextQ();else arCheckIn()};
   $("#arIn").addEventListener("focus",()=>{arVV();setTimeout(arVV,350)});$("#arIn").addEventListener("blur",()=>setTimeout(arVV,100));
   $("#arNext").onclick=()=>arNextQ();
