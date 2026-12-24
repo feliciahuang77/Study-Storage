@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a1210">
+<title>⚔️ 代数地牢 Algebra Dungeon（闯关练习）</title>
+<meta name="description" content="代数课的闯关练习：每题一只怪，5 点灵火，连对回血，最后是口试官 Boss，错题可以复仇。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Grenze+Gotisch:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/katex.css">
+<link rel="stylesheet" href="../../assets/notes.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../assets/notes.js" defer data-key="alg-dungeon-notes" data-katex="../assets/" data-root="#arMain" data-course="我在学 BTU Cottbus 的 Algebra（英文授课，多项式、理想、Gröbner 基、消元、结式，口试），下面是我的闯关练习里的内容。"></script>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:65;width:100%;height:100%"></canvas>
+<div id="arena" role="application" aria-label="代数地牢">
+ <div class="ar-bg" id="arBg"></div>
+ <div class="ar-top"><button class="ar-x" id="arX" aria-label="返回">✕</button><div class="ar-hp" id="arHp" role="img"></div><div class="ar-prog"><i id="arBar"></i><span id="arRoom"></span></div><div class="ar-pts"><b id="arPts">0</b><span id="arCombo"></span></div></div>
+ <main class="ar-main" id="arMain"></main>
+ <div class="ar-dock" id="arDock"><div class="ar-verdict" id="arVerdict" role="status" hidden></div><div class="ar-opts" id="arOpts"></div>
+  <div class="ar-inrow" id="arInRow" hidden><p class="ar-msg" id="arMsg" role="status" hidden></p><form class="ar-field" id="arForm" autocomplete="off"><input id="arIn" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="答案"><button class="ar-go" id="arGo" type="submit" aria-label="提交">⚔️</button></form></div>
+  <button class="ar-next" id="arNext" type="button" hidden>继续 ▶</button></div>
+</div>
+<script src="../assets/katex.min.js"></script>
+<script src="bank.js"></script><script src="traps.js"></script><script src="calc.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body>
+</html>
