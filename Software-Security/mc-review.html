@@ -726,16 +726,16 @@ const DATA = [
       'Dynamic, manual, white-box, unsound and incomplete.',
       'Static, manual, white-box, sound, and complete.'],
     ans: 1,
-    en: 'It runs while the app executes (dynamic), it is a deployed tool (automated), it has some but limited inside knowledge through instrumentation (gray-box). It may miss events (incomplete) and may produce misleading records (unsound, i.e., false alarms).',
-    zh: '运行时记录 → <b>动态</b>；自动插桩 → <b>自动化</b>；有部分内部信息但了解有限 → <b>灰盒</b>；会漏掉事件 → <b>incomplete</b>；会产生误导性记录 → <b>unsound</b>。',
+    en: 'It runs while the app executes (dynamic), it is a deployed tool (automated), it has some but limited inside knowledge through instrumentation (gray-box). It may miss events (unsound: false negatives) and may produce misleading records (incomplete: false positives). Both apply, so: unsound and incomplete.',
+    zh: '运行时记录 → <b>动态</b>；自动插桩 → <b>自动化</b>；有部分内部信息但了解有限 → <b>灰盒</b>；会漏掉事件 → <b>unsound</b>（有漏报）；会产生误导性记录 → <b>incomplete</b>（有误报）。两者都有 → unsound 且 incomplete。',
     why: [
-      'Wrong: instrumentation gives some internal view (not pure black-box), and misleading records mean it is not sound. <span class="zhc">错：有插桩所以不是纯黑盒；有误导记录所以不是 sound。</span>',
+      'Wrong: instrumentation gives some internal view (not pure black-box), and missed events mean it is not sound. <span class="zhc">错：有插桩所以不是纯黑盒；有误导记录所以不是 sound。</span>',
       'Correct: dynamic, automated, gray-box, unsound and incomplete. <span class="zhc">正确。</span>',
       'Wrong: it is automated, and limited internal knowledge is not white-box. <span class="zhc">错：是自动化的，也不是白盒。</span>',
       'Wrong: it runs at runtime (not static), and it is neither sound nor complete. <span class="zhc">错：是运行时的，也不 sound / complete。</span>'],
     kp: [
-      'In this course: <b>sound</b> = no false positives (every reported issue is real); <b>complete</b> = no false negatives (nothing relevant is missed). <span class="zhc">本课定义：sound = 无误报；complete = 无漏报</span>',
-      'Use the wording as hints: "may miss events" → incomplete; "misleading records" → unsound; "limited knowledge of internals" → gray-box. <span class="zhc">从题干关键词判断</span>',
+      'In this course: <b>sound</b> = no false negatives (nothing relevant in scope is missed); <b>complete</b> = no false positives (every reported issue is real). <span class="zhc">本课定义：sound = 不漏报；complete = 不误报（与 MC8 一致）</span>',
+      'Use the wording as hints: "may miss events" → unsound; "misleading records" → incomplete; "limited knowledge of internals" → gray-box. <span class="zhc">从题干关键词判断</span>',
       'Compare MC8: DAST was classified as potentially complete but unsound. <span class="zhc">对比 MC8 中 DAST 的分类</span>'] },
 
   { q: 'A security log entry should provide enough context to understand an event. Which combination best represents a desirable generic structure for the content of the log?',
