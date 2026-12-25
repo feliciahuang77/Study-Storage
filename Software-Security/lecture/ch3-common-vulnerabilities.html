@@ -53,6 +53,18 @@
 <div class="box zh"><span class="tag">中文注释</span><p>Web 应用通过浏览器访问，从静态页面发展为服务器端运行的程序。三大基础：<b>URL</b>（资源地址）、<b>HTML</b>（文档）、<b>HTTP</b>（请求/响应协议；GET 取数据，POST 提交数据）。HTTP 是<b>无状态</b>的，这就是后面需要 session ID 的原因。</p></div>
 <p>A <strong>web application</strong> is invoked with a web browser over the internet. The Web grew from a static repository of pages into a platform where an address may refer to a <em>program executed on the server</em> whose results are returned to the client [Jazayeri07, Ceri+03]. Web applications can be grouped into categories (informational, interactive, transactional, workflow‑oriented, collaborative, …) [Ginige+01].</p>
 <div class="tw"><table>
+  <tr><th>Category [Ginige+01]</th><th>Examples</th></tr>
+  <tr><td>Informational</td><td>online newspapers, product catalogs, newsletters, manuals, classifieds, e‑books</td></tr>
+  <tr><td>Interactive (user‑provided information or customized access)</td><td>registration forms, customized presentation, online games</td></tr>
+  <tr><td>Transactional</td><td>e‑shopping, ordering goods and services, online banking</td></tr>
+  <tr><td>Workflow</td><td>online planning and scheduling, inventory management, status monitoring</td></tr>
+  <tr><td>Collaborative work environments</td><td>distributed authoring, collaborative design tools</td></tr>
+  <tr><td>Online communities, marketplaces</td><td>chat groups, recommender systems, online marketplaces, auctions</td></tr>
+  <tr><td>Web portals</td><td>e‑shopping malls, online intermediaries</td></tr>
+</table></div>
+<p>Simple vs. advanced web systems: simple ones present mostly static text, are stand‑alone, have no strict performance needs and are built by one person or a small team; advanced ones change with time and users’ needs, are integrated with databases and planning systems, need high performance and continuous availability, are built by large teams and are often <strong>mission‑critical</strong> — which is why their security matters.</p>
+
+<div class="tw"><table>
   <tr><th>Building block</th><th>Role</th></tr>
   <tr><td><strong>URL</strong></td><td>Uniform Resource Locator: structured string identifying an HTTP resource</td></tr>
   <tr><td><strong>HTML</strong></td><td>HyperText Markup Language: documents containing data and links to other documents</td></tr>
@@ -101,6 +113,7 @@
 <p class="muted">* from the community survey. The lecture walks through the list from A10 up to A01, each time starting with an example attack scenario and asking “Which category?”. These notes keep that order.</p>
 
 <!-- A10 -->
+<div class="box zh ex"><span class="tag">讲解 · 怎么读 Top 10 的排名公式</span><p>公式里权重最大的是<b>最大发生率</b>（×1000）和<b>测试覆盖率</b>（×100），其次才是可利用性和影响（来自 CVSS）。含义：一类风险排得高，主要是因为<b>很多应用都有它</b>、而且<b>大家都在测它</b>。所以排名表示“普遍程度 × 严重程度”，不是“最危险”。这也解释了为什么 A03、A09 要靠社区调查补进来：它们很难自动测试，数据里出现得少，但实际危害大。</p></div>
 <h2 id="a10"><span class="num">A10</span>Mishandling of Exceptional Conditions <span class="slides">slides 73–81</span></h2>
 <div class="box zh"><span class="tag">中文注释</span><p><b>异常情况处理不当</b>：程序没能预防、检测和响应异常情况。口诀：“只要程序不确定下一步该做什么，就说明异常处理出了问题。” 典型：除以零（CWE‑369）、空指针（CWE‑476）、错误信息泄露敏感信息（CWE‑209）、<b>失败时放行 failing open</b>（CWE‑636）。防护：捕获并处理所有错误、全局异常处理、限流配额、严格输入验证、监控异常模式。</p></div>
 <div class="box atk"><span class="tag">Attack scenario</span>
@@ -108,6 +121,15 @@
     return totalTime / numRequests;
 }</code></pre>
   <p>What can go wrong? If <code>numRequests</code> is 0, the division throws — <span class="cwe">CWE‑369</span> Divide By Zero. An attacker who can trigger this state can crash the service (availability).</p>
+<p>Good code from CWE‑369: check the divisor first and handle the case explicitly.</p>
+<pre><code>public int computeAverageResponseTime(int totalTime, int numRequests) throws ArithmeticException {
+    if (numRequests == 0) {
+        System.out.println("Division by zero attempted!");
+        throw new ArithmeticException();
+    }
+    return totalTime / numRequests;
+}</code></pre>
+
 </div>
 <p>When programs fail to <strong>prevent, detect and respond</strong> to unusual and unpredictable situations, logic bugs, overflows, race conditions, fraudulent transactions, or issues with memory, state, resources, timing, authentication or authorization may occur. Typical causes:</p>
 <ul>
@@ -136,6 +158,16 @@
 </div>
 <p>These failures prevent detection, escalation and response to active breaches. Without logging and monitoring, attacks cannot be detected; without alerting, it is very hard to respond quickly during an incident.</p>
 <p>Mapped CWEs: <span class="cwe">CWE‑117</span> improper output neutralization for logs (log injection) · <span class="cwe">CWE‑221</span> information loss or omission · <span class="cwe">CWE‑223</span> omission of security‑relevant information · <span class="cwe">CWE‑532</span> insertion of sensitive information into log file · <span class="cwe">CWE‑778</span> insufficient logging.</p>
+<div class="box atk"><span class="tag">Example · CWE‑117 log injection (slides 85, 361)</span>
+<pre><code>String val = request.getParameter("val");
+try {
+    int value = Integer.parseInt(val);
+} catch (NumberFormatException) {
+    log.info("Failed to parse val = " + val);
+}</code></pre>
+  <p>Input <code>twenty-one</code> logs <code>INFO: Failed to parse val=twenty-one</code>. Input <code>twenty-one%0a%0aINFO:+User+logged+out%3dbadguy</code> contains URL‑encoded newlines, so the log now shows a <strong>forged second entry</strong> <code>INFO: User logged out=badguy</code>. Fix: neutralize CR/LF and other control characters (encode the value) before writing it to the log.</p>
+</div>
+
 <div class="box q"><span class="tag">In‑class question</span>
   <p>Which CWE can be observed in the health plan example?</p>
   <div class="ans"><span class="cwe">CWE‑778</span> Insufficient Logging. When security‑critical events (e.g. a failed login) are not logged, malicious behaviour is harder to detect and forensic analysis is hindered. Recommended: log the failed login, but never the password, and do not log unneutralized usernames.</div>
@@ -324,6 +356,10 @@ ResultSet results = pstmt.executeQuery( );</code></pre>
   <p class="muted">See the OWASP Cryptographic Storage Cheat Sheet.</p>
 </div>
 
+<div class="box q"><span class="tag">In‑class question (slide 126)</span>
+  <p>A leaked internal Facebook document (2022) says the company has no real control over, or overview of, where user data goes inside its systems. Which prevention rule is probably violated?</p>
+  <div class="ans">Rule <strong>1, classify data</strong> processed, stored or transmitted (and therefore also rule 2, don’t store sensitive data unnecessarily). Without knowing which data is where, it cannot be protected or deleted as privacy laws (GDPR) require.</div>
+</div>
 <!-- A03 -->
 <h2 id="a03"><span class="num">A03</span>Software Supply Chain Failures <span class="slides">slides 127–134</span></h2>
 <div class="box zh"><span class="tag">中文注释</span><p><b>软件供应链失败</b>（2025 新增，社区调查第一）：构建、分发、更新过程被破坏。SolarWinds 案例：攻击者在<b>编译那一刻</b>替换源码文件，绕过了代码审计，恶意更新发给了 1.8 万家机构。SLSA 图展示了从源码到用户每一步都可能被攻击。防护关键词：<b>SBOM（软件物料清单）</b>、跟踪传递依赖、持续监控 CVE/NVD、用软件成分分析（SCA）工具、签名包、分阶段/灰度发布。</p></div>
@@ -420,6 +456,7 @@ ResultSet results = pstmt.executeQuery( );</code></pre>
   </ul>
 </div>
 
+<div class="box zh ex"><span class="tag">讲解 · 答“属于哪一类”题的方法</span><p>先找<b>根本原因</b>，再对类别：① 有没有权限检查却被绕过？→ A01；② 是默认值/多余功能/配置没关？→ A02；③ 第三方组件或构建/更新链出问题？→ A03；④ 加密缺失或太弱、数据明文传输？→ A04；⑤ 输入被当成命令执行？→ A05；⑥ 设计时就缺少控制（如无限次重试的找回密码流程）？→ A06；⑦ 身份确认或会话管理出问题？→ A07；⑧ 没校验代码/数据是否可信（未签名、反序列化）？→ A08；⑨ 攻击发生了但没人知道？→ A09；⑩ 出错时程序不知道下一步怎么办？→ A10。一个场景常常同时沾几类，答主要原因并说明理由。</p></div>
 <h2 id="mobile"><span class="num">3</span>OWASP Mobile Top 10 <span class="slides">slides 149–156</span></h2>
 <div class="box zh"><span class="tag">中文注释</span><p>移动端另有一份 Top 10（2024），第一名是 <b>M1 凭证使用不当</b>：例如 AWS 密钥硬编码在 App 里。防护：不要硬编码凭证，不在设备上存用户密码，用可撤销的 token，定期轮换密钥。中文输入法键盘泄露按键的案例属于 <b>M5 不安全通信</b>（加密太弱）。</p></div>
 <p>OWASP also maintains a Top 10 for mobile apps (owasp.org/www-project-mobile-top-10, 2024 edition):</p>
@@ -454,6 +491,7 @@ ResultSet results = pstmt.executeQuery( );</code></pre>
 </div>
 <div class="box atk"><span class="tag">Example · Chinese Pinyin keyboard apps</span>
   <p>Citizen Lab (2024) found that several popular Chinese keyboard apps transmit keystrokes with weak or broken encryption, so network eavesdroppers can read what users type. This fits <strong>M5 Insecure Communication</strong> (with M10 Insufficient Cryptography).</p>
+  <p>Citizen Lab’s recommendations: app stores should not require account registration or geoblock security updates, should let developers attest that all transmitted data is encrypted and warn when they cannot; keyboard developers should use well‑tested standard protocols (TLS, QUIC) and keep features on the device instead of sending sensitive data to cloud servers.</p>
 </div>
 
 <h2 id="sum"><span class="num">4</span>Summary <span class="slides">slide 148</span></h2>

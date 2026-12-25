@@ -79,6 +79,7 @@
   <div class="ans">Open discussion in class. One reading: the attacker makes the system behave in an unauthorized way (bypassing its policy), which is an <strong>integrity</strong> concern; if the unlocked answers reveal restricted information, <strong>confidentiality</strong> is also affected.</div>
 </div>
 
+<div class="box zh ex"><span class="tag">讲解 · 怎么判断一个攻击威胁 CIA 的哪一项</span><p>做课堂题时问自己三个问题：攻击者<b>看到</b>了不该看的？→ 机密性。<b>改动</b>了不该改的（包括重放旧请求、伪造来源）？→ 完整性。合法用户<b>用不了</b>了？→ 可用性。一个攻击可以同时命中多项，答题时写主要的那项并说明理由即可。例如 ArtPrompt 越狱：模型做了策略不允许的事（行为被“改”了）→ 完整性；若因此吐出受保护的信息 → 机密性。</p></div>
 <h2 id="ext"><span class="num">2</span>Interrelationships &amp; extensions <span class="slides">slides 44–45</span></h2>
 <div class="box zh"><span class="tag">中文注释</span><p>三者之间有<b>权衡</b>：牺牲可用性（谁都不能用）就能“保证”机密性。扩展属性：<b>可追责性 Accountability</b>（服务不能抵赖已授予的权限）和<b>不可否认性 Non‑repudiation</b>（双方都能向第三方证明请求已完成，源自法律概念）。</p></div>
 <ul>
@@ -211,12 +212,15 @@
 Attack vector: Network · Attack complexity: Low · Privileges required: High
 User interaction: None · Scope: Unchanged
 Confidentiality: Low · Integrity: Low · Availability: None</code></pre>
+<div class="box zh ex"><span class="tag">讲解 · 看懂 CVSS 向量</span><p>前四项（AV、AC、PR、UI）是<b>可利用性</b>：越容易攻击分越高，所以 AV:N（网络）> A > L > P（物理接触），AC:L > AC:H，PR:N > L > H，UI:N > UI:R。<b>S（Scope）</b>问的是：漏洞组件和受影响组件是不是同一个？如果攻破浏览器沙箱后影响到操作系统，就是 S:C（Changed），分数会上调。后三项 C/I/A 是<b>影响</b>。课件例子 4.7 分低的主要原因是 <b>PR:H</b>（攻击者先要有高权限）和影响都只有 Low。Log4Shell 拿满分 10.0：网络可达、低复杂度、无需权限、无需交互、Scope 改变、C/I/A 全高。考试不会要求按公式算分，但要会读向量、会解释每项为什么这样取值。</p></div>
+
 
 <div class="box q"><span class="tag">In‑class question · Log4Shell (CVE‑2021‑44228)</span>
   <p>Is the attack complexity for the Log4j vulnerability high? Can the integrity of an application be affected?</p>
   <div class="ans">No, attack complexity is <strong>Low</strong> (a crafted string that gets logged is enough). Yes, <strong>integrity impact is High</strong> (remote code execution). NVD scores it 10.0 Critical: <code>AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code>.</div>
 </div>
 
+<div class="box zh ex"><span class="tag">讲解 · 隔离、最小权限、分隔三者的关系</span><p>三个原则容易混。<b>隔离</b>回答“组件之间能不能直接碰到对方”（靠安全监视器强制）；<b>最小权限</b>回答“每个组件自己能做多少事”；<b>分隔</b>是一种设计方法：把系统拆成很多小块，每块隔离、每块最小权限。所以分隔“建立在”前两者之上。Chromium 例子三者都有：标签页进程互相隔离（隔离），渲染器在沙箱里几乎没有权限（最小权限），浏览器被拆成多个进程（分隔）。</p></div>
 <h2 id="overview"><span class="num">10</span>Overview <span class="slides">slide 64</span></h2>
 <div class="box zh"><span class="tag">中文注释</span><p>本章六个原则建议整体背下来：CIA、隔离、最小权限、分隔、威胁模型、bug 与漏洞的区别。它们是后面分析漏洞和防护措施的“词汇表”。</p></div>
 <div class="box key"><span class="tag">Software &amp; system security principles</span>

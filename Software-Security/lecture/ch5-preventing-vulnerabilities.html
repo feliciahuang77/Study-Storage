@@ -195,6 +195,7 @@
 </div>
 <p><strong>Attack tree against PGP</strong> (Schneier): there are many ways to read someone’s PGP‑encrypted messages without breaking the cryptography, e.g. capturing the screen while the message is decrypted and read.</p>
 
+<div class="box zh ex"><span class="tag">讲解 · 攻击树题目的做法</span><p>① <b>可能性</b>：从叶子往上算。OR 节点只要有一个 P 就是 P；AND 节点（图中用弧线连起来的分支，例子里只有 Eavesdrop）要全部是 P。数“可能的攻击路径”时，一条路径是从根到一组叶子：AND 节点下的两个叶子合起来算<b>一条</b>路径。② <b>成本</b>：同样自下而上，OR 取最小、AND 求和，根节点的值就是攻击者最便宜的选择。③ 两个属性可以组合，例如“不需要特殊设备、低于 10 万美元的可能攻击有哪些”，先剪掉 I 的分支，再比较成本。</p></div>
 <h2 id="dfd"><span class="num">5.1</span>Data flow diagrams &amp; tools <span class="slides">slides 420–427, 432</span></h2>
 <div class="box zh"><span class="tag">中文注释</span><p><b>数据流图 DFD</b> 展示数据在应用中端到端的逻辑流动，用来找出<b>关键点</b>（数据进入/离开系统、存储数据的地方）。DFD 是<b>分层</b>的：顶层图确定建模范围，下层图聚焦具体处理过程。常见元素：外部实体（参与者）、处理过程、数据存储、数据流，以及<b>信任边界</b>（数据跨越边界处最容易出问题）。工具：<b>OWASP Threat Dragon</b>（画 DFD、建议威胁、记录缓解措施）、ArchSec、Meta Attack Language (MAL)。</p></div>
 <ul>
