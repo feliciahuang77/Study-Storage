@@ -1,3 +1,27 @@
+/* ▾ every box folds/unfolds by clicking its title; the 🗣 一句话 line stays visible (supplement boxes keep their own toggle) */
+(function(){
+  var main = document.querySelector('main'); if (!main) return;
+  [].forEach.call(main.querySelectorAll('.box'), function(b){
+    var bh = b.querySelector(':scope > .bh'); if (!bh) return;
+    bh.classList.add('bh-fold');
+    bh.addEventListener('click', function(ev){
+      if (ev.target.closest('a,button,input,summary,details')) return;
+      if (b.classList.contains('supp')) return;          // handled by the supplement toggle
+      b.classList.toggle('box-folded');
+    });
+  });
+})();
+/* ⚡ 速读: only titles + 🗣 一句话 lines (localStorage alg-quick); shown only on pages that have plain lines */
+(function(){
+  if (!document.querySelector('.plain')) return;
+  var topin = document.querySelector('header.top .topin'), theme = document.getElementById('themeBtn'); if (!topin) return;
+  var b = document.createElement('button'); b.className = 'btn'; b.id = 'quickBtn'; b.type = 'button'; b.textContent = '⚡速读';
+  b.title = 'Quick read: titles + one-line summaries · 速读：只看标题和一句话';
+  if (theme) topin.insertBefore(b, theme); else topin.appendChild(b);
+  function set(on){ document.body.classList.toggle('quick', on); b.setAttribute('aria-pressed', on); try { localStorage.setItem('alg-quick', on ? '1' : '0'); } catch(e){} }
+  b.onclick = function(){ set(!document.body.classList.contains('quick')); };
+  var v = null; try { v = localStorage.getItem('alg-quick'); } catch(e){} set(v === '1');
+})();
 /* 🗂 sidebar weight: theorems bold, definitions normal, remarks/examples faded, ★ highlighted */
 (function(){
   [].forEach.call(document.querySelectorAll('nav.toc a.tbox'), function(a){

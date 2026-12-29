@@ -22,3 +22,17 @@ nav.toc a.tbox.tk-minor{opacity:.5;font-size:11.5px}
 nav.toc a.tbox.tk-minor:hover{opacity:1}
 nav.toc a.tbox.tk-key{background:rgba(224,170,40,.14);border-left-color:#e0aa28;font-weight:700;opacity:1}
 nav.toc a.tbox.on{opacity:1}
+
+/* ⚡ quick read */
+body.quick main .box>:not(.bh):not(.plain){display:none!important}
+body.quick main .box{padding-bottom:6px}
+body.quick main>:not(h1):not(h2):not(h3):not(section):not(.box):not(.hero),body.quick main section>:not(h2):not(h3):not(.box){display:none!important}
+body.quick main .box:not(:has(.plain)){display:none}
+body.quick main .wrapup{display:none!important}
+#quickBtn[aria-pressed="true"]{outline:2px solid #e0aa28}
+
+/* ▾ fold any box */
+.bh.bh-fold{cursor:pointer}
+.box.box-folded>:not(.bh):not(.plain){display:none!important}
+.box:not(.supp)>.bh.bh-fold::after{content:"▾";float:right;opacity:.35;font-size:.9em;margin-left:8px}
+.box.box-folded:not(.supp)>.bh.bh-fold::after{content:"▸ 展开";opacity:.6}
