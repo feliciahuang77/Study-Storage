@@ -279,6 +279,7 @@ a{color:#2f6fd6}
 .vq{background:#fff;border:4px solid var(--ink);border-radius:18px;padding:14px;box-shadow:0 6px 0 #0005;margin-top:10px}
 .vq .w{font-size:26px;font-weight:900}
 .vex{background:#f3efff;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:15.5px;line-height:1.5;font-style:italic}
+.an{display:inline-block;font-size:.74em;font-weight:700;font-style:normal;color:#6b4fc0;background:#efe9ff;border:1px solid #d6caff;border-radius:6px;padding:0 4px;margin:0 2px 0 3px;line-height:1.35;vertical-align:1px;letter-spacing:0;white-space:nowrap}
 .memo{background:linear-gradient(#f3efff,#ebe4ff);border-left:5px solid #7a5cff;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;line-height:1.5}
 .mind{max-width:820px;margin:0 auto}
 .mind .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
@@ -365,6 +366,7 @@ textarea{width:100%;min-height:110px;border:3px solid var(--ink);border-radius:1
   <button class="chip" onclick="openBook(null,'abbr')">📇 术语<span class="lg"> Glossary</span></button>
   <button class="chip" onclick="openHB()">📘 手册<span class="lg"> Handbook</span></button>
   <button class="chip" onclick="openVoc()">🔤 单词<span class="lg"> Vocab</span></button>
+  <button class="chip" id="anBtn" onclick="S.an=S.an===false;save();applyLang()" title="条文名称 Article names">🏷️</button>
   <button class="chip" id="sndBtn" onclick="toggleSnd()">🔊</button>
   <button class="chip" id="langBtn" onclick="cycleLang()">中文</button>
  </div>
@@ -3192,6 +3194,44 @@ const VOCAB=[
 ];
 const VOCK={scope:["适用范围","Scope"],basis:["合法依据 · Cookie","Legal basis · cookies"],principle:["原则","Principles"],rights:["数据主体权利","Rights"],contract:["角色与合同","Roles & contracts"],security:["IT 安全","IT security"],transfer:["第三国","Transfers"],dpia:["DPIA","DPIA"],consequence:["后果 · 泄露","Consequences · breaches"],crime:["IT 刑法","IT criminal law"],method:["法学方法 · 引用","Legal method · citing"]};
 
+/* v11: article names next to article numbers. Felicia 30.12.2026: 我希望游戏里法律章节数字可以让我知道这一章名字。我并不是总能反应出来。
+   ANAME[law][article] = [zh, en]  (GDPR titles = official English headings; Art. 4 points by number).
+   annotCite(html) adds a small name tag after the first mention of each provision in a text block. Toggle: S.an (🏷️ chip). */
+const ANAME={
+ GDPR:{1:["主题和目标","Subject-matter and objectives"],2:["实质适用范围","Material scope"],3:["地域适用范围","Territorial scope"],4:["定义","Definitions"],5:["处理原则","Principles relating to processing"],6:["处理的合法性","Lawfulness of processing"],7:["同意的条件","Conditions for consent"],8:["儿童同意的条件","Child's consent"],9:["特殊类别数据","Special categories of personal data"],10:["刑事定罪数据","Criminal convictions and offences"],11:["无需识别的处理","Processing not requiring identification"],12:["透明的信息与沟通","Transparent information and communication"],13:["直接收集时的告知","Information – data collected from the data subject"],14:["间接收集时的告知","Information – data not obtained from the data subject"],15:["访问权","Right of access"],16:["更正权","Right to rectification"],17:["删除权（被遗忘权）","Right to erasure"],18:["限制处理权","Right to restriction of processing"],19:["更正 / 删除 / 限制的通知义务","Notification of rectification, erasure or restriction"],20:["数据可携带权","Right to data portability"],21:["反对权","Right to object"],22:["自动化决策（含画像）","Automated decision-making, incl. profiling"],23:["限制（成员国）","Restrictions"],24:["控制者的责任","Responsibility of the controller"],25:["设计与默认的数据保护","Data protection by design and by default"],26:["共同控制者","Joint controllers"],27:["非 EU 控制者的代表","Representatives of non-EU controllers"],28:["处理者（DPA 合同）","Processor"],29:["在控制者授权下处理","Processing under the authority of the controller"],30:["处理活动记录","Records of processing activities"],31:["与监管机构合作","Cooperation with the supervisory authority"],32:["处理的安全","Security of processing"],33:["向监管机构报告泄露","Breach notification to the authority"],34:["通知数据主体泄露","Communicating a breach to the data subject"],35:["数据保护影响评估 DPIA","Data protection impact assessment"],36:["事先咨询","Prior consultation"],37:["任命 DPO","Designation of the DPO"],38:["DPO 的地位","Position of the DPO"],39:["DPO 的任务","Tasks of the DPO"],40:["行为准则","Codes of conduct"],41:["行为准则的监督","Monitoring of codes of conduct"],42:["认证","Certification"],43:["认证机构","Certification bodies"],44:["传输的总原则","General principle for transfers"],45:["充分性决定","Transfers on the basis of an adequacy decision"],46:["适当保障（SCC 等）","Transfers subject to appropriate safeguards"],47:["有约束力的公司规则 BCR","Binding corporate rules"],48:["未经 EU 法授权的传输","Transfers not authorised by Union law"],49:["特定情况的例外","Derogations for specific situations"],50:["数据保护的国际合作","International cooperation"],51:["监管机构","Supervisory authority"],52:["独立性","Independence"],55:["管辖权","Competence"],56:["牵头监管机构（一站式）","Competence of the lead supervisory authority"],57:["监管机构的任务","Tasks"],58:["监管机构的权力","Powers"],60:["牵头机构与其他机构的合作","Cooperation between authorities"],65:["EDPB 争议解决","Dispute resolution by the Board"],68:["欧洲数据保护委员会 EDPB","European Data Protection Board"],77:["向监管机构投诉","Right to lodge a complaint"],78:["针对监管机构的司法救济","Judicial remedy against an authority"],79:["针对控制者 / 处理者的司法救济","Judicial remedy against a controller or processor"],80:["数据主体的代表（组织）","Representation of data subjects"],82:["损害赔偿与责任","Right to compensation and liability"],83:["行政罚款","Administrative fines"],84:["处罚（成员国）","Penalties"],85:["处理与言论自由","Processing and freedom of expression"],88:["雇佣中的处理","Processing in the context of employment"],89:["存档、研究、统计","Archiving, research, statistics"],95:["与 ePrivacy 指令的关系","Relationship with Directive 2002/58/EC"],99:["生效与适用","Entry into force and application"]},
+ GDPR4:{1:["个人数据","Personal data"],2:["处理","Processing"],3:["限制处理","Restriction of processing"],4:["画像","Profiling"],5:["假名化","Pseudonymisation"],6:["文件系统","Filing system"],7:["控制者","Controller"],8:["处理者","Processor"],9:["接收方","Recipient"],10:["第三方","Third party"],11:["同意","Consent"],12:["个人数据泄露","Personal data breach"],13:["基因数据","Genetic data"],14:["生物识别数据","Biometric data"],15:["健康数据","Data concerning health"],16:["主营业机构","Main establishment"],17:["代表","Representative"],18:["企业","Enterprise"],19:["企业集团","Group of undertakings"],20:["有约束力的公司规则","Binding corporate rules"],21:["监管机构","Supervisory authority"],23:["跨境处理","Cross-border processing"],26:["国际组织","International organisation"]},
+ BDSG:{1:["适用范围","Scope"],4:["公共场所视频监控","Video surveillance of public spaces"],9:["技术与组织措施（旧法）","Technical and organisational measures (old)"],22:["特殊类别数据的处理","Processing of special categories"],26:["雇佣关系中的数据处理","Employee data"],31:["评分与信用信息（旧）","Scoring and credit reports (old)"],"37a":["评分（新）","Scoring (new)"],38:["私营机构的 DPO","DPOs of private bodies"],42:["刑事条款","Criminal provisions"],43:["罚款条款 / 报告的使用限制","Administrative fines / use restriction"],44:["对控制者的诉讼","Actions against controllers"],45:["第 3 部分适用范围（执法 LED）","Scope of Part 3 (law enforcement)"],48:["特殊类别数据（执法）","Special categories (law enforcement)"],62:["受托处理（执法）","Processing on behalf (law enforcement)"],64:["数据处理安全（执法）","Security of processing (law enforcement)"],65:["向联邦专员报告泄露（执法）","Breach notification (law enforcement)"],66:["通知数据主体（执法）","Informing data subjects (law enforcement)"],70:["处理活动记录（执法）","Records (law enforcement)"],71:["设计与默认（执法）","By design and by default (law enforcement)"],76:["日志（执法）","Logging (law enforcement)"]},
+ TDDDG:{25:["终端设备的保护（Cookie）","Protection of terminal equipment (cookies)"]},
+ StGB:{202:["侵犯通信秘密","Violation of the privacy of correspondence"],"202a":["数据窥探","Data espionage"],"202b":["数据拦截","Phishing / interception of data"],"202c":["预备数据窥探 / 拦截","Preparing data espionage / interception"],"202d":["数据窝藏","Handling stolen data"],203:["泄露私人秘密（职业保密）","Violation of private secrets"],263:["诈骗","Fraud"],"263a":["计算机诈骗","Computer fraud"],"303a":["篡改数据","Data alteration"],"303b":["计算机破坏","Computer sabotage"]},
+ GeschGehG:{1:["适用范围","Scope"],2:["定义（商业秘密）","Definitions (trade secret)"],3:["允许的行为","Permitted acts"],4:["禁止的行为","Prohibited acts"],5:["例外","Exceptions"],23:["侵犯商业秘密罪","Infringement of trade secrets"]},
+ BSIG:{2:["定义","Definitions"],28:["（特别）重要实体","(Particularly) important entities"],30:["风险管理措施","Risk management measures"],32:["报告义务","Reporting obligations"],38:["管理层的责任","Duties of management"]},
+ UWG:{3:["禁止不正当商业行为","Prohibition of unfair practices"],"3a":["违法即不正当","Breach of law"],8:["停止侵害请求","Claims for elimination and injunction"]},
+ OWiG:{30:["对法人的罚款","Fines against legal persons"]},
+ Charter:{7:["尊重私人和家庭生活","Respect for private and family life"],8:["个人数据保护","Protection of personal data"]},
+ "SGB V":{390:["医疗中的 IT 安全","IT security in healthcare"],393:["医疗中的云服务","Cloud services in healthcare"]}
+};
+const PARA_LAW={"202":"StGB","202a":"StGB","202b":"StGB","202c":"StGB","202d":"StGB","203":"StGB","263a":"StGB","303a":"StGB","303b":"StGB","37a":"BDSG","42":"BDSG","43":"BDSG","64":"BDSG","38":"BDSG","26":"BDSG","22":"BDSG","25":"TDDDG","23":"GeschGehG","32":"BSIG","3a":"UWG"};
+const AN_RE=/(Art\.|Article)\s?(\d+)((?:\s?\(\d+\))?)((?:\s?(?:[a-z]\)|S\.\s?\d+|lit\.\s?[a-z]))*)((?:\s?(?:\u0001\w+\u0002)?(?:GDPR|DSGVO|Charter|CFR|AI Act|NIS2|ePrivacy|DORA|CRA|LED|TFEU|DSA)\u0003?)?)|(§§?)\s?(\d+[a-z]?)((?:\s?(?:\(\d+\)|Abs\.\s?\d+|S\.\s?\d+|Nr\.\s?\d+|No\.\s?\d+|II|I))*)((?:\s?(?:\u0001\w+\u0002)?(?:BDSG|TDDDG|TTDSG|StGB|GeschGehG|BSIG|UWG|OWiG|SGB V)\u0003?)?)/g;
+function anName(kind, num, para, law){
+ if(kind==="§"){ const L0=law||PARA_LAW[num]; const t=L0&&ANAME[L0]&&ANAME[L0][num]; return t||null; }
+ if(law && !/GDPR|DSGVO/.test(law)){ if(/Charter|CFR/.test(law)) return ANAME.Charter[num]||null; return null; }
+ if(num==="4"&&para){ const p=para.replace(/\D/g,""); if(ANAME.GDPR4[p]) return ANAME.GDPR4[p]; }
+ return ANAME.GDPR[num]||null;
+}
+function annotCite(h){
+ if(S.an===false) return h;
+ const seen=new Set();
+ return h.replace(AN_RE,(m,a1,n1,p1,s1,l1,a2,n2,p2,l2,off,str)=>{
+  const after=str.slice(off+m.length, off+m.length+6);
+  if(/^\s?[–\-\/]\s?\d/.test(after) || /^[\w"]/.test(after) || /<\/span>$/.test(str.slice(0,off))) return m;  /* ranges, glued text */
+  const before=str.slice(Math.max(0,off-12),off); if(/data-an|an">$/.test(before)) return m;
+  const kind=a2?"§":"Art", num=a2?n2:n1, para=a2?p2:p1, law=((a2?l2:l1)||"").replace(/[\u0001-\u0003]|\w+\u0002/g,"").trim();
+  const t=anName(kind,num,para,law); if(!t) return m;
+  const key=(law||"")+kind+num+(num==="4"?para:""); if(seen.has(key)) return m; seen.add(key);
+  return m+`<span class="an">${S.lang==="en"?t[1]:t[0]}</span>`;
+ });
+}
+
 CASES.sort((a,b)=>(a.n??99)-(b.n??99));
 const SLIDES = {"V01": {"slides": "slides/V01_slides.pdf", "pages": {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10, "11": 11, "12": 12, "13": 13}, "notes": "slides/V01_shared-notes.pdf"}, "V02": {"slides": "slides/V02_slides.pdf", "pages": {"13": 1, "14": 2, "15": 3, "16": 4, "17": 5, "18": 6, "19": 7, "20": 8, "21": 9, "22": 10, "23": 11, "24": 12, "25": 13, "26": 14}, "notes": "slides/V02_shared-notes.pdf"}, "V03": {"slides": "slides/V03_slides.pdf", "pages": {"27": 1, "28": 2, "29": 3, "30": 4, "31": 5, "32": 6, "33": 7, "34": 8}, "notes": "slides/V03_shared-notes.pdf"}, "V04": {"slides": "slides/V04_slides.pdf", "pages": {"34": 1, "35": 2, "36": 3, "37": 4, "38": 5, "39": 6, "40": 7, "41": 8, "42": 9, "43": 10, "44": 11, "45": 12, "46": 13, "47": 14, "48": 15}, "notes": "slides/V04_shared-notes.pdf"}, "V05": {"slides": "slides/V05_slides.pdf", "pages": {"49": 1, "50": 2, "51": 3, "52": 4, "53": 5, "54": 6, "55": 7, "56": 8}, "notes": "slides/V05_shared-notes.pdf"}, "V06": {"slides": "slides/V06_slides.pdf", "pages": {"57": 1, "58": 2, "59": 3, "60": 4, "61": 5, "62": 6, "63": 7, "64": 8, "65": 9}, "notes": "slides/V06_shared-notes.pdf"}, "V08": {"slides": "slides/V08_slides.pdf", "pages": {"89": 1, "90": 2, "91": 3, "92": 4, "93": 5, "94": 6, "95": 7, "96": 8, "97": 9, "98": 10, "99": 11, "100": 12, "101": 13, "102": 14, "103": 15, "104": 16, "105": 17, "106": 18, "107": 19, "108": 20, "109": 21, "110": 22, "111": 23, "112": 24, "113": 25, "114": 26, "115": 27, "116": 28, "117": 29, "118": 30, "119": 31}, "notes": "slides/V08_shared-notes.pdf"}, "V09": {"slides": "slides/V09_slides.pdf", "pages": {"120": 1, "121": 2, "122": 3, "123": 4, "124": 5, "125": 6, "126": 7, "127": 8, "128": 9, "129": 10, "130": 11, "131": 12, "132": 13, "133": 14, "134": 15, "135": 16, "136": 17, "137": 18, "138": 19, "139": 20, "140": 21, "141": 22, "142": 23, "143": 24}, "notes": "slides/V09_shared-notes.pdf"}, "V10": {"slides": "slides/V10_slides.pdf", "pages": {"144": 1, "145": 2, "146": 3, "147": 4, "148": 5, "149": 6, "150": 7, "151": 8, "152": 9, "153": 10, "154": 11, "155": 12, "156": 13, "157": 14, "158": 15, "159": 16, "160": 17, "161": 18, "162": 19, "163": 20, "164": 21, "165": 22, "166": 23, "167": 24, "168": 25, "169": 26, "170": 27, "171": 28, "172": 29, "173": 30, "174": 31, "175": 32, "176": 33, "177": 34, "178": 35, "179": 36, "180": 37, "181": 38, "182": 39}, "notes": "slides/V10_shared-notes.pdf"}};
 const PDFS = {V01:"01_V01_课程导论.pdf",V02:"02_V02_数据保护基础.pdf",V03:"03_V03_适用范围_定义_原则.pdf",V04:"04_V04_合法性_敏感数据_Cookies.pdf",V05:"05_V05_泄露案例_数据主体权利.pdf",V06:"06_V06_控制者与处理者.pdf",V07:"07_V07_处理安全_Art32.pdf",V08:"08_V08_数据泄露报告_Art33_34.pdf",V09:"09_V09_答疑_案例_DPO_第三国传输.pdf",V10:"10_V10_DPIA_IT刑法_案例.pdf"};
@@ -3212,14 +3252,14 @@ function toggleSnd(){ S.snd=!S.snd; save(); $("sndBtn").textContent=S.snd?"🔊"
 
 /* ---------- text helpers ---------- */
 const $=id=>document.getElementById(id);
-function fmt(s){ return String(s).replace(/==(.+?)==/g,"<mark>$1</mark>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
+function fmt(s){ const h=String(s).replace(/==(.+?)==/g,"<mark>$1</mark>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); return typeof annotCite==="function"?annotCite(h):h; }
 const GL_RE = (()=>{ const pats=[]; for(const k in GLOSS) for(const m of GLOSS[k].m) pats.push([m,k]); pats.sort((a,b)=>b[0].length-a[0].length); const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); return {re:new RegExp(pats.map(([m])=>/^[A-Za-z]/.test(m)?"(?<![A-Za-z])"+esc(m)+"(?![A-Za-z])":esc(m)).join("|"),"g"), map:Object.fromEntries(pats)}; })();
 function glossify(s){ const seen=new Set(); return String(s).replace(GL_RE.re, m=>{ const k=GL_RE.map[m]; if(!k||seen.has(k)) return m; seen.add(k); return "\u0001"+k+"\u0002"+m+"\u0003"; }); }
 function G(s){ return fmt(glossify(s)).replace(/\u0001(\w+)\u0002([^\u0003]*)\u0003/g,(_,k,t)=>`<span class="gl" onclick="gl(event,'${k}')">${t}</span>`); }
 function L(x,g){ const f=g?G:fmt; if(!Array.isArray(x)) return f(x); if(S.lang==="en") return f(x[1]); if(S.lang==="both") return f(x[0])+'<div style="font-size:.88em;color:#5a5070;margin-top:3px">'+f(x[1])+'</div>'; return f(x[0]); }
 const LMAP=new Map(); function lrem(x){ if(typeof x[0]==="string"&&typeof x[1]==="string"&&x[0]!==x[1]&&x[0].length<160&&!/[<>]/.test(x[0]+x[1])){ LMAP.set(x[0],x); LMAP.set(x[1],x); } }
 function L1(x){ if(!Array.isArray(x)) return fmt(x); lrem(x); return fmt(S.lang==="en"?x[1]:x[0]); }
-function relabel(el){ if(!el) return; const keys=[...LMAP.keys()].sort((a,b)=>b.length-a.length); const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode); nodes.forEach(n=>{ let t=n.textContent, o=t; for(const k of keys){ if(k.length<2||!t.includes(k)) continue; const x=LMAP.get(k), to=fmt(S.lang==="en"?x[1]:x[0]); if(to!==k) t=t.split(k).join(to.replace(/<[^>]+>/g,"")); } if(t!==o) n.textContent=t; }); }
+function relabel(el){ if(!el) return; const keys=[...LMAP.keys()].sort((a,b)=>b.length-a.length); const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode); nodes.forEach(n=>{ let t=n.textContent, o=t; for(const k of keys){ if(k.length<2||!t.includes(k)) continue; const x=LMAP.get(k), to=fmt(S.lang==="en"?x[1]:x[0]); if(to!==k) t=t.split(k).join(to.replace(/<span class="an">[^<]*<\/span>/g,"").replace(/<[^>]+>/g,"")); } if(t!==o) n.textContent=t; }); }
 function arr(x){ return x==null?[]:(Array.isArray(x)?x:[x]); }
 function toast(h){ let w=$("toasts"); if(!w){w=document.createElement("div");w.id="toasts";document.body.appendChild(w);} const d=document.createElement("div"); d.className="toast"; d.innerHTML=h; w.appendChild(d); setTimeout(()=>d.remove(),2400); }
 function cname(id){ if(id==="me") return S.lang==="en"?"Me":"我"; const c=CHARS[id]; return c?L1(c.n):""; }
@@ -3240,7 +3280,7 @@ document.addEventListener("click",e=>{ const p=$("gpop"); if(p.classList.contain
 function cycleLang(){ S.lang = {zh:"both",both:"en",en:"zh"}[S.lang]; save(); applyLang(); }
 function applyLang(){
  $("langBtn").textContent = {zh:"中文",en:"English",both:"中 + EN"}[S.lang];
- $("sndBtn").textContent=S.snd?"🔊":"🔇";
+ $("sndBtn").textContent=S.snd?"🔊":"🔇"; $("anBtn").textContent=(S.an===false?"🏷️ ✕ ":"🏷️ ")+(S.lang==="en"?"Names":"条文名");
  $("heroTxt").innerHTML = L(["扮演律师、检察官、监管机构调查员、数据保护官……<br>收集线索 → 查找法条 → 在法庭上喊出「异议！」→ 按考试模板一步步写出结论。","Play lawyer, prosecutor, investigator, DPO…<br>collect clues → find the law → shout ‘Objection!’ → build the answer step by step with the exam template."]);
  $("examBox").innerHTML = L([`<b>📝 考试结构（老师）</b><br>① <b>基础题</b>：某事项在哪里规定、规定了什么、定义是什么、用自己的话解释 → 「📝 基础题」模式<br>② <b>案例题</b>（分值最高之一，不会考 Zoho）：按审查模板 ${TPL.map(t=>t[0]).join(" → ")} → 「🗂️ 案例模式」`,`<b>📝 Exam structure (lecturer)</b><br>① <b>Basic questions</b>: where is it regulated, what does it say, definitions, explain in your own words → ‘📝 Basics’<br>② <b>One case</b> (among the highest-scoring, not Zoho): use the template ${TPL.map(t=>t[0]).join(" → ")} → ‘🗂️ Cases’`]);
  if($("sSelect").classList.contains("on")) renderSelect();
@@ -3586,7 +3626,7 @@ function present(id){
 }
 
 /* verdict = exam template */
-function tplBar(cur, done){ return `<div class="tplbar">${TPL.map((t,i)=>`<span class="${i===cur?"on":done.has(i)?"done":""}" title="${t[1]} / ${t[2]}">${t[0]}</span>`).join("")}</div>`; }
+function tplBar(cur, done){ return `<div class="tplbar">${TPL.map((t,i)=>`<span class="${i===cur?"on":done.has(i)?"done":""}" title="${t[1]} / ${t[2]}">${t[0]}${S.an===false?"":`<span class="an">${L1([t[1],t[2]])}</span>`}</span>`).join("")}</div>`; }
 function phaseVerdict(){
  dlgMode=""; $("hearts").style.display="none"; banner(["第五幕 · 按考试模板作答","Act 5 · Answer with the exam template"]);
  setPor("R", C.judge, "t"); setPor("L","me","n");
