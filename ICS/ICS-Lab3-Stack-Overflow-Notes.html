@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栈溢出知识点笔记</title>
+<meta name="claude:search" content="一份 CSAPP《深入理解计算机系统》第 3 章栈与缓冲区溢出的图文学习笔记，简体中文。左边讲知识点，配复刻的寄存器表、栈帧图、越界图、canary 图和书上例子，右边把每个点关联到 ICS Lab3 timeservice 远程栈溢出取 flag 实验。适合答辩复习。原理图可互动：拖动滑块演示 %rsp 入栈出栈、输入变长如何覆盖返回地址，栈帧各格可点击看说明。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0d1016);
+--ink:light-dark(#161310,#e9e6df);
+--mut:light-dark(#5b5750,#9b968c);
+--line:light-dark(#e3ded3,#232a35);
+--card:light-dark(#ffffff,#141a22);
+--blue:light-dark(#1240e0,#6f8dff);
+--blueb:light-dark(#eaefff,#161f36);
+--red:light-dark(#c62b3e,#ff7a86);
+--redb:light-dark(#fdecec,#2a1619);
+--green:light-dark(#1f7a4d,#5fcf94);
+--amb:light-dark(#8a5a00,#f0b84a);
+--codebg:light-dark(#f4f2ec,#10151c);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+code,kbd,.mono{font-family:"SF Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}
+.band{padding-block:clamp(26px,4vw,52px);
+padding-left:max(5vw,16px,env(safe-area-inset-left,0px));
+padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.scroll{overflow-x:auto}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.12;margin:0}
+.hl{background:light-dark(#fff2b0,#4a3d00);padding:0 .15em;border-radius:3px}
+.k{color:var(--blue);font-weight:700}
+
+/* ---- hero ---- */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero .tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600}
+.hero h1{font-size:clamp(30px,6.4vw,58px);font-weight:800;margin:.28em 0 .18em;letter-spacing:-.01em}
+.hero p{font-size:clamp(15px,2.2vw,19px);max-width:54ch;opacity:.95;margin:.2em 0}
+.hero .src{margin-top:16px;font-size:13.5px;opacity:.8}
+.decoy{position:absolute;inset:0;z-index:1;opacity:.14;font-family:monospace;font-size:13px;
+white-space:pre;color:#fff;padding:20px;pointer-events:none;overflow:hidden}
+
+/* ---- toc ---- */
+.toc{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.toc .row{display:flex;gap:6px;overflow-x:auto;max-width:1180px;margin:0 auto;
+padding:10px max(5vw,14px);scrollbar-width:thin}
+.toc a{flex:none;text-decoration:none;color:var(--mut);font-size:13.5px;font-weight:600;
+padding:6px 11px;border-radius:999px;white-space:nowrap}
+.toc a:hover{color:var(--ink);background:var(--blueb)}
+
+/* ---- section head ---- */
+.sec{border-top:1px solid var(--line)}
+.sec:nth-child(even){background:light-dark(#f6f4ee,#0f141b)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+border-radius:9px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;flex:none}
+.shead{display:flex;gap:14px;align-items:center;margin-bottom:4px}
+.shead h2{font-size:clamp(21px,3.4vw,28px);font-weight:800}
+.fig-ref{color:var(--mut);font-size:13px;font-weight:600;margin-left:auto;flex:none}
+
+/* ---- two col ---- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px}
+.panel h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:10px}
+.panel p{margin:.5em 0}
+.lead{font-size:16.5px}
+ul.clean{margin:.4em 0;padding-left:1.15em}
+ul.clean li{margin:.32em 0}
+
+/* code block */
+pre{background:var(--codebg);border:1px solid var(--line);border-radius:10px;
+padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.6;margin:.4em 0}
+pre .cm{color:var(--green)}
+pre .ad{color:var(--blue)}
+.inl{background:var(--codebg);border:1px solid var(--line);border-radius:5px;padding:.05em .4em;font-size:.9em}
+
+/* lab callout */
+.lab{background:var(--redb);border:1px solid light-dark(#f3c9cc,#43252a);border-left:4px solid var(--red);
+border-radius:0 12px 12px 0;padding:14px 16px;margin-top:18px}
+.lab .t{font-weight:800;color:var(--red);font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.lab p{margin:.4em 0;font-size:15px}
+.lab code{background:light-dark(#fff,#1a1013)}
+
+/* ===== diagrams ===== */
+.diag{font-size:12.5px}
+.regtbl{width:100%;border-collapse:collapse;font-size:12px}
+.regtbl td{border:1px solid var(--line);padding:5px 7px;text-align:center}
+.regtbl .rn{font-weight:700;color:var(--blue);text-align:left;font-family:monospace}
+.regtbl .use{text-align:left;color:var(--mut);font-size:11.5px}
+.regtbl .sub{background:var(--blueb);font-family:monospace;font-size:11px}
+.regtbl tr.ret .rn{color:var(--green)}
+.regtbl .bits{color:var(--mut);font-weight:600;font-size:10.5px}
+
+/* stack diagram */
+.stk{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:4px;overflow:hidden;max-width:300px;margin:6px auto}
+.stk .cell{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;font-size:12.5px;position:relative;background:var(--card)}
+.stk .cell:last-child{border-bottom:0}
+.stk .ret{background:var(--redb);font-weight:700;color:var(--red)}
+.stk .can{background:light-dark(#e7f6ee,#15291f);font-weight:700;color:var(--green)}
+.stk .buf{background:var(--blueb);font-family:monospace;letter-spacing:.12em}
+.stk .hi{background:light-dark(#fff2b0,#3d3300)}
+.stk .ptr{font-size:11px;color:var(--mut)}
+.axis{display:flex;align-items:center;gap:8px;max-width:330px;margin:0 auto;color:var(--mut);font-size:11.5px}
+.arrowup{writing-mode:vertical-rl;text-align:center;border-left:2px solid var(--mut);padding-left:4px}
+
+.flow{display:flex;flex-direction:column;gap:6px}
+.step{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+border-radius:9px;padding:9px 11px}
+.step b{color:var(--blue);flex:none;font-family:monospace}
+
+table.ov{width:100%;border-collapse:collapse;font-size:13px}
+table.ov th,table.ov td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+table.ov th{background:var(--blueb);color:var(--ink);font-weight:700}
+table.ov .danger{color:var(--red);font-weight:700}
+
+/* final map table */
+.maptbl{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}
+.maptbl th,.maptbl td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+.maptbl th{background:var(--blue);color:#fff;font-weight:700}
+.maptbl tr:nth-child(even) td{background:light-dark(#f8f6f0,#10151c)}
+.maptbl .b{font-weight:700;color:var(--blue)}
+
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+.pill{display:inline-block;background:var(--blueb);color:var(--blue);font-weight:700;
+font-size:11.5px;padding:2px 9px;border-radius:999px;margin-right:6px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+/* ---- interactive demos ---- */
+.demo{margin:4px 0 2px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.ctl label{font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px;flex:1;min-width:160px}
+.ctl input[type=range]{flex:1;min-width:110px;accent-color:var(--blue);height:30px;cursor:grab}
+.ctl input[type=range]:active{cursor:grabbing}
+.ctl .badge{font-weight:800;color:var(--blue);font-size:14px;background:var(--blueb);padding:4px 12px;border-radius:999px;min-width:40px;text-align:center}
+.regline{display:flex;flex-wrap:wrap;gap:12px;font-family:monospace;font-size:12.5px;margin-bottom:8px;color:var(--mut)}
+.regline b{color:var(--ink)}
+.stk .cell.now{outline:3px solid var(--blue);outline-offset:-3px;background:var(--blueb)}
+.stk .cell.ovr{background:var(--redb)!important;color:var(--red)!important;font-weight:700}
+.stk .cell.ovr .ptr{color:var(--red)}
+.stk .cell.fill{background:light-dark(#fff2b0,#3d3300)}
+.rsp-mark{color:var(--blue);font-weight:800}
+.clik{cursor:pointer;transition:background .12s}
+.clik:hover{background:var(--blueb)}
+.stk .cell.sel{outline:3px solid var(--blue);outline-offset:-3px}
+.readout{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--blueb);line-height:1.5}
+.readout.bad{background:var(--redb);color:var(--red);font-weight:700}
+.tip{font-size:11.5px;color:var(--mut);margin-top:6px}
+#ovTbl tr.rowon td{background:light-dark(#fff2b0,#3d3300)!important;font-weight:700}
+@media(prefers-reduced-motion:reduce){.clik{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+<div class="decoy">\x90\x90\x90\x90\x90\x90\x90\x90  NOP SLED
+jmp esp  ->  eb 0a  ->  shellcode
+\x00 bypass strlen check ...
+ret addr = 0xf7d8ce11
+/bin/sh -c "nc -lp 4444 -e /bin/sh"
+OFFSET = 144 bytes
+cat /home/time/flag.txt</div>
+<div class="wrap">
+<div class="tag">CSAPP 第 3 章 · 程序的机器级表示</div>
+<h1>栈溢出知识点笔记</h1>
+<p>把书上关于寄存器、运行时栈、缓冲区溢出与防护的知识点整理成一页：<b>左边讲原理 + 复刻书上的图，右边关联到 Lab3 的 timeservice 远程栈溢出取 flag。</b></p>
+<div class="src">来源：《深入理解计算机系统》3.4 / 3.7 / 3.10 节（图 3-2、3-9、3-25、3-40、3-41、3-42）。红色方框 = 和你实验对应的地方。</div>
+</div>
+</header>
+
+<nav class="toc">
+<div class="row">
+<a href="#s1">① 整数寄存器</a>
+<a href="#s2">② 栈操作</a>
+<a href="#s3">③ 运行时栈·栈帧</a>
+<a href="#s4">④ 缓冲区溢出</a>
+<a href="#s5">⑤ 例题 3.46</a>
+<a href="#s6">⑥ 溢出攻击</a>
+<a href="#s7">⑦ 对抗攻击</a>
+<a href="#map">⑧ 实验对照表</a>
+</div>
+</nav>
+
+<!-- ============ 1 ============ -->
+<section class="sec band" id="s1">
+<div class="wrap">
+<div class="shead"><span class="num">1</span><h2>整数寄存器与调用约定</h2><span class="fig-ref">图 3-2</span></div>
+<p class="lead" style="max-width:70ch;color:var(--mut)">16 个 64 位通用寄存器。每个的低位可以当字节(8位)、字(16位)、双字(32位)、四字(64位)来访问——所以同一个寄存器有 <code class="inl">%rax/%eax/%ax/%al</code> 四个名字。做题/读汇编要会看它们的「用途」。</p>
+<div class="cols">
+<div class="panel">
+<h3>复刻 · 图 3-2 寄存器表</h3>
+<div class="scroll diag">
+<table class="regtbl">
+<tr><td class="bits">63</td><td class="bits">31</td><td class="bits">15</td><td class="bits">7&nbsp;&nbsp;0</td><td class="use">用途</td></tr>
+<tr class="ret"><td class="rn">%rax</td><td class="sub">%eax</td><td class="sub">%ax</td><td class="sub">%al</td><td class="use">★ 返回值</td></tr>
+<tr><td class="rn">%rbx</td><td class="sub">%ebx</td><td class="sub">%bx</td><td class="sub">%bl</td><td class="use">被调用者保存</td></tr>
+<tr><td class="rn">%rcx</td><td class="sub">%ecx</td><td class="sub">%cx</td><td class="sub">%cl</td><td class="use">第 4 个参数</td></tr>
+<tr><td class="rn">%rdx</td><td class="sub">%edx</td><td class="sub">%dx</td><td class="sub">%dl</td><td class="use">第 3 个参数</td></tr>
+<tr><td class="rn">%rsi</td><td class="sub">%esi</td><td class="sub">%si</td><td class="sub">%sil</td><td class="use">第 2 个参数</td></tr>
+<tr><td class="rn">%rdi</td><td class="sub">%edi</td><td class="sub">%di</td><td class="sub">%dil</td><td class="use">第 1 个参数</td></tr>
+<tr><td class="rn">%rbp</td><td class="sub">%ebp</td><td class="sub">%bp</td><td class="sub">%bpl</td><td class="use">被调用者保存 / 帧指针</td></tr>
+<tr><td class="rn">%rsp</td><td class="sub">%esp</td><td class="sub">%sp</td><td class="sub">%spl</td><td class="use">★ 栈指针</td></tr>
+<tr><td class="rn">%r8</td><td class="sub">%r8d</td><td class="sub">%r8w</td><td class="sub">%r8b</td><td class="use">第 5 个参数</td></tr>
+<tr><td class="rn">%r9</td><td class="sub">%r9d</td><td class="sub">%r9w</td><td class="sub">%r9b</td><td class="use">第 6 个参数</td></tr>
+<tr><td class="rn">%r10</td><td class="sub">%r10d</td><td class="sub">%r10w</td><td class="sub">%r10b</td><td class="use">调用者保存</td></tr>
+<tr><td class="rn">%r11</td><td class="sub">%r11d</td><td class="sub">%r11w</td><td class="sub">%r11b</td><td class="use">调用者保存</td></tr>
+<tr><td class="rn">%r12–%r15</td><td class="sub">…d</td><td class="sub">…w</td><td class="sub">…b</td><td class="use">被调用者保存</td></tr>
+</table>
+</div>
+</div>
+<div class="panel">
+<h3>人话解析</h3>
+<ul class="clean">
+<li><b>参数传递</b>：前 6 个整数/指针参数依次放进 <code class="inl">%rdi, %rsi, %rdx, %rcx, %r8, %r9</code>。记忆口诀：<span class="hl">di-si-d-c-8-9</span>。</li>
+<li><b>返回值</b>走 <code class="inl">%rax</code>。</li>
+<li><b>%rsp</b> 永远指向栈顶，是溢出攻击里最关键的寄存器。</li>
+<li><b>caller / callee 保存</b>：调用者保存的寄存器（rax、rcx、rdx、r8–r11…）调用前自己备份；被调用者保存的（rbx、rbp、r12–r15）由被调函数负责恢复——这就是为什么溢出破坏了 rbx 会出问题。</li>
+</ul>
+</div>
+</div>
+<div class="lab"><div class="t">▣ 和 Lab3 的关联</div>
+<p>shellcode 用 32 位系统调用约定（参数走 <code>eax/ebx/ecx/edx</code>），和这里的 64 位约定是两套，别记混。但「<b>%esp 指栈顶</b>」是攻击的命脉：我们找不到 buf 的绝对地址，就改用 <code>jmp esp</code> 当跳板——因为 ret 之后 esp 恰好指向返回地址的下一格，<b>这是一个运行时一定成立的相对关系</b>，所以远程一发命中。</p></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="sec band" id="s2">
+<div class="wrap">
+<div class="shead"><span class="num">2</span><h2>栈操作：push / pop</h2><span class="fig-ref">图 3-9</span></div>
+<div class="cols">
+<div class="panel">
+<h3>复刻 · 图 3-9 push/pop</h3>
+<div class="demo">
+<div class="ctl"><label>拖动演示 <input type="range" id="pp" min="0" max="2" step="1" value="0"></label><span class="badge" id="ppLbl">最初</span></div>
+<div class="regline"><span>%rax = <b>0x123</b></span><span>%rdx = <b id="ppRdx">0</b></span><span>%rsp = <b id="ppRsp">0x108</b></span></div>
+<div class="axis"><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-left:2px solid var(--mut);padding-left:6px;font-size:10.5px;color:var(--mut);align-self:stretch">
+<span>地址增大<br>↑</span>
+<span style="color:var(--blue);font-weight:700;line-height:1.3">压栈↓<br>%rsp 变小</span>
+</div>
+<div style="flex:1">
+<div style="text-align:center;font-size:11px;color:var(--mut);margin-bottom:3px">栈"底"（高地址）</div>
+<div class="stk" style="max-width:none" id="ppStk"></div>
+<div class="tip">拖到 <b>pushq %rax</b>：%rsp 先减 8 到 0x100，再把 0x123 写进去。拖到 <b>popq %rdx</b>：把 0x123 读给 %rdx，%rsp 加回 0x108（内存里 0x123 还在，直到被覆盖）。</div>
+</div></div></div>
+<pre style="margin-top:12px"><span class="cm"># pushq %rax 等价于</span>
+subq $8, %rsp
+movq %rax, (%rsp)
+
+<span class="cm"># popq %rdx 等价于</span>
+movq (%rsp), %rdx
+addq $8, %rsp</pre>
+</div>
+<div class="panel">
+<h3>人话解析</h3>
+<ul class="clean">
+<li>x86-64 的栈<span class="hl">向低地址方向增长</span>。书上的图是倒着画的，栈"顶"在下面。</li>
+<li><b>压栈 push</b> = 先把 <code class="inl">%rsp</code> 减 8，再把数据写进去。</li>
+<li><b>出栈 pop</b> = 先读出数据，再把 <code class="inl">%rsp</code> 加 8。</li>
+<li><code class="inl">pushq</code> 机器码只占 <b>1 字节</b>，比等价的两条指令（共 8 字节）短，所以编译器爱用它。</li>
+<li>栈和普通内存在同一地址空间，可以用 <code class="inl">movq 8(%rsp),%rdx</code> 这样的偏移去读栈里任意位置。</li>
+</ul>
+</div>
+</div>
+<div class="lab"><div class="t">▣ 和 Lab3 的关联</div>
+<p>「栈向低地址增长」正是溢出能打穿返回地址的物理前提：<b>buf 在低地址，返回地址在高地址</b>，而我们往 buf 里 <code>memcpy</code> 是<b>从低往高</b>写的——写得越多就越往高地址爬，最终盖到返回地址。方向搞反了，整个 exploit 的 offset 推理就全错。</p></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="sec band" id="s3">
+<div class="wrap">
+<div class="shead"><span class="num">3</span><h2>运行时栈与栈帧</h2><span class="fig-ref">图 3-25 · §3.7.1</span></div>
+<div class="cols">
+<div class="panel">
+<h3>复刻 · 图 3-25 通用栈帧</h3>
+<div class="axis"><div class="arrowup">地址增大 ↑</div>
+<div style="flex:1">
+<div class="stk" style="max-width:none" id="sfStk">
+<div class="cell clik" style="color:var(--mut)" data-info="调用链里更上层函数的栈帧，Q 返回后才轮到它继续执行。">⋯ 较早的帧 ⋯</div>
+<div class="cell clik" style="background:var(--blueb)" data-info="第 7 个起的参数通过栈传递（前 6 个走寄存器）。这部分属于调用者 P 的帧。">参数 n … 参数 7<br><span class="ptr">（第 7 个起的参数）</span></div>
+<div class="cell clik ret" data-info="call 指令把它压入——ret 会跳到这里。exploit 的攻击目标就是这一格：把它改成我们想跳去的地址。">返回地址</div>
+<div class="cell clik" data-info="被调用者保存的寄存器（rbx、rbp、r12–r15）在这里备份，函数返回前恢复。练习 3.46 里被破坏的就是这块。">被保存的寄存器</div>
+<div class="cell clik" data-info="函数的局部数组/变量，buf 就在这。越界写从这里往高地址一路爬，最终盖到返回地址。">局部变量 <span class="ptr">← buf 在这</span></div>
+<div class="cell clik hi" data-info="给下层函数准备参数的区域。%rsp 永远指向这里（栈顶，最低地址）。">参数构造区<br><span class="ptr">← %rsp（栈顶）</span></div>
+</div>
+</div></div>
+<p class="ptr" style="margin-top:8px"><b>点任意一格看说明 👆</b> 上半部分（含返回地址）属于<b>调用者 P 的帧</b>，下半部分属于<b>正在执行的 Q 的帧</b>。</p>
+<div class="readout" id="sfOut" style="display:none"></div>
+</div>
+<div class="panel">
+<h3>人话解析</h3>
+<ul class="clean">
+<li>每次函数调用就在栈尾<b>叠一个栈帧</b>；函数返回就把这个帧<b>弹掉</b>（后进先出 LIFO）。</li>
+<li>一个栈帧里装着：<b>①</b> 传给下层的参数、<b>②</b>（P 执行 <code class="inl">call</code> 时压入的）<span class="hl">返回地址</span>、<b>③</b> 被保存的寄存器、<b>④</b> 局部变量和数组。</li>
+<li>关键顺序：<code class="inl">call</code> 指令会把<b>返回地址压栈</b>，它就紧挨在被调函数局部变量的<b>上方（高地址）</b>。</li>
+<li><code class="inl">ret</code> 指令做的事：从 <code class="inl">%rsp</code> 处读出返回地址，跳过去。<b>谁控制了那一格，谁就控制了程序往哪跑。</b></li>
+</ul>
+</div>
+</div>
+<div class="lab"><div class="t">▣ 和 Lab3 的关联</div>
+<p>这张图就是 exploit 的「地图」。timeservice 把收到的数据拷进局部数组 <code>timebuf[128]</code>（图里的「局部变量」），返回地址在它上方。我们在本机用 <b>gdb 量出从 buf 开头到返回地址那一格的距离 = OFFSET（本机实测 144 字节）</b>，payload 的第 145 字节起就开始覆写返回地址。栈帧结构 = 为什么要量 OFFSET。</p></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="sec band" id="s4">
+<div class="wrap">
+<div class="shead"><span class="num">4</span><h2>内存越界与缓冲区溢出</h2><span class="fig-ref">§3.10.3 · 图 3-40</span></div>
+<p class="lead" style="max-width:72ch;color:var(--mut)">C 对数组引用<b>不做任何边界检查</b>，而局部变量、保存的寄存器、返回地址都挤在同一个栈上。往数组外写 = 破坏栈上的状态信息。<code class="inl">ret</code> 时若返回地址已被改，就会跳到一个完全意外的地方。</p>
+<div class="cols">
+<div class="panel">
+<h3>书上例子 · echo 的 8 字节 buf</h3>
+<pre>void echo() {
+  char buf[8];   <span class="cm">// 故意开得很小</span>
+  gets(buf);     <span class="cm">// gets 不知道 buf 多大！</span>
+  puts(buf);
+}
+<span class="cm"># GCC 生成的汇编：</span>
+echo:
+  subq  $24, %rsp      <span class="cm"># 栈上开 24 字节</span>
+  movq  %rsp, %rdi     <span class="cm"># buf = %rsp</span>
+  call  gets
+  movq  %rsp, %rdi
+  call  puts
+  addq  $24, %rsp
+  ret</pre>
+<div class="demo" style="margin-top:12px">
+<div class="ctl"><label>拖动输入字符数 <input type="range" id="ov" min="0" max="36" step="1" value="0"></label><span class="badge" id="ovN">0</span></div>
+<div class="stk" style="max-width:none" id="ovStk">
+<div class="cell" style="color:var(--mut)">调用者保存的状态</div>
+<div class="cell ret" data-lo="24" data-hi="31">返回地址 <span class="ptr">← %rsp+24</span></div>
+<div class="cell" data-lo="8" data-hi="23" style="color:var(--mut)">16 字节未使用</div>
+<div class="cell buf" data-lo="0" data-hi="7">[7][6][5][4][3][2][1][0] <span class="ptr">← buf=%rsp</span></div>
+</div>
+<div class="readout" id="ovOut">0–7 字符：放得下，什么都不破坏 ✓</div>
+<div class="tip">图 3-40：buf 在最下面，输入越长写得越往上。拖动滑块看它什么时候盖到返回地址——右表会同步高亮当前所在的区间。</div>
+</div>
+</div>
+<div class="panel">
+<h3>输入字符数 → 破坏范围</h3>
+<table class="ov" id="ovTbl">
+<tr><th>输入字符数</th><th>被破坏的状态</th></tr>
+<tr data-lo="0" data-hi="7"><td>0 ~ 7</td><td style="color:var(--green)">无（放得下）</td></tr>
+<tr data-lo="8" data-hi="23"><td>9 ~ 23</td><td>未被使用的栈空间</td></tr>
+<tr data-lo="24" data-hi="31"><td>24 ~ 31</td><td class="danger">返回地址 ← 致命</td></tr>
+<tr data-lo="32" data-hi="999"><td>32 +</td><td class="danger">caller 中保存的状态</td></tr>
+</table>
+<p style="margin-top:12px">只要不超过 7 个字符，buf（含结尾 <code class="inl">\0</code>）放得下，啥事没有。一旦超过 23 个，<span class="hl">返回指针被破坏，<code class="inl">ret</code> 就会跳飞</span>。光看 C 代码根本看不出这种行为，必须看机器码级别。</p>
+<p class="ptr"><code class="inl">strcpy / strcat / sprintf / gets</code> 都不检查目标缓冲区大小，是经典的溢出漏洞源头。</p>
+</div>
+</div>
+<div class="lab"><div class="t">▣ 和 Lab3 的关联</div>
+<p>timeservice 的洞和 <code>echo</code> 一模一样：用不带长度限制的拷贝把网络输入塞进定长栈数组。这张「字符数 → 破坏范围」表就是 OFFSET 的定性版——<b>我们要做的就是把输入撑到「返回地址」那一行，并且精确控制盖进去的 4 个字节</b>。区别只是 timeservice 有个假的长度检查，我们用<span class="hl">首字节 <code>\0</code> 让 strlen=0 骗过检查</span>，后面照样按真实收到的长度全拷进去。</p></div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="sec band" id="s5">
+<div class="wrap">
+<div class="shead"><span class="num">5</span><h2>例题 3.46：get_line 段错误</h2><span class="fig-ref">图 3-41</span></div>
+<div class="cols">
+<div class="panel">
+<h3>题目代码（劣质示范）</h3>
+<pre>char *get_line() {
+  char buf[4];              <span class="cm">// 只有 4 字节！</span>
+  char *result;
+  gets(buf);
+  result = malloc(strlen(buf));
+  strcpy(result, buf);
+  return result;
+}
+<span class="cm"># 反汇编：</span>
+<span class="ad">400720</span>: push  %rbx           <span class="cm"># 存 rbx</span>
+<span class="ad">400721</span>: sub   $0x10,%rsp     <span class="cm"># 开 16 字节</span>
+<span class="ad">400725</span>: mov   %rsp,%rdi      <span class="cm"># buf=rsp</span>
+<span class="ad">400728</span>: callq gets</pre>
+<p style="margin-top:6px">场景：返回地址 = <code class="inl">0x400076</code>，<code class="inl">%rbx = 0x0123456789ABCDEF</code>，输入 <code class="inl">"0123456789012345678901234"</code>（25 个字符）。字符 '0'~'9' 的 ASCII 是 <code class="inl">0x30~0x39</code>。</p>
+</div>
+<div class="panel">
+<h3>执行完 sub 后的栈（复刻填空图）</h3>
+<div class="demo">
+<div class="ctl"><label>拖动输入字符数 <input type="range" id="gl" min="0" max="25" step="1" value="0"></label><span class="badge" id="glN">0</span></div>
+<div class="axis"><div class="arrowup">地址增大 ↑</div>
+<div style="flex:1">
+<div class="stk" style="max-width:none" id="glStk">
+<div class="cell ret" id="glRet" data-lo="12">00 00 00 00 00 40 00 76<br><span class="ptr">返回地址 0x400076</span></div>
+<div class="cell can" id="glRbx" data-lo="4">01 23 45 67 89 AB CD EF<br><span class="ptr">保存的 %rbx</span></div>
+<div class="cell buf" data-lo="0">buf[4] <span class="ptr">← %rsp</span></div>
+</div>
+</div></div>
+<div class="readout" id="glOut">输入 0 字符：栈原样。</div>
+<div class="tip">buf 只有 4 字节。拖到 25 就是题目场景：'0'~'9'(0x30~0x39) 一路盖过 rbx、再盖返回地址 → ret 时段错误。</div>
+</div>
+<p style="margin-top:10px"><b>输入 25 字符后会怎样：</b></p>
+<ul class="clean">
+<li>buf 只有 4 字节，字符从低地址往高地址一路盖：先盖满 buf → 再盖 <b>保存的 rbx</b> → 再盖 <b>返回地址</b>。</li>
+<li>所以 <span class="danger" style="color:var(--red);font-weight:700">D：rbx 被破坏</span>（恢复出的 rbx 变成了 ASCII 数字）。</li>
+<li>返回地址被 <code class="inl">0x34 0x33 0x32…</code> 覆盖 → <code class="inl">ret</code> 跳到非法地址 → <span class="hl">段错误 (segmentation fault)</span>，正好发生在 ret 那一刻。</li>
+<li><b>E：</b>除溢出外另两个 bug —— <code class="inl">malloc(strlen(buf))</code> 少算了结尾 <code class="inl">\0</code> 的 1 字节；gets 失败/buf 本身没初始化也没防护。</li>
+</ul>
+</div>
+</div>
+<div class="lab"><div class="t">▣ 和 Lab3 的关联</div>
+<p>这道题 = Lab3 的<b>纸上预演</b>。「用 ASCII 字节精确覆盖某一格返回地址，并解释 ret 时为何段错误」正是我们 exploit 的核心动作。区别在于：练习 3.46 是<b>不小心</b>覆盖导致崩溃，我们是<b>故意</b>把返回地址<b>算准了</b>覆盖成 <code>jmp esp</code> 的地址，让它不崩反而跳进我们的 shellcode。答辩时可以拿这题类比：「课本里是 bug，我做的是把这个 bug 变成可控的武器」。</p></div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="sec band" id="s6">
+<div class="wrap">
+<div class="shead"><span class="num">6</span><h2>缓冲区溢出攻击</h2><span class="fig-ref">§3.10.3 续</span></div>
+<div class="cols">
+<div class="panel">
+<h3>攻击的三步（exploit code）</h3>
+<div class="flow">
+<div class="step"><b>①</b><div>输入里塞一段<b>可执行机器码</b>字节，称为<span class="hl">攻击代码 (exploit code)</span>。</div></div>
+<div class="step"><b>②</b><div>再用一个<b>指向攻击代码的指针</b>去<b>覆盖返回地址</b>。</div></div>
+<div class="step"><b>③</b><div>函数执行 <code class="inl">ret</code> → 跳转到攻击代码 → 攻击者接管程序。常见目的是<b>启动一个 shell</b>，拿到一组操作系统函数。</div></div>
+</div>
+<p style="margin-top:12px">另一种玩法：攻击代码干完活后<b>修复栈的破坏</b>，再 <code class="inl">ret</code> 一次正常返回调用者，神不知鬼不觉。</p>
+</div>
+<div class="panel">
+<h3>旁注 · 1988 Internet 蠕虫 & 蠕虫 vs 病毒</h3>
+<p><b>1988 年 11 月</b>的 Internet 蠕虫，其中一种手法就是对 <code class="inl">fingerd</code> 守护进程发 FINGER 请求做<b>缓冲区溢出</b>，让远程守护进程执行蠕虫代码、获得访问权，再自我复制，几乎吃光机器资源，瘫痪成百上千台机器。</p>
+<p style="margin-top:10px"><span class="pill">蠕虫 worm</span>能<b>独立运行</b>，自己把等效副本传到别的机器。</p>
+<p><span class="pill">病毒 virus</span>把自己<b>附加</b>到别的程序里，<b>不能独立运行</b>。</p>
+<p class="ptr" style="margin-top:8px">启示：任何对外接口都该是"防弹的"，外部输入不能导致系统出错。</p>
+</div>
+</div>
+<div class="lab"><div class="t">▣ 和 Lab3 的关联</div>
+<p>Lab3 就是这套经典攻击的<b>现代远程版</b>：timeservice 跑在 UDP 端口，我们从网络发 payload，<b>①</b> 里塞的攻击代码就是我们用 <code>nasm</code> 写的 shellcode，<b>②</b> 覆盖返回地址让它跳进去。和 fingerd 蠕虫是同一个原理——<b>远程服务 + 不检查长度的拷贝 = 可远程代码执行 (RCE)</b>。因为服务关掉了标准 fd 不能直接 <code>execve</code> 出 shell，我们的 shellcode 改成起一个 <code>nc -lp 4444 -e /bin/sh</code> 的 bind shell，再连上去 <code>cat /home/time/flag.txt</code>。</p></div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="sec band" id="s7">
+<div class="wrap">
+<div class="shead"><span class="num">7</span><h2>对抗缓冲区溢出攻击</h2><span class="fig-ref">§3.10.4 · 图 3-42</span></div>
+<div class="cols">
+<div class="panel">
+<h3>① 栈随机化 / ASLR</h3>
+<p>攻击者需要知道攻击代码放在哪个<b>栈地址</b>。过去栈地址很好预测、各机器都一样（"安全单一化"）。<b>ASLR</b>（地址空间布局随机化）让栈、库、代码、堆每次运行都加载到不同区域，攻击指针就猜不准了。</p>
+<p style="margin-top:8px"><b>NOP 滑板 (nop sled)</b> 是对抗 ASLR 的一招：在真正的攻击代码前铺一长串 <code class="inl">nop</code>（0x90，只让 PC+1 啥也不干）。只要跳进这段滑板的任意一处，程序就会"滑"到攻击代码。256 字节的滑板能把 n=2²³ 的随机化压到枚举 2¹⁵ 次，可行；64 位要枚举 2²⁴ 就难多了。</p>
+<pre><span class="cm"># 探测"典型"栈地址</span>
+int main(){ long local;
+  printf("local at %p\n", &local);
+  return 0; }</pre>
+</div>
+<div class="panel">
+<h3>② 栈破坏检测 / 金丝雀 canary</h3>
+<p>GCC 的<b>栈保护者 (stack protector)</b>：在局部缓冲区和栈状态之间放一个每次运行<b>随机生成</b>的<span class="can" style="background:none;color:var(--green);font-weight:700">金丝雀值 (canary)</span>。返回前检查它有没有被改——溢出盖返回地址时必然先盖坏 canary，于是被发现，程序异常中止。</p>
+<div class="stk" style="max-width:none;margin:10px auto">
+<div class="cell ret">返回地址 <span class="ptr">← %rsp+24</span></div>
+<div class="cell can">金丝雀 canary</div>
+<div class="cell buf">[7][6][5][4][3][2][1][0] <span class="ptr">← buf=%rsp</span></div>
+</div>
+<pre><span class="cm"># GCC 插入的检查汇编</span>
+mov  %fs:40, %rax   <span class="cm"># 取 canary（只读段）</span>
+mov  %rax, 8(%rsp)  <span class="cm"># 存到栈上</span>
+...
+mov  8(%rsp), %rax
+xor  %fs:40, %rax   <span class="cm"># 和原值比对</span>
+je   .L9            <span class="cm"># 相等→正常</span>
+call __stack_chk_fail  <span class="cm"># 不等→栈被破坏！</span></pre>
+</div>
+</div>
+<div class="lab"><div class="t">▣ 和 Lab3 的关联（三道防线全被关掉）</div>
+<p>实验环境<b>故意把保护全关</b>，这正好逐条对应本节：</p>
+<ul class="clean">
+<li><b>canary</b> → 编译时加 <code class="inl">-fno-stack-protector</code>，没有金丝雀，我们盖返回地址不会被 <code>__stack_chk_fail</code> 抓到。</li>
+<li><b>ASLR</b> → 关闭（本机非 gdb 跑要 <code class="inl">setarch --addr-no-randomize</code>，gdb 会自动关）。<span class="hl">但库地址仍需本机实测</span>——这就是为什么 <code>jmp esp</code> 的地址要在自己实例上量（本机 <code>0xf7d8ce11</code>），不能照抄课本。</li>
+<li><b>栈不可执行 (NX)</b> → 关闭 + <code class="inl">--read-implies-exec</code>，所以 shellcode 能直接在栈上跑。</li>
+<li><b>NOP 滑板</b> → 我们 <code>jmp esp</code> 跳过参数槽后，用一段 <code>\x90</code> 滑板兜住落点误差，再滑进 shellcode——和本节的 nop sled 是同一个东西。</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section class="sec band" id="map" style="background:light-dark(#f0f3ff,#0c1118)">
+<div class="wrap">
+<div class="shead"><span class="num">8</span><h2>一页对照表：课本知识点 → Lab3 动作</h2></div>
+<p style="color:var(--mut);max-width:70ch">答辩时按这张表走，每个实验操作都能回到课本原理。</p>
+<div class="scroll" style="margin-top:14px">
+<table class="maptbl">
+<tr><th>课本知识点（图/节）</th><th>Lab3 里对应的动作</th></tr>
+<tr><td class="b">栈向低地址增长，buf 在返回地址下方（图 3-9 / 3-40）</td><td>memcpy 从低往高写，撑够长度就能盖到返回地址</td></tr>
+<tr><td class="b">栈帧 + 返回地址位置（图 3-25）</td><td>gdb 量出 <b>OFFSET = 144</b>（比课本 140 多 4，本机栈帧多存了 EDI），第 145 字节起覆写返回地址</td></tr>
+<tr><td class="b">gets 不检查长度（§3.10.3）</td><td>timeservice 的假长度检查：<b>首字节 <code>\0</code> → strlen=0 过检查</b>，再按真实长度全拷 → 溢出</td></tr>
+<tr><td class="b">练习 3.46：ASCII 字节精确覆盖返回地址</td><td>把返回地址精确覆盖成库里 <code>jmp esp</code> 的地址 <b>0xf7d8ce11</b></td></tr>
+<tr><td class="b">%esp 指栈顶的相对关系（图 3-2）</td><td>用 <code>jmp esp</code> 当跳板，不依赖栈绝对地址 → <b>远程一发命中</b>；ret 前还要把 strftime 的 retstr 参数槽填成合法可写地址（全局 <code>0x804b320</code>）否则提前 SIGSEGV</td></tr>
+<tr><td class="b">exploit code 覆盖返回地址跳到攻击代码（§3.10.3）</td><td><code>jmp esp</code> 后短跳 <code>eb 0a</code> 跨过参数槽 → NOP 滑板 → shellcode</td></tr>
+<tr><td class="b">NOP 滑板 nop sled（§3.10.4）</td><td>shellcode 前铺 <code>\x90</code> 滑板，兜住落点误差</td></tr>
+<tr><td class="b">canary / <code>-fno-stack-protector</code>（图 3-42）</td><td>环境关掉栈保护，盖返回地址不被 <code>__stack_chk_fail</code> 抓</td></tr>
+<tr><td class="b">ASLR 栈随机化（§3.10.4）</td><td>关闭 ASLR；库地址仍需<b>本机实测</b>再写进 payload</td></tr>
+<tr><td class="b">攻击代码启动 shell（§3.10.3）</td><td>shellcode 起 <code>nc -lp 4444 -e /bin/sh</code> bind shell → <code>nc time 4444</code> → <code>cat /home/time/flag.txt</code>；payload 总长 ≈249 ≤ 256</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>图文复刻自《深入理解计算机系统》(CSAPP) 第 3 章，用于 ICS Lab 3 答辩复习。实验相关的具体数值（OFFSET=144、jmp esp 地址、payload 结构等）为你在自己实例上实测/推导的结果，答辩时注明"本机量到的"。</p>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* ---- §2 push / pop ---- */
+const pp=$('pp');
+function ppDraw(){
+  const s=+pp.value;
+  $('ppRsp').textContent = s===1?'0x100':'0x108';
+  $('ppRdx').textContent = s===2?'0x123':'0';
+  $('ppLbl').textContent = ['最初','pushq %rax','popq %rdx'][s];
+  const rspAddr = s===1?'0x100':'0x108';
+  const rows=[['0x110','⋯'],['0x108','⋯'],['0x100', s>=1?'0x123':'⋯']];
+  $('ppStk').innerHTML = rows.map(([a,v])=>{
+    const now = a===rspAddr;
+    const fill = v==='0x123';
+    return '<div class="cell'+(now?' now':'')+(fill&&!now?' fill':'')+'"><span class="mono">'+a+'</span> &nbsp; '+v+(now?' <span class="rsp-mark">← %rsp</span>':'')+'</div>';
+  }).join('');
+}
+if(pp){pp.addEventListener('input',ppDraw); ppDraw();}
+
+/* ---- §3 clickable stack frame ---- */
+const sfOut=$('sfOut');
+document.querySelectorAll('#sfStk .clik').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#sfStk .clik').forEach(x=>x.classList.remove('sel'));
+    c.classList.add('sel');
+    if(sfOut){sfOut.style.display='block'; sfOut.textContent=c.dataset.info;}
+  });
+});
+
+/* ---- §4 echo overflow ---- */
+const ov=$('ov');
+function ovDraw(){
+  const n=+ov.value; $('ovN').textContent=n;
+  document.querySelectorAll('#ovStk .cell').forEach(c=>{
+    c.classList.remove('fill','ovr');
+    if(c.classList.contains('ret')){ if(n>=24)c.classList.add('ovr'); }
+    else if(c.classList.contains('buf')){ if(n>=1)c.classList.add('fill'); }
+    else if(c.dataset.lo==='8'){ if(n>=8)c.classList.add('fill'); }
+    else { if(n>=32)c.classList.add('ovr'); }   /* caller cell (no data-lo) */
+  });
+  const out=$('ovOut'); let t,bad=false;
+  if(n<=7)       t='0–7 字符：放得下，什么都不破坏 ✓';
+  else if(n<=23) t='9–23 字符：开始盖「未被使用的栈空间」，还不致命。';
+  else if(n<=31){t='24–31 字符：返回地址被覆盖！ret 会跳飞 —— 这正是 exploit 要精确控制的字节。';bad=true;}
+  else          {t='32+ 字符：连 caller 保存的状态也被破坏了。';bad=true;}
+  out.textContent=t; out.classList.toggle('bad',bad);
+  document.querySelectorAll('#ovTbl tr[data-lo]').forEach(r=>{
+    r.classList.toggle('rowon', n>=+r.dataset.lo && n<=+r.dataset.hi);
+  });
+}
+if(ov){ov.addEventListener('input',ovDraw); ovDraw();}
+
+/* ---- §5 practice 3.46 ---- */
+const gl=$('gl');
+function glDraw(){
+  const n=+gl.value; $('glN').textContent=n;
+  const rbx=$('glRbx'), ret=$('glRet');
+  rbx.classList.toggle('ovr', n>=4);
+  ret.classList.toggle('ovr', n>=12);
+  const out=$('glOut'); let t,bad=false;
+  if(n<4)        t='输入 '+n+' 字符：只盖到 buf[4]，还安全。';
+  else if(n<12){ t='D：保存的 %rbx 被 ASCII 数字覆盖了（恢复出来就是错的）。'; }
+  else {         t='返回地址被覆盖 → ret 跳到非法地址 → 段错误 (segfault)'+(n>=25?'。这就是题目 25 字符的场景：rbx 和返回地址都被破坏。':'。'); bad=true; }
+  out.textContent=t; out.classList.toggle('bad',bad);
+}
+if(gl){gl.addEventListener('input',glDraw); glDraw();}
+}
+</script>
+</body>
+</html>
