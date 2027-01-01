@@ -3263,6 +3263,92 @@ function annotCite(h){
  });
 }
 
+/* v13: where does a question belong? Felicia 01.01.2027: 「什么期限内报告」「要不要通知用户」被算成「后果」，不对；好几题的原因在前面，结果却只剩罚款。
+   TPL (0–7) stays the lecturer's 8-step template (Slide 182: checking a tool BEFORE use). Some duties are not in it, so they get their own steps:
+   9 = Art. 33 / 34 (GDPR Chapter IV Section 2 = Art. 32–34, right after security) · 10 = DPO · 11 = principles / by design · 12 = criminal law. 8 = case law.
+   ORDER = display order. Any code that shows a step uses ROW(i), never TPL[i]. */
+const XROW={8:["🗂 Cases","判例","Case law"],9:["Art. 33 / 34","泄露：报告 / 通知","Breach: notify"],10:["Art. 37–39","数据保护官 DPO","DPO"],11:["Art. 5 / 25","原则 · 设计保护","Principles · by design"],12:["GeschGehG · § 42 BDSG · StGB","刑法","Criminal law"]};
+const ORDER=[0,11,1,2,3,4,9,10,5,6,7,12,8];
+function ROW(i){ return i<8?TPL[i]:XROW[i]; }
+function byOrder(a,b){ return ORDER.indexOf(a)-ORDER.indexOf(b); }
+
+/* corrections per case: research issue index → step, verdict step index → step, report paragraph index → step */
+const STEPFIX={
+ chat:{v:{2:9,3:9},p:{2:9}},
+ usb:{v:{0:9,1:9,2:9},p:{0:9,1:9}},
+ dpo:{v:{0:10},p:{0:10,1:10}},
+ emotet:{r:{2:4},v:{3:9,4:12},p:{1:9,3:9,4:12}},
+ recipe:{r:{0:12,1:12,2:12,3:12},v:{0:12,1:12,2:12,3:12},p:{0:12,1:12,2:12,3:12}},
+ archive:{r:{1:11,2:11},v:{1:11,2:11},p:{1:11,2:11}},
+ cctv:{r:{2:11},v:{2:11},p:{2:11}}
+};
+const TPLFIX={
+ chat:{9:["Art. 33 / 34：72 h 内报告机构；高风险 → 通知用户","Art. 33 / 34: notify the authority within 72 h; high risk → inform users"],7:["Art. 83 (4) a) i.c.w. Art. 32，(2) 减轻","Art. 83 (4) a) i.c.w. Art. 32, mitigated under (2)"]},
+ usb:{9:["Art. 4 (12) 泄露 → Art. 33 报告、Art. 34 通知患者","Art. 4 (12) breach → Art. 33 notify, Art. 34 inform patients"],7:["Art. 83 (4) a) i.c.w. Art. 32；§ 43 (4) BDSG 使用限制","Art. 83 (4) a) i.c.w. Art. 32; § 43 (4) BDSG use restriction"]},
+ emotet:{9:["Art. 33 / 34；另向 BSI 报告：§ 32 BSIG","Art. 33 / 34; also report to the BSI: § 32 BSIG"],7:["违反安全义务：Art. 83 (4) a) i.c.w. Art. 32","Breach of the security duty: Art. 83 (4) a) i.c.w. Art. 32"],12:["攻击者：§ 303b StGB；刑事报案","Attackers: § 303b StGB; file a criminal complaint"]},
+ dpo:{10:["Art. 37 / § 38 BDSG：必须任命；Art. 38 (6)：CEO 有利益冲突","Art. 37 / § 38 BDSG: must appoint; Art. 38 (6): the CEO has a conflict of interest"]},
+ recipe:{7:null,12:["§ 23 GeschGehG、§ 42 BDSG（不是 GDPR 模板，但同样逐条检查）","§ 23 GeschGehG, § 42 BDSG (not the GDPR template, but checked element by element)"]},
+ archive:{4:null,11:["Art. 5 (1) e) 存储限制 + Art. 25 (1) 设计时保护","Art. 5 (1) e) storage limitation + Art. 25 (1) by design"]},
+ cctv:{4:null,11:["Art. 5 (1) c)、e)：最小化、存 60 天太久","Art. 5 (1) c), e): minimisation, 60 days too long"]}
+};
+CASES.forEach(c=>{ const f=STEPFIX[c.id]||{};
+ Object.entries(f.r||{}).forEach(([i,t])=>c.research.issues[i].t=t);
+ Object.entries(f.v||{}).forEach(([i,t])=>c.verdict.steps[i].t=t);
+ Object.entries(f.p||{}).forEach(([i,t])=>REPORT[c.id][i].t=t);
+ if(TPLFIX[c.id]){ c.tpl=c.tpl||[]; Object.entries(TPLFIX[c.id]).forEach(([i,v])=>c.tpl[i]=v); }
+});
+{ const is=CASES.find(c=>c.id==="fonts").research.issues; is.splice(0,is.length,is[1],is[2],is[0],is[3]); } /* cause first: personal data → no legal basis → damages → complaint */
+
+Object.assign(TEACH[7],{
+ mn:["「82 钱给受害人，83 钱给国家，58 下命令，77 去投诉」。后果永远排最后：先写违反了哪条，再写后果。","‘82 pays the victim, 83 pays the state, 58 gives orders, 77 = complaint’. Consequences always come last: first the infringement, then the consequence."],
+ trap:["直接跳到罚款，漏写原因：Art. 83 要和被违反的条文一起写（i.c.w. Art. 32）。§ 43 (4) BDSG 是使用限制，不是豁免。Art. 82 要原告证明：违规 + 损害 + 因果。","Jumping to the fine without the cause: cite Art. 83 together with the infringed article (i.c.w. Art. 32). § 43 (4) BDSG is a use restriction, not immunity. Art. 82: the claimant proves breach + damage + causation."],
+ prof:["老师的一句话答案：「1. Violating tec/org measures (Art. 32 GDPR) 2. Fine: Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR」——先违反，后罚款。","Lecturer's one-line answer: ‘1. Violating tec/org measures (Art. 32 GDPR) 2. Fine: Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR’ — infringement first, then the fine."],
+ ex:["罚款多少、赔偿、投诉、命令整改","how big a fine, compensation, complaint, order to fix"]});
+TEACH[9]={
+ mn:["「33 报机构（risk · 72 h），34 告本人（high risk）」。紧跟在 32 后面：32 防出事，33 / 34 出了事怎么说。","‘33 tells the authority (risk · 72 h), 34 tells the people (high risk)’. Right after 32: 32 prevents it, 33 / 34 say what to do once it happens."],
+ trap:["报告是义务，不是后果：不报告才会另外被罚（Art. 83 (4) a)）。72 小时从「知悉」起算，不是从事件发生起。Art. 13 的告知是收集时，Art. 34 的通知是泄露后。","Notifying is a duty, not a consequence: failing to do it is fined separately (Art. 83 (4) a)). 72 hours run from awareness, not from the incident. Art. 13 informs at collection, Art. 34 after a breach."],
+ prof:["老师特别强调：Art. 33 = risk，Art. 34 = high risk。「Melden macht frei」——但不是 immunity。","The lecturer stressed: Art. 33 = risk, Art. 34 = high risk. ‘Reporting sets you free’ — but it isn't immunity."],
+ drill:["出事的案例按时间排：泄露了吗（Art. 4 (12)）→ 何时知悉 → 有 risk 吗（33）→ 有 high risk 吗（34）→ 34 (3) 有例外吗？","Put breach cases on a timeline: breach (Art. 4 (12))? → when aware? → risk (33)? → high risk (34)? → exception in 34 (3)?"],
+ ex:["泄露、黑客、被偷、72 小时、报告机构、通知用户","breach, hack, stolen, 72 hours, notify the authority, inform users"]};
+TEACH[10]={
+ mn:["「37 要不要任命，38 什么地位，39 做什么」。德国人数门槛在 § 38 BDSG：20 人。","‘37 appoint?, 38 position, 39 tasks’. Germany's headcount is in § 38 BDSG: 20 people."],
+ trap:["CEO 自己当 DPO = 自己监督自己 → Art. 38 (6) 利益冲突。","The CEO as DPO supervises himself → conflict of interest, Art. 38 (6)."],
+ prof:["老师的话：DPO 只能建议，不能叫停。CEO、IT 主管、CISO 都不能当 DPO——他要监督的正是自己的决定。","In the lecturer's words: the DPO advises, but can't stop things. CEO, head of IT, CISO can't be DPO — they'd be supervising their own decisions."],
+ drill:["看到 DPO 问三句：必须有吗（37 / § 38 BDSG）？这个人合适吗（38）？他做了该做的吗（39）？","For a DPO ask: required (37 / § 38 BDSG)? suitable person (38)? doing the tasks (39)?"],
+ ex:["DPO、20 名员工、利益冲突、CEO 兼任","DPO, 20 employees, conflict of interest, CEO in two roles"]};
+TEACH[11]={
+ mn:["Art. 5 = 总原则（最小化 c)、存储限制 e)、安全 f)……）；Art. 25 = 从设计开始就做到。","Art. 5 = the principles (minimisation c), storage limitation e), security f)…); Art. 25 = build them in from the start."],
+ trap:["「存太久」「收太多」不是 Art. 32 的安全问题，而是 Art. 5 (1) e) / c)。违反 Art. 5 罚 83 (5) a)，违反 Art. 25 罚 83 (4) a)。","‘Kept too long’ or ‘collected too much’ isn't an Art. 32 security issue but Art. 5 (1) e) / c). Art. 5 → fine 83 (5) a); Art. 25 → 83 (4) a)."],
+ prof:["老师布置的阅读作业：Art. 5、6、9 + recital 49。","The lecturer's reading assignment: Art. 5, 6, 9 + recital 49."],
+ drill:["对每个数据问：还需要吗？需要这么多吗？系统能删吗？","For every piece of data ask: still needed? this much? can the system delete it?"],
+ ex:["不删除、存了很多年、收集过多、默认设置、系统删不掉","never deleted, kept for years, collected too much, default settings, system can't delete"]};
+TEACH[12]={
+ mn:["IT 刑法写三部法：GeschGehG（商业秘密）、§ 42 BDSG（个人数据）、StGB（入侵 / 破坏）。","IT criminal law = three laws: GeschGehG (trade secrets), § 42 BDSG (personal data), StGB (hacking / sabotage)."],
+ trap:["刑法罚的是人，Art. 83 罚款罚的是公司。§ 202a StGB 要绕过访问保护；用自己的账号登录不算。","Criminal law punishes people; Art. 83 fines companies. § 202a StGB needs bypassed access protection; using your own login doesn't count."],
+ prof:["老师反复说：考 IT 刑法要写三部不同的法律——GeschGehG、§ 42 BDSG、StGB。只写一部就丢分。","The lecturer kept repeating: for IT criminal law write three different laws — GeschGehG, § 42 BDSG, StGB. Just one loses points."],
+ drill:["先问偷的是什么：商业秘密 → GeschGehG；个人数据 → § 42 BDSG；侵入或破坏系统 → StGB。","Ask what was taken: trade secret → GeschGehG; personal data → § 42 BDSG; system hacked or damaged → StGB."],
+ ex:["员工带走配方、卖客户名单、黑客、勒索软件攻击者","employee takes a recipe, sells a customer list, hacker, ransomware attacker"]};
+
+{ const set=(k,t,q)=>{ const m=MINDQ.find(x=>x[0][0].includes(k)); if(!m) throw new Error("MINDQ "+k); m[1]=t; if(q) m[0]=q; };
+ set("72 小时从什么时候算",9); set("配方文件复制",12);
+ set("被留在火车上",4,["诊所每天把患者数据备份到 U 盘，从来不加密。","A practice backs up patient data to a USB stick every day, never encrypted."]);
+ set("宏被启用",4,["公司允许所有 Office 宏运行，也从没培训员工识别可疑附件。","A company lets all Office macros run and never trained staff to spot suspicious attachments."]);
+ MINDQ.push(
+ [["黑客偷走了用户的健康数据，风险很高。要不要告诉用户本人？","Hackers stole users' health data; the risk is high. Must the users be told?"],9],
+ [["员工把客户名单误发给了外人，公司刚刚发现。现在第一件要报告的事是什么？","Staff mailed the customer list to an outsider; the company has just noticed. What must it report now?"],9],
+ [["IT 主管想顺便兼任数据保护官。","The head of IT wants to be the data protection officer as well."],10],
+ [["房产公司把前租客的工资单存了很多年，早就用不上了。","A housing company keeps former tenants' payslips for years, long after they were needed."],11],
+ [["新系统上线后才发现，里面根本没有删除功能。","After launch it turns out the new system has no delete function at all."],11],
+ [["离职员工把客户名单卖给了竞争对手。检察官会看哪里？","A former employee sold the customer list to a competitor. Where does the prosecutor look?"],12]); }
+
+/* the infringement behind a consequence: this case's own earlier steps */
+function causeSteps(c){ return [...new Set(c.verdict.steps.map(stepT).filter(t=>t!=null&&![0,7,8,9,12].includes(t)))].sort(byOrder); }
+function causeHTML(c,ti){ if(ti!==7) return ""; const s=causeSteps(c); if(!s.length) return "";
+ const n=s.map(i=>`<b>${ROW(i)[0]}</b>（${L1([ROW(i)[1],ROW(i)[2]])}）`).join(" + ");
+ return `<div class="hint">⛓️ ${L1(["原因在前面","The cause comes earlier"])}：${n} → ${L1(["这一题只问结果（谁赔钱、罚多少、下什么命令）。答题时两个都要写：违反了哪条 → 后果条文。","this question only asks for the result (who pays, how much, which order). Write both: what was infringed → the consequence."])}</div>`; }
+function stepT(s){ return s.t!=null?s.t:tIdx(s.p); }
+function rowsOf(c){ const u=new Set([0,1,2,3,4,5,6,7,8]); if(c){ c.research.issues.forEach(i=>u.add(tIdx(i.t!=null?i.t:i.a))); c.verdict.steps.forEach(s=>u.add(stepT(s))); (REPORT[c.id]||[]).forEach(p=>u.add(p.t)); } if(R&&R.hcur!=null) u.add(R.hcur); if(R&&R.tdone) R.tdone.forEach(t=>u.add(t)); return ORDER.filter(i=>u.has(i)); }
+
 /* v12: 🎧 听案子 podcast. Felicia 31.12.2026: 根据游戏的流程做播客，就在游戏页面里听；不要拉取全部文本，而是精简清晰的案件逻辑：相关点 → 引用哪条 → 在法律的什么位置。
    POD[id] = {d: seconds, s: [{t, ch} chapter | {t, w: speaker A/M, x: text ({..} = English statute words), l: LAW id, c: exact citation}]}
    Generated by court/podcast/tts.py from court/podcast/script.txt; audio = IT-Law/podcast/<id>.mp3 */
@@ -3587,7 +3673,7 @@ document.addEventListener("keydown",e=>{
 function setBar(btns){ $("bar").innerHTML=""; btns.forEach(b=>{ const e=document.createElement("button"); e.className="btn "+(b.c||""); e.innerHTML=b.t; e.onclick=()=>b.f(); if(b.dis) e.disabled=true; $("bar").appendChild(e); }); }
 
 /* ---------- corner HUD: where am I in the exam template? ---------- */
-const LAWT={gdpr2:0,gdpr3:0,gdpr4_1:0,gdpr4_2:0,gdpr6:1,rec49:1,gdpr7:1,gdpr9:1,gdpr4_11:1,tdddg25:1,bdsg22:1,bdsg26:1,gdpr13:2,gdpr26:3,gdpr28:3,gdpr4_7:3,gdpr4_8:3,gdpr30:3,gdpr32:4,gdpr5:4,gdpr24:4,gdpr25:4,gdpr4_5:4,bsig32:4,gdpr37:4,gdpr38:4,gdpr39:4,bdsg38:4,gdpr44:5,gdpr45:5,gdpr46:5,gdpr49:5,gdpr35:6,gdpr82:7,gdpr83:7,gdpr58:7,gdpr77:7,gdpr33:7,gdpr34:7,gdpr4_12:7,bdsg43:7,bdsg42:7,stgb202a:7,stgb263a:7,stgb303b:7,gg2:7,gg23:7,planet49:8,c807:8};
+const LAWT={gdpr2:0,gdpr3:0,gdpr4_1:0,gdpr4_2:0,gdpr6:1,rec49:1,gdpr7:1,gdpr9:1,gdpr4_11:1,tdddg25:1,bdsg22:4,bdsg26:1,gdpr13:2,gdpr14:2,gdpr26:3,gdpr28:3,gdpr4_7:3,gdpr4_8:3,gdpr30:3,gdpr32:4,gdpr5:11,gdpr24:4,gdpr25:11,gdpr4_5:4,bsig32:9,gdpr37:10,gdpr38:10,gdpr39:10,bdsg38:10,gdpr44:5,gdpr45:5,gdpr46:5,gdpr49:5,gdpr35:6,gdpr82:7,gdpr83:7,gdpr58:7,gdpr77:7,gdpr33:9,gdpr34:9,gdpr4_12:9,bdsg43:7,bdsg42:12,stgb202a:12,stgb263a:12,stgb303b:12,gg2:12,gg23:12,planet49:8,c807:8};
 const HUDQ=[["GDPR 适用吗？个人数据？自动化处理？在 EU 或针对 EU？","Does the GDPR apply? Personal data? Automated? EU or targeting the EU?"],
  ["有合法依据吗（Art. 6）？特殊类别（Art. 9）？Cookie 先看 § 25 TDDDG。","Legal basis (Art. 6)? Special categories (Art. 9)? Cookies: § 25 TDDDG first."],
  ["数据主体被告知了吗？什么时候、告知了什么？","Were the data subjects informed? When and about what?"],
@@ -3595,24 +3681,28 @@ const HUDQ=[["GDPR 适用吗？个人数据？自动化处理？在 EU 或针对
  ["安全措施够吗？state of the art？加密、权限、备份、培训……","Security sufficient? State of the art? Encryption, access, backups, training…"],
  ["数据离开 EU / EEA 吗？45 名单 → 46 SCC + TIA → 49 例外。","Does data leave the EU / EEA? 45 list → 46 SCC + TIA → 49 derogations."],
  ["新技术 + 可能高风险 → 处理前要 DPIA 吗？","New technology + likely high risk → DPIA before processing?"],
- ["后果：赔偿 82、罚款 83、命令 58；泄露报告 33 / 34；刑法？","Consequences: damages 82, fines 83, orders 58; breach reports 33 / 34; criminal law?"],
- ["有类似判例吗？EuGH / 法院 / 监管机构罚款案。","Similar cases? ECJ / courts / authority fines."]];
+ ["前面哪一步违反了？那么后果：赔偿 82、罚款 83、命令 58。","Which earlier step was infringed? Then: damages 82, fines 83, orders 58."],
+ ["有类似判例吗？EuGH / 法院 / 监管机构罚款案。","Similar cases? ECJ / courts / authority fines."],
+ ["已经泄露了吗？何时知悉？报告机构（33）、通知本人（34）？","Has a breach happened? When aware? Notify the authority (33), inform the people (34)?"],
+ ["必须有 DPO 吗？这个人独立吗？","Is a DPO required? Is that person independent?"],
+ ["还需要这些数据吗？太多、太久？系统从设计上做到了吗？","Is the data still needed? Too much, too long? Built in by design?"],
+ ["有人犯罪吗？偷的是商业秘密、个人数据，还是入侵系统？","Did someone commit a crime? Trade secret, personal data, or hacking?"]];
 const HUDP={facts:["🔍 事实：谁？什么数据？发生了什么？","🔍 Facts: who? what data? what happened?"],evidence:["🧩 证据：每个要件都要有证据","🧩 Evidence for every element"],law:["📖 找法条：这个问题属于模板哪一步？","📖 Find the law: which template step?"],trial:["⚖️ 质证：证词违反了哪一步？","⚖️ Testimony: which step does it break?"],verdict:["📝 案例题：按模板逐步写","📝 Case question: step by step"],exam:["📝 基础题：在哪 / 是什么 / 定义 / 解释","📝 Basics: where / what / define / explain"]};
 function tIdx(x){ if(x==null) return null; if(typeof x==="number") return x; for(const id of arr(x)) if(LAWT[id]!=null) return LAWT[id];
- const s=String(x); const m=s.match(/Art\.\s*(\d+)/); if(!m) return /StGB|BDSG|GeschGehG/.test(s)?7:null; const n=+m[1];
- return n<=4?(n===4?null:0):n===6||n===7||n===9?1:n===13||n===14?2:n===26||n===28?3:n===5||n===24||n===25||n===32||(n>=37&&n<=39)?4:n>=44&&n<=49?5:n===35||n===36?6:[33,34,58,77,82,83].includes(n)?7:null; }
+ const s=String(x); const m=s.match(/Art\.\s*(\d+)/); if(!m) return /StGB|§ 42 BDSG|GeschGehG/.test(s)?12:/BDSG/.test(s)?7:null; const n=+m[1];
+ return n<=4?(n===4?null:0):n===6||n===7||n===9?1:n===13||n===14?2:n===26||n===28?3:n===33||n===34?9:n>=37&&n<=39?10:n===5||n===25?11:n===24||n===32?4:n>=44&&n<=49?5:n===35||n===36?6:[58,77,82,83].includes(n)?7:null; }
 function hud(ph, cur){
  const h=$("hud"); if(!R){ h.style.display="none"; return; }
  if(ph) R.hph=ph; if(cur!==undefined) R.hcur=cur; if(ph==="facts"||ph==="evidence") R.hcur=null;
- const done=R.tdone||new Set(), rows=[...TPL,["🗂 Cases","判例","Case law"]];
+ const done=R.tdone||new Set(), rows=rowsOf(C), nr=rows.length;
  const c=R.hcur;
  const mini = S.hud===0 || (S.hud==null && innerWidth<760);
  h.style.display="block"; h.className=mini?"mini":""; $("stage").classList.toggle("hx", !mini);
  const nd=[...done].length;
  h.onclick = mini? (()=>{ S.hud=1; save(); hud(); }) : null;
  h.innerHTML = mini
-  ? `<div class="hh">🧭 <b>${nd}/9</b> <span>▸</span></div><div class="hc">${c!=null?rows[c][0]:L1(HUDP[R.hph]||["",""]).slice(0,2)}</div>`
-  : `<div class="hh"><span>🧭 ${L1(["思考思路","Thinking path"])}</span><span><b>${nd}/9</b> <button class="tg" title="${L1(["折叠","Collapse"])}" onclick="event.stopPropagation();S.hud=0;save();hud()">◀</button></span></div><div class="bar"><i style="width:${Math.round(nd/9*100)}%"></i></div><div class="hp">${L1(HUDP[R.hph]||["",""])}</div><ol>${rows.map((t,i)=>`<li class="${i===c?"on":done.has(i)?"done":""}" title="${t[1]} · ${t[2]}">${t[0]}${done.has(i)&&i!==c?" ✔":""}<small>${L1([t[1],t[2]])}</small></li>`).join("")}</ol>${c!=null?`<div class="hq">💭 ${L1(HUDQ[c])}</div><div class="mn">🧠 ${L1(TEACH[c].mn)}</div><details><summary>⚠️ ${L1(["易错","Common mistake"])}</summary>${L1(TEACH[c].trap)}</details><details><summary>📣 ${L1(["老师说","Lecturer"])}</summary>${L1(TEACH[c].prof)}</details>`:""}<button class="hb2" onclick="event.stopPropagation();openMindOv(${c!=null?c:-1})">📘 ${L1(["思路手册","Thinking guide"])}</button>`;
+  ? `<div class="hh">🧭 <b>${nd}/${nr}</b> <span>▸</span></div><div class="hc">${c!=null?ROW(c)[0]:L1(HUDP[R.hph]||["",""]).slice(0,2)}</div>`
+  : `<div class="hh"><span>🧭 ${L1(["思考思路","Thinking path"])}</span><span><b>${nd}/${nr}</b> <button class="tg" title="${L1(["折叠","Collapse"])}" onclick="event.stopPropagation();S.hud=0;save();hud()">◀</button></span></div><div class="bar"><i style="width:${Math.round(nd/nr*100)}%"></i></div><div class="hp">${L1(HUDP[R.hph]||["",""])}</div><ol>${rows.map(i=>[ROW(i),i]).map(([t,i])=>`<li class="${i===c?"on":done.has(i)?"done":""}" title="${t[1]} · ${t[2]}">${t[0]}${done.has(i)&&i!==c?" ✔":""}<small>${L1([t[1],t[2]])}</small></li>`).join("")}</ol>${c!=null?`<div class="hq">💭 ${L1(HUDQ[c])}</div><div class="mn">🧠 ${L1(TEACH[c].mn)}</div><details><summary>⚠️ ${L1(["易错","Common mistake"])}</summary>${L1(TEACH[c].trap)}</details><details><summary>📣 ${L1(["老师说","Lecturer"])}</summary>${L1(TEACH[c].prof)}</details>`:""}<button class="hb2" onclick="event.stopPropagation();openMindOv(${c!=null?c:-1})">📘 ${L1(["思路手册","Thinking guide"])}</button>`;
 }
 function hudDone(x){ const t=tIdx(x); if(t!=null && R){ R.tdone.add(t); } arr(x||[]).forEach(id=>{ if(LAWT[id]===8&&R) R.tdone.add(8); }); }
 
@@ -3693,9 +3783,9 @@ function repRender(){
  const fillTxt=(txt,pi)=>{ let j=0; const base=b.findIndex(x=>x.p===pi); return txt.replace(tok,(_,id,d)=>{ const gi=base+j++, x=b[gi]; if(gi<st.cur) return `<span class="bl fill">${d}</span>`; return `<span class="bl ${gi===st.cur?"cur":""}">${gi===st.cur?"✒️":""}${"①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮"[gi]||""}</span>`; }); };
  const done=!cur;
  let h=`<button class="x" onclick="closeOv('ovRep')">✕</button><h2>✍️ ${L1(["案例报告","Case report"])} · ${C.icon} ${L1(C.title)}</h2>
- <div class="rp-top">${TPL.map((t,i)=>`<span class="${cur&&rp[cur.p].t===i?"on":""} ${rp.some((p,pi)=>p.t===i&&pi<curP)||done&&rp.some(p=>p.t===i)?"dn":""}">${i+1}. ${t[0]}</span>`).join("")}</div>
+ <div class="rp-top">${rowsOf(C).filter(i=>i!==8&&(i<8||rp.some(p=>p.t===i))).map(i=>[ROW(i),i]).map(([t,i])=>`<span class="${cur&&rp[cur.p].t===i?"on":""} ${rp.some((p,pi)=>p.t===i&&pi<curP)||done&&rp.some(p=>p.t===i)?"dn":""}">${i<8?i+1+". ":""}${t[0]}</span>`).join("")}</div>
  <div class="hint" style="margin-bottom:8px">🧭 ${L1(["老师的写法：每段 = 大前提（可能违反哪条）→ 定义 → 涵摄（事实套进要件）→ 结论；后果写「Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR」。英文是考试语言，下面灰字是中文对照。","Lecturer's pattern: each paragraph = major premise → definition → subsumption → conclusion; consequences as ‘Art. 83 (4) a) GDPR i.c.w. Art. 32 GDPR’. English is the exam language; the grey line is the Chinese gloss."])}</div>
- <div class="sheet hand">${rp.slice(0,curP+1).map((p,pi)=>`<div class="rpar" ${pi<curP?'style="animation:none"':""}><h4>${L1(p.h)} <span style="font-size:11px;color:#998">· ${TPL[p.t]?TPL[p.t][0]:""}</span></h4><div>${fillTxt(p.en,pi)}</div>${S.lang!=="en"?`<div class="zh">${fillTxt(p.zh,pi)}</div>`:""}</div>`).join("")}${done?`<div style="text-align:right;font-size:20px;color:#8a2c2c;transform:rotate(-4deg)">✔ ${L1(["写完了","Done"])} ✒️</div>`:""}</div>`;
+ <div class="sheet hand">${rp.slice(0,curP+1).map((p,pi)=>`<div class="rpar" ${pi<curP?'style="animation:none"':""}><h4>${L1(p.h)} <span style="font-size:11px;color:#998">· ${p.t!=null?ROW(p.t)[0]:""}</span></h4><div>${fillTxt(p.en,pi)}</div>${S.lang!=="en"?`<div class="zh">${fillTxt(p.zh,pi)}</div>`:""}</div>`).join("")}${done?`<div style="text-align:right;font-size:20px;color:#8a2c2c;transform:rotate(-4deg)">✔ ${L1(["写完了","Done"])} ✒️</div>`:""}</div>`;
  h+= done? `<div class="row" style="display:flex;justify-content:center;gap:10px;margin-top:12px"><button class="btn go big" onclick="repDone()">📄 ${L1(["交卷，去考场角","Hand in → exam corner"])}</button></div>`
   : `<div class="chipbar"><div class="ttl">📎 ${L1(["收集的法条 · 点按填入空格","Collected provisions · tap to fill"])} ${"①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮"[st.cur]||""} <button style="float:right;padding:1px 8px;font-size:12px" onclick="repHint()">💡 ${L1(["提示","Hint"])}</button></div><div class="cs">${st.chips.map(id=>`<button class="${st.no===id?"no":""} ${st.hl===id?"hl":""}" onclick="repPick('${id}')">${LAW[id].cite}<small>${L1(LAW[id].t)}</small></button>`).join("")}</div></div>`;
  $("repBox").innerHTML=h; st.no=null;
@@ -3725,9 +3815,9 @@ function showIssue(i){
 function locIssue(i, ti){
  R.issue=i; const is=C.research.issues[i]; dlgMode=""; hud("law", null);
  $("dlg").style.display="none"; setPor("R",C.mentor,"t"); setPor("L","me","t");
- const RW=[...TPL,["🗂 Cases","判例","Case law"]], others=shuffle([0,1,2,3,4,5,6,7,8].filter(x=>x!==ti)).slice(0,3), opts=shuffle([ti,...others]);
+ const others=shuffle(ORDER.filter(x=>x!==ti&&!(ti===4&&x===11))).slice(0,3), opts=shuffle([ti,...others]);
  const st={bad:new Set(),ok:false};
- const draw=()=>{ $("card").innerHTML=`<span class="ph">🧭 ${L1(["先定位","Locate first"])} · ${L1(["问题","Issue"])} ${i+1}/${C.research.issues.length}</span><div class="qq">${L(is.q,1)}</div><div style="font-size:14px;color:#5a5070">${L1(["查法条之前先想：这个问题属于审查模板的哪一步？定位对了，法典里就知道往哪翻。","Before searching, think: which template step does this issue belong to? Locate it and you know where to look."])}</div><div class="loc">${opts.map(k=>`<button class="${st.ok&&k===ti?"ok":st.bad.has(k)?"bad":""}" onclick="locPick(${k})">${RW[k][0]}<small>${L1([RW[k][1],RW[k][2]])}</small></button>`).join("")}</div>${st.ok?`<div class="memo">🧠 ${L(TEACH[ti].mn,1)}</div>`:st.bad.size?`<div class="hint">💭 ${L1(["提示：","Hint: "])}${L1(HUDQ[ti])}</div>`:""}`; };
+ const draw=()=>{ $("card").innerHTML=`<span class="ph">🧭 ${L1(["先定位","Locate first"])} · ${L1(["问题","Issue"])} ${i+1}/${C.research.issues.length}</span><div class="qq">${L(is.q,1)}</div><div style="font-size:14px;color:#5a5070">${L1(["查法条之前先想：这个问题属于哪一步？定位对了，法典里就知道往哪翻。","Before searching, think: which step does this issue belong to? Locate it and you know where to look."])}</div><div class="loc">${opts.map(k=>`<button class="${st.ok&&k===ti?"ok":st.bad.has(k)?"bad":""}" onclick="locPick(${k})">${ROW(k)[0]}<small>${L1([ROW(k)[1],ROW(k)[2]])}</small></button>`).join("")}</div>${st.ok?causeHTML(C,ti)+`<div class="memo">🧠 ${L(TEACH[ti].mn,1)}</div>`:st.bad.size?`<div class="hint">💭 ${L1(["提示：","Hint: "])}${L1(HUDQ[ti])}</div>`:""}`; };
  R.locSt={i,ti,st,draw}; cardRefresh=draw; draw(); $("card").classList.remove("low"); $("card").classList.add("on");
  setBar([]);
 }
@@ -3805,7 +3895,7 @@ function present(id){
 }
 
 /* verdict = exam template */
-function tplBar(cur, done){ return `<div class="tplbar">${TPL.map((t,i)=>`<span class="${i===cur?"on":done.has(i)?"done":""}" title="${t[1]} / ${t[2]}">${t[0]}${S.an===false?"":`<span class="an">${L1([t[1],t[2]])}</span>`}</span>`).join("")}</div>`; }
+function tplBar(cur, done){ return `<div class="tplbar">${rowsOf(C).filter(i=>i!==8).map(i=>[ROW(i),i]).map(([t,i])=>`<span class="${i===cur?"on":done.has(i)?"done":""}" title="${t[1]} / ${t[2]}">${t[0]}${S.an===false?"":`<span class="an">${L1([t[1],t[2]])}</span>`}</span>`).join("")}</div>`; }
 function phaseVerdict(){
  dlgMode=""; $("hearts").style.display="none"; banner(["第五幕 · 按考试模板作答","Act 5 · Answer with the exam template"]);
  setPor("R", C.judge, "t"); setPor("L","me","n");
@@ -3818,7 +3908,7 @@ function showStep(){
  const draw=(picked)=>{
   $("card").innerHTML = `<span class="ph">📝 ${L1(["案例题","Case question"])} ${R.step+1}/${V.length} · ${st.p}</span>${tplBar(ti, R.tdone)}<div class="qq">${L(st.q,1)}</div>`+
    ord.map(i=>`<button class="opt ${picked!=null&&i===st.a?"ok":""} ${picked===i&&i!==st.a?"bad":""}" onclick="pickStep(${i})">${L(st.o[i])}</button>`).join("")+
-   (picked!=null?`<div class="why">${picked===st.a?"✅":"❌"} ${L(st.why,1)}</div>`:"");
+   (picked!=null?`<div class="why">${picked===st.a?"✅":"❌"} ${L(st.why,1)}</div>`+(picked===st.a?causeHTML(C,ti):""):"");
  };
  R.vdraw=draw; cardRefresh=()=>draw(R.vpick); R.vpick=null; draw(null);
  $("dlg").style.display="none"; $("card").classList.remove("low"); $("card").classList.add("on"); $("card").scrollTop=0;
@@ -3844,7 +3934,7 @@ function finish(){
 }
 function tplTable(c){
  if(!c.tpl) return "";
- return `<table class="tpltab">${TPL.map((t,i)=>{ const v=c.tpl[i]; return `<tr class="${v?"":"na"}"><td>${i+1}. ${t[0]}<br><span style="font-weight:600;font-size:12px">${L1([t[1],t[2]])}</span></td><td>${v?L(v,1):"— "+L1(["本案不涉及","not relevant here"])}</td></tr>`; }).join("")}</table>`;
+ return `<table class="tpltab">${ORDER.filter(i=>i<8||c.tpl[i]).map(i=>[ROW(i),i]).map(([t,i])=>{ const v=c.tpl[i]; return `<tr class="${v?"":"na"}"><td>${i<8?i+1+". ":"➕ "}${t[0]}<br><span style="font-weight:600;font-size:12px">${L1([t[1],t[2]])}</span></td><td>${v?L(v,1):"— "+L1(["本案不涉及","not relevant here"])}</td></tr>`; }).join("")}</table>`;
 }
 let RES=null; function showResult(stars, keep){
  RES={c:C,r:R,stars}; if(!keep){ show("sResult"); } resetHud();
@@ -4057,28 +4147,28 @@ function mindPick(k){ if(MD.pick!=null) return; const ans=MINDQ[MD.q][1];
  if(k===ans){ MD.pick=k; MD.n++; if(!MD.bad.size){ MD.ok++; MD.streak++; S.mind=S.mind||{best:0}; if(MD.streak>S.mind.best){ S.mind.best=MD.streak; save(); } if(MD.streak>=3&&MD.streak%3===0) toast(`🔥 ${MD.streak} ${L1(["连对！","in a row!"])}`); } SFX.ok(); }
  else { MD.bad.add(k); MD.streak=0; SFX.bad(); }
  renderMind(); }
-function stepCard(i,open){ const t=TEACH[i], r=i<8?TPL[i]:["🗂 Cases","判例","Case law"];
- return `<div class="stepc"><h4><b>${i+1}</b>${r[0]} · ${L1([r[1],r[2]])}</h4><p>💭 <b>${L1(["先问","Ask"])}</b>：${L1(HUDQ[i])}</p><p>🧠 <b>${L1(["口诀","Mnemonic"])}</b>：${L(t.mn,1)}</p><p>⚠️ <b>${L1(["易错","Common mistake"])}</b>：${L(t.trap,1)}</p><div class="pq">📣 ${L(t.prof,1)}</div><p>🏋️ <b>${L1(["怎么练","How to train"])}</b>：${L(t.drill,1)}</p><p>🔑 <b>${L1(["题目里的信号词","Trigger words in questions"])}</b>：${L1(t.ex)}</p></div>`; }
-function guideHTML(){ return `<p style="line-height:1.6">${L1(["案例题的思考顺序 = 审查模板。每一步先问一句话，再查条文。下面每一步有：口诀（记住顺序和内容）、易错（老师和往年答案里常见的错）、老师原话、训练方法、题目里的信号词。","The thinking order for a case = the exam template. Each step: ask one question, then look up the law. For each step: a mnemonic, the common mistake, the lecturer's words, how to train, and trigger words in questions."])}</p><div class="memo">🧠 ${L1(["总口诀：「范 · 据 · 告 · 约 · 安 · 外 · 评 · 果」+ 判例","Master mnemonic: ‘Scope · Basis · Tell · Contract · Secure · Abroad · Assess · Aftermath’ + cases"])}</div>`+TEACH.map((_,i)=>stepCard(i)).join(""); }
+function stepCard(i,open){ const t=TEACH[i], r=ROW(i);
+ return `<div class="stepc"><h4><b>${i<8?i+1:"＋"}</b>${r[0]} · ${L1([r[1],r[2]])}</h4><p>💭 <b>${L1(["先问","Ask"])}</b>：${L1(HUDQ[i])}</p><p>🧠 <b>${L1(["口诀","Mnemonic"])}</b>：${L(t.mn,1)}</p><p>⚠️ <b>${L1(["易错","Common mistake"])}</b>：${L(t.trap,1)}</p><div class="pq">📣 ${L(t.prof,1)}</div><p>🏋️ <b>${L1(["怎么练","How to train"])}</b>：${L(t.drill,1)}</p><p>🔑 <b>${L1(["题目里的信号词","Trigger words in questions"])}</b>：${L1(t.ex)}</p></div>`; }
+function guideHTML(){ return `<p style="line-height:1.6">${L1(["案例题的思考顺序 = 审查模板。每一步先问一句话，再查条文。下面每一步有：口诀（记住顺序和内容）、易错（老师和往年答案里常见的错）、老师原话、训练方法、题目里的信号词。","The thinking order for a case = the exam template. Each step: ask one question, then look up the law. For each step: a mnemonic, the common mistake, the lecturer's words, how to train, and trigger words in questions."])}</p><div class="memo">🧠 ${L1(["总口诀：「范 · 据 · 告 · 约 · 安 · 外 · 评 · 果」+ 判例","Master mnemonic: ‘Scope · Basis · Tell · Contract · Secure · Abroad · Assess · Aftermath’ + cases"])}</div>`+`<p class="hint">${L1(["1–8 是老师的审查模板（使用工具之前检查，Slide 182）。带 ＋ 的不在模板里：出了泄露、有 DPO 问题、违反原则或涉及刑法时再加上。","1–8 are the lecturer's template (checking a tool before use, Slide 182). Steps marked ＋ are not in it: add them for a breach, a DPO issue, a principle or criminal law."])}</p>`+ORDER.map(i=>stepCard(i)).join(""); }
 function quotesHTML(){ return PROFQ.map(p=>`<div class="pq"><span class="tag">${p.l}</span> 📣 ${L(p.t,1)}</div>`).join(""); }
 function renderMind(){
  const tabs=[["run","🎯 "+L1(["定位闯关","Locate challenge"])],["guide","📘 "+L1(["思路手册","Thinking guide"])],["quote","📣 "+L1(["老师金句","Lecturer quotes"])]];
  let h=`<button class="x" onclick="goTitle()">✕</button><h2>🧭 ${L1(["思路训练","Thinking drill"])}</h2><div class="tabs">${tabs.map(([k,t])=>`<button class="${MD.tab===k?"on":""}" onclick="MD.tab='${k}';renderMind()">${t}</button>`).join("")}</div>`;
  if(MD.tab==="guide") h+=guideHTML();
  else if(MD.tab==="quote") h+=`<p>${L1(["课堂上老师反复强调的话。理解了这些，很多题就不会掉坑。","Things the lecturer kept stressing in class. Get these and many traps disappear."])}</p>`+quotesHTML();
- else { const [f,ans]=MINDQ[MD.q], rows=[...TPL,["🗂 Cases","判例","Case law"]];
+ else { const [f,ans]=MINDQ[MD.q], rows=ORDER;
   h+=`<div class="meter"><span>🔥 ${L1(["连对","Streak"])} ${MD.streak}</span><span>🏆 ${L1(["最佳","Best"])} ${(S.mind&&S.mind.best)||0}</span><span>✅ ${MD.ok}/${MD.n}</span></div>
-  <p style="margin:6px 0 14px;color:#5a5070">${L1(["读一句案情，点出它触发审查模板的哪一步。这就是考试里拿到案例后的第一反应。","Read a fact and tap the template step it triggers — your first reflex when you meet the exam case."])}</p>
-  <div class="fact">${L(f,1)}</div><div class="grid9">${rows.map((r,k)=>`<button class="${MD.pick===k?"ok":MD.bad.has(k)?"bad":""}" onclick="mindPick(${k})">${r[0]}<small>${L1([r[1],r[2]])}</small></button>`).join("")}</div>`;
+  <p style="margin:6px 0 14px;color:#5a5070">${L1(["读一句案情，点出它触发哪一步。这就是考试里拿到案例后的第一反应。","Read a fact and tap the step it triggers — your first reflex when you meet the exam case."])}</p>
+  <div class="fact">${L(f,1)}</div><div class="grid9">${rows.map(k=>[ROW(k),k]).map(([r,k])=>`<button class="${MD.pick===k?"ok":MD.bad.has(k)?"bad":""}" onclick="mindPick(${k})">${r[0]}<small>${L1([r[1],r[2]])}</small></button>`).join("")}</div>`;
   if(MD.pick!=null) h+=`<div class="memo">💭 ${L1(HUDQ[ans])}<br>🧠 ${L(TEACH[ans].mn,1)}<br>⚠️ ${L(TEACH[ans].trap,1)}</div><div style="text-align:right;margin-top:10px"><button class="btn go" onclick="mindNext();renderMind()">➡️ ${L1(["下一题","Next"])}</button></div>`;
   else if(MD.bad.size) h+=`<div class="hint">💭 ${L1(["再想想：这句话里最关键的词是什么？","Think again: what's the key word in this sentence?"])}</div>`;
  }
  $("mindBox").innerHTML=h;
 }
-let mindOvI=-1; function openMindOv(i){ mindOvI=i; $("mindOvBox").innerHTML=`<button class="x" onclick="closeOv('ovMind')">✕</button><h2>📘 ${L1(["思路手册","Thinking guide"])}</h2>`+(i>=0?stepCard(i)+`<details><summary style="cursor:pointer;font-weight:800">${L1(["看全部 9 步","Show all 9 steps"])}</summary>${TEACH.map((_,k)=>k===i?"":stepCard(k)).join("")}</details>`:guideHTML()); $("ovMind").classList.add("on"); }
-function recapHTML(c){ const steps=[...new Set(c.verdict&&c.verdict.steps?c.verdict.steps.map(s=>s.t!=null?s.t:tIdx(s.p)).filter(x=>x!=null):[])].sort((a,b)=>a-b);
+let mindOvI=-1; function openMindOv(i){ mindOvI=i; $("mindOvBox").innerHTML=`<button class="x" onclick="closeOv('ovMind')">✕</button><h2>📘 ${L1(["思路手册","Thinking guide"])}</h2>`+(i>=0?stepCard(i)+`<details><summary style="cursor:pointer;font-weight:800">${L1(["看全部步骤","Show all steps"])}</summary>${ORDER.map(k=>k===i?"":stepCard(k)).join("")}</details>`:guideHTML()); $("ovMind").classList.add("on"); }
+function recapHTML(c){ const steps=[...new Set(c.verdict&&c.verdict.steps?c.verdict.steps.map(s=>s.t!=null?s.t:tIdx(s.p)).filter(x=>x!=null):[])].sort(byOrder);
  const pl=(PROFLINE[c.id]||[]).map(x=>x[3]?[x[3],x[4]]:null).filter(Boolean);
- return `<h3>🧠 ${L1(["本案思路回顾：怎么记","Thinking recap: how to remember it"])}</h3>`+steps.map(i=>`<div class="memo"><b>${(i<8?TPL[i][0]:"🗂 Cases")}</b> · ${L1(HUDQ[i])}<br>🧠 ${L(TEACH[i].mn,1)}</div>`).join("")+pl.map(p=>`<div class="pq">${L(p,1)}</div>`).join(""); }
+ return `<h3>🧠 ${L1(["本案思路回顾：怎么记","Thinking recap: how to remember it"])}</h3>`+steps.map(i=>`<div class="memo"><b>${ROW(i)[0]}</b> · ${L1(HUDQ[i])}<br>🧠 ${L(TEACH[i].mn,1)}</div>`).join("")+pl.map(p=>`<div class="pq">${L(p,1)}</div>`).join(""); }
 
 /* ---------- 🔤 legal English word cards (v10) ---------- */
 let VC={tab:"cards",k:"all",fl:{},q:null,round:null};
