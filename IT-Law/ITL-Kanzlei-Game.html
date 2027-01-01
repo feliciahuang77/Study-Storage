@@ -3569,13 +3569,14 @@ function applyLang(){
 
 /* ---------- screens ---------- */
 function show(id){ $("stage")&&$("stage").classList.remove("search"); $("ovEv")&&$("ovEv").classList.remove("on"); $("ovRep")&&$("ovRep").classList.remove("on"); document.querySelectorAll(".scr").forEach(e=>e.classList.toggle("on", e.id===id)); window.scrollTo(0,0); }
-function resetHud(){ $("hearts").style.display="none"; $("recBtn").style.display="none"; if($("hud")){ $("hud").style.display="none"; $("stage").classList.remove("hx"); } }
+function resetHud(){ cardRefresh=null; $("hearts").style.display="none"; $("recBtn").style.display="none"; if($("hud")){ $("hud").style.display="none"; $("stage").classList.remove("hx"); } }
 function goTitle(){ if(R && !confirm("离开当前案件？进度不会保存。 Leave this case?")) return; R=null; C=null; resetHud(); show("sTitle"); }
 function goSelect(){ R=null; C=null; resetHud(); renderSelect(); show("sSelect"); }
 function renderSelect(){
  const done=CASES.filter(c=>S.prog[c.id]).length;
  const logN={}; logLoad().forEach(r=>logN[r.c]=(logN[r.c]||0)+1);
  $("selH").innerHTML = L1([`🗂️ 案件档案 · 已结案 ${done}/${CASES.length} · 📇 术语卡 ${Object.keys(S.gl).length}/${Object.keys(GLOSS).length}`,`🗂️ Case files · solved ${done}/${CASES.length} · 📇 glossary ${Object.keys(S.gl).length}/${Object.keys(GLOSS).length}`]);
+ $("selH").innerHTML += ` <button class="chip" onclick="locToggle()" title="${L1(["找法条之前先做一道「属于哪一步」选择题","A ‘which step?’ question before each statute search"])}">🧭 ${L1(["找法条前的定位题","Locate question before searching"])}：${S.locQ===false?L1(["关","off"]):L1(["开","on"])}</button>`;
  $("caseGrid").innerHTML = CASES.map((c,i)=>{
   const p=S.prog[c.id]; const st=p?"⭐".repeat(p.stars)+"☆".repeat(3-p.stars):"";
   return `<div class="cc" onclick="startCase('${c.id}')"><div class="st">${st}</div><div class="ic">${c.icon}</div><div style="font-size:12px;font-weight:700;color:#888">${S.lang==="en"?"Case":"案件"} ${i+1} · ${c.l.join(" / ")}</div><h3>${L(c.title)}</h3><span class="rl">🎭 ${L1(c.role)}</span><div class="sb">${L(c.sub)}</div>${c.real?`<span class="mbadge" style="background:#fff1dc;color:#9a5a00">📰 ${L1(["真实案件改编","Based on a real case"])}</span> `:""}${MINIBY[c.id]?`<span class="mbadge">📎 +${MINIBY[c.id].length} ${L1(["附案","side cases"])}</span>`:""}${POD[c.id]?`<button class="podb" onclick="podOpen(event,'${c.id}')">🎧 ${L1(["听这个案子","Listen"])} · ${podT(POD[c.id].d)}</button>`:""}${logN[c.id]?`<button class="podb" style="background:#d9f2c9" onclick="event.stopPropagation();openLog('${c.id}')">📜 ${L1(["游玩记录","Records"])} · ${logN[c.id]}</button>`:""}</div>`;
@@ -3802,15 +3803,17 @@ function phaseResearch(){
 }
 function showIssue(i){
  const is0=C.research.issues[i], ti=tIdx(is0.t!=null?is0.t:is0.a);
- R.loc=R.loc||{}; if(ti!=null && !R.loc[i]) return locIssue(i, ti);
+ R.loc=R.loc||{}; if(ti!=null && !R.loc[i] && S.locQ!==false) return locIssue(i, ti);
  R.issue=i; const is=C.research.issues[i]; dlgMode=""; hud("law", ti);
  $("dlg").style.display="none"; setPor("R",C.mentor,"t"); setPor("L","me","t");
  const draw=()=>{
   $("card").innerHTML = `<span class="ph">${L1(["问题","Issue"])} ${i+1}/${C.research.issues.length}</span><div class="qq">${L(is.q,1)}</div><div style="font-size:14px;color:#5a5070">${L(["打开法典，搜索关键词，找到后点「引用」。考试可带法条，所以练的是「会找」。","Open the statute book, search, then click ‘Cite’. The exam is open-book: the skill is finding it."])}</div>${R.hintOn?`<div class="hint">💡 ${L(is.hint)}</div>`:""}`;
  };
  cardRefresh=draw; R.hintOn=false; draw(); $("card").classList.remove("low"); $("card").classList.add("on");
- setBar([{t:"📖 "+L1(["打开法典查找","Open the statute book"]),c:"go",f:()=>openBook(id=>citeIssue(id))},{t:"💡 "+L1(["提示","Hint"]),f:()=>{R.hintOn=true;draw();}}]);
+ setBar([{t:"📖 "+L1(["打开法典查找","Open the statute book"]),c:"go",f:()=>openBook(id=>citeIssue(id))},{t:"💡 "+L1(["提示","Hint"]),f:()=>{R.hintOn=true;draw();}}].concat(S.locQ===false&&ti!=null&&!R.loc[i]?[{t:"🧭 "+L1(["打开定位题","Turn locate questions on"]),f:()=>{ locToggle(); showIssue(i); }}]:[]));
 }
+/* Felicia 01.01.2027: the multiple-choice question before each search can be switched off (S.locQ, remembered) */
+function locToggle(){ S.locQ=S.locQ===false; save(); toast("🧭 "+(S.locQ?L1(["定位题已打开","Locate questions on"]):L1(["定位题已关闭，直接找法条","Locate questions off: straight to the statutes"]))); if($("sSelect").classList.contains("on")) renderSelect(); }
 /* 🧭 before searching: which template step is this issue? */
 function locIssue(i, ti){
  R.issue=i; const is=C.research.issues[i]; dlgMode=""; hud("law", null);
@@ -3819,7 +3822,7 @@ function locIssue(i, ti){
  const st={bad:new Set(),ok:false};
  const draw=()=>{ $("card").innerHTML=`<span class="ph">🧭 ${L1(["先定位","Locate first"])} · ${L1(["问题","Issue"])} ${i+1}/${C.research.issues.length}</span><div class="qq">${L(is.q,1)}</div><div style="font-size:14px;color:#5a5070">${L1(["查法条之前先想：这个问题属于哪一步？定位对了，法典里就知道往哪翻。","Before searching, think: which step does this issue belong to? Locate it and you know where to look."])}</div><div class="loc">${opts.map(k=>`<button class="${st.ok&&k===ti?"ok":st.bad.has(k)?"bad":""}" onclick="locPick(${k})">${ROW(k)[0]}<small>${L1([ROW(k)[1],ROW(k)[2]])}</small></button>`).join("")}</div>${st.ok?causeHTML(C,ti)+`<div class="memo">🧠 ${L(TEACH[ti].mn,1)}</div>`:st.bad.size?`<div class="hint">💭 ${L1(["提示：","Hint: "])}${L1(HUDQ[ti])}</div>`:""}`; };
  R.locSt={i,ti,st,draw}; cardRefresh=draw; draw(); $("card").classList.remove("low"); $("card").classList.add("on");
- setBar([]);
+ setBar([{t:"🧭 "+L1(["关闭定位题","Turn locate questions off"]),f:()=>{ locToggle(); showIssue(i); }}]);
 }
 function locPick(k){ const L0=R.locSt; if(!L0||L0.st.ok) return; const {i,ti,st}=L0;
  if(k===ti){ st.ok=true; R.loc[i]=1; R.locOk=(R.locOk||0)+(st.bad.size?0:1); R.locN=(R.locN||0)+1; SFX.ok(); hud("law", ti); const h=$("hud"); h.classList.add("flash"); setTimeout(()=>h.classList.remove("flash"),1500);
