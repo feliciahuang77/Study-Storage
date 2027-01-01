@@ -375,6 +375,11 @@ textarea{width:100%;min-height:110px;border:3px solid var(--ink);border-radius:1
 body.podon #podMini{display:flex}body.podon:has(#sGame.on) #podMini{display:none}body.podon .foot{padding-bottom:80px}
 #podMini button{border:0;background:none;font-size:20px;width:44px;height:44px;flex:none}#podMini .pmt{flex:1;min-width:0;cursor:pointer}#podMini b,#podMini small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#podMini b{font-size:14px}#podMini small{font-size:12px;color:#5a5070}
 @media (max-width:640px){#ovPod{padding:0}#podBox{border-radius:0;border-width:0;min-height:100%;padding:12px}.podctl{bottom:0}}
+#logBox .lgr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;padding:9px 11px;margin-bottom:7px;font-size:15px;min-height:52px}#logBox .lgr .i{font-size:26px}#logBox .lgr .m{flex:1;min-width:0}#logBox .lgr b,#logBox .lgr small{display:block}#logBox .lgr small{font-size:12.5px;color:#5a5070}
+.lgm{text-align:center;font-size:13px;color:#6b6280;margin-bottom:10px}.lgm2{font-size:14px;color:#5a5070;margin-bottom:8px}.lgbtn{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#logBox .lgdel{background:#ffe1dc;color:#9b1c14}
+.lgb{border-top:1px solid #d8ccb0;padding:8px 0;line-height:1.55;font-size:14.5px}.lgp h4{margin:12px 0 2px}.lgp{line-height:1.6;font-size:15px}.lgp .zh{color:#5a5070;font-size:13.5px}#logBox summary{font-weight:800;padding:10px 0;cursor:pointer;min-height:44px}
+.lgsv{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#dff5e5;border:2px solid #2e7d4f;border-radius:10px;padding:7px 10px;margin:8px 0;font-size:14px}.lgsv.no{background:#ffe1dc;border-color:#b3261e}
+@media print{body.prt{background:#fff}body.prt>*{display:none!important}body.prt>#ovLog{display:block!important;position:static;padding:0;background:none;overflow:visible}body.prt #ovLog .pn{border:0;box-shadow:none;max-width:none;padding:0;background:#fff}body.prt .noprt,body.prt #ovLog .x{display:none}body.prt #ovLog *{print-color-adjust:exact;-webkit-print-color-adjust:exact}body.prt .doc,body.prt .lgb,body.prt .lgp{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -401,6 +406,7 @@ body.podon #podMini{display:flex}body.podon:has(#sGame.on) #podMini{display:none
    <div class="menu">
     <button class="btn go big" onclick="goSelect()">🗂️ 案例模式 Cases</button>
     <button class="btn big" style="background:#ffd9a8" onclick="openPod()">🎧 听案子 Podcast</button>
+    <button class="btn big" style="background:#d9f2c9" onclick="openLog()">📜 游玩记录 Records</button>
     <button class="btn blue big" onclick="goBasic()">📝 基础题 Basics</button>
     <button class="btn green big" onclick="goMind()">🧭 思路训练 Thinking drill</button>
     <button class="btn big" style="background:#ffd6e8" onclick="openVoc()">🔤 法律英语单词 Legal English</button>
@@ -442,6 +448,7 @@ body.podon #podMini{display:flex}body.podon:has(#sGame.on) #podMini{display:none
 <div class="ov" id="ovPod" onpointerdown="podHold()" onwheel="podHold()"><div class="pn" id="podBox"></div></div>
 <div id="podMini"></div>
 <div class="ov" id="ovMind"><div class="pn hb" id="mindOvBox"></div></div>
+<div class="ov" id="ovLog"><div class="pn" id="logBox"></div></div>
 <div class="ov" id="ovHB"><div class="pn hb" id="hbBox"></div></div>
 <div id="gpop"></div>
 <div id="obj"><div id="objTx"></div></div>
@@ -3346,6 +3353,60 @@ function renderPod(){
  PC.i=-1; PC.law=null; podTick(); podBtns(); $("ovPod").scrollTop=y;
 }
 
+/* v13: 📜 play records (游玩记录). Felicia 01.01.2027: 每结一案自动存一条记录，并直接保存判决书。
+   Own storage key, so the main save stays small. One record per finished play-through:
+   {id, at, ms, c:caseId, icon, t, role, doc, text:[zh,en] (judgment as it was), stars, mist, loc:[ok,n], bad:[…]}
+   bad entries: {k:"ask"|"v", q, x, a} texts [zh,en] · {k:"cite", q, x, a:[ids]} · {k:"rep", x, a:[ids]} law ids · {k:"trial", q, x} · {k:"exam", q} */
+const LOGKEY="itl_court_log_v1";
+function logLoad(){ try{ const a=JSON.parse(localStorage.getItem(LOGKEY)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function logStore(a){ try{ localStorage.setItem(LOGKEY, JSON.stringify(a)); return true; }catch(e){ return false; } }
+function logBad(o){ if(R){ (R.bad=R.bad||[]).push(o); } }
+function logAdd(stars){
+ const now=Date.now(), rec={id:now.toString(36)+Math.random().toString(36).slice(2,5), at:now, ms:R.t0?now-R.t0:0, c:C.id, icon:C.icon, t:C.title, role:C.role, doc:C.doc||["判 决 书","JUDGMENT"], text:C.verdict.text, stars, mist:R.mist, loc:[R.locOk||0,R.locN||0], bad:R.bad||[]};
+ const a=logLoad(); a.push(rec); R.logId = logStore(a)? rec.id : null; return R.logId;
+}
+function logDate(ms){ return new Date(ms).toLocaleString(S.lang==="en"?"en-GB":"zh-CN",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}); }
+function logDur(ms){ const m=Math.max(1,Math.round(ms/60000)); return m<60?L1([`${m} 分钟`,`${m} min`]):L1([`${Math.floor(m/60)} 小时 ${m%60} 分`,`${Math.floor(m/60)} h ${m%60} min`]); }
+function logStars(n){ return "⭐".repeat(n)+"☆".repeat(3-n); }
+let LG={c:"all", id:null};
+function openLog(c, id){ LG={c:c||"all", id:id||null}; $("ovLog").classList.add("on"); $("ovLog").scrollTop=0; renderLog(); }
+function logGo(id){ LG.id=id; renderLog(); $("ovLog").scrollTop=0; }
+function logDel(id){ if(!confirm("删除这条游玩记录？删除后无法恢复。 Delete this record?")) return; if(!logStore(logLoad().filter(r=>r.id!==id))) return; LG.id=null; renderLog(); if($("sSelect").classList.contains("on")) renderSelect(); }
+function logReport(r){ const rp=REPORT[r.c]; if(!rp) return ""; const f=s=>fmt(s.replace(/\{\w+\|([^}]+)\}/g,"<b>$1</b>"));
+ return rp.map(p=>`<div class="lgp"><h4>${L1(p.h)}</h4><div>${f(p.en)}</div>${S.lang!=="en"?`<div class="zh">${f(p.zh)}</div>`:""}</div>`).join(""); }
+function logCite(id){ return LAW[id]?`${LAW[id].cite} <small>${L1(LAW[id].t)}</small>`:id; }
+function logBadHTML(r){
+ const K={ask:["对话提问","Dialogue question"],cite:["找法条","Finding the law"],trial:["法庭证词","Testimony"],exam:["考场角","Exam corner"],v:["模板作答","Template answer"],rep:["写报告","Case report"]};
+ if(!r.bad.length) return `<p>✨ ${L1(["没有选错的题。","No wrong picks."])}</p>`;
+ return r.bad.map(b=>`<div class="lgb"><span class="tag">${L1(K[b.k])}</span> ${b.q?L(b.q):""}${b.x!=null?`<div>❌ ${Array.isArray(b.x)?L(b.x):logCite(b.x)}</div>`:""}${b.a!=null?`<div>✅ ${b.k==="cite"||b.k==="rep"?b.a.map(logCite).join(" · "):L(b.a)}</div>`:""}</div>`).join("");
+}
+function logDoc(r){ return `<div class="doc"><h3>⚖️ ${L1(r.doc)}</h3><div class="lgm">${r.icon} ${L1(r.t)} · ${logDate(r.at)}</div>${L(r.text)}<div class="stamp">${L1(["结案","CLOSED"])}</div></div>`; }
+function logMeta(r){ return `${logStars(r.stars)} · ${L1(["失误","Mistakes"])} ${r.mist}${r.ms?` · ⏱ ${logDur(r.ms)}`:""}${r.loc[1]?` · 🧭 ${L1(["一次定位","Located first try"])} ${r.loc[0]}/${r.loc[1]}`:""} · 🎭 ${L1(r.role)}`; }
+function renderLog(){
+ const all=logLoad().sort((a,b)=>b.at-a.at), r=LG.id&&all.find(x=>x.id===LG.id);
+ let h=`<button class="x" onclick="closeOv('ovLog')">✕</button>`;
+ if(r){
+  h+=`<div class="noprt"><button class="btn" onclick="logGo(null)">← ${L1(["全部记录","All records"])}</button></div><h2 style="margin-top:10px">${r.icon} ${L1(r.t)}</h2><div class="lgm2">${logMeta(r)}</div>${logDoc(r)}
+  <div class="lgbtn noprt"><button class="btn go" onclick="logPrint()">🖨️ ${L1(["打印 / 存成 PDF","Print / save as PDF"])}</button><button class="btn blue" onclick="logFile('${r.id}')">📥 ${L1(["下载判决书","Download judgment"])}</button>${CASES.some(c=>c.id===r.c)?`<button class="btn" onclick="logReplay('${r.c}')">🔁 ${L1(["重玩","Replay"])}</button>`:""}<button class="btn lgdel" onclick="logDel('${r.id}')">🗑 ${L1(["删除","Delete"])}</button></div>
+  <h3>❌ ${L1(["这一局选错的地方","Wrong picks in this run"])} (${r.bad.length})</h3>${logBadHTML(r)}
+  ${REPORT[r.c]?`<details><summary>✍️ ${L1(["案例报告（考试写法）","Case report (exam style)"])}</summary>${logReport(r)}</details>`:""}`;
+ } else {
+  const ids=[...new Set(all.map(x=>x.c))], rows=all.filter(x=>LG.c==="all"||x.c===LG.c), nm=id=>all.find(x=>x.c===id);
+  h+=`<h2>📜 ${L1(["游玩记录","Play records"])} (${all.length})</h2><div class="hint" style="margin:0 0 10px">${L1(["每结一案自动保存一条，点开看当时的判决书。记录存在这台设备的这个浏览器里，清除网站数据会一起删掉；想长期留着就下载判决书。","Each finished case is saved automatically; tap one to read its judgment. Records live in this browser on this device and go away if you clear site data; download a judgment to keep it."])}</div>`;
+  if(ids.length>1||LG.c!=="all") h+=`<div class="fl"><button class="${LG.c==="all"?"on":""}" onclick="LG.c='all';renderLog()">${L1(["全部","All"])}</button>${ids.map(id=>`<button class="${LG.c===id?"on":""}" onclick="LG.c='${id}';renderLog()">${nm(id).icon} ${L1(nm(id).t)}</button>`).join("")}</div>`;
+  h+=rows.length?rows.map(x=>`<button class="lgr" onclick="logGo('${x.id}')"><span class="i">${x.icon}</span><span class="m"><b>${L1(x.t)}</b><small>${logDate(x.at)}${x.ms?` · ⏱ ${logDur(x.ms)}`:""} · ${L1(["失误","Mistakes"])} ${x.mist}</small></span><span>${logStars(x.stars)}</span></button>`).join("")
+   :`<p style="text-align:center;padding:20px 0">${L1(["还没有记录。结一个案子，判决书就会自动存到这里。","No records yet. Finish a case and its judgment is saved here."])}</p>`;
+ }
+ $("logBox").innerHTML=h;
+}
+function logReplay(c){ if(R&&!confirm("离开当前案件？进度不会保存。 Leave this case?")) return; closeOv("ovLog"); startCase(c); }
+function logPrint(){ const d=$("logBox").querySelector("details"), o=d&&d.open; if(d) d.open=true; document.body.classList.add("prt");
+ const end=()=>{ document.body.classList.remove("prt"); if(d) d.open=o; window.removeEventListener("afterprint",end); }; window.addEventListener("afterprint",end); window.print(); }
+function logFile(id){ const r=logLoad().find(x=>x.id===id); if(!r) return; const d=new Date(r.at), p=n=>String(n).padStart(2,"0"), name=L1(r.t).replace(/<[^>]+>/g,"").replace(/[\\/:*?"<>|]/g,"");
+ const css=`body{max-width:760px;margin:24px auto;padding:0 16px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#2b2140;background:#fff}mark{background:#ffe98a}.an{font-size:.78em;color:#5a3fa0;background:#f1ecff;border-radius:5px;padding:0 5px;margin:0 3px}.doc{border:2px solid #cbbd9e;border-radius:6px;padding:16px 18px 48px;position:relative;font-family:Georgia,"Songti SC",serif}.doc h3{text-align:center;letter-spacing:2px;margin:0 0 8px}.lgm{text-align:center;font-size:13px;color:#6b6280;margin-bottom:10px}.stamp{position:absolute;right:16px;bottom:8px;border:4px solid #c62828;color:#c62828;font-weight:900;padding:2px 10px;transform:rotate(-12deg);border-radius:8px}.tag{background:#ece6ff;border-radius:99px;padding:1px 8px;font-size:12px}.lgb{border-top:1px solid #ddd;padding:8px 0}.zh{color:#5a5070;font-size:.9em}h4{margin:12px 0 2px}`;
+ const html=`<!DOCTYPE html><html lang="${S.lang==="en"?"en":"zh"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><style>${css}</style></head><body><h2>${r.icon} ${L1(r.t)}</h2><p>${logMeta(r)}</p>${logDoc(r)}<h3>❌ ${L1(["这一局选错的地方","Wrong picks in this run"])}</h3>${logBadHTML(r)}${REPORT[r.c]?`<h3>✍️ ${L1(["案例报告","Case report"])}</h3>${logReport(r)}`:""}</body></html>`;
+ const u=URL.createObjectURL(new Blob([html],{type:"text/html"})), a=document.createElement("a"); a.href=u; a.download=`${L1(["判决书","Judgment"])}_${name}_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.html`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),10000); }
+
 CASES.sort((a,b)=>(a.n??99)-(b.n??99));
 const SLIDES = {"V01": {"slides": "slides/V01_slides.pdf", "pages": {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10, "11": 11, "12": 12, "13": 13}, "notes": "slides/V01_shared-notes.pdf"}, "V02": {"slides": "slides/V02_slides.pdf", "pages": {"13": 1, "14": 2, "15": 3, "16": 4, "17": 5, "18": 6, "19": 7, "20": 8, "21": 9, "22": 10, "23": 11, "24": 12, "25": 13, "26": 14}, "notes": "slides/V02_shared-notes.pdf"}, "V03": {"slides": "slides/V03_slides.pdf", "pages": {"27": 1, "28": 2, "29": 3, "30": 4, "31": 5, "32": 6, "33": 7, "34": 8}, "notes": "slides/V03_shared-notes.pdf"}, "V04": {"slides": "slides/V04_slides.pdf", "pages": {"34": 1, "35": 2, "36": 3, "37": 4, "38": 5, "39": 6, "40": 7, "41": 8, "42": 9, "43": 10, "44": 11, "45": 12, "46": 13, "47": 14, "48": 15}, "notes": "slides/V04_shared-notes.pdf"}, "V05": {"slides": "slides/V05_slides.pdf", "pages": {"49": 1, "50": 2, "51": 3, "52": 4, "53": 5, "54": 6, "55": 7, "56": 8}, "notes": "slides/V05_shared-notes.pdf"}, "V06": {"slides": "slides/V06_slides.pdf", "pages": {"57": 1, "58": 2, "59": 3, "60": 4, "61": 5, "62": 6, "63": 7, "64": 8, "65": 9}, "notes": "slides/V06_shared-notes.pdf"}, "V08": {"slides": "slides/V08_slides.pdf", "pages": {"89": 1, "90": 2, "91": 3, "92": 4, "93": 5, "94": 6, "95": 7, "96": 8, "97": 9, "98": 10, "99": 11, "100": 12, "101": 13, "102": 14, "103": 15, "104": 16, "105": 17, "106": 18, "107": 19, "108": 20, "109": 21, "110": 22, "111": 23, "112": 24, "113": 25, "114": 26, "115": 27, "116": 28, "117": 29, "118": 30, "119": 31}, "notes": "slides/V08_shared-notes.pdf"}, "V09": {"slides": "slides/V09_slides.pdf", "pages": {"120": 1, "121": 2, "122": 3, "123": 4, "124": 5, "125": 6, "126": 7, "127": 8, "128": 9, "129": 10, "130": 11, "131": 12, "132": 13, "133": 14, "134": 15, "135": 16, "136": 17, "137": 18, "138": 19, "139": 20, "140": 21, "141": 22, "142": 23, "143": 24}, "notes": "slides/V09_shared-notes.pdf"}, "V10": {"slides": "slides/V10_slides.pdf", "pages": {"144": 1, "145": 2, "146": 3, "147": 4, "148": 5, "149": 6, "150": 7, "151": 8, "152": 9, "153": 10, "154": 11, "155": 12, "156": 13, "157": 14, "158": 15, "159": 16, "160": 17, "161": 18, "162": 19, "163": 20, "164": 21, "165": 22, "166": 23, "167": 24, "168": 25, "169": 26, "170": 27, "171": 28, "172": 29, "173": 30, "174": 31, "175": 32, "176": 33, "177": 34, "178": 35, "179": 36, "180": 37, "181": 38, "182": 39}, "notes": "slides/V10_shared-notes.pdf"}};
 const PDFS = {V01:"01_V01_课程导论.pdf",V02:"02_V02_数据保护基础.pdf",V03:"03_V03_适用范围_定义_原则.pdf",V04:"04_V04_合法性_敏感数据_Cookies.pdf",V05:"05_V05_泄露案例_数据主体权利.pdf",V06:"06_V06_控制者与处理者.pdf",V07:"07_V07_处理安全_Art32.pdf",V08:"08_V08_数据泄露报告_Art33_34.pdf",V09:"09_V09_答疑_案例_DPO_第三国传输.pdf",V10:"10_V10_DPIA_IT刑法_案例.pdf"};
@@ -3412,6 +3473,7 @@ function applyLang(){
  if($("ovRep").classList.contains("on") && R && R.rep) repRender();
  if($("ovMind").classList.contains("on")) openMindOv(mindOvI);
  if($("ovVoc").classList.contains("on")) renderVoc();
+ if($("ovLog").classList.contains("on")) renderLog();
  if($("ovPod").classList.contains("on")) renderPod(); podMini();
  if($("gpop").classList.contains("on") && glKey) gl(null, glKey);
  if($("sResult").classList.contains("on") && RES){ const y=scrollY, c0=C, r0=R; C=RES.c; R=RES.r; showResult(RES.stars, 1); C=c0; R=r0; scrollTo(0,y); }
@@ -3426,10 +3488,11 @@ function goTitle(){ if(R && !confirm("离开当前案件？进度不会保存。
 function goSelect(){ R=null; C=null; resetHud(); renderSelect(); show("sSelect"); }
 function renderSelect(){
  const done=CASES.filter(c=>S.prog[c.id]).length;
+ const logN={}; logLoad().forEach(r=>logN[r.c]=(logN[r.c]||0)+1);
  $("selH").innerHTML = L1([`🗂️ 案件档案 · 已结案 ${done}/${CASES.length} · 📇 术语卡 ${Object.keys(S.gl).length}/${Object.keys(GLOSS).length}`,`🗂️ Case files · solved ${done}/${CASES.length} · 📇 glossary ${Object.keys(S.gl).length}/${Object.keys(GLOSS).length}`]);
  $("caseGrid").innerHTML = CASES.map((c,i)=>{
   const p=S.prog[c.id]; const st=p?"⭐".repeat(p.stars)+"☆".repeat(3-p.stars):"";
-  return `<div class="cc" onclick="startCase('${c.id}')"><div class="st">${st}</div><div class="ic">${c.icon}</div><div style="font-size:12px;font-weight:700;color:#888">${S.lang==="en"?"Case":"案件"} ${i+1} · ${c.l.join(" / ")}</div><h3>${L(c.title)}</h3><span class="rl">🎭 ${L1(c.role)}</span><div class="sb">${L(c.sub)}</div>${c.real?`<span class="mbadge" style="background:#fff1dc;color:#9a5a00">📰 ${L1(["真实案件改编","Based on a real case"])}</span> `:""}${MINIBY[c.id]?`<span class="mbadge">📎 +${MINIBY[c.id].length} ${L1(["附案","side cases"])}</span>`:""}${POD[c.id]?`<button class="podb" onclick="podOpen(event,'${c.id}')">🎧 ${L1(["听这个案子","Listen"])} · ${podT(POD[c.id].d)}</button>`:""}</div>`;
+  return `<div class="cc" onclick="startCase('${c.id}')"><div class="st">${st}</div><div class="ic">${c.icon}</div><div style="font-size:12px;font-weight:700;color:#888">${S.lang==="en"?"Case":"案件"} ${i+1} · ${c.l.join(" / ")}</div><h3>${L(c.title)}</h3><span class="rl">🎭 ${L1(c.role)}</span><div class="sb">${L(c.sub)}</div>${c.real?`<span class="mbadge" style="background:#fff1dc;color:#9a5a00">📰 ${L1(["真实案件改编","Based on a real case"])}</span> `:""}${MINIBY[c.id]?`<span class="mbadge">📎 +${MINIBY[c.id].length} ${L1(["附案","side cases"])}</span>`:""}${POD[c.id]?`<button class="podb" onclick="podOpen(event,'${c.id}')">🎧 ${L1(["听这个案子","Listen"])} · ${podT(POD[c.id].d)}</button>`:""}${logN[c.id]?`<button class="podb" style="background:#d9f2c9" onclick="event.stopPropagation();openLog('${c.id}')">📜 ${L1(["游玩记录","Records"])} · ${logN[c.id]}</button>`:""}</div>`;
  }).join("");
 }
 
@@ -3476,12 +3539,12 @@ function askLine(ln){
  $("dlg").style.display="block"; $("dlg").className=""; $("dNm").style.display="block"; $("dNm").innerHTML="❓ "+cname(who);
  setPor(who==="me"?"L":"R", who, "t"); if(!portraits.L) setPor("L","me","t");
  typeText(q[0],q[1],true); $("dMore").style.visibility="hidden"; dlgMode="ask";
- const A={a,p:null,draw:(p)=>{ $("card").innerHTML = `<span class="ph">❓ ${L1(["想一想","Think"])}</span><div class="qq">${L(q,1)}</div>`+ord.map(i=>`<button class="opt ${p!=null&&i===a?"ok":""} ${p===i&&i!==a?"bad":""}" onclick="askPick(${i})">${L(opts[i])}</button>`).join("")+(p!=null?`<div class="why">${p===a?"✅":"❌"} ${L(why,1)}</div>`:""); }};
+ const A={a,q,opts,p:null,draw:(p)=>{ $("card").innerHTML = `<span class="ph">❓ ${L1(["想一想","Think"])}</span><div class="qq">${L(q,1)}</div>`+ord.map(i=>`<button class="opt ${p!=null&&i===a?"ok":""} ${p===i&&i!==a?"bad":""}" onclick="askPick(${i})">${L(opts[i])}</button>`).join("")+(p!=null?`<div class="why">${p===a?"✅":"❌"} ${L(why,1)}</div>`:""); }};
  R.ask=A; A.draw(null); $("card").classList.add("on","low"); $("dlg").style.display="none";
  setBar([]); cardRefresh=()=>A.draw(A.p);
 }
 function askPick(i){ const A=R.ask; if(A.p===A.a) return; A.p=i; A.draw(i);
- if(i!==A.a){ R.mist++; SFX.bad(); return; }
+ if(i!==A.a){ R.mist++; logBad({k:"ask",q:A.q,x:A.opts[i],a:A.opts[A.a]}); SFX.bad(); return; }
  SFX.ok(); setBar([{t:"➡️ "+L1(["继续","Continue"]),c:"go",f:()=>{ cardRefresh=null; $("card").classList.remove("on","low"); dlgMode=""; next(); }}]);
 }
 function typeText(zh, en, instant){
@@ -3557,7 +3620,7 @@ function hudDone(x){ const t=tIdx(x); if(t!=null && R){ R.tdone.add(t); } arr(x|
 function startCase(id){
  if(PA&&!PA.paused) podPlay(0);
  C = CASES.find(c=>c.id===id);
- R = {found:new Set(), cited:new Set(), solved:new Set(), hearts:5, mist:0, stmt:0, issue:0, step:0, tdone:new Set(), hph:"facts", hcur:null};
+ R = {found:new Set(), cited:new Set(), solved:new Set(), hearts:5, mist:0, stmt:0, issue:0, step:0, tdone:new Set(), hph:"facts", hcur:null, t0:Date.now(), bad:[]};
  show("sGame"); $("recBtn").style.display="inline-block"; $("hearts").style.display="none";
  setPor("L",null); setPor("R",null); cardRefresh=null; $("dlg").style.display="none"; setBar([]);
  setBg(C.intro.bg); banner(["第一幕 · 委托 The brief","Act 1 · The brief"]); hud("facts");
@@ -3639,7 +3702,7 @@ function repRender(){
 }
 function repPick(id){ const st=R.rep, cur=st.blanks[st.cur]; if(!cur) return;
  if(id===cur.id){ st.cur++; st.hl=null; SFX.ok(); if(!st.blanks[st.cur]){ SFX.get(); } }
- else { st.no=id; R.mist+=0.5; SFX.bad(); toast("❌ "+LAW[id].cite+" = "+L1(LAW[id].t)+" — "+L1(["这里不是它。","not the one here."])); }
+ else { st.no=id; R.mist+=0.5; logBad({k:"rep",x:id,a:[cur.id]}); SFX.bad(); toast("❌ "+LAW[id].cite+" = "+L1(LAW[id].t)+" — "+L1(["这里不是它。","not the one here."])); }
  repRender(); }
 function repHint(){ const st=R.rep, cur=st.blanks[st.cur]; if(!cur) return; st.hl=cur.id; R.mist+=0.25; repRender(); }
 function repDone(){ $("ovRep").classList.remove("on"); phaseExam(); }
@@ -3683,7 +3746,7 @@ function citeIssue(id){
   const last = R.issue+1>=C.research.issues.length;
   setBar([{t:last?"⚖️ "+L1(["开庭！","To the hearing!"]):"➡️ "+L1(["下一个问题","Next issue"]),c:"go",f:()=>{ if(last) phaseTrial(); else showIssue(R.issue+1); }}]);
  } else {
-  R.mist++; R.hintOn=true; SFX.bad(); closeOv("ovBook"); if(cardRefresh) cardRefresh();
+  R.mist++; logBad({k:"cite",q:is.q,x:id,a:arr(is.a)}); R.hintOn=true; SFX.bad(); closeOv("ovBook"); if(cardRefresh) cardRefresh();
   toast("❌ "+L1(["不是这一条，看看提示再找。","Not this one — check the hint."]) + ` (${LAW[id].cite})`);
  }
 }
@@ -3730,7 +3793,7 @@ function present(id){
    else { toast("✅ "+L1(["驳倒一句！继续找下一个矛盾。","Refuted! Find the next contradiction."])); showStmt(back+1); }
   }));
  } else {
-  R.hearts--; R.mist++; drawHearts(); $("stage").classList.add("shake"); flash(true); SFX.bad(); setTimeout(()=>$("stage").classList.remove("shake"),400);
+  R.hearts--; R.mist++; logBad({k:"trial",q:st.t,x:LAW[id]?id:C.clues[id]?C.clues[id].n:null}); drawHearts(); $("stage").classList.add("shake"); flash(true); SFX.bad(); setTimeout(()=>$("stage").classList.remove("shake"),400);
   const m=C.mentor;
   const lines = st.c ? [[C.judge,"a","这和这句证词有什么关系？","How does that relate to this statement?"],[m,"t","方向对了，这句确实有问题，但要出示更直接的证据或法条。先「追问」看看？","Right idea — this statement is flawed, but present something more direct. Try ‘Press’ first?"]]
    : [[C.judge,"a","这句证词本身没有矛盾。","There is nothing contradictory in this statement."],[m,"t","不是每句都要反驳。先「追问」，再看下一句。","Not every statement needs an objection. Press it, then move on."]];
@@ -3765,7 +3828,7 @@ function pickStep(i){
  const st=C.verdict.steps[R.step];
  if(R.vpick===st.a) return;
  R.vpick=i; R.vdraw(i);
- if(i!==st.a){ R.mist++; SFX.bad(); setTimeout(()=>{ if(R && R.vpick!==st.a){R.vpick=null;R.vdraw(null);} },1800); return; }
+ if(i!==st.a){ R.mist++; logBad({k:"v",q:st.q,x:st.o[i],a:st.o[st.a]}); SFX.bad(); setTimeout(()=>{ if(R && R.vpick!==st.a){R.vpick=null;R.vdraw(null);} },1800); return; }
  SFX.ok(); { const ti=st.t!=null?st.t:tIdx(st.p); if(ti!=null) R.tdone.add(ti); hud(); }
  const last = R.step+1>=C.verdict.steps.length;
  setBar([{t:last?"🔨 "+L1(["宣布结论","Deliver the result"]):"➡️ "+L1(["下一题","Next question"]),c:"go",f:()=>{ if(last) phaseReport(); else { R.step++; showStep(); } }}]);
@@ -3774,6 +3837,7 @@ function finish(){
  cardRefresh=null; $("card").classList.remove("on"); setBar([]); R.tdone.add(8); hud(null,null);
  const stars = R.mist<=1?3:R.mist<=4?2:1;
  const p=S.prog[C.id]; if(!p || p.stars<stars){ S.prog[C.id]={stars}; save(); }
+ logAdd(stars);
  setPor("R", C.judge, "h");
  fx(`<div class="gavel">🔨</div>`,1100); SFX.gavel();
  setTimeout(()=>bubble("end",()=>showResult(stars)),600);
@@ -3788,6 +3852,7 @@ let RES=null; function showResult(stars, keep){
  $("resBox").innerHTML = `<h2>${C.icon} ${L1(C.title)} · ${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</h2>
   <div style="font-size:14px;color:#5a5070;margin-bottom:8px">${L1(["失误次数","Mistakes"])}: ${R.mist} · 🎭 ${L1(C.role)}</div>
   <div class="doc"><h3>⚖️ ${L1(C.doc||["判 决 书","JUDGMENT"])}</h3>${L(C.verdict.text,1)}<div class="stamp">${L1(["结案","CLOSED"])}</div></div>
+  ${R.logId?`<div class="lgsv"><span>📜 ${L1(["判决书已自动存入游玩记录","Judgment saved to your play records"])}</span><button class="btn" onclick="openLog(null,'${R.logId}')">${L1(["打开","Open"])}</button></div>`:`<div class="lgsv no">⚠️ ${L1(["这次没能保存记录：浏览器存储已满或被禁用。","Could not save this record: browser storage is full or blocked."])}</div>`}
   ${C.real?`<h3>📰 ${L1(["真实案件档案","The real case"])} · ${L1(C.real.t)}</h3><div class="minibox" style="background:#fff8ec;border-color:#d08a2c">${C.real.f.map(x=>`<p style="margin:4px 0">• ${L(x,1)}</p>`).join("")}${C.real.fun.map(x=>`<p style="margin:6px 0 2px">🤓 <b>${L1(["冷知识","Fun fact"])}</b>：${L(x,1)}</p>`).join("")}</div>`:""}
   ${C.core?`<h3>🎯 ${L1(["一句话答案（老师模板：违反什么 → 后果条文）","One-line answer (lecturer's pattern: what was breached → consequence)"])}</h3>`+coreHTML(C.core):""}
   <h3>🧭 ${L1(["考试模板：本案每一步写什么","Exam template: what to write at each step"])}</h3>${R.locN?`<div class="hint">🧭 ${L1(["先定位","Locate first"])}：${L1(["一次定位成功","first-try"])} ${R.locOk||0}/${R.locN}</div>`:""}${tplTable(C)}
@@ -3904,7 +3969,7 @@ function showExam(){
  const qi=R.ex[R.exi], q=BASICQ[qi];
  if(!R.exst) R.exst=qNew();
  hud("exam", tIdx(q.ty==="where"?q.a:(q.lw||(q.law?[q.law]:null))));
- Q={q, st:R.exst, rerender:showExam, ok:()=>{ S.bq[qi]=1; save(); }, bad:()=>{ R.mist+=0.5; }};
+ Q={q, st:R.exst, rerender:showExam, ok:()=>{ S.bq[qi]=1; save(); }, bad:()=>{ R.mist+=0.5; if(!R.bad.some(b=>b.k==="exam"&&b.qi===qi)) logBad({k:"exam",qi,q:q.q}); }};
  const last=R.exi+1>=R.ex.length;
  const own=$("own"), keep=own&&document.activeElement===own;
  $("card").innerHTML=`<span class="ph">${q.mc?"📎 "+L1(["附案","Side case"]):"📝 "+L1(["考场角","Exam corner"])} ${R.exi+1}/${R.ex.length} · ${L1(TYN[q.ty])}</span>`+qHTML();
