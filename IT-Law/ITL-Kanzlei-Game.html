@@ -4024,7 +4024,7 @@ function renderBook(){
  $("bookList").innerHTML = ids.length? ids.map(id=>lawCard(id, bookCb?`<button class="btn go act" style="padding:5px 12px;font-size:14px" onclick="bookPick('${id}')">✔ ${L1(["引用","Cite"])}</button>`:"")).join("") : `<p>${L1(["没找到，换个关键词试试（中文、英文、德文都可以）。","Nothing found — try another keyword (Chinese, English or German)."])}</p>`;
 }
 function bookPick(id){ if(bookCb) bookCb(id); }
-function closeOv(id){ $(id).classList.remove("on"); if(id==="ovRec"){ recCb=null; if(R && $("dlg").className==="testi") dlgMode="testi"; } if(id==="ovBook") bookCb=null; }
+function closeOv(id){ $(id).classList.remove("on"); if(id==="ovRec"){ recCb=null; if(R && $("dlg").className==="testi") dlgMode="testi"; } if(id==="ovBook") bookCb=null; if(id==="ovRep"&&R&&R.rep) setBar([{t:"✍️ "+L1(["继续写报告","Back to the report"]),c:"go",f:()=>{ $("ovRep").classList.add("on"); repRender(); }}]); }
 /* the dark backdrop closes a panel only when the click both starts and ends on it */
 document.querySelectorAll(".ov").forEach(o=>{ let downOnBg=false; o.addEventListener("mousedown",e=>{ downOnBg = e.target===o && !e.ctrlKey && !e.metaKey && e.button===0; }); o.addEventListener("click",e=>{ if(e.target===o && downOnBg && !e.ctrlKey && !e.metaKey) closeOv(o.id); downOnBg=false; }); });
 
